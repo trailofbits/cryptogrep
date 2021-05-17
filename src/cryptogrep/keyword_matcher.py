@@ -69,8 +69,11 @@ class KeywordMatcher:
                 version = keywords[key]
             else:
                 if key in result:
-                    raise error.KeywordMatcherError("unexpected API definition format")
-                result[key] = self.load_api_for_module(keywords[key])
+                    raise error.KeywordMatcherError(f"unexpected API definition file format ({path.name})")
+                try:
+                    result[key] = self.load_api_for_module(keywords[key])
+                except error.KeywordMatcherError:
+                    raise error.KeywordMatcherError(f"unexpected API definition file format ({path.name})")
         return name, version, result
 
     def load_api_definitions(self, language: Language):

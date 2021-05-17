@@ -195,7 +195,7 @@ version = 1
   "gcry_xrealloc",
   "gcry_xstrdup",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "gcry_cipher_algo_info",
   "gcry_cipher_algo_name",
   "gcry_cipher_authenticate",
@@ -217,7 +217,7 @@ version = 1
   "gcry_pk_decrypt",
   "gcry_pk_encrypt",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "gcry_pubkey_get_sexp",
 ]
 

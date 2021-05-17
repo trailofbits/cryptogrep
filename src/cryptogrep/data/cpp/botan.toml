@@ -68,7 +68,7 @@ version = 1
   "process",
   "shift_register",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "cipher",
   "key_schedule",
 ]
@@ -117,7 +117,7 @@ version = 1
 ]
 
 ["botan/asn1_print.h"]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1_Formatter",
   "ASN1_Pretty_Printer",
 ]
@@ -187,13 +187,13 @@ version = 1
   "PKCS11_ECDH_PublicKey",
   "generate_ecdh_keypair",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PKCS11_ECDH_PrivateKey",
   "PKCS11_ECDH_PrivateKey",
   "PKCS11_ECDH_PublicKey",
   "private_key_bits",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_ECDH_PrivateKey",
   "PKCS11_ECDH_PrivateKey",
   "PKCS11_ECDH_PublicKey",
@@ -225,7 +225,7 @@ version = 1
   "session_create",
   "session_resume",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "process_change_cipher_spec_msg",
 ]
 
@@ -237,7 +237,7 @@ version = 1
   "key_spec",
   "name",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt",
   "decrypt",
   "encrypt",
@@ -247,7 +247,7 @@ version = 1
 ]
 
 ["botan/kasumi.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -257,13 +257,7 @@ version = 1
 ]
 
 ["botan/scrypt.h"]
-"algorithm.kdf.Scrypt" = [
-  "Scrypt",
-  "scrypt",
-  "scrypt",
-  "scrypt_memory_usage",
-]
-"generic.Crypto" = [
+"algorithm/kdf/Scrypt" = [
   "Scrypt",
   "scrypt",
   "scrypt",
@@ -320,7 +314,7 @@ version = 1
 ]
 
 ["botan/blowfish.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -444,12 +438,12 @@ version = 1
   "set_wrap_with_trusted",
   "set_wrap_with_trusted",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "set_public_key_info",
   "set_public_key_info",
   "set_public_key_info",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "set_decrypt",
   "set_decrypt",
   "set_encrypt",
@@ -492,7 +486,7 @@ version = 1
 ]
 
 ["botan/tls_version.h"]
-"protocol.TLS" = [
+"protocol/TLS" = [
   "latest_tls_version",
 ]
 "library/Botan" = [
@@ -512,7 +506,7 @@ version = 1
   "valid",
   "version_code",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "supports_ciphersuite_specific_prf",
 ]
 
@@ -526,13 +520,13 @@ version = 1
   "ElGamal_PublicKey",
   "ElGamal_PublicKey",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ElGamal_PrivateKey",
   "ElGamal_PrivateKey",
   "ElGamal_PublicKey",
   "ElGamal_PublicKey",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_decryption_op",
   "create_encryption_op",
 ]
@@ -648,7 +642,7 @@ version = 1
   "timeout_check",
   "write_record",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "change_cipher_spec_reader",
   "change_cipher_spec_writer",
   "read_cipher_state_epoch",
@@ -656,7 +650,7 @@ version = 1
 ]
 
 ["botan/pbkdf1.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS5_PBKDF1",
 ]
 "library/Botan" = [
@@ -687,7 +681,7 @@ version = 1
 ]
 
 ["botan/hash_id.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "pkcs_hash_id",
 ]
 "library/Botan" = [
@@ -695,7 +689,7 @@ version = 1
 ]
 
 ["botan/blake2b.h"]
-"algorithm.hash.BLAKE" = [
+"algorithm/hash/BLAKE" = [
   "BLAKE2b",
 ]
 "library/Botan" = [
@@ -732,7 +726,7 @@ version = 1
 ]
 
 ["botan/lion.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -774,7 +768,7 @@ version = 1
 ]
 
 ["botan/threefish_512.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "avx2_decrypt_n",
   "avx2_encrypt_n",
   "decrypt_n",
@@ -809,7 +803,7 @@ version = 1
   "to_string",
   "tune",
 ]
-"protocol.OpenPGP" = [
+"protocol/OpenPGP" = [
   "OpenPGP_S2K",
 ]
 
@@ -831,7 +825,7 @@ version = 1
   "valid_iv_length",
   "write_keystream",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "cipher",
 ]
 
@@ -887,23 +881,23 @@ version = 1
   "print",
   "to_string",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "has_power_crypto",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "has_arm_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "has_arm_sha2",
   "has_arm_sha2_512",
 ]
-"algorithm.symmetric.block-cipher.AES" = [
+"algorithm/symmetric/block-cipher/AES" = [
   "has_aes_ni",
   "has_arm_aes",
   "has_avx512_aes",
   "has_hw_aes",
 ]
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "has_arm_sha3",
 ]
 
@@ -923,7 +917,7 @@ version = 1
   "set_public_point",
   "value",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PKCS11_EC_PrivateKey",
   "PKCS11_EC_PrivateKey",
   "PKCS11_EC_PrivateKey",
@@ -931,7 +925,7 @@ version = 1
   "PKCS11_EC_PublicKey",
   "public_key_bits",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_EC_PrivateKey",
   "PKCS11_EC_PrivateKey",
   "PKCS11_EC_PrivateKey",
@@ -940,11 +934,7 @@ version = 1
 ]
 
 ["botan/bcrypt_pbkdf.h"]
-"algorithm.kdf.Bcrypt" = [
-  "Bcrypt_PBKDF",
-  "bcrypt_pbkdf",
-]
-"generic.Crypto" = [
+"algorithm/kdf/Bcrypt" = [
   "Bcrypt_PBKDF",
   "bcrypt_pbkdf",
 ]
@@ -963,7 +953,7 @@ version = 1
 ]
 
 ["botan/pk_algs.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "create_private_key",
   "load_private_key",
   "load_public_key",
@@ -980,7 +970,7 @@ version = 1
   "output_length",
   "sse2_compress_n",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "sha1_armv8_compress_n",
   "sha1_compress_x86",
 ]
@@ -1000,7 +990,7 @@ version = 1
   "update_crl",
   "update_crl",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_CA",
   "X509_CA",
   "X509_CA",
@@ -1014,7 +1004,7 @@ version = 1
   "group_format",
   "public_value",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "DH_PrivateKey",
   "DH_PrivateKey",
   "DH_PublicKey",
@@ -1035,7 +1025,7 @@ version = 1
 ]
 
 ["botan/keypair.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "encryption_consistency_check",
   "encryption_consistency_check",
 ]
@@ -1127,7 +1117,7 @@ version = 1
   "validate",
   "verify_cert_constraints_valid_for_key_type",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_DN",
   "X509_DN",
 ]
@@ -1274,7 +1264,7 @@ version = 1
   "operator",
   "set_pin",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "C_Decrypt",
   "C_Decrypt",
   "C_DecryptDigestUpdate",
@@ -1290,7 +1280,7 @@ version = 1
   "C_EncryptUpdate",
   "C_SignEncryptUpdate",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_Error",
   "PKCS11_ReturnError",
 ]
@@ -1320,7 +1310,7 @@ version = 1
 ]
 
 ["botan/argon2.h"]
-"algorithm.kdf.Argon2" = [
+"algorithm/kdf/Argon2" = [
   "Argon2",
   "argon2",
   "argon2_check_pwhash",
@@ -1344,7 +1334,7 @@ version = 1
 ]
 
 ["botan/xtea.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -1365,7 +1355,7 @@ version = 1
 ]
 
 ["botan/serpent.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "avx2_decrypt_8",
   "avx2_encrypt_8",
   "decrypt_n",
@@ -1389,12 +1379,12 @@ version = 1
   "key_spec",
   "output_length",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
 ["botan/sha3.h"]
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "SHA_3",
 ]
 "library/Botan" = [
@@ -1414,7 +1404,7 @@ version = 1
 ]
 
 ["botan/hkdf.h"]
-"algorithm.kdf.HKDF" = [
+"algorithm/kdf/HKDF" = [
   "HKDF",
   "HKDF_Expand",
   "HKDF_Extract",
@@ -1446,7 +1436,7 @@ version = 1
   "load_data",
   "verify_signature",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_Object",
 ]
 
@@ -1467,7 +1457,7 @@ version = 1
 ]
 
 ["botan/dlies.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "DLIES_Decryptor",
   "DLIES_Encryptor",
   "ciphertext_length",
@@ -1489,7 +1479,7 @@ version = 1
   "name",
   "output_length",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -1501,7 +1491,7 @@ version = 1
   "copy_state",
   "output_length",
 ]
-"algorithm.hash.MD5" = [
+"algorithm/hash/MD5" = [
   "MD5",
 ]
 
@@ -1586,13 +1576,13 @@ version = 1
 ]
 
 ["botan/mceies.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "mceies_decrypt",
   "mceies_encrypt",
 ]
 
 ["botan/ecc_key.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "EC_PrivateKey",
   "EC_PrivateKey",
   "EC_PublicKey",
@@ -1631,13 +1621,13 @@ version = 1
   "find_cert",
   "find_crl_for",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
 ]
 
@@ -1686,7 +1676,7 @@ version = 1
 ]
 
 ["botan/eckcdsa.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ECKCDSA_PublicKey",
 ]
 "library/Botan" = [
@@ -1697,7 +1687,7 @@ version = 1
 ]
 
 ["botan/tls_callbacks.h"]
-"protocol.TLS" = [
+"protocol/TLS" = [
   "tls_alert",
   "tls_alert",
   "tls_decode_group_param",
@@ -1726,7 +1716,7 @@ version = 1
   "tls_verify_cert_chain_ocsp_timeout",
   "tls_verify_message",
 ]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "tls_verify_cert_chain_ocsp_timeout",
 ]
 "algorithm/asymmetric/ECC" = [
@@ -1762,7 +1752,7 @@ version = 1
   "provider",
   "provider",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "SHA_384",
   "SHA_512",
   "SHA_512_256",
@@ -1783,12 +1773,12 @@ version = 1
   "verify",
   "verify",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "config_for_x509",
 ]
 
 ["botan/pkcs8.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS8_Exception",
 ]
 "library/Botan" = [
@@ -1808,7 +1798,7 @@ version = 1
   "load_key",
   "load_key",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "BER_encode_encrypted_pbkdf_iter",
   "BER_encode_encrypted_pbkdf_msec",
   "PEM_encode_encrypted_pbkdf_iter",
@@ -1829,7 +1819,7 @@ version = 1
   "valid_iv_length",
   "write_keystream",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "cipher",
   "cipher1",
   "decrypt",
@@ -1846,7 +1836,7 @@ version = 1
 ]
 
 ["botan/sm2.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "SM2_PrivateKey",
   "SM2_PublicKey",
 ]
@@ -1860,7 +1850,7 @@ version = 1
   "message_parts",
   "sm2_compute_za",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_decryption_op",
   "create_encryption_op",
 ]
@@ -1887,7 +1877,7 @@ version = 1
   "XMSS_Key_Pair",
   "XMSS_Key_Pair",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "private_key",
   "private_key",
   "public_key",
@@ -1907,7 +1897,7 @@ version = 1
 ]
 
 ["botan/desx.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -1923,13 +1913,13 @@ version = 1
   "PKCS11_ECDSA_PublicKey",
   "generate_ecdsa_keypair",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PKCS11_ECDSA_PrivateKey",
   "PKCS11_ECDSA_PrivateKey",
   "PKCS11_ECDSA_PublicKey",
   "private_key_bits",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_ECDSA_PrivateKey",
   "PKCS11_ECDSA_PrivateKey",
   "PKCS11_ECDSA_PublicKey",
@@ -1968,7 +1958,7 @@ version = 1
   "final_result",
   "output_length",
 ]
-"algorithm.hash.Adler32" = [
+"algorithm/hash/Adler32" = [
   "Adler32",
 ]
 
@@ -2009,7 +1999,7 @@ version = 1
   "ECDSA_PublicKey",
   "ECDSA_PublicKey",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ECDSA_PublicKey",
   "ECDSA_PublicKey",
 ]
@@ -2029,7 +2019,7 @@ version = 1
   "copy_state",
   "output_length",
 ]
-"algorithm.hash.RIPEMD" = [
+"algorithm/hash/RIPEMD" = [
   "RIPEMD_160",
 ]
 
@@ -2106,7 +2096,7 @@ version = 1
 ]
 
 ["botan/shake_cipher.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "cipher",
 ]
 "library/Botan" = [
@@ -2129,7 +2119,7 @@ version = 1
 ]
 
 ["botan/pbkdf2.h"]
-"algorithm.kdf.PBKDF2" = [
+"algorithm/kdf/PBKDF2" = [
   "PBKDF2",
   "pbkdf2",
   "pbkdf2",
@@ -2146,12 +2136,12 @@ version = 1
   "to_string",
   "tune",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS5_PBKDF2",
 ]
 
 ["botan/ecgdsa.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ECGDSA_PublicKey",
 ]
 "library/Botan" = [
@@ -2178,7 +2168,7 @@ version = 1
   "RSA_PublicKeyGenerationProperties",
   "generate_rsa_keypair",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PKCS11_RSA_PrivateKey",
   "PKCS11_RSA_PrivateKey",
   "PKCS11_RSA_PrivateKey",
@@ -2203,14 +2193,14 @@ version = 1
   "set_pub_exponent",
   "set_pub_exponent",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_RSA_PrivateKey",
   "PKCS11_RSA_PrivateKey",
   "PKCS11_RSA_PrivateKey",
   "PKCS11_RSA_PublicKey",
   "PKCS11_RSA_PublicKey",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_decryption_op",
   "create_encryption_op",
 ]
@@ -2238,12 +2228,12 @@ version = 1
   "update_associated_data",
   "y0",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
 ["botan/pk_keys.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "Private_Key",
   "Public_Key",
   "private_key_bits",
@@ -2273,11 +2263,11 @@ version = 1
   "public_value",
   "stateful_operation",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "default_x509_signature_format",
   "pkcs8_algorithm_identifier",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_decryption_op",
   "create_encryption_op",
   "create_kem_decryption_op",
@@ -2315,7 +2305,7 @@ version = 1
   "output_length",
   "start_msg",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -2330,7 +2320,7 @@ version = 1
   "process",
   "update_len",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -2347,12 +2337,12 @@ version = 1
   "set_iv",
   "valid_iv_length",
 ]
-"algorithm.symmetric.stream-cipher.Salsa20" = [
+"algorithm/asymmetric/stream-cipher/Salsa20" = [
   "hsalsa20",
 ]
 
 ["botan/cast128.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -2397,13 +2387,13 @@ version = 1
   "warnings",
   "warnings_string",
 ]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "max_ocsp_age",
   "ocsp_all_intermediates",
 ]
 
 ["botan/pubkey.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "PK_Decryptor",
   "PK_Decryptor",
   "PK_Decryptor_EME",
@@ -2478,12 +2468,12 @@ version = 1
   "update",
   "verify",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "config_for_x509",
 ]
 
 ["botan/cast256.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -2511,7 +2501,7 @@ version = 1
 ]
 
 ["botan/stream_mode.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "Stream_Cipher_Mode",
   "key_schedule",
 ]
@@ -2548,7 +2538,7 @@ version = 1
   "valid_keylength",
   "valid_keylength",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -2574,7 +2564,7 @@ version = 1
   "verify",
   "verify",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "EMSA_PKCS1v15_Raw",
   "config_for_x509",
 ]
@@ -2599,7 +2589,7 @@ version = 1
   "providers",
   "set_tweak",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt",
   "decrypt",
   "decrypt",
@@ -2615,7 +2605,7 @@ version = 1
 ]
 
 ["botan/noekeon.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "key_schedule",
   "simd_decrypt_4",
@@ -2638,12 +2628,12 @@ version = 1
   "name",
   "output_length",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
 ["botan/gost_3410.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "GOST_3410_PublicKey",
   "public_key_bits",
 ]
@@ -2655,7 +2645,7 @@ version = 1
   "message_part_size",
   "message_parts",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "default_x509_signature_format",
   "pkcs8_algorithm_identifier",
 ]
@@ -2667,7 +2657,7 @@ version = 1
 ]
 
 ["botan/camellia.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "decrypt_n",
   "decrypt_n",
@@ -2685,7 +2675,7 @@ version = 1
 ]
 
 ["botan/p11_x509.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS11_X509_Certificate",
   "PKCS11_X509_Certificate",
   "X509_CertificateProperties",
@@ -2698,7 +2688,7 @@ version = 1
   "subject",
   "value",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "set_issuer_pubkey_hash",
   "set_subject_pubkey_hash",
 ]
@@ -2723,7 +2713,7 @@ version = 1
   "usable_in_version",
   "valid",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "Ciphersuite",
   "Ciphersuite",
   "all_known_ciphersuites",
@@ -2736,7 +2726,7 @@ version = 1
 ]
 
 ["botan/asn1_obj.h"]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1_Object",
   "ASN1_Object",
   "ASN1_String",
@@ -2827,7 +2817,7 @@ version = 1
   "copy_state",
   "output_length",
 ]
-"algorithm.hash.MD4" = [
+"algorithm/hash/MD4" = [
   "MD4",
 ]
 
@@ -2839,11 +2829,11 @@ version = 1
   "name",
   "output_length",
 ]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "HMAC",
   "HMAC",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -2909,7 +2899,7 @@ version = 1
 ]
 
 ["botan/keccak.h"]
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "Keccak_1600",
 ]
 "library/Botan" = [
@@ -2959,16 +2949,10 @@ version = 1
 ]
 
 ["botan/aes.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "decrypt_n",
   "decrypt_n",
-  "hw_aes_decrypt_n",
-  "hw_aes_decrypt_n",
-  "hw_aes_decrypt_n",
-  "hw_aes_encrypt_n",
-  "hw_aes_encrypt_n",
-  "hw_aes_encrypt_n",
   "key_schedule",
   "key_schedule",
   "vperm_decrypt_n",
@@ -3001,7 +2985,7 @@ version = 1
   "vperm_key_schedule",
   "vperm_key_schedule",
 ]
-"algorithm.symmetric.block-cipher.AES" = [
+"algorithm/symmetric/block-cipher/AES" = [
   "hw_aes_decrypt_n",
   "hw_aes_decrypt_n",
   "hw_aes_decrypt_n",
@@ -3030,7 +3014,7 @@ version = 1
   "tolower_string",
   "x500_name_cmp",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "parse_asn1_oid",
 ]
 
@@ -3197,7 +3181,7 @@ version = 1
   "value",
   "versions",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "Encrypt_then_MAC",
   "Encrypt_then_MAC",
 ]
@@ -3209,13 +3193,13 @@ version = 1
   "kdf",
   "kdf",
 ]
-"protocol.TLS" = [
+"protocol/TLS" = [
   "TLS_12_PRF",
   "TLS_PRF",
 ]
 
 ["botan/misty1.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -3343,7 +3327,7 @@ version = 1
   "not_before",
   "set_padding_scheme",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_Cert_Options",
 ]
 
@@ -3357,7 +3341,7 @@ version = 1
   "seek",
   "set_iv",
 ]
-"algorithm.symmetric.stream-cipher.RC4" = [
+"algorithm/asymmetric/stream-cipher/RC4" = [
   "RC4",
 ]
 
@@ -3489,7 +3473,7 @@ version = 1
   "version",
   "version",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "ciphersuite",
   "ciphersuite",
   "ciphersuites",
@@ -3498,7 +3482,7 @@ version = 1
 ]
 
 ["botan/des.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "decrypt_n",
 ]
@@ -3512,7 +3496,7 @@ version = 1
 ]
 
 ["botan/shacal2.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "avx2_decrypt_8",
   "avx2_encrypt_8",
   "decrypt_n",
@@ -3536,7 +3520,7 @@ version = 1
   "XMSS_WOTS_Parameters",
   "XMSS_WOTS_Parameters",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "XMSS_WOTS_PrivateKey",
   "XMSS_WOTS_PrivateKey",
   "XMSS_WOTS_PrivateKey",
@@ -3579,7 +3563,7 @@ version = 1
 ]
 
 ["botan/lookup.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "get_block_cipher",
   "get_block_cipher_providers",
   "get_stream_cipher",
@@ -3680,7 +3664,7 @@ version = 1
 ]
 
 ["botan/twofish.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -3761,7 +3745,7 @@ version = 1
   "supports_extended_master_secret",
   "version",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "ciphersuite",
   "ciphersuite_code",
   "decrypt",
@@ -3793,7 +3777,7 @@ version = 1
   "serial_number",
   "this_update",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_CRL",
   "X509_CRL",
   "X509_CRL",
@@ -3870,7 +3854,7 @@ version = 1
 "algorithm/asymmetric/ECC" = [
   "ECDH_PublicKey",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ECDH_PublicKey",
 ]
 "library/Botan" = [
@@ -3932,7 +3916,7 @@ version = 1
   "estimated_strength",
   "key_length",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "Ed25519_PrivateKey",
   "Ed25519_PrivateKey",
   "Ed25519_PublicKey",
@@ -3973,7 +3957,7 @@ version = 1
 ]
 
 ["botan/gcm.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 "library/Botan" = [
@@ -4140,7 +4124,7 @@ version = 1
   "minimum_dsa_group_size",
   "minimum_dsa_group_size",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "acceptable_ciphersuite",
   "ciphersuite_list",
   "negotiate_encrypt_then_mac",
@@ -4165,7 +4149,7 @@ version = 1
   "srp_verifier",
   "trusted_certificate_authorities",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "private_key_for",
 ]
 
@@ -4179,7 +4163,7 @@ version = 1
   "update",
   "verify",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "config_for_x509",
 ]
 
@@ -4319,13 +4303,13 @@ version = 1
   "remove_key",
   "revoke_cert",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
 ]
 
@@ -4344,13 +4328,13 @@ version = 1
   "probe_providers_of",
   "to_string",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "cipher_mode",
   "cipher_mode_pad",
 ]
 
 ["botan/pbes2.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "pbes2_decrypt",
   "pbes2_encrypt",
   "pbes2_encrypt_iter",
@@ -4358,8 +4342,7 @@ version = 1
 ]
 
 ["botan/cascade.h"]
-"generic.Crypto" = [
-  "Cascade_Cipher",
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -4369,7 +4352,7 @@ version = 1
   "key_spec",
   "name",
 ]
-"algorithm.symmetric.block-cipher.IntelCascade" = [
+"algorithm/asymmetric/block-cipher/IntelCascade" = [
   "Cascade_Cipher",
 ]
 
@@ -4381,13 +4364,13 @@ version = 1
   "find_all_certs",
   "find_crl_for",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
 ]
 
@@ -4412,7 +4395,7 @@ version = 1
   "update_granularity",
   "valid_nonce_length",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "get_cipher_mode",
 ]
 
@@ -4433,7 +4416,7 @@ version = 1
 ]
 
 ["botan/seed.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
 ]
 "library/Botan" = [
@@ -4443,7 +4426,7 @@ version = 1
 ]
 
 ["botan/cryptobox.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt",
   "decrypt",
   "decrypt_bin",
@@ -4492,15 +4475,15 @@ version = 1
   "find_crl_for",
   "find_crl_for",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
   "find_cert_by_pubkey_sha1",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
   "find_cert_by_pubkey_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
   "find_cert_by_raw_subject_dn_sha256",
 ]
@@ -4551,7 +4534,7 @@ version = 1
   "RSA_PrivateKey",
   "RSA_PublicKey",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "RSA_PrivateKey",
   "RSA_PrivateKey",
   "RSA_PublicKey",
@@ -4579,7 +4562,7 @@ version = 1
   "private_data",
   "public_data",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_decryption_op",
   "create_encryption_op",
   "create_kem_decryption_op",
@@ -4594,7 +4577,7 @@ version = 1
 ]
 
 ["botan/hmac_drbg.h"]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "HMAC_DRBG",
   "HMAC_DRBG",
   "HMAC_DRBG",
@@ -4640,19 +4623,19 @@ version = 1
   "param_name",
   "sbox_pair",
 ]
-"algorithm.symmetric.block-cipher.GOST" = [
+"algorithm/asymmetric/block-cipher/GOST" = [
   "GOST_28147_89",
   "GOST_28147_89",
   "GOST_28147_89",
   "GOST_28147_89_Params",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "key_schedule",
 ]
 
 ["botan/xmss.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "XMSS_PrivateKey",
   "XMSS_PrivateKey",
   "XMSS_PublicKey",
@@ -4719,7 +4702,7 @@ version = 1
 ]
 
 ["botan/cbc.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "CTS_Decryption",
   "CTS_Encryption",
   "cipher",
@@ -4752,7 +4735,7 @@ version = 1
   "copy_state",
   "output_length",
 ]
-"algorithm.hash.Whirlpool" = [
+"algorithm/hash/Whirlpool" = [
   "Whirlpool",
 ]
 
@@ -4801,7 +4784,7 @@ version = 1
   "public_value",
   "public_value",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "Curve25519_PrivateKey",
   "Curve25519_PrivateKey",
   "Curve25519_PublicKey",
@@ -4846,7 +4829,7 @@ version = 1
   "tweak_set",
   "update_tweak",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "XTS_Decryption",
   "XTS_Encryption",
   "cipher",
@@ -4875,7 +4858,7 @@ version = 1
   "DSA_PublicKey",
   "DSA_PublicKey",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "DSA_PrivateKey",
   "DSA_PublicKey",
   "DSA_PublicKey",
@@ -4949,7 +4932,7 @@ version = 1
   "kdf",
   "kdf",
 ]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "SP800_56A_HMAC",
 ]
 
@@ -4980,8 +4963,7 @@ version = 1
   "set_other_key",
   "single_hash_mode",
 ]
-"generic.Crypto" = [
-  "ECIES_Encryptor",
+"generic/Crypto" = [
   "create_cipher",
 ]
 
@@ -5011,11 +4993,11 @@ version = 1
   "output_length",
   "poly_double",
 ]
-"algorithm.mac.MAC" = [
+"algorithm/mac/MAC" = [
   "CMAC",
   "CMAC",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -5047,54 +5029,9 @@ version = 1
   "sodium_mprotect_readwrite",
   "sodium_version_string",
 ]
-"generic.Crypto" = [
-  "crypto_aead_chacha20poly1305_abytes",
-  "crypto_aead_chacha20poly1305_decrypt",
-  "crypto_aead_chacha20poly1305_decrypt_detached",
-  "crypto_aead_chacha20poly1305_encrypt",
-  "crypto_aead_chacha20poly1305_encrypt_detached",
-  "crypto_aead_chacha20poly1305_ietf_abytes",
-  "crypto_aead_chacha20poly1305_ietf_decrypt",
-  "crypto_aead_chacha20poly1305_ietf_decrypt_detached",
-  "crypto_aead_chacha20poly1305_ietf_encrypt",
-  "crypto_aead_chacha20poly1305_ietf_encrypt_detached",
-  "crypto_aead_chacha20poly1305_ietf_keybytes",
-  "crypto_aead_chacha20poly1305_ietf_keygen",
-  "crypto_aead_chacha20poly1305_ietf_messagebytes_max",
-  "crypto_aead_chacha20poly1305_ietf_npubbytes",
-  "crypto_aead_chacha20poly1305_ietf_nsecbytes",
-  "crypto_aead_chacha20poly1305_keybytes",
-  "crypto_aead_chacha20poly1305_keygen",
-  "crypto_aead_chacha20poly1305_messagebytes_max",
-  "crypto_aead_chacha20poly1305_npubbytes",
-  "crypto_aead_chacha20poly1305_nsecbytes",
-  "crypto_aead_xchacha20poly1305_ietf_abytes",
-  "crypto_aead_xchacha20poly1305_ietf_decrypt",
-  "crypto_aead_xchacha20poly1305_ietf_decrypt_detached",
-  "crypto_aead_xchacha20poly1305_ietf_encrypt",
-  "crypto_aead_xchacha20poly1305_ietf_encrypt_detached",
-  "crypto_aead_xchacha20poly1305_ietf_keybytes",
-  "crypto_aead_xchacha20poly1305_ietf_keygen",
-  "crypto_aead_xchacha20poly1305_ietf_messagebytes_max",
-  "crypto_aead_xchacha20poly1305_ietf_npubbytes",
-  "crypto_aead_xchacha20poly1305_ietf_nsecbytes",
+"generic/Crypto" = [
   "crypto_auth",
   "crypto_auth_bytes",
-  "crypto_auth_hmacsha256",
-  "crypto_auth_hmacsha256_bytes",
-  "crypto_auth_hmacsha256_keybytes",
-  "crypto_auth_hmacsha256_keygen",
-  "crypto_auth_hmacsha256_verify",
-  "crypto_auth_hmacsha512",
-  "crypto_auth_hmacsha512256",
-  "crypto_auth_hmacsha512256_bytes",
-  "crypto_auth_hmacsha512256_keybytes",
-  "crypto_auth_hmacsha512256_keygen",
-  "crypto_auth_hmacsha512256_verify",
-  "crypto_auth_hmacsha512_bytes",
-  "crypto_auth_hmacsha512_keybytes",
-  "crypto_auth_hmacsha512_keygen",
-  "crypto_auth_hmacsha512_verify",
   "crypto_auth_keybytes",
   "crypto_auth_keygen",
   "crypto_auth_primitive",
@@ -5104,22 +5041,6 @@ version = 1
   "crypto_box_beforenm",
   "crypto_box_beforenmbytes",
   "crypto_box_boxzerobytes",
-  "crypto_box_curve25519xsalsa20poly1305",
-  "crypto_box_curve25519xsalsa20poly1305_afternm",
-  "crypto_box_curve25519xsalsa20poly1305_beforenm",
-  "crypto_box_curve25519xsalsa20poly1305_beforenmbytes",
-  "crypto_box_curve25519xsalsa20poly1305_boxzerobytes",
-  "crypto_box_curve25519xsalsa20poly1305_keypair",
-  "crypto_box_curve25519xsalsa20poly1305_macbytes",
-  "crypto_box_curve25519xsalsa20poly1305_messagebytes_max",
-  "crypto_box_curve25519xsalsa20poly1305_noncebytes",
-  "crypto_box_curve25519xsalsa20poly1305_open",
-  "crypto_box_curve25519xsalsa20poly1305_open_afternm",
-  "crypto_box_curve25519xsalsa20poly1305_publickeybytes",
-  "crypto_box_curve25519xsalsa20poly1305_secretkeybytes",
-  "crypto_box_curve25519xsalsa20poly1305_seed_keypair",
-  "crypto_box_curve25519xsalsa20poly1305_seedbytes",
-  "crypto_box_curve25519xsalsa20poly1305_zerobytes",
   "crypto_box_detached",
   "crypto_box_detached_afternm",
   "crypto_box_easy",
@@ -5135,41 +5056,22 @@ version = 1
   "crypto_box_open_easy",
   "crypto_box_open_easy_afternm",
   "crypto_box_primitive",
-  "crypto_box_publickeybytes",
   "crypto_box_secretkeybytes",
   "crypto_box_seed_keypair",
   "crypto_box_seedbytes",
   "crypto_box_zerobytes",
-  "crypto_core_hsalsa20",
-  "crypto_core_hsalsa20_constbytes",
-  "crypto_core_hsalsa20_inputbytes",
-  "crypto_core_hsalsa20_keybytes",
-  "crypto_core_hsalsa20_outputbytes",
   "crypto_hash",
   "crypto_hash_bytes",
   "crypto_hash_primitive",
-  "crypto_hash_sha256",
-  "crypto_hash_sha256_bytes",
-  "crypto_hash_sha512",
-  "crypto_hash_sha512_bytes",
   "crypto_onetimeauth",
   "crypto_onetimeauth_bytes",
   "crypto_onetimeauth_keybytes",
   "crypto_onetimeauth_keygen",
-  "crypto_onetimeauth_poly1305",
-  "crypto_onetimeauth_poly1305_bytes",
-  "crypto_onetimeauth_poly1305_keybytes",
-  "crypto_onetimeauth_poly1305_keygen",
-  "crypto_onetimeauth_poly1305_verify",
   "crypto_onetimeauth_primitive",
   "crypto_onetimeauth_verify",
   "crypto_scalarmult",
   "crypto_scalarmult_base",
   "crypto_scalarmult_bytes",
-  "crypto_scalarmult_curve25519",
-  "crypto_scalarmult_curve25519_base",
-  "crypto_scalarmult_curve25519_bytes",
-  "crypto_scalarmult_curve25519_scalarbytes",
   "crypto_scalarmult_primitive",
   "crypto_scalarmult_scalarbytes",
   "crypto_secretbox",
@@ -5185,15 +5087,6 @@ version = 1
   "crypto_secretbox_open_detached",
   "crypto_secretbox_open_easy",
   "crypto_secretbox_primitive",
-  "crypto_secretbox_xsalsa20poly1305",
-  "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
-  "crypto_secretbox_xsalsa20poly1305_keybytes",
-  "crypto_secretbox_xsalsa20poly1305_keygen",
-  "crypto_secretbox_xsalsa20poly1305_macbytes",
-  "crypto_secretbox_xsalsa20poly1305_messagebytes_max",
-  "crypto_secretbox_xsalsa20poly1305_noncebytes",
-  "crypto_secretbox_xsalsa20poly1305_open",
-  "crypto_secretbox_xsalsa20poly1305_zerobytes",
   "crypto_secretbox_zerobytes",
   "crypto_shorthash",
   "crypto_shorthash_bytes",
@@ -5205,70 +5098,25 @@ version = 1
   "crypto_shorthash_siphash24_keybytes",
   "crypto_sign_bytes",
   "crypto_sign_detached",
-  "crypto_sign_ed25519_bytes",
-  "crypto_sign_ed25519_detached",
-  "crypto_sign_ed25519_keypair",
-  "crypto_sign_ed25519_messagebytes_max",
-  "crypto_sign_ed25519_publickeybytes",
-  "crypto_sign_ed25519_secretkeybytes",
-  "crypto_sign_ed25519_seed_keypair",
-  "crypto_sign_ed25519_seedbytes",
-  "crypto_sign_ed25519_verify_detached",
   "crypto_sign_keypair",
   "crypto_sign_messagebytes_max",
   "crypto_sign_primitive",
-  "crypto_sign_publickeybytes",
   "crypto_sign_secretkeybytes",
   "crypto_sign_seed_keypair",
   "crypto_sign_seedbytes",
   "crypto_sign_verify_detached",
   "crypto_stream",
-  "crypto_stream_chacha20",
-  "crypto_stream_chacha20_ietf",
-  "crypto_stream_chacha20_ietf_keybytes",
-  "crypto_stream_chacha20_ietf_keygen",
-  "crypto_stream_chacha20_ietf_messagebytes_max",
-  "crypto_stream_chacha20_ietf_noncebytes",
-  "crypto_stream_chacha20_ietf_xor",
-  "crypto_stream_chacha20_ietf_xor_ic",
-  "crypto_stream_chacha20_keybytes",
-  "crypto_stream_chacha20_keygen",
-  "crypto_stream_chacha20_messagebytes_max",
-  "crypto_stream_chacha20_noncebytes",
-  "crypto_stream_chacha20_xor",
-  "crypto_stream_chacha20_xor_ic",
   "crypto_stream_keybytes",
   "crypto_stream_keygen",
   "crypto_stream_messagebytes_max",
   "crypto_stream_noncebytes",
   "crypto_stream_primitive",
-  "crypto_stream_salsa20",
-  "crypto_stream_salsa20_keybytes",
-  "crypto_stream_salsa20_keygen",
-  "crypto_stream_salsa20_messagebytes_max",
-  "crypto_stream_salsa20_noncebytes",
-  "crypto_stream_salsa20_xor",
-  "crypto_stream_salsa20_xor_ic",
-  "crypto_stream_xchacha20",
-  "crypto_stream_xchacha20_keybytes",
-  "crypto_stream_xchacha20_keygen",
-  "crypto_stream_xchacha20_messagebytes_max",
-  "crypto_stream_xchacha20_noncebytes",
-  "crypto_stream_xchacha20_xor",
-  "crypto_stream_xchacha20_xor_ic",
   "crypto_stream_xor",
-  "crypto_stream_xsalsa20",
-  "crypto_stream_xsalsa20_keybytes",
-  "crypto_stream_xsalsa20_keygen",
-  "crypto_stream_xsalsa20_messagebytes_max",
-  "crypto_stream_xsalsa20_noncebytes",
-  "crypto_stream_xsalsa20_xor",
-  "crypto_stream_xsalsa20_xor_ic",
   "crypto_verify_16",
   "crypto_verify_32",
   "crypto_verify_64",
 ]
-"algorithm.symmetric.stream-cipher.Salsa20" = [
+"algorithm/asymmetric/stream-cipher/Salsa20" = [
   "crypto_box_curve25519xsalsa20poly1305",
   "crypto_box_curve25519xsalsa20poly1305_afternm",
   "crypto_box_curve25519xsalsa20poly1305_beforenm",
@@ -5314,7 +5162,7 @@ version = 1
   "crypto_stream_xsalsa20_xor",
   "crypto_stream_xsalsa20_xor_ic",
 ]
-"algorithm.symmetric.stream-cipher.XSalsa20" = [
+"algorithm/asymmetric/stream-cipher/XSalsa20" = [
   "crypto_box_curve25519xsalsa20poly1305",
   "crypto_box_curve25519xsalsa20poly1305_afternm",
   "crypto_box_curve25519xsalsa20poly1305_beforenm",
@@ -5348,7 +5196,7 @@ version = 1
   "crypto_stream_xsalsa20_xor",
   "crypto_stream_xsalsa20_xor_ic",
 ]
-"algorithm.mac.Poly1305" = [
+"algorithm/mac/Poly1305" = [
   "crypto_aead_chacha20poly1305_abytes",
   "crypto_aead_chacha20poly1305_decrypt",
   "crypto_aead_chacha20poly1305_decrypt_detached",
@@ -5410,7 +5258,7 @@ version = 1
   "crypto_secretbox_xsalsa20poly1305_open",
   "crypto_secretbox_xsalsa20poly1305_zerobytes",
 ]
-"algorithm.symmetric.stream-cipher.ChaCha20" = [
+"algorithm/asymmetric/stream-cipher/ChaCha20" = [
   "crypto_aead_chacha20poly1305_abytes",
   "crypto_aead_chacha20poly1305_decrypt",
   "crypto_aead_chacha20poly1305_decrypt_detached",
@@ -5494,13 +5342,13 @@ version = 1
   "crypto_sign_ed25519_seedbytes",
   "crypto_sign_ed25519_verify_detached",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "crypto_box_curve25519xsalsa20poly1305_publickeybytes",
   "crypto_box_publickeybytes",
   "crypto_sign_ed25519_publickeybytes",
   "crypto_sign_publickeybytes",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "crypto_auth_hmacsha256",
   "crypto_auth_hmacsha256_bytes",
   "crypto_auth_hmacsha256_keybytes",
@@ -5511,7 +5359,7 @@ version = 1
   "crypto_hash_sha512",
   "crypto_hash_sha512_bytes",
 ]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "crypto_auth_hmacsha256",
   "crypto_auth_hmacsha256_bytes",
   "crypto_auth_hmacsha256_keybytes",
@@ -5530,7 +5378,7 @@ version = 1
 ]
 
 ["botan/mceliece.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "McEliece_PrivateKey",
   "McEliece_PrivateKey",
   "McEliece_PublicKey",
@@ -5559,13 +5407,13 @@ version = 1
   "mceliece_work_factor",
   "random_plaintext_element",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "create_kem_decryption_op",
   "create_kem_encryption_op",
 ]
 
 ["botan/x509cert.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "load_subject_public_key",
   "subject_public_key_algo",
   "subject_public_key_bits",
@@ -5573,7 +5421,7 @@ version = 1
   "subject_public_key_bitstring_sha1",
   "subject_public_key_info",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "subject_public_key_bitstring_sha1",
 ]
 "library/Botan" = [
@@ -5622,11 +5470,11 @@ version = 1
   "v2_subject_key_id",
   "v3_extensions",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "raw_issuer_dn_sha256",
   "raw_subject_dn_sha256",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_Certificate",
   "X509_Certificate",
   "X509_Certificate",
@@ -5635,7 +5483,7 @@ version = 1
   "X509_Certificate",
   "x509_version",
 ]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "ocsp_responder",
 ]
 
@@ -5659,7 +5507,7 @@ version = 1
   "provider",
   "provider",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "SHA_224",
   "SHA_256",
 ]
@@ -5705,7 +5553,7 @@ version = 1
 ]
 
 ["botan/sm4.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "sm4_armv8_decrypt",
   "sm4_armv8_encrypt",
@@ -5719,7 +5567,7 @@ version = 1
 ]
 
 ["botan/bcrypt.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "check_bcrypt",
   "generate_bcrypt",
 ]
@@ -5830,8 +5678,6 @@ version = 1
   "botan_privkey_load_dh",
   "botan_privkey_load_sm2",
   "botan_privkey_load_sm2_enc",
-  "botan_privkey_load_x25519",
-  "botan_privkey_x25519_get_privkey",
   "botan_pwdhash",
   "botan_pwdhash_timed",
   "botan_rng_add_entropy",
@@ -5853,7 +5699,7 @@ version = 1
   "botan_version_patch",
   "botan_version_string",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "botan_bcrypt_generate",
   "botan_bcrypt_is_valid",
   "botan_block_cipher_block_size",
@@ -5919,10 +5765,14 @@ version = 1
   "botan_privkey_load_ecdh",
   "botan_privkey_load_ecdsa",
   "botan_privkey_load_ed25519",
+  "botan_privkey_load_x25519",
+  "botan_privkey_x25519_get_privkey",
   "botan_pubkey_ed25519_get_pubkey",
   "botan_pubkey_load_ecdh",
   "botan_pubkey_load_ecdsa",
   "botan_pubkey_load_ed25519",
+  "botan_pubkey_load_x25519",
+  "botan_pubkey_x25519_get_pubkey",
 ]
 "algorithm/asymmetric/DSA" = [
   "botan_privkey_create_dsa",
@@ -5939,7 +5789,7 @@ version = 1
   "botan_privkey_load_elgamal",
   "botan_pubkey_load_elgamal",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "botan_privkey_export_pubkey",
   "botan_pubkey_algo_name",
   "botan_pubkey_check_key",
@@ -5971,7 +5821,7 @@ version = 1
   "botan_x509_cert_get_public_key",
   "botan_x509_cert_get_public_key_bits",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "botan_pkcs_hash_id",
   "botan_privkey_load_rsa_pkcs1",
   "botan_x509_cert_allowed_usage",
@@ -6017,7 +5867,7 @@ version = 1
 ]
 
 ["botan/aria.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "decrypt_n",
   "decrypt_n",
@@ -6054,7 +5904,7 @@ version = 1
   "set_str",
   "set_vec",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "is_encrypted",
   "is_encrypted",
 ]
@@ -6148,7 +5998,7 @@ version = 1
   "write",
   "write",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "Cipher_Mode_Filter",
   "StreamCipher_Filter",
   "StreamCipher_Filter",
@@ -6178,13 +6028,13 @@ version = 1
   "find_cert",
   "find_crl_for",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
 ]
 
@@ -6195,7 +6045,7 @@ version = 1
 ]
 
 ["botan/idea.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "decrypt_n",
   "key_schedule",
 ]
@@ -6221,7 +6071,7 @@ version = 1
 ]
 
 ["botan/pkcs10.h"]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "raw_public_key",
 ]
 "library/Botan" = [
@@ -6238,7 +6088,7 @@ version = 1
   "subject_alt_name",
   "subject_dn",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS10_Request",
   "PKCS10_Request",
   "PKCS10_Request",
@@ -6268,7 +6118,7 @@ version = 1
 ]
 
 ["botan/pk_ops.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "ciphertext_length",
   "decrypt",
   "encrypt",
@@ -6307,7 +6157,7 @@ version = 1
   "group_q",
   "key_length",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "DL_Scheme_PrivateKey",
   "DL_Scheme_PublicKey",
   "DL_Scheme_PublicKey",
@@ -6333,7 +6183,7 @@ version = 1
   "key_spec",
   "output_length",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "key_schedule",
 ]
 
@@ -6483,7 +6333,7 @@ version = 1
   "validate",
   "validate",
 ]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "ocsp_responder",
 ]
 
@@ -6519,7 +6369,7 @@ version = 1
   "utc_radius",
   "validate",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "public_key",
   "public_key",
 ]

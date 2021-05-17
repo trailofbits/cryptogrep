@@ -2,7 +2,7 @@ name = "OpenSSL"
 version = 1
 
 ["openssl/pem.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "PEM_get_EVP_CIPHER_INFO",
 ]
 "library/OpenSSL" = [
@@ -25,13 +25,13 @@ version = 1
   "b2i_PVK_bio",
   "i2b_PVK_bio",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "PEM_ASN1_read",
   "PEM_ASN1_read_bio",
   "PEM_ASN1_write",
   "PEM_ASN1_write_bio",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PEM_X509_INFO_write_bio",
   "PEM_write_PKCS8PrivateKey",
   "PEM_write_PKCS8PrivateKey_nid",
@@ -44,7 +44,7 @@ version = 1
   "i2d_PKCS8PrivateKey_nid_bio",
   "i2d_PKCS8PrivateKey_nid_fp",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PEM_write_PKCS8PrivateKey",
   "PEM_write_PKCS8PrivateKey_nid",
   "PEM_write_bio_PKCS8PrivateKey",
@@ -70,7 +70,7 @@ version = 1
 ]
 
 ["openssl/md2.h"]
-"algorithm.hash.MD2" = [
+"algorithm/hash/MD2" = [
   "MD2",
   "MD2_Final",
   "MD2_Init",
@@ -316,7 +316,7 @@ version = 1
   "BF_options",
   "BF_set_key",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "BF_cbc_encrypt",
   "BF_cfb64_encrypt",
   "BF_decrypt",
@@ -413,7 +413,7 @@ version = 1
   "i2d_CMS_bio",
   "i2d_CMS_bio_stream",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "CMS_EncryptedData_decrypt",
   "CMS_EncryptedData_encrypt",
   "CMS_EncryptedData_set1_key",
@@ -532,7 +532,7 @@ version = 1
   "ENGINE_set_default_DSA",
   "ENGINE_unregister_DSA",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "ENGINE_get_cipher",
   "ENGINE_get_cipher_engine",
   "ENGINE_get_ciphers",
@@ -543,7 +543,7 @@ version = 1
   "ENGINE_setup_bsd_cryptodev",
   "ENGINE_unregister_ciphers",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ENGINE_get_pkey_asn1_meth",
   "ENGINE_get_pkey_asn1_meth_engine",
   "ENGINE_get_pkey_asn1_meth_str",
@@ -555,13 +555,13 @@ version = 1
   "ENGINE_set_pkey_asn1_meths",
   "ENGINE_unregister_pkey_asn1_meths",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "ENGINE_get_load_pubkey_function",
   "ENGINE_load_private_key",
   "ENGINE_load_public_key",
   "ENGINE_set_load_pubkey_function",
 ]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "ENGINE_get_ssl_client_cert_function",
   "ENGINE_set_load_ssl_client_cert_function",
 ]
@@ -578,7 +578,7 @@ version = 1
 ]
 
 ["openssl/x509.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "EVP_PKCS82PKEY",
   "EVP_PKEY2PKCS8",
   "PKCS5_pbe2_set",
@@ -911,7 +911,7 @@ version = 1
   "NETSCAPE_SPKI_sign",
   "NETSCAPE_SPKI_verify",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "NETSCAPE_SPKI_get_pubkey",
   "NETSCAPE_SPKI_set_pubkey",
   "X509_PUBKEY_get",
@@ -1006,7 +1006,7 @@ version = 1
   "i2d_DSA_PUBKEY_bio",
   "i2d_DSA_PUBKEY_fp",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1_digest",
   "ASN1_item_digest",
   "ASN1_item_sign",
@@ -1015,11 +1015,8 @@ version = 1
   "ASN1_sign",
   "ASN1_verify",
 ]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "X509_ocspid_print",
-]
-"generic.Crypto" = [
-  "PKCS5_pbe2_set_scrypt",
 ]
 
 ["openssl/objectserr.h"]
@@ -1094,14 +1091,14 @@ version = 1
 ]
 
 ["openssl/sha.h"]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "SHA1",
   "SHA1_Final",
   "SHA1_Init",
   "SHA1_Transform",
   "SHA1_Update",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "SHA224",
   "SHA224_Final",
   "SHA224_Init",
@@ -1121,7 +1118,7 @@ version = 1
   "SHA512_Transform",
   "SHA512_Update",
 ]
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "SHA384",
   "SHA384_Final",
   "SHA384_Init",
@@ -1129,7 +1126,7 @@ version = 1
 ]
 
 ["openssl/asn1.h"]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1_BIT_STRING_check",
   "ASN1_BIT_STRING_get_bit",
   "ASN1_BIT_STRING_name_print",
@@ -1302,7 +1299,7 @@ version = 1
   "UTF8_getc",
   "UTF8_putc",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "ASN1_TIME_set_string_X509",
 ]
 
@@ -1482,7 +1479,7 @@ version = 1
   "DEPRECATEDIN_1_1_0",
   "DEPRECATEDIN_1_1_0",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "BIO_asn1_get_prefix",
   "BIO_asn1_get_suffix",
   "BIO_asn1_set_prefix",
@@ -1490,7 +1487,7 @@ version = 1
 ]
 
 ["openssl/rc2.h"]
-"algorithm.symmetric.block-cipher.RC2" = [
+"algorithm/asymmetric/block-cipher/RC2" = [
   "RC2_cbc_encrypt",
   "RC2_cfb64_encrypt",
   "RC2_decrypt",
@@ -1498,14 +1495,6 @@ version = 1
   "RC2_encrypt",
   "RC2_ofb64_encrypt",
   "RC2_set_key",
-]
-"generic.Crypto" = [
-  "RC2_cbc_encrypt",
-  "RC2_cfb64_encrypt",
-  "RC2_decrypt",
-  "RC2_ecb_encrypt",
-  "RC2_encrypt",
-  "RC2_ofb64_encrypt",
 ]
 
 ["openssl/dh.h"]
@@ -1586,7 +1575,7 @@ version = 1
   "DH_compute_key_padded",
   "DH_generate_key",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "DH_get0_priv_key",
 ]
 
@@ -1640,7 +1629,7 @@ version = 1
   "v2i_GENERAL_NAMES",
   "v2i_GENERAL_NAME_ex",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "i2s_ASN1_ENUMERATED",
   "i2s_ASN1_ENUMERATED_TABLE",
   "i2s_ASN1_IA5STRING",
@@ -1650,7 +1639,7 @@ version = 1
   "s2i_ASN1_INTEGER",
   "s2i_ASN1_OCTET_STRING",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509V3_EXT_CRL_add_nconf",
   "X509V3_EXT_REQ_add_nconf",
   "X509V3_EXT_add",
@@ -1793,7 +1782,7 @@ version = 1
 ]
 
 ["openssl/md5.h"]
-"algorithm.hash.MD5" = [
+"algorithm/hash/MD5" = [
   "MD5",
   "MD5_Final",
   "MD5_Init",
@@ -1807,7 +1796,7 @@ version = 1
 ]
 
 ["openssl/x509_vfy.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "X509_LOOKUP_by_alias",
   "X509_LOOKUP_by_fingerprint",
   "X509_LOOKUP_by_issuer_serial",
@@ -2010,7 +1999,7 @@ version = 1
 ]
 
 ["openssl/sslerr.h"]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "ERR_load_SSL_strings",
 ]
 
@@ -2018,7 +2007,7 @@ version = 1
 "library/OpenSSL" = [
   "RC5_32_set_key",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "RC5_32_cbc_encrypt",
   "RC5_32_cfb64_encrypt",
   "RC5_32_decrypt",
@@ -2080,7 +2069,7 @@ version = 1
   "OPENSSL_uni2utf8",
   "OPENSSL_utf82uni",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS12_PBE_add",
   "PKCS12_PBE_keyivgen",
   "PKCS12_SAFEBAG_create0_p8inf",
@@ -2135,18 +2124,9 @@ version = 1
   "i2d_PKCS12_bio",
   "i2d_PKCS12_fp",
 ]
-"generic.Crypto" = [
-  "PKCS12_SAFEBAG_create_pkcs8_encrypt",
-  "PKCS12_decrypt_skey",
-  "PKCS12_item_decrypt_d2i",
-  "PKCS12_item_i2d_encrypt",
-  "PKCS12_pbe_crypt",
-  "PKCS8_decrypt",
-  "PKCS8_encrypt",
-]
 
 ["openssl/crypto.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "CRYPTO_THREAD_cleanup_local",
   "CRYPTO_THREAD_compare_id",
   "CRYPTO_THREAD_get_current_id",
@@ -2241,7 +2221,7 @@ version = 1
 ]
 
 ["openssl/pkcs7.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "BIO_new_PKCS7",
   "PEM_write_bio_PKCS7_stream",
   "PKCS7_ISSUER_AND_SERIAL_digest",
@@ -2289,10 +2269,6 @@ version = 1
   "i2d_PKCS7_bio",
   "i2d_PKCS7_bio_stream",
   "i2d_PKCS7_fp",
-]
-"generic.Crypto" = [
-  "PKCS7_decrypt",
-  "PKCS7_set_cipher",
 ]
 
 ["openssl/ct.h"]
@@ -2350,7 +2326,7 @@ version = 1
   "i2o_SCT_LIST",
   "o2i_SCT",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "CTLOG_get0_public_key",
 ]
 
@@ -2385,7 +2361,7 @@ version = 1
 ]
 
 ["openssl/ssl.h"]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "BIO_f_ssl",
   "BIO_new_buffer_ssl_connect",
   "BIO_new_ssl",
@@ -2850,37 +2826,8 @@ version = 1
   "SSLv3_method",
   "SSLv3_server_method",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "OPENSSL_cipher_name",
-  "SSL_CIPHER_description",
-  "SSL_CIPHER_find",
-  "SSL_CIPHER_get_auth_nid",
-  "SSL_CIPHER_get_bits",
-  "SSL_CIPHER_get_cipher_nid",
-  "SSL_CIPHER_get_digest_nid",
-  "SSL_CIPHER_get_handshake_digest",
-  "SSL_CIPHER_get_id",
-  "SSL_CIPHER_get_kx_nid",
-  "SSL_CIPHER_get_name",
-  "SSL_CIPHER_get_protocol_id",
-  "SSL_CIPHER_get_version",
-  "SSL_CIPHER_is_aead",
-  "SSL_CIPHER_standard_name",
-  "SSL_CTX_get_ciphers",
-  "SSL_CTX_set_cipher_list",
-  "SSL_CTX_set_ciphersuites",
-  "SSL_SESSION_get0_cipher",
-  "SSL_SESSION_set_cipher",
-  "SSL_bytes_to_cipher_list",
-  "SSL_client_hello_get0_ciphers",
-  "SSL_get_cipher_list",
-  "SSL_get_ciphers",
-  "SSL_get_client_ciphers",
-  "SSL_get_current_cipher",
-  "SSL_get_pending_cipher",
-  "SSL_get_shared_ciphers",
-  "SSL_set_cipher_list",
-  "SSL_set_ciphersuites",
 ]
 "algorithm/asymmetric/RSA" = [
   "SSL_CTX_use_RSAPrivateKey",
@@ -2890,7 +2837,7 @@ version = 1
   "SSL_use_RSAPrivateKey_ASN1",
   "SSL_use_RSAPrivateKey_file",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "SSL_CTX_check_private_key",
   "SSL_CTX_get0_privatekey",
   "SSL_CTX_use_PrivateKey",
@@ -2908,7 +2855,7 @@ version = 1
   "SSL_use_RSAPrivateKey_ASN1",
   "SSL_use_RSAPrivateKey_file",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "SSL_CTX_use_PrivateKey_ASN1",
   "SSL_CTX_use_RSAPrivateKey_ASN1",
   "SSL_CTX_use_certificate_ASN1",
@@ -2916,7 +2863,7 @@ version = 1
   "SSL_use_RSAPrivateKey_ASN1",
   "SSL_use_certificate_ASN1",
 ]
-"protocol.TLS" = [
+"protocol/TLS" = [
   "DTLSv1_2_client_method",
   "DTLSv1_2_method",
   "DTLSv1_2_server_method",
@@ -2937,7 +2884,7 @@ version = 1
   "TLSv1_method",
   "TLSv1_server_method",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "SSL_get_ex_data_X509_STORE_CTX_idx",
 ]
 
@@ -2976,17 +2923,6 @@ version = 1
   "Camellia_encrypt",
   "Camellia_ofb128_encrypt",
   "Camellia_set_key",
-]
-"generic.Crypto" = [
-  "Camellia_cbc_encrypt",
-  "Camellia_cfb128_encrypt",
-  "Camellia_cfb1_encrypt",
-  "Camellia_cfb8_encrypt",
-  "Camellia_ctr128_encrypt",
-  "Camellia_decrypt",
-  "Camellia_ecb_encrypt",
-  "Camellia_encrypt",
-  "Camellia_ofb128_encrypt",
 ]
 
 ["openssl/dherr.h"]
@@ -3234,7 +3170,7 @@ version = 1
   "EVP_sm4_ecb",
   "EVP_sm4_ofb",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "BIO_f_cipher",
   "BIO_set_cipher",
   "EVP_CIPHER_CTX_block_size",
@@ -3264,12 +3200,10 @@ version = 1
   "EVP_CIPHER_CTX_set_num",
   "EVP_CIPHER_CTX_set_padding",
   "EVP_CIPHER_CTX_test_flags",
-  "EVP_CIPHER_asn1_to_param",
   "EVP_CIPHER_block_size",
   "EVP_CIPHER_do_all",
   "EVP_CIPHER_do_all_sorted",
   "EVP_CIPHER_flags",
-  "EVP_CIPHER_get_asn1_iv",
   "EVP_CIPHER_impl_ctx_size",
   "EVP_CIPHER_iv_length",
   "EVP_CIPHER_key_length",
@@ -3278,22 +3212,16 @@ version = 1
   "EVP_CIPHER_meth_get_cleanup",
   "EVP_CIPHER_meth_get_ctrl",
   "EVP_CIPHER_meth_get_do_cipher",
-  "EVP_CIPHER_meth_get_get_asn1_params",
   "EVP_CIPHER_meth_get_init",
-  "EVP_CIPHER_meth_get_set_asn1_params",
   "EVP_CIPHER_meth_new",
   "EVP_CIPHER_meth_set_cleanup",
   "EVP_CIPHER_meth_set_ctrl",
   "EVP_CIPHER_meth_set_do_cipher",
   "EVP_CIPHER_meth_set_flags",
-  "EVP_CIPHER_meth_set_get_asn1_params",
   "EVP_CIPHER_meth_set_impl_ctx_size",
   "EVP_CIPHER_meth_set_init",
   "EVP_CIPHER_meth_set_iv_length",
-  "EVP_CIPHER_meth_set_set_asn1_params",
   "EVP_CIPHER_nid",
-  "EVP_CIPHER_param_to_asn1",
-  "EVP_CIPHER_set_asn1_iv",
   "EVP_CIPHER_type",
   "EVP_Cipher",
   "EVP_CipherFinal",
@@ -3325,9 +3253,8 @@ version = 1
   "EVP_PKEY_meth_set_encrypt",
   "EVP_add_cipher",
   "EVP_get_cipherbyname",
-  "PKCS5_v2_scrypt_keyivgen",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "EVP_CIPHER_asn1_to_param",
   "EVP_CIPHER_get_asn1_iv",
   "EVP_CIPHER_meth_get_get_asn1_params",
@@ -3362,29 +3289,29 @@ version = 1
   "EVP_PKEY_asn1_set_siginf",
   "EVP_PKEY_get0_asn1",
 ]
-"algorithm.hash.MD2" = [
+"algorithm/hash/MD2" = [
   "EVP_md2",
 ]
-"algorithm.hash.MD4" = [
+"algorithm/hash/MD4" = [
   "EVP_md4",
 ]
-"algorithm.hash.MD5" = [
+"algorithm/hash/MD5" = [
   "EVP_md5",
   "EVP_md5_sha1",
   "EVP_rc4_hmac_md5",
 ]
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "EVP_aes_128_cbc_hmac_sha1",
   "EVP_aes_256_cbc_hmac_sha1",
   "EVP_md5_sha1",
   "EVP_sha1",
   "PKCS5_PBKDF2_HMAC_SHA1",
 ]
-"algorithm.hash.BLAKE" = [
+"algorithm/hash/BLAKE" = [
   "EVP_blake2b512",
   "EVP_blake2s256",
 ]
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "EVP_aes_128_cbc_hmac_sha256",
   "EVP_aes_256_cbc_hmac_sha256",
   "EVP_sha224",
@@ -3394,20 +3321,20 @@ version = 1
   "EVP_sha512_224",
   "EVP_sha512_256",
 ]
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "EVP_sha384",
   "EVP_sha3_224",
   "EVP_sha3_256",
   "EVP_sha3_384",
   "EVP_sha3_512",
 ]
-"algorithm.hash.RIPEMD" = [
+"algorithm/hash/RIPEMD" = [
   "EVP_ripemd160",
 ]
-"algorithm.hash.Whirlpool" = [
+"algorithm/hash/Whirlpool" = [
   "EVP_whirlpool",
 ]
-"algorithm.symmetric.block-cipher.DES" = [
+"algorithm/symmetric/block-cipher/DES" = [
   "EVP_des_cbc",
   "EVP_des_cfb1",
   "EVP_des_cfb64",
@@ -3428,7 +3355,7 @@ version = 1
   "EVP_des_ede_ofb",
   "EVP_des_ofb",
 ]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "EVP_PKEY_get0_hmac",
   "EVP_aes_128_cbc_hmac_sha1",
   "EVP_aes_128_cbc_hmac_sha256",
@@ -3438,7 +3365,7 @@ version = 1
   "PKCS5_PBKDF2_HMAC",
   "PKCS5_PBKDF2_HMAC_SHA1",
 ]
-"algorithm.symmetric.block-cipher.AES" = [
+"algorithm/symmetric/block-cipher/AES" = [
   "EVP_aes_128_cbc",
   "EVP_aes_128_cbc_hmac_sha1",
   "EVP_aes_128_cbc_hmac_sha256",
@@ -3482,7 +3409,7 @@ version = 1
   "EVP_aes_256_wrap_pad",
   "EVP_aes_256_xts",
 ]
-"algorithm.symmetric.block-cipher.ARIA" = [
+"algorithm/symmetric/block-cipher/ARIA" = [
   "EVP_aria_128_cbc",
   "EVP_aria_128_ccm",
   "EVP_aria_128_cfb1",
@@ -3534,11 +3461,11 @@ version = 1
   "EVP_camellia_256_ecb",
   "EVP_camellia_256_ofb",
 ]
-"algorithm.symmetric.stream-cipher.ChaCha20" = [
+"algorithm/asymmetric/stream-cipher/ChaCha20" = [
   "EVP_chacha20",
   "EVP_chacha20_poly1305",
 ]
-"algorithm.mac.Poly1305" = [
+"algorithm/mac/Poly1305" = [
   "EVP_PKEY_get0_poly1305",
   "EVP_chacha20_poly1305",
 ]
@@ -3552,7 +3479,7 @@ version = 1
   "EVP_PKEY_get1_DSA",
   "EVP_PKEY_set1_DSA",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "EVP_PKEY_asn1_set_get_priv_key",
   "EVP_PKEY_asn1_set_set_priv_key",
   "EVP_PKEY_get_raw_private_key",
@@ -3565,11 +3492,11 @@ version = 1
   "i2d_PrivateKey",
   "i2d_PublicKey",
 ]
-"protocol.TLS" = [
+"protocol/TLS" = [
   "EVP_PKEY_get1_tls_encodedpoint",
   "EVP_PKEY_set1_tls_encodedpoint",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS5_PBE_add",
   "PKCS5_PBE_keyivgen",
   "PKCS5_PBKDF2_HMAC",
@@ -3579,7 +3506,7 @@ version = 1
 ]
 
 ["openssl/md4.h"]
-"algorithm.hash.MD4" = [
+"algorithm/hash/MD4" = [
   "MD4",
   "MD4_Final",
   "MD4_Init",
@@ -3588,7 +3515,7 @@ version = 1
 ]
 
 ["openssl/hmac.h"]
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "HMAC",
   "HMAC_CTX_copy",
   "HMAC_CTX_free",
@@ -3607,7 +3534,7 @@ version = 1
 ]
 
 ["openssl/aes.h"]
-"algorithm.symmetric.block-cipher.AES" = [
+"algorithm/symmetric/block-cipher/AES" = [
   "AES_bi_ige_encrypt",
   "AES_cbc_encrypt",
   "AES_cfb128_encrypt",
@@ -3623,20 +3550,6 @@ version = 1
   "AES_set_encrypt_key",
   "AES_unwrap_key",
   "AES_wrap_key",
-]
-"generic.Crypto" = [
-  "AES_bi_ige_encrypt",
-  "AES_cbc_encrypt",
-  "AES_cfb128_encrypt",
-  "AES_cfb1_encrypt",
-  "AES_cfb8_encrypt",
-  "AES_decrypt",
-  "AES_ecb_encrypt",
-  "AES_encrypt",
-  "AES_ige_encrypt",
-  "AES_ofb128_encrypt",
-  "AES_set_decrypt_key",
-  "AES_set_encrypt_key",
 ]
 
 ["openssl/engineerr.h"]
@@ -3659,7 +3572,7 @@ version = 1
 ]
 
 ["openssl/pkcs12err.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "ERR_load_PKCS12_strings",
 ]
 
@@ -3667,7 +3580,7 @@ version = 1
 "library/OpenSSL" = [
   "CAST_set_key",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "CAST_cbc_encrypt",
   "CAST_cfb64_encrypt",
   "CAST_decrypt",
@@ -3681,7 +3594,7 @@ version = 1
   "RC4_options",
   "RC4_set_key",
 ]
-"algorithm.symmetric.stream-cipher.RC4" = [
+"algorithm/asymmetric/stream-cipher/RC4" = [
   "RC4",
 ]
 
@@ -3717,7 +3630,7 @@ version = 1
 "library/OpenSSL" = [
   "OPENSSL_DECLARE_GLOBAL",
 ]
-"algorithm.symmetric.block-cipher.DES" = [
+"algorithm/symmetric/block-cipher/DES" = [
   "DES_cbc_cksum",
   "DES_cbc_encrypt",
   "DES_cfb64_encrypt",
@@ -3752,31 +3665,9 @@ version = 1
   "DES_string_to_key",
   "DES_xcbc_encrypt",
 ]
-"generic.Crypto" = [
-  "DES_cbc_encrypt",
-  "DES_cfb64_encrypt",
-  "DES_cfb_encrypt",
-  "DES_crypt",
-  "DES_decrypt3",
-  "DES_ecb3_encrypt",
-  "DES_ecb_encrypt",
-  "DES_ede3_cbc_encrypt",
-  "DES_ede3_cfb64_encrypt",
-  "DES_ede3_cfb_encrypt",
-  "DES_ede3_ofb64_encrypt",
-  "DES_encrypt1",
-  "DES_encrypt2",
-  "DES_encrypt3",
-  "DES_fcrypt",
-  "DES_ncbc_encrypt",
-  "DES_ofb64_encrypt",
-  "DES_ofb_encrypt",
-  "DES_pcbc_encrypt",
-  "DES_xcbc_encrypt",
-]
 
 ["openssl/ocsp.h"]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "OCSP_BASICRESP_add1_ext_i2d",
   "OCSP_BASICRESP_add_ext",
   "OCSP_BASICRESP_delete_ext",
@@ -3878,7 +3769,7 @@ version = 1
   "OCSP_single_get0_status",
   "OCSP_url_svcloc_new",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "DECLARE_ASN1_FUNCTIONS",
 ]
 
@@ -4038,12 +3929,12 @@ version = 1
   "i2d_ECPKParameters",
   "i2d_ECParameters",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "EC_GROUP_get_asn1_flag",
   "EC_GROUP_set_asn1_flag",
   "EC_KEY_set_asn1_flag",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "EC_KEY_get0_private_key",
   "EC_KEY_get0_public_key",
   "EC_KEY_set_private_key",
@@ -4307,19 +4198,19 @@ version = 1
   "i2d_TS_TST_INFO_bio",
   "i2d_TS_TST_INFO_fp",
 ]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS7_to_TS_TST_INFO",
   "TS_X509_ALGOR_print_bio",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "TS_ASN1_INTEGER_print_bio",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "TS_CONF_set_crypto_device",
 ]
 
 ["openssl/cryptoerr.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "ERR_load_CRYPTO_strings",
 ]
 
@@ -4337,21 +4228,19 @@ version = 1
 "library/OpenSSL" = [
   "SEED_set_key",
 ]
-"algorithm.symmetric.block-cipher.SEED" = [
+"algorithm/asymmetric/block-cipher/SEED" = [
   "SEED_decrypt",
   "SEED_encrypt",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "SEED_cbc_encrypt",
   "SEED_cfb128_encrypt",
-  "SEED_decrypt",
   "SEED_ecb_encrypt",
-  "SEED_encrypt",
   "SEED_ofb128_encrypt",
 ]
 
 ["openssl/modes.h"]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "CRYPTO_128_unwrap",
   "CRYPTO_128_unwrap_pad",
   "CRYPTO_128_wrap",
@@ -4528,13 +4417,7 @@ version = 1
 "library/OpenSSL" = [
   "DEPRECATEDIN_0_9_8",
 ]
-"generic.Crypto" = [
-  "RSA_private_decrypt",
-  "RSA_private_encrypt",
-  "RSA_public_decrypt",
-  "RSA_public_encrypt",
-]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "PKCS1_MGF1",
   "RSA_PKCS1_OpenSSL",
   "RSA_padding_add_PKCS1_OAEP",
@@ -4550,17 +4433,17 @@ version = 1
   "RSA_verify_PKCS1_PSS",
   "RSA_verify_PKCS1_PSS_mgf1",
 ]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "RSA_sign_ASN1_OCTET_STRING",
   "RSA_verify_ASN1_OCTET_STRING",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "RSAPrivateKey_dup",
   "RSAPublicKey_dup",
 ]
 
 ["openssl/ripemd.h"]
-"algorithm.hash.RIPEMD" = [
+"algorithm/hash/RIPEMD" = [
   "RIPEMD160",
   "RIPEMD160_Final",
   "RIPEMD160_Init",
@@ -4569,7 +4452,7 @@ version = 1
 ]
 
 ["openssl/whrlpool.h"]
-"algorithm.hash.Whirlpool" = [
+"algorithm/hash/Whirlpool" = [
   "WHIRLPOOL",
   "WHIRLPOOL_BitUpdate",
   "WHIRLPOOL_Final",
@@ -4578,7 +4461,7 @@ version = 1
 ]
 
 ["openssl/tls1.h"]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "SSL_CTX_set_tlsext_max_fragment_length",
   "SSL_export_keying_material",
   "SSL_export_keying_material_early",
@@ -4607,22 +4490,22 @@ version = 1
   "MDC2_Init",
   "MDC2_Update",
 ]
-"algorithm.hash.MDC2" = [
+"algorithm/hash/MDC2" = [
   "MDC2",
 ]
 
 ["openssl/ocsperr.h"]
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "ERR_load_OCSP_strings",
 ]
 
 ["openssl/x509err.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "ERR_load_X509_strings",
 ]
 
 ["openssl/pkcs7err.h"]
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "ERR_load_PKCS7_strings",
 ]
 
@@ -4709,7 +4592,7 @@ version = 1
   "d2i_DSA_SIG",
   "i2d_DSA_SIG",
 ]
-"protocol.PKI" = [
+"protocol/PKI" = [
   "DSA_get0_priv_key",
   "d2i_DSAPrivateKey",
   "d2i_DSAPublicKey",
@@ -4723,13 +4606,13 @@ version = 1
 ]
 
 ["openssl/srtp.h"]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "SSL_CTX_set_tlsext_use_srtp",
   "SSL_set_tlsext_use_srtp",
 ]
 
 ["openssl/asn1t.h"]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1_item_ex_d2i",
   "ASN1_item_ex_free",
   "ASN1_item_ex_i2d",
@@ -4752,7 +4635,7 @@ version = 1
 ]
 
 ["openssl/cmac.h"]
-"algorithm.mac.MAC" = [
+"algorithm/mac/MAC" = [
   "CMAC_CTX_cleanup",
   "CMAC_CTX_copy",
   "CMAC_CTX_free",
@@ -4763,9 +4646,6 @@ version = 1
   "CMAC_Update",
   "CMAC_resume",
 ]
-"generic.Crypto" = [
-  "CMAC_CTX_get0_cipher_ctx",
-]
 
 ["openssl/ebcdic.h"]
 "library/OpenSSL" = [
@@ -4774,7 +4654,7 @@ version = 1
 ]
 
 ["openssl/store.h"]
-"protocol.SSL" = [
+"protocol/SSL" = [
   "OSSL_STORE_INFO_free",
   "OSSL_STORE_INFO_get0_CERT",
   "OSSL_STORE_INFO_get0_CRL",
@@ -4838,16 +4718,15 @@ version = 1
 "library/OpenSSL" = [
   "IDEA_options",
 ]
-"generic.Crypto" = [
+"generic/Crypto" = [
   "IDEA_cbc_encrypt",
   "IDEA_cfb64_encrypt",
   "IDEA_ecb_encrypt",
-  "IDEA_encrypt",
   "IDEA_ofb64_encrypt",
   "IDEA_set_decrypt_key",
   "IDEA_set_encrypt_key",
 ]
-"algorithm.symmetric.block-cipher.IDEA" = [
+"algorithm/asymmetric/block-cipher/IDEA" = [
   "IDEA_encrypt",
 ]
 
@@ -4871,12 +4750,12 @@ version = 1
   "OPENSSL_LH_stats",
   "OPENSSL_LH_stats_bio",
 ]
-"algorithm.hash.Hash" = [
+"algorithm/hash/Hash" = [
   "OPENSSL_LH_strhash",
 ]
 
 ["openssl/asn1err.h"]
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ERR_load_ASN1_strings",
 ]
 

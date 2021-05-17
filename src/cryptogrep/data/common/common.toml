@@ -89,6 +89,7 @@ version = 1
   "edwards25519",
   "curve25519",
   "ed25519",
+  "x25519",
   "\\bEC2NP",
   "_EC2NP_",
   "_EC2NP\\b",
@@ -153,7 +154,7 @@ version = 1
   "libpgp",
 ]
 
-"algorithm.symmetric.block-cipher.AES" = [
+"algorithm/symmetric/block-cipher/AES" = [
   "Advanced Encryption Standard",
   "\\bAES_",
   "_AES\\b",
@@ -167,7 +168,7 @@ version = 1
   "99, 124, 119, 123, 242, 107, 111, 197",
 ]
 
-"algorithm.symmetric.block-cipher.ARIA" = [
+"algorithm/symmetric/block-cipher/ARIA" = [
   "ARIA",
 ]
 
@@ -178,7 +179,7 @@ version = 1
   "\\bbear lion",
 ]
 
-"algorithm.symmetric.block-cipher.Blowfish" = [
+"algorithm/symmetric/block-cipher/Blowfish" = [
   "blowfish",
   "0xD1310BA6",
   "0x8979FB1B",
@@ -189,14 +190,14 @@ version = 1
   "0xA09E667F",
 ]
 
-"algorithm.symmetric.block-cipher.CSCipher" = [
+"algorithm/symmetric/block-cipher/CSCipher" = [
   "\\bCS_Cipher",
   "\\bCS Cipher",
   "\\bCS-Cipher",
   "\\bCSCipher",
 ]
 
-"algorithm.symmetric.block-cipher.CAST5" = [
+"algorithm/symmetric/block-cipher/CAST5" = [
   "\\bCAST5",
   "\\bCAST128",
   "\\bCAST-128",
@@ -205,7 +206,7 @@ version = 1
   "0x7EC90C04",
 ]
 
-"algorithm.symmetric.block-cipher.CAST6" = [
+"algorithm/symmetric/block-cipher/CAST6" = [
   "\\bCAST6",
   "\\bCAST256",
   "\\bCAST-256",
@@ -213,7 +214,7 @@ version = 1
   "0x0F1946B8",
 ]
 
-"algorithm.symmetric.block-cipher.DES" = [
+"algorithm/symmetric/block-cipher/DES" = [
   "Data Encryption Standard",
   "DES algorithm",
   "\\bDES_key",
@@ -235,18 +236,18 @@ version = 1
   "\\bRawDES",
 ]
 
-"algorithm.symmetric.block-cipher.DFC" = [
+"algorithm/symmetric/block-cipher/DFC" = [
   "\\bDFCv2",
 ]
 
-"algorithm.symmetric.block-cipher.Feistel" = [
+"algorithm/symmetric/block-cipher/Feistel" = [
   "\\bfeistel",
   "Luby Rackoff",
   "LubyRackoff",
   "Luby-Rackoff",
 ]
 
-"algorithm.symmetric.block-cipher.GOST" = [
+"algorithm/asymmetric/block-cipher/GOST" = [
   "\\bGOST 28147",
   "\\bGOST_28147",
   "\\bGOST-28147",
@@ -255,7 +256,7 @@ version = 1
   "1.2.643.2.2.31.",
 ]
 
-"algorithm.symmetric.block-cipher.IDEA" = [
+"algorithm/asymmetric/block-cipher/IDEA" = [
   "\\bideainit",
   "\\bidea_encrypt",
   "\\bidea_decrypt",
@@ -263,25 +264,25 @@ version = 1
   "\\bideaDecrypt",
 ]
 
-"algorithm.symmetric.block-cipher.IntelCascade" = [
+"algorithm/asymmetric/block-cipher/IntelCascade" = [
   "cascade_cipher",
 ]
 
-"algorithm.symmetric.block-cipher.KASUMI" = [
+"algorithm/asymmetric/block-cipher/KASUMI" = [
   "KASUMI",
 ]
 
-"algorithm.symmetric.block-cipher.MISTY1" = [
+"algorithm/asymmetric/block-cipher/MISTY1" = [
   "\\bMISTY1",
   "0x1B, 0x32, 0x33, 0x5A",
 ]
 
-#algorithm.symmetric.block-cipher.NOEKEON
+#algorithm/asymmetric.block-cipher.NOEKEON
 NOEKEON = [
   "\\bnoekeon",
 ]
 
-"algorithm.symmetric.block-cipher.RC2" = [
+"algorithm/asymmetric/block-cipher/RC2" = [
   "\\bRC2_128",
   "RC2_encrypt",
   "RC2_decrypt",
@@ -300,7 +301,7 @@ NOEKEON = [
   "\\bRC2\\b",
 ]
 
-"algorithm.symmetric.block-cipher.RC5" = [
+"algorithm/asymmetric/block-cipher/RC5" = [
   "0xb7e15163",
   "RC5_encrypt",
   "RC5_decrypt",
@@ -317,7 +318,7 @@ NOEKEON = [
   "RC5 algorithm",
 ]
 
-"algorithm.symmetric.block-cipher.RC6" = [
+"algorithm/asymmetric/block-cipher/RC6" = [
   "RC6_encrypt",
   "RC6_decrypt",
   "\\brc6_cbc",
@@ -332,7 +333,7 @@ NOEKEON = [
   "RC6 algorithm",
 ]
 
-"algorithm.symmetric.block-cipher.SEED" = [
+"algorithm/asymmetric/block-cipher/SEED" = [
   "0x16c6d2d4",
   "0x3c6ef373",
   "\\bseed_encrypt",
@@ -340,12 +341,12 @@ NOEKEON = [
   "\\bseed_setkey",
 ]
 
-"algorithm.symmetric.stream-cipher.Salsa20" = [
+"algorithm/asymmetric/stream-cipher/Salsa20" = [
   "Salsa20",
   "Salsa-20",
   "Salsa_20",
 ]
-"algorithm.symmetric.block-cipher.SAFER" = [
+"algorithm/asymmetric/block-cipher/SAFER" = [
   "\\bSAFERSK\\b",
   "\\bSAFERSK_",
   "\\bSAFER_SK\\b",
@@ -355,39 +356,39 @@ NOEKEON = [
   "\\bSAFER_K\\b",
 ]
 
-"algorithm.symmetric.block-cipher.SHACAL" = [
+"algorithm/asymmetric/block-cipher/SHACAL" = [
   "\\bSHACAL",
 ]
 
-"algorithm.symmetric.block-cipher.Serpent" = [
+"algorithm/asymmetric/block-cipher/Serpent" = [
   "\\bSerpent\\b",
   "\\bserpent_",
   "_serpent",
 ]
 
-"algorithm.symmetric.block-cipher.Twofish" = [
+"algorithm/asymmetric/block-cipher/Twofish" = [
   "twofish",
   "TwoFish",
   "0xA9, 0x67, 0xB3, 0xE8",
   "0xBCBC3275",
 ]
 
-"algorithm.symmetric.block-cipher.Threefish" = [
+"algorithm/asymmetric/block-cipher/Threefish" = [
   "threefish",
   "ThreeFish",
 ]
 
-"algorithm.symmetric.block-cipher.XTEA" = [
+"algorithm/asymmetric/block-cipher/XTEA" = [
   "XTEA",
 ]
 
-"algorithm.symmetric.stream-cipher.ChaCha20" = [
+"algorithm/asymmetric/stream-cipher/ChaCha20" = [
   "ChaCha20",
   "ChaCha-20",
   "ChaCha_20",
 ]
 
-"algorithm.symmetric.stream-cipher.RC4" = [
+"algorithm/asymmetric/stream-cipher/RC4" = [
   "\\barc4",
   "arc4\\b",
   "_arc4",
@@ -420,31 +421,31 @@ NOEKEON = [
   "\\bRC4\\b",
 ]
 
-"algorithm.stream-cipher.SOSEMANUK" = [
+"algorithm/stream-cipher/SOSEMANUK" = [
   "\\bSosemanuk",
 ]
 
-"algorithm.symmetric.stream-cipher.XSalsa20" = [
+"algorithm/asymmetric/stream-cipher/XSalsa20" = [
   "XSalsa20",
 ]
 
-"algorithm.substitution-cipher.ROT13" = [
+"algorithm/substitution-cipher/ROT13" = [
   "\\bROT13\\b",
   "\\bROT13_",
 ]
 
-"algorithm.hash.Hash" = [
+"algorithm/hash/Hash" = [
   "lhash",
   "rhash",
   "hexdigest",
 ]
 
-"algorithm.hash.Adler32" = [
+"algorithm/hash/Adler32" = [
   "\\bAdler-32",
   "\\bAdler32",
 ]
 
-"algorithm.hash.BLAKE" = [
+"algorithm/hash/BLAKE" = [
   "BLAKE256",
   "BLAKE_256",
   "BLAKE 256",
@@ -453,7 +454,7 @@ NOEKEON = [
   "blake2s",
 ]
 
-"algorithm.hash.MD2" = [
+"algorithm/hash/MD2" = [
   "_MD2_",
   "_MD2\\b",
   "\\bMD2\\b",
@@ -461,7 +462,7 @@ NOEKEON = [
   "\\bmd2sum\\b",
 ]
 
-"algorithm.hash.MD4" = [
+"algorithm/hash/MD4" = [
   "\\bmd4sum\\b",
   "\\bMD4\\b",
   "_MD4\\b",
@@ -469,7 +470,7 @@ NOEKEON = [
   "_MD4_",
 ]
 
-"algorithm.hash.MD5" = [
+"algorithm/hash/MD5" = [
   "\\bmd5sum\\b",
   "\\bMD5\\b",
   "_MD5\\b",
@@ -482,17 +483,17 @@ NOEKEON = [
   "0x5A827999",
 ]
 
-"algorithm.hash.MDC2" = [ 
+"algorithm/hash/MDC2" = [ 
   "mdc2sum",
   "\\bMDC2\\b",
 ]
 
-"algorithm.hash.MDC4" = [ 
+"algorithm/hash/MDC4" = [ 
   "mdc4sum",
   "\\bMDC4\\b",
 ]
 
-"algorithm.hash.RIPEMD" = [
+"algorithm/hash/RIPEMD" = [
   "\\bripemd160sum\\b",
   "\\bRIPEMD",
   "RIPEMD128",
@@ -506,7 +507,7 @@ NOEKEON = [
   "50A28BE6",
 ]
 
-"algorithm.hash.SHA1" = [
+"algorithm/hash/SHA1" = [
   "\\bsha1sum\\b",
   "\\bshasum\\b",
   "\\bSHA1",
@@ -520,7 +521,7 @@ NOEKEON = [
   "0x67452301",
 ]
 
-"algorithm.hash.SHA2" = [
+"algorithm/hash/SHA2" = [
   "\\bSHA224",
   "\\bSHA-224",
   "\\bSHA_224",
@@ -552,33 +553,33 @@ NOEKEON = [
   "0x428a2f98",
 ]
 
-"algorithm.hash.SHA3" = [
+"algorithm/hash/SHA3" = [
   "SHA3",
   "SHA_3\\b",
   "keccak",
   "8000000000008089",
 ]
 
-"algorithm.hash.Tiger" = [
+"algorithm/hash/Tiger" = [
   "0x02aab17cf7e90c5e",
   "\\btiger_init",
   "\\btiger_final",
   "\\btiger_context",
 ]
 
-"algorithm.hash.Whirlpool" = [
+"algorithm/hash/Whirlpool" = [
   "0x1823c6e887b8014f",
   "whirlpool",
 ]
 
-"algorithm.mac.MAC" = [
+"algorithm/mac/MAC" = [
   "\\bCMAC\\b",
   "\\bCMAC_",
   "\\bTTMAC\\b",
   "\\bVMAC",
 ]
 
-"algorithm.mac.HMAC" = [
+"algorithm/mac/HMAC" = [
   "HMAC",
   "HMAC_MD5",
   "HMAC_SHA",
@@ -587,31 +588,31 @@ NOEKEON = [
   "HMAC_CTX",
 ]
 
-"algorithm.mac.Poly1305" = [
+"algorithm/mac/Poly1305" = [
   "Poly1305",
 ]
 
-"algorithm.kdf.Argon2" = [
+"algorithm/kdf/Argon2" = [
   "\\bArgon2",
 ]
 
-"algorithm.kdf.PBKDF2" = [
+"algorithm/kdf/PBKDF2" = [
   "\\bPBKDF2",
 ]
 
-"algorithm.kdf.Bcrypt" = [
+"algorithm/kdf/Bcrypt" = [
   "\\bBcrypt",
 ]
 
-"algorithm.kdf.HKDF" = [
+"algorithm/kdf/HKDF" = [
   "HKDF",
 ]
 
-"algorithm.kdf.Scrypt" = [
+"algorithm/kdf/Scrypt" = [
   "\\bScrypt",
 ]
 
-"algorithm.kdf.S2K" = [
+"algorithm/kdf/S2K" = [
   "\\bS2K\\b",
 ]
 
@@ -620,26 +621,25 @@ NOEKEON = [
 
 [protocol]
 
-"protocol.ACME" = [
+"protocol/ACME" = [
   "ACME",
 ]
 
-"protocol.ASN1" = [
+"protocol/ASN1" = [
   "ASN1",
 ]
 
-# protocol/JWT
-JWT = [
+"protocol/JWT" = [
   "JWT",
 ]
 
-"protocol.kerberos" = [
+"protocol/kerberos" = [
   "kerberos",
   "\\bKRB5_",
   "\\bkrb5\\b",
 ]
 
-"protocol.PKI" = [
+"protocol/PKI" = [
   "PublicKey",
   "Public_Key",
   "PrivateKey",
@@ -651,7 +651,7 @@ JWT = [
   "\\bkeysym",
 ]
 
-"protocol.PKCS" = [
+"protocol/PKCS" = [
   "pkcs",
   "\\bx509",
   "\\bx.509",
@@ -662,7 +662,7 @@ JWT = [
   "\\bX509_digest",
 ]
 
-"protocol.SSH" = [
+"protocol/SSH" = [
   "\\bSSH2",
   "\\bSSH_",
   "_SSH\\b",
@@ -670,7 +670,7 @@ JWT = [
   "_SSH_",
 ]
 
-"protocol.SSL" = [
+"protocol/SSL" = [
   "\\bSSL_",
   "_SSL_",
   "_SSL\\b",
@@ -680,7 +680,7 @@ JWT = [
   "\\bssl.h\\b",
 ]
 
-"protocol.TLS" = [
+"protocol/TLS" = [
   "\\bTLS_",
   "_TLS_",
   "_TLS\\b",
@@ -695,22 +695,22 @@ JWT = [
   "SSL/TLS",
 ]
 
-"protocol.MSCHAP" = [
+"protocol/MSCHAP" = [
   "\\bMS-CHAP",
   "\\bMSCHAP",
 ]
 
-"protocol.MQV" = [
+"protocol/MQV" = [
   "\\bMQV\\b",
   "_MQV_",
   "\\bMQV_Domain",
 ]
 
-"protocol.OCSP" = [
+"protocol/OCSP" = [
   "OCSP",
 ]
 
-"protocol.OpenPGP" = [
+"protocol/OpenPGP" = [
   "OpenPGP",
   "GnuPG",
 ]
@@ -720,7 +720,7 @@ JWT = [
 
 [generic]
 
-"generic.Crypto" = [
+"generic/Crypto" = [
 "crypt",
   "krypt",
   "\\bcipher",

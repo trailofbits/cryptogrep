@@ -93,6 +93,9 @@ version = 1
   "\\bEC2NP",
   "_EC2NP_",
   "_EC2NP\\b",
+  "_ECJPAKE\\b",
+  "\\bECJPAKE_",
+  "_ECJPAKE_",
 ]
 
 "algorithm/asymmetric/DSA" = [

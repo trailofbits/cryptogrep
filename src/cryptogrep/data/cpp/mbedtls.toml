@@ -577,7 +577,7 @@ version = 1
 ]
 
 ["mbedtls/ecjpake.h"]
-"library/mbedtls" = [
+"algorithm/asymmetric/ECC" = [
   "mbedtls_ecjpake_check",
   "mbedtls_ecjpake_derive_secret",
   "mbedtls_ecjpake_free",
@@ -833,6 +833,9 @@ version = 1
   "mbedtls_ssl_setup",
   "mbedtls_ssl_tls_prf",
   "mbedtls_ssl_write",
+]
+"algorithm/asymmetric/ECC" = [
+  "mbedtls_ssl_set_hs_ecjpake_password",
 ]
 "algorithm/asymmetric/stream-cipher/RC4" = [
   "mbedtls_ssl_conf_arc4_support",

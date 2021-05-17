@@ -29,7 +29,7 @@ def get_library_extension() -> str:
         raise OSError(f"unsupported platform ({sys.platform})")
 
 
-def get_tree_sitter_library() -> Path:
+def get_tree_sitter_path() -> Path:
     build_dir = get_root_dir() / "build"
     if not build_dir.exists():
         build_dir.mkdir()
@@ -55,11 +55,18 @@ def build_languages(*args: List[Path]):
     )
     try:
         tree_sitter.Language.build_library(
-            str(get_tree_sitter_library()),
+            str(get_tree_sitter_path()),
             [str(l) for l in languages]
         )
     except FileNotFoundError:
         raise LanguageError("could not find tree-sitter parsers (try 'git submodule update --init')")
+
+
+def get_tree_sitter_library():
+    library_path = get_tree_sitter_path()
+    if not library_path.is_file():
+        build_languages()
+    return library_path
 
 
 class Parser(ABC):

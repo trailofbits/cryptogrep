@@ -1,0 +1,199 @@
+name = "NaCl"
+version = 1
+
+["crypto_stream_salsa2012.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_stream_salsa2012_amd64_xmm6",
+  "crypto_stream_salsa2012_amd64_xmm6",
+  "crypto_stream_salsa2012_amd64_xmm6_afternm",
+  "crypto_stream_salsa2012_amd64_xmm6_beforenm",
+  "crypto_stream_salsa2012_amd64_xmm6_xor",
+  "crypto_stream_salsa2012_amd64_xmm6_xor",
+  "crypto_stream_salsa2012_amd64_xmm6_xor_afternm",
+]
+"generic.Crypto" = [
+  "crypto_stream_salsa2012_amd64_xmm6",
+  "crypto_stream_salsa2012_amd64_xmm6",
+  "crypto_stream_salsa2012_amd64_xmm6_afternm",
+  "crypto_stream_salsa2012_amd64_xmm6_beforenm",
+  "crypto_stream_salsa2012_amd64_xmm6_xor",
+  "crypto_stream_salsa2012_amd64_xmm6_xor",
+  "crypto_stream_salsa2012_amd64_xmm6_xor_afternm",
+]
+
+["crypto_hash_sha512.h"]
+"algorithm.hash.SHA2" = [
+  "crypto_hash_sha512_ref",
+  "crypto_hash_sha512_ref",
+]
+"generic.Crypto" = [
+  "crypto_hash_sha512_ref",
+  "crypto_hash_sha512_ref",
+]
+
+["crypto_core_salsa20.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_core_salsa20_ref",
+]
+"generic.Crypto" = [
+  "crypto_core_salsa20_ref",
+]
+
+["randombytes.h"]
+"library/NaCl" = [
+  "randombytes",
+]
+
+["crypto_hash_sha256.h"]
+"algorithm.hash.SHA2" = [
+  "crypto_hash_sha256_ref",
+  "crypto_hash_sha256_ref",
+]
+"generic.Crypto" = [
+  "crypto_hash_sha256_ref",
+  "crypto_hash_sha256_ref",
+]
+
+["crypto_hashblocks_sha512.h"]
+"algorithm.hash.SHA2" = [
+  "crypto_hashblocks_sha512_inplace",
+]
+"generic.Crypto" = [
+  "crypto_hashblocks_sha512_inplace",
+]
+
+["crypto_stream_salsa20.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_stream_salsa20_amd64_xmm6",
+  "crypto_stream_salsa20_amd64_xmm6",
+  "crypto_stream_salsa20_amd64_xmm6_afternm",
+  "crypto_stream_salsa20_amd64_xmm6_beforenm",
+  "crypto_stream_salsa20_amd64_xmm6_xor",
+  "crypto_stream_salsa20_amd64_xmm6_xor",
+  "crypto_stream_salsa20_amd64_xmm6_xor_afternm",
+]
+"generic.Crypto" = [
+  "crypto_stream_salsa20_amd64_xmm6",
+  "crypto_stream_salsa20_amd64_xmm6",
+  "crypto_stream_salsa20_amd64_xmm6_afternm",
+  "crypto_stream_salsa20_amd64_xmm6_beforenm",
+  "crypto_stream_salsa20_amd64_xmm6_xor",
+  "crypto_stream_salsa20_amd64_xmm6_xor",
+  "crypto_stream_salsa20_amd64_xmm6_xor_afternm",
+]
+
+["crypto_hashblocks_sha256.h"]
+"algorithm.hash.SHA2" = [
+  "crypto_hashblocks_sha256_ref",
+]
+"generic.Crypto" = [
+  "crypto_hashblocks_sha256_ref",
+]
+
+["crypto_core_salsa208.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_core_salsa208_ref",
+]
+"generic.Crypto" = [
+  "crypto_core_salsa208_ref",
+]
+
+["crypto_stream_salsa208.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_stream_salsa208_amd64_xmm6",
+  "crypto_stream_salsa208_amd64_xmm6",
+  "crypto_stream_salsa208_amd64_xmm6_afternm",
+  "crypto_stream_salsa208_amd64_xmm6_beforenm",
+  "crypto_stream_salsa208_amd64_xmm6_xor",
+  "crypto_stream_salsa208_amd64_xmm6_xor",
+  "crypto_stream_salsa208_amd64_xmm6_xor_afternm",
+]
+"generic.Crypto" = [
+  "crypto_stream_salsa208_amd64_xmm6",
+  "crypto_stream_salsa208_amd64_xmm6",
+  "crypto_stream_salsa208_amd64_xmm6_afternm",
+  "crypto_stream_salsa208_amd64_xmm6_beforenm",
+  "crypto_stream_salsa208_amd64_xmm6_xor",
+  "crypto_stream_salsa208_amd64_xmm6_xor",
+  "crypto_stream_salsa208_amd64_xmm6_xor_afternm",
+]
+
+["crypto_core_salsa2012.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_core_salsa2012_ref",
+]
+"generic.Crypto" = [
+  "crypto_core_salsa2012_ref",
+]
+
+["crypto_stream_xsalsa20.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref_afternm",
+  "crypto_stream_xsalsa20_ref_beforenm",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor_afternm",
+]
+"algorithm.symmetric.stream-cipher.XSalsa20" = [
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref_afternm",
+  "crypto_stream_xsalsa20_ref_beforenm",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor_afternm",
+]
+"generic.Crypto" = [
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref",
+  "crypto_stream_xsalsa20_ref_afternm",
+  "crypto_stream_xsalsa20_ref_beforenm",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor",
+  "crypto_stream_xsalsa20_ref_xor_afternm",
+]
+
+["crypto_core_hsalsa20.h"]
+"algorithm.symmetric.stream-cipher.Salsa20" = [
+  "crypto_core_hsalsa20_ref",
+]
+"generic.Crypto" = [
+  "crypto_core_hsalsa20_ref",
+]
+
+["crypto_scalarmult_curve25519.h"]
+"algorithm/asymmetric/ECC" = [
+  "crypto_scalarmult_curve25519_donna_c64",
+  "crypto_scalarmult_curve25519_donna_c64",
+  "crypto_scalarmult_curve25519_donna_c64_base",
+  "crypto_scalarmult_curve25519_donna_c64_base",
+]
+"generic.Crypto" = [
+  "crypto_scalarmult_curve25519_donna_c64",
+  "crypto_scalarmult_curve25519_donna_c64",
+  "crypto_scalarmult_curve25519_donna_c64_base",
+  "crypto_scalarmult_curve25519_donna_c64_base",
+]
+
+["crypto_stream_aes128ctr.h"]
+"algorithm.symmetric.block-cipher.AES" = [
+  "crypto_stream_aes128ctr_portable",
+  "crypto_stream_aes128ctr_portable",
+  "crypto_stream_aes128ctr_portable_afternm",
+  "crypto_stream_aes128ctr_portable_beforenm",
+  "crypto_stream_aes128ctr_portable_xor",
+  "crypto_stream_aes128ctr_portable_xor",
+  "crypto_stream_aes128ctr_portable_xor_afternm",
+]
+"generic.Crypto" = [
+  "crypto_stream_aes128ctr_portable",
+  "crypto_stream_aes128ctr_portable",
+  "crypto_stream_aes128ctr_portable_afternm",
+  "crypto_stream_aes128ctr_portable_beforenm",
+  "crypto_stream_aes128ctr_portable_xor",
+  "crypto_stream_aes128ctr_portable_xor",
+  "crypto_stream_aes128ctr_portable_xor_afternm",
+]
+

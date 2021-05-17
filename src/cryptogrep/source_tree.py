@@ -1,0 +1,149 @@
+from pathlib import Path
+from typing import List, Any
+
+from .language import Language
+from .string_util import StringUtil
+from .evidence import FunctionCallEvidence
+from .keyword_matcher import KeywordMatcher
+from .source_file import SourceFile, FunctionCall
+
+from . import logger
+
+
+class SourceTree:
+
+    MIN_GENERIC_LEN = 8
+
+    def __init__(self, path: Path, language: Language, ignore_files: str = None, ignore_keywords: str = None):
+        self.path = path
+        self.language = language
+        self.ignore_files = ignore_files
+        self.ignore_keywords = ignore_keywords
+
+    @property
+    def root_path(self):
+        """
+        This is typically the root directory of the parsed library.
+        If a single file is given we return the containing directory.
+        """
+        if self.path.is_dir():
+            return self.path
+        else:
+            return self.path.parent
+
+    def walk_tree(self):
+        if self.path.is_file():
+            # If the path to a single file is given we attempt to parse it no
+            # matter what the file extension is.
+            yield SourceFile.for_language(self.language, self.path)
+        else:
+            for glob in self.language.file_globs:
+                for path in self.path.rglob(glob):
+                    if self.ignore_files and path.match(self.ignore_files):
+                        logger.debug(f"ignoring {path}")
+                        continue
+                    try:
+                        yield SourceFile.for_language(self.language, path)
+                    except FileNotFoundError:
+                        logger.warning(f"failed to open {path}")
+
+    def update_api_definition(self, api_def: dict, module_name: str, key: str, value: str):
+        if module_name not in api_def:
+            api_def[module_name] = dict()
+        if key not in api_def[module_name]:
+            api_def[module_name][key] = list()
+        api_def[module_name][key].append(value)
+        return
+
+    def get_api_definition(self, name: str, version: int) -> dict:
+        """
+        Returns a serialized version of the library API definition
+        suitable for the crypto-parser to ingest.
+        """
+        api_def = dict()
+        api_def["name"] = name
+        api_def["version"] = version
+        kw_matcher = KeywordMatcher(
+            Language.UNKNOWN,
+            ignore_case=True,
+            ignore_keywords=self.ignore_keywords
+        )
+        for source_file in self.walk_tree():
+            logger.trace(f"scanning {source_file.path}")
+            module_name = source_file.get_module_name(self.root_path)
+            for function in source_file.get_exported_functions():
+                if matches := kw_matcher.search(function.qualified_name):
+                    # For keyword searches we don't care about the library and module names.
+                    matches = [match[2] for match in matches]
+
+                    # If the function name matches a cryptogrep keyword we
+                    # use the corresponding keyword type to enrich the output.
+                    # If it matches more types than 'generic/Crypto' we can
+                    # throw these matches away.
+                    while len(matches) > 1 and "generic/Crypto" in matches:
+                        matches.remove("generic/Crypto")
+                    for key in matches:
+                        logger.trace(f"function {function.function_name} matches keyword {key}")
+                        self.update_api_definition(
+                            api_def,
+                            module_name,
+                            key, 
+                            function.qualified_name
+                        )
+                else:
+                    key = "/".join(["library", name])
+                    logger.trace(f"adding {function.function_name} to generic category {key}")
+                    self.update_api_definition(
+                        api_def,
+                        module_name,
+                        key,
+                        function.qualified_name
+                    )
+        return api_def
+
+    def update_api_evidence(
+            self,
+            api_evd: List[Any],
+            function: FunctionCall,
+            library_name: str,
+            module_name: str,
+            evidence_type: str
+        ):
+        api_evd.append(FunctionCallEvidence(
+            source_path=function.source_file.path.relative_to(self.path),
+            start_point=function.start_point,
+            end_point=function.end_point,
+            library_name=library_name,
+            module_name=module_name,
+            evidence_type=evidence_type,
+            function_name=function.function_name
+        ))
+
+    def get_api_evidence(self) -> list:
+        api_evd = list()
+        kw_matcher = KeywordMatcher(
+            self.language,
+            ignore_case=False,
+            ignore_keywords=self.ignore_keywords
+        )
+        for source_file in self.walk_tree():
+            logger.trace(f"scanning {source_file.path}")
+            imported_modules = [
+                module.module_name for module in source_file.get_imported_modules()
+            ]
+            for function in source_file.get_called_functions():
+                for module_name in imported_modules:
+                    for match in kw_matcher.search(function.function_name, module_name):
+                        library_name, module_name, evidence_type = match
+                        logger.trace(
+                            f"{function.function_name} matches {evidence_type} from {module_name} ({library_name})"
+                        )
+                        self.update_api_evidence(
+                            api_evd,
+                            function,
+                            library_name,
+                            module_name, 
+                            evidence_type
+                        )
+        return api_evd
+

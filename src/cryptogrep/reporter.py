@@ -1,0 +1,104 @@
+from typing import List, Optional, Dict
+from abc import ABC, abstractmethod
+from collections import defaultdict
+
+from .ascii_table import AsciiTable, Alignment
+from .deny_list import DenyList
+from .evidence import Evidence
+from .color import Color
+
+
+class Reporter(ABC):
+    
+    @abstractmethod
+    def get_report(self, _: List[Evidence]) -> str:
+        raise NotImplementedError("must be implemented by all concrete subclasses")
+
+
+class LibraryReporter(Reporter):
+
+    def __init__(self, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+        self.allow_list = allow_list
+        if deny_list is None:
+            self.deny_list = DenyList.get_default()
+        else:
+            self.deny_list = DenyList(deny_list)
+
+    def is_allowed(self, evd_type: str) -> bool:
+        if self.allow_list is not None and evd_type not in self.allow_list:
+            return False
+        elif self.deny_list is not None and evd_type in self.deny_list:
+            return False
+        else:
+            return True
+
+    def get_table(self, evd_types: Dict[str, int]) -> AsciiTable:
+        table = (AsciiTable()
+            .with_widths([50, 5])
+            .with_titles(["API type", "Calls"], color=Color.YELLOW)
+            .with_alignments([Alignment.LEFT, Alignment.RIGHT])
+        )
+        evd_items = sorted(evd_types.items(), key=lambda e: -e[1])
+        for evd_type, count in evd_items:
+            if self.is_allowed(evd_type):
+                table.add_row([evd_type, count])
+            else:
+                table.add_row([evd_type, count], Color.RED, "💥")
+        return table
+
+    def get_report(self, api_evd: List[Evidence]) -> str:
+        result = ""
+        evd_by_lib = defaultdict(lambda: defaultdict(int))
+        for evd in api_evd:
+            evd_by_lib[evd.library_name][evd.evidence_type] += 1
+        for lib_name, evd_types in sorted(evd_by_lib.items()):
+            result += Color.BLUE(f"\n  {lib_name}") + " (API use by library)\n"
+            result += str(self.get_table(evd_types)) + "\n"
+        return result
+
+
+class HotspotReporter(Reporter):
+
+    SHORTLIST_LEN = 10
+
+    def __init__(self, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+        if deny_list is None:
+            deny_list = DenyList.get_default()
+        self.allow_list = allow_list
+        self.deny_list = deny_list
+
+    def is_allowed(self, evd_type: str) -> bool:
+        if self.allow_list is not None and evd_type not in self.allow_list:
+            return False
+        elif self.deny_list is not None and evd_type in self.deny_list:
+            return False
+        else:
+            return True
+
+    def get_table(self, src_paths: Dict[str, int]) -> AsciiTable:
+        table = (AsciiTable()
+            .with_widths([50, 5])
+            .with_titles(["Relative path", "Calls"], color=Color.YELLOW)
+            .with_alignments([Alignment.LEFT, Alignment.RIGHT])
+        )
+        src_items = sorted(src_paths.items(), key=lambda e: -e[1])
+        if HotspotReporter.SHORTLIST_LEN is not None:
+            shortlist = src_items[:HotspotReporter.SHORTLIST_LEN]
+        else:
+            shortlist = src_items
+        for src_path, count in shortlist:
+            table.add_row([src_path, count])
+        return table
+
+    def get_report(self, api_evd: List[Evidence]) -> str:
+        result = ""
+        path_by_evd = defaultdict(lambda: defaultdict(int))
+        for evd in api_evd:
+            path_by_evd[evd.evidence_type][evd.source_path] += 1
+        for evd_type, src_paths in sorted(path_by_evd.items()):
+            if self.is_allowed(evd_type):
+                result += Color.BLUE(f"\n  {evd_type}") + " (Hotspots by API type)\n"
+            else:
+                result += Color.RED(f"\n  {evd_type}") + " (Hotspots by API type) 💥\n"
+            result += str(self.get_table(src_paths)) + "\n"
+        return result

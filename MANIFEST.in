@@ -1,0 +1,2 @@
+recursive-include src/cryptogrep/data *
+recursive-include src/cryptogrep/tree_sitter *

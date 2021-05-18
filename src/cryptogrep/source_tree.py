@@ -94,7 +94,7 @@ class SourceTree:
                     while len(matches) > 1 and "generic/Crypto" in matches:
                         matches.remove("generic/Crypto")
                     for key in matches:
-                        logger.trace(f"function {function.function_name} matches keyword {key}")
+                        logger.trace(f"'{function.function_name}' matches keyword {key}")
                         self.update_api_definition(
                             api_def,
                             prefix + module_name,

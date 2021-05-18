@@ -47,11 +47,11 @@ class CppImportResolution(ImportResolution):
         relative_path = source_file.get_relative_path(source_tree.root_path)
         if relative_path in self.import_cache:
             # Fast path for the case when the transitive imports are known.
-            logger.debug(f"returning cached imports for {relative_path}")
+            logger.trace(f"returning cached imports for {relative_path}")
             return self.import_cache[relative_path]
         if self.import_locks.get(relative_path, False):
             # This is used to avoid exhausting the stack on circular dependencies.
-            logger.debug(f"already parsing imports for {relative_path}")
+            logger.trace(f"already parsing imports for {relative_path}")
             local_imports = source_file.get_imported_modules()
             # logger.warning(relative_path, [m.normalized_name for m in local_imports])
             return local_imports
@@ -67,6 +67,7 @@ class CppImportResolution(ImportResolution):
             module_path = (base_dir / module.normalized_name).resolve()
             try:
                 module_file = source_tree.get_source_file(module_path)
+                logger.trace(f"recursing into transitive import {module.normalized_name}")
                 transitive_imports += self.get_imported_modules(source_tree, module_file)
             except error.SourceFileNotFound:
                 pass

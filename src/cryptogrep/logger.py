@@ -7,8 +7,8 @@ import os
 from loguru import logger
 
 
-LEVEL_NAME = "CRYPTOGREP_LEVEL"
-DEFAULT_LEVEL = "DEBUG"
+ENV_LEVEL = "LOG_LEVEL"
+DEFAULT_LEVEL = "INFO"
 
 
 def trace(*args):
@@ -39,7 +39,7 @@ def init():
     logger.configure(
         handlers=[{
             "sink": sys.stderr,
-            "level": os.getenv(LEVEL_NAME, DEFAULT_LEVEL),
+            "level": os.getenv(ENV_LEVEL, DEFAULT_LEVEL),
             "format": "<dim>{time:YYYY-MM-DD HH:mm:ss.SSS}</dim> - {level.icon} - <level>{message}</level>",
         }],
         levels=[{

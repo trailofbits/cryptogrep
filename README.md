@@ -140,3 +140,10 @@ Cryptogrep currently supports the following languages:
   - Go
 
 Support for Rust is planned for the near future.
+
+
+## Troubleshooting
+
+To troubleshoot any issues it is possible to increase the verbosity of the
+logging system by setting the environment variable `LOG_LEVEL` to either
+`DEBUG` (verbose output) or `TRACE` (very verbose output).

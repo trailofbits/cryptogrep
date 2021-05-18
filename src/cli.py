@@ -226,17 +226,24 @@ def scan(
     help="Path to library root directory (default is '.')."
 )
 @click.option(
+    "--library-prefix",
+    type=str,
+    default="",
+    metavar="STR",
+    help="a prefix which is added to all module names"
+)
+@click.option(
     "--ignore-files",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="Ignore paths matching the given pattern."
 )
 @click.option(
     "--ignore-keywords",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="ignore keywords matching the given pattern."
 )
 def build(
@@ -244,6 +251,7 @@ def build(
     version: int,
     library_name: str,
     library_path: Path,
+    library_prefix: str,
     ignore_files: str,
     ignore_keywords: str
 ):
@@ -254,7 +262,7 @@ def build(
         ignore_files,
         ignore_keywords,
     )
-    api_def = tree.get_api_definition(library_name, version)
+    api_def = tree.get_api_definition(library_name, library_prefix, version)
     print(toml.dumps(api_def, encoder=KeywordEncoder()))
 
 

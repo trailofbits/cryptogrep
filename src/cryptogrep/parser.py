@@ -49,7 +49,7 @@ def build_languages(*args: List[Path]):
     languages = args if args else get_available_languages()
     if not languages:
         raise error.LanguageError("no language parsers available")
-    logger.debug(
+    logger.info(
         "building tree-sitter parser(s) for",
         ", ".join(str(l.name) for l in languages)
     )

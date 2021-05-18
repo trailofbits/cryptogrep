@@ -1,13 +1,15 @@
+from functools import lru_cache
 from pathlib import Path
 from typing import List, Any
 
 from .language import Language
-from .string_util import StringUtil
 from .evidence import FunctionCallEvidence
 from .keyword_matcher import KeywordMatcher
+from .import_resolution import ImportResolution
 from .source_file import SourceFile, FunctionCall
 
 from . import logger
+from . import error
 
 
 class SourceTree:
@@ -27,15 +29,16 @@ class SourceTree:
         If a single file is given we return the containing directory.
         """
         if self.path.is_dir():
-            return self.path
+            return self.path.resolve()
         else:
-            return self.path.parent
+            return self.path.parent.resolve()
 
     def walk_tree(self):
         if self.path.is_file():
-            # If the path to a single file is given we attempt to parse it no
-            # matter what the file extension is.
-            yield SourceFile.for_language(self.language, self.path)
+            # If the path to a single file is given we assume the user knows
+            # what shes doing and attempt to parse it no matter what the file
+            # extension is.
+            yield self.get_source_file(self.path)
         else:
             for glob in self.language.file_globs:
                 for path in self.path.rglob(glob):
@@ -43,9 +46,17 @@ class SourceTree:
                         logger.debug(f"ignoring {path}")
                         continue
                     try:
-                        yield SourceFile.for_language(self.language, path)
+                        yield self.get_source_file(path)
                     except FileNotFoundError:
                         logger.warning(f"failed to open {path}")
+
+    @lru_cache
+    def get_source_file(self, path: Path):
+        if path.is_file():
+            return SourceFile.for_language(self.language, path)
+        else:
+            raise error.SourceFileNotFound(f"file '{path}' not found")
+
 
     def update_api_definition(self, api_def: dict, module_name: str, key: str, value: str):
         if module_name not in api_def:
@@ -55,7 +66,7 @@ class SourceTree:
         api_def[module_name][key].append(value)
         return
 
-    def get_api_definition(self, name: str, version: int) -> dict:
+    def get_api_definition(self, name: str, prefix: str, version: int) -> dict:
         """
         Returns a serialized version of the library API definition
         suitable for the crypto-parser to ingest.
@@ -86,7 +97,7 @@ class SourceTree:
                         logger.trace(f"function {function.function_name} matches keyword {key}")
                         self.update_api_definition(
                             api_def,
-                            module_name,
+                            prefix + module_name,
                             key, 
                             function.qualified_name
                         )
@@ -95,7 +106,7 @@ class SourceTree:
                     logger.trace(f"adding {function.function_name} to generic category {key}")
                     self.update_api_definition(
                         api_def,
-                        module_name,
+                        prefix + module_name,
                         key,
                         function.qualified_name
                     )
@@ -126,10 +137,12 @@ class SourceTree:
             ignore_case=False,
             ignore_keywords=self.ignore_keywords
         )
+        import_res = ImportResolution.for_language(self.language)
         for source_file in self.walk_tree():
             logger.trace(f"scanning {source_file.path}")
             imported_modules = [
-                module.module_name for module in source_file.get_imported_modules()
+                module.normalized_name for module in
+                import_res.get_imported_modules(self, source_file)
             ]
             for function in source_file.get_called_functions():
                 for module_name in imported_modules:

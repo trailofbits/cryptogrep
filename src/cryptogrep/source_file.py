@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+from typing import List, Tuple, Optional
 from abc import ABC, abstractmethod
+from pathlib import Path, PurePath
 from dataclasses import dataclass
-from os import statvfs_result
-from typing import List, Tuple
-from pathlib import Path
+from enum import Enum
 
 import tree_sitter
 
@@ -28,22 +28,22 @@ class ImportedModule:
     end_byte: int
     module_name: str
 
-    @staticmethod
-    def normalize_name(module_name: str) -> str:
+    @property
+    def normalized_name(self) -> str:
+        normalized_name = self.module_name
         for c in ImportedModule.NORMALIZE_CHARS:
-            module_name = module_name.replace(c, "")
-        return module_name
+            normalized_name = normalized_name.replace(c, "")
+        return normalized_name
 
     @staticmethod
     def from_node(source_file: SourceFile, node: tree_sitter.Node):
-        module_name = source_file.get_utf8_from_node(node)
         return ImportedModule(
             source_file=source_file,
             start_point=node.start_point,
             end_point=node.end_point,
             start_byte=node.start_byte,
             end_byte=node.end_byte,
-            module_name=ImportedModule.normalize_name(module_name)
+            module_name=source_file.get_utf8_from_node(node)
         )
 
 
@@ -153,12 +153,15 @@ class SourceFile(ABC):
             raise error.LanguageError("unsupported language ({language})")
 
     def __init__(self, path: Path, parser: Parser):
-        self.path = path
+        self.path = path.resolve()
         self.parser = parser
 
         with path.open("rb") as source_file:
             self.bytes = source_file.read()
         self.tree = self.parser.parse_bytes(self.bytes)
+
+    def get_relative_path(self, root_path: Path) -> PurePath:
+        return self.path.resolve().relative_to(root_path)
 
     @abstractmethod
     def get_module_name(self, root_dir: Path) -> str:

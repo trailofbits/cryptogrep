@@ -9,17 +9,19 @@ Cryptogrep uses tree-sitter parsers to parse your code base and then tries to
 match function calls against the APIs of known cryptographic libraries. It
 comes with built in support for the following cryptographic APIs:
 
-  - `Botan` (C++)
-  - `libgcrypt` (C++)
-  - `libsodium` (C++)
-  - `libtomcrypt` (C++)
-  - `mbedtls` (C++)
-  - `Monocypher` (C++)
-  - `NaCl` (C++)
-  - `Nettle` (C++)
-  - `OpenSSL` (C++)
-  - `tweetnacl` (C++)
+  - `Botan` (C/C++)
+  - `GnuTLS` (C/C++)
+  - `libgcrypt` (C/C++)
+  - `libsodium` (C/C++)
+  - `libtomcrypt` (C/C++)
+  - `mbedtls` (C/C++)
+  - `Monocypher` (C/C++)
+  - `NaCl` (C/C++)
+  - `Nettle` (C/C++)
+  - `OpenSSL` (C/C++)
+  - `tweetnacl` (C/C++)
   - `crypto` (Go)
+  - `Tink` (Go)
 
 And, it is easy to add support for new libraries!
 

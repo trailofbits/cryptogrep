@@ -1,0 +1,317 @@
+name = "Tink"
+version = 1
+
+["tink/aead"]
+"library/Tink" = [
+  "aead.KMSEnvelopeAEADKeyTemplate",
+  "aead.New",
+  "aead.NewKMSEnvelopeAEAD",
+  "aead.NewKMSEnvelopeAEAD2",
+  "aead.NewWithKeyManager",
+]
+"algorithm/symmetric/block-cipher/AES" = [
+  "aead.AES128CTRHMACSHA256KeyTemplate",
+  "aead.AES128GCMKeyTemplate",
+  "aead.AES256CTRHMACSHA256KeyTemplate",
+  "aead.AES256GCMKeyTemplate",
+  "aead.AES256GCMNoPrefixKeyTemplate",
+]
+"algorithm/hash/SHA2" = [
+  "aead.AES128CTRHMACSHA256KeyTemplate",
+  "aead.AES256CTRHMACSHA256KeyTemplate",
+]
+"algorithm/mac/HMAC" = [
+  "aead.AES128CTRHMACSHA256KeyTemplate",
+  "aead.AES256CTRHMACSHA256KeyTemplate",
+]
+"algorithm/asymmetric/stream-cipher/ChaCha20" = [
+  "aead.ChaCha20Poly1305KeyTemplate",
+  "aead.XChaCha20Poly1305KeyTemplate",
+]
+"algorithm/mac/Poly1305" = [
+  "aead.ChaCha20Poly1305KeyTemplate",
+  "aead.XChaCha20Poly1305KeyTemplate",
+]
+
+["tink/subtle"]
+"generic/Crypto" = [
+  "subtle.NewEncryptThenAuthenticate",
+]
+"algorithm/asymmetric/stream-cipher/ChaCha20" = [
+  "subtle.NewChaCha20Poly1305",
+  "subtle.NewXChaCha20Poly1305",
+]
+"algorithm/mac/Poly1305" = [
+  "subtle.NewChaCha20Poly1305",
+  "subtle.NewXChaCha20Poly1305",
+]
+"library/Tink" = [
+  "subtle.ComputeHash",
+  "subtle.ComputeSharedSecret",
+  "subtle.ConvertCurveName",
+  "subtle.ConvertHashName",
+  "subtle.GetCurve",
+  "subtle.GetCurve",
+  "subtle.GetHashDigestSize",
+  "subtle.GetHashFunc",
+  "subtle.NewAESCMAC",
+  "subtle.NewAESCMACPRF",
+  "subtle.NewAESCTR",
+  "subtle.NewAESGCM",
+  "subtle.NewAESGCMSIV",
+  "subtle.NewAESSIV",
+  "subtle.NewBigIntFromHex",
+  "subtle.NewKWP",
+  "subtle.NewPolyval",
+  "subtle.PointDecode",
+  "subtle.PointEncode",
+  "subtle.ValidateAESCMACPRFParams",
+  "subtle.ValidateAESKeySize",
+  "subtle.ValidateCMACParams",
+]
+"algorithm/kdf/HKDF" = [
+  "subtle.ComputeHKDF",
+  "subtle.NewAESGCMHKDF",
+  "subtle.NewECIESAEADHKDFHybridDecrypt",
+  "subtle.NewECIESAEADHKDFHybridEncrypt",
+  "subtle.NewHKDFPRF",
+  "subtle.ValidateHKDFPRFParams",
+]
+"algorithm/mac/HMAC" = [
+  "subtle.NewAESCTRHMAC",
+  "subtle.NewHMAC",
+  "subtle.NewHMACPRF",
+  "subtle.ValidateHMACPRFParams",
+  "subtle.ValidateHMACParams",
+]
+"algorithm/asymmetric/ECC" = [
+  "subtle.DecodeECDSASignature",
+  "subtle.GenerateECDHKeyPair",
+  "subtle.NewECDSASignature",
+  "subtle.NewECDSASigner",
+  "subtle.NewECDSASignerFromPrivateKey",
+  "subtle.NewECDSAVerifier",
+  "subtle.NewECDSAVerifierFromPublicKey",
+  "subtle.NewED25519Signer",
+  "subtle.NewED25519SignerFromPrivateKey",
+  "subtle.NewED25519Verifier",
+  "subtle.NewED25519VerifierFromPublicKey",
+  "subtle.ValidateECDSAParams",
+]
+"protocol/PKI" = [
+  "subtle.GetECPrivateKey",
+  "subtle.NewECDSASignerFromPrivateKey",
+  "subtle.NewECDSAVerifierFromPublicKey",
+  "subtle.NewED25519SignerFromPrivateKey",
+  "subtle.NewED25519VerifierFromPublicKey",
+]
+"algorithm/asymmetric/RSA" = [
+  "subtle.GenerateRSAKey",
+]
+
+["tink/prf"]
+"library/Tink" = [
+  "prf.AESCMACPRFKeyTemplate",
+  "prf.NewPRFSet",
+  "prf.NewPRFSetWithKeyManager",
+]
+"algorithm/hash/SHA2" = [
+  "prf.HKDFSHA256PRFKeyTemplate",
+  "prf.HMACSHA256PRFKeyTemplate",
+]
+"algorithm/mac/HMAC" = [
+  "prf.HMACSHA256PRFKeyTemplate",
+  "prf.HMACSHA512PRFKeyTemplate",
+]
+"algorithm/kdf/HKDF" = [
+  "prf.HKDFSHA256PRFKeyTemplate",
+]
+
+["tink/primitiveset"]
+"library/Tink" = [
+  "primitiveset.New",
+]
+
+["tink/registry"]
+"library/Tink" = [
+  "registry.ClearKMSClients",
+  "registry.GetKMSClient",
+  "registry.GetKeyManager",
+  "registry.NewKey",
+  "registry.NewKeyData",
+  "registry.Primitive",
+  "registry.PrimitiveFromKeyData",
+  "registry.RegisterKMSClient",
+  "registry.RegisterKeyManager",
+]
+
+["tink/cryptofmt"]
+"generic/Crypto" = [
+  "cryptofmt.OutputPrefix",
+]
+
+["tink/signature"]
+"algorithm/asymmetric/ECC" = [
+  "signature.ECDSAP256KeyTemplate",
+  "signature.ECDSAP256KeyWithoutPrefixTemplate",
+  "signature.ECDSAP384KeyTemplate",
+  "signature.ECDSAP384KeyWithoutPrefixTemplate",
+  "signature.ECDSAP521KeyTemplate",
+  "signature.ECDSAP521KeyWithoutPrefixTemplate",
+  "signature.ED25519KeyTemplate",
+  "signature.ED25519KeyWithoutPrefixTemplate",
+]
+"library/Tink" = [
+  "signature.NewSigner",
+  "signature.NewSignerWithKeyManager",
+  "signature.NewVerifier",
+  "signature.NewVerifierWithKeyManager",
+]
+
+["tink/streamingaead"]
+"library/Tink" = [
+  "streamingaead.New",
+  "streamingaead.NewWithKeyManager",
+]
+"algorithm/symmetric/block-cipher/AES" = [
+  "streamingaead.AES128CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES128CTRHMACSHA256Segment4KBKeyTemplate",
+  "streamingaead.AES128GCMHKDF1MBKeyTemplate",
+  "streamingaead.AES128GCMHKDF4KBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment4KBKeyTemplate",
+  "streamingaead.AES256GCMHKDF1MBKeyTemplate",
+  "streamingaead.AES256GCMHKDF4KBKeyTemplate",
+]
+"algorithm/kdf/HKDF" = [
+  "streamingaead.AES128GCMHKDF1MBKeyTemplate",
+  "streamingaead.AES128GCMHKDF4KBKeyTemplate",
+  "streamingaead.AES256GCMHKDF1MBKeyTemplate",
+  "streamingaead.AES256GCMHKDF4KBKeyTemplate",
+]
+"algorithm/hash/SHA2" = [
+  "streamingaead.AES128CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES128CTRHMACSHA256Segment4KBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment4KBKeyTemplate",
+]
+"algorithm/mac/HMAC" = [
+  "streamingaead.AES128CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES128CTRHMACSHA256Segment4KBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment1MBKeyTemplate",
+  "streamingaead.AES256CTRHMACSHA256Segment4KBKeyTemplate",
+]
+
+["tink/noncebased"]
+"library/Tink" = [
+  "noncebased.NewReader",
+  "noncebased.NewWriter",
+]
+
+["tink/awskms"]
+"library/Tink" = [
+  "awskms.NewClient",
+  "awskms.NewClientWithCredentials",
+  "awskms.NewClientWithKMS",
+]
+
+["tink/gcpkms"]
+"library/Tink" = [
+  "gcpkms.NewClient",
+  "gcpkms.NewClientWithCredentials",
+]
+
+["tink/hcvault"]
+"library/Tink" = [
+  "hcvault.NewClient",
+]
+
+["tink/insecurecleartextkeyset"]
+"library/Tink" = [
+  "insecurecleartextkeyset.Read",
+  "insecurecleartextkeyset.Write",
+]
+
+["tink/fakekms"]
+"library/Tink" = [
+  "fakekms.NewClient",
+  "fakekms.NewKeyURI",
+]
+
+["tink/mac"]
+"library/Tink" = [
+  "mac.AESCMACTag128KeyTemplate",
+  "mac.New",
+  "mac.NewWithKeyManager",
+]
+"algorithm/hash/SHA2" = [
+  "mac.HMACSHA256Tag128KeyTemplate",
+  "mac.HMACSHA256Tag256KeyTemplate",
+]
+"algorithm/mac/HMAC" = [
+  "mac.HMACSHA256Tag128KeyTemplate",
+  "mac.HMACSHA256Tag256KeyTemplate",
+  "mac.HMACSHA512Tag256KeyTemplate",
+  "mac.HMACSHA512Tag512KeyTemplate",
+]
+
+["tink/daead"]
+"library/Tink" = [
+  "daead.AESSIVKeyTemplate",
+  "daead.New",
+  "daead.NewWithKeyManager",
+]
+
+["tink/random"]
+"library/Tink" = [
+  "random.GetRandomBytes",
+  "random.GetRandomUint32",
+]
+
+["tink/testutil"]
+"library/Tink" = [
+  "testutil.PopulateSuite",
+]
+
+["tink/keyset"]
+"library/Tink" = [
+  "keyset.NewBinaryReader",
+  "keyset.NewBinaryWriter",
+  "keyset.NewHandle",
+  "keyset.NewHandleWithNoSecrets",
+  "keyset.NewJSONReader",
+  "keyset.NewJSONWriter",
+  "keyset.NewManager",
+  "keyset.NewManagerFromHandle",
+  "keyset.Read",
+  "keyset.ReadWithNoSecrets",
+  "keyset.Validate",
+  "keyset.ValidateKeyVersion",
+]
+
+["tink/hybrid"]
+"generic/Crypto" = [
+  "hybrid.NewHybridDecrypt",
+  "hybrid.NewHybridDecryptWithKeyManager",
+  "hybrid.NewHybridEncrypt",
+  "hybrid.NewHybridEncryptWithKeyManager",
+]
+"algorithm/asymmetric/ECC" = [
+  "hybrid.ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
+  "hybrid.ECIESHKDFAES128GCMKeyTemplate",
+]
+"algorithm/symmetric/block-cipher/AES" = [
+  "hybrid.ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
+  "hybrid.ECIESHKDFAES128GCMKeyTemplate",
+]
+"algorithm/kdf/HKDF" = [
+  "hybrid.ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
+  "hybrid.ECIESHKDFAES128GCMKeyTemplate",
+]
+"algorithm/hash/SHA2" = [
+  "hybrid.ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
+]
+"algorithm/mac/HMAC" = [
+  "hybrid.ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
+]
+

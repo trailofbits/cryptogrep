@@ -39,7 +39,7 @@ class SourceTree:
             # what shes doing and attempt to parse it no matter what the file
             # extension is.
             yield self.get_source_file(self.path)
-        else:
+        elif self.path.is_dir():
             for glob in self.language.file_globs:
                 for path in self.path.rglob(glob):
                     if self.ignore_files and path.match(self.ignore_files):
@@ -48,8 +48,9 @@ class SourceTree:
                     try:
                         yield self.get_source_file(path)
                     except FileNotFoundError:
-                        logger.warning(f"failed to open {path}")
-
+                        logger.warning(f"failed to open '{path}'")
+        else:
+            raise error.SourceFileNotFound(f"failed to read '{self.path}'")
     @lru_cache
     def get_source_file(self, path: Path):
         if path.is_file():
@@ -83,7 +84,8 @@ class SourceTree:
             logger.trace(f"scanning {source_file.path}")
             module_name = source_file.get_module_name(self.root_path)
             for function in source_file.get_exported_functions():
-                if matches := kw_matcher.search(function.qualified_name):
+                matches = kw_matcher.search(function.qualified_name)
+                if matches:
                     # For keyword searches we don't care about the library and module names.
                     matches = [match[2] for match in matches]
 

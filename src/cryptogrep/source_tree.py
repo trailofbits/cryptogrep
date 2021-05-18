@@ -17,7 +17,7 @@ class SourceTree:
     MIN_GENERIC_LEN = 8
 
     def __init__(self, path: Path, language: Language, ignore_files: str = None, ignore_keywords: str = None):
-        self.path = path
+        self.path = path.resolve()
         self.language = language
         self.ignore_files = ignore_files
         self.ignore_keywords = ignore_keywords

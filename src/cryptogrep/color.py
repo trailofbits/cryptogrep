@@ -3,6 +3,13 @@ from enum import Enum
 from colorama import Fore, Style
 
 
+import sys
+if sys.stdout.isatty():
+    USE_COLOR = True
+else:
+    USE_COLOR = False
+
+
 class Color(str, Enum):
     RED = Fore.RED
     BLUE = Fore.BLUE
@@ -14,4 +21,7 @@ class Color(str, Enum):
 
     def __call__(self, *args):
         message = " ".join([str(arg) for arg in args])
-        return self + message + Style.RESET_ALL
+        if USE_COLOR:
+            return self + message + Style.RESET_ALL
+        else:
+            return message

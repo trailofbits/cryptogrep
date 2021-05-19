@@ -41,7 +41,8 @@ class AsciiTable:
         # Layout table rows.
         for cells, color, icon in self.rows:
             result += self.layout_row(cells, color=color, icon=icon) + "\n"
-        result += self.horizontal_line
+        if self.rows:
+            result += self.horizontal_line
         return result
 
     def ensure_widths(self):
@@ -92,10 +93,11 @@ class AsciiTable:
         return "+" + (self.total_width - 2) * "-" + "+"
 
     def get_min_width(self, column: int):
-        return max(
-            self.min_widths[column],
-            max(len(str(row[0][column])) for row in self.rows)
-        )
+        if self.rows:
+            row_width = max(len(str(row[0][column])) for row in self.rows)
+        else:
+            row_width = 0
+        return max(self.min_widths[column], row_width)
 
     def with_titles(self, cells: List[str], color: Optional[Color] = None, alignments: Optional[List[Alignment]] = None) -> Any:
         self.titles = (cells, color, alignments)

@@ -27,7 +27,7 @@ class Language(str, Enum):
         elif self == Language.JAVA:
             return ["java"]
         elif self == Language.CPP:
-            return ["h", "hpp", "hxx", "c", "cpp", "cxx"]
+            return ["h", "hh", "hpp", "hxx", "h++", "c", "cc", "cpp", "cxx", "c++"]
         elif self == Language.GO:
             return ["go"]
         elif self == Language.UNKNOWN:

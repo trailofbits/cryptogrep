@@ -131,7 +131,6 @@ class ApiGlobReporter(Reporter):
         for evd in sorted(api_evd, key=lambda e: e.source_path):
             location = f"{evd.source_path}"
             location += f":{evd.start_point[0]}:{evd.start_point[1]}"
-            location += f":{evd.end_point[0]}:{evd.end_point[1]}"
             if self.is_allowed(evd.evidence_type):
                 table.add_row([location, evd.library_name, evd.matching_str])
             else:

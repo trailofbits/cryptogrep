@@ -146,7 +146,7 @@ def hotspots(
 
 @report.command(
     "api-type",
-    help="Generate report for a specific (family of) API type(s)."
+    help="Generate report for a specific family of API types."
 )
 @click.option(
     "--language",
@@ -181,7 +181,7 @@ def hotspots(
     type=str,
     default=None,
     metavar="str",
-    help="Include API types matching the given glob expression."
+    help="Include API types matching the given pattern."
 )
 def api_types(
     language: str,

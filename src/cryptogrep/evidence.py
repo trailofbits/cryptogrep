@@ -11,18 +11,17 @@ class Evidence:
     library_name: str
     module_name: str
     evidence_type: str
+    matching_str: str
 
 
 @dataclass
 class FunctionCallEvidence(Evidence):
-    function_name: str
     api_type: str = "api/FunctionCall"
 
 
 
 @dataclass
 class TypeDefinitionEvidence(Evidence):
-    type_name: str
     api_type: str = "api/TypeDefinition"
 
 

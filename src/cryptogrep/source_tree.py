@@ -129,7 +129,7 @@ class SourceTree:
             library_name=library_name,
             module_name=module_name,
             evidence_type=evidence_type,
-            function_name=function.function_name
+            matching_str=function.function_name
         ))
 
     def get_api_evidence(self) -> list:

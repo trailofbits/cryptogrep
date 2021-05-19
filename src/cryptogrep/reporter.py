@@ -1,6 +1,7 @@
 from typing import List, Optional, Dict
 from abc import ABC, abstractmethod
 from collections import defaultdict
+from pathlib import PurePath
 
 from .ascii_table import AsciiTable, Alignment
 from .deny_list import DenyList
@@ -9,7 +10,7 @@ from .color import Color
 
 
 class Reporter(ABC):
-    
+
     @abstractmethod
     def get_report(self, _: List[Evidence]) -> str:
         raise NotImplementedError("must be implemented by all concrete subclasses")
@@ -101,4 +102,46 @@ class HotspotReporter(Reporter):
             else:
                 result += Color.RED(f"\n  {evd_type}") + " (Hotspots by API type) 💥\n"
             result += str(self.get_table(src_paths)) + "\n"
+        return result
+
+
+class ApiGlobReporter(Reporter):
+
+    def __init__(self, api_glob: str, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+        self.api_glob = api_glob
+        if deny_list is None:
+            deny_list = DenyList.get_default()
+        self.allow_list = allow_list
+        self.deny_list = deny_list
+
+    def is_allowed(self, evd_type: str) -> bool:
+        if self.allow_list is not None and evd_type not in self.allow_list:
+            return False
+        elif self.deny_list is not None and evd_type in self.deny_list:
+            return False
+        else:
+            return True
+
+    def get_table(self, api_evd: List[Evidence]):
+        table = (AsciiTable()
+            .with_widths([25, 15, 15])
+            .with_titles(["Location", "Library", "API"], color=Color.YELLOW)
+            .with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])
+        )
+        for evd in sorted(api_evd, key=lambda e: e.source_path):
+            location = f"{evd.source_path}"
+            location += f":{evd.start_point[0]}:{evd.start_point[1]}"
+            location += f":{evd.end_point[0]}:{evd.end_point[1]}"
+            if self.is_allowed(evd.evidence_type):
+                table.add_row([location, evd.library_name, evd.matching_str])
+            else:
+                table.add_row([location, evd.library_name, evd.matching_str], Color.RED, "💥")
+        return table
+
+    def get_report(self, api_evd: List[Evidence]) -> str:
+        result = Color.BLUE(f"\n  {self.api_glob}") + " (Matches by location)\n"
+        matching_evd = list(filter(
+            lambda e:  PurePath(e.evidence_type).match(self.api_glob), api_evd
+        ))
+        result += str(self.get_table(matching_evd)) + "\n"
         return result

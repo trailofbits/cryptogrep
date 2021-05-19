@@ -2,7 +2,7 @@ from cryptogrep import logger
 from cryptogrep.language import Language
 from cryptogrep.source_tree import SourceTree
 from cryptogrep.evidence import EvidenceEncoder
-from cryptogrep.reporter import LibraryReporter, HotspotReporter
+from cryptogrep.reporter import LibraryReporter, HotspotReporter, ApiGlobReporter
 
 from pathlib import Path
 from click_help_colors import HelpColorsGroup
@@ -48,35 +48,35 @@ def report():
 
 @report.command(
     "libraries",
-    help="Generate report of API types ordered by library."
+    help="generate report of api types ordered by library."
 )
 @click.option(
     "--language",
     required=True,
-    metavar="STR",
+    metavar="str",
     type=str,
-    help=f"Source code language."
+    help=f"source code language."
 )
 @click.option(
     "--source-path",
     default=Path.cwd(),
     type=Path,
-    metavar="PATH",
-    help="Path to source root directory (default is '.')."
+    metavar="path",
+    help="path to source root directory (default is '.')."
 )
 @click.option(
     "--ignore-files",
     type=str,
     default=None,
-    metavar="STR",
-    help="Ignore paths matching the given pattern."
+    metavar="str",
+    help="ignore paths matching the given pattern."
 )
 @click.option(
     "--ignore-keywords",
     type=str,
     default=None,
     metavar="str",
-    help="Ignore keywords matching the given pattern."
+    help="ignore keywords matching the given pattern."
 )
 def library(
     language: str,
@@ -142,6 +142,63 @@ def hotspots(
     )
     api_evd = tree.get_api_evidence()
     print(HotspotReporter().get_report(api_evd))
+
+
+@report.command(
+    "api-type",
+    help="Generate report for a specific (family of) API type(s)."
+)
+@click.option(
+    "--language",
+    required=True,
+    metavar="STR",
+    type=str,
+    help=f"Source code language."
+)
+@click.option(
+    "--source-path",
+    default=Path.cwd(),
+    type=Path,
+    metavar="PATH",
+    help="Path to source root directory (default is '.')."
+)
+@click.option(
+    "--ignore-files",
+    type=str,
+    default=None,
+    metavar="STR",
+    help="Ignore paths matching the given pattern."
+)
+@click.option(
+    "--ignore-keywords",
+    type=str,
+    default=None,
+    metavar="str",
+    help="Ignore keywords matching the given pattern."
+)
+@click.option(
+    "--api-type",
+    type=str,
+    default=None,
+    metavar="str",
+    help="Include API types matching the given glob expression."
+)
+def api_types(
+    language: str,
+    source_path: Path,
+    ignore_files: str,
+    ignore_keywords: str,
+    api_type: str,
+):
+    language = Language.from_str(language)
+    tree = SourceTree(
+        source_path,
+        language,
+        ignore_files,
+        ignore_keywords
+    )
+    api_evd = tree.get_api_evidence()
+    print(ApiGlobReporter(api_type).get_report(api_evd))
 
 
 @cli.command(

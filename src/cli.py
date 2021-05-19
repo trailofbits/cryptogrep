@@ -48,7 +48,7 @@ def report():
 
 @report.command(
     "libraries",
-    help="generate report of api types ordered by library."
+    help="generate report of API types ordered by library."
 )
 @click.option(
     "--language",

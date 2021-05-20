@@ -53,7 +53,7 @@ def report():
 @click.option(
     "--language",
     required=True,
-    metavar="str",
+    metavar="STR",
     type=str,
     help=f"source code language."
 )
@@ -61,21 +61,21 @@ def report():
     "--source-path",
     default=Path.cwd(),
     type=Path,
-    metavar="path",
+    metavar="PATH",
     help="path to source root directory (default is '.')."
 )
 @click.option(
     "--ignore-files",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="ignore paths matching the given pattern."
 )
 @click.option(
     "--ignore-keywords",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="ignore keywords matching the given pattern."
 )
 def library(
@@ -124,7 +124,7 @@ def library(
     "--ignore-keywords",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="Ignore keywords matching the given pattern."
 )
 def hotspots(
@@ -173,14 +173,13 @@ def hotspots(
     "--ignore-keywords",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="Ignore keywords matching the given pattern."
 )
 @click.option(
     "--api-type",
     type=str,
-    default=None,
-    metavar="str",
+    metavar="STR",
     help="Include API types matching the given pattern."
 )
 def api_types(
@@ -230,7 +229,7 @@ def api_types(
     "--ignore-keywords",
     type=str,
     default=None,
-    metavar="str",
+    metavar="STR",
     help="Ignore keywords matching the given pattern."
 )
 def scan(

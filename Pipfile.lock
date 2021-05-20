@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "8fbed5f5cb0e2b070a0a5c96e2fcbe70c5e772787eae593e1538b5e048fc0d59"
+            "sha256": "f7c1dc42bcc0e69020b32c712a4bb47f23e41de6c0e8f9bec02786ab192e2a97"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -47,16 +47,6 @@
             ],
             "index": "pypi",
             "version": "==0.5.3"
-        },
-        "pyenchant": {
-            "hashes": [
-                "sha256:5f5fbf99283136ad0e56660343ec4f16713981e340984ce9487de756fce022c6",
-                "sha256:6b97e9a9f132fa7c9029a6635d821ccad67d4980e68186d02c765b4256b6f152",
-                "sha256:f22cc6e342d4e6a027296c59ae8ad4d5b2f281da1ecbe0e839a9e5f5d243b33d",
-                "sha256:f649f36fa90cb950d10b1a70bca50be7799ec759aa478353f08dcef579c097ee"
-            ],
-            "index": "pypi",
-            "version": "==3.2.0"
         },
         "structlog": {
             "hashes": [

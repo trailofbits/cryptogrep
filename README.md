@@ -45,7 +45,10 @@ to initialize submodules. To install Cryptogrep, run
 
 ## Scanning a Code Base
 
-![](doc/cryptogrep-report.gif)
+![Output from cryptogrep report](doc/cryptogrep-report.gif)
+
+
+### `cryptogrep report libraries`
 
 To generate a quick report of which cryptographic APIs are used throughout
 a code base you simply run `cryptogrep report libraries`. This generates
@@ -71,6 +74,9 @@ used anywhere in the code base. (If no allow or deny list is given, Cryptogrep
 will use sensible defaults to highlight use of deprecated cryptographic
 primitives such as MD5 and SHA1.) 
 
+
+### `cryptogrep report hotspots`
+
 To drill down and get a report of where any of the algorithms and protocols
 reported by Cryptogrep are used, simply run `cryptogrep report hotspots`. This
 generates a report listing the source files containing a high frequency of
@@ -88,6 +94,8 @@ calls to a given cryptographic API.
     --ignore-keywords str  Ignore keywords matching the given pattern.
     --help                 Show this message and exit.
 ```
+
+### `cryptogrep report api-type`
 
 To get more information about a specific family of APIs (like all asymmetric
 ciphers or all hash functions) used in the code base you can use `cryptogrep

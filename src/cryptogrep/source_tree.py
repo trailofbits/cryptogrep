@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import List, Any
 
 from .language import Language
-from .evidence import FunctionCallEvidence
+from .evidence import Evidence, FunctionCallEvidence
 from .keyword_matcher import KeywordMatcher
 from .import_resolution import ImportResolution
 from .source_file import SourceFile, FunctionCall
@@ -13,8 +13,6 @@ from . import error
 
 
 class SourceTree:
-
-    MIN_GENERIC_LEN = 8
 
     def __init__(self, path: Path, language: Language, ignore_files: str = None, ignore_keywords: str = None):
         self.path = path.resolve()
@@ -51,13 +49,17 @@ class SourceTree:
                         logger.warning(f"failed to open '{path}'")
         else:
             raise error.SourceFileNotFound(f"failed to read '{self.path}'")
+
     @lru_cache
     def get_source_file(self, path: Path):
+        """
+        Get a SourceFile instance corresponding to the path. The result is
+        cached using the functools lru_cache.
+        """
         if path.is_file():
             return SourceFile.for_language(self.language, path)
         else:
             raise error.SourceFileNotFound(f"file '{path}' not found")
-
 
     def update_api_definition(self, api_def: dict, module_name: str, key: str, value: str):
         if module_name not in api_def:
@@ -65,7 +67,6 @@ class SourceTree:
         if key not in api_def[module_name]:
             api_def[module_name][key] = list()
         api_def[module_name][key].append(value)
-        return
 
     def get_api_definition(self, name: str, prefix: str, version: int) -> dict:
         """
@@ -122,6 +123,9 @@ class SourceTree:
             module_name: str,
             evidence_type: str
         ):
+        """
+        Add new API evidence to the list.
+        """
         api_evd.append(FunctionCallEvidence(
             source_path=function.source_file.path.relative_to(self.path),
             start_point=function.start_point,
@@ -132,7 +136,7 @@ class SourceTree:
             matching_str=function.function_name
         ))
 
-    def get_api_evidence(self) -> list:
+    def get_api_evidence(self) -> List[Evidence]:
         api_evd = list()
         kw_matcher = KeywordMatcher(
             self.language,
@@ -141,11 +145,14 @@ class SourceTree:
         )
         import_res = ImportResolution.for_language(self.language)
         for source_file in self.walk_tree():
-            logger.trace(f"scanning {source_file.path}")
+            logger.trace(f"scanning {source_file.get_relative_path(self.root_path)}")
             imported_modules = [
                 module.normalized_name for module in
                 import_res.get_imported_modules(self, source_file)
             ]
+            logger.trace(f"import resolution returned {len(imported_modules)} imports:")
+            for module_name in imported_modules:
+                logger.trace(f"  {module_name}")
             for function in source_file.get_called_functions():
                 for module_name in imported_modules:
                     for match in kw_matcher.search(function.function_name, module_name):

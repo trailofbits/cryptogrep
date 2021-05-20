@@ -51,9 +51,11 @@ class LibraryReporter(Reporter):
         evd_by_lib = defaultdict(lambda: defaultdict(int))
         for evd in api_evd:
             evd_by_lib[evd.library_name][evd.evidence_type] += 1
-        for lib_name, evd_types in sorted(evd_by_lib.items()):
+        for table_index, (lib_name, evd_types) in enumerate(sorted(evd_by_lib.items())):
+            if table_index > 0:
+                result += "\n"
             result += Color.BLUE(f"\n  {lib_name}") + " (API use by library)\n"
-            result += str(self.get_table(evd_types)) + "\n"
+            result += str(self.get_table(evd_types))
         return result
 
 
@@ -94,12 +96,14 @@ class HotspotReporter(Reporter):
         path_by_evd = defaultdict(lambda: defaultdict(int))
         for evd in api_evd:
             path_by_evd[evd.evidence_type][evd.source_path] += 1
-        for evd_type, src_paths in sorted(path_by_evd.items()):
+        for table_index, (evd_type, src_paths) in enumerate(sorted(path_by_evd.items())):
+            if table_index > 0:
+                result += "\n"
             if self.is_allowed(evd_type):
                 result += Color.BLUE(f"\n  {evd_type}") + " (Hotspots by API type)\n"
             else:
                 result += Color.RED(f"\n  {evd_type}") + " (Hotspots by API type) 💥\n"
-            result += str(self.get_table(src_paths)) + "\n"
+            result += str(self.get_table(src_paths))
         return result
 
 
@@ -131,6 +135,7 @@ class ApiGlobReporter(Reporter):
             if self.is_allowed(evd.evidence_type):
                 table.add_row([location, evd.library_name, evd.matching_str])
             else:
+                self.warn = True
                 table.add_row([location, evd.library_name, evd.matching_str], Color.RED, "💥")
         return table
 
@@ -139,5 +144,5 @@ class ApiGlobReporter(Reporter):
         matching_evd = list(filter(
             lambda e:  PurePath(e.evidence_type).match(self.api_glob), api_evd
         ))
-        result += str(self.get_table(matching_evd)) + "\n"
+        result += str(self.get_table(matching_evd))
         return result

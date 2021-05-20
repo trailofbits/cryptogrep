@@ -64,7 +64,7 @@ used by the code base.
     --language STR         Source code language.  [required]
     --source-path PATH     Path to source root directory (default is '.').
     --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords str  Ignore keywords matching the given pattern.
+    --ignore-keywords STR  Ignore keywords matching the given pattern.
     --help                 Show this message and exit.
 ```
 
@@ -91,7 +91,7 @@ calls to a given cryptographic API.
     --language STR         Source code language.  [required]
     --source-path PATH     Path to source root directory (default is '.').
     --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords str  Ignore keywords matching the given pattern.
+    --ignore-keywords STR  Ignore keywords matching the given pattern.
     --help                 Show this message and exit.
 ```
 
@@ -113,8 +113,8 @@ Options:
   --language STR         Source code language.  [required]
   --source-path PATH     Path to source root directory (default is '.').
   --ignore-files STR     Ignore paths matching the given pattern.
-  --ignore-keywords str  Ignore keywords matching the given pattern.
-  --api-type str         Include API types matching the given pattern.
+  --ignore-keywords STR  Ignore keywords matching the given pattern.
+  --api-type STR         Include API types matching the given pattern.
   --help                 Show this message and exit.
 ```
 
@@ -133,7 +133,7 @@ run `cryptogrep scan`.
     --language STR         Source code language.  [required]
     --source-path PATH     Path to source root directory (default is '.').
     --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords str  Ignore keywords matching the given pattern.
+    --ignore-keywords STR  Ignore keywords matching the given pattern.
     --help                 Show this message and exit.
 ```
 
@@ -159,8 +159,8 @@ extension `.toml` under the `cryptogrep/data/<language>` directory. The
     --version INT          Version of the API definition.  [required]
     --library-name STR     Name of the parsed library.  [required]
     --library-path PATH    Path to library root directory (default is '.').
-    --ignore-files str     Ignore paths matching the given pattern.
-    --ignore-keywords str  ignore keywords matching the given pattern.
+    --ignore-files STR     Ignore paths matching the given pattern.
+    --ignore-keywords STR  ignore keywords matching the given pattern.
     --help                 Show this message and exit.
 ```
 

@@ -22,11 +22,25 @@ def test_go_imports():
         node in parser.get_imported_modules(tree)
     ]
     assert package_names == [
-        '"bytes"',
+        '"common"',
         '"crypto/aes"',
-        '"crypto/cipher"'
+        '"crypto/rand"'
     ]
 
+
+def test_go_calls():
+    parser = GoParser()
+    source_file = get_test_dir() / "test_parser.go"
+    source_bytes = source_file.read_bytes()
+    tree = parser.parse_bytes(source_bytes)
+    function_calls = [
+        get_utf8_from_node(source_bytes, node) for
+        node in parser.get_function_calls(tree)
+    ]
+    assert function_calls == [
+        'rand.Read',
+        'aes.NewCipher'
+    ]
 
 def test_cpp_includes():
     parser = CppParser()

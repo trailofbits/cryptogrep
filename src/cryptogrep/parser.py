@@ -162,7 +162,7 @@ class GoParser(Parser):
     def get_function_calls(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:
         return self.query_tree(tree, """
             (call_expression
-                function: (identifier) @function_name)
+                function: (_) @function_name)
         """)
 
     def get_method_calls(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:

@@ -158,6 +158,10 @@ version = 1
   "libpgp",
 ]
 
+"algorithm/symmetric/AuthenticatedEncryption" = [
+  "secretbox"
+]
+
 "algorithm/symmetric/block-cipher/AES" = [
   "Advanced Encryption Standard",
   "\\bAES_",
@@ -281,9 +285,8 @@ version = 1
   "0x1B, 0x32, 0x33, 0x5A",
 ]
 
-#algorithm/asymmetric.block-cipher.NOEKEON
-NOEKEON = [
-  "\\bnoekeon",
+"algorithm/asymmetric/block-cipher/NOEKEON" = [
+  "noekeon",
 ]
 
 "algorithm/asymmetric/block-cipher/RC2" = [
@@ -596,16 +599,20 @@ NOEKEON = [
   "Poly1305",
 ]
 
+"algorithm/mac/SipHash" = [
+  "SipHash",
+]
+
 "algorithm/kdf/Argon2" = [
-  "\\bArgon2",
+  "Argon2",
 ]
 
 "algorithm/kdf/PBKDF2" = [
-  "\\bPBKDF2",
+  "PBKDF2",
 ]
 
 "algorithm/kdf/Bcrypt" = [
-  "\\bBcrypt",
+  "Bcrypt",
 ]
 
 "algorithm/kdf/HKDF" = [
@@ -613,11 +620,12 @@ NOEKEON = [
 ]
 
 "algorithm/kdf/Scrypt" = [
-  "\\bScrypt",
+  "Scrypt",
 ]
 
 "algorithm/kdf/S2K" = [
   "\\bS2K\\b",
+  "_s2k_",
 ]
 
 
@@ -640,6 +648,8 @@ NOEKEON = [
 "protocol/kerberos" = [
   "kerberos",
   "\\bKRB5_",
+  "_KRB5\\b",
+  "_KRB5_",
   "\\bkrb5\\b",
 ]
 
@@ -690,8 +700,6 @@ NOEKEON = [
   "_TLS\\b",
   "\\bTLS\\b",
   "TLSv1",
-  "mbedtls",
-  "\\bgnutls",
   "\\btls_cipher",
   "\\btls_server",
   "\\btls_client",

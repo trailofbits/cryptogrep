@@ -93,7 +93,7 @@ version = 1
 ]
 
 ["sodium/crypto_shorthash_siphash24.h"]
-"generic/Crypto" = [
+"algorithm/mac/SipHash" = [
   "crypto_shorthash_siphash24",
   "crypto_shorthash_siphash24_bytes",
   "crypto_shorthash_siphash24_keybytes",
@@ -485,6 +485,16 @@ version = 1
 ]
 
 ["sodium/crypto_secretbox_xchacha20poly1305.h"]
+"algorithm/symmetric/AuthenticatedEncryption" = [
+  "crypto_secretbox_xchacha20poly1305_detached",
+  "crypto_secretbox_xchacha20poly1305_easy",
+  "crypto_secretbox_xchacha20poly1305_keybytes",
+  "crypto_secretbox_xchacha20poly1305_macbytes",
+  "crypto_secretbox_xchacha20poly1305_messagebytes_max",
+  "crypto_secretbox_xchacha20poly1305_noncebytes",
+  "crypto_secretbox_xchacha20poly1305_open_detached",
+  "crypto_secretbox_xchacha20poly1305_open_easy",
+]
 "algorithm/asymmetric/stream-cipher/ChaCha20" = [
   "crypto_secretbox_xchacha20poly1305_detached",
   "crypto_secretbox_xchacha20poly1305_easy",
@@ -516,10 +526,12 @@ version = 1
 ]
 
 ["sodium/crypto_pwhash.h"]
-"generic/Crypto" = [
-  "crypto_pwhash",
+"algorithm/kdf/Argon2" = [
   "crypto_pwhash_alg_argon2i13",
   "crypto_pwhash_alg_argon2id13",
+]
+"generic/Crypto" = [
+  "crypto_pwhash",
   "crypto_pwhash_alg_default",
   "crypto_pwhash_bytes_max",
   "crypto_pwhash_bytes_min",
@@ -625,7 +637,7 @@ version = 1
 ]
 
 ["sodium/crypto_pwhash_argon2id.h"]
-"generic/Crypto" = [
+"algorithm/kdf/Argon2" = [
   "crypto_pwhash_argon2id",
   "crypto_pwhash_argon2id_alg_argon2id13",
   "crypto_pwhash_argon2id_bytes_max",
@@ -710,6 +722,28 @@ version = 1
   "crypto_pwhash_scryptsalsa208sha256_strprefix",
 ]
 "algorithm/hash/SHA2" = [
+  "crypto_pwhash_scryptsalsa208sha256",
+  "crypto_pwhash_scryptsalsa208sha256_bytes_max",
+  "crypto_pwhash_scryptsalsa208sha256_bytes_min",
+  "crypto_pwhash_scryptsalsa208sha256_ll",
+  "crypto_pwhash_scryptsalsa208sha256_memlimit_interactive",
+  "crypto_pwhash_scryptsalsa208sha256_memlimit_max",
+  "crypto_pwhash_scryptsalsa208sha256_memlimit_min",
+  "crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive",
+  "crypto_pwhash_scryptsalsa208sha256_opslimit_interactive",
+  "crypto_pwhash_scryptsalsa208sha256_opslimit_max",
+  "crypto_pwhash_scryptsalsa208sha256_opslimit_min",
+  "crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive",
+  "crypto_pwhash_scryptsalsa208sha256_passwd_max",
+  "crypto_pwhash_scryptsalsa208sha256_passwd_min",
+  "crypto_pwhash_scryptsalsa208sha256_saltbytes",
+  "crypto_pwhash_scryptsalsa208sha256_str",
+  "crypto_pwhash_scryptsalsa208sha256_str_needs_rehash",
+  "crypto_pwhash_scryptsalsa208sha256_str_verify",
+  "crypto_pwhash_scryptsalsa208sha256_strbytes",
+  "crypto_pwhash_scryptsalsa208sha256_strprefix",
+]
+"algorithm/kdf/Scrypt" = [
   "crypto_pwhash_scryptsalsa208sha256",
   "crypto_pwhash_scryptsalsa208sha256_bytes_max",
   "crypto_pwhash_scryptsalsa208sha256_bytes_min",
@@ -877,7 +911,7 @@ version = 1
 ]
 
 ["sodium/crypto_pwhash_argon2i.h"]
-"generic/Crypto" = [
+"algorithm/kdf/Argon2" = [
   "crypto_pwhash_argon2i",
   "crypto_pwhash_argon2i_alg_argon2i13",
   "crypto_pwhash_argon2i_bytes_max",
@@ -920,6 +954,17 @@ version = 1
 ]
 
 ["sodium/crypto_secretbox_xsalsa20poly1305.h"]
+"algorithm/symmetric/AuthenticatedEncryption" = [
+  "crypto_secretbox_xsalsa20poly1305",
+  "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
+  "crypto_secretbox_xsalsa20poly1305_keybytes",
+  "crypto_secretbox_xsalsa20poly1305_keygen",
+  "crypto_secretbox_xsalsa20poly1305_macbytes",
+  "crypto_secretbox_xsalsa20poly1305_messagebytes_max",
+  "crypto_secretbox_xsalsa20poly1305_noncebytes",
+  "crypto_secretbox_xsalsa20poly1305_open",
+  "crypto_secretbox_xsalsa20poly1305_zerobytes",
+]
 "algorithm/asymmetric/stream-cipher/Salsa20" = [
   "crypto_secretbox_xsalsa20poly1305",
   "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
@@ -955,7 +1000,7 @@ version = 1
 ]
 
 ["sodium/crypto_secretbox.h"]
-"generic/Crypto" = [
+"algorithm/symmetric/AuthenticatedEncryption" = [
   "crypto_secretbox",
   "crypto_secretbox_boxzerobytes",
   "crypto_secretbox_detached",

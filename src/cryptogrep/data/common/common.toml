@@ -90,6 +90,7 @@ version = 1
   "curve25519",
   "ed25519",
   "x25519",
+  "ristretto",
   "\\bEC2NP",
   "_EC2NP_",
   "_EC2NP\\b",

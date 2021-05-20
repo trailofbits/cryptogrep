@@ -201,7 +201,7 @@ version = 1
 ]
 
 ["sodium/crypto_scalarmult_ristretto255.h"]
-"generic/Crypto" = [
+"algorithm/asymmetric/ECC" = [
   "crypto_scalarmult_ristretto255",
   "crypto_scalarmult_ristretto255_base",
   "crypto_scalarmult_ristretto255_bytes",
@@ -329,7 +329,7 @@ version = 1
 ]
 
 ["sodium/crypto_core_ristretto255.h"]
-"generic/Crypto" = [
+"algorithm/asymmetric/ECC" = [
   "crypto_core_ristretto255_add",
   "crypto_core_ristretto255_bytes",
   "crypto_core_ristretto255_from_hash",

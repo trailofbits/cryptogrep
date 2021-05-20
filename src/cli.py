@@ -1,4 +1,3 @@
-from cryptogrep import logger
 from cryptogrep.language import Language
 from cryptogrep.source_tree import SourceTree
 from cryptogrep.evidence import EvidenceEncoder
@@ -12,7 +11,6 @@ import json
 import click
 
 
-
 class KeywordEncoder(toml.TomlEncoder):
 
     def dump_list(self, input_list):
@@ -22,7 +20,7 @@ class KeywordEncoder(toml.TomlEncoder):
         for item in input_list:
             items.append(str(self.dump_value(item)))
         for item in sorted(items):
-            result += f"  {item},\n" 
+            result += f"  {item},\n"
         result += "]"
         return result
 
@@ -55,7 +53,7 @@ def report():
     required=True,
     metavar="STR",
     type=str,
-    help=f"source code language."
+    help="source code language."
 )
 @click.option(
     "--source-path",
@@ -104,7 +102,7 @@ def library(
     required=True,
     metavar="STR",
     type=str,
-    help=f"Source code language."
+    help="Source code language."
 )
 @click.option(
     "--source-path",
@@ -153,7 +151,7 @@ def hotspots(
     required=True,
     metavar="STR",
     type=str,
-    help=f"Source code language."
+    help="Source code language."
 )
 @click.option(
     "--source-path",
@@ -209,7 +207,7 @@ def api_types(
     required=True,
     metavar="STR",
     type=str,
-    help=f"Source code language."
+    help="Source code language."
 )
 @click.option(
     "--source-path",
@@ -258,14 +256,14 @@ def scan(
     required=True,
     metavar="STR",
     type=str,
-    help=f"Source code language."
+    help="Source code language."
 )
 @click.option(
     "--version",
     type=int,
     required=True,
     metavar="INT",
-    help=f"Version of the API definition."
+    help="Version of the API definition."
 )
 @click.option(
     "--library-name",

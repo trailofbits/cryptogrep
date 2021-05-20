@@ -1,6 +1,5 @@
 
 
-
 class CryptoGrepError(Exception):
     """
     Base class for cryptogrep errors.

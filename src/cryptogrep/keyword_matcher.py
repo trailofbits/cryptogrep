@@ -50,7 +50,7 @@ class KeywordMatcher:
             for keyword in keywords:
                 logger.trace(f"  {keyword}")
             result[api_type] = re.compile(
-                "|".join(keyword for keyword in keywords), 
+                "|".join(keyword for keyword in keywords),
                 flags=self.regex_flags
             )
         return result

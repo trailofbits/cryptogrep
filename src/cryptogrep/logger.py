@@ -14,6 +14,7 @@ DEFAULT_LEVEL = "INFO"
 def trace(*args):
     log("TRACE", *args)
 
+
 def debug(*args):
     log("DEBUG", *args)
 

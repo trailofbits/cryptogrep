@@ -74,4 +74,3 @@ class CppImportResolution(ImportResolution):
         self.import_locks[relative_path] = False
         self.import_cache[relative_path] = transitive_imports
         return transitive_imports
-

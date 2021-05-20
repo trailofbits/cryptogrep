@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from typing import List, Tuple, Optional
 from abc import ABC, abstractmethod
 from pathlib import Path, PurePath
 from dataclasses import dataclass
-from enum import Enum
+from typing import List, Tuple
 
 import tree_sitter
 
@@ -238,7 +237,7 @@ class GoSourceFile(SourceFile):
 
     def get_exported_functions(self) -> List[FunctionDefinition]:
         return list(filter(
-            lambda f: f.function_name[0].isupper(), 
+            lambda f: f.function_name[0].isupper(),
             self.get_defined_functions()
         ))
 
@@ -254,7 +253,7 @@ class CppSourceFile(SourceFile):
         Returns true if the file is a header file.
         """
         return (
-            len(self.path.suffix) >= 2 and 
+            len(self.path.suffix) >= 2 and
             self.path.suffix[1].lower() == "h"
         )
 

@@ -5,8 +5,6 @@ from abc import ABC, abstractmethod
 import sys
 import tree_sitter
 
-from .language import Language
-
 from . import error
 from . import logger
 
@@ -51,15 +49,15 @@ def build_languages(*args: List[Path]):
         raise error.LanguageError("no language parsers available")
     logger.info(
         "building tree-sitter parser(s) for",
-        ", ".join(str(l.name) for l in languages)
+        ", ".join(str(lang.name) for lang in languages)
     )
     try:
         tree_sitter.Language.build_library(
             str(get_tree_sitter_path()),
-            [str(l) for l in languages]
+            [str(lang) for lang in languages]
         )
     except FileNotFoundError:
-        raise LanguageError("could not find tree-sitter parsers (try 'git submodule update --init')")
+        raise error.LanguageError("could not find tree-sitter parsers (try 'git submodule update --init')")
 
 
 def get_tree_sitter_library():
@@ -79,7 +77,7 @@ class Parser(ABC):
     def parse_bytes(self, source_bytes: bytes) -> tree_sitter.Tree:
         return self.parser.parse(source_bytes)
 
-    def query_tree(self, tree: tree_sitter.Tree , query_str: str):
+    def query_tree(self, tree: tree_sitter.Tree, query_str: str):
         query = self.language.query(query_str)
         return [capture[0] for capture in query.captures(tree.root_node)]
 
@@ -134,7 +132,7 @@ class GoParser(Parser):
         if len(nodes) == 1:
             return nodes[0]
         else:
-            raise LanguageError("failed to parse package name")
+            raise error.LanguageError("failed to parse package name")
 
     def get_imported_modules(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:
         return self.query_tree(tree, """
@@ -152,9 +150,9 @@ class GoParser(Parser):
         return self.query_tree(tree, """
             (method_declaration
                 receiver: (parameter_list (
-                    parameter_declaration name: (identifier) 
+                    parameter_declaration name: (identifier)
                     type: (type_identifier) @class_name
-                )) 
+                ))
                 name: (field_identifier) @method_name
             )
         """)
@@ -194,7 +192,7 @@ class CppParser(Parser):
                 declarator: (identifier) @function_name)
         """)
 
-    def get_method_definitions(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:
+    def get_method_definitions(self, _: tree_sitter.Tree) -> List[tree_sitter.Node]:
         raise NotImplementedError("must be implemented by all concrete subclasses")
 
     def get_function_calls(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:
@@ -203,5 +201,5 @@ class CppParser(Parser):
                 function: (identifier) @function_name)
         """)
 
-    def get_method_calls(self, tree: tree_sitter.Tree) -> List[tree_sitter.Node]:
+    def get_method_calls(self, _: tree_sitter.Tree) -> List[tree_sitter.Node]:
         raise NotImplementedError("must be implemented by all concrete subclasses")

@@ -3,6 +3,7 @@ from json import JSONEncoder
 from pathlib import Path
 from typing import Tuple
 
+
 @dataclass
 class Evidence:
     source_path: Path
@@ -17,7 +18,6 @@ class Evidence:
 @dataclass
 class FunctionCallEvidence(Evidence):
     api_type: str = "api/FunctionCall"
-
 
 
 @dataclass

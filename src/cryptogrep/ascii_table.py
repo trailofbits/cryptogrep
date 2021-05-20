@@ -18,7 +18,7 @@ class AsciiTable:
     PADDING = 1
 
     def __init__(
-        self, 
+        self,
         titles: Optional[List[str]] = None,
         title_color: Optional[Color] = None,
         title_alignments: Optional[List[Alignment]] = None,
@@ -99,7 +99,12 @@ class AsciiTable:
             row_width = 0
         return max(self.min_widths[column], row_width)
 
-    def with_titles(self, cells: List[str], color: Optional[Color] = None, alignments: Optional[List[Alignment]] = None) -> Any:
+    def with_titles(
+            self,
+            cells: List[str],
+            color: Optional[Color] = None,
+            alignments: Optional[List[Alignment]] = None
+    ) -> Any:
         self.titles = (cells, color, alignments)
         return self
 
@@ -116,10 +121,10 @@ class AsciiTable:
         return self
 
     def layout_row(
-        self, 
-        cells: List[Any], 
-        color: Optional[Color] = None, 
-        icon: Optional[str] = None, 
+        self,
+        cells: List[Any],
+        color: Optional[Color] = None,
+        icon: Optional[str] = None,
         alignments: Optional[List[Alignment]] = None,
     ) -> str:
         # If column alignments are not specified we use the default.
@@ -153,4 +158,3 @@ class AsciiTable:
         if icon is not None:
             result += " " + icon
         return result
-

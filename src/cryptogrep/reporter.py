@@ -34,11 +34,10 @@ class LibraryReporter(Reporter):
             return True
 
     def get_table(self, evd_types: Dict[str, int]) -> AsciiTable:
-        table = (AsciiTable()
-            .with_widths([50, 5])
-            .with_titles(["API type", "Calls"], color=Color.YELLOW)
+        table = AsciiTable()                                         \
+            .with_widths([50, 5])                                    \
+            .with_titles(["API type", "Calls"], color=Color.YELLOW)  \
             .with_alignments([Alignment.LEFT, Alignment.RIGHT])
-        )
         evd_items = sorted(evd_types.items(), key=lambda e: -e[1])
         for evd_type, count in evd_items:
             if self.is_allowed(evd_type):
@@ -77,11 +76,10 @@ class HotspotReporter(Reporter):
             return True
 
     def get_table(self, src_paths: Dict[str, int]) -> AsciiTable:
-        table = (AsciiTable()
-            .with_widths([50, 5])
-            .with_titles(["Relative path", "Calls"], color=Color.YELLOW)
+        table = AsciiTable()                                              \
+            .with_widths([50, 5])                                         \
+            .with_titles(["Relative path", "Calls"], color=Color.YELLOW)  \
             .with_alignments([Alignment.LEFT, Alignment.RIGHT])
-        )
         src_items = sorted(src_paths.items(), key=lambda e: -e[1])
         if HotspotReporter.SHORTLIST_LEN is not None:
             shortlist = src_items[:HotspotReporter.SHORTLIST_LEN]
@@ -123,11 +121,10 @@ class ApiGlobReporter(Reporter):
             return True
 
     def get_table(self, api_evd: List[Evidence]):
-        table = (AsciiTable()
-            .with_widths([25, 15, 15])
-            .with_titles(["Location", "Library", "API"], color=Color.YELLOW)
+        table = AsciiTable()                                                  \
+            .with_widths([25, 15, 15])                                        \
+            .with_titles(["Location", "Library", "API"], color=Color.YELLOW)  \
             .with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])
-        )
         for evd in sorted(api_evd, key=lambda e: e.source_path):
             location = f"{evd.source_path}"
             location += f":{evd.start_point[0]}:{evd.start_point[1]}"

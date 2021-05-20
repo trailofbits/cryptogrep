@@ -55,4 +55,3 @@ class Language(str, Enum):
             if file_extension in lang.file_extensions:
                 return lang
         return Language.UNKNOWN
-

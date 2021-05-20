@@ -101,7 +101,7 @@ class SourceTree:
                         self.update_api_definition(
                             api_def,
                             prefix + module_name,
-                            key, 
+                            key,
                             function.qualified_name
                         )
                 else:
@@ -122,7 +122,7 @@ class SourceTree:
             library_name: str,
             module_name: str,
             evidence_type: str
-        ):
+    ):
         """
         Add new API evidence to the list.
         """
@@ -164,8 +164,7 @@ class SourceTree:
                             api_evd,
                             function,
                             library_name,
-                            module_name, 
+                            module_name,
                             evidence_type
                         )
         return api_evd
-

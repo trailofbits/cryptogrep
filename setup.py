@@ -39,7 +39,7 @@ package_data = {
 
 entry_points = """
     [console_scripts]
-    cryptogrep=cryptogrep.__main__:cli
+    cryptogrep=cli:cli
 """
 
 
@@ -47,8 +47,7 @@ setup(
     name="cryptogrep",
     version="0.1",
     description="Search for crypto API use in source code",
-    author="Fredrik Dahlgren",
-    author_email="fredrik.dahlgren@trailofbits.com",
+    author="Trail of Bits",
     packages=["cryptogrep"],
     package_dir={"cryptogrep": "src/cryptogrep"},
     package_data = package_data,

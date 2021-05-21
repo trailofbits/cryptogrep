@@ -21,6 +21,7 @@ comes with built in support for the following cryptographic APIs:
   - `NaCl` (C/C++)
   - `Nettle` (C/C++)
   - `OpenSSL` (C/C++)
+  - `Sweet B` (C++)
   - `tweetnacl` (C/C++)
   - `crypto` (Go)
   - `Tink` (Go)
@@ -74,7 +75,7 @@ It also is possible to pass in a list of allowed and/or denied algorithms, and
 Cryptogrep will warn you if an algorithm or a protocol which is not allowed is
 used anywhere in the code base. (If no allow or deny list is given, Cryptogrep
 will use sensible defaults to highlight use of deprecated cryptographic
-primitives such as MD5 and SHA1.) 
+primitives such as MD5 and SHA1.)
 
 
 ### `cryptogrep report hotspots`
@@ -104,7 +105,7 @@ ciphers or all hash functions) used in the code base you can use `cryptogrep
 report api-type`. This creates a report containing all locations a specific API
 type is used. The API type can be specified as a glob-like pattern. (Thus,
 specifying `--api-type="algorithm/asymmetric/*"` would generate a report
-containing all locations where asymmetric ciphers are used in the code base.) 
+containing all locations where asymmetric ciphers are used in the code base.)
 
 ```
 Usage: cryptogrep report api-type [OPTIONS]

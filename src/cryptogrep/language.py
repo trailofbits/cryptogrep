@@ -37,9 +37,7 @@ class Language(str, Enum):
 
     @property
     def file_globs(self) -> List[str]:
-        return [
-            "*." + ext for ext in self.file_extensions
-        ]
+        return ["*." + ext for ext in self.file_extensions]
 
     @staticmethod
     def from_str(name: str) -> Language:

@@ -7,9 +7,9 @@ from . import error
 
 
 class Alignment(Enum):
-    LEFT = 0,
-    RIGHT = 1,
-    CENTER = 2,
+    LEFT = (0,)
+    RIGHT = (1,)
+    CENTER = (2,)
 
 
 class AsciiTable:
@@ -23,7 +23,7 @@ class AsciiTable:
         title_color: Optional[Color] = None,
         title_alignments: Optional[List[Alignment]] = None,
         min_widths: Optional[List[int]] = None,
-        row_alignments: Optional[List[Alignment]] = None
+        row_alignments: Optional[List[Alignment]] = None,
     ):
         self.titles = (titles, title_color, title_alignments)
         self.min_widths = min_widths
@@ -84,8 +84,10 @@ class AsciiTable:
     @property
     def total_width(self):
         return (
-            sum(self.get_min_width(col) for col in range(self.nof_columns)) +
-            2 * AsciiTable.PADDING * self.nof_columns + self.nof_columns + 1
+            sum(self.get_min_width(col) for col in range(self.nof_columns))
+            + 2 * AsciiTable.PADDING * self.nof_columns
+            + self.nof_columns
+            + 1
         )
 
     @property
@@ -100,10 +102,10 @@ class AsciiTable:
         return max(self.min_widths[column], row_width)
 
     def with_titles(
-            self,
-            cells: List[str],
-            color: Optional[Color] = None,
-            alignments: Optional[List[Alignment]] = None
+        self,
+        cells: List[str],
+        color: Optional[Color] = None,
+        alignments: Optional[List[Alignment]] = None,
     ) -> Any:
         self.titles = (cells, color, alignments)
         return self
@@ -116,7 +118,12 @@ class AsciiTable:
         self.alignments = alignments
         return self
 
-    def add_row(self, cells: List[Any], color: Optional[Color] = None, icon: Optional[str] = None) -> Any:
+    def add_row(
+        self,
+        cells: List[Any],
+        color: Optional[Color] = None,
+        icon: Optional[str] = None,
+    ) -> Any:
         self.rows.append((cells, color, icon))
         return self
 
@@ -131,9 +138,13 @@ class AsciiTable:
         if alignments is None:
             alignments = self.alignments
         if len(cells) < self.nof_columns or len(alignments) < self.nof_columns:
-            raise error.AsciiTableError("failed to layout invalid ascii table row (row is too short)")
+            raise error.AsciiTableError(
+                "failed to layout invalid ascii table row (row is too short)"
+            )
         if len(cells) > self.nof_columns or len(alignments) > self.nof_columns:
-            raise error.AsciiTableError("failed to layout invalid ascii table row (row is too long)")
+            raise error.AsciiTableError(
+                "failed to layout invalid ascii table row (row is too long)"
+            )
 
         result = "|"
         for column, cell in enumerate(cells):
@@ -151,7 +162,9 @@ class AsciiTable:
                 right_padding = ((padding + 1) // 2) * " "
                 padded_cell = left_padding + cell + right_padding
             else:
-                raise error.AsciiTableError(f"unknown column alignment ({alignments[column]})")
+                raise error.AsciiTableError(
+                    f"unknown column alignment ({alignments[column]})"
+                )
             if color is not None:
                 padded_cell = color(padded_cell)
             result += padded_cell + AsciiTable.PADDING * " " + "|"

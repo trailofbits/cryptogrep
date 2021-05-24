@@ -14,9 +14,7 @@ def get_package_data(data_dir: Path):
     return package_data
 
 
-packages = [
-    "cryptogrep"
-]
+packages = ["cryptogrep"]
 
 
 install_requires = [
@@ -31,8 +29,8 @@ install_requires = [
 
 package_data = {
     "cryptogrep": (
-        get_package_data(get_root_dir() / "data") +
-        get_package_data(get_root_dir() / "tree_sitter")
+        get_package_data(get_root_dir() / "data")
+        + get_package_data(get_root_dir() / "tree_sitter")
     )
 }
 
@@ -50,7 +48,7 @@ setup(
     author="Trail of Bits",
     packages=["cryptogrep"],
     package_dir={"cryptogrep": "src/cryptogrep"},
-    package_data = package_data,
+    package_data=package_data,
     include_package_data=True,
     install_requires=install_requires,
     entry_points=entry_points,

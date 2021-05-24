@@ -8,7 +8,6 @@ from . import error
 
 
 class ImportResolution:
-
     @staticmethod
     def for_language(language: Language):
         if language == Language.GO:
@@ -27,19 +26,20 @@ class GoImportResolution(ImportResolution):
 
 
 class CppImportResolution(ImportResolution):
-
     def __init__(self):
         self.import_cache = dict()
         self.import_locks = dict()
 
     def is_system_module(self, module: ImportedModule) -> bool:
         return (
-            len(module.module_name) > 0 and
-            module.module_name[0] == "<" and
-            module.module_name[-1] == ">"
+            len(module.module_name) > 0
+            and module.module_name[0] == "<"
+            and module.module_name[-1] == ">"
         )
 
-    def get_imported_modules(self, source_tree, source_file: SourceFile) -> List[ImportedModule]:
+    def get_imported_modules(
+        self, source_tree, source_file: SourceFile
+    ) -> List[ImportedModule]:
         """
         Attempt to resolve transitive dependencies for module imports
         by walking a local neighbourhood of the source code tree.
@@ -67,8 +67,12 @@ class CppImportResolution(ImportResolution):
             module_path = (base_dir / module.normalized_name).resolve()
             try:
                 module_file = source_tree.get_source_file(module_path)
-                logger.trace(f"recursing into transitive import {module.normalized_name}")
-                transitive_imports += self.get_imported_modules(source_tree, module_file)
+                logger.trace(
+                    f"recursing into transitive import {module.normalized_name}"
+                )
+                transitive_imports += self.get_imported_modules(
+                    source_tree, module_file
+                )
             except error.SourceFileNotFound:
                 pass
         self.import_locks[relative_path] = False

@@ -11,8 +11,12 @@ from . import logger
 
 
 class KeywordMatcher:
-
-    def __init__(self, language: Language = Language.UNKNOWN, ignore_case: bool = True, ignore_keywords: str = None):
+    def __init__(
+        self,
+        language: Language = Language.UNKNOWN,
+        ignore_case: bool = True,
+        ignore_keywords: str = None,
+    ):
         self.keywords = dict()
         self.ignore_keywords = None
         self.regex_flags = re.ASCII
@@ -50,8 +54,7 @@ class KeywordMatcher:
             for keyword in keywords:
                 logger.trace(f"  {keyword}")
             result[api_type] = re.compile(
-                "|".join(keyword for keyword in keywords),
-                flags=self.regex_flags
+                "|".join(keyword for keyword in keywords), flags=self.regex_flags
             )
         return result
 
@@ -69,31 +72,45 @@ class KeywordMatcher:
                 version = keywords[key]
             else:
                 if key in result:
-                    raise error.KeywordMatcherError(f"unexpected API definition file format ({path.name})")
+                    raise error.KeywordMatcherError(
+                        f"unexpected API definition file format ({path.name})"
+                    )
                 try:
                     result[key] = self.load_api_for_module(keywords[key])
                 except error.KeywordMatcherError:
-                    raise error.KeywordMatcherError(f"unexpected API definition file format ({path.name})")
+                    raise error.KeywordMatcherError(
+                        f"unexpected API definition file format ({path.name})"
+                    )
         return name, version, result
 
     def load_api_definitions(self, language: Language):
         keyword_dir = self.get_keyword_dir(language)
         relative_dir = keyword_dir.relative_to(self.get_root_dir())
         keyword_paths = list(keyword_dir.glob("*.toml"))
-        logger.debug(f"loading {len(keyword_paths)} keyword list(s) from {relative_dir}")
+        logger.debug(
+            f"loading {len(keyword_paths)} keyword list(s) from {relative_dir}"
+        )
         for path in keyword_paths:
             name, version, result = self.load_api_for_library(path)
             relative_path = path.relative_to(self.get_root_dir())
             if name is None:
-                raise error.KeywordMatcherError(f"library name missing from {relative_path}")
+                raise error.KeywordMatcherError(
+                    f"library name missing from {relative_path}"
+                )
             if version is None:
                 raise error.KeywordMatcherError(f"version missing from {relative_path}")
             if len(result) == 0:
-                raise error.KeywordMatcherError(f"failed to load API definitions from {relative_path}")
-            logger.debug(f"{len(result)} modules loaded from version {version} of {relative_path}")
+                raise error.KeywordMatcherError(
+                    f"failed to load API definitions from {relative_path}"
+                )
+            logger.debug(
+                f"{len(result)} modules loaded from version {version} of {relative_path}"
+            )
             self.keywords[name] = result
 
-    def match(self, input_str: str, module_name: Optional[str] = None) -> List[Tuple[str, str, str]]:
+    def match(
+        self, input_str: str, module_name: Optional[str] = None
+    ) -> List[Tuple[str, str, str]]:
         matches = list()
         for library_name, keywords in self.keywords.items():
             if module_name is not None and module_name in keywords:
@@ -107,7 +124,9 @@ class KeywordMatcher:
                             matches.append((library_name, module_name, api_type))
         return matches
 
-    def search(self, input_str: str, module_name: Optional[str] = None) -> List[Tuple[str, str, str]]:
+    def search(
+        self, input_str: str, module_name: Optional[str] = None
+    ) -> List[Tuple[str, str, str]]:
         matches = list()
         for library_name, keywords in self.keywords.items():
             if module_name is not None:

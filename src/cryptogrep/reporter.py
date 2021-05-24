@@ -10,15 +10,17 @@ from .color import Color
 
 
 class Reporter(ABC):
-
     @abstractmethod
     def get_report(self, _: List[Evidence]) -> str:
         raise NotImplementedError("must be implemented by all concrete subclasses")
 
 
 class LibraryReporter(Reporter):
-
-    def __init__(self, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+    def __init__(
+        self,
+        allow_list: Optional[List[str]] = None,
+        deny_list: Optional[List[str]] = None,
+    ):
         self.allow_list = allow_list
         if deny_list is None:
             self.deny_list = DenyList.get_default()
@@ -34,10 +36,12 @@ class LibraryReporter(Reporter):
             return True
 
     def get_table(self, evd_types: Dict[str, int]) -> AsciiTable:
-        table = AsciiTable()                                         \
-            .with_widths([50, 5])                                    \
-            .with_titles(["API type", "Calls"], color=Color.YELLOW)  \
+        table = (
+            AsciiTable()
+            .with_widths([50, 5])
+            .with_titles(["API type", "Calls"], color=Color.YELLOW)
             .with_alignments([Alignment.LEFT, Alignment.RIGHT])
+        )
         evd_items = sorted(evd_types.items(), key=lambda e: -e[1])
         for evd_type, count in evd_items:
             if self.is_allowed(evd_type):
@@ -63,7 +67,11 @@ class HotspotReporter(Reporter):
 
     SHORTLIST_LEN = 10
 
-    def __init__(self, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+    def __init__(
+        self,
+        allow_list: Optional[List[str]] = None,
+        deny_list: Optional[List[str]] = None,
+    ):
         if deny_list is None:
             deny_list = DenyList.get_default()
         self.allow_list = allow_list
@@ -78,13 +86,15 @@ class HotspotReporter(Reporter):
             return True
 
     def get_table(self, src_paths: Dict[str, int]) -> AsciiTable:
-        table = AsciiTable()                                              \
-            .with_widths([50, 5])                                         \
-            .with_titles(["Relative path", "Calls"], color=Color.YELLOW)  \
+        table = (
+            AsciiTable()
+            .with_widths([50, 5])
+            .with_titles(["Relative path", "Calls"], color=Color.YELLOW)
             .with_alignments([Alignment.LEFT, Alignment.RIGHT])
+        )
         src_items = sorted(src_paths.items(), key=lambda e: -e[1])
         if HotspotReporter.SHORTLIST_LEN is not None:
-            shortlist = src_items[:HotspotReporter.SHORTLIST_LEN]
+            shortlist = src_items[: HotspotReporter.SHORTLIST_LEN]
         else:
             shortlist = src_items
         for src_path, count in shortlist:
@@ -96,7 +106,9 @@ class HotspotReporter(Reporter):
         path_by_evd = defaultdict(lambda: defaultdict(int))
         for evd in api_evd:
             path_by_evd[evd.evidence_type][evd.source_path] += 1
-        for table_index, (evd_type, src_paths) in enumerate(sorted(path_by_evd.items())):
+        for table_index, (evd_type, src_paths) in enumerate(
+            sorted(path_by_evd.items())
+        ):
             if table_index > 0:
                 result += "\n"
             if self.is_allowed(evd_type):
@@ -108,8 +120,12 @@ class HotspotReporter(Reporter):
 
 
 class ApiGlobReporter(Reporter):
-
-    def __init__(self, api_glob: str, allow_list: Optional[List[str]] = None, deny_list: Optional[List[str]] = None):
+    def __init__(
+        self,
+        api_glob: str,
+        allow_list: Optional[List[str]] = None,
+        deny_list: Optional[List[str]] = None,
+    ):
         self.api_glob = api_glob
         if deny_list is None:
             deny_list = DenyList.get_default()
@@ -125,10 +141,12 @@ class ApiGlobReporter(Reporter):
             return True
 
     def get_table(self, api_evd: List[Evidence]):
-        table = AsciiTable()                                                  \
-            .with_widths([25, 15, 15])                                        \
-            .with_titles(["Location", "Library", "API"], color=Color.YELLOW)  \
+        table = (
+            AsciiTable()
+            .with_widths([25, 15, 15])
+            .with_titles(["Location", "Library", "API"], color=Color.YELLOW)
             .with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])
+        )
         for evd in sorted(api_evd, key=lambda e: e.source_path):
             location = f"{evd.source_path}"
             location += f":{evd.start_point[0]}:{evd.start_point[1]}"
@@ -136,13 +154,15 @@ class ApiGlobReporter(Reporter):
                 table.add_row([location, evd.library_name, evd.matching_str])
             else:
                 self.warn = True
-                table.add_row([location, evd.library_name, evd.matching_str], Color.RED, "💥")
+                table.add_row(
+                    [location, evd.library_name, evd.matching_str], Color.RED, "💥"
+                )
         return table
 
     def get_report(self, api_evd: List[Evidence]) -> str:
         result = Color.BLUE(f"\n  {self.api_glob}") + " (Matches by location)\n"
-        matching_evd = list(filter(
-            lambda e:  PurePath(e.evidence_type).match(self.api_glob), api_evd
-        ))
+        matching_evd = list(
+            filter(lambda e: PurePath(e.evidence_type).match(self.api_glob), api_evd)
+        )
         result += str(self.get_table(matching_evd))
         return result

@@ -38,30 +38,34 @@ def log(level: str, *args: Any):
 
 def init():
     logger.configure(
-        handlers=[{
-            "sink": sys.stderr,
-            "level": os.getenv(ENV_LEVEL, DEFAULT_LEVEL),
-            "format": "<dim>{time:YYYY-MM-DD HH:mm:ss.SSS}</dim> - {level.icon} - <level>{message}</level>",
-        }],
-        levels=[{
-            "name": "TRACE",
-            "color": "<dim>",
-            "icon": "🔎"
-        }, {
-            "name": "DEBUG",
-            "color": "<blue>",
-            "icon": "🦠",
-        }, {
-            "name": "INFO",
-            "color": "<bold>",
-            "icon": "🚀",
-        }, {
-            "name": "WARNING",
-            "color": "<yellow>",
-            "icon": "⚡",
-        }, {
-            "name": "ERROR",
-            "color": "<red>",
-            "icon": "💥",
-        }]
+        handlers=[
+            {
+                "sink": sys.stderr,
+                "level": os.getenv(ENV_LEVEL, DEFAULT_LEVEL),
+                "format": "<dim>{time:YYYY-MM-DD HH:mm:ss.SSS}</dim> - {level.icon} - <level>{message}</level>",
+            }
+        ],
+        levels=[
+            {"name": "TRACE", "color": "<dim>", "icon": "🔎"},
+            {
+                "name": "DEBUG",
+                "color": "<blue>",
+                "icon": "🦠",
+            },
+            {
+                "name": "INFO",
+                "color": "<bold>",
+                "icon": "🚀",
+            },
+            {
+                "name": "WARNING",
+                "color": "<yellow>",
+                "icon": "⚡",
+            },
+            {
+                "name": "ERROR",
+                "color": "<red>",
+                "icon": "💥",
+            },
+        ],
     )

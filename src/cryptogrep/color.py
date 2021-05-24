@@ -4,6 +4,7 @@ from colorama import Fore, Style
 
 
 import sys
+
 if sys.stdout.isatty():
     USE_COLOR = True
 else:

@@ -42,7 +42,7 @@ class ImportedModule:
             end_point=node.end_point,
             start_byte=node.start_byte,
             end_byte=node.end_byte,
-            module_name=source_file.get_utf8_from_node(node)
+            module_name=source_file.get_utf8_from_node(node),
         )
 
 
@@ -57,7 +57,9 @@ class FunctionDefinition:
     qualified_name: str
 
     @staticmethod
-    def from_node(source_file: SourceFile, node: tree_sitter.Node) -> FunctionDefinition:
+    def from_node(
+        source_file: SourceFile, node: tree_sitter.Node
+    ) -> FunctionDefinition:
         return FunctionDefinition(
             source_file=source_file,
             start_point=node.start_point,
@@ -65,7 +67,7 @@ class FunctionDefinition:
             start_byte=node.start_byte,
             end_byte=node.end_byte,
             function_name=source_file.get_utf8_from_node(node),
-            qualified_name=source_file.get_qualified_name(node)
+            qualified_name=source_file.get_qualified_name(node),
         )
 
 
@@ -86,7 +88,7 @@ class FunctionCall:
             end_point=node.end_point,
             start_byte=node.start_byte,
             end_byte=node.end_byte,
-            function_name=source_file.get_utf8_from_node(node)
+            function_name=source_file.get_utf8_from_node(node),
         )
 
 
@@ -101,7 +103,9 @@ class MethodDefinition:
     method_name: str
 
     @staticmethod
-    def from_nodes(source_file, class_node: tree_sitter.Node, method_node: tree_sitter.Node) -> MethodDefinition:
+    def from_nodes(
+        source_file, class_node: tree_sitter.Node, method_node: tree_sitter.Node
+    ) -> MethodDefinition:
         return MethodDefinition(
             source_file=source_file,
             start_point=method_node.parent.start_point,
@@ -109,7 +113,7 @@ class MethodDefinition:
             start_byte=method_node.parent.start_byte,
             end_byte=method_node.parent.end_byte,
             class_name=source_file.get_utf8_from_node(class_node),
-            method_name=source_file.get_utf8_from_node(method_node)
+            method_name=source_file.get_utf8_from_node(method_node),
         )
 
     @property
@@ -128,7 +132,9 @@ class MethodCall:
     method_name: str
 
     @staticmethod
-    def from_nodes(source_file, this_node: tree_sitter.Node, method_node: tree_sitter.Node) -> MethodCall:
+    def from_nodes(
+        source_file, this_node: tree_sitter.Node, method_node: tree_sitter.Node
+    ) -> MethodCall:
         return MethodCall(
             source_file=source_file,
             start_point=method_node.parent.start_point,
@@ -136,12 +142,11 @@ class MethodCall:
             start_byte=method_node.parent.start_byte,
             end_byte=method_node.parent.end_byte,
             this_name=source_file.get_utf8_from_node(this_node),
-            method_name=source_file.get_utf8_from_node(method_node)
+            method_name=source_file.get_utf8_from_node(method_node),
         )
 
 
 class SourceFile(ABC):
-
     @staticmethod
     def for_language(language: Language, path: Path) -> SourceFile:
         if language == Language.GO:
@@ -176,17 +181,17 @@ class SourceFile(ABC):
 
     def get_imported_modules(self) -> List[ImportedModule]:
         return [
-            ImportedModule.from_node(self, node) for node in
-            self.parser.get_imported_modules(self.tree)
+            ImportedModule.from_node(self, node)
+            for node in self.parser.get_imported_modules(self.tree)
         ]
 
     def get_utf8_from_node(self, node: tree_sitter.Node) -> str:
-        return self.bytes[node.start_byte: node.end_byte].decode("utf-8")
+        return self.bytes[node.start_byte : node.end_byte].decode("utf-8")
 
     def get_defined_functions(self) -> List[FunctionDefinition]:
         return [
-            FunctionDefinition.from_node(self, node) for node in
-            self.parser.get_function_definitions(self.tree)
+            FunctionDefinition.from_node(self, node)
+            for node in self.parser.get_function_definitions(self.tree)
         ]
 
     def get_defined_methods(self) -> List[MethodDefinition]:
@@ -198,8 +203,8 @@ class SourceFile(ABC):
 
     def get_called_functions(self) -> List[FunctionCall]:
         return [
-            FunctionCall.from_node(self, node) for node
-            in self.parser.get_function_calls(self.tree)
+            FunctionCall.from_node(self, node)
+            for node in self.parser.get_function_calls(self.tree)
         ]
 
     def get_called_methods(self) -> List[MethodCall]:
@@ -211,7 +216,6 @@ class SourceFile(ABC):
 
 
 class GoSourceFile(SourceFile):
-
     def __init__(self, path: Path):
         super().__init__(path, GoParser())
         logger.info(f"parsing {path.name} from package {self.get_package_name()}")
@@ -230,20 +234,15 @@ class GoSourceFile(SourceFile):
         return self.get_package_name()
 
     def get_qualified_name(self, node: tree_sitter.Node) -> str:
-        return ".".join([
-            self.get_package_name(),
-            self.get_utf8_from_node(node)
-        ])
+        return ".".join([self.get_package_name(), self.get_utf8_from_node(node)])
 
     def get_exported_functions(self) -> List[FunctionDefinition]:
-        return list(filter(
-            lambda f: f.function_name[0].isupper(),
-            self.get_defined_functions()
-        ))
+        return list(
+            filter(lambda f: f.function_name[0].isupper(), self.get_defined_functions())
+        )
 
 
 class CppSourceFile(SourceFile):
-
     def __init__(self, path: Path):
         logger.info(f"parsing {path}")
         super().__init__(path, CppParser())
@@ -252,10 +251,7 @@ class CppSourceFile(SourceFile):
         """
         Returns true if the file is a header file.
         """
-        return (
-            len(self.path.suffix) >= 2 and
-            self.path.suffix[1].lower() == "h"
-        )
+        return len(self.path.suffix) >= 2 and self.path.suffix[1].lower() == "h"
 
     def get_module_name(self, root_dir: Path) -> str:
         # Try to figure out the include path from the source file path and
@@ -263,7 +259,7 @@ class CppSourceFile(SourceFile):
         relative_path = self.path.relative_to(root_dir)
         for index, part in enumerate(relative_path.parts):
             if part == "include" and index + 1 < len(relative_path.parts):
-                return str(Path(*relative_path.parts[index + 1:]))
+                return str(Path(*relative_path.parts[index + 1 :]))
         return str(relative_path)
 
     def get_qualified_name(self, node: tree_sitter.Node) -> str:

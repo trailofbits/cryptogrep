@@ -1,6 +1,6 @@
 # Cryptogrep
 
-[![CI](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yml/badge.svg)](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yml)
+[![CI](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yaml/badge.svg)](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yaml)
 
 Find and audit use of cryptographic APIs in your code base.
 

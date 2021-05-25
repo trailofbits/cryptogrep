@@ -38,6 +38,12 @@ following command in the project root.
 (The `pre-commit` command and any dependencies should be automatically
 installed by `pipenv`.)
 
+To run the pre-commit hook on a set of files from the command line, simply run
+this.
+
+```
+  pre-commit run --files <FILES TO TEST>
+```
 
 ## Testing and Code Coverage
 

@@ -30,8 +30,12 @@ version = 1
   "Elliptic-Curve",
   "Elliptic.Curve",
   "EllipticCurve",
+  "rfc6979",
   "ECDSA",
+  "EDDSA",
   "ECDH",
+  "ECDLP",
+  "ECFP",
   "\\bECIES",
   "ECMQV",
   "\\bECNR",
@@ -39,6 +43,7 @@ version = 1
   "CkCrypt2",
   "\\becc_make_key",
   "1.2.840.10045.3.1.1",
+  "edward",
   "secp112r1",
   "secp112r2",
   "secp128r1",
@@ -90,6 +95,9 @@ version = 1
   "curve25519",
   "ed25519",
   "x25519",
+  "bls12_381",
+  "bls12381",
+  "eip2333",
   "ristretto",
   "\\bEC2NP",
   "_EC2NP_",
@@ -461,6 +469,10 @@ version = 1
   "blake2s",
 ]
 
+"algorithm/hash/Grøstl" = [
+  "groestl"
+]
+
 "algorithm/hash/MD2" = [
   "_MD2_",
   "_MD2\\b",
@@ -490,12 +502,12 @@ version = 1
   "0x5A827999",
 ]
 
-"algorithm/hash/MDC2" = [ 
+"algorithm/hash/MDC2" = [
   "mdc2sum",
   "\\bMDC2\\b",
 ]
 
-"algorithm/hash/MDC4" = [ 
+"algorithm/hash/MDC4" = [
   "mdc4sum",
   "\\bMDC4\\b",
 ]
@@ -626,6 +638,10 @@ version = 1
 "algorithm/kdf/S2K" = [
   "\\bS2K\\b",
   "_s2k_",
+]
+
+"algorithm/kdf/BIP32" = [
+  "bip32",
 ]
 
 

@@ -43,7 +43,7 @@ entry_points = """
 
 setup(
     name="cryptogrep",
-    version="0.1",
+    version="0.1.0",
     description="Search for crypto API use in source code",
     author="Trail of Bits",
     packages=["cryptogrep"],

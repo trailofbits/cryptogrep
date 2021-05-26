@@ -44,7 +44,12 @@ def report():
 
 @report.command("libraries", help="generate report of API types ordered by library.")
 @click.option(
-    "--language", required=True, metavar="STR", type=str, help="source code language."
+    "--language",
+    "-l",
+    required=True,
+    metavar="STR",
+    type=str,
+    help="source code language.",
 )
 @click.option(
     "--source-path",

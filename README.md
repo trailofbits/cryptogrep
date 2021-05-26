@@ -23,6 +23,7 @@ comes with built in support for the following cryptographic APIs:
   - `OpenSSL` (C/C++)
   - `Sweet B` (C++)
   - `tweetnacl` (C/C++)
+  - `Windows Crypto API` (C/C++)
   - `crypto` (Go)
   - `Tink` (Go)
 
@@ -61,14 +62,14 @@ used by the code base.
 ```
   Usage: cryptogrep report libraries [OPTIONS]
 
-    Generate report of API types ordered by library.
+    generate report of API types ordered by library.
 
   Options:
-    --language STR         Source code language.  [required]
-    --source-path PATH     Path to source root directory (default is '.').
-    --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords STR  Ignore keywords matching the given pattern.
-    --help                 Show this message and exit.
+    -l, --language STR      source code language.  [required]
+    -p, --source-path PATH  path to source root directory (default is '.').
+    --ignore-files STR      ignore paths matching the given pattern.
+    --ignore-keywords STR   ignore keywords matching the given pattern.
+    --help                  Show this message and exit.
 ```
 
 It also is possible to pass in a list of allowed and/or denied algorithms, and
@@ -91,11 +92,11 @@ calls to a given cryptographic API.
     Generate report of hotspots ordered by API type.
 
   Options:
-    --language STR         Source code language.  [required]
-    --source-path PATH     Path to source root directory (default is '.').
-    --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords STR  Ignore keywords matching the given pattern.
-    --help                 Show this message and exit.
+    -l, --language STR      Source code language.  [required]
+    -p, --source-path PATH  Path to source root directory (default is '.').
+    --ignore-files STR      Ignore paths matching the given pattern.
+    --ignore-keywords STR   Ignore keywords matching the given pattern.
+    --help                  Show this message and exit.
 ```
 
 ### `cryptogrep report api-type`
@@ -109,17 +110,17 @@ containing all locations where asymmetric ciphers are used in the code base.)
 The report also contains the name of the API used at each location.
 
 ```
-Usage: cryptogrep report api-type [OPTIONS]
+  Usage: cryptogrep report api-type [OPTIONS]
 
-  Generate report for a specific family of API types.
+    Generate report for a specific family of API types.
 
-Options:
-  --language STR         Source code language.  [required]
-  --source-path PATH     Path to source root directory (default is '.').
-  --ignore-files STR     Ignore paths matching the given pattern.
-  --ignore-keywords STR  Ignore keywords matching the given pattern.
-  --api-type STR         Include API types matching the given pattern.
-  --help                 Show this message and exit.
+  Options:
+    -l, --language STR      Source code language.  [required]
+    -p, --source-path PATH  Path to source root directory (default is '.').
+    -t, --api-type STR      Include API types matching the given pattern.
+    --ignore-files STR      Ignore paths matching the given pattern.
+    --ignore-keywords STR   Ignore keywords matching the given pattern.
+    --help                  Show this message and exit.
 ```
 
 
@@ -137,11 +138,11 @@ run `cryptogrep scan`.
     Scan code base for API calls.
 
   Options:
-    --language STR         Source code language.  [required]
-    --source-path PATH     Path to source root directory (default is '.').
-    --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords STR  Ignore keywords matching the given pattern.
-    --help                 Show this message and exit.
+    -l, --language STR      Source code language.  [required]
+    -p, --source-path PATH  Path to source root directory (default is '.').
+    --ignore-files STR      Ignore paths matching the given pattern.
+    --ignore-keywords STR   Ignore keywords matching the given pattern.
+    --help                  Show this message and exit.
 ```
 
 
@@ -153,8 +154,8 @@ source file under the given root directory, looking for function definitions.
 The resulting API definition will be written to stdout. To add the API to the
 list of APIs recognized by Cryptogrep, pipe the result to a file with the
 extension `.toml` under the `cryptogrep/data/<language>` directory. The
-`--ignore-files` argument can be used to exclude tests and benchmarks.
-
+`--ignore-files` option can be used to exclude tests and benchmarks. The
+`--ignore-keywords` option can be used to exclude false positives.
 
 ```
   Usage: cryptogrep build [OPTIONS]
@@ -162,13 +163,14 @@ extension `.toml` under the `cryptogrep/data/<language>` directory. The
     Build a new library API definition.
 
   Options:
-    --language STR         Source code language.  [required]
-    --version INT          Version of the API definition.  [required]
-    --library-name STR     Name of the parsed library.  [required]
-    --library-path PATH    Path to library root directory (default is '.').
-    --ignore-files STR     Ignore paths matching the given pattern.
-    --ignore-keywords STR  ignore keywords matching the given pattern.
-    --help                 Show this message and exit.
+    -l, --language STR       Source code language.  [required]
+    -v, --version INT        Version of the API definition.  [required]
+    -n, --library-name STR   Name of the parsed library.  [required]
+    -p, --library-path PATH  Path to library root directory (default is '.').
+    --library-prefix STR     a prefix which is added to all module names
+    --ignore-files STR       Ignore paths matching the given pattern.
+    --ignore-keywords STR    ignore keywords matching the given pattern.
+    --help                   Show this message and exit.
 ```
 
 

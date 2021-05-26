@@ -84,7 +84,7 @@ class AsciiTable:
     @property
     def total_width(self):
         return (
-            sum(self.get_min_width(col) for col in range(self.nof_columns))
+            sum(self.get_column_width(col) for col in range(self.nof_columns))
             + 2 * AsciiTable.PADDING * self.nof_columns
             + self.nof_columns
             + 1
@@ -94,7 +94,11 @@ class AsciiTable:
     def horizontal_line(self):
         return "+" + (self.total_width - 2) * "-" + "+"
 
-    def get_min_width(self, column: int):
+    @property
+    def column_widths(self) -> List[int]:
+        return [self.get_column_width(index) for index in range(self.nof_columns)]
+
+    def get_column_width(self, column: int):
         if self.rows:
             row_width = max(len(str(row[0][column])) for row in self.rows)
         else:
@@ -150,7 +154,7 @@ class AsciiTable:
         for column, cell in enumerate(cells):
             cell = str(cell)
             result += AsciiTable.PADDING * " "
-            padding = max(self.get_min_width(column) - len(cell), 0)
+            padding = max(self.get_column_width(column) - len(cell), 0)
             # We need to apply padding first since adding the ANSI color code
             # updates the cell string length with non-printable characters.
             if alignments[column] == Alignment.LEFT:

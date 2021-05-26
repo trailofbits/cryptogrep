@@ -3,6 +3,7 @@ from cryptogrep.source_tree import SourceTree
 from cryptogrep.evidence import EvidenceEncoder
 from cryptogrep.reporter import LibraryReporter, HotspotReporter, ApiGlobReporter
 
+from typing import List
 from pathlib import Path
 from click_help_colors import HelpColorsGroup
 
@@ -47,9 +48,11 @@ def report():
 )
 @click.option(
     "--source-path",
-    default=Path.cwd(),
+    "-p",
+    default=[Path.cwd()],
     type=Path,
     metavar="PATH",
+    multiple=True,
     help="path to source root directory (default is '.').",
 )
 @click.option(
@@ -66,7 +69,9 @@ def report():
     metavar="STR",
     help="ignore keywords matching the given pattern.",
 )
-def library(language: str, source_path: Path, ignore_files: str, ignore_keywords: str):
+def library(
+    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+):
     language = Language.from_str(language)
     tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
     api_evd = tree.get_api_evidence()
@@ -75,12 +80,19 @@ def library(language: str, source_path: Path, ignore_files: str, ignore_keywords
 
 @report.command("hotspots", help="Generate report of hotspots ordered by API type.")
 @click.option(
-    "--language", required=True, metavar="STR", type=str, help="Source code language."
+    "--language",
+    "-l",
+    required=True,
+    metavar="STR",
+    type=str,
+    help="Source code language.",
 )
 @click.option(
     "--source-path",
-    default=Path.cwd(),
+    "-p",
+    default=[Path.cwd()],
     type=Path,
+    multiple=True,
     metavar="PATH",
     help="Path to source root directory (default is '.').",
 )
@@ -98,7 +110,9 @@ def library(language: str, source_path: Path, ignore_files: str, ignore_keywords
     metavar="STR",
     help="Ignore keywords matching the given pattern.",
 )
-def hotspots(language: str, source_path: Path, ignore_files: str, ignore_keywords: str):
+def hotspots(
+    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+):
     language = Language.from_str(language)
     tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
     api_evd = tree.get_api_evidence()
@@ -107,14 +121,29 @@ def hotspots(language: str, source_path: Path, ignore_files: str, ignore_keyword
 
 @report.command("api-type", help="Generate report for a specific family of API types.")
 @click.option(
-    "--language", required=True, metavar="STR", type=str, help="Source code language."
+    "--language",
+    "-l",
+    required=True,
+    metavar="STR",
+    type=str,
+    help="Source code language.",
 )
 @click.option(
     "--source-path",
-    default=Path.cwd(),
+    "-p",
+    default=[Path.cwd()],
     type=Path,
+    multiple=True,
     metavar="PATH",
     help="Path to source root directory (default is '.').",
+)
+@click.option(
+    "--api-type",
+    "-t",
+    type=str,
+    default="**/*",
+    metavar="STR",
+    help="Include API types matching the given pattern.",
 )
 @click.option(
     "--ignore-files",
@@ -130,15 +159,9 @@ def hotspots(language: str, source_path: Path, ignore_files: str, ignore_keyword
     metavar="STR",
     help="Ignore keywords matching the given pattern.",
 )
-@click.option(
-    "--api-type",
-    type=str,
-    metavar="STR",
-    help="Include API types matching the given pattern.",
-)
 def api_types(
     language: str,
-    source_path: Path,
+    source_path: List[Path],
     ignore_files: str,
     ignore_keywords: str,
     api_type: str,
@@ -151,12 +174,19 @@ def api_types(
 
 @cli.command("scan", help="Scan code base for API calls.")
 @click.option(
-    "--language", required=True, metavar="STR", type=str, help="Source code language."
+    "--language",
+    "-l",
+    required=True,
+    metavar="STR",
+    type=str,
+    help="Source code language.",
 )
 @click.option(
     "--source-path",
-    default=Path.cwd(),
+    "-p",
+    default=[Path.cwd()],
     type=Path,
+    multiple=True,
     metavar="PATH",
     help="Path to source root directory (default is '.').",
 )
@@ -174,7 +204,9 @@ def api_types(
     metavar="STR",
     help="Ignore keywords matching the given pattern.",
 )
-def scan(language: str, source_path: Path, ignore_files: str, ignore_keywords: str):
+def scan(
+    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+):
     language = Language.from_str(language)
     tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
     api_evd = tree.get_api_evidence()
@@ -183,17 +215,25 @@ def scan(language: str, source_path: Path, ignore_files: str, ignore_keywords: s
 
 @cli.command("build", help="Build a new library API definition.")
 @click.option(
-    "--language", required=True, metavar="STR", type=str, help="Source code language."
+    "--language",
+    "-l",
+    required=True,
+    metavar="STR",
+    type=str,
+    help="Source code language.",
 )
 @click.option(
     "--version",
+    "-v",
     type=int,
     required=True,
     metavar="INT",
+    # This should perhaps denote the version of the parsed library instead.
     help="Version of the API definition.",
 )
 @click.option(
     "--library-name",
+    "-n",
     type=str,
     required=True,
     metavar="STR",
@@ -201,9 +241,11 @@ def scan(language: str, source_path: Path, ignore_files: str, ignore_keywords: s
 )
 @click.option(
     "--library-path",
-    default=Path.cwd(),
+    "-p",
+    default=[Path.cwd()],
     type=Path,
     metavar="PATH",
+    multiple=True,
     help="Path to library root directory (default is '.').",
 )
 @click.option(
@@ -231,7 +273,7 @@ def build(
     language: str,
     version: int,
     library_name: str,
-    library_path: Path,
+    library_path: List[Path],
     library_prefix: str,
     ignore_files: str,
     ignore_keywords: str,

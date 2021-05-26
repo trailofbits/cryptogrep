@@ -1,12 +1,12 @@
+from typing import List, Dict, Any
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Any
 
 from .language import Language
-from .evidence import Evidence, FunctionCallEvidence
 from .keyword_matcher import KeywordMatcher
 from .import_resolution import ImportResolution
 from .source_file import SourceFile, FunctionCall
+from .evidence import Evidence, FunctionCallEvidence
 
 from . import logger
 from . import error
@@ -15,51 +15,54 @@ from . import error
 class SourceTree:
     def __init__(
         self,
-        path: Path,
+        paths: List[Path],
         language: Language,
         ignore_files: str = None,
         ignore_keywords: str = None,
     ):
-        self.path = path.resolve()
+        self.paths = [path.resolve() for path in paths]
+        self.root_path = None
         self.language = language
         self.ignore_files = ignore_files
         self.ignore_keywords = ignore_keywords
 
-    @property
-    def root_path(self):
-        """
-        This is typically the root directory of the parsed library.
-        If a single file is given we return the containing directory.
-        """
-        if self.path.is_dir():
-            return self.path.resolve()
-        else:
-            return self.path.parent.resolve()
-
     def walk_tree(self):
-        if self.path.is_file():
-            # If the path to a single file is given we assume the user knows
-            # what shes doing and attempt to parse it no matter what the file
-            # extension is.
-            yield self.get_source_file(self.path)
-        elif self.path.is_dir():
-            for glob in self.language.file_globs:
-                for path in self.path.rglob(glob):
-                    if self.ignore_files and path.match(self.ignore_files):
-                        logger.debug(f"ignoring {path}")
-                        continue
-                    try:
-                        yield self.get_source_file(path)
-                    except FileNotFoundError:
-                        logger.warning(f"failed to open '{path}'")
-        else:
-            raise error.SourceFileNotFound(f"failed to read '{self.path}'")
+        """
+        Returns a generator over all files matching any of the language file
+        extension globs under any of the given root paths. If `ignore_files` is
+        not `None`, any file matching this pattern is ignored.
+
+        If any of the root paths given is a file, the file is returned without
+        checking the name against `ignored_files` or the language file
+        extension globs.
+        """
+        for root_path in self.paths:
+            if root_path.is_file():
+                self.root_path = root_path.parent.resolve()
+                # If the path to a single file is given we assume the user knows
+                # what she's doing and attempt to parse it no matter what the file
+                # extension is.
+                yield self.get_source_file(root_path)
+            elif root_path.is_dir():
+                self.root_path = root_path
+                for glob in self.language.file_globs:
+                    for path in root_path.rglob(glob):
+                        if self.ignore_files and path.match(self.ignore_files):
+                            logger.debug(f"ignoring {path}")
+                            continue
+                        try:
+                            yield self.get_source_file(path)
+                        except FileNotFoundError:
+                            logger.warning(f"failed to open '{path}'")
+            else:
+                raise error.SourceFileNotFound(f"failed to read '{root_path}'")
 
     @lru_cache
     def get_source_file(self, path: Path):
         """
-        Get a SourceFile instance corresponding to the path. The result is
-        cached using the functools lru_cache.
+        Get a `SourceFile` instance corresponding to the path. Prefer this
+        method rather than constructing your own `SourceFile` instance since
+        the result is cached using `functools.lru_cache`.
         """
         if path.is_file():
             return SourceFile.for_language(self.language, path)
@@ -69,16 +72,27 @@ class SourceTree:
     def update_api_definition(
         self, api_def: dict, module_name: str, key: str, value: str
     ):
+        """
+        Add `(module_name, key, value)` to the given API definition.
+        """
         if module_name not in api_def:
             api_def[module_name] = dict()
         if key not in api_def[module_name]:
             api_def[module_name][key] = list()
         api_def[module_name][key].append(value)
 
-    def get_api_definition(self, name: str, prefix: str, version: int) -> dict:
+    def get_api_definition(
+        self, name: str, prefix: str, version: int
+    ) -> Dict[str, Any]:
         """
-        Returns a serialized version of the library API definition
-        suitable for the crypto-parser to ingest.
+        Returns a library API definition for this source tree. The result is a
+        dictionary which contains the following:
+
+          - A `name` key with the name of the library (`str`).
+          - A `version` key with the version of the API definition (`int`).
+          - One key for each source code module where the key is the module
+            name and the value is a dictionary mapping keywords to function
+            names.
         """
         api_def = dict()
         api_def["name"] = name
@@ -88,6 +102,7 @@ class SourceTree:
         )
         for source_file in self.walk_tree():
             logger.trace(f"scanning {source_file.path}")
+            assert self.root_path is not None  # To silence pyright.
             module_name = source_file.get_module_name(self.root_path)
             for function in source_file.get_exported_functions():
                 matches = kw_matcher.search(function.qualified_name)
@@ -129,9 +144,10 @@ class SourceTree:
         """
         Add new API evidence to the list.
         """
+        assert self.root_path is not None  # To silence pyright.
         api_evd.append(
             FunctionCallEvidence(
-                source_path=function.source_file.path.relative_to(self.path),
+                source_path=function.source_file.path.relative_to(self.root_path),
                 start_point=function.start_point,
                 end_point=function.end_point,
                 library_name=library_name,
@@ -142,12 +158,18 @@ class SourceTree:
         )
 
     def get_api_evidence(self) -> List[Evidence]:
+        """
+        Returns a list of API evidence instances for the current source tree.
+        Each element in the list is a subclass of the `Evidence` type defined
+        in `evidence.py`.
+        """
         api_evd = list()
         kw_matcher = KeywordMatcher(
             self.language, ignore_case=False, ignore_keywords=self.ignore_keywords
         )
         import_res = ImportResolution.for_language(self.language)
         for source_file in self.walk_tree():
+            assert self.root_path is not None  # To silence pyright.
             logger.trace(f"scanning {source_file.get_relative_path(self.root_path)}")
             imported_modules = [
                 module.normalized_name

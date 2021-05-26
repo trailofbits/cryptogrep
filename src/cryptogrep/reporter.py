@@ -170,12 +170,7 @@ class ApiGlobReporter(Reporter):
             location = f"{evd.source_path}"
             # Add one since the indices given by tree-sitter are zero based.
             location += f":{evd.start_point[0] + 1}:{evd.start_point[1] + 1}"
-            if self.is_allowed(evd.evidence_type):
-                table.add_row([location, evd.library_name, evd.matching_str])
-            else:
-                table.add_row(
-                    [location, evd.library_name, evd.matching_str], Color.RED, "💥"
-                )
+            table.add_row([location, evd.library_name, evd.matching_str])
         return table
 
     def get_report(self, api_evd: List[Evidence]) -> str:
@@ -198,6 +193,9 @@ class ApiGlobReporter(Reporter):
         for table_index, (evd_type, table) in enumerate(sorted(tables.items())):
             if table_index > 0:
                 result += "\n"
-            result += Color.BLUE(f"\n  {evd_type}") + " (Matches by API type)\n"
+            if self.is_allowed(evd_type):
+                result += Color.BLUE(f"\n  {evd_type}") + " (Matches by location)\n"
+            else:
+                result += Color.RED(f"\n  {evd_type}") + " (Matches by location) 💥\n"
             result += str(table.with_widths(self.column_widths))
         return result

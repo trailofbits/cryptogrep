@@ -678,7 +678,8 @@ version = 1
   "\\bpub_key",
   "_pubkey",
   "priv_key",
-  "\\bkeysym",
+  "\\bcert",
+  "cert\\b",
 ]
 
 "protocol/PKCS" = [
@@ -749,19 +750,15 @@ version = 1
 [generic]
 
 "generic/Crypto" = [
-"crypt",
-  "krypt",
+  "crypt",
   "\\bcipher",
   "_cipher",
   "base64Cipher",
   "\\bgenerateWorkingKey",
   "\\bBlockCipher",
-  "Block Cipher",
   "\\bStreamCipher",
-  "Stream Cipher",
   "\\bkey_schedule",
   "secret_key",
   "secretKey",
   "MERSENNE",
-  "\\bcerts",
 ]

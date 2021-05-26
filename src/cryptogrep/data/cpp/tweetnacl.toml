@@ -65,6 +65,10 @@ version = 1
   "crypto_hashblocks_sha256_tweet",
   "crypto_hashblocks_sha512_tweet",
 ]
+"algorithm/symmetric/AuthenticatedEncryption" = [
+  "crypto_secretbox_xsalsa20poly1305_tweet",
+  "crypto_secretbox_xsalsa20poly1305_tweet_open",
+]
 "generic/Crypto" = [
   "crypto_verify_16_tweet",
   "crypto_verify_32_tweet",

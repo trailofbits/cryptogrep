@@ -674,12 +674,14 @@ version = 1
   "Public_Key",
   "PrivateKey",
   "Private_Key",
-  "\\bpubkey",
-  "\\bpub_key",
-  "_pubkey",
+  "pub_key",
+  "pubkey",
   "priv_key",
+  "privkey",
   "\\bcert",
+  "_cert",
   "cert\\b",
+  "cert_",
 ]
 
 "protocol/PKCS" = [

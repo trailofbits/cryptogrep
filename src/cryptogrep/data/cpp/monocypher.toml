@@ -3,16 +3,12 @@ version = 1
 
 ["monocypher.h"]
 "generic/Crypto" = [
-  "crypto_argon2i",
-  "crypto_argon2i_general",
   "crypto_check",
   "crypto_check_final",
   "crypto_check_init",
   "crypto_check_init_custom_hash",
   "crypto_check_update",
   "crypto_curve_to_hidden",
-  "crypto_from_eddsa_private",
-  "crypto_from_eddsa_public",
   "crypto_hidden_key_pair",
   "crypto_hidden_to_curve",
   "crypto_key_exchange",
@@ -39,6 +35,10 @@ version = 1
   "crypto_blake2b_init",
   "crypto_blake2b_update",
 ]
+"algorithm/kdf/Argon2" = [
+  "crypto_argon2i",
+  "crypto_argon2i_general",
+]
 "protocol/PKI" = [
   "crypto_sign_public_key",
   "crypto_sign_public_key_custom_hash",
@@ -60,6 +60,8 @@ version = 1
   "crypto_poly1305_update",
 ]
 "algorithm/asymmetric/ECC" = [
+  "crypto_from_eddsa_private",
+  "crypto_from_eddsa_public",
   "crypto_x25519",
   "crypto_x25519_dirty_fast",
   "crypto_x25519_dirty_small",

@@ -216,14 +216,16 @@ version = 1
   "initiate_handshake",
   "new_handshake_state",
   "next_protocol",
-  "process_certificate_msg",
-  "process_certificate_verify_msg",
   "process_client_hello_msg",
   "process_client_key_exchange_msg",
   "process_finished_msg",
   "process_handshake_msg",
   "session_create",
   "session_resume",
+]
+"protocol/PKI" = [
+  "process_certificate_msg",
+  "process_certificate_verify_msg",
 ]
 "generic/Crypto" = [
   "process_change_cipher_spec_msg",
@@ -365,7 +367,6 @@ version = 1
   "add_numeric",
   "add_string",
   "attributes",
-  "cert_type",
   "copy",
   "count",
   "data",
@@ -439,6 +440,7 @@ version = 1
   "set_wrap_with_trusted",
 ]
 "protocol/PKI" = [
+  "cert_type",
   "set_public_key_info",
   "set_public_key_info",
   "set_public_key_info",
@@ -602,14 +604,12 @@ version = 1
   "callbacks",
   "close",
   "create_handshake_state",
-  "get_peer_cert_chain",
   "initiate_handshake",
   "inspect_handshake_message",
   "is_active",
   "is_closed",
   "key_material_export",
   "new_handshake_state",
-  "peer_cert_chain",
   "pending_state",
   "policy",
   "process_alert",
@@ -641,6 +641,10 @@ version = 1
   "session_manager",
   "timeout_check",
   "write_record",
+]
+"protocol/PKI" = [
+  "get_peer_cert_chain",
+  "peer_cert_chain",
 ]
 "generic/Crypto" = [
   "change_cipher_spec_reader",
@@ -977,11 +981,8 @@ version = 1
 
 ["botan/x509_ca.h"]
 "library/Botan" = [
-  "ca_certificate",
   "choose_sig_format",
   "choose_sig_format",
-  "make_cert",
-  "make_cert",
   "make_crl",
   "new_crl",
   "new_crl",
@@ -989,6 +990,11 @@ version = 1
   "sign_request",
   "update_crl",
   "update_crl",
+]
+"protocol/PKI" = [
+  "ca_certificate",
+  "make_cert",
+  "make_cert",
 ]
 "protocol/PKCS" = [
   "X509_CA",
@@ -1035,6 +1041,13 @@ version = 1
 ]
 
 ["botan/pkix_types.h"]
+"protocol/PKI" = [
+  "verify_cert_constraints_valid_for_key_type",
+]
+"protocol/PKCS" = [
+  "X509_DN",
+  "X509_DN",
+]
 "library/Botan" = [
   "AlternativeName",
   "Attribute",
@@ -1115,11 +1128,6 @@ version = 1
   "to_string",
   "type",
   "validate",
-  "verify_cert_constraints_valid_for_key_type",
-]
-"protocol/PKCS" = [
-  "X509_DN",
-  "X509_DN",
 ]
 
 ["botan/crc24.h"]
@@ -1613,18 +1621,19 @@ version = 1
 ]
 
 ["botan/certstor_macos.h"]
-"library/Botan" = [
+"protocol/PKI" = [
   "Certificate_Store_MacOS",
   "Certificate_Store_MacOS",
-  "all_subjects",
   "find_all_certs",
   "find_cert",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_raw_subject_dn_sha256",
+]
+"library/Botan" = [
+  "all_subjects",
   "find_crl_for",
 ]
 "algorithm/hash/SHA1" = [
-  "find_cert_by_pubkey_sha1",
-]
-"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
 "algorithm/hash/SHA2" = [
@@ -1715,6 +1724,11 @@ version = 1
   "tls_verify_cert_chain",
   "tls_verify_cert_chain_ocsp_timeout",
   "tls_verify_message",
+]
+"protocol/PKI" = [
+  "tls_provide_cert_status",
+  "tls_verify_cert_chain",
+  "tls_verify_cert_chain_ocsp_timeout",
 ]
 "protocol/OCSP" = [
   "tls_verify_cert_chain_ocsp_timeout",
@@ -2121,6 +2135,7 @@ version = 1
 ["botan/pbkdf2.h"]
 "algorithm/kdf/PBKDF2" = [
   "PBKDF2",
+  "PKCS5_PBKDF2",
   "pbkdf2",
   "pbkdf2",
 ]
@@ -2373,7 +2388,6 @@ version = 1
   "Path_Validation_Result",
   "Path_Validation_Result",
   "all_statuses",
-  "cert_path",
   "minimum_key_strength",
   "no_warnings",
   "require_revocation_information",
@@ -2390,6 +2404,9 @@ version = 1
 "protocol/OCSP" = [
   "max_ocsp_age",
   "ocsp_all_intermediates",
+]
+"protocol/PKI" = [
+  "cert_path",
 ]
 
 ["botan/pubkey.h"]
@@ -2675,6 +2692,13 @@ version = 1
 ]
 
 ["botan/p11_x509.h"]
+"protocol/PKI" = [
+  "PKCS11_X509_Certificate",
+  "PKCS11_X509_Certificate",
+  "X509_CertificateProperties",
+  "set_issuer_pubkey_hash",
+  "set_subject_pubkey_hash",
+]
 "protocol/PKCS" = [
   "PKCS11_X509_Certificate",
   "PKCS11_X509_Certificate",
@@ -2687,10 +2711,6 @@ version = 1
   "set_serial",
   "subject",
   "value",
-]
-"protocol/PKI" = [
-  "set_issuer_pubkey_hash",
-  "set_subject_pubkey_hash",
 ]
 
 ["botan/tls_ciphersuite.h"]
@@ -3071,9 +3091,6 @@ version = 1
   "Application_Layer_Protocol_Notification",
   "Application_Layer_Protocol_Notification",
   "Application_Layer_Protocol_Notification",
-  "Certificate_Status_Request",
-  "Certificate_Status_Request",
-  "Certificate_Status_Request",
   "Extended_Master_Secret",
   "Extended_Master_Secret",
   "Extensions",
@@ -3184,6 +3201,11 @@ version = 1
 "generic/Crypto" = [
   "Encrypt_then_MAC",
   "Encrypt_then_MAC",
+]
+"protocol/PKI" = [
+  "Certificate_Status_Request",
+  "Certificate_Status_Request",
+  "Certificate_Status_Request",
 ]
 
 ["botan/prf_tls.h"]
@@ -3321,11 +3343,14 @@ version = 1
   "add_constraints",
   "add_ex_constraint",
   "add_ex_constraint",
-  "create_cert_req",
-  "create_self_signed_cert",
   "not_after",
   "not_before",
   "set_padding_scheme",
+]
+"protocol/PKI" = [
+  "X509_Cert_Options",
+  "create_cert_req",
+  "create_self_signed_cert",
 ]
 "protocol/PKCS" = [
   "X509_Cert_Options",
@@ -3394,13 +3419,6 @@ version = 1
 
 ["botan/tls_messages.h"]
 "library/Botan" = [
-  "Certificate",
-  "Certificate",
-  "Certificate_Req",
-  "Certificate_Req",
-  "Certificate_Status",
-  "Certificate_Status",
-  "Certificate_Verify",
   "Client_Hello",
   "Client_Hello",
   "Client_Hello",
@@ -3414,8 +3432,6 @@ version = 1
   "Server_Hello_Done",
   "Server_Key_Exchange",
   "acceptable_CAs",
-  "acceptable_cert_types",
-  "cert_chain",
   "compression_method",
   "compression_methods",
   "cookie",
@@ -3460,8 +3476,6 @@ version = 1
   "supported_ecc_curves",
   "supported_versions",
   "supports_alpn",
-  "supports_cert_status_message",
-  "supports_certificate_status_message",
   "supports_extended_master_secret",
   "supports_extended_master_secret",
   "supports_session_ticket",
@@ -3479,6 +3493,19 @@ version = 1
   "ciphersuites",
   "supports_encrypt_then_mac",
   "supports_encrypt_then_mac",
+]
+"protocol/PKI" = [
+  "Certificate",
+  "Certificate",
+  "Certificate_Req",
+  "Certificate_Req",
+  "Certificate_Status",
+  "Certificate_Status",
+  "Certificate_Verify",
+  "acceptable_cert_types",
+  "cert_chain",
+  "supports_cert_status_message",
+  "supports_certificate_status_message",
 ]
 
 ["botan/des.h"]
@@ -3629,17 +3656,19 @@ version = 1
 ]
 
 ["botan/ocsp.h"]
+"protocol/PKI" = [
+  "CertID",
+  "cert_status",
+  "certid",
+  "certificates",
+]
 "library/Botan" = [
   "BER_encode",
-  "CertID",
   "Request",
   "Response",
   "Response",
   "Response",
   "base64_encode",
-  "cert_status",
-  "certid",
-  "certificates",
   "check_signature",
   "decode_from",
   "decode_from",
@@ -3734,7 +3763,6 @@ version = 1
   "Session",
   "dtls_srtp_profile",
   "master_secret",
-  "peer_certs",
   "server_info",
   "session_age",
   "session_id",
@@ -3752,6 +3780,9 @@ version = 1
   "decrypt",
   "encrypt",
   "supports_encrypt_then_mac",
+]
+"protocol/PKI" = [
+  "peer_certs",
 ]
 
 ["botan/x509_crl.h"]
@@ -4079,7 +4110,6 @@ version = 1
   "key_exchange_groups",
   "key_exchange_groups",
   "latest_supported_version",
-  "maximum_certificate_chain_size",
   "minimum_dh_group_size",
   "minimum_dh_group_size",
   "minimum_dh_group_size",
@@ -4089,11 +4119,6 @@ version = 1
   "minimum_signature_strength",
   "only_resume_with_exact_version",
   "print",
-  "request_client_certificate_authentication",
-  "require_cert_revocation_info",
-  "require_cert_revocation_info",
-  "require_client_certificate_authentication",
-  "require_client_certificate_authentication",
   "send_fallback_scsv",
   "send_fallback_scsv",
   "session_ticket_lifetime",
@@ -4101,11 +4126,19 @@ version = 1
   "set",
   "srtp_profiles",
   "srtp_profiles",
-  "support_cert_status_message",
-  "support_cert_status_message",
   "to_string",
   "use_ecc_point_compression",
   "use_ecc_point_compression",
+]
+"protocol/PKI" = [
+  "maximum_certificate_chain_size",
+  "request_client_certificate_authentication",
+  "require_cert_revocation_info",
+  "require_cert_revocation_info",
+  "require_client_certificate_authentication",
+  "require_client_certificate_authentication",
+  "support_cert_status_message",
+  "support_cert_status_message",
 ]
 "algorithm/asymmetric/ECC" = [
   "minimum_ecdh_group_size",
@@ -4136,21 +4169,21 @@ version = 1
 ]
 
 ["botan/credentials_manager.h"]
-"library/Botan" = [
-  "attempt_srp",
+"protocol/PKI" = [
   "cert_chain",
   "cert_chain_single_type",
   "find_cert_chain",
+  "private_key_for",
+  "trusted_certificate_authorities",
+]
+"library/Botan" = [
+  "attempt_srp",
   "psk",
   "psk_identity",
   "psk_identity_hint",
   "srp_identifier",
   "srp_password",
   "srp_verifier",
-  "trusted_certificate_authorities",
-]
-"protocol/PKI" = [
-  "private_key_for",
 ]
 
 ["botan/emsa1.h"]
@@ -4287,30 +4320,31 @@ version = 1
 ]
 
 ["botan/certstor_sql.h"]
-"library/Botan" = [
+"protocol/PKI" = [
   "Certificate_Store_In_SQL",
   "affirm_cert",
-  "all_subjects",
   "find_all_certs",
   "find_cert",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_raw_subject_dn_sha256",
   "find_certs_for_key",
-  "find_crl_for",
-  "find_key",
-  "generate_crls",
   "insert_cert",
-  "insert_key",
   "remove_cert",
-  "remove_key",
   "revoke_cert",
 ]
 "algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol/PKI" = [
-  "find_cert_by_pubkey_sha1",
-]
 "algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
+]
+"library/Botan" = [
+  "all_subjects",
+  "find_crl_for",
+  "find_key",
+  "generate_crls",
+  "insert_key",
+  "remove_key",
 ]
 
 ["botan/scan_name.h"]
@@ -4357,17 +4391,18 @@ version = 1
 ]
 
 ["botan/certstor_flatfile.h"]
-"library/Botan" = [
+"protocol/PKI" = [
   "Flatfile_Certificate_Store",
   "Flatfile_Certificate_Store",
-  "all_subjects",
   "find_all_certs",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_raw_subject_dn_sha256",
+]
+"library/Botan" = [
+  "all_subjects",
   "find_crl_for",
 ]
 "algorithm/hash/SHA1" = [
-  "find_cert_by_pubkey_sha1",
-]
-"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
 ]
 "algorithm/hash/SHA2" = [
@@ -4411,8 +4446,10 @@ version = 1
 
 ["botan/rfc6979.h"]
 "library/Botan" = [
-  "generate_rfc6979_nonce",
   "nonce_for",
+]
+"algorithm/asymmetric/ECC" = [
+  "generate_rfc6979_nonce",
 ]
 
 ["botan/seed.h"]
@@ -4457,35 +4494,37 @@ version = 1
 ]
 
 ["botan/certstor.h"]
-"library/Botan" = [
+"protocol/PKI" = [
   "Certificate_Store_In_Memory",
   "Certificate_Store_In_Memory",
   "Certificate_Store_In_Memory",
   "add_certificate",
   "add_certificate",
-  "add_crl",
-  "add_crl",
-  "all_subjects",
-  "all_subjects",
   "certificate_known",
   "find_all_certs",
   "find_all_certs",
   "find_cert",
   "find_cert",
-  "find_crl_for",
-  "find_crl_for",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_raw_subject_dn_sha256",
+  "find_cert_by_raw_subject_dn_sha256",
 ]
 "algorithm/hash/SHA1" = [
-  "find_cert_by_pubkey_sha1",
-  "find_cert_by_pubkey_sha1",
-]
-"protocol/PKI" = [
   "find_cert_by_pubkey_sha1",
   "find_cert_by_pubkey_sha1",
 ]
 "algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
   "find_cert_by_raw_subject_dn_sha256",
+]
+"library/Botan" = [
+  "add_crl",
+  "add_crl",
+  "all_subjects",
+  "all_subjects",
+  "find_crl_for",
+  "find_crl_for",
 ]
 
 ["botan/der_enc.h"]
@@ -5074,28 +5113,11 @@ version = 1
   "crypto_scalarmult_bytes",
   "crypto_scalarmult_primitive",
   "crypto_scalarmult_scalarbytes",
-  "crypto_secretbox",
-  "crypto_secretbox_boxzerobytes",
-  "crypto_secretbox_detached",
-  "crypto_secretbox_easy",
-  "crypto_secretbox_keybytes",
-  "crypto_secretbox_keygen",
-  "crypto_secretbox_macbytes",
-  "crypto_secretbox_messagebytes_max",
-  "crypto_secretbox_noncebytes",
-  "crypto_secretbox_open",
-  "crypto_secretbox_open_detached",
-  "crypto_secretbox_open_easy",
-  "crypto_secretbox_primitive",
-  "crypto_secretbox_zerobytes",
   "crypto_shorthash",
   "crypto_shorthash_bytes",
   "crypto_shorthash_keybytes",
   "crypto_shorthash_keygen",
   "crypto_shorthash_primitive",
-  "crypto_shorthash_siphash24",
-  "crypto_shorthash_siphash24_bytes",
-  "crypto_shorthash_siphash24_keybytes",
   "crypto_sign_bytes",
   "crypto_sign_detached",
   "crypto_sign_keypair",
@@ -5115,6 +5137,31 @@ version = 1
   "crypto_verify_16",
   "crypto_verify_32",
   "crypto_verify_64",
+]
+"algorithm/symmetric/AuthenticatedEncryption" = [
+  "crypto_secretbox",
+  "crypto_secretbox_boxzerobytes",
+  "crypto_secretbox_detached",
+  "crypto_secretbox_easy",
+  "crypto_secretbox_keybytes",
+  "crypto_secretbox_keygen",
+  "crypto_secretbox_macbytes",
+  "crypto_secretbox_messagebytes_max",
+  "crypto_secretbox_noncebytes",
+  "crypto_secretbox_open",
+  "crypto_secretbox_open_detached",
+  "crypto_secretbox_open_easy",
+  "crypto_secretbox_primitive",
+  "crypto_secretbox_xsalsa20poly1305",
+  "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
+  "crypto_secretbox_xsalsa20poly1305_keybytes",
+  "crypto_secretbox_xsalsa20poly1305_keygen",
+  "crypto_secretbox_xsalsa20poly1305_macbytes",
+  "crypto_secretbox_xsalsa20poly1305_messagebytes_max",
+  "crypto_secretbox_xsalsa20poly1305_noncebytes",
+  "crypto_secretbox_xsalsa20poly1305_open",
+  "crypto_secretbox_xsalsa20poly1305_zerobytes",
+  "crypto_secretbox_zerobytes",
 ]
 "algorithm/asymmetric/stream-cipher/Salsa20" = [
   "crypto_box_curve25519xsalsa20poly1305",
@@ -5376,6 +5423,11 @@ version = 1
   "crypto_auth_hmacsha512_keygen",
   "crypto_auth_hmacsha512_verify",
 ]
+"algorithm/mac/SipHash" = [
+  "crypto_shorthash_siphash24",
+  "crypto_shorthash_siphash24_bytes",
+  "crypto_shorthash_siphash24_keybytes",
+]
 
 ["botan/mceliece.h"]
 "protocol/PKI" = [
@@ -5414,6 +5466,14 @@ version = 1
 
 ["botan/x509cert.h"]
 "protocol/PKI" = [
+  "X509_Certificate",
+  "X509_Certificate",
+  "X509_Certificate",
+  "X509_Certificate",
+  "X509_Certificate",
+  "X509_Certificate",
+  "certificate_policy_oids",
+  "is_CA_cert",
   "load_subject_public_key",
   "subject_public_key_algo",
   "subject_public_key_bits",
@@ -5432,7 +5492,6 @@ version = 1
   "alternate_PEM_labels",
   "authority_key_id",
   "ca_issuers",
-  "certificate_policy_oids",
   "constraints",
   "crl_distribution_point",
   "data",
@@ -5444,7 +5503,6 @@ version = 1
   "has_constraints",
   "has_ex_constraint",
   "has_ex_constraint",
-  "is_CA_cert",
   "is_critical",
   "is_self_signed",
   "is_serial_negative",
@@ -5567,7 +5625,7 @@ version = 1
 ]
 
 ["botan/bcrypt.h"]
-"generic/Crypto" = [
+"algorithm/kdf/Bcrypt" = [
   "check_bcrypt",
   "generate_bcrypt",
 ]
@@ -5666,18 +5724,6 @@ version = 1
   "botan_pk_op_verify_destroy",
   "botan_pk_op_verify_finish",
   "botan_pk_op_verify_update",
-  "botan_privkey_algo_name",
-  "botan_privkey_check_key",
-  "botan_privkey_create",
-  "botan_privkey_create_dh",
-  "botan_privkey_create_mceliece",
-  "botan_privkey_destroy",
-  "botan_privkey_export",
-  "botan_privkey_get_field",
-  "botan_privkey_load",
-  "botan_privkey_load_dh",
-  "botan_privkey_load_sm2",
-  "botan_privkey_load_sm2_enc",
   "botan_pwdhash",
   "botan_pwdhash_timed",
   "botan_rng_add_entropy",
@@ -5700,8 +5746,6 @@ version = 1
   "botan_version_string",
 ]
 "generic/Crypto" = [
-  "botan_bcrypt_generate",
-  "botan_bcrypt_is_valid",
   "botan_block_cipher_block_size",
   "botan_block_cipher_clear",
   "botan_block_cipher_decrypt_blocks",
@@ -5739,10 +5783,102 @@ version = 1
   "botan_pk_op_encrypt_create",
   "botan_pk_op_encrypt_destroy",
   "botan_pk_op_encrypt_output_length",
+]
+"algorithm/kdf/Scrypt" = [
+  "botan_scrypt",
+]
+"algorithm/kdf/Bcrypt" = [
+  "botan_bcrypt_generate",
+  "botan_bcrypt_is_valid",
+]
+"protocol/PKI" = [
+  "botan_privkey_algo_name",
+  "botan_privkey_check_key",
+  "botan_privkey_create",
+  "botan_privkey_create_dh",
+  "botan_privkey_create_dsa",
+  "botan_privkey_create_ecdh",
+  "botan_privkey_create_ecdsa",
+  "botan_privkey_create_elgamal",
+  "botan_privkey_create_mceliece",
+  "botan_privkey_create_rsa",
+  "botan_privkey_destroy",
+  "botan_privkey_dsa_get_x",
+  "botan_privkey_ed25519_get_privkey",
+  "botan_privkey_export",
   "botan_privkey_export_encrypted",
   "botan_privkey_export_encrypted_pbkdf_iter",
   "botan_privkey_export_encrypted_pbkdf_msec",
-  "botan_scrypt",
+  "botan_privkey_export_pubkey",
+  "botan_privkey_get_field",
+  "botan_privkey_load",
+  "botan_privkey_load_dh",
+  "botan_privkey_load_dsa",
+  "botan_privkey_load_ecdh",
+  "botan_privkey_load_ecdsa",
+  "botan_privkey_load_ed25519",
+  "botan_privkey_load_elgamal",
+  "botan_privkey_load_rsa",
+  "botan_privkey_load_rsa_pkcs1",
+  "botan_privkey_load_sm2",
+  "botan_privkey_load_sm2_enc",
+  "botan_privkey_load_x25519",
+  "botan_privkey_rsa_get_d",
+  "botan_privkey_rsa_get_e",
+  "botan_privkey_rsa_get_n",
+  "botan_privkey_rsa_get_p",
+  "botan_privkey_rsa_get_privkey",
+  "botan_privkey_rsa_get_q",
+  "botan_privkey_x25519_get_privkey",
+  "botan_pubkey_algo_name",
+  "botan_pubkey_check_key",
+  "botan_pubkey_destroy",
+  "botan_pubkey_dsa_get_g",
+  "botan_pubkey_dsa_get_p",
+  "botan_pubkey_dsa_get_q",
+  "botan_pubkey_dsa_get_y",
+  "botan_pubkey_ed25519_get_pubkey",
+  "botan_pubkey_estimated_strength",
+  "botan_pubkey_export",
+  "botan_pubkey_fingerprint",
+  "botan_pubkey_get_field",
+  "botan_pubkey_load",
+  "botan_pubkey_load_dh",
+  "botan_pubkey_load_dsa",
+  "botan_pubkey_load_ecdh",
+  "botan_pubkey_load_ecdsa",
+  "botan_pubkey_load_ed25519",
+  "botan_pubkey_load_elgamal",
+  "botan_pubkey_load_rsa",
+  "botan_pubkey_load_sm2",
+  "botan_pubkey_load_sm2_enc",
+  "botan_pubkey_load_x25519",
+  "botan_pubkey_rsa_get_e",
+  "botan_pubkey_rsa_get_n",
+  "botan_pubkey_sm2_compute_za",
+  "botan_pubkey_x25519_get_pubkey",
+  "botan_x509_cert_allowed_usage",
+  "botan_x509_cert_destroy",
+  "botan_x509_cert_dup",
+  "botan_x509_cert_get_authority_key_id",
+  "botan_x509_cert_get_fingerprint",
+  "botan_x509_cert_get_issuer_dn",
+  "botan_x509_cert_get_public_key",
+  "botan_x509_cert_get_public_key_bits",
+  "botan_x509_cert_get_serial_number",
+  "botan_x509_cert_get_subject_dn",
+  "botan_x509_cert_get_subject_key_id",
+  "botan_x509_cert_get_time_expires",
+  "botan_x509_cert_get_time_starts",
+  "botan_x509_cert_hostname_match",
+  "botan_x509_cert_load",
+  "botan_x509_cert_load_file",
+  "botan_x509_cert_not_after",
+  "botan_x509_cert_not_before",
+  "botan_x509_cert_to_string",
+  "botan_x509_cert_validation_status",
+  "botan_x509_cert_verify",
+  "botan_x509_cert_verify_with_crl",
 ]
 "algorithm/asymmetric/RSA" = [
   "botan_privkey_create_rsa",
@@ -5789,38 +5925,6 @@ version = 1
   "botan_privkey_load_elgamal",
   "botan_pubkey_load_elgamal",
 ]
-"protocol/PKI" = [
-  "botan_privkey_export_pubkey",
-  "botan_pubkey_algo_name",
-  "botan_pubkey_check_key",
-  "botan_pubkey_destroy",
-  "botan_pubkey_dsa_get_g",
-  "botan_pubkey_dsa_get_p",
-  "botan_pubkey_dsa_get_q",
-  "botan_pubkey_dsa_get_y",
-  "botan_pubkey_ed25519_get_pubkey",
-  "botan_pubkey_estimated_strength",
-  "botan_pubkey_export",
-  "botan_pubkey_fingerprint",
-  "botan_pubkey_get_field",
-  "botan_pubkey_load",
-  "botan_pubkey_load_dh",
-  "botan_pubkey_load_dsa",
-  "botan_pubkey_load_ecdh",
-  "botan_pubkey_load_ecdsa",
-  "botan_pubkey_load_ed25519",
-  "botan_pubkey_load_elgamal",
-  "botan_pubkey_load_rsa",
-  "botan_pubkey_load_sm2",
-  "botan_pubkey_load_sm2_enc",
-  "botan_pubkey_load_x25519",
-  "botan_pubkey_rsa_get_e",
-  "botan_pubkey_rsa_get_n",
-  "botan_pubkey_sm2_compute_za",
-  "botan_pubkey_x25519_get_pubkey",
-  "botan_x509_cert_get_public_key",
-  "botan_x509_cert_get_public_key_bits",
-]
 "protocol/PKCS" = [
   "botan_pkcs_hash_id",
   "botan_privkey_load_rsa_pkcs1",
@@ -5861,9 +5965,11 @@ version = 1
   "data_cb",
   "handshake_complete",
   "is_closed",
+  "underlying_channel",
+  "underlying_channel",
+]
+"protocol/PKI" = [
   "peer_cert_chain",
-  "underlying_channel",
-  "underlying_channel",
 ]
 
 ["botan/aria.h"]
@@ -6014,28 +6120,31 @@ version = 1
   "Client",
   "Client",
   "application_protocol",
-  "get_peer_cert_chain",
   "initiate_handshake",
   "new_handshake_state",
   "process_handshake_msg",
   "send_client_hello",
 ]
+"protocol/PKI" = [
+  "get_peer_cert_chain",
+]
 
 ["botan/certstor_system.h"]
-"library/Botan" = [
-  "all_subjects",
+"protocol/PKI" = [
   "find_all_certs",
   "find_cert",
-  "find_crl_for",
+  "find_cert_by_pubkey_sha1",
+  "find_cert_by_raw_subject_dn_sha256",
 ]
 "algorithm/hash/SHA1" = [
   "find_cert_by_pubkey_sha1",
 ]
-"protocol/PKI" = [
-  "find_cert_by_pubkey_sha1",
-]
 "algorithm/hash/SHA2" = [
   "find_cert_by_raw_subject_dn_sha256",
+]
+"library/Botan" = [
+  "all_subjects",
+  "find_crl_for",
 ]
 
 ["botan/oaep.h"]
@@ -6211,8 +6320,6 @@ version = 1
   "CRL_Number",
   "CRL_Number",
   "CRL_ReasonCode",
-  "Certificate_Policies",
-  "Certificate_Policies",
   "Extended_Key_Usage",
   "Extended_Key_Usage",
   "Issuer_Alternative_Name",
@@ -6332,6 +6439,10 @@ version = 1
   "validate",
   "validate",
   "validate",
+]
+"protocol/PKI" = [
+  "Certificate_Policies",
+  "Certificate_Policies",
 ]
 "protocol/OCSP" = [
   "ocsp_responder",

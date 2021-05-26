@@ -318,10 +318,50 @@ version = 1
   "gnutls_x509_trust_list_verify_named_crt",
 ]
 "protocol/PKI" = [
+  "gnutls_certificate_get_trust_list",
+  "gnutls_certificate_set_trust_list",
+  "gnutls_certificate_verification_profile_get_id",
+  "gnutls_certificate_verification_profile_get_name",
   "gnutls_x509_crq_get_private_key_usage_period",
   "gnutls_x509_crq_set_private_key_usage_period",
   "gnutls_x509_crt_get_private_key_usage_period",
   "gnutls_x509_crt_set_private_key_usage_period",
+  "gnutls_x509_privkey_cpy",
+  "gnutls_x509_privkey_deinit",
+  "gnutls_x509_privkey_export",
+  "gnutls_x509_privkey_export2",
+  "gnutls_x509_privkey_export2_pkcs8",
+  "gnutls_x509_privkey_export_dsa_raw",
+  "gnutls_x509_privkey_export_ecc_raw",
+  "gnutls_x509_privkey_export_gost_raw",
+  "gnutls_x509_privkey_export_pkcs8",
+  "gnutls_x509_privkey_export_rsa_raw",
+  "gnutls_x509_privkey_export_rsa_raw2",
+  "gnutls_x509_privkey_fix",
+  "gnutls_x509_privkey_generate",
+  "gnutls_x509_privkey_generate2",
+  "gnutls_x509_privkey_get_key_id",
+  "gnutls_x509_privkey_get_pk_algorithm",
+  "gnutls_x509_privkey_get_pk_algorithm2",
+  "gnutls_x509_privkey_get_seed",
+  "gnutls_x509_privkey_get_spki",
+  "gnutls_x509_privkey_import",
+  "gnutls_x509_privkey_import2",
+  "gnutls_x509_privkey_import_dsa_raw",
+  "gnutls_x509_privkey_import_ecc_raw",
+  "gnutls_x509_privkey_import_gost_raw",
+  "gnutls_x509_privkey_import_openssl",
+  "gnutls_x509_privkey_import_pkcs8",
+  "gnutls_x509_privkey_import_rsa_raw",
+  "gnutls_x509_privkey_import_rsa_raw2",
+  "gnutls_x509_privkey_init",
+  "gnutls_x509_privkey_sec_param",
+  "gnutls_x509_privkey_set_flags",
+  "gnutls_x509_privkey_set_pin_function",
+  "gnutls_x509_privkey_set_spki",
+  "gnutls_x509_privkey_sign_data",
+  "gnutls_x509_privkey_verify_params",
+  "gnutls_x509_privkey_verify_seed",
 ]
 "algorithm/asymmetric/RSA" = [
   "gnutls_x509_crq_get_key_rsa_raw",
@@ -338,12 +378,6 @@ version = 1
   "gnutls_x509_crt_get_pk_dsa_raw",
   "gnutls_x509_privkey_export_dsa_raw",
   "gnutls_x509_privkey_import_dsa_raw",
-]
-"library/GnuTLS" = [
-  "gnutls_certificate_get_trust_list",
-  "gnutls_certificate_set_trust_list",
-  "gnutls_certificate_verification_profile_get_id",
-  "gnutls_certificate_verification_profile_get_name",
 ]
 
 ["gnutls/pkcs11.h"]
@@ -412,11 +446,87 @@ version = 1
 ]
 "protocol/PKI" = [
   "gnutls_pkcs11_copy_pubkey",
+  "gnutls_pkcs11_copy_x509_privkey",
+  "gnutls_pkcs11_copy_x509_privkey2",
+  "gnutls_pkcs11_privkey_cpy",
+  "gnutls_pkcs11_privkey_deinit",
   "gnutls_pkcs11_privkey_export_pubkey",
+  "gnutls_pkcs11_privkey_export_url",
+  "gnutls_pkcs11_privkey_generate",
+  "gnutls_pkcs11_privkey_generate2",
+  "gnutls_pkcs11_privkey_generate3",
+  "gnutls_pkcs11_privkey_get_info",
+  "gnutls_pkcs11_privkey_get_pk_algorithm",
+  "gnutls_pkcs11_privkey_import_url",
+  "gnutls_pkcs11_privkey_init",
+  "gnutls_pkcs11_privkey_set_pin_function",
+  "gnutls_pkcs11_privkey_status",
 ]
 
 ["gnutls/abstract.h"]
 "protocol/PKI" = [
+  "gnutls_certificate_set_key",
+  "gnutls_certificate_set_retrieve_function2",
+  "gnutls_certificate_set_retrieve_function3",
+  "gnutls_pcert_deinit",
+  "gnutls_pcert_export_openpgp",
+  "gnutls_pcert_export_x509",
+  "gnutls_pcert_import_openpgp",
+  "gnutls_pcert_import_openpgp_raw",
+  "gnutls_pcert_import_rawpk",
+  "gnutls_pcert_import_rawpk_raw",
+  "gnutls_pcert_import_x509",
+  "gnutls_pcert_import_x509_list",
+  "gnutls_pcert_import_x509_raw",
+  "gnutls_pcert_list_import_x509_file",
+  "gnutls_pcert_list_import_x509_raw",
+  "gnutls_privkey_decrypt_data",
+  "gnutls_privkey_decrypt_data2",
+  "gnutls_privkey_deinit",
+  "gnutls_privkey_export_dsa_raw",
+  "gnutls_privkey_export_dsa_raw2",
+  "gnutls_privkey_export_ecc_raw",
+  "gnutls_privkey_export_ecc_raw2",
+  "gnutls_privkey_export_gost_raw2",
+  "gnutls_privkey_export_openpgp",
+  "gnutls_privkey_export_pkcs11",
+  "gnutls_privkey_export_rsa_raw",
+  "gnutls_privkey_export_rsa_raw2",
+  "gnutls_privkey_export_x509",
+  "gnutls_privkey_generate",
+  "gnutls_privkey_generate2",
+  "gnutls_privkey_get_pk_algorithm",
+  "gnutls_privkey_get_seed",
+  "gnutls_privkey_get_spki",
+  "gnutls_privkey_get_type",
+  "gnutls_privkey_import_dsa_raw",
+  "gnutls_privkey_import_ecc_raw",
+  "gnutls_privkey_import_ext",
+  "gnutls_privkey_import_ext2",
+  "gnutls_privkey_import_ext3",
+  "gnutls_privkey_import_ext4",
+  "gnutls_privkey_import_gost_raw",
+  "gnutls_privkey_import_openpgp",
+  "gnutls_privkey_import_openpgp_raw",
+  "gnutls_privkey_import_pkcs11",
+  "gnutls_privkey_import_pkcs11_url",
+  "gnutls_privkey_import_rsa_raw",
+  "gnutls_privkey_import_tpm_raw",
+  "gnutls_privkey_import_tpm_url",
+  "gnutls_privkey_import_url",
+  "gnutls_privkey_import_x509",
+  "gnutls_privkey_import_x509_raw",
+  "gnutls_privkey_init",
+  "gnutls_privkey_set_flags",
+  "gnutls_privkey_set_pin_function",
+  "gnutls_privkey_set_spki",
+  "gnutls_privkey_sign_data",
+  "gnutls_privkey_sign_data2",
+  "gnutls_privkey_sign_hash",
+  "gnutls_privkey_sign_hash2",
+  "gnutls_privkey_status",
+  "gnutls_privkey_verify_params",
+  "gnutls_privkey_verify_seed",
   "gnutls_pubkey_deinit",
   "gnutls_pubkey_encrypt_data",
   "gnutls_pubkey_export",
@@ -459,7 +569,10 @@ version = 1
   "gnutls_pubkey_verify_data2",
   "gnutls_pubkey_verify_hash2",
   "gnutls_pubkey_verify_params",
+  "gnutls_x509_crl_privkey_sign",
+  "gnutls_x509_crq_privkey_sign",
   "gnutls_x509_crq_set_pubkey",
+  "gnutls_x509_crt_privkey_sign",
   "gnutls_x509_crt_set_pubkey",
 ]
 "protocol/PKCS" = [
@@ -512,48 +625,6 @@ version = 1
   "gnutls_pubkey_export_dsa_raw2",
   "gnutls_pubkey_import_dsa_raw",
 ]
-"library/GnuTLS" = [
-  "gnutls_certificate_set_key",
-  "gnutls_certificate_set_retrieve_function2",
-  "gnutls_certificate_set_retrieve_function3",
-  "gnutls_pcert_deinit",
-  "gnutls_pcert_import_rawpk",
-  "gnutls_pcert_import_rawpk_raw",
-  "gnutls_privkey_deinit",
-  "gnutls_privkey_export_ecc_raw",
-  "gnutls_privkey_export_ecc_raw2",
-  "gnutls_privkey_export_gost_raw2",
-  "gnutls_privkey_generate",
-  "gnutls_privkey_generate2",
-  "gnutls_privkey_get_pk_algorithm",
-  "gnutls_privkey_get_seed",
-  "gnutls_privkey_get_spki",
-  "gnutls_privkey_get_type",
-  "gnutls_privkey_import_ecc_raw",
-  "gnutls_privkey_import_ext",
-  "gnutls_privkey_import_ext2",
-  "gnutls_privkey_import_ext3",
-  "gnutls_privkey_import_ext4",
-  "gnutls_privkey_import_gost_raw",
-  "gnutls_privkey_import_tpm_raw",
-  "gnutls_privkey_import_tpm_url",
-  "gnutls_privkey_import_url",
-  "gnutls_privkey_init",
-  "gnutls_privkey_set_flags",
-  "gnutls_privkey_set_pin_function",
-  "gnutls_privkey_set_spki",
-  "gnutls_privkey_sign_data",
-  "gnutls_privkey_sign_data2",
-  "gnutls_privkey_sign_hash",
-  "gnutls_privkey_sign_hash2",
-  "gnutls_privkey_status",
-  "gnutls_privkey_verify_params",
-  "gnutls_privkey_verify_seed",
-]
-"generic/Crypto" = [
-  "gnutls_privkey_decrypt_data",
-  "gnutls_privkey_decrypt_data2",
-]
 
 ["gnutls/gnutls.h"]
 "library/GnuTLS" = [
@@ -585,42 +656,6 @@ version = 1
   "gnutls_base64_encode2",
   "gnutls_buffer_append_data",
   "gnutls_bye",
-  "gnutls_certificate_activation_time_peers",
-  "gnutls_certificate_allocate_credentials",
-  "gnutls_certificate_client_get_request_status",
-  "gnutls_certificate_expiration_time_peers",
-  "gnutls_certificate_free_ca_names",
-  "gnutls_certificate_free_cas",
-  "gnutls_certificate_free_credentials",
-  "gnutls_certificate_free_crls",
-  "gnutls_certificate_free_keys",
-  "gnutls_certificate_get_crt_raw",
-  "gnutls_certificate_get_issuer",
-  "gnutls_certificate_get_ours",
-  "gnutls_certificate_get_peers",
-  "gnutls_certificate_get_peers_subkey_id",
-  "gnutls_certificate_get_verify_flags",
-  "gnutls_certificate_server_set_request",
-  "gnutls_certificate_set_dh_params",
-  "gnutls_certificate_set_flags",
-  "gnutls_certificate_set_known_dh_params",
-  "gnutls_certificate_set_params_function",
-  "gnutls_certificate_set_pin_function",
-  "gnutls_certificate_set_rawpk_key_file",
-  "gnutls_certificate_set_rawpk_key_mem",
-  "gnutls_certificate_set_retrieve_function",
-  "gnutls_certificate_set_verify_flags",
-  "gnutls_certificate_set_verify_function",
-  "gnutls_certificate_set_verify_limits",
-  "gnutls_certificate_type_get",
-  "gnutls_certificate_type_get2",
-  "gnutls_certificate_type_get_id",
-  "gnutls_certificate_type_get_name",
-  "gnutls_certificate_type_list",
-  "gnutls_certificate_verification_status_print",
-  "gnutls_certificate_verify_peers",
-  "gnutls_certificate_verify_peers2",
-  "gnutls_certificate_verify_peers3",
   "gnutls_check_version",
   "gnutls_credentials_clear",
   "gnutls_credentials_get",
@@ -750,8 +785,6 @@ version = 1
   "gnutls_prf_hash_get",
   "gnutls_prf_raw",
   "gnutls_prf_rfc5705",
-  "gnutls_priority_certificate_type_list",
-  "gnutls_priority_certificate_type_list2",
   "gnutls_priority_deinit",
   "gnutls_priority_ecc_curve_list",
   "gnutls_priority_group_list",
@@ -838,7 +871,6 @@ version = 1
   "gnutls_session_get_master_secret",
   "gnutls_session_get_ptr",
   "gnutls_session_get_random",
-  "gnutls_session_get_verify_cert_status",
   "gnutls_session_is_resumed",
   "gnutls_session_key_update",
   "gnutls_session_resumption_requested",
@@ -847,8 +879,6 @@ version = 1
   "gnutls_session_set_keylog_function",
   "gnutls_session_set_premaster",
   "gnutls_session_set_ptr",
-  "gnutls_session_set_verify_cert",
-  "gnutls_session_set_verify_cert2",
   "gnutls_session_set_verify_function",
   "gnutls_session_supplemental_register",
   "gnutls_session_ticket_enable_client",
@@ -934,6 +964,77 @@ version = 1
   "gnutls_priority_cipher_list",
   "gnutls_priority_get_cipher_suite_index",
 ]
+"protocol/PKI" = [
+  "gnutls_certificate_activation_time_peers",
+  "gnutls_certificate_allocate_credentials",
+  "gnutls_certificate_client_get_request_status",
+  "gnutls_certificate_expiration_time_peers",
+  "gnutls_certificate_free_ca_names",
+  "gnutls_certificate_free_cas",
+  "gnutls_certificate_free_credentials",
+  "gnutls_certificate_free_crls",
+  "gnutls_certificate_free_keys",
+  "gnutls_certificate_get_crt_raw",
+  "gnutls_certificate_get_issuer",
+  "gnutls_certificate_get_ocsp_expiration",
+  "gnutls_certificate_get_ours",
+  "gnutls_certificate_get_peers",
+  "gnutls_certificate_get_peers_subkey_id",
+  "gnutls_certificate_get_verify_flags",
+  "gnutls_certificate_get_x509_crt",
+  "gnutls_certificate_get_x509_key",
+  "gnutls_certificate_send_x509_rdn_sequence",
+  "gnutls_certificate_server_set_request",
+  "gnutls_certificate_set_dh_params",
+  "gnutls_certificate_set_flags",
+  "gnutls_certificate_set_known_dh_params",
+  "gnutls_certificate_set_ocsp_status_request_file",
+  "gnutls_certificate_set_ocsp_status_request_file2",
+  "gnutls_certificate_set_ocsp_status_request_function",
+  "gnutls_certificate_set_ocsp_status_request_function2",
+  "gnutls_certificate_set_ocsp_status_request_mem",
+  "gnutls_certificate_set_params_function",
+  "gnutls_certificate_set_pin_function",
+  "gnutls_certificate_set_rawpk_key_file",
+  "gnutls_certificate_set_rawpk_key_mem",
+  "gnutls_certificate_set_retrieve_function",
+  "gnutls_certificate_set_verify_flags",
+  "gnutls_certificate_set_verify_function",
+  "gnutls_certificate_set_verify_limits",
+  "gnutls_certificate_set_x509_crl",
+  "gnutls_certificate_set_x509_crl_file",
+  "gnutls_certificate_set_x509_crl_mem",
+  "gnutls_certificate_set_x509_key",
+  "gnutls_certificate_set_x509_key_file",
+  "gnutls_certificate_set_x509_key_file2",
+  "gnutls_certificate_set_x509_key_mem",
+  "gnutls_certificate_set_x509_key_mem2",
+  "gnutls_certificate_set_x509_simple_pkcs12_file",
+  "gnutls_certificate_set_x509_simple_pkcs12_mem",
+  "gnutls_certificate_set_x509_system_trust",
+  "gnutls_certificate_set_x509_trust",
+  "gnutls_certificate_set_x509_trust_dir",
+  "gnutls_certificate_set_x509_trust_file",
+  "gnutls_certificate_set_x509_trust_mem",
+  "gnutls_certificate_type_get",
+  "gnutls_certificate_type_get2",
+  "gnutls_certificate_type_get_id",
+  "gnutls_certificate_type_get_name",
+  "gnutls_certificate_type_list",
+  "gnutls_certificate_verification_status_print",
+  "gnutls_certificate_verify_peers",
+  "gnutls_certificate_verify_peers2",
+  "gnutls_certificate_verify_peers3",
+  "gnutls_dh_get_pubkey",
+  "gnutls_openpgp_send_cert",
+  "gnutls_priority_certificate_type_list",
+  "gnutls_priority_certificate_type_list2",
+  "gnutls_session_get_verify_cert_status",
+  "gnutls_session_set_verify_cert",
+  "gnutls_session_set_verify_cert2",
+  "gnutls_store_pubkey",
+  "gnutls_verify_stored_pubkey",
+]
 "protocol/PKCS" = [
   "gnutls_certificate_get_x509_crt",
   "gnutls_certificate_get_x509_key",
@@ -974,11 +1075,6 @@ version = 1
 ]
 "protocol/OpenPGP" = [
   "gnutls_openpgp_send_cert",
-]
-"protocol/PKI" = [
-  "gnutls_dh_get_pubkey",
-  "gnutls_store_pubkey",
-  "gnutls_verify_stored_pubkey",
 ]
 
 ["gnutls/dtls.h"]
@@ -1026,6 +1122,9 @@ version = 1
   "gnutls_pkcs12_simple_parse",
   "gnutls_pkcs12_verify_mac",
 ]
+"protocol/PKI" = [
+  "gnutls_pkcs12_bag_set_privkey",
+]
 
 ["gnutls/crypto.h"]
 "generic/Crypto" = [
@@ -1068,7 +1167,6 @@ version = 1
   "gnutls_hash_init",
   "gnutls_hash_output",
   "gnutls_mac_get_nonce_size",
-  "gnutls_pbkdf2",
   "gnutls_rnd",
   "gnutls_rnd_refresh",
 ]
@@ -1086,6 +1184,9 @@ version = 1
 "algorithm/kdf/HKDF" = [
   "gnutls_hkdf_expand",
   "gnutls_hkdf_extract",
+]
+"algorithm/kdf/PBKDF2" = [
+  "gnutls_pbkdf2",
 ]
 
 ["gnutls/pkcs7.h"]
@@ -1124,8 +1225,6 @@ version = 1
 
 ["gnutls/dane.h"]
 "library/GnuTLS" = [
-  "dane_cert_type_name",
-  "dane_cert_usage_name",
   "dane_match_type_name",
   "dane_query_data",
   "dane_query_deinit",
@@ -1143,14 +1242,20 @@ version = 1
   "dane_verify_crt_raw",
   "dane_verify_session_crt",
 ]
+"protocol/PKI" = [
+  "dane_cert_type_name",
+  "dane_cert_usage_name",
+]
 
 ["gnutls/tpm.h"]
+"protocol/PKI" = [
+  "gnutls_tpm_privkey_delete",
+  "gnutls_tpm_privkey_generate",
+]
 "library/GnuTLS" = [
   "gnutls_tpm_get_registered",
   "gnutls_tpm_key_list_deinit",
   "gnutls_tpm_key_list_get_url",
-  "gnutls_tpm_privkey_delete",
-  "gnutls_tpm_privkey_generate",
 ]
 
 ["gnutls/x509-ext.h"]
@@ -1215,6 +1320,8 @@ version = 1
   "gnutls_x509_tlsfeatures_add",
 ]
 "protocol/PKI" = [
+  "gnutls_x509_aki_get_cert_issuer",
+  "gnutls_x509_aki_set_cert_issuer",
   "gnutls_x509_ext_export_private_key_usage_period",
   "gnutls_x509_ext_import_private_key_usage_period",
 ]
@@ -1260,8 +1367,18 @@ version = 1
   "gnutls_ocsp_resp_verify",
   "gnutls_ocsp_resp_verify_direct",
 ]
+"protocol/PKI" = [
+  "gnutls_ocsp_req_add_cert",
+  "gnutls_ocsp_req_add_cert_id",
+  "gnutls_ocsp_req_get_cert_id",
+  "gnutls_ocsp_resp_get_certs",
+]
 
 ["gnutls/compat.h"]
+"protocol/PKI" = [
+  "gnutls_openpgp_privkey_sign_hash",
+  "gnutls_x509_privkey_sign_hash",
+]
 "protocol/PKCS" = [
   "gnutls_x509_crt_get_preferred_hash_algorithm",
   "gnutls_x509_privkey_sign_hash",
@@ -1286,7 +1403,6 @@ version = 1
 "library/GnuTLS" = [
   "anon_client_credentials",
   "anon_server_credentials",
-  "certificate_credentials",
   "client_session",
   "client_session",
   "credentials",
@@ -1305,6 +1421,9 @@ version = 1
 "algorithm/asymmetric/RSA" = [
   "rsa_params",
 ]
+"protocol/PKI" = [
+  "certificate_credentials",
+]
 
 ["gnutls/urls.h"]
 "library/GnuTLS" = [
@@ -1319,16 +1438,6 @@ version = 1
 ]
 "protocol/PKCS" = [
   "gnutls_system_key_add_x509",
-]
-
-["gnutls/self-test.h"]
-"generic/Crypto" = [
-  "gnutls_cipher_self_test",
-]
-"library/GnuTLS" = [
-  "gnutls_digest_self_test",
-  "gnutls_mac_self_test",
-  "gnutls_pk_self_test",
 ]
 
 ["gnutls/openpgp.h"]
@@ -1421,6 +1530,41 @@ version = 1
   "gnutls_openpgp_crt_get_subkey_pk_rsa_raw",
   "gnutls_openpgp_privkey_export_rsa_raw",
   "gnutls_openpgp_privkey_export_subkey_rsa_raw",
+]
+"protocol/PKI" = [
+  "gnutls_certificate_get_openpgp_crt",
+  "gnutls_certificate_get_openpgp_key",
+  "gnutls_certificate_set_openpgp_key",
+  "gnutls_certificate_set_openpgp_key_file",
+  "gnutls_certificate_set_openpgp_key_file2",
+  "gnutls_certificate_set_openpgp_key_mem",
+  "gnutls_certificate_set_openpgp_key_mem2",
+  "gnutls_certificate_set_openpgp_keyring_file",
+  "gnutls_certificate_set_openpgp_keyring_mem",
+  "gnutls_openpgp_privkey_deinit",
+  "gnutls_openpgp_privkey_export",
+  "gnutls_openpgp_privkey_export2",
+  "gnutls_openpgp_privkey_export_dsa_raw",
+  "gnutls_openpgp_privkey_export_rsa_raw",
+  "gnutls_openpgp_privkey_export_subkey_dsa_raw",
+  "gnutls_openpgp_privkey_export_subkey_rsa_raw",
+  "gnutls_openpgp_privkey_get_fingerprint",
+  "gnutls_openpgp_privkey_get_key_id",
+  "gnutls_openpgp_privkey_get_pk_algorithm",
+  "gnutls_openpgp_privkey_get_preferred_key_id",
+  "gnutls_openpgp_privkey_get_revoked_status",
+  "gnutls_openpgp_privkey_get_subkey_count",
+  "gnutls_openpgp_privkey_get_subkey_creation_time",
+  "gnutls_openpgp_privkey_get_subkey_expiration_time",
+  "gnutls_openpgp_privkey_get_subkey_fingerprint",
+  "gnutls_openpgp_privkey_get_subkey_id",
+  "gnutls_openpgp_privkey_get_subkey_idx",
+  "gnutls_openpgp_privkey_get_subkey_pk_algorithm",
+  "gnutls_openpgp_privkey_get_subkey_revoked_status",
+  "gnutls_openpgp_privkey_import",
+  "gnutls_openpgp_privkey_init",
+  "gnutls_openpgp_privkey_sec_param",
+  "gnutls_openpgp_privkey_set_preferred_key_id",
 ]
 
 ["gnutls/socket.h"]

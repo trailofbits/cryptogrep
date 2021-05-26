@@ -339,7 +339,6 @@ version = 1
   "CMS_RecipientInfo_kari_set0_pkey",
   "CMS_RecipientInfo_kekri_get0_id",
   "CMS_RecipientInfo_kekri_id_cmp",
-  "CMS_RecipientInfo_ktri_cert_cmp",
   "CMS_RecipientInfo_ktri_get0_algs",
   "CMS_RecipientInfo_ktri_get0_signer_id",
   "CMS_RecipientInfo_set0_key",
@@ -348,26 +347,20 @@ version = 1
   "CMS_RecipientInfo_type",
   "CMS_SharedInfo_encode",
   "CMS_SignedData_init",
-  "CMS_SignerInfo_cert_cmp",
   "CMS_SignerInfo_get0_algs",
   "CMS_SignerInfo_get0_md_ctx",
   "CMS_SignerInfo_get0_pkey_ctx",
   "CMS_SignerInfo_get0_signature",
   "CMS_SignerInfo_get0_signer_id",
-  "CMS_SignerInfo_set1_signer_cert",
   "CMS_SignerInfo_sign",
   "CMS_SignerInfo_verify",
   "CMS_SignerInfo_verify_content",
-  "CMS_add0_CertificateChoices",
   "CMS_add0_RevocationInfoChoice",
-  "CMS_add0_cert",
   "CMS_add0_crl",
   "CMS_add0_recipient_key",
   "CMS_add0_recipient_password",
   "CMS_add1_ReceiptRequest",
-  "CMS_add1_cert",
   "CMS_add1_crl",
-  "CMS_add1_recipient_cert",
   "CMS_add1_signer",
   "CMS_compress",
   "CMS_data",
@@ -417,7 +410,6 @@ version = 1
   "CMS_EncryptedData_decrypt",
   "CMS_EncryptedData_encrypt",
   "CMS_EncryptedData_set1_key",
-  "CMS_RecipientEncryptedKey_cert_cmp",
   "CMS_RecipientEncryptedKey_get0_id",
   "CMS_RecipientInfo_decrypt",
   "CMS_RecipientInfo_encrypt",
@@ -426,6 +418,16 @@ version = 1
   "CMS_decrypt_set1_key",
   "CMS_decrypt_set1_password",
   "CMS_decrypt_set1_pkey",
+]
+"protocol/PKI" = [
+  "CMS_RecipientEncryptedKey_cert_cmp",
+  "CMS_RecipientInfo_ktri_cert_cmp",
+  "CMS_SignerInfo_cert_cmp",
+  "CMS_SignerInfo_set1_signer_cert",
+  "CMS_add0_CertificateChoices",
+  "CMS_add0_cert",
+  "CMS_add1_cert",
+  "CMS_add1_recipient_cert",
 ]
 
 ["openssl/engine.h"]
@@ -459,7 +461,6 @@ version = 1
   "ENGINE_get_id",
   "ENGINE_get_init_function",
   "ENGINE_get_last",
-  "ENGINE_get_load_privkey_function",
   "ENGINE_get_name",
   "ENGINE_get_next",
   "ENGINE_get_pkey_meth",
@@ -503,7 +504,6 @@ version = 1
   "ENGINE_set_flags",
   "ENGINE_set_id",
   "ENGINE_set_init_function",
-  "ENGINE_set_load_privkey_function",
   "ENGINE_set_name",
   "ENGINE_set_pkey_meths",
   "ENGINE_set_table_flags",
@@ -556,10 +556,14 @@ version = 1
   "ENGINE_unregister_pkey_asn1_meths",
 ]
 "protocol/PKI" = [
+  "ENGINE_get_load_privkey_function",
   "ENGINE_get_load_pubkey_function",
+  "ENGINE_get_ssl_client_cert_function",
   "ENGINE_load_private_key",
   "ENGINE_load_public_key",
+  "ENGINE_set_load_privkey_function",
   "ENGINE_set_load_pubkey_function",
+  "ENGINE_set_load_ssl_client_cert_function",
 ]
 "protocol/SSL" = [
   "ENGINE_get_ssl_client_cert_function",
@@ -893,27 +897,10 @@ version = 1
   "i2d_re_X509_REQ_tbs",
   "i2d_re_X509_tbs",
 ]
-"library/OpenSSL" = [
-  "DEPRECATEDIN_1_1_0",
-  "DEPRECATEDIN_1_1_0",
-  "EVP_PKEY_add1_attr",
-  "EVP_PKEY_add1_attr_by_NID",
-  "EVP_PKEY_add1_attr_by_OBJ",
-  "EVP_PKEY_add1_attr_by_txt",
-  "EVP_PKEY_delete_attr",
-  "EVP_PKEY_get_attr",
-  "EVP_PKEY_get_attr_by_NID",
-  "EVP_PKEY_get_attr_by_OBJ",
-  "EVP_PKEY_get_attr_count",
-  "NETSCAPE_SPKI_b64_decode",
-  "NETSCAPE_SPKI_b64_encode",
-  "NETSCAPE_SPKI_print",
-  "NETSCAPE_SPKI_sign",
-  "NETSCAPE_SPKI_verify",
-]
 "protocol/PKI" = [
   "NETSCAPE_SPKI_get_pubkey",
   "NETSCAPE_SPKI_set_pubkey",
+  "X509_CRL_get0_by_cert",
   "X509_PUBKEY_get",
   "X509_PUBKEY_get0",
   "X509_PUBKEY_get0_param",
@@ -924,13 +911,21 @@ version = 1
   "X509_REQ_get_X509_PUBKEY",
   "X509_REQ_get_pubkey",
   "X509_REQ_set_pubkey",
+  "X509_certificate_type",
   "X509_check_private_key",
   "X509_get0_pubkey",
   "X509_get0_pubkey_bitstr",
   "X509_get_X509_PUBKEY",
+  "X509_get_default_cert_area",
+  "X509_get_default_cert_dir",
+  "X509_get_default_cert_dir_env",
+  "X509_get_default_cert_file",
+  "X509_get_default_cert_file_env",
   "X509_get_pubkey",
   "X509_pubkey_digest",
   "X509_set_pubkey",
+  "X509_verify_cert",
+  "X509_verify_cert_error_string",
   "d2i_DSAPrivateKey_bio",
   "d2i_DSAPrivateKey_fp",
   "d2i_DSA_PUBKEY",
@@ -982,6 +977,24 @@ version = 1
   "i2d_RSA_PUBKEY_bio",
   "i2d_RSA_PUBKEY_fp",
 ]
+"library/OpenSSL" = [
+  "DEPRECATEDIN_1_1_0",
+  "DEPRECATEDIN_1_1_0",
+  "EVP_PKEY_add1_attr",
+  "EVP_PKEY_add1_attr_by_NID",
+  "EVP_PKEY_add1_attr_by_OBJ",
+  "EVP_PKEY_add1_attr_by_txt",
+  "EVP_PKEY_delete_attr",
+  "EVP_PKEY_get_attr",
+  "EVP_PKEY_get_attr_by_NID",
+  "EVP_PKEY_get_attr_by_OBJ",
+  "EVP_PKEY_get_attr_count",
+  "NETSCAPE_SPKI_b64_decode",
+  "NETSCAPE_SPKI_b64_encode",
+  "NETSCAPE_SPKI_print",
+  "NETSCAPE_SPKI_sign",
+  "NETSCAPE_SPKI_verify",
+]
 "algorithm/asymmetric/RSA" = [
   "d2i_RSAPrivateKey_bio",
   "d2i_RSAPrivateKey_fp",
@@ -1017,6 +1030,12 @@ version = 1
 ]
 "protocol/OCSP" = [
   "X509_ocspid_print",
+]
+"algorithm/kdf/Scrypt" = [
+  "PKCS5_pbe2_set_scrypt",
+]
+"algorithm/kdf/PBKDF2" = [
+  "PKCS5_pbkdf2_set",
 ]
 
 ["openssl/objectserr.h"]
@@ -1302,6 +1321,10 @@ version = 1
 "protocol/PKCS" = [
   "ASN1_TIME_set_string_X509",
 ]
+"protocol/PKI" = [
+  "ASN1_PCTX_get_cert_flags",
+  "ASN1_PCTX_set_cert_flags",
+]
 
 ["openssl/bioerr.h"]
 "library/OpenSSL" = [
@@ -1507,8 +1530,6 @@ version = 1
   "DH_check_ex",
   "DH_check_params",
   "DH_check_params_ex",
-  "DH_check_pub_key",
-  "DH_check_pub_key_ex",
   "DH_clear_flags",
   "DH_free",
   "DH_generate_parameters",
@@ -1518,7 +1539,6 @@ version = 1
   "DH_get0_key",
   "DH_get0_p",
   "DH_get0_pqg",
-  "DH_get0_pub_key",
   "DH_get0_q",
   "DH_get_1024_160",
   "DH_get_2048_224",
@@ -1570,13 +1590,16 @@ version = 1
   "i2d_DHparams",
   "i2d_DHxparams",
 ]
+"protocol/PKI" = [
+  "DH_check_pub_key",
+  "DH_check_pub_key_ex",
+  "DH_get0_priv_key",
+  "DH_get0_pub_key",
+]
 "algorithm/asymmetric/DH" = [
   "DH_compute_key",
   "DH_compute_key_padded",
   "DH_generate_key",
-]
-"protocol/PKI" = [
-  "DH_get0_priv_key",
 ]
 
 ["openssl/x509v3.h"]
@@ -1970,6 +1993,21 @@ version = 1
   "X509_policy_tree_get0_level",
   "X509_policy_tree_level_count",
 ]
+"protocol/PKI" = [
+  "X509_STORE_CTX_get0_cert",
+  "X509_STORE_CTX_get_cert_crl",
+  "X509_STORE_CTX_get_current_cert",
+  "X509_STORE_CTX_get_lookup_certs",
+  "X509_STORE_CTX_set_cert",
+  "X509_STORE_CTX_set_current_cert",
+  "X509_STORE_add_cert",
+  "X509_STORE_get_cert_crl",
+  "X509_STORE_get_lookup_certs",
+  "X509_STORE_set_cert_crl",
+  "X509_STORE_set_lookup_certs",
+  "X509_load_cert_crl_file",
+  "X509_load_cert_file",
+]
 
 ["openssl/txt_db.h"]
 "library/OpenSSL" = [
@@ -2124,6 +2162,10 @@ version = 1
   "i2d_PKCS12_bio",
   "i2d_PKCS12_fp",
 ]
+"protocol/PKI" = [
+  "PKCS12_SAFEBAG_create_cert",
+  "PKCS12_SAFEBAG_get1_cert",
+]
 
 ["openssl/crypto.h"]
 "generic/Crypto" = [
@@ -2270,6 +2312,10 @@ version = 1
   "i2d_PKCS7_bio_stream",
   "i2d_PKCS7_fp",
 ]
+"protocol/PKI" = [
+  "PKCS7_add_certificate",
+  "PKCS7_cert_from_signer_info",
+]
 
 ["openssl/ct.h"]
 "library/OpenSSL" = [
@@ -2284,12 +2330,10 @@ version = 1
   "CTLOG_new",
   "CTLOG_new_from_base64",
   "CT_POLICY_EVAL_CTX_free",
-  "CT_POLICY_EVAL_CTX_get0_cert",
   "CT_POLICY_EVAL_CTX_get0_issuer",
   "CT_POLICY_EVAL_CTX_get0_log_store",
   "CT_POLICY_EVAL_CTX_get_time",
   "CT_POLICY_EVAL_CTX_new",
-  "CT_POLICY_EVAL_CTX_set1_cert",
   "CT_POLICY_EVAL_CTX_set1_issuer",
   "CT_POLICY_EVAL_CTX_set_shared_CTLOG_STORE",
   "CT_POLICY_EVAL_CTX_set_time",
@@ -2328,6 +2372,8 @@ version = 1
 ]
 "protocol/PKI" = [
   "CTLOG_get0_public_key",
+  "CT_POLICY_EVAL_CTX_get0_cert",
+  "CT_POLICY_EVAL_CTX_set1_cert",
 ]
 
 ["openssl/async.h"]
@@ -2826,6 +2872,44 @@ version = 1
   "SSLv3_method",
   "SSLv3_server_method",
 ]
+"protocol/PKI" = [
+  "SSL_CTX_check_private_key",
+  "SSL_CTX_get0_certificate",
+  "SSL_CTX_get0_privatekey",
+  "SSL_CTX_get_cert_store",
+  "SSL_CTX_set1_cert_store",
+  "SSL_CTX_set_cert_cb",
+  "SSL_CTX_set_cert_store",
+  "SSL_CTX_set_cert_verify_callback",
+  "SSL_CTX_set_client_cert_engine",
+  "SSL_CTX_use_PrivateKey",
+  "SSL_CTX_use_PrivateKey_ASN1",
+  "SSL_CTX_use_PrivateKey_file",
+  "SSL_CTX_use_RSAPrivateKey",
+  "SSL_CTX_use_RSAPrivateKey_ASN1",
+  "SSL_CTX_use_RSAPrivateKey_file",
+  "SSL_CTX_use_certificate",
+  "SSL_CTX_use_certificate_ASN1",
+  "SSL_CTX_use_certificate_chain_file",
+  "SSL_CTX_use_certificate_file",
+  "SSL_certs_clear",
+  "SSL_check_private_key",
+  "SSL_get_certificate",
+  "SSL_get_peer_cert_chain",
+  "SSL_get_peer_certificate",
+  "SSL_get_privatekey",
+  "SSL_set_cert_cb",
+  "SSL_use_PrivateKey",
+  "SSL_use_PrivateKey_ASN1",
+  "SSL_use_PrivateKey_file",
+  "SSL_use_RSAPrivateKey",
+  "SSL_use_RSAPrivateKey_ASN1",
+  "SSL_use_RSAPrivateKey_file",
+  "SSL_use_certificate",
+  "SSL_use_certificate_ASN1",
+  "SSL_use_certificate_chain_file",
+  "SSL_use_certificate_file",
+]
 "generic/Crypto" = [
   "OPENSSL_cipher_name",
 ]
@@ -2833,24 +2917,6 @@ version = 1
   "SSL_CTX_use_RSAPrivateKey",
   "SSL_CTX_use_RSAPrivateKey_ASN1",
   "SSL_CTX_use_RSAPrivateKey_file",
-  "SSL_use_RSAPrivateKey",
-  "SSL_use_RSAPrivateKey_ASN1",
-  "SSL_use_RSAPrivateKey_file",
-]
-"protocol/PKI" = [
-  "SSL_CTX_check_private_key",
-  "SSL_CTX_get0_privatekey",
-  "SSL_CTX_use_PrivateKey",
-  "SSL_CTX_use_PrivateKey_ASN1",
-  "SSL_CTX_use_PrivateKey_file",
-  "SSL_CTX_use_RSAPrivateKey",
-  "SSL_CTX_use_RSAPrivateKey_ASN1",
-  "SSL_CTX_use_RSAPrivateKey_file",
-  "SSL_check_private_key",
-  "SSL_get_privatekey",
-  "SSL_use_PrivateKey",
-  "SSL_use_PrivateKey_ASN1",
-  "SSL_use_PrivateKey_file",
   "SSL_use_RSAPrivateKey",
   "SSL_use_RSAPrivateKey_ASN1",
   "SSL_use_RSAPrivateKey_file",
@@ -3048,7 +3114,6 @@ version = 1
   "EVP_PKEY_get0_DH",
   "EVP_PKEY_get0_EC_KEY",
   "EVP_PKEY_get0_engine",
-  "EVP_PKEY_get0_siphash",
   "EVP_PKEY_get1_DH",
   "EVP_PKEY_get1_EC_KEY",
   "EVP_PKEY_get_default_digest_nid",
@@ -3240,7 +3305,6 @@ version = 1
   "EVP_EncryptInit_ex",
   "EVP_EncryptUpdate",
   "EVP_PBE_CipherInit",
-  "EVP_PBE_scrypt",
   "EVP_PKEY_decrypt",
   "EVP_PKEY_decrypt_init",
   "EVP_PKEY_decrypt_old",
@@ -3469,6 +3533,9 @@ version = 1
   "EVP_PKEY_get0_poly1305",
   "EVP_chacha20_poly1305",
 ]
+"algorithm/mac/SipHash" = [
+  "EVP_PKEY_get0_siphash",
+]
 "algorithm/asymmetric/RSA" = [
   "EVP_PKEY_get0_RSA",
   "EVP_PKEY_get1_RSA",
@@ -3481,7 +3548,9 @@ version = 1
 ]
 "protocol/PKI" = [
   "EVP_PKEY_asn1_set_get_priv_key",
+  "EVP_PKEY_asn1_set_get_pub_key",
   "EVP_PKEY_asn1_set_set_priv_key",
+  "EVP_PKEY_asn1_set_set_pub_key",
   "EVP_PKEY_get_raw_private_key",
   "EVP_PKEY_get_raw_public_key",
   "EVP_PKEY_new_raw_private_key",
@@ -3502,6 +3571,14 @@ version = 1
   "PKCS5_PBKDF2_HMAC",
   "PKCS5_PBKDF2_HMAC_SHA1",
   "PKCS5_v2_PBE_keyivgen",
+  "PKCS5_v2_scrypt_keyivgen",
+]
+"algorithm/kdf/PBKDF2" = [
+  "PKCS5_PBKDF2_HMAC",
+  "PKCS5_PBKDF2_HMAC_SHA1",
+]
+"algorithm/kdf/Scrypt" = [
+  "EVP_PBE_scrypt",
   "PKCS5_v2_scrypt_keyivgen",
 ]
 
@@ -3667,6 +3744,15 @@ version = 1
 ]
 
 ["openssl/ocsp.h"]
+"protocol/PKI" = [
+  "OCSP_CERTID_dup",
+  "OCSP_basic_add1_cert",
+  "OCSP_cert_id_new",
+  "OCSP_cert_status_str",
+  "OCSP_cert_to_id",
+  "OCSP_request_add1_cert",
+  "OCSP_resp_get0_certs",
+]
 "protocol/OCSP" = [
   "OCSP_BASICRESP_add1_ext_i2d",
   "OCSP_BASICRESP_add_ext",
@@ -4003,21 +4089,9 @@ version = 1
 
 ["openssl/ts.h"]
 "library/OpenSSL" = [
-  "ESS_CERT_ID_V2_dup",
-  "ESS_CERT_ID_V2_free",
-  "ESS_CERT_ID_V2_new",
-  "ESS_CERT_ID_dup",
-  "ESS_CERT_ID_free",
-  "ESS_CERT_ID_new",
   "ESS_ISSUER_SERIAL_dup",
   "ESS_ISSUER_SERIAL_free",
   "ESS_ISSUER_SERIAL_new",
-  "ESS_SIGNING_CERT_V2_dup",
-  "ESS_SIGNING_CERT_V2_free",
-  "ESS_SIGNING_CERT_V2_new",
-  "ESS_SIGNING_CERT_dup",
-  "ESS_SIGNING_CERT_free",
-  "ESS_SIGNING_CERT_new",
   "TS_ACCURACY_dup",
   "TS_ACCURACY_free",
   "TS_ACCURACY_get_micros",
@@ -4028,20 +4102,15 @@ version = 1
   "TS_ACCURACY_set_millis",
   "TS_ACCURACY_set_seconds",
   "TS_CONF_get_tsa_section",
-  "TS_CONF_load_cert",
   "TS_CONF_load_key",
   "TS_CONF_set_accuracy",
-  "TS_CONF_set_certs",
   "TS_CONF_set_clock_precision_digits",
   "TS_CONF_set_def_policy",
   "TS_CONF_set_default_engine",
   "TS_CONF_set_digests",
-  "TS_CONF_set_ess_cert_id_chain",
-  "TS_CONF_set_ess_cert_id_digest",
   "TS_CONF_set_ordering",
   "TS_CONF_set_policies",
   "TS_CONF_set_serial",
-  "TS_CONF_set_signer_cert",
   "TS_CONF_set_signer_digest",
   "TS_CONF_set_signer_key",
   "TS_CONF_set_tsa_name",
@@ -4059,7 +4128,6 @@ version = 1
   "TS_REQ_dup",
   "TS_REQ_ext_free",
   "TS_REQ_free",
-  "TS_REQ_get_cert_req",
   "TS_REQ_get_ext",
   "TS_REQ_get_ext_by_NID",
   "TS_REQ_get_ext_by_OBJ",
@@ -4072,7 +4140,6 @@ version = 1
   "TS_REQ_get_version",
   "TS_REQ_new",
   "TS_REQ_print_bio",
-  "TS_REQ_set_cert_req",
   "TS_REQ_set_msg_imprint",
   "TS_REQ_set_nonce",
   "TS_REQ_set_policy_id",
@@ -4089,10 +4156,8 @@ version = 1
   "TS_RESP_CTX_set_accuracy",
   "TS_RESP_CTX_set_clock_precision_digits",
   "TS_RESP_CTX_set_def_policy",
-  "TS_RESP_CTX_set_ess_cert_id_digest",
   "TS_RESP_CTX_set_extension_cb",
   "TS_RESP_CTX_set_serial_cb",
-  "TS_RESP_CTX_set_signer_cert",
   "TS_RESP_CTX_set_signer_digest",
   "TS_RESP_CTX_set_signer_key",
   "TS_RESP_CTX_set_status_info",
@@ -4159,11 +4224,7 @@ version = 1
   "TS_VERIFY_CTX_set_imprint",
   "TS_VERIFY_CTX_set_store",
   "TS_ext_print_bio",
-  "d2i_ESS_CERT_ID",
-  "d2i_ESS_CERT_ID_V2",
   "d2i_ESS_ISSUER_SERIAL",
-  "d2i_ESS_SIGNING_CERT",
-  "d2i_ESS_SIGNING_CERT_V2",
   "d2i_TS_ACCURACY",
   "d2i_TS_MSG_IMPRINT",
   "d2i_TS_MSG_IMPRINT_bio",
@@ -4178,11 +4239,7 @@ version = 1
   "d2i_TS_TST_INFO",
   "d2i_TS_TST_INFO_bio",
   "d2i_TS_TST_INFO_fp",
-  "i2d_ESS_CERT_ID",
-  "i2d_ESS_CERT_ID_V2",
   "i2d_ESS_ISSUER_SERIAL",
-  "i2d_ESS_SIGNING_CERT",
-  "i2d_ESS_SIGNING_CERT_V2",
   "i2d_TS_ACCURACY",
   "i2d_TS_MSG_IMPRINT",
   "i2d_TS_MSG_IMPRINT_bio",
@@ -4201,6 +4258,37 @@ version = 1
 "protocol/PKCS" = [
   "PKCS7_to_TS_TST_INFO",
   "TS_X509_ALGOR_print_bio",
+]
+"protocol/PKI" = [
+  "ESS_CERT_ID_V2_dup",
+  "ESS_CERT_ID_V2_free",
+  "ESS_CERT_ID_V2_new",
+  "ESS_CERT_ID_dup",
+  "ESS_CERT_ID_free",
+  "ESS_CERT_ID_new",
+  "ESS_SIGNING_CERT_V2_dup",
+  "ESS_SIGNING_CERT_V2_free",
+  "ESS_SIGNING_CERT_V2_new",
+  "ESS_SIGNING_CERT_dup",
+  "ESS_SIGNING_CERT_free",
+  "ESS_SIGNING_CERT_new",
+  "TS_CONF_load_cert",
+  "TS_CONF_set_certs",
+  "TS_CONF_set_ess_cert_id_chain",
+  "TS_CONF_set_ess_cert_id_digest",
+  "TS_CONF_set_signer_cert",
+  "TS_REQ_get_cert_req",
+  "TS_REQ_set_cert_req",
+  "TS_RESP_CTX_set_ess_cert_id_digest",
+  "TS_RESP_CTX_set_signer_cert",
+  "d2i_ESS_CERT_ID",
+  "d2i_ESS_CERT_ID_V2",
+  "d2i_ESS_SIGNING_CERT",
+  "d2i_ESS_SIGNING_CERT_V2",
+  "i2d_ESS_CERT_ID",
+  "i2d_ESS_CERT_ID_V2",
+  "i2d_ESS_SIGNING_CERT",
+  "i2d_ESS_SIGNING_CERT_V2",
 ]
 "protocol/ASN1" = [
   "TS_ASN1_INTEGER_print_bio",
@@ -4594,6 +4682,7 @@ version = 1
 ]
 "protocol/PKI" = [
   "DSA_get0_priv_key",
+  "DSA_get0_pub_key",
   "d2i_DSAPrivateKey",
   "d2i_DSAPublicKey",
   "i2d_DSAPrivateKey",
@@ -4712,6 +4801,11 @@ version = 1
   "OSSL_STORE_supports_search",
   "OSSL_STORE_unregister_loader",
   "OSSL_STORE_vctrl",
+]
+"protocol/PKI" = [
+  "OSSL_STORE_INFO_get0_CERT",
+  "OSSL_STORE_INFO_get1_CERT",
+  "OSSL_STORE_INFO_new_CERT",
 ]
 
 ["openssl/idea.h"]

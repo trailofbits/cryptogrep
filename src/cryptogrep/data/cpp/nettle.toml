@@ -154,6 +154,10 @@ version = 1
   "blowfish_encrypt",
   "blowfish_set_key",
 ]
+"algorithm/kdf/Bcrypt" = [
+  "blowfish_bcrypt_hash",
+  "blowfish_bcrypt_verify",
+]
 
 ["nettle/version.h"]
 "library/Nettle" = [

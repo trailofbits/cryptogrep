@@ -429,7 +429,7 @@ version = 1
   "cast5_setup",
   "cast5_test",
 ]
-NOEKEON = [
+"algorithm/asymmetric/block-cipher/NOEKEON" = [
   "noekeon_done",
   "noekeon_ecb_decrypt",
   "noekeon_ecb_encrypt",

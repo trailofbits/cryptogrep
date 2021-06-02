@@ -41,12 +41,15 @@ following command in the project root.
 (The `pre-commit` command and any dependencies should be automatically
 installed by `pipenv`.)
 
-To run the pre-commit hook on a set of files from the command line, simply run
-this.
+To run the pre-commit hook on a set of files from the command line, run the
+following command.
 
 ```
   pre-commit run --files <FILES TO TEST>
 ```
+
+To test against the files staged for commit, you can simply run `pre-commit`.
+
 
 ## Testing and Code Coverage
 
@@ -56,3 +59,18 @@ report, run the following command.
 ```
   PYTHONPATH=src pytest --cov=cryptogrep
 ```
+
+
+## Troubleshooting
+
+If `git commit` fails because `black` has reformatted one or more files you
+will get the following message.
+
+```
+black....................................................................Failed
+- hook id: black
+- files were modified by this hook
+```
+
+To commit you need to re-add the reformatted files using `git add` (since they
+have been updated by `black`).

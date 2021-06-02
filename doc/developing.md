@@ -10,10 +10,13 @@ To set up your development environment install `pipenv` and run `pipenv shell`.
   pipenv shell
 ```
 
-This will install `pipenv` and create a virtual environment containing all
-(build and development) dependencies specified in `Pipfile.lock`. To test that
-everything is working correctly run the following commands from the project
-root directory.
+This will install `pipenv`, create a virtual environment containing all (build
+and development) dependencies specified in `Pipfile.lock`, and drop you into
+a development shell. (To exit this shell simply type `ctrl-d` when you're
+done.)
+
+To test that everything is working correctly run the following commands from
+the project root directory.
 
 ```
   PYTHONPATH=src pytest && python src/cli.py

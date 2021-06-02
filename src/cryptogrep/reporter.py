@@ -4,12 +4,36 @@ from collections import defaultdict
 from pathlib import PurePath
 
 from .ascii_table import AsciiTable, Alignment
-from .deny_list import DenyList
+from .keyword_list import KeywordList
 from .evidence import Evidence
 from .color import Color
 
 
 class Reporter(ABC):
+    def __init__(
+        self,
+        allow_list: Optional[List[str]] = None,
+        deny_list: Optional[List[str]] = None,
+    ):
+        if allow_list is not None:
+            self.allow_list = KeywordList(allow_list)
+        else:
+            # If no allow list is given, we simply ignore it below.
+            self.allow_list = None
+        if deny_list is not None:
+            self.deny_list = KeywordList(deny_list)
+        else:
+            # If no deny list is given we use a sensible default.
+            self.deny_list = KeywordList.get_default_deny_list()
+
+    def is_allowed(self, evd_type: str) -> bool:
+        if self.allow_list is not None and evd_type not in self.allow_list:
+            return False
+        elif self.deny_list is not None and evd_type in self.deny_list:
+            return False
+        else:
+            return True
+
     @abstractmethod
     def get_report(self, _: List[Evidence]) -> str:
         raise NotImplementedError("must be implemented by all concrete subclasses")
@@ -21,20 +45,8 @@ class LibraryReporter(Reporter):
         allow_list: Optional[List[str]] = None,
         deny_list: Optional[List[str]] = None,
     ):
-        self.allow_list = allow_list
-        if deny_list is None:
-            self.deny_list = DenyList.get_default()
-        else:
-            self.deny_list = DenyList(deny_list)
+        super().__init__(allow_list, deny_list)
         self.column_widths = [50, 5]
-
-    def is_allowed(self, evd_type: str) -> bool:
-        if self.allow_list is not None and evd_type not in self.allow_list:
-            return False
-        elif self.deny_list is not None and evd_type in self.deny_list:
-            return False
-        else:
-            return True
 
     def get_table(self, evd_types: Dict[str, int]) -> AsciiTable:
         table = (
@@ -82,19 +94,8 @@ class HotspotReporter(Reporter):
         allow_list: Optional[List[str]] = None,
         deny_list: Optional[List[str]] = None,
     ):
-        if deny_list is None:
-            deny_list = DenyList.get_default()
-        self.allow_list = allow_list
-        self.deny_list = deny_list
+        super().__init__(allow_list, deny_list)
         self.column_widths = [50, 5]
-
-    def is_allowed(self, evd_type: str) -> bool:
-        if self.allow_list is not None and evd_type not in self.allow_list:
-            return False
-        elif self.deny_list is not None and evd_type in self.deny_list:
-            return False
-        else:
-            return True
 
     def get_table(self, src_paths: Dict[str, int]) -> AsciiTable:
         table = (
@@ -144,20 +145,9 @@ class ApiGlobReporter(Reporter):
         allow_list: Optional[List[str]] = None,
         deny_list: Optional[List[str]] = None,
     ):
+        super().__init__(allow_list, deny_list)
         self.api_glob = api_glob
-        if deny_list is None:
-            deny_list = DenyList.get_default()
-        self.allow_list = allow_list
-        self.deny_list = deny_list
         self.column_widths = [25, 15, 15]
-
-    def is_allowed(self, evd_type: str) -> bool:
-        if self.allow_list is not None and evd_type not in self.allow_list:
-            return False
-        elif self.deny_list is not None and evd_type in self.deny_list:
-            return False
-        else:
-            return True
 
     def get_table(self, api_evd: List[Evidence]):
         table = (

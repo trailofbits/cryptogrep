@@ -171,16 +171,14 @@ class SourceTree:
         for source_file in self.walk_tree():
             assert self.root_path is not None  # To silence pyright.
             logger.trace(f"scanning {source_file.get_relative_path(self.root_path)}")
-            imported_modules = [
+            # Convert imported modules to a set to ensure that there are no duplicates.
+            imported_modules = set(
                 module.normalized_name
                 for module in import_res.get_imported_modules(self, source_file)
-            ]
-            logger.trace(f"import resolution returned {len(imported_modules)} imports:")
-            for module_name in imported_modules:
-                logger.trace(f"  {module_name}")
+            )
             for function in source_file.get_called_functions():
                 for module_name in imported_modules:
-                    for match in kw_matcher.search(function.function_name, module_name):
+                    for match in kw_matcher.match(function.function_name, module_name):
                         library_name, module_name, evidence_type = match
                         logger.trace(
                             f"{function.function_name} matches {evidence_type} from {module_name} ({library_name})"

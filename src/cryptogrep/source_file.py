@@ -16,6 +16,12 @@ from . import error
 
 @dataclass
 class ImportedModule:
+    """
+    A class representing an imported module/included header file.
+
+    Note: Python dataclasses have a default __eq__ but need to implement
+    __hash__ if they are going to be used as dictionary keys or set elements.
+    """
 
     # Strip these characters to normalize the module name.
     NORMALIZE_CHARS = "\"'<>"
@@ -26,6 +32,15 @@ class ImportedModule:
     start_byte: int
     end_byte: int
     module_name: str
+
+    def __hash__(self):
+        return hash(
+            (
+                self.source_file,
+                self.start_point,
+                self.end_point,
+            )
+        )
 
     @property
     def normalized_name(self) -> str:
@@ -163,6 +178,21 @@ class SourceFile(ABC):
         with path.open("rb") as source_file:
             self.bytes = source_file.read()
         self.tree = self.parser.parse_bytes(self.bytes)
+
+    def __eq__(self, other):
+        """
+        Used by ImportedModule during import resolution.
+        """
+        if isinstance(other, SourceFile):
+            return self.path == other.path
+        else:
+            return False
+
+    def __hash__(self):
+        """
+        Used by ImportedModule during import resolution.
+        """
+        return hash(self.path)
 
     def get_relative_path(self, root_path: Path) -> PurePath:
         return self.path.resolve().relative_to(root_path)

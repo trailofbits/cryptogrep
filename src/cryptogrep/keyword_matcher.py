@@ -111,12 +111,17 @@ class KeywordMatcher:
     def match(
         self, input_str: str, module_name: Optional[str] = None
     ) -> List[Tuple[str, str, str]]:
+        """
+        Returns a list of matches of type (library_name, module_name, api_type)
+        if the regex for the given API type matches the input exactly.
+        """
         matches = list()
         for library_name, keywords in self.keywords.items():
-            if module_name is not None and module_name in keywords:
-                for api_type, regex in keywords[module_name].items():
-                    if regex.match(input_str):
-                        matches.append((library_name, module_name, api_type))
+            if module_name is not None:
+                if module_name in keywords:
+                    for api_type, regex in keywords[module_name].items():
+                        if regex.match(input_str):
+                            matches.append((library_name, module_name, api_type))
             else:
                 for module_name in keywords:
                     for api_type, regex in keywords[module_name].items():
@@ -127,6 +132,10 @@ class KeywordMatcher:
     def search(
         self, input_str: str, module_name: Optional[str] = None
     ) -> List[Tuple[str, str, str]]:
+        """
+        Returns a list of matches of type (library_name, module_name, api_type)
+        if the regex for the given API type matches *anywhere* in the input.
+        """
         matches = list()
         for library_name, keywords in self.keywords.items():
             if module_name is not None:

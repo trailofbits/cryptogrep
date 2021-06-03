@@ -1,7 +1,7 @@
 from .source_file import SourceFile, ImportedModule
 from .language import Language
 
-from typing import List
+from typing import Set
 
 from . import logger
 from . import error
@@ -17,8 +17,8 @@ class ImportResolution:
         else:
             raise error.LanguageError("unsupported language ({tree.language})")
 
-    def get_imported_modules(self, _, source_file: SourceFile) -> List[ImportedModule]:
-        return source_file.get_imported_modules()
+    def get_imported_modules(self, _, source_file: SourceFile) -> Set[ImportedModule]:
+        return set(source_file.get_imported_modules())
 
 
 class GoImportResolution(ImportResolution):
@@ -39,7 +39,7 @@ class CppImportResolution(ImportResolution):
 
     def get_imported_modules(
         self, source_tree, source_file: SourceFile
-    ) -> List[ImportedModule]:
+    ) -> Set[ImportedModule]:
         """
         Attempt to resolve transitive dependencies for module imports
         by walking a local neighbourhood of the source code tree.
@@ -53,13 +53,12 @@ class CppImportResolution(ImportResolution):
             # This is used to avoid exhausting the stack on circular dependencies.
             logger.trace(f"already parsing imports for {relative_path}")
             local_imports = source_file.get_imported_modules()
-            # logger.warning(relative_path, [m.normalized_name for m in local_imports])
-            return local_imports
+            return set(local_imports)
         self.import_locks[relative_path] = True
 
         logger.debug(f"resolving transitive imports for {relative_path}")
         local_imports = source_file.get_imported_modules()
-        transitive_imports = list(local_imports)
+        transitive_imports = set(local_imports)
         base_dir = source_file.path.parent.resolve()
         for module in local_imports:
             if self.is_system_module(module):
@@ -70,8 +69,8 @@ class CppImportResolution(ImportResolution):
                 logger.trace(
                     f"recursing into transitive import {module.normalized_name}"
                 )
-                transitive_imports += self.get_imported_modules(
-                    source_tree, module_file
+                transitive_imports.update(
+                    self.get_imported_modules(source_tree, module_file)
                 )
             except error.SourceFileNotFound:
                 pass

@@ -10,6 +10,7 @@ click = "*"
 click-help-colors = "*"
 toml = "*"
 loguru = "*"
+peewee = "*"
 
 [dev-packages]
 pytest = "*"

@@ -122,7 +122,7 @@ def test_replace_modified_time():
     evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     other_path = Path("/other.h")
-    first_time = datetime.now()
+    first_time = datetime.now().replace(second=0)  # Ensure that second < 60 below.
     evd_cache.set_modified_time(test_path, first_time)
     second_time = first_time.replace(second=first_time.second + 1)
     evd_cache.set_modified_time(test_path, second_time)

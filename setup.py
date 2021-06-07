@@ -22,6 +22,7 @@ install_requires = [
     "click",
     "colorama",
     "loguru",
+    "peewee",
     "toml",
     "tree-sitter",
 ]
@@ -43,7 +44,7 @@ entry_points = """
 
 setup(
     name="cryptogrep",
-    version="0.1.0",
+    version="0.2.0",
     description="Search for crypto API use in source code",
     author="Trail of Bits",
     packages=["cryptogrep"],

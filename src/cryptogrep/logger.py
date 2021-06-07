@@ -33,7 +33,8 @@ def error(*args: Any):
 
 def log(level: str, *args: Any):
     message = " ".join(str(arg) for arg in args)
-    logger.log(level, message)
+    for line in message.split("\n"):
+        logger.log(level, line)
 
 
 def init():

@@ -1,35 +1,98 @@
-from dataclasses import dataclass, is_dataclass, asdict
-from json import JSONEncoder
-from pathlib import Path
-from typing import Tuple
+from playhouse.shortcuts import model_to_dict
+from typing import List, Dict
+from pathlib import PurePath
+from enum import Enum
+from peewee import (
+    DatabaseProxy,
+    IntegerField,
+    AutoField,
+    CharField,
+    Model,
+    Field,
+)
 
 
-@dataclass
-class Evidence:
-    source_path: Path
-    start_point: Tuple[int, int]
-    end_point: Tuple[int, int]
-    library_name: str
-    module_name: str
-    evidence_type: str
-    matching_str: str
+class ApiType(str, Enum):
+    """
+    Enum representing the type of API represented by a piece of evidence.
+    """
+
+    FUNCTION_CALL = "api/FunctionCall"
+    TYPE_DEFINITION = "api/TypeDefinition"
 
 
-@dataclass
-class FunctionCallEvidence(Evidence):
-    api_type: str = "api/FunctionCall"
+class PathField(Field):
+    field_type = "path"
+
+    def db_value(self, value: PurePath) -> str:
+        return str(value)
+
+    def python_value(self, value: str) -> PurePath:
+        return PurePath(value)
 
 
-@dataclass
-class TypeDefinitionEvidence(Evidence):
-    api_type: str = "api/TypeDefinition"
+class ApiTypeField(Field):
+    def db_value(self, value: ApiType) -> str:
+        return value.value
+
+    def python_value(self, value: str) -> ApiType:
+        return ApiType(value)
 
 
-class EvidenceEncoder(JSONEncoder):
-    def default(self, value):
-        if isinstance(value, Path):
-            return str(value)
-        elif is_dataclass(value):
-            return asdict(value)
+class Evidence(Model):
+    class Meta:
+        database = DatabaseProxy()
+
+    # TODO: Enforce non-null values in the database.
+    _id = AutoField()
+    source_path = PathField()
+    root_path = PathField()
+    start_line = IntegerField()
+    start_column = IntegerField()
+    end_line = IntegerField()
+    end_column = IntegerField()
+    library_name = CharField()
+    module_name = CharField()
+    evidence_type = CharField()
+    matching_str = CharField()
+    api_type = ApiTypeField()
+
+    @property
+    def public_field_names(self) -> List[str]:
+        """
+        Returns a list of field names, ignoring the id.
+        """
+        return list(
+            filter(lambda field: field != "_id", Evidence._meta.sorted_field_names)
+        )
+
+    def __eq__(self, other):
+        """
+        Override __eq__ to ignore the id.
+        """
+        if isinstance(other, Evidence):
+            return all(
+                getattr(self, field) == getattr(other, field)
+                for field in self.public_field_names
+            )
         else:
-            return JSONEncoder.default(self, value)
+            return False
+
+    def __hash__(self):
+        """
+        Override __hash__ to ignore the id.
+        """
+        return hash(tuple(getattr(self, field) for field in self.public_field_names))
+
+    def __repr__(self):
+        result = f"<{self.__class__.__name__}:\n"
+        for field in self.public_field_names:
+            result += f"    {field}: {getattr(self, field)}\n"
+        result + ">"
+        return result
+
+    def to_dict(self) -> Dict:
+        """
+        Returns a dictionary suitable for Json encoding.
+        """
+        return model_to_dict(self, exclude=[Evidence._id])

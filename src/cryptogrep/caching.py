@@ -14,9 +14,6 @@ from . import logger
 from . import error
 
 
-DEFAULT_DB_PATH = Path.cwd() / "cryptogrep.db"
-
-
 # Since SourceFile cannot subclass both ABC and Model we redefine SourceFile
 # here in order not to pollute too much of the code with the internals of
 # caching implementation.
@@ -29,12 +26,13 @@ class SourceFile(Model):
 
 
 class EvidenceCache:
-    def __init__(self, database_path: Optional[Union[Path, str]] = DEFAULT_DB_PATH):
-        if database_path == ":memory:":
+    def __init__(self, path: Union[Path, str]):
+        if path is None or path == ":memory:":
             logger.debug(f"connecting to in-memory database")
+            self.database = SqliteDatabase(":memory:")
         else:
-            logger.debug(f"connecting to database {database_path}")
-        self.database = SqliteDatabase(database_path)
+            logger.debug(f"connecting to database {path}")
+            self.database = SqliteDatabase(path)
         self.database.connect()
         self.database.bind([SourceFile, Evidence])
         self.database.create_tables([SourceFile, Evidence], safe=True)

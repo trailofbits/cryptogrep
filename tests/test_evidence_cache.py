@@ -10,13 +10,13 @@ TEST_DB_PATH = ":memory:"
 
 
 def test_empty_evidence():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     assert evd_cache.get_evidence(test_path) == []
 
 
 def test_roundtrip_evidence():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     expected_evd = [
         Evidence(
@@ -52,7 +52,7 @@ def test_roundtrip_evidence():
 
 
 def test_replace_evidence():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     first_evd = [
         Evidence(
@@ -104,13 +104,13 @@ def test_replace_evidence():
 
 
 def test_empty_modified_time():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     assert evd_cache.get_modified_time(test_path) is None
 
 
 def test_roundtrip_modified_time():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     expected_time = datetime.now()
     evd_cache.set_modified_time(test_path, expected_time)
@@ -119,7 +119,7 @@ def test_roundtrip_modified_time():
 
 
 def test_replace_modified_time():
-    evd_cache = EvidenceCache(database_path=TEST_DB_PATH)
+    evd_cache = EvidenceCache(path=TEST_DB_PATH)
     test_path = Path("/test.c")
     other_path = Path("/other.h")
     first_time = datetime.now()

@@ -1,7 +1,7 @@
-from typing import Generator, List, Dict, Any, Tuple
-from pathlib import PurePath, Path
+from typing import Generator, List, Dict, Any, Tuple, Optional
 from functools import lru_cache
 from datetime import datetime
+from pathlib import Path
 
 from .language import Language
 from .caching import EvidenceCache
@@ -17,15 +17,15 @@ from . import error
 class SourceTree:
     def __init__(
         self,
-        paths: List[Path],
         language: Language,
+        paths: List[Path],
         ignore_files: str = None,
         ignore_keywords: str = None,
     ):
-        self.paths = [path.resolve() for path in paths]
         self.language = language
         self.ignore_files = ignore_files
         self.ignore_keywords = ignore_keywords
+        self.paths = [path.resolve() for path in paths]
 
     def walk_tree(self) -> Generator[Tuple[Path, Path], None, None]:
         """
@@ -187,14 +187,14 @@ class SourceTree:
             )
         )
 
-    def get_api_evidence(self) -> List[Evidence]:
+    def get_api_evidence(self, cache_path: Optional[Path]) -> List[Evidence]:
         """
         Returns a list of API evidence instances for the current source tree.
         Each element in the list is a subclass of the `Evidence` type defined
         in `evidence.py`.
         """
         api_evd = list()
-        evd_cache = EvidenceCache()
+        evd_cache = EvidenceCache(path=cache_path)
         kw_matcher = KeywordMatcher(
             self.language, ignore_case=False, ignore_keywords=self.ignore_keywords
         )

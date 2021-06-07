@@ -1,10 +1,13 @@
 from cryptogrep.language import Language
+from cryptogrep.evidence import Evidence
 from cryptogrep.source_tree import SourceTree
-from cryptogrep.evidence import EvidenceEncoder
 from cryptogrep.reporter import LibraryReporter, HotspotReporter, ApiGlobReporter
 
 from typing import List
-from pathlib import Path
+from toml import TomlEncoder
+from json import JSONEncoder
+from datetime import datetime
+from pathlib import PurePath, Path
 from click_help_colors import HelpColorsGroup
 
 import toml
@@ -12,9 +15,9 @@ import json
 import click
 
 
-class KeywordEncoder(toml.TomlEncoder):
+class KeywordEncoder(TomlEncoder):
     def dump_list(self, input_list):
-        # We assume that lists are not nested and only consist of str items.
+        # We assume that lists are not nested and only consist of `str` items.
         result = "[\n"
         items = list()
         for item in input_list:
@@ -23,6 +26,18 @@ class KeywordEncoder(toml.TomlEncoder):
             result += f"  {item},\n"
         result += "]"
         return result
+
+
+class EvidenceEncoder(JSONEncoder):
+    def default(self, value):
+        if isinstance(value, PurePath):
+            return str(value)
+        elif isinstance(value, datetime):
+            return value.replace(microsecond=0).isoformat(sep=" ")
+        elif isinstance(value, Evidence):
+            return value.to_dict()
+        else:
+            return JSONEncoder.default(self, value)
 
 
 @click.group(
@@ -49,7 +64,7 @@ def report():
     required=True,
     metavar="STR",
     type=str,
-    help="source code language.",
+    help="Source code language.",
 )
 @click.option(
     "--source-path",
@@ -58,28 +73,40 @@ def report():
     type=Path,
     metavar="PATH",
     multiple=True,
-    help="path to source root directory (default is '.').",
+    help="Path to source root directory (default is '.').",
+)
+@click.option(
+    "--cache-path",
+    "-c",
+    default=Path.cwd() / "cryptogrep.db",
+    type=Path,
+    metavar="PATH",
+    help="Path to cache (default is './cryptogrep.db').",
 )
 @click.option(
     "--ignore-files",
     type=str,
     default=None,
     metavar="STR",
-    help="ignore paths matching the given pattern.",
+    help="Ignore paths matching the given pattern.",
 )
 @click.option(
     "--ignore-keywords",
     type=str,
     default=None,
     metavar="STR",
-    help="ignore keywords matching the given pattern.",
+    help="Ignore keywords matching the given pattern.",
 )
 def library(
-    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+    language: str,
+    source_path: List[Path],
+    cache_path: Path,
+    ignore_files: str,
+    ignore_keywords: str,
 ):
     language = Language.from_str(language)
-    tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
-    api_evd = tree.get_api_evidence()
+    tree = SourceTree(language, source_path, ignore_files, ignore_keywords)
+    api_evd = tree.get_api_evidence(cache_path)
     print(LibraryReporter().get_report(api_evd))
 
 
@@ -102,6 +129,14 @@ def library(
     help="Path to source root directory (default is '.').",
 )
 @click.option(
+    "--cache-path",
+    "-c",
+    default=Path.cwd() / "cryptogrep.db",
+    type=Path,
+    metavar="PATH",
+    help="Path to cache (default is './cryptogrep.db').",
+)
+@click.option(
     "--ignore-files",
     type=str,
     default=None,
@@ -116,11 +151,15 @@ def library(
     help="Ignore keywords matching the given pattern.",
 )
 def hotspots(
-    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+    language: str,
+    source_path: List[Path],
+    cache_path: Path,
+    ignore_files: str,
+    ignore_keywords: str,
 ):
     language = Language.from_str(language)
-    tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
-    api_evd = tree.get_api_evidence()
+    tree = SourceTree(language, source_path, ignore_files, ignore_keywords)
+    api_evd = tree.get_api_evidence(cache_path)
     print(HotspotReporter().get_report(api_evd))
 
 
@@ -141,6 +180,14 @@ def hotspots(
     multiple=True,
     metavar="PATH",
     help="Path to source root directory (default is '.').",
+)
+@click.option(
+    "--cache-path",
+    "-c",
+    default=Path.cwd() / "cryptogrep.db",
+    type=Path,
+    metavar="PATH",
+    help="Path to cache (default is './cryptogrep.db').",
 )
 @click.option(
     "--api-type",
@@ -167,13 +214,14 @@ def hotspots(
 def api_types(
     language: str,
     source_path: List[Path],
+    cache_path: Path,
     ignore_files: str,
     ignore_keywords: str,
     api_type: str,
 ):
     language = Language.from_str(language)
-    tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
-    api_evd = tree.get_api_evidence()
+    tree = SourceTree(language, source_path, ignore_files, ignore_keywords)
+    api_evd = tree.get_api_evidence(cache_path)
     print(ApiGlobReporter(api_type).get_report(api_evd))
 
 
@@ -196,6 +244,21 @@ def api_types(
     help="Path to source root directory (default is '.').",
 )
 @click.option(
+    "--cache-path",
+    "-c",
+    default=Path.cwd() / "cryptogrep.db",
+    type=Path,
+    metavar="PATH",
+    help="Path to cache (default is './cryptogrep.db').",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    type=bool,
+    help="Write evidence to stdout (default is to cache).",
+)
+@click.option(
     "--ignore-files",
     type=str,
     default=None,
@@ -210,12 +273,18 @@ def api_types(
     help="Ignore keywords matching the given pattern.",
 )
 def scan(
-    language: str, source_path: List[Path], ignore_files: str, ignore_keywords: str
+    language: str,
+    source_path: List[Path],
+    cache_path: Path,
+    dry_run: bool,
+    ignore_files: str,
+    ignore_keywords: str,
 ):
     language = Language.from_str(language)
-    tree = SourceTree(source_path, language, ignore_files, ignore_keywords)
-    api_evd = tree.get_api_evidence()
-    print(json.dumps(api_evd, cls=EvidenceEncoder, indent=4))
+    tree = SourceTree(language, source_path, ignore_files, ignore_keywords)
+    api_evd = tree.get_api_evidence(None if dry_run else cache_path)
+    if dry_run:
+        print(json.dumps(api_evd, cls=EvidenceEncoder, indent=4))
 
 
 @cli.command("build", help="Build a new library API definition.")
@@ -258,7 +327,7 @@ def scan(
     type=str,
     default="",
     metavar="STR",
-    help="a prefix which is added to all module names",
+    help="A prefix which is added to all module names",
 )
 @click.option(
     "--ignore-files",
@@ -272,7 +341,7 @@ def scan(
     type=str,
     default=None,
     metavar="STR",
-    help="ignore keywords matching the given pattern.",
+    help="Ignore keywords matching the given pattern.",
 )
 def build(
     language: str,
@@ -285,8 +354,8 @@ def build(
 ):
     language = Language.from_str(language)
     tree = SourceTree(
-        library_path,
         language,
+        library_path,
         ignore_files,
         ignore_keywords,
     )

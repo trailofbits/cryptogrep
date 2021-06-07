@@ -1,8 +1,6 @@
 from playhouse.shortcuts import model_to_dict
-from datetime import datetime
+from typing import List, Dict
 from pathlib import PurePath
-from json import JSONEncoder
-from typing import List
 from enum import Enum
 from peewee import (
     DatabaseProxy,
@@ -93,14 +91,8 @@ class Evidence(Model):
         result + ">"
         return result
 
-
-class EvidenceEncoder(JSONEncoder):
-    def default(self, value):
-        if isinstance(value, PurePath):
-            return str(value)
-        elif isinstance(value, datetime):
-            return value.replace(microsecond=0).isoformat(sep=" ")
-        elif isinstance(value, Evidence):
-            return model_to_dict(value, exclude=[Evidence.id])
-        else:
-            return JSONEncoder.default(self, value)
+    def to_dict(self) -> Dict:
+        """
+        Returns a dictionary suitable for Json encoding.
+        """
+        return model_to_dict(self, exclude=[Evidence._id])

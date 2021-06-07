@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path, PurePath
 from dataclasses import dataclass
 from typing import List, Tuple
+from datetime import datetime
 
 import tree_sitter
 
@@ -193,6 +194,10 @@ class SourceFile(ABC):
         Used by ImportedModule during import resolution.
         """
         return hash(self.path)
+
+    def get_modified_time(self) -> datetime:
+        timestamp = self.path.stat().st_mtime
+        return datetime.fromtimestamp(timestamp)
 
     def get_relative_path(self, root_path: Path) -> PurePath:
         return self.path.resolve().relative_to(root_path)

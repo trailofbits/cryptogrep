@@ -40,3 +40,11 @@ class AsciiTableError(CryptoGrepError):
     """
 
     pass
+
+
+class EvidenceCacheError(CryptoGrepError):
+    """
+    Error type for errors raised by the evidence cache.
+    """
+
+    pass

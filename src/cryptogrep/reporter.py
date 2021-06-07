@@ -117,7 +117,8 @@ class HotspotReporter(Reporter):
         result = ""
         path_by_type = defaultdict(lambda: defaultdict(int))
         for evd in api_evd:
-            path_by_type[evd.evidence_type][evd.source_path] += 1
+            relative_path = evd.source_path.relative_to(evd.root_path)  # type: ignore
+            path_by_type[evd.evidence_type][relative_path] += 1
         tables = dict()
         for evd_type, src_paths in sorted(path_by_type.items()):
             table = self.get_table(src_paths)
@@ -156,10 +157,11 @@ class ApiGlobReporter(Reporter):
             .with_titles(["Location", "Library", "API"], color=Color.YELLOW)
             .with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])
         )
-        for evd in sorted(api_evd, key=lambda e: (e.source_path, e.start_point)):
-            location = f"{evd.source_path}"
-            # Add one since the indices given by tree-sitter are zero based.
-            location += f":{evd.start_point[0] + 1}:{evd.start_point[1] + 1}"
+        for evd in sorted(
+            api_evd, key=lambda e: (e.source_path, e.start_line, e.start_column)
+        ):
+            location = f"{evd.source_path.relative_to(evd.root_path)}"  # type: ignore
+            location += f":{evd.start_line}:{evd.start_column}"
             table.add_row([location, evd.library_name, evd.matching_str])
         return table
 
@@ -168,7 +170,7 @@ class ApiGlobReporter(Reporter):
         evd_by_type = defaultdict(list)
         for evd in api_evd:
             # Discard evidence types which do not match the given pattern.
-            if not PurePath(evd.evidence_type).match(self.api_glob):
+            if not PurePath(str(evd.evidence_type)).match(self.api_glob):
                 continue
             evd_by_type[evd.evidence_type].append(evd)
         tables = dict()

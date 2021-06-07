@@ -1,12 +1,14 @@
-from typing import List, Dict, Any
+from typing import Generator, List, Dict, Any, Tuple
+from pathlib import PurePath, Path
 from functools import lru_cache
-from pathlib import Path
+from datetime import datetime
 
 from .language import Language
+from .caching import EvidenceCache
+from .evidence import ApiType, Evidence
 from .keyword_matcher import KeywordMatcher
 from .import_resolution import ImportResolution
 from .source_file import SourceFile, FunctionCall
-from .evidence import Evidence, FunctionCallEvidence
 
 from . import logger
 from . import error
@@ -21,41 +23,55 @@ class SourceTree:
         ignore_keywords: str = None,
     ):
         self.paths = [path.resolve() for path in paths]
-        self.root_path = None
         self.language = language
         self.ignore_files = ignore_files
         self.ignore_keywords = ignore_keywords
 
-    def walk_tree(self):
+    def walk_tree(self) -> Generator[Tuple[Path, Path], None, None]:
         """
-        Returns a generator over all files matching any of the language file
-        extension globs under any of the given root paths. If `ignore_files` is
-        not `None`, any file matching this pattern is ignored.
+        Returns a generator over all pairs (root path, file path) where the
+        file path matches any of the language file extension globs under the
+        cooresponding root path. If `ignore_files` is not `None`, any file
+        matching this pattern is ignored.
 
         If any of the root paths given is a file, the file is returned without
         checking the name against `ignored_files` or the language file
         extension globs.
+
+        Note that if the library contains symlinks, the generator may contain
+        multiple entries for the same path.
         """
         for root_path in self.paths:
             if root_path.is_file():
-                self.root_path = root_path.parent.resolve()
                 # If the path to a single file is given we assume the user knows
                 # what she's doing and attempt to parse it no matter what the file
                 # extension is.
-                yield self.get_source_file(root_path)
+                yield root_path.parent.resolve(), root_path.resolve()
             elif root_path.is_dir():
-                self.root_path = root_path
                 for glob in self.language.file_globs:
-                    for path in root_path.rglob(glob):
-                        if self.ignore_files and path.match(self.ignore_files):
-                            logger.debug(f"ignoring {path}")
+                    for file_path in root_path.rglob(glob):
+                        file_path = file_path.resolve()
+                        if self.ignore_files and file_path.match(self.ignore_files):
+                            logger.debug(f"ignoring {file_path}")
                             continue
-                        try:
-                            yield self.get_source_file(path)
-                        except FileNotFoundError:
-                            logger.warning(f"failed to open '{path}'")
+                        if file_path.is_file():
+                            yield root_path, file_path
+                        else:
+                            logger.warning(f"failed to open '{file_path}'")
+                            continue
             else:
                 raise error.SourceFileNotFound(f"failed to read '{root_path}'")
+
+    def get_modified_time(self, path: Path) -> datetime:
+        """
+        Returns the modified time of the file at the given path. Raises a
+        SourceFileNotFound error if the path does not correspond to a file.
+        """
+        if path.is_file():
+            timestamp = path.stat().st_mtime
+            return datetime.fromtimestamp(timestamp).replace(microsecond=0)
+        else:
+            raise error.SourceFileNotFound(f"file '{path}' not found")
 
     @lru_cache
     def get_source_file(self, path: Path):
@@ -63,6 +79,9 @@ class SourceTree:
         Get a `SourceFile` instance corresponding to the path. Prefer this
         method rather than constructing your own `SourceFile` instance since
         the result is cached using `functools.lru_cache`.
+
+        Raises a SourceFileNotFound error if the path does not correspond to a
+        file.
         """
         if path.is_file():
             return SourceFile.for_language(self.language, path)
@@ -100,10 +119,11 @@ class SourceTree:
         kw_matcher = KeywordMatcher(
             Language.UNKNOWN, ignore_case=True, ignore_keywords=self.ignore_keywords
         )
-        for source_file in self.walk_tree():
-            logger.trace(f"scanning {source_file.path}")
-            assert self.root_path is not None  # To silence pyright.
-            module_name = source_file.get_module_name(self.root_path)
+        for root_path, source_path in set(self.walk_tree()):
+            logger.trace(f"scanning {source_path}")
+            source_file = self.get_source_file(source_path)
+
+            module_name = source_file.get_module_name(root_path)
             for function in source_file.get_exported_functions():
                 matches = kw_matcher.search(function.qualified_name)
                 if matches:
@@ -136,6 +156,7 @@ class SourceTree:
     def update_api_evidence(
         self,
         api_evd: List[Any],
+        root_path: Path,
         function: FunctionCall,
         library_name: str,
         module_name: str,
@@ -144,16 +165,25 @@ class SourceTree:
         """
         Add new API evidence to the list.
         """
-        assert self.root_path is not None  # To silence pyright.
         api_evd.append(
-            FunctionCallEvidence(
-                source_path=function.source_file.path.relative_to(self.root_path),
-                start_point=function.start_point,
+            Evidence(
+                source_path=function.source_file.path,
+                root_path=root_path,
+                modified_time=function.source_file.get_modified_time(),
+                start_line=function.start_point[0]
+                + 1,  # Tree-sitter indices are zero-indexed.
+                start_column=function.start_point[1]
+                + 1,  # Tree-sitter indices are zero-indexed.
+                end_line=function.end_point[0]
+                + 1,  # Tree-sitter indices are zero-indexed.
+                end_column=function.end_point[1]
+                + 1,  # Tree-sitter indices are zero-indexed.
                 end_point=function.end_point,
                 library_name=library_name,
                 module_name=module_name,
                 evidence_type=evidence_type,
                 matching_str=function.function_name,
+                api_type=ApiType.FUNCTION_CALL,
             )
         )
 
@@ -164,19 +194,34 @@ class SourceTree:
         in `evidence.py`.
         """
         api_evd = list()
+        evd_cache = EvidenceCache()
         kw_matcher = KeywordMatcher(
             self.language, ignore_case=False, ignore_keywords=self.ignore_keywords
         )
         import_res = ImportResolution.for_language(self.language)
-        for source_file in self.walk_tree():
-            assert self.root_path is not None  # To silence pyright.
-            logger.trace(f"scanning {source_file.get_relative_path(self.root_path)}")
+        # Convert paths to a set to ensure that there are no duplicates.
+        for root_path, source_path in set(self.walk_tree()):
+            # Check the cache for evidence for the given path.
+            cached_at = evd_cache.get_modified_time(source_path)
+            modified_at = self.get_modified_time(source_path)
+            if cached_at == modified_at:
+                relative_path = source_path.relative_to(root_path)
+                logger.info(f"using cached evidence for {relative_path}")
+                api_evd += evd_cache.get_evidence(source_path)
+                continue
+
+            # Only parse the file when we are sure we have no evidence in the cache.
+            source_file = self.get_source_file(source_path)
+            assert source_file.path == source_path
+            source_evd = list()
+
             # Convert imported modules to a set to ensure that there are no duplicates.
             imported_modules = set(
                 module.normalized_name
                 for module in import_res.get_imported_modules(self, source_file)
             )
             for function in source_file.get_called_functions():
+                # Only scan for APIs corresponding to modules from known libraries.
                 for module_name in imported_modules:
                     for match in kw_matcher.match(function.function_name, module_name):
                         library_name, module_name, evidence_type = match
@@ -184,6 +229,17 @@ class SourceTree:
                             f"{function.function_name} matches {evidence_type} from {module_name} ({library_name})"
                         )
                         self.update_api_evidence(
-                            api_evd, function, library_name, module_name, evidence_type
+                            source_evd,
+                            root_path,
+                            function,
+                            library_name,
+                            module_name,
+                            evidence_type,
                         )
+            # Update the cached modified time here to ensure that the cache
+            # contains all the evidence collected for the given path before we
+            # update the cached modified time.
+            evd_cache.set_evidence(source_path, source_evd)
+            evd_cache.set_modified_time(source_path, modified_at)
+            api_evd += source_evd
         return api_evd

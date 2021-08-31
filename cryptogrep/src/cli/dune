@@ -1,6 +1,8 @@
 (executable
   (name Main)
-  (libraries core)
+  (libraries
+  core
+  semgrep_core_il)
   (preprocess (pps ppx_jane))
 )
 

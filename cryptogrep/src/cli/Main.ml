@@ -1,15 +1,20 @@
 open Core
 
-let do_parse file_path =
-  Md5.digest_file_blocking file_path
-  |> Md5.to_hex
-  |> print_endline
+let lang_of_string s =
+  match Lang.lang_of_string_opt s with
+  | Some x -> x
+  | None -> failwith (Lang.unsupported_language_message s)
+
+
+let print_lang s =
+  let lang = lang_of_string s in
+  print_endline (Lang.string_of_lang lang)
 
 let parse_command = Command.basic
-    ~summary: "path to source file"
-    ~readme: (fun () -> "parse the given source file and return the AST")
+    ~summary: "language"
+    ~readme: (fun () -> "source language")
     (Command.Param.(map
-      (anon ("file_path" %: string))
-      ~f: (fun file_path -> (fun () -> do_parse file_path))))
+      (anon ("language" %: string))
+      ~f: (fun lang -> (fun () -> print_lang lang))))
 
 let () = Command.run parse_command

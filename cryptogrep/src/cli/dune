@@ -1,0 +1,11 @@
+(executable
+  (name Main)
+  (libraries core)
+  (preprocess (pps ppx_jane))
+)
+
+(install
+  (package cryptogrep)
+  (section bin)
+  (files (Main.exe as cryptogrep))
+)

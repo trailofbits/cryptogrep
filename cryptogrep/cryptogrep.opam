@@ -1,0 +1,20 @@
+opam-version: "2.0"
+name: "cryptogrep"
+version: "0.5.0"
+synopsis: "Audit your cryptography with style."
+
+maintainer: "Fredrik Dahlgren <fredrik.dahlgren@trailofbits.com>"
+authors: [
+  "Fredrik Dahlgren <fredrik.dahlgren@trailofbits.com>"
+  "Opal Wright <opal.wright@trailofbits.com>"
+]
+license: "LGPL-2.1"
+homepage: "https://github.com/trailofbits/cryptogrep"
+dev-repo: "git+https://github.com/trailofbits/cryptogrep"
+bug-reports: "https://github.com/trailofbits/cryptogrep/issues"
+
+depends: [
+  "dune" {>= "2.7.0" }
+]
+
+build: [make]

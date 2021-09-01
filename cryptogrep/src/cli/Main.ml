@@ -1,20 +1,19 @@
-open Core
+let dump_ast filename =
+  match Lang.langs_of_filename filename with
+  | lang :: _ ->
+      let { Parse_target.ast; errors; _ } =
+        Parse_target.parse_and_resolve_name_use_pfff_or_treesitter lang filename in
+      let str = AST_generic.show_any (AST_generic.Pr ast) in
+      Common.pr str;
+      if errors <> [] then Common.pr2 (Common.spf "WARNING: failed to parse %s" filename)
+  | [] -> failwith (Common.spf "unknown file type %s" filename)
 
-let lang_of_string s =
-  match Lang.lang_of_string_opt s with
-  | Some x -> x
-  | None -> failwith (Lang.unsupported_language_message s)
+open Cmdliner
 
+let filename =
+  let doc = "Path to input source file." in
+  Arg.(value & pos 0 string "" & info [] ~docv:"PATH" ~doc)
 
-let print_lang s =
-  let lang = lang_of_string s in
-  print_endline (Lang.string_of_lang lang)
+let dump_t = Term.(const dump_ast $ filename)
 
-let parse_command = Command.basic
-    ~summary: "language"
-    ~readme: (fun () -> "source language")
-    (Command.Param.(map
-      (anon ("language" %: string))
-      ~f: (fun lang -> (fun () -> print_lang lang))))
-
-let () = Command.run parse_command
+let () = Term.(exit @@ eval (dump_t, info "cryptogrep"))

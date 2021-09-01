@@ -1,9 +1,9 @@
 (executable
   (name Main)
   (libraries
-  core
+  cmdliner
+  semgrep_parsing
   semgrep_core_il)
-  (preprocess (pps ppx_jane))
 )
 
 (install

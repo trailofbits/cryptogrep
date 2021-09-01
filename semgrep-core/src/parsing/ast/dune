@@ -1,5 +1,6 @@
 (library
  (name semgrep_parsing_ast)
+ (package semgrep_parsing)
  (wrapped false)
  (libraries
    commons

@@ -1,5 +1,6 @@
 (library
  (name semgrep_parsing_other)
+ (package semgrep_parsing)
  (wrapped false)
  (libraries
    yaml

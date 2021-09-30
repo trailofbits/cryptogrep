@@ -1,0 +1,16 @@
+(library
+ (name api)
+ (libraries
+   logs
+   core
+   yojson
+   ppx_deriving_yojson.runtime
+
+   semgrep_api
+   semgrep_parsing
+   semgrep_core_il
+
+   target
+  )
+  (preprocess (pps ppx_deriving_yojson))
+)

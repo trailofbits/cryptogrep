@@ -1,19 +1,98 @@
-let dump_ast filename =
-  match Lang.langs_of_filename filename with
-  | lang :: _ ->
-      let { Parse_target.ast; errors; _ } =
-        Parse_target.parse_and_resolve_name_use_pfff_or_treesitter lang filename in
-      let str = AST_generic.show_any (AST_generic.Pr ast) in
-      Common.pr str;
-      if errors <> [] then Common.pr2 (Common.spf "WARNING: failed to parse %s" filename)
-  | [] -> failwith (Common.spf "unknown file type %s" filename)
+let logger = Logging.get_logger [__MODULE__]
+
+let build_api api_name root_paths =
+  let targets = Target.targets_of_paths root_paths in
+  let api = Api.api_of_targets api_name targets in
+  Format.printf "%s\n" (Api.show_api api)
 
 open Cmdliner
 
-let filename =
-  let doc = "Path to input source file." in
-  Arg.(value & pos 0 string "" & info [] ~docv:"PATH" ~doc)
+(** The sub-commands supported by the application. *)
+type build_config = {
+  api_name: string;
+  root_paths: string list;
+}
 
-let dump_t = Term.(const dump_ast $ filename)
+type command =
+  | Build of build_config
 
-let () = Term.(exit @@ eval (dump_t, info "cryptogrep"))
+(** Runs a single sub-command. *)
+let run command =
+  match command with
+  | Build config -> build_api config.api_name config.root_paths
+
+let api_name_t =
+  let doc = "Library or API name." in
+  let info =
+    Arg.info ["n"; "api-name"] ~docv:"API_NAME" ~doc
+  in
+  Arg.required (Arg.opt (Arg.some Arg.string) None info)
+
+let root_path_t =
+  let default =
+    Filename.current_dir_name
+  in
+  let doc = (
+    "Path to source file(s), or the root directory of the source tree. " ^
+    "If absent, this defaults to the current directory."
+  )
+  in
+  Arg.(value & (pos_all string [default]) & info [] ~docv:"ROOT_PATHS" ~doc)
+
+let build_t =
+  let term =
+    let combine api_name root_paths =
+      Build { api_name; root_paths }
+    in
+    Term.(const combine $ api_name_t $ root_path_t)
+  in
+  let doc =
+    "Build a new API definition"
+  in
+  let man = [
+    `S Manpage.s_description;
+    `P "Build a new API definition from the given root path.";
+  ]
+  in
+  let info =
+    Term.info "build" ~doc ~man
+  in
+  (term, info)
+
+let commands = [
+  build_t
+]
+
+let root_t =
+  let term =
+    Term.ret (Term.const (`Help (`Pager, None)))
+  in
+  let doc =
+    "Find and audit use of cryptographic APIs in your code base"
+  in
+  let man = [
+    `S Manpage.s_description;
+    `P (
+      "Cryptogrep uses semgrep-core to parse your code base and then tries " ^
+      "to match function calls against APIs of known cryptographic librarie" ^
+      "s. It comes with built in support for a large number of cryptographi" ^
+      "c APIs."
+    );
+  ]
+  in
+  let info =
+    Term.info "cryptogrep" ~doc ~man
+  in
+  (term, info)
+
+let parse_command_line () : command =
+  match Term.eval_choice ~help:Format.std_formatter root_t commands with
+  | `Error _ -> exit 1
+  | `Version | `Help -> exit 0
+  | `Ok conf -> conf
+
+let () =
+  Logs.set_reporter (Logs_fmt.reporter ());
+  let config = parse_command_line () in run config;
+  exit (if Logs.err_count () > 0 then 1 else 0)
+

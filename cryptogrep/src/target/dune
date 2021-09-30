@@ -1,0 +1,6 @@
+(library
+ (name target)
+ (libraries
+    semgrep_parsing
+    semgrep_core_il)
+)

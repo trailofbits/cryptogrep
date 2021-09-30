@@ -1,9 +1,12 @@
 (executable
   (name Main)
   (libraries
-  cmdliner
-  semgrep_parsing
-  semgrep_core_il)
+    cmdliner
+    logs
+    logs.fmt
+
+    api
+    target)
 )
 
 (install

@@ -1,6 +1,8 @@
 (library
  (name target)
  (libraries
+    logs
+
     semgrep_parsing
     semgrep_core_il)
 )

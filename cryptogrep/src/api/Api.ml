@@ -77,11 +77,16 @@ let load_apis ?root_dir () =
   let apis = Hashtbl.create (List.length Lang.keys) in
   let root_dir = Option.value root_dir ~default:(api_dir ()) in
   Lang.keys |> List.iter (fun lang ->
+    Logs.info (fun m -> m "Loading API definitions for %s." lang);
     let lang_dir = Filename.concat root_dir lang in
+    let load_api = (fun path ->
+      Logs.info (fun m -> m "Loading API definition from %s." path);
+      of_file path
+    ) in
     let lang_apis = Sys.readdir lang_dir
       |> Array.to_list
       |> List.filter (fun path -> Filename.extension path = "json")
-      |> List.map of_file
+      |> List.map load_api
     in
     Hashtbl.add apis lang lang_apis
   );
@@ -110,21 +115,21 @@ let update_with_def api entity kind =
   match kind with
   | AST_generic.FuncDef _def ->
       let name = name_of_entity entity in
-      Logs.info (fun m -> m "[+]: adding function definition for '%s'\n" name);
+      Logs.debug (fun m -> m "Adding function (FuncDef) definition for '%s'." name);
       api.functions <- name :: api.functions
 
   | AST_generic.TypeDef _def ->
       let name = name_of_entity entity in
-      Logs.info (fun m -> m "[+]: adding type definition for '%s'\n" name);
+      Logs.debug (fun m -> m "Adding type (TypeDef) definition for '%s'." name);
       api.types <- name :: api.functions
   | AST_generic.VarDef _def ->
       (* Note that this node type is used for C/C++ function declarations. *)
       let name = name_of_entity entity in
-      Logs.info (fun m -> m "[+]: adding function definition for '%s'\n" name);
+      Logs.debug (fun m -> m "Adding function (VarDef) definition for '%s'." name);
       api.functions <- name :: api.functions
   | _ ->
       let name = name_of_entity entity in
-      Logs.info (fun m -> m "[+]: ignoring definition for '%s'\n" name)
+      Logs.debug (fun m -> m "Ignoring definition for '%s'." name)
 
 (** Parse the file at the target path and generate an API definition for it.
  *
@@ -149,9 +154,9 @@ let of_targets name version targets =
   targets |> List.iter (fun target ->
     try match of_target ~api target with
     | Ok _ -> ()
-    | Error msg -> Logs.warn (fun m -> m "[!]: %s.\n" msg)
+    | Error msg -> Logs.warn (fun m -> m "%s" msg)
     with
-    | Common.Todo -> Logs.info (fun m -> m "TODO")
+    | Common.Todo -> Logs.err (fun m -> m "Failed to parse %s" target.path)
   );
   api
 

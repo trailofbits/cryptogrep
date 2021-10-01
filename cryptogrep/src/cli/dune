@@ -4,6 +4,7 @@
     cmdliner
     logs
     logs.fmt
+    fmt.tty
 
     api
     target)

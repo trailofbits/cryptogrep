@@ -2,8 +2,6 @@ type t = {
   path: string;
 }
 
-let logger = Logging.get_logger [__MODULE__]
-
 let target_of_path path =
   { path }
 
@@ -32,11 +30,12 @@ let langs_of_target t =
 let ast_of_target t =
   match langs_of_target t with
   | lang :: _ ->
-      logger#debug "parsing %s" t.path;
+      Logs.info (fun m -> m "Parsing %s" t.path);
       let { Parse_target.ast; errors; _ } =
         Parse_target.parse_and_resolve_name_use_pfff_or_treesitter lang t.path in
-      if errors <> [] then logger#debug "failed to parse %s completely" t.path;
+      if errors <> [] then
+        Logs.debug (fun m -> m "Failed to completely parse %s." t.path);
       Ok(ast)
   | [] ->
-      Error(Format.sprintf "failed to parse %s" t.path)
+      Error(Format.sprintf "Unknown file type %s." t.path)
 

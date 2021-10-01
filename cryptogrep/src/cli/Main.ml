@@ -93,6 +93,12 @@ let root_t =
   in
   (term, info)
 
+let setup_logging level =
+  Fmt_tty.setup_std_outputs ();
+  Logs.set_level level;
+  Logs.set_reporter (Logs_fmt.reporter ());
+  ()
+
 let parse_command_line () : command =
   match Term.eval_choice ~help:Format.std_formatter root_t commands with
   | `Error _ -> exit 1
@@ -100,7 +106,7 @@ let parse_command_line () : command =
   | `Ok conf -> conf
 
 let () =
-  Logs.set_reporter (Logs_fmt.reporter ());
+  setup_logging (Some Logs.Debug);
   let config = parse_command_line () in run config;
   exit (if Logs.err_count () > 0 then 1 else 0)
 

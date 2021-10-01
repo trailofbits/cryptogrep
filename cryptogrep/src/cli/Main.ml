@@ -1,15 +1,16 @@
 let logger = Logging.get_logger [__MODULE__]
 
-let build_api api_name root_paths =
+let build_api api_name api_version root_paths =
   let targets = Target.targets_of_paths root_paths in
-  let api = Api.api_of_targets api_name targets in
-  Format.printf "%s\n" (Api.show_api api)
+  let api = Api.of_targets api_name api_version targets in
+  Format.printf "%s\n" (Api.to_string api)
 
 open Cmdliner
 
 (** The sub-commands supported by the application. *)
 type build_config = {
   api_name: string;
+  api_version: string;
   root_paths: string list;
 }
 
@@ -19,12 +20,19 @@ type command =
 (** Runs a single sub-command. *)
 let run command =
   match command with
-  | Build config -> build_api config.api_name config.root_paths
+  | Build config -> build_api config.api_name config.api_version config.root_paths
 
 let api_name_t =
   let doc = "Library or API name." in
   let info =
     Arg.info ["n"; "api-name"] ~docv:"API_NAME" ~doc
+  in
+  Arg.required (Arg.opt (Arg.some Arg.string) None info)
+
+let api_version_t =
+  let doc = "Library or API version." in
+  let info =
+    Arg.info ["v"; "api-version"] ~docv:"API_VERSION" ~doc
   in
   Arg.required (Arg.opt (Arg.some Arg.string) None info)
 
@@ -41,10 +49,10 @@ let root_path_t =
 
 let build_t =
   let term =
-    let combine api_name root_paths =
-      Build { api_name; root_paths }
+    let combine api_name api_version root_paths =
+      Build { api_name; api_version; root_paths }
     in
-    Term.(const combine $ api_name_t $ root_path_t)
+    Term.(const combine $ api_name_t $ api_version_t $ root_path_t)
   in
   let doc =
     "Build a new API definition"

@@ -1,5 +1,7 @@
 (executable
   (name Main)
+  (public_name cryptogrep)
+
   (libraries
     cmdliner
     logs
@@ -8,10 +10,4 @@
 
     api
     target)
-)
-
-(install
-  (package cryptogrep)
-  (section bin)
-  (files (Main.exe as cryptogrep))
 )

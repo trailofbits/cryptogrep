@@ -30,12 +30,12 @@ let langs_of_target t =
 let ast_of_target t =
   match langs_of_target t with
   | lang :: _ ->
-      Logs.info (fun m -> m "Parsing %s" t.path);
+      Logs.info (fun m -> m "parsing target %s" t.path);
       let { Parse_target.ast; errors; _ } =
         Parse_target.parse_and_resolve_name_use_pfff_or_treesitter lang t.path in
       if errors <> [] then
-        Logs.debug (fun m -> m "Failed to completely parse %s." t.path);
+        Logs.debug (fun m -> m "failed to completely parse %s" t.path);
       Ok(ast)
   | [] ->
-      Error(Format.sprintf "Unknown file type %s." t.path)
+      Error(Format.sprintf "unknown file type %s" t.path)
 

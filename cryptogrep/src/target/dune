@@ -4,5 +4,4 @@
     logs
 
     semgrep_parsing
-    semgrep_core_il)
-)
+    semgrep_core_il))

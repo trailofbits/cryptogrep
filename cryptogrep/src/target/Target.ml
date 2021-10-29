@@ -2,17 +2,19 @@ type t = {
   path: string;
 }
 
-let target_of_path path =
+let of_path path =
   { path }
 
+let path_of t =
+  t.path
+
 let targets_of_paths paths =
-  List.map (fun path -> { path }) (Common.files_of_dir_or_files_no_vcs_nofilter paths)
+  List.map of_path (Common.files_of_dir_or_files_no_vcs_nofilter paths)
 
 let targets_of_paths_filter_by_lang lang paths =
-  let target_of_path path = { path } in
-  List.map target_of_path (Lang.files_of_dirs_or_files lang paths)
+  List.map of_path (Lang.files_of_dirs_or_files lang paths)
 
-let langs_of_target t =
+let langs_of t =
   Lang.langs_of_filename t.path
 
 (*
@@ -27,8 +29,8 @@ let langs_of_target t =
      - `Constant_propagation.propagate_basic`
      - `Constant_propagation.propagate_dataflow`.
  *)
-let ast_of_target t =
-  match langs_of_target t with
+let ast_of t =
+  match langs_of t with
   | lang :: _ ->
       Logs.info (fun m -> m "parsing target %s" t.path);
       let { Parse_target.ast; errors; _ } =

@@ -1,11 +1,11 @@
+open Cmdliner
+
 let logger = Logging.get_logger [__MODULE__]
 
-let build_api api_name api_version root_paths =
+let build_api name version root_paths =
   let targets = Target.targets_of_paths root_paths in
-  let api = Api.of_targets api_name api_version targets in
+  let api = Api.from_targets name version targets in
   Format.printf "%s\n" (Api.to_string api)
-
-open Cmdliner
 
 (** The sub-commands supported by the application. *)
 type build_config = {

@@ -30,6 +30,7 @@ setup:
 	opam install -y --deps-only ./semgrep-core/src/pfff
 	opam install -y --deps-only ./semgrep-core/src/ocaml-tree-sitter-core
 	opam install -y --deps-only ./semgrep-core
+	opam install -y --deps-only ./cryptogrep
 
 # Install development dependencies in addition to build dependencies.
 #
@@ -37,6 +38,7 @@ setup:
 dev-setup:
 	$(MAKE) setup
 	opam install -y --deps-only ./semgrep-core/dev
+	opam install -y --deps-only ./cryptogrep/dev
 
 # This needs to run initially or when something changed in the external
 # build environment. This typically looks for the location of libraries

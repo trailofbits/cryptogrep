@@ -1,0 +1,14 @@
+# This is meant to be installed with 'opam install --deps-only ./path/to/dev'
+#
+opam-version: "2.0"
+maintainer: "Trail of Bits"
+authors: "Trail of Bits"
+homepage: "n/a"
+bug-reports: "n/a"
+synopsis: "OCaml development dependencies"
+
+depends: [
+  "merlin"
+  "ocamlformat" {= "0.16.0" }
+  "ocaml-lsp-server"
+]

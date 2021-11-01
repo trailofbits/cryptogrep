@@ -1,6 +1,6 @@
 opam-version: "2.0"
 name: "cryptogrep"
-version: "0.5.0"
+version: "0.1.0"
 synopsis: "Audit your cryptography with style"
 
 maintainer: "Fredrik Dahlgren <fredrik.dahlgren@trailofbits.com>"

@@ -6,7 +6,9 @@
     cmdliner
     logs
     logs.fmt
+    logs.cli
     fmt.tty
+    fmt.cli
 
     api
     target)

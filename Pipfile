@@ -17,7 +17,7 @@ pytest = "*"
 pytest-cov = "*"
 flake8 = "*"
 pre-commit = "*"
-black = "==21.5b2"
+black = "==24.3.0"
 
 [requires]
 python_version = "3.9"

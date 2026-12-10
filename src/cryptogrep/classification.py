@@ -173,7 +173,7 @@ class Classification:
         curve = self.curve if isinstance(self.curve, str) else None
         group = self.group if isinstance(self.group, str) else None
         bits = registry.security_bits(id, key_bits, curve, group)
-        if bits is not None or key_bits is not None:
+        if bits is not None:
             return bits
         needs = {
             "symmetric": [self.key_bits],

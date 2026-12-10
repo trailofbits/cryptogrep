@@ -82,6 +82,13 @@ def found(data: dict[str, Any]) -> Classification:
             ("OS-RNG", "generate-random", ""),
         ),
         ({"algorithm": ["RSA", "ECDSA"]}, ("ECDSA or RSA", "", "unknown")),
+        # Bits are unknown, never empty, when a key length does not decide them.
+        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "", "unknown")),
+        ({"algorithm": "AES", "key_bits": 100}, ("AES-100", "", "unknown")),
+        (
+            {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
+            ("ECDSA or RSA-2048", "", "unknown"),
+        ),
         # Else the primitive, with the algorithm unknown; bits only if keyed.
         (
             {

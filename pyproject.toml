@@ -18,6 +18,7 @@ cryptogrep = "cryptogrep.cli:main"
 [dependency-groups]
 dev = [
     "colorama>=0.4.6",
+    "jsonschema>=4.23",
     "prek>=0.6",
     "pytest>=8",
     "ruff>=0.14",

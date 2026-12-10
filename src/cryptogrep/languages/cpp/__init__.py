@@ -84,7 +84,7 @@ class Plugin(LanguagePlugin):
         return FileScan(sites, headers)
 
     def _includes(self, data: bytes, captures: list[Captures]) -> list[Include]:
-        includes = []
+        includes: list[Include] = []
         for capture in captures:
             if "import.path" in capture:
                 node = capture["import.path"][0]

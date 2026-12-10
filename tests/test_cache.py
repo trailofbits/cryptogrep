@@ -184,8 +184,53 @@ def test_a_cache_that_fails_once_open_is_dropped_with_one_warning(
     warning = (
         f"cannot use the cache '{path}': database is locked; continuing without it"
     )
-    assert log_sink.getvalue().count(warning) == 1
+    assert log_sink.getvalue().count("cannot use the cache") == 1
+    assert warning in log_sink.getvalue()
     assert "WARNING" in log_sink.getvalue()
+
+
+def test_the_cache_uses_write_ahead_logging(tmp_path: Path) -> None:
+    path = tmp_path / "cache.db"
+    Cache(path).close()
+    db = sqlite3.connect(path)
+    assert db.execute("PRAGMA journal_mode").fetchall() == [("wal",)]
+    db.close()
+
+
+def test_reading_does_not_wait_for_another_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    path = tmp_path / "cache.db"
+    source = write(tmp_path / "a.go", "package a")
+    with Cache(path) as cache:
+        cache.put(source, "v1", scanned(source))
+        holder = sqlite3.connect(path, isolation_level=None)
+        holder.execute("BEGIN EXCLUSIVE")
+        holder.execute("DELETE FROM scans")
+        try:
+            assert cache.get(source, "v1") == [site(source)]
+        finally:
+            holder.rollback()
+            holder.close()
+    assert "cannot use the cache" not in log_sink.getvalue()
+
+
+def test_writing_waits_for_another_write(tmp_path: Path, log_sink: io.StringIO) -> None:
+    path = tmp_path / "cache.db"
+    source = write(tmp_path / "a.go", "package a")
+    with Cache(path) as cache:
+        holder = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+        holder.execute("BEGIN IMMEDIATE")
+        release = threading.Timer(0.3, holder.rollback)
+        release.start()
+        try:
+            cache.put(source, "v1", scanned(source))
+        finally:
+            release.join()
+            holder.close()
+        assert cache.get(source, "v1") == [site(source)]
+    assert "cannot use the cache" not in log_sink.getvalue()
 
 
 def open_new_caches(

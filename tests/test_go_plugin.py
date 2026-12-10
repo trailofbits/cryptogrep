@@ -36,7 +36,10 @@ def test_scan_file_resolves_imports(tmp_path: Path) -> None:
         '  _ "crypto/sha256"\n'
         '  "crypto/aes"\n'
         ")\n"
-        "func main() { h.New(); Sum(nil); aes.NewCipher(k); local.Call(); a.b.c() }\n"
+        "func main() {\n"
+        "  h.New(); Sum(nil); aes.NewCipher(k); local.Call(); a.b.c()\n"
+        "  sha256.Sum256(nil)\n"
+        "}\n"
     )
     sites = load_plugin("go").scan_file(source).sites
     assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
@@ -45,7 +48,7 @@ def test_scan_file_resolves_imports(tmp_path: Path) -> None:
         ("aes.NewCipher", "NewCipher", {"crypto/aes"}),
     ]
     assert sites[0].location.path == source
-    assert sites[0].location.span == Span(8, 15, 8, 20)
+    assert sites[0].location.span == Span(9, 3, 9, 8)
 
 
 def test_generic_calls(tmp_path: Path) -> None:
@@ -124,3 +127,25 @@ def test_columns_ignore_a_byte_order_mark(tmp_path: Path) -> None:
     [site] = load_plugin("go").scan_file(source).sites
     start = text.index("md5.Sum") + 1
     assert site.location.span == Span(1, start, 1, start + len("md5.Sum"))
+
+
+def test_columns_with_crlf_line_endings(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_bytes(
+        b'package main\r\nimport "crypto/md5"\r\n'
+        b"func main() {\r\n\tmd5.Sum(nil)\r\n}\r\n"
+    )
+    [site] = load_plugin("go").scan_file(source).sites
+    assert site.location.span == Span(4, 2, 4, 9)
+
+
+def test_columns_count_each_invalid_byte_as_one_character(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    # "\xe9\xe9" is Latin-1 "éé", invalid as UTF-8: two columns, as a
+    # Latin-1 editor shows them.
+    source.write_bytes(
+        b'package main\nimport "crypto/md5"\n'
+        b'func main() { _ = "\xe9\xe9"; md5.Sum(nil) }\n'
+    )
+    [site] = load_plugin("go").scan_file(source).sites
+    assert site.location.span == Span(3, 25, 3, 32)

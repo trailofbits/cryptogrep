@@ -8,6 +8,11 @@ def test_location_uri() -> None:
     assert location.uri == "file:///src/my%20code/main.go#L3C5-L4C15"
 
 
+def test_location_uri_encodes_non_ascii_characters() -> None:
+    location = Location(Path("/src/dir é/ü.go"), Span(1, 1, 1, 2))
+    assert location.uri == "file:///src/dir%20%C3%A9/%C3%BC.go#L1C1-L1C2"
+
+
 def test_finding_to_dict() -> None:
     finding = Finding(
         location=Location(Path("/src/pkg/main.go"), Span(3, 5, 3, 15)),

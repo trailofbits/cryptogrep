@@ -148,16 +148,9 @@ class Finding:
             self.api_type,
         )
 
-    def to_dict(self) -> dict[str, str | int]:
-        location = self.location
+    def to_dict(self) -> dict[str, str]:
         return {
-            "uri": location.uri,
-            "path": str(location.path),
-            "relative_path": str(self.relative_path),
-            "start_line": location.start_line,
-            "start_column": location.start_column,
-            "end_line": location.end_line,
-            "end_column": location.end_column,
+            "uri": str(self.location),
             "text": self.text,
             "library": self.library,
             "module": self.module,

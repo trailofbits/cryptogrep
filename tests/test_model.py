@@ -48,12 +48,6 @@ def test_finding_to_dict() -> None:
     assert finding.relative_path == Path("pkg/main.go")
     assert finding.to_dict() == {
         "uri": "file:///src/pkg/main.go#L3-L3",
-        "path": "/src/pkg/main.go",
-        "relative_path": "pkg/main.go",
-        "start_line": 3,
-        "start_column": 5,
-        "end_line": 3,
-        "end_column": 15,
         "text": "sha512.New",
         "library": "crypto",
         "module": "crypto/sha512",

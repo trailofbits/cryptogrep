@@ -10,6 +10,10 @@ from cryptogrep.cli import main
 FIXTURE = Path(__file__).parent / "fixtures" / "go" / "stdlib.go"
 
 
+def uri_path(uri: str) -> str:
+    return uri.split("#", 1)[0]
+
+
 def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
@@ -17,6 +21,18 @@ def test_scan_prints_json_findings() -> None:
     assert ("sha.New", "algorithm/hash/SHA2") in {
         (finding["text"], finding["api_type"]) for finding in findings
     }
+
+
+def test_scan_json_has_only_uri_locations() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    findings = json.loads(result.output)
+    assert findings
+    for finding in findings:
+        assert set(finding) == {"uri", "text", "library", "module", "api_type"}
+    assert any(
+        f["text"] == "aes.NewCipher" and f["uri"].endswith("stdlib.go#L14-L14")
+        for f in findings
+    )
 
 
 def test_scan_ignore_api_types() -> None:
@@ -61,7 +77,8 @@ def test_scan_defaults_to_current_directory_and_excludes(
         main, ["scan", "--exclude", "vendor", "--exclude", "*_test.go"]
     )
     assert result.exit_code == 0, result.output
-    assert [f["relative_path"] for f in json.loads(result.output)] == ["main.go"]
+    [finding] = json.loads(result.output)
+    assert uri_path(finding["uri"]).endswith("main.go")
 
 
 def test_scan_accepts_several_paths(tmp_path: Path) -> None:
@@ -72,7 +89,12 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         main, ["scan", str(tmp_path / "a.go"), str(tmp_path / "b.go")]
     )
     assert result.exit_code == 0, result.output
-    assert [f["relative_path"] for f in json.loads(result.output)] == ["a.go", "b.go"]
+    assert [
+        uri_path(f["uri"]).rsplit("/", 1)[-1] for f in json.loads(result.output)
+    ] == [
+        "a.go",
+        "b.go",
+    ]
 
 
 def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
@@ -120,5 +142,6 @@ def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     finally:
         locked.chmod(0o755)
     assert result.exit_code == 1
-    assert [f["relative_path"] for f in json.loads(result.stdout)] == ["a.go"]
+    [finding] = json.loads(result.stdout)
+    assert uri_path(finding["uri"]).endswith("a.go")
     assert "could not read 1 path" in result.stderr

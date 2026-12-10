@@ -34,6 +34,16 @@ detection coverage, not legacy support, and is fine.
 
 If a task seems to require compatibility code, stop and ask instead.
 
+## User interface
+
+Keep the terminal interface looking the way it does unless there is an
+explicit reason to change it: colored help (`click-help-colors`, yellow
+headings and blue options), log lines on stderr in loguru's format with level
+icons and colors at the level set by `LOG_LEVEL` (default `INFO`), the report
+tables and their colors, and JSON indented with four spaces. This is a product
+requirement, not legacy support. When a change to the interface is needed,
+say why in the commit message.
+
 ## Tooling
 
 The project uses uv, ruff, ty and prek. All are dev dependencies locked in
@@ -64,8 +74,13 @@ explain why in a comment when you do.
 - Matching is exact: a usage site either names a catalog symbol under one of
   its candidate modules or it does not. Do not add fuzzy or heuristic
   matching.
-- Every usage site has a `Location`, so every finding can be inspected later
-  through its URI.
+- Every usage site has a `Location`: a `SourceFile` (path and `Origin`) plus
+  start and end lines and columns, so every finding can be inspected later.
+  `str(location)` is its URI, which names lines only and is built by the
+  file's origin: `file:///path/to/file#L12-L14` for local files, and a
+  permalink at the scanned commit for files from a remote Git repository.
+  JSON output identifies a location by this URI alone; text reports show
+  `relative/path#L12-L14`. Columns are never shown to users.
 - Every usage site targets a `Symbol`: a name relative to its module plus
   the modules that may export it. Do not add other kinds of targets.
 - Method calls (planned) are resolved by the language plugin: it tracks the

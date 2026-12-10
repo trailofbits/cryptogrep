@@ -634,6 +634,16 @@ def test_family_strengths() -> None:
         assert families == ids, strength
 
 
+def test_binary_curve_sources() -> None:
+    curves = json.loads(ALGORITHMS.read_bytes())["curves"]
+    for size in (233, 283, 409, 571):
+        for kind in "KB":
+            assert curves[f"{kind}-{size}"]["source"] == "SP 800-186, Table 1"
+    # SP 800-186 leaves out K-163 and B-163 (Section 3.3.1.1).
+    for id in ("K-163", "B-163"):
+        assert curves[id]["source"].startswith("FIPS 186-4"), id
+
+
 def test_every_family_has_a_source() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     assert [

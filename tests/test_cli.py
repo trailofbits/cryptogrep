@@ -69,3 +69,15 @@ def test_scan_accepts_several_paths(tmp_path):
     )
     assert result.exit_code == 0, result.output
     assert [f["relative_path"] for f in json.loads(result.output)] == ["a.go", "b.go"]
+
+
+def test_scan_reports_catalog_errors_without_traceback(tmp_path):
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "bad.toml").write_text('library = "bad"\nversion = 2\n')
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--catalog", str(tmp_path / "catalogs")]
+    )
+    assert result.exit_code == 1
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert f"Error: {catalogs / 'bad.toml'}: missing 'modules'" in result.output

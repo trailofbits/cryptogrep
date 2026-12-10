@@ -4,6 +4,7 @@ import json
 import re
 import tomllib
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -50,44 +51,64 @@ class Catalog:
 
     def add_file(self, path: Path) -> None:
         try:
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
+            data = tomllib.loads(path.read_bytes().decode("utf-8"))
+        except UnicodeDecodeError as e:
+            raise CatalogError(f"{path}: not valid UTF-8: {e}") from e
         except tomllib.TOMLDecodeError as e:
-            raise CatalogError(f"{path}: {e}") from e
+            raise CatalogError(f"{path}: invalid TOML: {e}") from e
         self.add(data, source=str(path))
 
-    def add(self, data: dict, source: str = "<catalog>") -> None:
-        library = data.get("library")
-        if not isinstance(library, str) or not library:
+    def add(self, data: Mapping[str, object], source: str = "<catalog>") -> None:
+        """Adds a parsed catalog. Raises `CatalogError` if it is invalid."""
+        _check_keys(data, _TOP_LEVEL_KEYS, "", source)
+        if "library" not in data:
             raise CatalogError(f"{source}: missing 'library'")
-        if data.get("version") != FORMAT_VERSION:
-            raise CatalogError(f"{source}: expected 'version = {FORMAT_VERSION}'")
-        modules = data.get("modules")
-        if not isinstance(modules, dict) or not modules:
+        library = data["library"]
+        if not isinstance(library, str) or not library:
+            raise CatalogError(f"{source}: 'library' must be a non-empty string")
+        if "version" not in data:
+            raise CatalogError(f"{source}: missing 'version'")
+        version = data["version"]
+        if type(version) is not int or version != FORMAT_VERSION:
+            raise CatalogError(f"{source}: 'version' must be {FORMAT_VERSION}")
+        if "modules" not in data:
             raise CatalogError(f"{source}: missing 'modules'")
+        modules = data["modules"]
+        if not isinstance(modules, dict) or not modules:
+            raise CatalogError(f"{source}: 'modules' must be a non-empty table")
         for module, entry in modules.items():
-            paths = entry.get("paths", [module])
-            if not _is_string_list(paths):
-                raise CatalogError(
-                    f"{source}: modules.{module}.paths must be a list of strings"
-                )
-            symbols = entry.get("symbols")
-            if not isinstance(symbols, dict) or not symbols:
-                raise CatalogError(f"{source}: modules.{module}.symbols is missing")
-            for name, api_types in symbols.items():
-                if not _is_string_list(api_types):
-                    raise CatalogError(
-                        f"{source}: modules.{module}.symbols.{name} must be a "
-                        "non-empty list of strings"
-                    )
-                for api_type in api_types:
-                    if self._ignore_api_types and self._ignore_api_types.search(
-                        api_type
-                    ):
-                        continue
-                    hit = Hit(library, module, api_type)
-                    for path in paths:
-                        self._index[(path, name)].append(hit)
+            self._add_module(library, module, entry, source)
         self.libraries.append(library)
+
+    def _add_module(
+        self, library: str, module: str, entry: object, source: str
+    ) -> None:
+        key = f"modules.{module}"
+        if not isinstance(entry, dict):
+            raise CatalogError(f"{source}: {key} must be a table")
+        _check_keys(entry, _MODULE_KEYS, f"{key}.", source)
+        paths = entry.get("paths", [module])
+        if not _is_string_list(paths):
+            raise CatalogError(
+                f"{source}: {key}.paths must be a non-empty list of strings"
+            )
+        if "symbols" not in entry:
+            raise CatalogError(f"{source}: {key}.symbols is missing")
+        symbols = entry["symbols"]
+        if not isinstance(symbols, dict) or not symbols:
+            raise CatalogError(f"{source}: {key}.symbols must be a non-empty table")
+        for name, api_types in symbols.items():
+            if not _is_string_list(api_types):
+                raise CatalogError(
+                    f"{source}: {key}.symbols.{name} must be a non-empty list of "
+                    "strings"
+                )
+            for api_type in api_types:
+                if self._ignore_api_types and self._ignore_api_types.search(api_type):
+                    continue
+                hit = Hit(library, module, api_type)
+                for path in paths:
+                    self._index[(path, name)].append(hit)
 
     def lookup(self, site: UsageSite) -> list[Hit]:
         symbol = site.target
@@ -123,6 +144,18 @@ def dump_catalog(library: str, modules: dict[str, dict]) -> str:
 def _quote(value: str) -> str:
     # JSON string escapes are a subset of TOML basic string escapes.
     return json.dumps(value, ensure_ascii=False)
+
+
+_TOP_LEVEL_KEYS = frozenset({"library", "version", "modules"})
+_MODULE_KEYS = frozenset({"paths", "symbols"})
+
+
+def _check_keys(
+    table: Mapping[str, object], allowed: frozenset[str], prefix: str, source: str
+) -> None:
+    for key in table:
+        if key not in allowed:
+            raise CatalogError(f"{source}: unknown key '{prefix}{key}'")
 
 
 def _is_string_list(value) -> bool:

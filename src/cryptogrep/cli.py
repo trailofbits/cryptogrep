@@ -6,6 +6,7 @@ from pathlib import Path
 
 import click
 
+from .catalog import CatalogError
 from .languages import available_languages
 from .scanner import create_scanner
 
@@ -65,6 +66,9 @@ def scan(
     """
     Scan PATHS (files or directories, default '.') and print findings as JSON.
     """
-    scanner = create_scanner(languages, catalog_dirs, excludes, ignore_api_types)
+    try:
+        scanner = create_scanner(languages, catalog_dirs, excludes, ignore_api_types)
+    except CatalogError as e:
+        raise click.ClickException(str(e)) from e
     findings = scanner.scan(paths or [Path(".")])
     click.echo(json.dumps([finding.to_dict() for finding in findings], indent=2))

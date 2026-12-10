@@ -67,16 +67,50 @@ def test_ignored_api_types_are_dropped():
     ] == ["algorithm/hash/SHA2"]
 
 
+def module(entry: object) -> dict[str, object]:
+    return {"library": "x", "version": 2, "modules": {"m": entry}}
+
+
+SYMBOLS = {"f": ["t"]}
+
+
 @pytest.mark.parametrize(
     "data, message",
     [
         ({"version": 2, "modules": {}}, "missing 'library'"),
-        ({"library": "x", "version": 1, "modules": {}}, "expected 'version = 2'"),
+        ({"library": "", "version": 2, "modules": {}}, "'library' must be a"),
+        ({"library": 1, "version": 2, "modules": {}}, "'library' must be a"),
+        ({"library": "x", "modules": {"m": {}}}, "missing 'version'"),
+        ({"library": "x", "version": 1, "modules": {}}, "'version' must be 2"),
+        ({"library": "x", "version": 2.0, "modules": {}}, "'version' must be 2"),
+        ({"library": "x", "version": "2", "modules": {}}, "'version' must be 2"),
         ({"library": "x", "version": 2}, "missing 'modules'"),
-        ({"library": "x", "version": 2, "modules": {"m": {}}}, "symbols is missing"),
+        ({"library": "x", "version": 2, "modules": {}}, "'modules' must be a"),
+        ({"library": "x", "version": 2, "modules": []}, "'modules' must be a"),
         (
-            {"library": "x", "version": 2, "modules": {"m": {"symbols": {"f": "t"}}}},
-            "must be a non-empty list of strings",
+            {"library": "x", "version": 2, "modules": {}, "libary": "y"},
+            "unknown key 'libary'",
+        ),
+        (module(1), "modules.m must be a table"),
+        (module({}), "modules.m.symbols is missing"),
+        (module({"symbols": {}}), "modules.m.symbols must be a non-empty table"),
+        (module({"symbols": ["f"]}), "modules.m.symbols must be a non-empty table"),
+        (module({"symbols": 3}), "modules.m.symbols must be a non-empty table"),
+        (
+            module({"symbols": {"f": "t"}}),
+            "modules.m.symbols.f must be a non-empty list of strings",
+        ),
+        (
+            module({"symbols": {"f": []}}),
+            "modules.m.symbols.f must be a non-empty list of strings",
+        ),
+        (
+            module({"symbols": SYMBOLS, "paths": "m"}),
+            "modules.m.paths must be a non-empty list of strings",
+        ),
+        (
+            module({"symbols": SYMBOLS, "pahts": ["m"]}),
+            "unknown key 'modules.m.pahts'",
         ),
     ],
 )
@@ -96,3 +130,19 @@ def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path):
 def test_dump_catalog_round_trips():
     text = dump_catalog("crypto", MODULES)
     assert tomllib.loads(text) == CATALOG
+
+
+@pytest.mark.parametrize(
+    "text, message",
+    [("library = ", "invalid TOML"), (b"\xff", "not valid UTF-8")],
+)
+def test_unreadable_catalog_files_are_rejected(
+    tmp_path: Path, text: str | bytes, message: str
+) -> None:
+    path = tmp_path / "bad.toml"
+    if isinstance(text, bytes):
+        path.write_bytes(text)
+    else:
+        path.write_text(text)
+    with pytest.raises(CatalogError, match=f"{re.escape(str(path))}: {message}"):
+        Catalog().add_file(path)

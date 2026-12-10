@@ -30,7 +30,7 @@ def main() -> None:
     "languages",
     type=click.Choice(available_languages()),
     multiple=True,
-    help="Only scan this language (default: all).",
+    help="Only scan this language (default is all languages).",
 )
 @click.argument(
     "paths",

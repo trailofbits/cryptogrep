@@ -28,18 +28,17 @@ class InvalidLevelError(ValueError):
 def init(sink: TextIO | None = None, colorize: bool | None = None) -> None:
     """Sends log lines to `sink` at the level named by $LOG_LEVEL (default INFO)."""
     level = os.getenv(LEVEL_VARIABLE, DEFAULT_LEVEL)
+    names = [entry["name"] for entry in LEVELS]
+    if level not in names:
+        raise InvalidLevelError(
+            f"{LEVEL_VARIABLE}={level!r} is not a valid level ({', '.join(names)})"
+        )
     logger.remove()
     for entry in LEVELS:
         logger.level(entry["name"], color=entry["color"], icon=entry["icon"])
-    try:
-        logger.add(
-            sys.stderr if sink is None else sink,
-            level=level,
-            format=FORMAT,
-            colorize=colorize,
-        )
-    except ValueError as e:
-        names = ", ".join(entry["name"] for entry in LEVELS)
-        raise InvalidLevelError(
-            f"{LEVEL_VARIABLE}={level!r} is not a valid level ({names})"
-        ) from e
+    logger.add(
+        sys.stderr if sink is None else sink,
+        level=level,
+        format=FORMAT,
+        colorize=colorize,
+    )

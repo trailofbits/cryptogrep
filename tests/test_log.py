@@ -42,3 +42,20 @@ def test_log_level_variable(monkeypatch: pytest.MonkeyPatch) -> None:
     log.init(sink, colorize=False)
     logger.debug("excluding vendor")
     assert " - 🦠 - excluding vendor" in sink.getvalue()
+
+
+@pytest.mark.parametrize("level", ["SUCCESS", "CRITICAL", "VERBOSE"])
+def test_init_rejects_a_level_outside_the_five_named_levels(
+    monkeypatch: pytest.MonkeyPatch, level: str
+) -> None:
+    monkeypatch.setenv("LOG_LEVEL", level)
+    with pytest.raises(log.InvalidLevelError, match=re.escape(level)):
+        log.init(io.StringIO())
+
+
+def test_init_is_idempotent() -> None:
+    sink = io.StringIO()
+    log.init(sink, colorize=False)
+    log.init(sink, colorize=False)
+    logger.info("message")
+    assert len(sink.getvalue().splitlines()) == 1

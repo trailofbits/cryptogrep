@@ -5,7 +5,7 @@ description = "Inventory cryptographic API use in source code"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "click>=8.1",
+    "click>=8.1,<9",
     "click-help-colors>=0.9.4",
     "loguru>=0.8.0",
     "tree-sitter>=0.25",
@@ -30,6 +30,10 @@ packages = ["src/cryptogrep"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    "error",
+    "ignore:'MultiCommand' is deprecated:DeprecationWarning:click_help_colors",
+]
 
 [tool.ruff]
 line-length = 88

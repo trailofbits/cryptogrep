@@ -27,14 +27,10 @@ def main(verbose: int) -> None:
     multiple=True,
     help="Only scan this language (default: all).",
 )
-@click.option(
-    "--source-path",
-    "-p",
-    "source_paths",
+@click.argument(
+    "paths",
+    nargs=-1,
     type=click.Path(exists=True, path_type=Path),
-    multiple=True,
-    default=[Path(".")],
-    help="File or directory to scan (default is '.').",
 )
 @click.option(
     "--catalog",
@@ -44,7 +40,15 @@ def main(verbose: int) -> None:
     help="Extra catalog directory, laid out as <dir>/<language>/*.toml.",
 )
 @click.option(
-    "--ignore-files", metavar="GLOB", help="Ignore paths matching this pattern."
+    "--exclude",
+    "excludes",
+    metavar="PATTERN",
+    multiple=True,
+    help=(
+        "Skip files and directories matching this gitignore-like pattern, "
+        "relative to each scanned directory (repeatable). A pattern without "
+        "a slash matches at any depth."
+    ),
 )
 @click.option(
     "--ignore-api-types",
@@ -53,12 +57,14 @@ def main(verbose: int) -> None:
 )
 def scan(
     languages: tuple[str, ...],
-    source_paths: tuple[Path, ...],
+    paths: tuple[Path, ...],
     catalog_dirs: tuple[Path, ...],
-    ignore_files: str | None,
+    excludes: tuple[str, ...],
     ignore_api_types: str | None,
 ) -> None:
-    """Scan source code and print findings as JSON."""
-    scanner = create_scanner(languages, catalog_dirs, ignore_files, ignore_api_types)
-    findings = scanner.scan(source_paths)
+    """
+    Scan PATHS (files or directories, default '.') and print findings as JSON.
+    """
+    scanner = create_scanner(languages, catalog_dirs, excludes, ignore_api_types)
+    findings = scanner.scan(paths or [Path(".")])
     click.echo(json.dumps([finding.to_dict() for finding in findings], indent=2))

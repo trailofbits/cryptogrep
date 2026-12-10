@@ -7,6 +7,7 @@ from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 from .catalog import Catalog
+from .exclude import Excludes
 from .languages import available_languages, load_plugin
 from .model import Finding
 from .plugin import LanguagePlugin
@@ -21,11 +22,11 @@ class Scanner:
         self,
         plugins: Sequence[LanguagePlugin],
         catalogs: dict[str, Catalog],
-        ignore_files: str | None = None,
+        excludes: Sequence[str] = (),
     ):
         self._plugins = list(plugins)
         self._catalogs = catalogs
-        self._ignore_files = ignore_files
+        self._excludes = Excludes(excludes)
         self._by_extension = {
             extension: plugin
             for plugin in self._plugins
@@ -39,6 +40,10 @@ class Scanner:
         Yields `(root, path, plugin)` for each file to scan. A root that is a
         file is always scanned; if its extension is unknown and only one
         language is enabled, that language is used.
+
+        Directories are walked without following symlinks to directories.
+        Files and directories matching an exclude pattern are skipped, and
+        excluded directories are never entered.
 
         Paths are absolute and normalised but not symlink-resolved, so each
         path stays under its root. A file reached through several paths is
@@ -56,15 +61,7 @@ class Scanner:
                     continue
                 candidates = [(root.parent, root, plugin)]
             elif root.is_dir():
-                candidates = []
-                for path in sorted(root.rglob("*")):
-                    plugin = self._plugin_for(path)
-                    if plugin is None or not path.is_file():
-                        continue
-                    if self._ignore_files and path.match(self._ignore_files):
-                        logger.debug("ignoring %s", path)
-                        continue
-                    candidates.append((root, path, plugin))
+                candidates = self._walk_directory(root)
             else:
                 raise FileNotFoundError(f"{root} does not exist")
             for root_dir, path, plugin in candidates:
@@ -72,6 +69,33 @@ class Scanner:
                 if key not in seen:
                     seen.add(key)
                     yield root_dir, path, plugin
+
+    def _walk_directory(
+        self, root: Path
+    ) -> Iterator[tuple[Path, Path, LanguagePlugin]]:
+        for directory, dirnames, filenames in os.walk(root):
+            relative = Path(directory).relative_to(root).as_posix()
+            prefix = "" if relative == "." else relative + "/"
+            # Sorting each directory keeps the choice among duplicate paths
+            # deterministic; findings are sorted at the end anyway.
+            dirnames[:] = sorted(
+                name
+                for name in dirnames
+                if not self._excluded(prefix + name, is_dir=True)
+            )
+            for name in sorted(filenames):
+                plugin = self._plugin_for(Path(name))
+                if plugin is None or self._excluded(prefix + name, is_dir=False):
+                    continue
+                path = Path(directory, name)
+                if path.is_file():
+                    yield root, path, plugin
+
+    def _excluded(self, relative: str, is_dir: bool) -> bool:
+        if self._excludes.match(relative, is_dir):
+            logger.debug("excluding %s", relative)
+            return True
+        return False
 
     def scan(self, roots: Sequence[Path]) -> list[Finding]:
         findings = []
@@ -109,7 +133,7 @@ def _normalise(path: Path) -> Path:
 def create_scanner(
     languages: Sequence[str] = (),
     catalog_dirs: Sequence[Path] = (),
-    ignore_files: str | None = None,
+    excludes: Sequence[str] = (),
     ignore_api_types: str | None = None,
 ) -> Scanner:
     """
@@ -125,4 +149,4 @@ def create_scanner(
         for directory in [BUILTIN_CATALOGS, *catalog_dirs]:
             catalog.add_dir(directory / name)
         catalogs[name] = catalog
-    return Scanner([load_plugin(name) for name in names], catalogs, ignore_files)
+    return Scanner([load_plugin(name) for name in names], catalogs, excludes)

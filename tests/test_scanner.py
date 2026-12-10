@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -37,12 +38,47 @@ def test_walk_finds_files_by_extension(scanner, tmp_path):
     ]
 
 
-def test_walk_skips_ignored_files_and_duplicates(tmp_path):
+def test_walk_skips_excluded_files_and_duplicates(tmp_path):
     write(tmp_path / "a.go", GO_SOURCE)
     write(tmp_path / "a_test.go", GO_SOURCE)
-    scanner = Scanner([load_plugin("go")], {"go": Catalog()}, ignore_files="*_test.go")
+    scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["*_test.go"])
     paths = [path.name for _, path, _ in scanner.walk([tmp_path, tmp_path / "a.go"])]
     assert paths == ["a.go"]
+
+
+def test_walk_never_enters_excluded_directories(tmp_path, monkeypatch):
+    write(tmp_path / "a.go", GO_SOURCE)
+    write(tmp_path / "vendor" / "x" / "v.go", GO_SOURCE)
+    write(tmp_path / "pkg" / "testdata" / "t.go", GO_SOURCE)
+    write(tmp_path / "pkg" / "p.go", GO_SOURCE)
+    listed = []
+    scandir = os.scandir
+
+    def recording_scandir(path):
+        listed.append(Path(path).relative_to(tmp_path).as_posix())
+        return scandir(path)
+
+    monkeypatch.setattr(os, "scandir", recording_scandir)
+    scanner = Scanner(
+        [load_plugin("go")], {"go": Catalog()}, excludes=["vendor", "pkg/testdata"]
+    )
+    paths = [path.relative_to(tmp_path) for _, path, _ in scanner.walk([tmp_path])]
+    assert paths == [Path("a.go"), Path("pkg/p.go")]
+    assert sorted(listed) == [".", "pkg"]
+
+
+def test_excludes_are_relative_to_the_root(tmp_path):
+    write(tmp_path / "src" / "gen" / "g.go", GO_SOURCE)
+    write(tmp_path / "src" / "a.go", GO_SOURCE)
+    scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["/gen"])
+    paths = [path.name for _, path, _ in scanner.walk([tmp_path / "src"])]
+    assert paths == ["a.go"]
+
+
+def test_explicit_files_are_not_excluded(tmp_path):
+    path = write(tmp_path / "a_test.go", GO_SOURCE)
+    scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["*_test.go"])
+    assert [p for _, p, _ in scanner.walk([path])] == [path]
 
 
 def test_walk_accepts_explicit_file_with_unknown_extension(scanner, tmp_path):

@@ -9,7 +9,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "go" / "stdlib.go"
 
 
 def test_scan_prints_json_findings():
-    result = CliRunner().invoke(main, ["scan", "-l", "go", "-p", str(FIXTURE)])
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
     findings = json.loads(result.output)
     assert ("sha.New", "algorithm/hash/SHA2") in {
@@ -19,7 +19,7 @@ def test_scan_prints_json_findings():
 
 def test_scan_ignore_api_types():
     result = CliRunner().invoke(
-        main, ["scan", "-p", str(FIXTURE), "--ignore-api-types", "library|generic"]
+        main, ["scan", str(FIXTURE), "--ignore-api-types", "library|generic"]
     )
     assert result.exit_code == 0, result.output
     api_types = {finding["api_type"] for finding in json.loads(result.output)}
@@ -40,7 +40,32 @@ def test_scan_extra_catalog_dir(tmp_path):
         '[modules."example.com/kms".symbols]\nWrap = ["library/kms"]\n'
     )
     result = CliRunner().invoke(
-        main, ["scan", "-p", str(source), "--catalog", str(tmp_path / "catalogs")]
+        main, ["scan", str(source), "--catalog", str(tmp_path / "catalogs")]
     )
     assert result.exit_code == 0, result.output
     assert [f["library"] for f in json.loads(result.output)] == ["kms"]
+
+
+def test_scan_defaults_to_current_directory_and_excludes(tmp_path, monkeypatch):
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "vendor").mkdir()
+    (tmp_path / "vendor" / "v.go").write_text(source)
+    (tmp_path / "a_test.go").write_text(source)
+    (tmp_path / "main.go").write_text(source)
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(
+        main, ["scan", "--exclude", "vendor", "--exclude", "*_test.go"]
+    )
+    assert result.exit_code == 0, result.output
+    assert [f["relative_path"] for f in json.loads(result.output)] == ["main.go"]
+
+
+def test_scan_accepts_several_paths(tmp_path):
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    (tmp_path / "b.go").write_text(source)
+    result = CliRunner().invoke(
+        main, ["scan", str(tmp_path / "a.go"), str(tmp_path / "b.go")]
+    )
+    assert result.exit_code == 0, result.output
+    assert [f["relative_path"] for f in json.loads(result.output)] == ["a.go", "b.go"]

@@ -1,9 +1,9 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "cryptogrep algorithm registry",
-    "description": "Algorithm families with their variants, and elliptic curves. Facts only, never verdicts: verdicts belong in policies.",
+    "description": "Algorithm families with their variants, elliptic curves and named finite-field groups. Facts only, never verdicts: verdicts belong in policies.",
     "type": "object",
-    "required": ["version", "families", "curves"],
+    "required": ["version", "families", "curves", "groups"],
     "additionalProperties": false,
     "properties": {
         "$schema": {"type": "string"},
@@ -19,6 +19,12 @@
             "minProperties": 1,
             "propertyNames": {"$ref": "#/$defs/id"},
             "additionalProperties": {"$ref": "#/$defs/curve"}
+        },
+        "groups": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/group"}
         }
     },
     "$defs": {
@@ -28,21 +34,38 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
         },
         "primitive": {
-            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner"]
+            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner", "non-cryptographic-hash"]
         },
-        "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr"]},
-        "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw"]},
+        "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr", "xts", "cbc-cts", "ocb", "eax", "siv", "gcm-siv", "kw", "kwp"]},
+        "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw", "pss", "none", "iso10126", "ansi-x923", "iso7816-4", "zero"]},
+        "basis": {
+            "enum": ["elliptic-curve", "finite-field", "integer-factorization", "pairing", "lattice", "hash-based", "code-based", "isogeny", "symmetric"]
+        },
+        "bases": {
+            "description": "One basis, or several when the variants differ or the algorithm combines several.",
+            "oneOf": [
+                {"$ref": "#/$defs/basis"},
+                {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/basis"}}
+            ]
+        },
         "strength": {
-            "description": "How the security strength follows from the parameters: the key length (symmetric), the modulus length (modulus: SP 800-57 Part 1 Rev. 5, Table 2) or the curve (curve).",
-            "enum": ["symmetric", "modulus", "curve"]
+            "description": "How the security strength follows from the parameters: the effective key length (symmetric), the Triple DES keying option (tdea: SP 800-57 Part 1 Rev. 5, Table 2), the modulus length (modulus: Table 2) or the curve (curve).",
+            "enum": ["symmetric", "tdea", "modulus", "curve"]
         },
-        "bits": {"type": "integer", "minimum": 1},
+        "bits": {"description": "A length in bits. Key lengths are effective lengths, without parity bits (DES is 56).", "type": "integer", "minimum": 1},
         "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
         "facts": {
             "description": "Facts shared by families and variants. A variant inherits every fact its family has and does not set.",
             "type": "object",
             "properties": {
                 "quantum_safe": {"type": "boolean"},
+                "nist_quantum_level": {
+                    "description": "NIST post-quantum security category (1-5). Quantum-vulnerable algorithms are category 0 without saying so.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                },
+                "basis": {"$ref": "#/$defs/bases"},
                 "strength": {"$ref": "#/$defs/strength"},
                 "key_bits": {"$ref": "#/$defs/bits"},
                 "curve": {"type": "string"},
@@ -57,7 +80,7 @@
         },
         "family": {
             "allOf": [{"$ref": "#/$defs/facts"}],
-            "required": ["primitives", "quantum_safe"],
+            "required": ["primitives", "basis", "quantum_safe"],
             "unevaluatedProperties": false,
             "properties": {
                 "primitives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}},
@@ -87,10 +110,23 @@
         },
         "curve": {
             "type": "object",
-            "required": ["security_bits", "source"],
+            "required": ["security_bits", "field_bits", "basis", "source"],
             "additionalProperties": false,
             "properties": {
                 "security_bits": {"$ref": "#/$defs/bits"},
+                "field_bits": {"$ref": "#/$defs/bits"},
+                "basis": {"enum": ["elliptic-curve", "pairing"]},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        },
+        "group": {
+            "description": "A named finite-field Diffie-Hellman group. Its strength follows from the modulus length (SP 800-57 Part 1 Rev. 5, Table 2).",
+            "type": "object",
+            "required": ["key_bits", "source"],
+            "additionalProperties": false,
+            "properties": {
+                "key_bits": {"$ref": "#/$defs/bits"},
                 "aliases": {"$ref": "#/$defs/names"},
                 "source": {"type": "string", "minLength": 1}
             }

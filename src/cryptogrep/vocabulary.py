@@ -8,8 +8,16 @@ Every dimension can also be unknown. cryptogrep has no `other`: a fact that
 is not known is given as unknown with one of `UNKNOWN_REASONS`.
 """
 
-# What a cryptographic asset is.
-ASSET_TYPES = ("algorithm", "certificate", "protocol", "related-crypto-material")
+# What a cryptographic asset is. The last three are not CBOM assets.
+ASSET_TYPES = (
+    "algorithm",
+    "certificate",
+    "protocol",
+    "related-crypto-material",
+    "key-storage",
+    "encoding",
+    "utility",
+)
 
 PRIMITIVES = (
     "rng",
@@ -27,6 +35,7 @@ PRIMITIVES = (
     "password-hash",
     "key-wrap",
     "combiner",
+    "non-cryptographic-hash",
 )
 
 # What a use does.
@@ -45,10 +54,44 @@ OPERATIONS = (
     "inspect",
     "parse",
     "configure",
+    "serialize",
+    "wrap-key",
+    "unwrap-key",
+    "validate",
+    "compare",
+    "zeroize",
 )
 
-MODES = ("cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr")
-PADDINGS = ("pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw")
+MODES = (
+    "cbc",
+    "ecb",
+    "ccm",
+    "gcm",
+    "cfb",
+    "ofb",
+    "ctr",
+    "xts",
+    "cbc-cts",
+    "ocb",
+    "eax",
+    "siv",
+    "gcm-siv",
+    "kw",
+    "kwp",
+)
+PADDINGS = (
+    "pkcs5",
+    "pkcs7",
+    "pkcs1v15",
+    "oaep",
+    "raw",
+    "pss",
+    "none",
+    "iso10126",
+    "ansi-x923",
+    "iso7816-4",
+    "zero",
+)
 PROTOCOLS = (
     "tls",
     "ssh",
@@ -62,7 +105,22 @@ PROTOCOLS = (
     "eap-aka-prime",
     "prins",
     "5g-aka",
+    "openpgp",
+    "cms",
+    "jose",
+    "ocsp",
+    "acme",
 )
+
+# The versions cryptogrep writes for the protocols that have them.
+PROTOCOL_VERSIONS = {
+    "tls": ("ssl2", "ssl3", "1.0", "1.1", "1.2", "1.3"),
+    "dtls": ("1.0", "1.2", "1.3"),
+    "ssh": ("1", "2"),
+    "ike": ("1", "2"),
+    "openpgp": ("4", "6"),
+}
+
 RELATED_MATERIALS = (
     "private-key",
     "public-key",
@@ -81,6 +139,40 @@ RELATED_MATERIALS = (
     "password",
     "credential",
     "token",
+    "certificate-signing-request",
+    "certificate-revocation-list",
+    "key-pair",
+    "domain-parameters",
+)
+
+# How keys and certificates are encoded.
+MATERIAL_FORMATS = (
+    "pem",
+    "der",
+    "pkcs1",
+    "pkcs8",
+    "spki",
+    "sec1",
+    "x509",
+    "pkcs12",
+    "jks",
+    "jwk",
+    "openssh",
+    "raw",
+)
+
+# The mathematical basis of an algorithm, curve or group, so that policies
+# can name it instead of listing families.
+BASES = (
+    "elliptic-curve",
+    "finite-field",
+    "integer-factorization",
+    "pairing",
+    "lattice",
+    "hash-based",
+    "code-based",
+    "isogeny",
+    "symmetric",
 )
 
 # Why a fact is unknown. `not-captured-yet` is cryptogrep's own limit
@@ -93,4 +185,7 @@ UNKNOWN_REASONS = (
     "set-elsewhere",
     "runtime-value",
     "not-captured-yet",
+    "selected-by-type-argument",
+    "library-default",
+    "negotiated",
 )

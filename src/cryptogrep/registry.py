@@ -1,9 +1,10 @@
 """
-The algorithm registry: the algorithm families, their variants and the
-elliptic curves that classifications and policies refer to by ID, with the
-facts policies need. The registry holds facts only (primitives, parameters,
-security strength, quantum safety), never a verdict such as "deprecated":
-verdicts belong in policies.
+The algorithm registry: the algorithm families, their variants, the elliptic
+curves and the named finite-field (Diffie-Hellman) groups that
+classifications and policies refer to by ID, with the facts policies need.
+The registry holds facts only (primitives, parameters, security strength,
+quantum safety), never a verdict such as "deprecated": verdicts belong in
+policies.
 
 The registry ships with cryptogrep and is checked by the tests, so loading
 it does not validate it again.
@@ -23,14 +24,29 @@ DATA = Path(__file__).parent / "data"
 ALGORITHMS = DATA / "algorithms.json"
 
 # Comparable security strengths of IFC (RSA) and FFC (DSA, DH) keys by
-# modulus length, from SP 800-57 Part 1 Rev. 5, Table 2. Shorter moduli
-# provide at most 80 bits, so they are given 80.
+# modulus length, from SP 800-57 Part 1 Rev. 5, Table 2. A length between two
+# rows gets the strength of the shorter one (RSA-4096 provides 128 bits).
+# Table 2 lists 1024 bits as "<= 80", so shorter moduli are given 80 as well:
+# an upper bound, since NIST gives no figure below 1024.
 MODULUS_STRENGTHS = ((15360, 256), (7680, 192), (3072, 128), (2048, 112))
 WEAKEST_MODULUS_STRENGTH = 80
+
+# Security strengths of Triple DES by effective key length (without parity
+# bits): two-key 2TDEA and three-key 3TDEA, SP 800-57 Part 1 Rev. 5, Table 2.
+TDEA_STRENGTHS = {112: 80, 168: 112}
+
+# Bases of public-key algorithms that a quantum computer breaks, and of those
+# it is not known to break. An algorithm on a classical basis is quantum-safe
+# only when it combines it with a post-quantum one (X-Wing).
+CLASSICAL_BASES = frozenset(
+    {"elliptic-curve", "finite-field", "integer-factorization", "pairing"}
+)
+POST_QUANTUM_BASES = frozenset({"lattice", "hash-based", "code-based", "isogeny"})
 
 # Facts a variant takes from its family when it does not set them.
 _INHERITED = (
     "quantum_safe",
+    "nist_quantum_level",
     "strength",
     "key_bits",
     "curve",
@@ -48,12 +64,18 @@ class Algorithm:
     filled in. `family` is the ID of the family, which is `id` itself for a
     family. `primitives` has several elements when the algorithm can be used
     in several ways (the AES family encrypts, wraps keys and computes MACs).
+    `basis` has several elements when the family's variants differ (MQV over
+    finite fields or elliptic curves) or the algorithm combines several
+    (X-Wing). `nist_quantum_level` is the NIST post-quantum security category
+    (0 for quantum-vulnerable algorithms), or None if it is not known.
     """
 
     id: str
     family: str
     primitives: frozenset[str]
+    basis: frozenset[str]
     quantum_safe: bool
+    nist_quantum_level: int | None = None
     strength: str | None = None
     key_bits: int | None = None
     key_sizes: tuple[int, ...] = ()
@@ -69,17 +91,37 @@ class Algorithm:
     def is_family(self) -> bool:
         return self.id == self.family
 
-    @property
-    def elliptic_curve(self) -> bool:
-        """Whether the algorithm's strength depends on an elliptic curve."""
-        return self.strength == "curve"
-
 
 @dataclass(frozen=True)
 class Curve:
+    """An elliptic curve or a prime-order group built on one (ristretto255)."""
+
     id: str
     security_bits: int
+    field_bits: int
+    basis: str  # "elliptic-curve" or "pairing"
     aliases: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Group:
+    """A named finite-field Diffie-Hellman group, with its modulus length."""
+
+    id: str
+    key_bits: int
+    aliases: tuple[str, ...] = ()
+
+    @property
+    def security_bits(self) -> int:
+        return modulus_strength(self.key_bits)
+
+
+def modulus_strength(key_bits: int) -> int:
+    """The security strength of an RSA, DSA or DH modulus of `key_bits` bits."""
+    for length, strength in MODULUS_STRENGTHS:
+        if key_bits >= length:
+            return strength
+    return WEAKEST_MODULUS_STRENGTH
 
 
 def normalise(name: str) -> str:
@@ -89,10 +131,14 @@ def normalise(name: str) -> str:
 
 class Registry:
     def __init__(
-        self, algorithms: Mapping[str, Algorithm], curves: Mapping[str, Curve]
+        self,
+        algorithms: Mapping[str, Algorithm],
+        curves: Mapping[str, Curve],
+        groups: Mapping[str, Group],
     ) -> None:
         self._algorithms = dict(algorithms)
         self._curves = dict(curves)
+        self._groups = dict(groups)
 
     @staticmethod
     def load(path: Path = ALGORITHMS) -> Registry:
@@ -109,10 +155,20 @@ class Registry:
                     variant_id, family_id, family, variant
                 )
         curves = {
-            id: Curve(id, entry["security_bits"], tuple(entry.get("aliases", ())))
+            id: Curve(
+                id,
+                entry["security_bits"],
+                entry["field_bits"],
+                entry["basis"],
+                tuple(entry.get("aliases", ())),
+            )
             for id, entry in data["curves"].items()
         }
-        return Registry(algorithms, curves)
+        groups = {
+            id: Group(id, entry["key_bits"], tuple(entry.get("aliases", ())))
+            for id, entry in data["groups"].items()
+        }
+        return Registry(algorithms, curves, groups)
 
     def __contains__(self, id: object) -> bool:
         return id in self._algorithms
@@ -134,31 +190,66 @@ class Registry:
         """Returns the curve with this ID. Raises `KeyError` if there is none."""
         return self._curves[id]
 
+    def find_curve(self, name: str) -> Curve | None:
+        """Returns the curve with this ID or alias, compared normalised."""
+        id = self.curve_names().get(normalise(name))
+        return None if id is None else self._curves[id]
+
+    def curve_names(self) -> dict[str, str]:
+        """Every curve ID and alias, normalised, mapped to its curve ID."""
+        return {
+            normalise(name): curve.id
+            for curve in self._curves.values()
+            for name in (curve.id, *curve.aliases)
+        }
+
+    def groups(self) -> list[Group]:
+        return list(self._groups.values())
+
+    def has_group(self, id: str) -> bool:
+        return id in self._groups
+
+    def group(self, id: str) -> Group:
+        """Returns the group with this ID. Raises `KeyError` if there is none."""
+        return self._groups[id]
+
     def members(self, family: str) -> list[Algorithm]:
         """The family and its variants."""
         return [a for a in self._algorithms.values() if a.family == family]
 
     def security_bits(
-        self, id: str, key_bits: int | None = None, curve: str | None = None
+        self,
+        id: str,
+        key_bits: int | None = None,
+        curve: str | None = None,
+        group: str | None = None,
     ) -> int | None:
         """
         Returns the classical security strength of algorithm `id` used with
-        `key_bits` or `curve` (each defaulting to the algorithm's own), or
-        None if the algorithm has no strength rule (hashes, MACs) or the
-        parameter it needs is not known.
+        `key_bits`, `curve` or `group` (each defaulting to the algorithm's
+        own), or None if the algorithm has no strength rule (hashes, MACs),
+        the parameter it needs is not known, or `key_bits` is not a key length
+        of the algorithm. `key_bits` is the effective key length, without
+        parity bits. A group gives the modulus length. IDs of algorithms,
+        curves and groups must exist (`KeyError` otherwise); aliases are
+        resolved by `names()` and `find_curve()`, not here.
         """
         algorithm = self._algorithms[id]
         if algorithm.security_bits is not None:
             return algorithm.security_bits
+        if group is not None and key_bits is None:
+            key_bits = self._groups[group].key_bits
         key_bits = key_bits if key_bits is not None else algorithm.key_bits
         curve = curve if curve is not None else algorithm.curve
+        if algorithm.strength == "tdea":
+            return None if key_bits is None else TDEA_STRENGTHS.get(key_bits)
         if algorithm.strength == "symmetric":
+            key_sizes = self._algorithms[algorithm.family].key_sizes
+            if key_sizes and key_bits not in key_sizes:
+                return None
             return key_bits
         if algorithm.strength == "modulus" and key_bits is not None:
-            for length, strength in MODULUS_STRENGTHS:
-                if key_bits >= length:
-                    return strength
-            return WEAKEST_MODULUS_STRENGTH
+            return modulus_strength(key_bits)
         if algorithm.strength == "curve" and curve is not None:
             return self._curves[curve].security_bits
         return None
@@ -176,14 +267,18 @@ def _algorithm(
     id: str, family_id: str, family: Mapping[str, Any], variant: Mapping[str, Any]
 ) -> Algorithm:
     facts = {key: variant.get(key, family.get(key)) for key in _INHERITED}
+    if not facts["quantum_safe"]:
+        facts["nist_quantum_level"] = 0
     primitives = (
         [variant["primitive"]] if "primitive" in variant else family["primitives"]
     )
+    basis = variant.get("basis", family["basis"])
     entry = variant if id != family_id else family
     return Algorithm(
         id=id,
         family=family_id,
         primitives=frozenset(primitives),
+        basis=frozenset([basis] if isinstance(basis, str) else basis),
         key_sizes=tuple(family.get("key_sizes", ())) if id == family_id else (),
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),

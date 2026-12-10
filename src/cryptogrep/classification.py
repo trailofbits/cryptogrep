@@ -15,6 +15,7 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from . import vocabulary
 from .registry import Registry
 
 UNCLASSIFIED = "unclassified"
@@ -48,6 +49,10 @@ NOT_ALGORITHMS = {
     "encoding": "encoding",
     "utility": "utility",
 }
+
+
+class CatalogError(Exception):
+    pass
 
 
 @dataclass(frozen=True)
@@ -204,6 +209,157 @@ class Classification:
             "material_format": self.material_format,
         }
         return {key: _json(value) for key, value in facts.items() if value is not None}
+
+
+@dataclass(frozen=True)
+class Rules:
+    """
+    The classification rules of one module of a library, from one
+    classification file. A symbol's classification is its exact entry, else
+    the entry of the longest prefix it starts with, else the default. The
+    most specific entry replaces the others; entries are not merged.
+    """
+
+    default: Classification | None
+    prefixes: dict[str, Classification]
+    symbols: dict[str, Classification]
+    source: str
+
+    @staticmethod
+    def from_data(entry: Mapping[str, Any], source: str) -> Rules:
+        """Builds the rules from a schema-valid module entry."""
+        default = entry.get("default")
+        return Rules(
+            default=None if default is None else Classification.from_data(default),
+            prefixes={
+                prefix: Classification.from_data(data)
+                for prefix, data in entry.get("prefixes", {}).items()
+            },
+            symbols={
+                symbol: Classification.from_data(data)
+                for symbol, data in entry.get("symbols", {}).items()
+            },
+            source=source,
+        )
+
+    def resolve(self, symbol: str) -> Classification | None:
+        match self.rule_of(symbol):
+            case ("symbol", name):
+                return self.symbols[name]
+            case ("prefix", prefix):
+                return self.prefixes[prefix]
+            case ("default", _):
+                return self.default
+        return None
+
+    def rule_of(self, symbol: str) -> tuple[str, str] | None:
+        """
+        The rule that classifies `symbol`: `("symbol", name)`, `("prefix",
+        prefix)` or `("default", "")`, or None if no rule does.
+        """
+        if symbol in self.symbols:
+            return ("symbol", symbol)
+        prefix = _longest_prefix(self.prefixes, symbol)
+        if prefix is not None:
+            return ("prefix", prefix)
+        if self.default is not None:
+            return ("default", "")
+        return None
+
+
+def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
+    matching = [prefix for prefix in prefixes if symbol.startswith(prefix)]
+    return max(matching, key=len, default=None)
+
+
+# The asset types a fact belongs to; the first is named in errors.
+FACT_ASSET_TYPES = {
+    **{fact: ("algorithm",) for fact in ALGORITHM_FACTS},
+    "curve": ("algorithm", "related-crypto-material"),
+    "group": ("algorithm", "related-crypto-material"),
+    "material_format": ("related-crypto-material", "algorithm"),
+    "protocol": ("protocol",),
+    "version": ("protocol",),
+    "related_material": ("related-crypto-material",),
+}
+
+
+def check_rules(
+    entry: Mapping[str, Any],
+    declared: frozenset[str],
+    registry: Registry,
+    source: str,
+    module: str,
+) -> None:
+    """
+    Checks a schema-valid module entry of a classification file against the
+    symbols that the library's catalogs declare for the module and against
+    the registry. Raises `CatalogError` with a message that starts with
+    `source`.
+    """
+    where = f"modules.{module}"
+    for symbol in entry.get("symbols", {}):
+        if symbol not in declared:
+            raise CatalogError(
+                f"{source}: {where}.symbols.{symbol}: not a symbol of this module"
+            )
+    for prefix in entry.get("prefixes", {}):
+        if not any(symbol.startswith(prefix) for symbol in declared):
+            raise CatalogError(
+                f"{source}: {where}.prefixes.{prefix}: matches no symbol of this module"
+            )
+    rules: list[tuple[str, Mapping[str, Any]]] = []
+    if "default" in entry:
+        rules.append((f"{where}.default", entry["default"]))
+    for kind in ("prefixes", "symbols"):
+        for name, data in entry.get(kind, {}).items():
+            rules.append((f"{where}.{kind}.{name}", data))
+    for path, data in rules:
+        _check_facts(data, registry, f"{source}: {path}")
+
+
+def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> None:
+    asset_type = Classification.from_data(data).asset_type
+    for fact, asset_types in FACT_ASSET_TYPES.items():
+        if fact in data and asset_type not in asset_types:
+            raise CatalogError(f"{where}: '{fact}' needs asset_type '{asset_types[0]}'")
+    algorithms = _values(data.get("algorithm"))
+    for id in algorithms:
+        if id not in registry:
+            raise CatalogError(f"{where}.algorithm: unknown algorithm '{id}'")
+    for primitive in _values(data.get("primitive")):
+        for id in algorithms:
+            if primitive not in registry.algorithm(id).primitives:
+                raise CatalogError(
+                    f"{where}.primitive: '{primitive}' is not a primitive of '{id}'"
+                )
+    curve = data.get("curve")
+    if isinstance(curve, str) and not registry.has_curve(curve):
+        raise CatalogError(f"{where}.curve: unknown curve '{curve}'")
+    group = data.get("group")
+    if isinstance(group, str) and not registry.has_group(group):
+        raise CatalogError(f"{where}.group: unknown group '{group}'")
+    hash = data.get("hash")
+    if isinstance(hash, str) and not (
+        hash in registry and registry.algorithm(hash).primitives & {"hash", "xof"}
+    ):
+        raise CatalogError(f"{where}.hash: '{hash}' is not a hash function")
+    protocol, version = data.get("protocol"), data.get("version")
+    if isinstance(protocol, str) and isinstance(version, str):
+        versions = vocabulary.PROTOCOL_VERSIONS.get(protocol, (version,))
+        if version not in versions:
+            raise CatalogError(
+                f"{where}.version: '{version}' is not a version of '{protocol}'"
+            )
+
+
+def _values(value: object) -> list[str]:
+    """The known values of a fact that may be a list or an unknown, sorted."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return sorted(value)
+    return []
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,15 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.classification import Classification, Columns, Unknown, columns
+from cryptogrep.classification import (
+    CatalogError,
+    Classification,
+    Columns,
+    Rules,
+    Unknown,
+    check_rules,
+    columns,
+)
 from cryptogrep.registry import default_registry
 
 
@@ -251,3 +259,155 @@ def test_to_dict_round_trips_the_facts() -> None:
         if k not in derived
     }
     assert Classification.from_data(facts) == Classification.from_data(data)
+
+
+D = {"algorithm": "AES"}
+P = {"algorithm": "AES", "mode": "ctr"}
+Q = {"algorithm": "AES", "mode": "cbc"}
+S = {"algorithm": "AES", "mode": "cbc", "operation": "encrypt"}
+RULES = {
+    "default": D,
+    "prefixes": {"New": P, "NewCBC": Q},
+    "symbols": {"NewCBCEncrypter": S},
+}
+
+
+def test_resolution_order() -> None:
+    rules = Rules.from_data(RULES, "'f.json'")
+    assert rules.resolve("NewCBCEncrypter") == Classification.from_data(S)
+    assert rules.resolve("NewCBCDecrypter") == Classification.from_data(Q)
+    assert rules.resolve("NewCTR") == Classification.from_data(P)
+    assert rules.resolve("Other") == Classification.from_data(D)
+    without_default = Rules.from_data({"prefixes": {"New": P}}, "'f.json'")
+    assert without_default.resolve("Other") is None
+
+
+def test_rule_of() -> None:
+    rules = Rules.from_data(RULES, "'f.json'")
+    assert rules.rule_of("NewCBCEncrypter") == ("symbol", "NewCBCEncrypter")
+    assert rules.rule_of("NewCBCDecrypter") == ("prefix", "NewCBC")
+    assert rules.rule_of("NewCTR") == ("prefix", "New")
+    assert rules.rule_of("Other") == ("default", "")
+    without_default = Rules.from_data({"prefixes": {"New": P}}, "'f.json'")
+    assert without_default.rule_of("Other") is None
+
+
+DECLARED = frozenset({"NewCipher", "NewGCM"})
+
+
+def check(entry: dict[str, Any]) -> str:
+    with pytest.raises(CatalogError) as error:
+        check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
+    return str(error.value)
+
+
+def test_check_accepts_valid_rules() -> None:
+    entry = {
+        "default": {"algorithm": "AES", "primitive": "block-cipher"},
+        "prefixes": {"New": {"asset_type": "protocol", "protocol": "tls"}},
+        "symbols": {
+            "NewGCM": {"algorithm": "HMAC", "hash": "SHA-256"},
+            "NewCipher": {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "curve": "P-256",
+                "material_format": "pkcs8",
+            },
+        },
+    }
+    check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
+
+
+def test_check_undeclared_symbol() -> None:
+    assert check({"symbols": {"Other": {}}}) == (
+        "'f.json': modules.m.symbols.Other: not a symbol of this module"
+    )
+
+
+def test_check_prefix_matching_nothing() -> None:
+    assert check({"prefixes": {"Old": {}}}) == (
+        "'f.json': modules.m.prefixes.Old: matches no symbol of this module"
+    )
+
+
+def test_check_unknown_algorithm() -> None:
+    assert check({"default": {"algorithm": ["AES", "XYZ"]}}) == (
+        "'f.json': modules.m.default.algorithm: unknown algorithm 'XYZ'"
+    )
+
+
+def test_check_unknown_curve() -> None:
+    entry = {"symbols": {"NewGCM": {"algorithm": "ECDSA", "curve": "P-999"}}}
+    assert check(entry) == (
+        "'f.json': modules.m.symbols.NewGCM.curve: unknown curve 'P-999'"
+    )
+
+
+def test_check_unknown_group() -> None:
+    entry = {"prefixes": {"New": {"algorithm": "FFDH", "group": "ffdhe1"}}}
+    assert check(entry) == (
+        "'f.json': modules.m.prefixes.New.group: unknown group 'ffdhe1'"
+    )
+
+
+@pytest.mark.parametrize("hash", ["AES", "XYZ"])
+def test_check_hash_not_a_hash(hash: str) -> None:
+    assert check({"default": {"algorithm": "HMAC", "hash": hash}}) == (
+        f"'f.json': modules.m.default.hash: '{hash}' is not a hash function"
+    )
+
+
+def test_check_shake_is_a_hash() -> None:
+    entry = {"default": {"algorithm": "HMAC", "hash": "SHAKE128"}}
+    check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
+
+
+def test_check_primitive_of_algorithm() -> None:
+    entry = {"default": {"algorithm": ["AES", "SHA-256"], "primitive": "hash"}}
+    assert check(entry) == (
+        "'f.json': modules.m.default.primitive: 'hash' is not a primitive of 'AES'"
+    )
+
+
+def test_check_protocol_version() -> None:
+    entry = {"default": {"asset_type": "protocol", "protocol": "ssh", "version": "3"}}
+    assert check(entry) == (
+        "'f.json': modules.m.default.version: '3' is not a version of 'ssh'"
+    )
+
+
+@pytest.mark.parametrize("protocol", ["jose", unknown("set-elsewhere")])
+def test_check_version_without_known_versions(protocol: object) -> None:
+    entry = {
+        "default": {"asset_type": "protocol", "protocol": protocol, "version": "x"}
+    }
+    check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
+
+
+@pytest.mark.parametrize(
+    ("facts", "fact", "asset_type"),
+    [
+        ({"asset_type": "certificate", "algorithm": "RSA"}, "algorithm", "algorithm"),
+        ({"asset_type": "protocol", "key_bits": 128}, "key_bits", "algorithm"),
+        ({"asset_type": "algorithm", "protocol": "tls"}, "protocol", "protocol"),
+        ({"version": "1.2"}, "version", "protocol"),
+        (
+            {"asset_type": "algorithm", "related_material": "private-key"},
+            "related_material",
+            "related-crypto-material",
+        ),
+        ({"asset_type": "protocol", "curve": "P-256"}, "curve", "algorithm"),
+        ({"group": "ffdhe2048"}, "group", "algorithm"),
+        (
+            {"asset_type": "utility", "material_format": "pem"},
+            "material_format",
+            "related-crypto-material",
+        ),
+    ],
+)
+def test_check_fact_needs_asset_type(
+    facts: dict[str, Any], fact: str, asset_type: str
+) -> None:
+    assert check({"default": facts}) == (
+        f"'f.json': modules.m.default: '{fact}' needs asset_type '{asset_type}'"
+    )

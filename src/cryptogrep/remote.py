@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 import subprocess
 import tempfile
 from collections.abc import Generator
@@ -210,7 +211,10 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     the repository is in `directory/git`. Symlinks are checked out as plain
     files that contain the link's target. git never prompts: a repository
     that needs credentials, or an ssh host whose key is unknown, fails
-    unless a credential helper or ssh agent answers. Git LFS files stay
+    unless a credential helper or ssh agent answers. The user's ssh command
+    (`GIT_SSH_COMMAND`, `core.sshCommand` or `GIT_SSH`) is kept; only
+    OpenSSH is told not to prompt, so another client, such as plink, may
+    still prompt. Git LFS files stay
     pointer files and submodules are not fetched. Raises `GitNotFoundError` if git
     is not installed and `CloneError` if git fails.
     """
@@ -222,7 +226,6 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     root.mkdir(parents=True)
     # git must fail rather than wait for input: no credential or host key
     # prompts (keys from an ssh agent still work), and no Git LFS downloads.
-    ssh = os.environ.get("GIT_SSH_COMMAND") or "ssh"
     environment = {
         **os.environ,
         "GIT_TERMINAL_PROMPT": "0",
@@ -231,7 +234,6 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
         "GIT_ASKPASS": "",
         # Git Credential Manager would otherwise open a window or browser.
         "GCM_INTERACTIVE": "never",
-        "GIT_SSH_COMMAND": f"{ssh} -o BatchMode=yes",
         "GIT_LFS_SKIP_SMUDGE": "1",
     }
 
@@ -256,7 +258,19 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
             raise CloneError(url, result.stderr.strip())
         return result.stdout.strip()
 
+    def check_config(name: str) -> str:
+        # The new repository has no configuration of its own, so this is the
+        # user's and the system's.
+        result = run("config", "--get", name)
+        return result.stdout.strip() if result.returncode == 0 else ""
+
     check(run("init", "--quiet", "--bare", str(git_dir)))
+    ssh = environment.get("GIT_SSH_COMMAND") or check_config("core.sshCommand")
+    if not ssh and environment.get("GIT_SSH"):
+        ssh = shlex.quote(environment["GIT_SSH"])
+    ssh = ssh or "ssh"
+    if _is_openssh(ssh):
+        environment["GIT_SSH_COMMAND"] = f"{ssh} -o BatchMode=yes"
     # `--` keeps git from reading the URL or ref as an option.
     fetched = run("fetch", "--quiet", "--depth", "1", "--", url, ref or "HEAD")
     if fetched.returncode == 0:
@@ -295,6 +309,18 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
         )
     )
     return Checkout(root, commit)
+
+
+def _is_openssh(command: str) -> bool:
+    """
+    Returns whether the ssh `command` runs OpenSSH, judging, like git, by
+    the name of its program.
+    """
+    try:
+        program = shlex.split(command)[0]
+    except (ValueError, IndexError):
+        return False
+    return os.path.basename(program) in ("ssh", "ssh.exe")
 
 
 @contextmanager

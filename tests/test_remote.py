@@ -1,3 +1,4 @@
+import os
 import subprocess
 import threading
 import time
@@ -429,17 +430,89 @@ def test_clone_does_not_prompt_for_credentials(
     assert not asked.exists()
 
 
-def test_clone_runs_ssh_in_batch_mode(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    arguments = tmp_path / "ssh-arguments"
-    ssh = tmp_path / "ssh"
+@pytest.fixture
+def no_ssh_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """
+    Clears the user's ssh settings and returns the global git configuration
+    file, which does not exist yet. `ssh` on the PATH records its arguments
+    in `tmp_path / "bin" / "ssh-arguments"` instead of connecting.
+    """
+    monkeypatch.delenv("GIT_SSH_COMMAND", raising=False)
+    monkeypatch.delenv("GIT_SSH", raising=False)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    config = tmp_path / "gitconfig"
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    ssh, _ = recording_ssh(tmp_path / "bin", "ssh")
+    monkeypatch.setenv("PATH", f"{ssh.parent}{os.pathsep}{os.environ['PATH']}")
+    return config
+
+
+def recording_ssh(directory: Path, name: str) -> tuple[Path, Path]:
+    """
+    Creates an ssh client called `name` in `directory` that records its
+    arguments and fails. Returns the client and the file of arguments.
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    arguments = directory / f"{name}-arguments"
+    ssh = directory / name
     ssh.write_text(f'#!/bin/sh\necho "$@" > "{arguments}"\nexit 1\n')
     ssh.chmod(0o755)
-    monkeypatch.setenv("GIT_SSH_COMMAND", str(ssh))
+    return ssh, arguments
+
+
+def clone_over_ssh(tmp_path: Path) -> None:
     with pytest.raises(CloneError):
         clone("ssh://git@example.org/o/r", None, tmp_path / "work")
-    assert "-o BatchMode=yes" in arguments.read_text()
+
+
+def test_clone_runs_ssh_in_batch_mode(tmp_path: Path, no_ssh_settings: Path) -> None:
+    clone_over_ssh(tmp_path)
+    arguments = tmp_path / "bin" / "ssh-arguments"
+    assert arguments.read_text().startswith("-o BatchMode=yes ")
+
+
+def test_clone_keeps_git_ssh_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_ssh_settings: Path
+) -> None:
+    ssh, arguments = recording_ssh(tmp_path, "ssh")
+    other, other_arguments = recording_ssh(tmp_path / "other", "ssh")
+    no_ssh_settings.write_text(f"[core]\n\tsshCommand = {other}\n")
+    monkeypatch.setenv("GIT_SSH", str(other))
+    monkeypatch.setenv("GIT_SSH_COMMAND", f"{ssh} -i key")
+    clone_over_ssh(tmp_path)
+    assert arguments.read_text().startswith("-i key -o BatchMode=yes ")
+    assert not other_arguments.exists()
+
+
+def test_clone_keeps_core_ssh_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_ssh_settings: Path
+) -> None:
+    ssh, arguments = recording_ssh(tmp_path, "ssh")
+    other, other_arguments = recording_ssh(tmp_path / "other", "ssh")
+    no_ssh_settings.write_text(f"[core]\n\tsshCommand = {ssh} -i key\n")
+    monkeypatch.setenv("GIT_SSH", str(other))
+    clone_over_ssh(tmp_path)
+    assert arguments.read_text().startswith("-i key -o BatchMode=yes ")
+    assert not other_arguments.exists()
+
+
+def test_clone_keeps_git_ssh(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_ssh_settings: Path
+) -> None:
+    # GIT_SSH is a program, not a command, so its path may contain spaces.
+    ssh, arguments = recording_ssh(tmp_path / "a dir", "ssh")
+    monkeypatch.setenv("GIT_SSH", str(ssh))
+    clone_over_ssh(tmp_path)
+    assert arguments.read_text().startswith("-o BatchMode=yes ")
+
+
+def test_clone_passes_no_openssh_options_to_other_clients(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_ssh_settings: Path
+) -> None:
+    plink, arguments = recording_ssh(tmp_path, "plink")
+    monkeypatch.setenv("GIT_SSH_COMMAND", str(plink))
+    clone_over_ssh(tmp_path)
+    assert "BatchMode" not in arguments.read_text()
 
 
 def test_clone_skips_git_lfs_downloads(

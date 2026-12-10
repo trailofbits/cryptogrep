@@ -29,6 +29,11 @@ You classify the symbols of the library below for cryptogrep. Write
   `{"asset_type": "related-crypto-material", "related_material":
   "domain-parameters", "curve": "<curve ID>"}` (or `"group"`); give the
   curve as `selected-by-argument` when an argument chooses it.
+- Keys and other related material that always belong to one algorithm, or
+  to one of a few, name it: `x509.ParsePKCS1PrivateKey` is
+  `{"asset_type": "related-crypto-material", "related_material":
+  "private-key", "algorithm": "RSA", "material_format": "pkcs1"}`. Add
+  `key_bits`, `curve` or `group` when the API fixes them.
 - Use the operations `serialize` (PEM/DER writers), `validate` (certificate
   path or key checks), `wrap-key`/`unwrap-key`, `compare` and `zeroize`
   where they fit, and `material_format` for key and certificate encodings.

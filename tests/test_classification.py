@@ -175,6 +175,50 @@ def found(data: dict[str, Any]) -> Classification:
             },
             ("domain parameters (P-256)", "", "128"),
         ),
+        # Related material that names its algorithm.
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "algorithm": "RSA",
+            },
+            ("private key (RSA)", "", "unknown"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "algorithm": "RSA",
+                "key_bits": 2048,
+            },
+            ("private key (RSA-2048)", "", "112"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "public-key",
+                "algorithm": "ECDSA",
+                "curve": "P-256",
+            },
+            ("public key (ECDSA-P-256)", "", "128"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "key",
+                "algorithm": ["AES", "DES", "3DES"],
+            },
+            ("key (3DES or AES or DES)", "", "unknown"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "algorithm": unknown("set-elsewhere"),
+                "curve": "P-256",
+            },
+            ("private key (P-256)", "", "unknown"),
+        ),
         (
             {
                 "asset_type": "related-crypto-material",
@@ -248,6 +292,22 @@ def test_to_dict() -> None:
         "basis": ["elliptic-curve", "integer-factorization"],
         "quantum_safe": False,
     }
+    key = {
+        "asset_type": "related-crypto-material",
+        "related_material": "private-key",
+        "algorithm": "RSA",
+        "material_format": "pkcs1",
+    }
+    assert found(key).to_dict(registry) == {
+        "asset_type": "related-crypto-material",
+        "algorithm": "RSA",
+        "family": "RSA",
+        "security_bits": {"unknown": "runtime-value"},
+        "basis": "integer-factorization",
+        "quantum_safe": False,
+        "related_material": "private-key",
+        "material_format": "pkcs1",
+    }
     assert found({}).to_dict(registry) == {}
 
 
@@ -317,6 +377,8 @@ def test_check_accepts_valid_rules() -> None:
             "NewCipher": {
                 "asset_type": "related-crypto-material",
                 "related_material": "private-key",
+                "algorithm": "ECDSA",
+                "key_bits": 256,
                 "curve": "P-256",
                 "material_format": "pkcs8",
             },
@@ -419,6 +481,7 @@ def test_check_version_without_known_versions(protocol: object) -> None:
     ("facts", "fact", "asset_type"),
     [
         ({"asset_type": "certificate", "algorithm": "RSA"}, "algorithm", "algorithm"),
+        ({"asset_type": "utility", "key_bits": 128}, "key_bits", "algorithm"),
         ({"asset_type": "protocol", "key_bits": 128}, "key_bits", "algorithm"),
         ({"asset_type": "algorithm", "protocol": "tls"}, "protocol", "protocol"),
         ({"version": "1.2"}, "version", "protocol"),

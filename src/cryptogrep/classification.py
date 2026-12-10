@@ -144,10 +144,11 @@ class Classification:
         """
         The classical security strength: from the algorithm and its key
         length, curve or group; for keys, domain parameters and other related
-        material, from their curve or group. Unknown when a parameter it needs
-        is unknown or not given (a catalog that does not state a key length
-        means it is chosen at run time). None when nothing here has a strength
-        (hashes, MACs, keys without a curve or group).
+        material, the same when they name their algorithm, else from their
+        curve or group. Unknown when a parameter it needs is unknown or not
+        given (a catalog that does not state a key length means it is chosen
+        at run time). None when nothing here has a strength (hashes, MACs,
+        keys without an algorithm, curve or group).
         """
         if isinstance(self.algorithm, Unknown):
             if isinstance(self.primitive, str) and not _keyed(registry, self.primitive):
@@ -273,6 +274,8 @@ def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
 # The asset types a fact belongs to; the first is named in errors.
 FACT_ASSET_TYPES = {
     **{fact: ("algorithm",) for fact in ALGORITHM_FACTS},
+    "algorithm": ("algorithm", "related-crypto-material"),
+    "key_bits": ("algorithm", "related-crypto-material"),
     "curve": ("algorithm", "related-crypto-material"),
     "group": ("algorithm", "related-crypto-material"),
     "material_format": ("related-crypto-material", "algorithm"),
@@ -392,12 +395,8 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
     """The most specific thing known about what the finding uses."""
     match c.asset_type:
         case "algorithm":
-            if isinstance(c.algorithm, str):
-                return algorithm_name(c, c.algorithm, registry)
-            if isinstance(c.algorithm, frozenset):
-                return " or ".join(
-                    algorithm_name(c, id, registry) for id in sorted(c.algorithm)
-                )
+            if isinstance(c.algorithm, str | frozenset):
+                return _algorithm_names(c, c.algorithm, registry)
             return c.primitive if isinstance(c.primitive, str) else UNKNOWN
         case "protocol":
             if not isinstance(c.protocol, str):
@@ -410,12 +409,23 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
             if not isinstance(c.related_material, str):
                 return "crypto material"
             name = c.related_material.replace("-", " ")
+            if isinstance(c.algorithm, str | frozenset):
+                return f"{name} ({_algorithm_names(c, c.algorithm, registry)})"
             parameter = c.curve if isinstance(c.curve, str) else c.group
             if isinstance(parameter, str):
                 return f"{name} ({parameter})"
             return name
         case asset_type:
             return NOT_ALGORITHMS[str(asset_type)]
+
+
+def _algorithm_names(
+    c: Classification, algorithm: str | frozenset[str], registry: Registry
+) -> str:
+    """The name of the algorithm, or of each of a set joined with `or`."""
+    if isinstance(algorithm, str):
+        return algorithm_name(c, algorithm, registry)
+    return " or ".join(algorithm_name(c, id, registry) for id in sorted(algorithm))
 
 
 def algorithm_name(c: Classification, id: str, registry: Registry) -> str:

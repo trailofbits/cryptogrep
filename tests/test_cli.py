@@ -658,6 +658,19 @@ def test_scan_logs_fetching_everything_for_an_abbreviated_commit(
     assert f"scanning 'https://github.com/o/r' at {sha}\n" in result.stderr
 
 
+def test_scan_logs_remote_files_relative_to_the_repository(
+    github: Path, tmp_path: Path
+) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", str(local), "https://github.com/o/r"]
+    )
+    assert result.exit_code == 0, result.output
+    assert " - parsing 'pkg/main.go'\n" in result.stderr
+    assert f" - parsing '{local}'\n" in result.stderr
+
+
 def test_scan_mixes_local_and_remote_paths(github: Path, tmp_path: Path) -> None:
     local = tmp_path / "local.go"
     local.write_text(MD5_SOURCE)

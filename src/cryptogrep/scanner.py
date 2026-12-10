@@ -244,7 +244,10 @@ class Scanner:
                 relative = file.path.relative_to(root)
                 logger.info(f"using cached results for '{relative}'")
                 return sites
-        logger.info(f"parsing '{file.path}'")
+        # A checkout's temporary path means nothing to the user; its files
+        # are shown relative to the repository, the root.
+        local = isinstance(file.origin, LocalOrigin)
+        logger.info(f"parsing '{file.path if local else file.path.relative_to(root)}'")
         result = plugin.scan_file(file)
         if result.dependencies.get(file.path) is None:
             # A cache entry without it would stay valid whatever the file holds.

@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-from collections.abc import Generator
+import time
+from collections.abc import Callable, Generator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from types import TracebackType
@@ -35,6 +36,11 @@ def file_digest(path: Path) -> str | None:
 # How long, in seconds, a write waits for another process's write to finish.
 # Writes are committed one at a time, so they are short.
 BUSY_TIMEOUT = 30.0
+# The errors that mean a file is not an SQLite database.
+NOT_A_CACHE = (sqlite3.SQLITE_NOTADB, sqlite3.SQLITE_CORRUPT)
+# How long, in seconds, to sleep before retrying a statement that SQLite
+# refused without waiting.
+RETRY_INTERVAL = 0.01
 
 
 def _dumps(data: object) -> str:
@@ -60,29 +66,47 @@ class Cache:
     the cache is closed.
 
     Several processes can use one cache at once: each write is committed
-    immediately. A file that cannot be opened as a cache, e.g. one that is
-    not a cache or a cache in another format, raises `CacheError`. Once the
-    cache is open, it is only an optimisation: if it fails, e.g. because
-    another process keeps it locked, a warning is logged and the cache is
-    no longer used, so `get` misses and `put` does nothing.
+    immediately. A file that is not a cache, e.g. one that is not an SQLite
+    database or a cache in another format, raises `CacheError`. Otherwise
+    the cache is only an optimisation: if it fails, when it is opened or
+    later, e.g. because another process keeps it locked, a warning is logged
+    and the cache is no longer used, so `get` misses and `put` does nothing.
     """
 
     def __init__(self, path: Path) -> None:
         self.path = path
         self._db: sqlite3.Connection | None = None
-        try:
+        with self._errors():
             # Without an implicit transaction, each statement is committed
             # as soon as it runs.
-            self._db = sqlite3.connect(path, timeout=BUSY_TIMEOUT, isolation_level=None)
+            db = sqlite3.connect(path, timeout=BUSY_TIMEOUT, isolation_level=None)
+            try:
+                _retry_busy(lambda: self._prepare(db))
+            except BaseException:
+                db.close()
+                raise
+            self._db = db
+
+    def _prepare(self, db: sqlite3.Connection) -> None:
+        """
+        Sets up the database, raising `CacheError` if it is not a cache.
+        Other errors, e.g. a busy database, are raised as they are.
+        """
+        try:
             # Write-ahead logging lets other processes read while one writes.
-            self._db.execute("PRAGMA journal_mode=WAL")
-            self._db.execute("PRAGMA synchronous=NORMAL")
-            self._db.execute(SCHEMA)
-            self._db.execute(f"SELECT {COLUMNS} FROM scans LIMIT 0")
-        except sqlite3.Error as e:
-            if self._db is not None:
-                self._db.close()
-            raise CacheError(path, e) from e
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("PRAGMA synchronous=NORMAL")
+            db.execute(SCHEMA)
+        except sqlite3.DatabaseError as e:
+            if e.sqlite_errorcode in NOT_A_CACHE:
+                raise CacheError(self.path, e) from e
+            raise
+        try:
+            db.execute(f"SELECT {COLUMNS} FROM scans LIMIT 0")
+        except sqlite3.OperationalError as e:
+            if _is_busy(e):
+                raise
+            raise CacheError(self.path, e) from e
 
     def __enter__(self) -> Cache:
         return self
@@ -176,3 +200,24 @@ class Cache:
                         _dumps(sites),
                     ),
                 )
+
+
+def _is_busy(error: sqlite3.Error) -> bool:
+    return error.sqlite_errorcode & 0xFF == sqlite3.SQLITE_BUSY
+
+
+def _retry_busy(operation: Callable[[], None]) -> None:
+    """
+    Runs `operation`, retrying it while the database is busy, for up to
+    `BUSY_TIMEOUT` seconds. SQLite does not always wait for other
+    connections, e.g. when it switches a new database to write-ahead logging.
+    """
+    deadline = time.monotonic() + BUSY_TIMEOUT
+    while True:
+        try:
+            operation()
+            return
+        except sqlite3.OperationalError as e:
+            if not _is_busy(e) or time.monotonic() >= deadline:
+                raise
+        time.sleep(RETRY_INTERVAL)

@@ -1,8 +1,14 @@
+from __future__ import annotations
+
 import hashlib
 import io
+import multiprocessing
 import re
 import sqlite3
+import threading
 from dataclasses import dataclass
+from multiprocessing.queues import Queue
+from multiprocessing.synchronize import Barrier
 from pathlib import Path
 
 import pytest
@@ -155,6 +161,86 @@ def test_a_cache_that_fails_once_open_is_dropped_with_one_warning(
     )
     assert log_sink.getvalue().count(warning) == 1
     assert "WARNING" in log_sink.getvalue()
+
+
+def open_new_caches(
+    barrier: Barrier,
+    results: Queue[str | None],
+    paths: list[Path],
+    source: Path,
+) -> None:
+    """Opens each of `paths`, a new cache, at the same moment as the others."""
+    file = SourceFile(source, LocalOrigin())
+    sink = io.StringIO()
+    cache_module.logger.add(sink, level="WARNING")
+    for path in paths:
+        barrier.wait()
+        try:
+            with Cache(path) as cache:
+                cache.put(file, "v1", scanned(file))
+                hit = cache.get(file, "v1") is not None
+        except CacheError as e:
+            results.put(f"'{path}': {e}")
+            continue
+        results.put(None if hit and not sink.getvalue() else sink.getvalue())
+
+
+def test_processes_can_open_a_new_cache_at_once(tmp_path: Path) -> None:
+    source = write(tmp_path / "a.go", "package a").path
+    paths = [tmp_path / f"cache-{index}.db" for index in range(10)]
+    context = multiprocessing.get_context("spawn")
+    barrier = context.Barrier(6)
+    results: Queue[str | None] = context.Queue()
+    processes = [
+        context.Process(target=open_new_caches, args=(barrier, results, paths, source))
+        for _ in range(6)
+    ]
+    for process in processes:
+        process.start()
+    failures = [results.get(timeout=60) for _ in range(len(paths) * len(processes))]
+    for process in processes:
+        process.join()
+    assert [failure for failure in failures if failure] == []
+
+
+def test_opening_a_new_cache_waits_for_a_writer(tmp_path: Path) -> None:
+    path = tmp_path / "cache.db"
+    # SQLite does not wait for a writer when it switches a new database to
+    # write-ahead logging.
+    holder = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+    holder.execute("BEGIN IMMEDIATE")
+    release = threading.Timer(0.3, holder.rollback)
+    release.start()
+    try:
+        with Cache(path) as cache:
+            assert cache._db is not None
+            [(mode,)] = cache._db.execute("PRAGMA journal_mode").fetchall()
+            assert mode == "wal"
+    finally:
+        release.join()
+        holder.close()
+
+
+def test_a_new_cache_that_stays_busy_is_not_used(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    path = tmp_path / "cache.db"
+    source = write(tmp_path / "a.go", "package a")
+    holder = sqlite3.connect(path, isolation_level=None)
+    holder.execute("BEGIN IMMEDIATE")
+    try:
+        with Cache(path) as cache:
+            cache.put(source, "v1", scanned(source))
+            assert cache.get(source, "v1") is None
+    finally:
+        holder.rollback()
+        holder.close()
+    warning = (
+        f"cannot use the cache '{path}': database is locked; continuing without it"
+    )
+    assert log_sink.getvalue().count("cannot use the cache") == 1
+    assert warning in log_sink.getvalue()
 
 
 def test_rows_for_paths_that_no_longer_exist_are_dropped_on_close(

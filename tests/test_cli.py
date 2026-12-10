@@ -14,6 +14,20 @@ def uri_path(uri: str) -> str:
     return uri.split("#", 1)[0]
 
 
+@pytest.mark.parametrize("command", [[], ["scan"]])
+def test_help_is_colored(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"], color=True)
+    assert result.exit_code == 0, result.output
+    assert "\x1b[33mUsage\x1b[0m:" in result.output
+    assert "\x1b[33mOptions\x1b[0m:" in result.output
+    assert "\x1b[34m--help\x1b[0m" in result.output
+
+
+def test_help_without_a_terminal_is_plain() -> None:
+    result = CliRunner().invoke(main, ["--help"])
+    assert "\x1b[" not in result.output
+
+
 def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output

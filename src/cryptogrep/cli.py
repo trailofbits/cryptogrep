@@ -5,13 +5,16 @@ import logging
 from pathlib import Path
 
 import click
+from click_help_colors import HelpColorsGroup
 
 from .catalog import CatalogError
 from .languages import available_languages
 from .scanner import UnknownFileTypeError, create_scanner
 
 
-@click.group()
+@click.group(
+    cls=HelpColorsGroup, help_headers_color="yellow", help_options_color="blue"
+)
 @click.option("-v", "--verbose", count=True, help="Log more (repeat for debug output).")
 def main(verbose: int) -> None:
     """Inventory cryptographic API use in source code."""
@@ -37,6 +40,7 @@ def main(verbose: int) -> None:
     "--catalog",
     "catalog_dirs",
     type=click.Path(exists=True, file_okay=False, path_type=Path),
+    metavar="PATH",
     multiple=True,
     help="Extra catalog directory, laid out as <dir>/<language>/*.toml.",
 )

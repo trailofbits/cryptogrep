@@ -65,6 +65,8 @@ class Catalog:
     def add_file(self, path: Path) -> None:
         try:
             data = tomllib.loads(path.read_bytes().decode("utf-8"))
+        except OSError as e:
+            raise CatalogError(f"{path}: {e.strerror}") from e
         except UnicodeDecodeError as e:
             raise CatalogError(f"{path}: not valid UTF-8: {e}") from e
         except tomllib.TOMLDecodeError as e:

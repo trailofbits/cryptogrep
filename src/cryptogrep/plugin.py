@@ -25,8 +25,8 @@ class LanguagePlugin(ABC):
     Base class for language plugins. A plugin is a package under
     `cryptogrep/languages/` that contains:
 
-      - `language.toml` with `name`, `grammar` (a tree-sitter-language-pack
-        name) and `extensions`
+      - `language.toml` with `name` (the package name), `grammar` (a
+        tree-sitter-language-pack name) and `extensions`
       - `queries.scm` with the tree-sitter queries the plugin runs
       - `__init__.py` defining `Plugin`, a subclass of this class
     """
@@ -35,6 +35,11 @@ class LanguagePlugin(ABC):
         directory = Path(inspect.getfile(type(self))).parent
         config = tomllib.loads((directory / "language.toml").read_text("utf-8"))
         query_source = (directory / "queries.scm").read_text(encoding="utf-8")
+        if config["name"] != directory.name:
+            raise ValueError(
+                f"{directory / 'language.toml'}: name {config['name']!r} does not "
+                f"match the plugin package name {directory.name!r}"
+            )
         self.name: str = config["name"]
         self.extensions: frozenset[str] = frozenset(config["extensions"])
         self.grammar = Grammar(config["grammar"])

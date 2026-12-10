@@ -1,3 +1,4 @@
+import importlib
 import shutil
 import sys
 import types
@@ -87,3 +88,37 @@ def test_plugin_class_must_be_a_language_plugin(
     monkeypatch.setitem(sys.modules, "cryptogrep.languages.go", module)
     with pytest.raises(TypeError, match="Plugin must be a LanguagePlugin subclass"):
         load_plugin("go")
+
+
+def make_plugin_package(directory: Path, name: str) -> None:
+    directory.mkdir()
+    (directory / "__init__.py").write_text(
+        "from pathlib import Path\n"
+        "from cryptogrep.model import FileScan\n"
+        "from cryptogrep.plugin import LanguagePlugin\n"
+        "class Plugin(LanguagePlugin):\n"
+        "    def scan_file(self, path: Path) -> FileScan:\n"
+        "        return FileScan([])\n"
+    )
+    (directory / "language.toml").write_text(
+        f'name = "{name}"\ngrammar = "go"\nextensions = ["go"]\n'
+    )
+    (directory / "queries.scm").write_text("(identifier) @name\n")
+
+
+def test_language_name_must_match_package_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    make_plugin_package(tmp_path / "golang", "go")
+    monkeypatch.syspath_prepend(tmp_path)
+    module = importlib.import_module("golang")
+    with pytest.raises(ValueError, match="name 'go' does not match .* 'golang'"):
+        module.Plugin()
+
+
+def test_language_name_matching_package_name_is_accepted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    make_plugin_package(tmp_path / "golang2", "golang2")
+    monkeypatch.syspath_prepend(tmp_path)
+    assert importlib.import_module("golang2").Plugin().name == "golang2"

@@ -7,8 +7,7 @@ from loguru import logger
 from cryptogrep import log
 
 
-def test_log_line_format(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("LOG_LEVEL", raising=False)
+def test_log_line_format() -> None:
     sink = io.StringIO()
     log.init(sink, colorize=False)
     logger.info("parsing /src/main.go")

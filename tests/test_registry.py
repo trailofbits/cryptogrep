@@ -11,6 +11,7 @@ from cryptogrep.registry import (
     CLASSICAL_BASES,
     DATA,
     POST_QUANTUM_BASES,
+    Algorithm,
     Registry,
     default_registry,
     normalise,
@@ -67,8 +68,30 @@ def check(data: Mapping[str, Any]) -> list[str]:
         for component in algorithm.components:
             if component not in registry:
                 problems.append(f"{where}: unknown component '{component}'")
+        if algorithm.is_family:
+            problems += _mixed_quantum_safety(registry, algorithm)
         if family.key_sizes and algorithm.key_bits not in (None, *family.key_sizes):
             problems.append(f"{where}: key size not one of its family's")
+    return problems
+
+
+def _mixed_quantum_safety(registry: Registry, family: Algorithm) -> list[str]:
+    """
+    A use of a family takes its quantum safety from the family's variants
+    with its primitive, so a family whose variants differ from it in quantum
+    safety needs variants for each primitive, agreeing.
+    """
+    variants = [a for a in registry.members(family.id) if not a.is_family]
+    if all(a.quantum_safe == family.quantum_safe for a in variants):
+        return []
+    problems = []
+    for primitive in sorted(family.primitives):
+        values = {a.quantum_safe for a in variants if primitive in a.primitives}
+        if len(values) != 1:
+            problems.append(
+                f"'{family.id}': variants with '{primitive}' do not decide"
+                " quantum safety"
+            )
     return problems
 
 
@@ -253,6 +276,46 @@ def test_check_reports_quantum_safe_classical_algorithms() -> None:
         }
     )
     assert check(data) == ["'GOST': quantum-safe on a classical basis"]
+
+
+def test_check_reports_undecided_quantum_safety() -> None:
+    data = registry_data(
+        GOST={
+            "primitives": ["hash", "signature"],
+            "basis": ["elliptic-curve", "symmetric"],
+            "quantum_safe": False,
+            "variants": {
+                "GOSTR3411-2012": {
+                    "primitive": "hash",
+                    "basis": "symmetric",
+                    "quantum_safe": True,
+                }
+            },
+        }
+    )
+    assert check(data) == [
+        "'GOST': variants with 'signature' do not decide quantum safety"
+    ]
+
+
+def test_gost_variants() -> None:
+    registry = default_registry()
+    expected = {
+        "GOSTR3411-94": ({"hash"}, True, None),
+        "HMAC-GOSTR3411-94": ({"mac"}, True, "GOSTR3411-94"),
+        "GOST28147-MAC": ({"mac"}, True, None),
+        "VKO-GOSTR3410-2012": ({"key-agreement"}, False, None),
+    }
+    for id, (primitives, quantum_safe, hash) in expected.items():
+        algorithm = registry.algorithm(id)
+        assert algorithm.family == "GOST", id
+        assert algorithm.primitives == primitives, id
+        assert algorithm.quantum_safe is quantum_safe, id
+        assert algorithm.hash == hash, id
+    assert "key-agreement" in registry.algorithm("GOST").primitives
+    assert registry.algorithm("VKO-GOSTR3410-2012").basis == {"elliptic-curve"}
+    assert registry.security_bits("VKO-GOSTR3410-2012", curve="TC26-512-C") == 192
+    assert registry.names()["gosthash94"] == "GOSTR3411-94"
 
 
 @pytest.mark.parametrize(
@@ -460,7 +523,7 @@ QUANTUM_VULNERABLE = {
     "HPKE", "J-PAKE", "MQV", "NaCl-box", "OPAQUE", "RSA", "RSA-KEM",
     "RSA-X931", "RSAES-OAEP", "RSAES-PKCS1", "RSASSA-PKCS1", "RSASSA-PSS",
     "SM2", "SM9", "SPAKE2", "SPAKE2PLUS", "SRP", "Schnorr", "Schnorr-BIP340",
-    "X25519", "X3DH", "X448",
+    "VKO-GOSTR3410-2012", "X25519", "X3DH", "X448",
 }  # fmt: skip
 
 CURVE_BASED = {
@@ -470,7 +533,8 @@ CURVE_BASED = {
     "Ed448", "EdDSA", "GOST", "GOSTR3410-2001", "GOSTR3410-2012", "HPKE",
     "J-PAKE", "MQV", "NaCl-box", "OPAQUE", "SM2", "SM9", "SPAKE2",
     "SPAKE2PLUS", "Schnorr", "Schnorr-BIP340", "SecP256r1MLKEM768",
-    "SecP384r1MLKEM1024", "X-Wing", "X25519", "X25519MLKEM768", "X3DH", "X448",
+    "SecP384r1MLKEM1024", "VKO-GOSTR3410-2012", "X-Wing", "X25519",
+    "X25519MLKEM768", "X3DH", "X448",
 }  # fmt: skip
 
 CURVE_STRENGTHS = {

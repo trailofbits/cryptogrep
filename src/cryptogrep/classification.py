@@ -140,8 +140,25 @@ class Classification:
 
     def quantum_safe(self, registry: Registry) -> Derived[bool]:
         return _over_algorithms(
-            self.algorithm, lambda a: registry.algorithm(a).quantum_safe
+            self.algorithm, lambda a: self._quantum_safe_of(registry, a)
         )
+
+    def _quantum_safe_of(self, registry: Registry, id: str) -> bool:
+        """
+        A family used with one primitive is as quantum-safe as its variants
+        with that primitive, when they agree: hashing with the GOST family is
+        quantum-safe, although its signatures are not.
+        """
+        algorithm = registry.algorithm(id)
+        if algorithm.is_family and isinstance(self.primitive, str):
+            values = {
+                a.quantum_safe
+                for a in registry.members(id)
+                if not a.is_family and self.primitive in a.primitives
+            }
+            if len(values) == 1:
+                return values.pop()
+        return algorithm.quantum_safe
 
     def security_bits(self, registry: Registry) -> Derived[int]:
         """

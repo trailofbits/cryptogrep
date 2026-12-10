@@ -333,6 +333,26 @@ def test_to_dict() -> None:
     assert found({}).to_dict(registry) == {}
 
 
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        # A family-level use takes quantum safety from the family's variants
+        # with its primitive, so symmetric GOST is not quantum-vulnerable.
+        ({"primitive": "hash", "algorithm": "GOST"}, True),
+        ({"primitive": "mac", "algorithm": "GOST"}, True),
+        ({"primitive": "block-cipher", "algorithm": "GOST"}, True),
+        ({"primitive": "signature", "algorithm": "GOST"}, False),
+        ({"primitive": "key-agreement", "algorithm": "GOST"}, False),
+        ({"algorithm": "GOST"}, False),
+        ({"primitive": "aead", "algorithm": "NaCl-box"}, False),
+        ({"primitive": "hash", "algorithm": "GOSTR3411-94"}, True),
+        ({"primitive": "aead", "algorithm": "AES"}, True),
+    ],
+)
+def test_quantum_safe(data: dict[str, Any], expected: bool) -> None:
+    assert found(data).quantum_safe(default_registry()) is expected
+
+
 def test_to_dict_round_trips_the_facts() -> None:
     registry = default_registry()
     data = {

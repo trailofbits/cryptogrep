@@ -878,6 +878,7 @@
             "primitives": [
                 "block-cipher",
                 "hash",
+                "key-agreement",
                 "mac",
                 "signature"
             ],
@@ -935,13 +936,49 @@
                     "quantum_safe": false,
                     "strength": "curve",
                     "source": "RFC 5832"
+                },
+                "GOSTR3411-94": {
+                    "primitive": "hash",
+                    "aliases": [
+                        "gosthash94",
+                        "gosthash94cp"
+                    ],
+                    "source": "RFC 5831",
+                    "basis": "symmetric",
+                    "quantum_safe": true
+                },
+                "HMAC-GOSTR3411-94": {
+                    "primitive": "mac",
+                    "hash": "GOSTR3411-94",
+                    "aliases": [
+                        "HMAC_GOSTR3411"
+                    ],
+                    "source": "RFC 4357, Section 3",
+                    "basis": "symmetric",
+                    "quantum_safe": true
+                },
+                "GOST28147-MAC": {
+                    "primitive": "mac",
+                    "aliases": [
+                        "imitovstavka"
+                    ],
+                    "source": "RFC 5830, Section 8",
+                    "basis": "symmetric",
+                    "quantum_safe": true
+                },
+                "VKO-GOSTR3410-2012": {
+                    "primitive": "key-agreement",
+                    "basis": "elliptic-curve",
+                    "quantum_safe": false,
+                    "strength": "curve",
+                    "source": "RFC 7836, Section 4.3"
                 }
             },
             "basis": [
                 "elliptic-curve",
                 "symmetric"
             ],
-            "source": "RFC 5830; RFC 6986; RFC 7091"
+            "source": "RFC 5830; RFC 5831; RFC 6986; RFC 7091; RFC 7836"
         },
         "SM2": {
             "primitives": [

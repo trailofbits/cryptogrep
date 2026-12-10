@@ -402,16 +402,31 @@ def private_url() -> Iterator[str]:
     server.server_close()
 
 
+@pytest.mark.parametrize("askpass", [None, "GIT_ASKPASS", "SSH_ASKPASS"])
 def test_clone_does_not_prompt_for_credentials(
-    private_url: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    private_url: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    askpass: str | None,
 ) -> None:
     # No credential helper from the user's configuration answers instead.
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+    monkeypatch.delenv("GIT_ASKPASS", raising=False)
+    monkeypatch.delenv("SSH_ASKPASS", raising=False)
+    # A graphical prompt, as IDE terminals and desktops configure, that
+    # records being asked.
+    asked = tmp_path / "asked"
+    if askpass is not None:
+        script = tmp_path / "askpass"
+        script.write_text(f'#!/bin/sh\necho "$1" >> "{asked}"\necho secret\n')
+        script.chmod(0o755)
+        monkeypatch.setenv(askpass, str(script))
     start = time.monotonic()
     with pytest.raises(CloneError) as error:
         clone(private_url, None, tmp_path / "work")
     assert time.monotonic() - start < 10
     assert "terminal prompts disabled" in error.value.stderr
+    assert not asked.exists()
 
 
 def test_clone_runs_ssh_in_batch_mode(

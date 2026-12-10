@@ -226,6 +226,11 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     environment = {
         **os.environ,
         "GIT_TERMINAL_PROMPT": "0",
+        # Set but empty, it also keeps git from running `core.askPass` and
+        # `SSH_ASKPASS`, e.g. an IDE's or desktop's credential dialog.
+        "GIT_ASKPASS": "",
+        # Git Credential Manager would otherwise open a window or browser.
+        "GCM_INTERACTIVE": "never",
         "GIT_SSH_COMMAND": f"{ssh} -o BatchMode=yes",
         "GIT_LFS_SKIP_SMUDGE": "1",
     }

@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
 
 
@@ -10,6 +12,19 @@ def local(path: str) -> SourceFile:
 def test_local_uri_names_lines_only() -> None:
     location = Location(local("/src/my code/main.go"), 3, 5, 4, 15)
     assert location.uri == "file:///src/my%20code/main.go#L3-L4"
+
+
+@pytest.mark.parametrize(
+    "path, uri",
+    [
+        ("/src/dir é/ü.go", "file:///src/dir%20%C3%A9/%C3%BC.go"),
+        ("/src/a#b.go", "file:///src/a%23b.go"),
+        ("/src/100%.go", "file:///src/100%25.go"),
+    ],
+)
+def test_local_uri_encodes_special_characters(path: str, uri: str) -> None:
+    location = Location(local(path), 1, 1, 2, 1)
+    assert location.uri == f"{uri}#L1-L2"
 
 
 def test_single_line_uri_repeats_the_line() -> None:
@@ -24,6 +39,18 @@ def test_fragment_names_lines() -> None:
 def test_str_is_the_uri() -> None:
     location = Location(local("/src/main.go"), 7, 2, 7, 9)
     assert str(location) == location.uri
+
+
+def test_location_with_a_local_origin_is_hashable() -> None:
+    a = Location(local("/src/main.go"), 3, 5, 4, 15)
+    b = Location(local("/src/main.go"), 3, 5, 4, 15)
+    assert a == b
+    assert hash(a) == hash(b)
+
+
+def test_source_file_rejects_a_relative_path() -> None:
+    with pytest.raises(ValueError, match="absolute"):
+        SourceFile(Path("src/main.go"), LocalOrigin())
 
 
 def test_uri_comes_from_the_origin() -> None:

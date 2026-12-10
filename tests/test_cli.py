@@ -25,12 +25,13 @@ def test_scan_prints_json_findings() -> None:
 
 def test_scan_json_has_only_uri_locations() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
     findings = json.loads(result.output)
     assert findings
     for finding in findings:
         assert set(finding) == {"uri", "text", "library", "module", "api_type"}
     assert any(
-        f["text"] == "aes.NewCipher" and f["uri"].endswith("stdlib.go#L14-L14")
+        f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14-L14"
         for f in findings
     )
 
@@ -78,7 +79,7 @@ def test_scan_defaults_to_current_directory_and_excludes(
     )
     assert result.exit_code == 0, result.output
     [finding] = json.loads(result.output)
-    assert uri_path(finding["uri"]).endswith("main.go")
+    assert uri_path(finding["uri"]) == (tmp_path / "main.go").as_uri()
 
 
 def test_scan_accepts_several_paths(tmp_path: Path) -> None:
@@ -89,11 +90,9 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         main, ["scan", str(tmp_path / "a.go"), str(tmp_path / "b.go")]
     )
     assert result.exit_code == 0, result.output
-    assert [
-        uri_path(f["uri"]).rsplit("/", 1)[-1] for f in json.loads(result.output)
-    ] == [
-        "a.go",
-        "b.go",
+    assert [uri_path(f["uri"]) for f in json.loads(result.output)] == [
+        (tmp_path / "a.go").as_uri(),
+        (tmp_path / "b.go").as_uri(),
     ]
 
 
@@ -143,5 +142,5 @@ def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
         locked.chmod(0o755)
     assert result.exit_code == 1
     [finding] = json.loads(result.stdout)
-    assert uri_path(finding["uri"]).endswith("a.go")
+    assert uri_path(finding["uri"]) == (tmp_path / "a.go").as_uri()
     assert "could not read 1 path" in result.stderr

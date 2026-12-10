@@ -140,7 +140,15 @@ def test_scan_locations_use_a_local_origin_under_the_root(
     [finding] = scanner.scan([tmp_path]).findings
     assert isinstance(finding.location.file.origin, LocalOrigin)
     assert finding.location.path == tmp_path / "main.go"
-    assert finding.location.path.is_relative_to(tmp_path)
+
+
+def test_scan_normalises_a_non_normalised_root(
+    scanner: Scanner, tmp_path: Path
+) -> None:
+    write(tmp_path / "main.go", GO_SOURCE)
+    (tmp_path / "sub").mkdir()
+    [finding] = scanner.scan([tmp_path / "sub" / ".."]).findings
+    assert finding.location.path == tmp_path / "main.go"
 
 
 def test_symlink_outside_root_is_reported_under_link_path(

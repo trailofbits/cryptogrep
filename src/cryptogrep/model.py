@@ -9,7 +9,11 @@ import tree_sitter
 
 
 class Origin(Protocol):
-    """Where scanned files come from. Turns a file location into a URI."""
+    """
+    Where scanned files come from. Turns a file location into a URI.
+    Implementations must be immutable and hashable (frozen dataclasses), so
+    that `Location` and `SourceFile` stay hashable.
+    """
 
     def uri(self, path: Path, start_line: int, end_line: int) -> str: ...
 
@@ -28,6 +32,10 @@ class SourceFile:
 
     path: Path
     origin: Origin
+
+    def __post_init__(self) -> None:
+        if not self.path.is_absolute():
+            raise ValueError(f"{self.path}: not an absolute path")
 
 
 def _column(data: bytes, offset: int, byte_column: int) -> int:
@@ -67,6 +75,7 @@ class Location:
 
     @property
     def path(self) -> Path:
+        """The path the user sees: absolute, normalised, not symlink-resolved."""
         return self.file.path
 
     @property

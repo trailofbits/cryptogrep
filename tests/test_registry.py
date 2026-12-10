@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from typing import Any
 
 import jsonschema
+import pytest
 
 from cryptogrep import vocabulary
 from cryptogrep.registry import (
@@ -127,3 +128,63 @@ def test_variants_inherit_family_facts() -> None:
     assert aes.is_family
     assert aes.primitives == {"aead", "block-cipher"}
     assert aes.key_sizes == (128, 192, 256)
+
+
+@pytest.mark.parametrize(
+    ("id", "key_bits", "curve", "expected"),
+    [
+        # SP 800-57 Part 1 Rev. 5, Table 2
+        ("DSA", 2047, None, 80),
+        ("FFDH", 4096, None, 128),
+        ("3DES-2KEY", None, None, 80),
+        ("3DES-3KEY", None, None, 112),
+        # Symmetric keys provide their length.
+        ("AES", None, None, None),
+        ("AES", 128, None, 128),
+        ("AES-256", None, None, 256),
+        ("DES", None, None, 56),
+        # SP 800-186, Table 1
+        ("ECDSA", None, "P-224", 112),
+        ("ECDSA", None, "P-256", 128),
+        ("ECDSA", None, "P-384", 192),
+        ("ECDSA", None, "P-521", 256),
+        ("ECDSA", None, None, None),
+        ("Ed25519", None, None, 128),
+        ("Ed448", None, None, 224),
+        ("X25519", None, None, 128),
+        ("ECMQV", None, "P-384", 192),
+        ("FFMQV", 2048, None, 112),
+        # NIST IR 8547, Tables 3 and 5
+        ("ML-KEM-512", None, None, 128),
+        ("ML-KEM-1024", None, None, 256),
+        ("ML-DSA-65", None, None, 192),
+        # Unkeyed algorithms have no strength rule.
+        ("SHA-1", None, None, None),
+        ("SHA-256", None, None, None),
+        ("HMAC-SHA-256", None, None, None),
+    ],
+)
+def test_security_bits(
+    id: str, key_bits: int | None, curve: str | None, expected: int | None
+) -> None:
+    assert default_registry().security_bits(id, key_bits, curve) == expected
+
+
+def test_elliptic_curve_algorithms() -> None:
+    registry = default_registry()
+    assert registry.algorithm("ECDSA").elliptic_curve
+    assert registry.algorithm("Ed25519").elliptic_curve
+    assert registry.algorithm("ECMQV").elliptic_curve
+    assert not registry.algorithm("FFMQV").elliptic_curve
+    assert not registry.algorithm("MQV").elliptic_curve
+
+
+def test_quantum_safety() -> None:
+    registry = default_registry()
+    vulnerable = {"RSAES-OAEP", "DSA", "ECDSA", "Ed25519", "X25519", "FFDH"}
+    for id in vulnerable:
+        assert not registry.algorithm(id).quantum_safe, id
+    for id in ("AES-128", "SHA-256", "ML-KEM-768", "ML-DSA-44", "SLH-DSA", "LMS"):
+        assert registry.algorithm(id).quantum_safe, id
+    assert registry.algorithm("GOSTR3411-2012").quantum_safe
+    assert not registry.algorithm("GOSTR3410-2012").quantum_safe

@@ -22,6 +22,12 @@ from typing import Any
 DATA = Path(__file__).parent / "data"
 ALGORITHMS = DATA / "algorithms.json"
 
+# Comparable security strengths of IFC (RSA) and FFC (DSA, DH) keys by
+# modulus length, from SP 800-57 Part 1 Rev. 5, Table 2. Shorter moduli
+# provide at most 80 bits, so they are given 80.
+MODULUS_STRENGTHS = ((15360, 256), (7680, 192), (3072, 128), (2048, 112))
+WEAKEST_MODULUS_STRENGTH = 80
+
 # Facts a variant takes from its family when it does not set them.
 _INHERITED = (
     "quantum_safe",
@@ -131,6 +137,31 @@ class Registry:
     def members(self, family: str) -> list[Algorithm]:
         """The family and its variants."""
         return [a for a in self._algorithms.values() if a.family == family]
+
+    def security_bits(
+        self, id: str, key_bits: int | None = None, curve: str | None = None
+    ) -> int | None:
+        """
+        Returns the classical security strength of algorithm `id` used with
+        `key_bits` or `curve` (each defaulting to the algorithm's own), or
+        None if the algorithm has no strength rule (hashes, MACs) or the
+        parameter it needs is not known.
+        """
+        algorithm = self._algorithms[id]
+        if algorithm.security_bits is not None:
+            return algorithm.security_bits
+        key_bits = key_bits if key_bits is not None else algorithm.key_bits
+        curve = curve if curve is not None else algorithm.curve
+        if algorithm.strength == "symmetric":
+            return key_bits
+        if algorithm.strength == "modulus" and key_bits is not None:
+            for length, strength in MODULUS_STRENGTHS:
+                if key_bits >= length:
+                    return strength
+            return WEAKEST_MODULUS_STRENGTH
+        if algorithm.strength == "curve" and curve is not None:
+            return self._curves[curve].security_bits
+        return None
 
     def names(self) -> dict[str, str]:
         """Every algorithm ID and alias, normalised, mapped to its algorithm ID."""

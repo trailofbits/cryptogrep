@@ -39,15 +39,16 @@ def qualified_name(text: str) -> str:
 class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
+        # The direct includes of each file read so far. They depend only on
+        # the file's contents, so they can be shared between scanned files.
         self._direct: dict[Path, list[Include]] = {}
-        self._transitive: dict[Path, tuple[frozenset[str], frozenset[Path]]] = {}
 
     def scan_file(self, file: SourceFile) -> FileScan:
         path = file.path.resolve()
         data, tree = self.parse(file.path)
         captures = matches(self.query, tree.root_node)
         self._direct[path] = self._includes(data, captures)
-        modules, headers = self._transitive_includes(path, set())
+        modules, headers = self._transitive_includes(path)
         sites: list[UsageSite] = []
         # No catalog symbol can match without an include.
         for capture in captures if modules else []:
@@ -76,35 +77,35 @@ class Plugin(LanguagePlugin):
                 includes.append(Include(name, node.type == "system_lib_string"))
         return includes
 
-    def _transitive_includes(
-        self, path: Path, active: set[Path]
-    ) -> tuple[frozenset[str], frozenset[Path]]:
-        """
-        Returns the names of all headers included by `path`, and the local
-        header files that were read to find them. Local (`"..."`) includes are
-        followed relative to the including file; system (`<...>`) includes are
-        not. `active` holds the files on the current include chain and is used
-        to break include cycles.
-        """
-        if path in self._transitive:
-            return self._transitive[path]
+    def _direct_includes(self, path: Path) -> list[Include]:
         if path not in self._direct:
             data, tree = self.parse(path)
             self._direct[path] = self._includes(
                 data, matches(self.query, tree.root_node)
             )
-        names = {include.name for include in self._direct[path]}
-        if path in active:
-            return frozenset(names), frozenset()
-        active.add(path)
+        return self._direct[path]
+
+    def _transitive_includes(
+        self, path: Path
+    ) -> tuple[frozenset[str], frozenset[Path]]:
+        """
+        Returns the names of all headers included by `path`, and the local
+        header files that were read to find them. Local (`"..."`) includes are
+        followed relative to the including file; system (`<...>`) includes are
+        not. Each header is visited once, which breaks include cycles.
+        """
+        names: set[str] = set()
         headers: set[Path] = set()
-        for include in self._direct[path]:
-            header = (path.parent / include.name).resolve()
-            if include.system or not header.is_file():
-                continue
-            header_names, header_files = self._transitive_includes(header, active)
-            names |= header_names
-            headers |= header_files | {header}
-        active.discard(path)
-        self._transitive[path] = (frozenset(names), frozenset(headers))
-        return self._transitive[path]
+        pending = [path]
+        while pending:
+            current = pending.pop()
+            for include in self._direct_includes(current):
+                names.add(include.name)
+                if include.system:
+                    continue
+                header = (current.parent / include.name).resolve()
+                if header == path or header in headers or not header.is_file():
+                    continue
+                headers.add(header)
+                pending.append(header)
+        return frozenset(names), frozenset(headers)

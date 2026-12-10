@@ -249,3 +249,15 @@ def test_scan_continues_past_a_directory_that_cannot_be_entered(
         noexec.chmod(0o755)
     assert [f.relative_path for f in result.findings] == [Path("a.go")]
     assert result.unreadable == [noexec / "b.go"]
+
+
+def test_scan_finds_calls_behind_an_include_cycle_in_any_walk_order(
+    tmp_path: Path,
+) -> None:
+    # The walk visits a.h before file2.c.
+    write(tmp_path / "a.h", '#include "b.h"\n#include "c.h"\n')
+    write(tmp_path / "b.h", '#include "a.h"\n')
+    write(tmp_path / "c.h", "#include <openssl/sha.h>\n")
+    write(tmp_path / "file2.c", '#include "b.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
+    [finding] = create_scanner(["cpp"]).scan([tmp_path]).findings
+    assert (finding.relative_path, finding.text) == (Path("file2.c"), "SHA256")

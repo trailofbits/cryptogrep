@@ -66,3 +66,56 @@ def test_includes_are_followed_transitively_through_cycles() -> None:
         (headers / "crypto.h").resolve(),
         (headers / "util.h").resolve(),
     }
+
+
+def write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return path
+
+
+def write_cycle(directory: Path) -> None:
+    """`a.h` and `b.h` include each other; only `c.h` reaches OpenSSL."""
+    write(directory / "a.h", '#include "b.h"\n#include "c.h"\n')
+    write(directory / "b.h", '#include "a.h"\n')
+    write(directory / "c.h", "#include <openssl/sha.h>\n")
+    write(
+        directory / "file2.c",
+        '#include "b.h"\nvoid g(void) { SHA256(d, 1, o); }\n',
+    )
+
+
+def test_include_cycles_give_the_same_result_whatever_was_scanned_before(
+    tmp_path: Path,
+) -> None:
+    write_cycle(tmp_path)
+    plugin = load_plugin("cpp")
+    plugin.scan_file(local(tmp_path / "a.h"))
+    result = plugin.scan_file(local(tmp_path / "file2.c"))
+    [site] = result.sites
+    assert site.target.modules == {"a.h", "b.h", "c.h", "openssl/sha.h"}
+    assert result.dependencies == {
+        (tmp_path / name).resolve() for name in ("a.h", "b.h", "c.h")
+    }
+
+
+def test_a_scanned_header_in_a_cycle_is_not_its_own_dependency(
+    tmp_path: Path,
+) -> None:
+    write_cycle(tmp_path)
+    result = load_plugin("cpp").scan_file(local(tmp_path / "a.h"))
+    assert result.dependencies == {
+        (tmp_path / name).resolve() for name in ("b.h", "c.h")
+    }
+
+
+def test_deep_include_chains_are_followed(tmp_path: Path) -> None:
+    depth = 2000
+    for index in range(depth):
+        write(tmp_path / f"h{index}.h", f'#include "h{index + 1}.h"\n')
+    write(tmp_path / f"h{depth}.h", "#include <openssl/sha.h>\n")
+    write(tmp_path / "main.c", '#include "h0.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
+    result = load_plugin("cpp").scan_file(local(tmp_path / "main.c"))
+    [site] = result.sites
+    assert "openssl/sha.h" in site.target.modules
+    assert len(result.dependencies) == depth + 1

@@ -6,7 +6,7 @@ import pytest
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
-from cryptogrep.scanner import Scanner
+from cryptogrep.scanner import Scanner, UnknownFileTypeError, create_scanner
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
 GO_CATALOG = {
@@ -84,11 +84,31 @@ def test_explicit_files_are_not_excluded(tmp_path: Path) -> None:
     assert [p for _, p, _ in scanner.walk([path])] == [path]
 
 
-def test_walk_accepts_explicit_file_with_unknown_extension(
+def test_walk_rejects_explicit_file_with_unknown_extension(
     scanner: Scanner, tmp_path: Path
 ) -> None:
     path = write(tmp_path / "main.txt", GO_SOURCE)
-    assert [p for _, p, _ in scanner.walk([path])] == [path.resolve()]
+    with pytest.raises(UnknownFileTypeError) as error:
+        list(scanner.walk([path]))
+    assert error.value.path == path
+
+
+def test_walk_scans_explicit_file_with_unknown_extension_as_default_language(
+    tmp_path: Path,
+) -> None:
+    go = load_plugin("go")
+    scanner = Scanner([go], {"go": Catalog()}, default_plugin=go)
+    path = write(tmp_path / "main.txt", GO_SOURCE)
+    assert list(scanner.walk([path])) == [(tmp_path, path, go)]
+
+
+def test_create_scanner_defaults_to_a_single_requested_language(
+    tmp_path: Path,
+) -> None:
+    path = write(tmp_path / "main.txt", GO_SOURCE)
+    assert len(create_scanner(["go"]).scan([path])) == 1
+    with pytest.raises(UnknownFileTypeError):
+        create_scanner().scan([path])
 
 
 def test_walk_rejects_missing_paths(scanner: Scanner, tmp_path: Path) -> None:

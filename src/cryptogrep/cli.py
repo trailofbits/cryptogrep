@@ -8,7 +8,7 @@ import click
 
 from .catalog import CatalogError
 from .languages import available_languages
-from .scanner import create_scanner
+from .scanner import UnknownFileTypeError, create_scanner
 
 
 @click.group()
@@ -70,5 +70,10 @@ def scan(
         scanner = create_scanner(languages, catalog_dirs, excludes, ignore_api_types)
     except CatalogError as e:
         raise click.ClickException(str(e)) from e
-    findings = scanner.scan(paths or [Path(".")])
+    try:
+        findings = scanner.scan(paths or [Path(".")])
+    except UnknownFileTypeError as e:
+        raise click.UsageError(
+            f"cannot tell the language of {e.path}; pass one -l/--language to scan it"
+        ) from e
     click.echo(json.dumps([finding.to_dict() for finding in findings], indent=2))

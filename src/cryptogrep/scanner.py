@@ -17,16 +17,32 @@ logger = logging.getLogger(__name__)
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
 
 
+class UnknownFileTypeError(Exception):
+    """A file to scan was named explicitly, but its language is unknown."""
+
+    def __init__(self, path: Path) -> None:
+        super().__init__(f"unknown file type: {path}")
+        self.path = path
+
+
 class Scanner:
+    """
+    Scans files with language plugins and matches their usage sites against
+    each language's catalog. `default_plugin`, if given, scans explicitly
+    named files whose extension no plugin claims.
+    """
+
     def __init__(
         self,
         plugins: Sequence[LanguagePlugin],
         catalogs: dict[str, Catalog],
         excludes: Sequence[str] = (),
+        default_plugin: LanguagePlugin | None = None,
     ) -> None:
         self._plugins = list(plugins)
         self._catalogs = catalogs
         self._excludes = Excludes(excludes)
+        self._default_plugin = default_plugin
         self._by_extension = {
             extension: plugin
             for plugin in self._plugins
@@ -38,8 +54,9 @@ class Scanner:
     ) -> Iterator[tuple[Path, Path, LanguagePlugin]]:
         """
         Yields `(root, path, plugin)` for each file to scan. A root that is a
-        file is always scanned; if its extension is unknown and only one
-        language is enabled, that language is used.
+        file is always scanned. If no plugin claims its extension, the
+        default plugin scans it; without one, `UnknownFileTypeError` is
+        raised.
 
         Directories are walked without following symlinks to directories.
         Files and directories matching an exclude pattern are skipped, and
@@ -53,12 +70,9 @@ class Scanner:
         for root in roots:
             root = _normalise(root)
             if root.is_file():
-                plugin = self._plugin_for(root)
-                if plugin is None and len(self._plugins) == 1:
-                    plugin = self._plugins[0]
+                plugin = self._plugin_for(root) or self._default_plugin
                 if plugin is None:
-                    logger.warning("skipping %s: unknown file type", root)
-                    continue
+                    raise UnknownFileTypeError(root)
                 candidates = [(root.parent, root, plugin)]
             elif root.is_dir():
                 candidates = self._walk_directory(root)
@@ -139,7 +153,8 @@ def create_scanner(
     """
     Creates a scanner for `languages` (default: all). Catalogs are loaded from
     the built-in catalog directory and then from each of `catalog_dirs`, which
-    use the same `<dir>/<language>/*.toml` layout.
+    use the same `<dir>/<language>/*.toml` layout. If exactly one language is
+    requested, it scans explicitly named files of unknown type.
     """
     names = list(languages) or available_languages()
     ignore = re.compile(ignore_api_types, re.IGNORECASE) if ignore_api_types else None
@@ -149,4 +164,6 @@ def create_scanner(
         for directory in [BUILTIN_CATALOGS, *catalog_dirs]:
             catalog.add_dir(directory / name)
         catalogs[name] = catalog
-    return Scanner([load_plugin(name) for name in names], catalogs, excludes)
+    plugins = [load_plugin(name) for name in names]
+    default_plugin = plugins[0] if len(languages) == 1 else None
+    return Scanner(plugins, catalogs, excludes, default_plugin)

@@ -84,3 +84,17 @@ def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     assert result.exit_code == 1
     assert result.exception is None or isinstance(result.exception, SystemExit)
     assert f"Error: {catalogs / 'bad.toml'}: missing 'modules'" in result.output
+
+
+def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> None:
+    notes = tmp_path / "notes.txt"
+    notes.write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    )
+    result = CliRunner().invoke(main, ["scan", str(notes)])
+    assert result.exit_code == 2
+    assert str(notes) in result.output
+    assert "-l/--language" in result.output
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(notes)])
+    assert result.exit_code == 0, result.output
+    assert len(json.loads(result.output)) == 1

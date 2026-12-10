@@ -1,0 +1,4 @@
+# C and C++ are both parsed with the C++ grammar.
+name = "cpp"
+grammar = "cpp"
+extensions = ["h", "hh", "hpp", "hxx", "h++", "c", "cc", "cpp", "cxx", "c++"]

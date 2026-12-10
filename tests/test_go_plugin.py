@@ -80,3 +80,25 @@ def test_scan_file_keeps_the_given_path(tmp_path):
     link.symlink_to(source)
     [site] = load_plugin("go").scan_file(link).sites
     assert site.location.path == link
+
+
+def test_package_qualified_function_values(tmp_path):
+    source = tmp_path / "main.go"
+    source.write_text(
+        "package main\n"
+        'import (\n  "crypto/hmac"\n  "crypto/sha256"\n  "example.com/kdf"\n)\n'
+        "func main() {\n"
+        "  hmac.New(sha256.New, key)\n"
+        "  f := sha256.Sum256\n"
+        "  g := kdf.Derive[Key]\n"
+        "  local.Value; x.y.z\n"
+        "}\n"
+    )
+    sites = load_plugin("go").scan_file(source).sites
+    assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
+        ("hmac.New", "New", {"crypto/hmac"}),
+        ("sha256.New", "New", {"crypto/sha256"}),
+        ("sha256.Sum256", "Sum256", {"crypto/sha256"}),
+        ("kdf.Derive", "Derive", {"example.com/kdf"}),
+    ]
+    assert sites[1].location.span == Span(8, 12, 8, 22)

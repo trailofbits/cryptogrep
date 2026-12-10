@@ -35,22 +35,22 @@ class Plugin(LanguagePlugin):
         packages, dot_imports = self._imports(data, captures)
         sites = []
         for capture in captures:
-            if "call.name" not in capture:
+            if "use.name" not in capture:
                 continue
-            if "call.receiver" in capture:
-                modules = packages.get(node_text(data, capture["call.receiver"][0]))
+            if "use.receiver" in capture:
+                modules = packages.get(node_text(data, capture["use.receiver"][0]))
             else:
                 modules = dot_imports
             if not modules:
                 continue
-            callee = capture["call.callee"][0]
+            use = capture["use"][0]
             sites.append(
                 UsageSite(
                     target=Symbol(
-                        node_text(data, capture["call.name"][0]), frozenset(modules)
+                        node_text(data, capture["use.name"][0]), frozenset(modules)
                     ),
-                    text=node_text(data, callee),
-                    location=Location(path, Span.from_node(data, callee)),
+                    text=node_text(data, use),
+                    location=Location(path, Span.from_node(data, use)),
                 )
             )
         return FileScan(sites)

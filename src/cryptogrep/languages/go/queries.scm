@@ -5,13 +5,14 @@
 
 ; Unqualified calls, e.g. `Sum256(data)` after a dot import.
 (call_expression
-  function: (identifier) @call.name @call.callee)
+  function: (identifier) @use.name @use)
 
-; Package-qualified calls, e.g. `sha256.Sum256(data)`.
-(call_expression
-  function: (selector_expression
-    operand: (identifier) @call.receiver
-    field: (field_identifier) @call.name) @call.callee)
+; Package-qualified names, e.g. `sha256.Sum256` in `sha256.Sum256(data)`, or
+; `sha256.New` used as a function value in `hmac.New(sha256.New, key)`. This
+; covers calls too, since the function of a qualified call is this selector.
+(selector_expression
+  operand: (identifier) @use.receiver
+  field: (field_identifier) @use.name) @use
 
 ; Generic calls with explicit type arguments, e.g. `kdf.Derive[Key](x)`.
 ; Without type information these parse as conversions to a generic type.
@@ -19,9 +20,9 @@
 (type_conversion_expression
   type: (generic_type
     type: (qualified_type
-      package: (package_identifier) @call.receiver
-      name: (type_identifier) @call.name)) @call.callee)
+      package: (package_identifier) @use.receiver
+      name: (type_identifier) @use.name)) @use)
 
 (type_conversion_expression
   type: (generic_type
-    type: (type_identifier) @call.name) @call.callee)
+    type: (type_identifier) @use.name) @use)

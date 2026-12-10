@@ -10,9 +10,11 @@ from cryptogrep.cache import Cache
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import FileScan, LocalOrigin, SourceFile
+from cryptogrep.remote import GitOrigin, Host
 from cryptogrep.scanner import (
     NotFileOrDirectoryError,
     Scanner,
+    ScanRoot,
     UnknownFileTypeError,
     create_scanner,
 )
@@ -432,3 +434,74 @@ def test_a_scan_without_the_digest_of_the_scanned_file_is_rejected(
     scanner = Scanner([plugin], {"go": Catalog()})
     with pytest.raises(ValueError, match="did not record the digest of '.*a.go'"):
         scanner.scan([source])
+
+
+SHA = "27282b6b0b5d6b8e1df1e2d3a1ad19ec5fc3cb30"
+
+
+def git_origin(root: Path) -> GitOrigin:
+    return GitOrigin("https://github.com/o/r", SHA, root, Host.GITHUB)
+
+
+def test_scan_gives_files_under_a_root_its_origin(
+    scanner: Scanner, tmp_path: Path
+) -> None:
+    write(tmp_path / "pkg" / "main.go", GO_SOURCE)
+    origin = git_origin(tmp_path)
+    [finding] = scanner.scan([ScanRoot(tmp_path, origin)]).findings
+    assert finding.location.file == SourceFile(tmp_path / "pkg" / "main.go", origin)
+    assert finding.relative_path == Path("pkg/main.go")
+    assert str(finding.location) == (
+        f"https://github.com/o/r/blob/{SHA}/pkg/main.go#L3-L3"
+    )
+
+
+def test_scan_mixes_local_and_remote_roots(scanner: Scanner, tmp_path: Path) -> None:
+    write(tmp_path / "local" / "a.go", GO_SOURCE)
+    write(tmp_path / "checkout" / "b.go", GO_SOURCE)
+    remote = ScanRoot(tmp_path / "checkout", git_origin(tmp_path / "checkout"))
+    findings = scanner.scan([tmp_path / "local", remote]).findings
+    assert [str(f.location) for f in findings] == [
+        f"https://github.com/o/r/blob/{SHA}/b.go#L3-L3",
+        f"{(tmp_path / 'local' / 'a.go').as_uri()}#L3-L3",
+    ]
+
+
+def test_scan_root_paths_are_normalised(scanner: Scanner, tmp_path: Path) -> None:
+    write(tmp_path / "main.go", GO_SOURCE)
+    (tmp_path / "sub").mkdir()
+    root = ScanRoot(tmp_path / "sub" / "..", git_origin(tmp_path))
+    [finding] = scanner.scan([root]).findings
+    assert finding.location.path == tmp_path / "main.go"
+
+
+def test_walk_and_check_accept_scan_roots(scanner: Scanner, tmp_path: Path) -> None:
+    path = write(tmp_path / "main.go", GO_SOURCE)
+    root = ScanRoot(tmp_path, git_origin(tmp_path))
+    scanner.check([root])
+    assert [p for _, p, _ in scanner.walk([root])] == [path]
+    with pytest.raises(NotFileOrDirectoryError):
+        scanner.check([ScanRoot(tmp_path / "missing", git_origin(tmp_path))])
+
+
+def test_scan_does_not_cache_files_with_another_origin(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write(tmp_path / "local" / "a.go", GO_SOURCE)
+    write(tmp_path / "checkout" / "b.go", GO_SOURCE)
+    checkout = tmp_path / "checkout"
+    remote = ScanRoot(checkout, git_origin(checkout))
+    plugin = load_plugin("go")
+    with Cache(tmp_path / "cache.db") as cache:
+        scanner = Scanner([plugin], {"go": Catalog()})
+        scanner.scan([tmp_path / "local", remote], cache)
+        scan_file = plugin.scan_file
+        parsed: list[Path] = []
+
+        def record(file: SourceFile) -> FileScan:
+            parsed.append(file.path)
+            return scan_file(file)
+
+        monkeypatch.setattr(plugin, "scan_file", record)
+        scanner.scan([tmp_path / "local", remote], cache)
+    assert parsed == [checkout / "b.go"]

@@ -12,7 +12,7 @@ from .cache import Cache
 from .catalog import Catalog
 from .exclude import Excludes
 from .languages import available_languages, load_plugin
-from .model import Finding, LocalOrigin, SourceFile, UsageSite
+from .model import Finding, LocalOrigin, Origin, SourceFile, UsageSite
 from .plugin import LanguagePlugin
 
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
@@ -27,6 +27,21 @@ class ScanResult:
 
 
 ErrorHandler = Callable[[Path, OSError], None]
+
+
+@dataclass(frozen=True)
+class ScanRoot:
+    """
+    A file or directory to scan whose files come from `origin`, e.g. a
+    checkout of a remote repository with a `GitOrigin`. A plain `Path` to
+    scan is a root with a `LocalOrigin`.
+    """
+
+    path: Path
+    origin: Origin
+
+
+Root = Path | ScanRoot
 
 
 def _warn(path: Path, error: OSError) -> None:
@@ -74,7 +89,7 @@ class Scanner:
         }
 
     def walk(
-        self, roots: Sequence[Path], on_error: ErrorHandler = _warn
+        self, roots: Sequence[Root], on_error: ErrorHandler = _warn
     ) -> Iterator[tuple[Path, Path, LanguagePlugin]]:
         """
         Yields `(root, path, plugin)` for each file to scan. A root that is a
@@ -92,9 +107,15 @@ class Scanner:
         path stays under its root. A file reached through several paths is
         yielded once, under the first.
         """
+        for root, path, plugin, _ in self._walk(roots, on_error):
+            yield root, path, plugin
+
+    def _walk(
+        self, roots: Sequence[Root], on_error: ErrorHandler
+    ) -> Iterator[tuple[Path, Path, LanguagePlugin, Origin]]:
+        """Like `walk`, also yielding the origin of each file's root."""
         seen: set[Path] = set()
-        for root in roots:
-            root = _normalise(root)
+        for root, origin in map(_scan_root, roots):
             plugin = self._check_root(root)
             if plugin is not None:
                 candidates = [(root.parent, root, plugin)]
@@ -108,15 +129,15 @@ class Scanner:
                     continue
                 if key not in seen:
                     seen.add(key)
-                    yield root_dir, path, plugin
+                    yield root_dir, path, plugin, origin
 
-    def check(self, roots: Sequence[Path]) -> None:
+    def check(self, roots: Sequence[Root]) -> None:
         """
         Raises the error that `walk` would raise for `roots`, if any, without
         walking them: `UnknownFileTypeError` or `NotFileOrDirectoryError`.
         """
-        for root in roots:
-            self._check_root(_normalise(root))
+        for root, _ in map(_scan_root, roots):
+            self._check_root(root)
 
     def _check_root(self, root: Path) -> LanguagePlugin | None:
         """Returns the plugin that scans `root` if it is a file, else None."""
@@ -169,11 +190,14 @@ class Scanner:
             return True
         return False
 
-    def scan(self, roots: Sequence[Path], cache: Cache | None = None) -> ScanResult:
+    def scan(self, roots: Sequence[Root], cache: Cache | None = None) -> ScanResult:
         """
         Scans `roots`. Files and directories that cannot be read are logged,
         skipped and listed in the result; the scan carries on. With a
-        `cache`, files whose usage sites are cached are not parsed again.
+        `cache`, local files whose usage sites are cached are not parsed
+        again. Files with another origin, e.g. in a temporary checkout of a
+        remote repository, are neither looked up in nor added to the cache:
+        it is keyed by absolute path, and a checkout's path is new each time.
         """
         default = [self._default_plugin] if self._default_plugin else []
         for plugin in {*self._plugins, *default}:
@@ -185,10 +209,11 @@ class Scanner:
             _warn(path, error)
             unreadable.append(path)
 
-        for root, path, plugin in self.walk(roots, on_error):
+        for root, path, plugin, origin in self._walk(roots, on_error):
             try:
-                file = SourceFile(path, LocalOrigin())
-                sites = self._scan_file(root, file, plugin, cache)
+                file = SourceFile(path, origin)
+                local = isinstance(origin, LocalOrigin)
+                sites = self._scan_file(root, file, plugin, cache if local else None)
             except OSError as e:
                 on_error(path, e)
                 continue
@@ -229,6 +254,13 @@ class Scanner:
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
         return self._by_extension.get(path.suffix.removeprefix("."))
+
+
+def _scan_root(root: Root) -> tuple[Path, Origin]:
+    """Returns the normalised path and the origin of a root to scan."""
+    if isinstance(root, ScanRoot):
+        return _normalise(root.path), root.origin
+    return _normalise(root), LocalOrigin()
 
 
 def _normalise(path: Path) -> Path:

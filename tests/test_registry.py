@@ -70,7 +70,9 @@ def check(data: Mapping[str, Any]) -> list[str]:
                 problems.append(f"{where}: unknown component '{component}'")
         if algorithm.is_family:
             problems += _mixed_quantum_safety(registry, algorithm)
-        if family.key_sizes and algorithm.key_bits not in (None, *family.key_sizes):
+        if algorithm.key_bits is not None and not registry.is_key_length(
+            family.id, algorithm.key_bits
+        ):
             problems.append(f"{where}: key size not one of its family's")
     return problems
 
@@ -213,6 +215,28 @@ def test_variants_inherit_family_facts() -> None:
         # Key length is not the strength of RC4 and RC2.
         ("RC4", 128, None, None),
         ("RC2", 128, None, None),
+        # A key length the algorithm does not have has no strength, even
+        # where the algorithm fixes its own.
+        ("DES", 64, None, None),
+        ("IDEA", 256, None, None),
+        ("ChaCha20", 128, None, None),
+        ("XSalsa20", 128, None, None),
+        ("AES-128-CBC-HMAC-SHA-256", None, None, 128),
+        ("AES-128-CBC-HMAC-SHA-256", 256, None, None),
+        ("3DES-2KEY", 168, None, None),
+        ("Blowfish", 448, None, 448),
+        ("Blowfish", 456, None, None),
+        ("RC5", 2040, None, 2040),
+        ("RC5", 2048, None, None),
+        ("CAST5", 80, None, 80),
+        ("CAST5", 132, None, None),
+        ("CAST6", 160, None, 160),
+        ("CAST6", 168, None, None),
+        ("ZUC", None, None, None),
+        ("ZUC", 128, None, 128),
+        ("ZUC", 256, None, 256),
+        ("ZUC-256", None, None, 256),
+        ("ZUC", 192, None, None),
         # SP 800-186, Table 1
         ("ECDSA", None, "P-224", 112),
         ("ECDSA", None, "P-256", 128),
@@ -377,6 +401,13 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("3DES", 168, True),
         ("3DES", 128, False),
         ("Blowfish", 40, True),
+        ("Blowfish", 456, False),
+        ("RC5", 2048, False),
+        ("CAST5", 40, True),
+        ("CAST5", 44, False),
+        ("ZUC", 256, True),
+        ("ChaCha20", 128, False),
+        ("AES-128-CBC-HMAC-SHA-256", 256, False),
         ("RSA", 1000, True),
         ("ECDSA", 256, True),
     ],

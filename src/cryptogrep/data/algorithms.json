@@ -1085,8 +1085,9 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "max_key_bits": 448,
             "basis": "symmetric",
-            "source": "Schneier, Blowfish (FSE 1993)"
+            "source": "Schneier, Blowfish (FSE 1993; keys up to 448 bits)"
         },
         "Skipjack": {
             "primitives": [
@@ -1209,9 +1210,18 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
-            "key_bits": 128,
+            "key_sizes": [
+                128,
+                256
+            ],
             "basis": "symmetric",
-            "source": "3GPP TS 35.221"
+            "source": "3GPP TS 35.222 (ZUC, 128-bit keys); The ZUC-256 Stream Cipher (ZUC design team, 2018)",
+            "variants": {
+                "ZUC-256": {
+                    "key_bits": 256,
+                    "source": "The ZUC-256 Stream Cipher (ZUC design team, 2018)"
+                }
+            }
         },
         "SNOW3G": {
             "primitives": [
@@ -1299,10 +1309,24 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "key_sizes": [
+                40,
+                48,
+                56,
+                64,
+                72,
+                80,
+                88,
+                96,
+                104,
+                112,
+                120,
+                128
+            ],
             "aliases": [
                 "CAST-128"
             ],
-            "source": "RFC 2144",
+            "source": "RFC 2144 (keys of 40 to 128 bits in 8-bit steps)",
             "basis": "symmetric"
         },
         "CAST6": {
@@ -1311,10 +1335,17 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "key_sizes": [
+                128,
+                160,
+                192,
+                224,
+                256
+            ],
             "aliases": [
                 "CAST-256"
             ],
-            "source": "RFC 2612",
+            "source": "RFC 2612, Section 1",
             "basis": "symmetric"
         },
         "RC5": {
@@ -1323,8 +1354,9 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "max_key_bits": 2040,
             "basis": "symmetric",
-            "source": "RFC 2040"
+            "source": "RFC 2040 (keys of 0 to 255 bytes, Section 3)"
         },
         "RC6": {
             "primitives": [

@@ -79,6 +79,7 @@ class Algorithm:
     strength: str | None = None
     key_bits: int | None = None
     key_sizes: tuple[int, ...] = ()
+    max_key_bits: int | None = None
     curve: str | None = None
     mode: str | None = None
     padding: str | None = None
@@ -235,6 +236,8 @@ class Registry:
         resolved by `names()` and `find_curve()`, not here.
         """
         algorithm = self._algorithms[id]
+        if key_bits is not None and not self.is_key_length(id, key_bits):
+            return None
         if algorithm.security_bits is not None:
             return algorithm.security_bits
         if group is not None and key_bits is None:
@@ -244,9 +247,6 @@ class Registry:
         if algorithm.strength == "tdea":
             return None if key_bits is None else TDEA_STRENGTHS.get(key_bits)
         if algorithm.strength == "symmetric":
-            key_sizes = self._algorithms[algorithm.family].key_sizes
-            if key_sizes and key_bits not in key_sizes:
-                return None
             return key_bits
         if algorithm.strength == "modulus" and key_bits is not None:
             return modulus_strength(key_bits)
@@ -259,7 +259,8 @@ class Registry:
         Whether `key_bits` is an effective key length of algorithm `id`: its
         own key length if it fixes one, else one its strength rule accepts.
         Algorithms whose strength depends on something else (a curve) or that
-        list no key lengths accept any.
+        list no key lengths accept any; a family with `max_key_bits` accepts
+        any up to it.
         """
         algorithm = self._algorithms[id]
         if algorithm.key_bits is not None:
@@ -267,8 +268,10 @@ class Registry:
         if algorithm.strength == "tdea":
             return key_bits in TDEA_STRENGTHS
         if algorithm.strength == "symmetric":
-            key_sizes = self._algorithms[algorithm.family].key_sizes
-            return not key_sizes or key_bits in key_sizes
+            family = self._algorithms[algorithm.family]
+            if family.max_key_bits is not None:
+                return key_bits <= family.max_key_bits
+            return not family.key_sizes or key_bits in family.key_sizes
         return True
 
     def names(self) -> dict[str, str]:
@@ -297,6 +300,7 @@ def _algorithm(
         primitives=frozenset(primitives),
         basis=frozenset([basis] if isinstance(basis, str) else basis),
         key_sizes=tuple(family.get("key_sizes", ())) if id == family_id else (),
+        max_key_bits=family.get("max_key_bits") if id == family_id else None,
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),
         **facts,

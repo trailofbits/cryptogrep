@@ -112,8 +112,9 @@ cryptogrep build -l go -n Example path/to/library \
 ```
 
 For Go, `--library-prefix` is the module path, which is joined to each
-package directory with a slash. Directories the go tool ignores (`testdata`,
-and names starting with `_` or `.`) and `internal` packages are skipped. For
+package directory with a slash. Code the go tool ignores (`testdata` and
+`vendor` directories, and files and directories whose names start with `_` or
+`.`) and `internal` packages are skipped. For
 C/C++, the module is the header's path after an `include/` directory, or its
 path relative to the library root.
 

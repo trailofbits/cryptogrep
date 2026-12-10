@@ -106,18 +106,24 @@ def test_build_lists_unreadable_files(
     assert list(tomllib.loads(result.catalog)["modules"]) == [good.name]
 
 
-def test_build_go_skips_directories_the_go_tool_ignores(tmp_path: Path) -> None:
-    for directory in [
-        "testdata",
-        "_asm",
-        ".hidden/pkg",
-        "internal/poly",
-        "pkg/internal",
+def test_build_go_skips_code_the_go_tool_ignores(tmp_path: Path) -> None:
+    for path in [
+        "testdata/x.go",
+        "_asm/x.go",
+        ".hidden/pkg/x.go",
+        "internal/poly/x.go",
+        "pkg/internal/x.go",
+        "vendor/golang.org/x/crypto/x.go",
+        "pkg/vendor/x/x.go",
+        "pkg/_gen.go",
+        "pkg/.tmp.go",
     ]:
-        write(tmp_path / directory / "x.go", "package x\nfunc Hidden() {}\n")
+        write(tmp_path / path, "package x\nfunc Hidden() {}\n")
     write(tmp_path / "pkg" / "p.go", "package pkg\nfunc Seal() {}\n")
     result = build_catalog(load_plugin("go"), tmp_path, "example", prefix="ex.com/m")
-    assert list(tomllib.loads(result.catalog)["modules"]) == ["ex.com/m/pkg"]
+    modules = tomllib.loads(result.catalog)["modules"]
+    assert list(modules) == ["ex.com/m/pkg"]
+    assert list(modules["ex.com/m/pkg"]["symbols"]) == ["Seal"]
 
 
 def test_go_definitions_keep_hidden_directory_names(tmp_path: Path) -> None:

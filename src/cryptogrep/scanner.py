@@ -121,6 +121,9 @@ class Scanner:
                 for name in dirnames
                 if not self._excluded(prefix + name, is_dir=True)
             )
+            for name in dirnames:
+                if Path(directory, name).is_symlink():
+                    logger.info("not following symlinked directory %s", prefix + name)
             for name in sorted(filenames):
                 plugin = self._plugin_for(Path(name))
                 if plugin is None or self._excluded(prefix + name, is_dir=False):
@@ -133,6 +136,8 @@ class Scanner:
                     continue
                 if is_file:
                     yield root, path, plugin
+                elif path.is_symlink():
+                    logger.info("not following dangling symlink %s", prefix + name)
 
     def _excluded(self, relative: str, is_dir: bool) -> bool:
         if self._excludes.match(relative, is_dir):

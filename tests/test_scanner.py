@@ -1,3 +1,4 @@
+import logging
 import os
 from collections.abc import Iterator
 from pathlib import Path
@@ -190,6 +191,26 @@ def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -
         locked.chmod(0o755)
     assert [f.relative_path for f in result.findings] == [Path("a.go")]
     assert result.unreadable == [locked]
+
+
+def test_walk_logs_a_dangling_symlink(
+    scanner: Scanner, tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    (tmp_path / "broken.go").symlink_to(tmp_path / "missing.go")
+    with caplog.at_level(logging.INFO):
+        assert list(scanner.walk([tmp_path])) == []
+    assert "broken.go" in caplog.text
+
+
+def test_walk_logs_a_symlinked_directory(
+    scanner: Scanner, tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    write(tmp_path / "real" / "a.go", GO_SOURCE)
+    (tmp_path / "link").symlink_to(tmp_path / "real")
+    with caplog.at_level(logging.INFO):
+        paths = [path.name for _, path, _ in scanner.walk([tmp_path])]
+    assert paths == ["a.go"]
+    assert "link" in caplog.text
 
 
 def test_scan_continues_past_a_directory_that_cannot_be_entered(

@@ -64,7 +64,8 @@ def scan(
     ignore_api_types: str | None,
 ) -> None:
     """
-    Scan PATHS (files or directories, default '.') and print findings as JSON.
+    Scan PATHS (files or directories, default '.') and print findings as
+    JSON. Symlinked directories are not followed.
     """
     try:
         scanner = create_scanner(languages, catalog_dirs, excludes, ignore_api_types)

@@ -101,6 +101,12 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     assert len(json.loads(result.output)) == 1
 
 
+def test_scan_help_mentions_symlinked_directories_are_not_followed() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"])
+    assert result.exit_code == 0, result.output
+    assert "symlinked directories" in result.output.lower()
+
+
 def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)

@@ -95,4 +95,5 @@ explain why in a comment when you do.
   catalog contents, so any cache of plugin output must include a fingerprint
   of the catalog files in its key.
 - Write tests first. New language or library support needs fixtures under
-  `tests/fixtures/<language>/` with `// expect: <api type>` annotations.
+  `tests/fixtures/<language>/` with
+  `// expect: <algorithm> | <operation> | <bits>` annotations.

@@ -3,7 +3,15 @@ from pathlib import Path
 import pytest
 
 from cryptogrep.model import Location, SourceFile
-from cryptogrep.remote import GitOrigin, Host
+from cryptogrep.remote import (
+    GitOrigin,
+    Host,
+    InvalidRemoteError,
+    Remote,
+    UnknownHostError,
+    is_remote,
+    parse_remote,
+)
 
 SHA = "27282b6b0b5d6b8e1df1e2d3a1ad19ec5fc3cb30"
 ROOT = Path("/tmp/checkout")
@@ -85,3 +93,99 @@ def test_origin_rejects_a_commit_that_is_not_a_full_sha() -> None:
 def test_origin_rejects_a_relative_root() -> None:
     with pytest.raises(ValueError):
         GitOrigin("https://github.com/o/r", SHA, Path("checkout"), Host.GITHUB)
+
+
+@pytest.mark.parametrize(
+    ("spec", "clone_url", "ref"),
+    [
+        ("https://github.com/o/r", "https://github.com/o/r", None),
+        ("https://github.com/o/r.git", "https://github.com/o/r.git", None),
+        ("https://github.com/o/r@v1.2.0", "https://github.com/o/r", "v1.2.0"),
+        ("https://github.com/o/r.git@main", "https://github.com/o/r.git", "main"),
+        ("git@github.com:o/r", "git@github.com:o/r", None),
+        ("git@github.com:o/r.git@27282b6", "git@github.com:o/r.git", "27282b6"),
+        ("ssh://git@github.com/o/r", "ssh://git@github.com/o/r", None),
+        ("ssh://github.com:22/o/r.git@a/b", "ssh://github.com:22/o/r.git", "a/b"),
+        ("https://GitHub.com/o/r@release@2", "https://GitHub.com/o/r", "release@2"),
+    ],
+)
+def test_parse_remote_splits_url_and_ref(
+    spec: str, clone_url: str, ref: str | None
+) -> None:
+    remote = parse_remote(spec)
+    assert remote == Remote(clone_url, "https://github.com/o/r", Host.GITHUB, ref)
+
+
+@pytest.mark.parametrize(
+    ("spec", "web_url", "host"),
+    [
+        ("https://gitlab.com/g/sub/r.git", "https://gitlab.com/g/sub/r", Host.GITLAB),
+        ("git@bitbucket.org:o/r.git", "https://bitbucket.org/o/r", Host.BITBUCKET),
+        ("ssh://git@codeberg.org/o/r", "https://codeberg.org/o/r", Host.FORGEJO),
+        ("https://github.com/o/my.repo", "https://github.com/o/my.repo", Host.GITHUB),
+    ],
+)
+def test_parse_remote_maps_hosts_and_web_urls(
+    spec: str, web_url: str, host: Host
+) -> None:
+    remote = parse_remote(spec)
+    assert (remote.web_url, remote.host) == (web_url, host)
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        "https://example.org/o/r",
+        "git@example.org:o/r.git",
+        "ssh://git@github.example.com/o/r",
+    ],
+)
+def test_parse_remote_rejects_unknown_hosts(spec: str) -> None:
+    with pytest.raises(UnknownHostError) as error:
+        parse_remote(spec)
+    assert error.value.host in spec.lower()
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        "https://github.com/o",
+        "https://github.com/o/r/tree/main",
+        "https://github.com/g/sub/r",
+        "https://github.com/o/r/",
+        "https://github.com/o/r@",
+        "https://github.com/o/r@-x",
+        "https://github.com/o/r@a:b",
+        "https://github.com/o/r@a b",
+        "https://github.com/o/..",
+        "https://user:token@github.com/o/r",
+        "https://github.com:8443/o/r",
+        "http://github.com/o/r",
+        "ftp://github.com/o/r",
+        "github.com/o/r",
+        "git@github.com:/o/r",
+        "./src",
+    ],
+)
+def test_parse_remote_rejects_other_specs(spec: str) -> None:
+    with pytest.raises(InvalidRemoteError) as error:
+        parse_remote(spec)
+    assert error.value.spec == spec
+
+
+@pytest.mark.parametrize(
+    ("argument", "expected"),
+    [
+        ("https://github.com/o/r", True),
+        ("ssh://git@host/o/r", True),
+        ("git@github.com:o/r", True),
+        ("https://example.org/anything", True),
+        (".", False),
+        ("src/main.go", False),
+        ("/abs/path", False),
+        ("dir:with:colons", False),
+        ("a/b@c:d", False),
+    ],
+)
+def test_is_remote_tells_specs_from_paths(argument: str, expected: bool) -> None:
+    assert is_remote(argument) is expected

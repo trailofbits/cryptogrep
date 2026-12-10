@@ -11,6 +11,23 @@ from urllib.parse import quote
 # A full commit ID: SHA-1, or SHA-256 in repositories that use it.
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
+# The accepted forms of a remote, each followed by an optional `@<ref>`. The
+# ref starts at the first `@` in the repository path, which is unambiguous
+# because no supported host allows `@` in owner, group or repository names.
+REMOTE_FORMS = [
+    re.compile(r"https://(?P<host>[^/@:]+)/(?P<path>.+)"),
+    re.compile(r"ssh://(?:[^/@:]+@)?(?P<host>[^/@:]+)(?::[0-9]+)?/(?P<path>.+)"),
+    # scp-like syntax, which needs a user so that it is not taken for a path.
+    re.compile(r"[^/@:\s]+@(?P<host>[^/@:\s]+):(?P<path>[^/].*)"),
+]
+# What looks like a remote rather than a local path: a URL, or scp-like
+# syntax with a user.
+REMOTE_LIKE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://|[^/@:\s]+@[^/@:\s]+:")
+# A branch, tag or commit: anything git might accept, except an option (a
+# leading `-`), a refspec (`:`) and characters no ref name may contain.
+REF = re.compile(r"[^-\s\x00-\x1f\x7f:~^?*\[\\][^\s\x00-\x1f\x7f:~^?*\[\\]*")
+SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
+
 
 class Host(Enum):
     """The kinds of Git hosting services, which format permalinks differently."""
@@ -20,6 +37,83 @@ class Host(Enum):
     BITBUCKET = "bitbucket"
     # Forgejo and Gitea, e.g. Codeberg.
     FORGEJO = "forgejo"
+
+
+HOSTS = {
+    "github.com": Host.GITHUB,
+    "gitlab.com": Host.GITLAB,
+    "bitbucket.org": Host.BITBUCKET,
+    "codeberg.org": Host.FORGEJO,
+}
+
+
+class InvalidRemoteError(Exception):
+    """A remote spec is not in one of the accepted forms."""
+
+    def __init__(self, spec: str) -> None:
+        super().__init__(spec)
+        self.spec = spec
+
+
+class UnknownHostError(Exception):
+    """A remote spec names a host whose permalink format is unknown."""
+
+    def __init__(self, host: str) -> None:
+        super().__init__(host)
+        self.host = host
+
+
+@dataclass(frozen=True)
+class Remote:
+    """
+    A remote repository to scan. `clone_url` is what git clones, `web_url`
+    the repository's page, and `ref` the branch, tag or commit to scan, or
+    None for the default branch.
+    """
+
+    clone_url: str
+    web_url: str
+    host: Host
+    ref: str | None
+
+
+def is_remote(argument: str) -> bool:
+    """Returns whether `argument` names a remote repository, not a path."""
+    return REMOTE_LIKE.match(argument) is not None
+
+
+def parse_remote(spec: str) -> Remote:
+    """
+    Parses a remote spec: `https://<host>/<owner>/<repo>`,
+    `ssh://[<user>@]<host>[:<port>]/<owner>/<repo>` or
+    `<user>@<host>:<owner>/<repo>`, where the repository may end in `.git`
+    and GitLab repositories may be in subgroups, each optionally followed by
+    `@<ref>`. Raises `UnknownHostError` for a host not in `HOSTS` and
+    `InvalidRemoteError` for anything else that is not such a spec.
+    """
+    for form in REMOTE_FORMS:
+        match = form.fullmatch(spec)
+        if match is not None:
+            break
+    else:
+        raise InvalidRemoteError(spec)
+    host_name = match["host"].lower()
+    host = HOSTS.get(host_name)
+    if host is None:
+        raise UnknownHostError(host_name)
+    path, has_ref, ref = match["path"].partition("@")
+    if has_ref and not REF.fullmatch(ref):
+        raise InvalidRemoteError(spec)
+    segments = path.removesuffix(".git").split("/")
+    nested = host is Host.GITLAB and len(segments) > 2
+    if (len(segments) != 2 and not nested) or not all(
+        SEGMENT.fullmatch(segment) and segment not in (".", "..")
+        for segment in segments
+    ):
+        raise InvalidRemoteError(spec)
+    clone_url = spec[: match.start("path")] + path
+    web_url = f"https://{host_name}/{'/'.join(segments)}"
+    return Remote(clone_url, web_url, host, ref if has_ref else None)
 
 
 @dataclass(frozen=True)

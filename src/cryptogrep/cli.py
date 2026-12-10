@@ -3,10 +3,13 @@ from __future__ import annotations
 import functools
 import json
 import re
-from collections.abc import Callable
-from contextlib import ExitStack
+import signal
+import sys
+from collections.abc import Callable, Generator
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from types import FrameType
 
 import click
 from click.shell_completion import CompletionItem
@@ -73,6 +76,33 @@ IGNORE_ALGORITHMS = click.option(
 )
 
 
+def _exit(signum: int, frame: FrameType | None) -> None:
+    sys.exit(128 + signum)
+
+
+@contextmanager
+def exiting_on_termination() -> Generator[None]:
+    """
+    Turns SIGTERM and SIGHUP into `SystemExit(128 + <signal number>)`, the
+    status a shell reports for a process killed by the signal, so that
+    temporary checkouts are removed and git is stopped before cryptogrep
+    exits. A signal that is ignored, e.g. SIGHUP under `nohup`, stays
+    ignored.
+    """
+    previous = {
+        signum: signal.getsignal(signum) for signum in (signal.SIGTERM, signal.SIGHUP)
+    }
+    for signum, handler in previous.items():
+        if handler == signal.SIG_DFL:
+            signal.signal(signum, _exit)
+    try:
+        yield
+    finally:
+        for signum, handler in previous.items():
+            if handler == signal.SIG_DFL:
+                signal.signal(signum, handler)
+
+
 class PathOrRemote(click.ParamType):
     """An existing file or directory, or a remote Git repository."""
 
@@ -119,31 +149,12 @@ class ScanOptions:
         """
         Scans the paths, turning errors into messages for the user. Remote
         repositories are cloned into temporary directories, which are
-        removed afterwards, and their files are never cached.
+        removed afterwards, also on SIGTERM and SIGHUP, and their files are
+        never cached.
         """
         try:
-            scanner = create_scanner(
-                self.languages,
-                self.catalog_dirs,
-                self.excludes,
-                self.ignore_algorithms,
-            )
-            paths = self.paths or (Path("."),)
-            local = [path for path in paths if isinstance(path, Path)]
-            # Fail on bad paths before cloning or creating the cache file.
-            scanner.check(local)
-            with ExitStack() as stack:
-                roots: list[Root] = []
-                for path in paths:
-                    if isinstance(path, Path):
-                        roots.append(path)
-                    else:
-                        origin = stack.enter_context(check_out(path))
-                        roots.append(ScanRoot(origin.root, origin))
-                if self.no_cache or not local:
-                    return scanner.scan(roots)
-                cache = stack.enter_context(Cache(self.cache_path))
-                return scanner.scan(roots, cache)
+            with exiting_on_termination():
+                return self._scan()
         except CloneError as e:
             raise click.ClickException(f"cannot clone '{e.url}'") from e
         except GitNotFoundError as e:
@@ -159,6 +170,30 @@ class ScanOptions:
             ) from e
         except NotFileOrDirectoryError as e:
             raise click.UsageError(str(e)) from e
+
+    def _scan(self) -> ScanResult:
+        scanner = create_scanner(
+            self.languages,
+            self.catalog_dirs,
+            self.excludes,
+            self.ignore_algorithms,
+        )
+        paths = self.paths or (Path("."),)
+        local = [path for path in paths if isinstance(path, Path)]
+        # Fail on bad paths before cloning or creating the cache file.
+        scanner.check(local)
+        with ExitStack() as stack:
+            roots: list[Root] = []
+            for path in paths:
+                if isinstance(path, Path):
+                    roots.append(path)
+                else:
+                    origin = stack.enter_context(check_out(path))
+                    roots.append(ScanRoot(origin.root, origin))
+            if self.no_cache or not local:
+                return scanner.scan(roots)
+            cache = stack.enter_context(Cache(self.cache_path))
+            return scanner.scan(roots, cache)
 
 
 SCAN_OPTIONS = [

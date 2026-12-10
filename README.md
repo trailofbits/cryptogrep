@@ -170,6 +170,11 @@ example because it or the ref does not exist, cryptogrep stops with
 `cannot clone '<url>'` and exit status 1; run `git clone` on the URL to see
 why. If git is missing, it stops with `failed to run git` and exit status 1.
 
+A scan stopped with Ctrl-C exits with status 1. One stopped with SIGTERM or
+SIGHUP, for example by `kill` or by closing the terminal, exits silently
+with status 128 plus the signal number (143 or 129). In each case git is
+stopped and the temporary directories are removed first.
+
 ### The cache
 
 Results are cached per file in `./cryptogrep.db`. A file is parsed again when

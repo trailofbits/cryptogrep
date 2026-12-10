@@ -1,8 +1,12 @@
 import json
 import os
+import shutil
+import signal
 import sqlite3
 import subprocess
+import sys
 import tempfile
+import time
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -10,7 +14,7 @@ import pytest
 from click.testing import CliRunner
 
 from cryptogrep import cache as cache_module
-from cryptogrep.cli import main
+from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
@@ -772,6 +776,94 @@ def test_checkouts_are_removed_when_interrupted(
     result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
     assert result.exit_code == 1
     assert list(temporary.iterdir()) == []
+
+
+def test_signal_handlers_are_restored_and_ignored_signals_stay_ignored() -> None:
+    previous = {
+        signal.SIGTERM: signal.signal(signal.SIGTERM, signal.SIG_DFL),
+        signal.SIGHUP: signal.signal(signal.SIGHUP, signal.SIG_IGN),
+    }
+    try:
+        with exiting_on_termination():
+            assert signal.getsignal(signal.SIGTERM) != signal.SIG_DFL
+            assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+        assert signal.getsignal(signal.SIGTERM) == signal.SIG_DFL
+        assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+    finally:
+        for signum, handler in previous.items():
+            signal.signal(signum, handler)
+
+
+def wait_for(path: Path) -> None:
+    deadline = time.monotonic() + 20
+    while not path.exists():
+        assert time.monotonic() < deadline, f"'{path}' was not created"
+        time.sleep(0.05)
+
+
+def is_running(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+@pytest.mark.parametrize(
+    ("signum", "status"),
+    [
+        (signal.SIGTERM, 128 + signal.SIGTERM),
+        (signal.SIGHUP, 128 + signal.SIGHUP),
+        # Ctrl-C: click prints "Aborted!" and exits with 1.
+        (signal.SIGINT, 1),
+    ],
+)
+def test_checkouts_are_removed_when_signalled_during_a_fetch(
+    github: Path, tmp_path: Path, signum: signal.Signals, status: int
+) -> None:
+    # git, except that `git fetch` records its process ID and hangs.
+    real_git = shutil.which("git")
+    assert real_git is not None
+    fetching = tmp_path / "fetching"
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    wrapper = bin_dir / "git"
+    wrapper.write_text(
+        "#!/bin/sh\n"
+        'for arg; do if [ "$arg" = fetch ]; then\n'
+        f'  echo $$ > "{fetching}.tmp"; mv "{fetching}.tmp" "{fetching}"\n'
+        "  exec sleep 60\n"
+        "fi; done\n"
+        f'exec "{real_git}" "$@"\n'
+    )
+    wrapper.chmod(0o755)
+    temporary = tmp_path / "tmp"
+    temporary.mkdir()
+    environment = {
+        **os.environ,
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        "TMPDIR": str(temporary),
+    }
+    process = subprocess.Popen(
+        [sys.executable, "-m", "cryptogrep", "scan", "https://github.com/o/r"],
+        env=environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        wait_for(fetching)
+        assert list(temporary.iterdir()) != []
+        # Only to cryptogrep, as `kill` does: git must be stopped by it.
+        process.send_signal(signum)
+        _, stderr = process.communicate(timeout=20)
+    finally:
+        process.kill()
+        process.wait()
+    assert process.returncode == status, stderr
+    assert "Traceback" not in stderr
+    assert list(temporary.iterdir()) == []
+    assert not is_running(int(fetching.read_text()))
 
 
 @pytest.mark.parametrize(

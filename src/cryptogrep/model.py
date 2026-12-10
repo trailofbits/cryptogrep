@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import codecs
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -31,7 +32,11 @@ class Span:
 
 def _column(data: bytes, offset: int, byte_column: int) -> int:
     """Converts a tree-sitter byte column to a 1-based character column."""
-    line = data[offset - byte_column : offset]
+    start = offset - byte_column
+    if start == 0 and data.startswith(codecs.BOM_UTF8):
+        # Editors don't show a byte order mark, so it takes up no column.
+        start = min(len(codecs.BOM_UTF8), offset)
+    line = data[start:offset]
     return len(line.decode("utf-8", errors="replace")) + 1
 
 

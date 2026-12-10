@@ -4,7 +4,7 @@ import json
 import re
 import tomllib
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import KeysView, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NotRequired, TypedDict, TypeGuard
@@ -49,7 +49,12 @@ class Catalog:
     def __init__(self, ignore_api_types: re.Pattern[str] | None = None) -> None:
         self._index: dict[tuple[str, str], list[Hit]] = defaultdict(list)
         self._ignore_api_types = ignore_api_types
-        self.libraries: list[str] = []
+        self._libraries: dict[str, None] = {}
+
+    @property
+    def libraries(self) -> KeysView[str]:
+        """The libraries added so far, in the order they were first added."""
+        return self._libraries.keys()
 
     def add_dir(self, directory: Path) -> None:
         """Adds every `*.toml` file in `directory`. Missing directories are ignored."""
@@ -86,7 +91,7 @@ class Catalog:
             raise CatalogError(f"{source}: 'modules' must be a non-empty table")
         for module, entry in modules.items():
             self._add_module(library, module, entry, source)
-        self.libraries.append(library)
+        self._libraries[library] = None
 
     def _add_module(
         self, library: str, module: str, entry: object, source: str

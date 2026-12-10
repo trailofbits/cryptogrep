@@ -115,3 +115,12 @@ def test_dot_imports_only_provide_exported_names(tmp_path: Path) -> None:
     )
     sites = load_plugin("go").scan_file(source).sites
     assert [s.text for s in sites] == ["Sum", "Énorme"]
+
+
+def test_columns_ignore_a_byte_order_mark(tmp_path: Path) -> None:
+    text = 'package main; import "crypto/md5"; func main() { md5.Sum(nil) }\n'
+    source = tmp_path / "main.go"
+    source.write_bytes(b"\xef\xbb\xbf" + text.encode())
+    [site] = load_plugin("go").scan_file(source).sites
+    start = text.index("md5.Sum") + 1
+    assert site.location.span == Span(1, start, 1, start + len("md5.Sum"))

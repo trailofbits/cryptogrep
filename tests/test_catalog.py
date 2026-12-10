@@ -123,7 +123,7 @@ def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path: Path) -> No
     catalog = Catalog()
     catalog.add_dir(tmp_path)
     catalog.add_dir(tmp_path / "missing")
-    assert catalog.libraries == ["crypto"]
+    assert list(catalog.libraries) == ["crypto"]
 
 
 def test_dump_catalog_round_trips() -> None:
@@ -145,3 +145,12 @@ def test_unreadable_catalog_files_are_rejected(
         path.write_text(text)
     with pytest.raises(CatalogError, match=f"{re.escape(str(path))}: {message}"):
         Catalog().add_file(path)
+
+
+def test_libraries_are_listed_once_and_read_only() -> None:
+    catalog = Catalog()
+    catalog.add(CATALOG)
+    catalog.add({**CATALOG, "library": "other"})
+    catalog.add(CATALOG)
+    assert list(catalog.libraries) == ["crypto", "other"]
+    assert not hasattr(catalog.libraries, "append")

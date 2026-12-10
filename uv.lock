@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-12-03T10:24:32.859045Z"
+exclude-newer = "2026-12-03T10:50:54.964431Z"
 exclude-newer-span = "P1W"
 
 [[package]]
@@ -26,7 +26,6 @@ wheels = [
 
 [[package]]
 name = "cryptogrep"
-version = "1.0.0.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "click" },

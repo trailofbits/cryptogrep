@@ -1,6 +1,6 @@
 [project]
 name = "cryptogrep"
-version = "1.0.0.dev0"
+dynamic = ["version"]
 description = "Inventory cryptographic API use in source code"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -19,6 +19,9 @@ dev = ["prek>=0.6", "pytest>=8", "ruff>=0.14", "ty>=1.0"]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/cryptogrep/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/cryptogrep"]

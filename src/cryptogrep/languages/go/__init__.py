@@ -71,7 +71,8 @@ class Plugin(LanguagePlugin):
         package = next(
             (node_text(data, c["package"][0]) for c in captures if "package" in c), ""
         )
-        module = path.parent.relative_to(root).as_posix().removeprefix(".")
+        relative = path.parent.relative_to(root).as_posix()
+        module = "" if relative == "." else relative
         names = [node_text(data, c["def.name"][0]) for c in captures if "def.name" in c]
         return [
             Definition(module, name, f"{package}.{name}")

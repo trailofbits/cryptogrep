@@ -54,6 +54,11 @@ class BuildResult:
     unreadable: list[Path]
 
 
+def join_module(prefix: str, module: str) -> str:
+    """Joins `prefix` and `module` with one slash, or none if either is empty."""
+    return "/".join(part for part in (prefix.rstrip("/"), module) if part)
+
+
 def build_catalog(
     plugin: LanguagePlugin,
     root: Path,
@@ -65,8 +70,9 @@ def build_catalog(
     """
     Builds a catalog for the library source under `root`. Functions that
     match no keyword are classified as `library/<library>`. `prefix` is
-    prepended to every module name, e.g. a Go module path. Files that cannot
-    be read are logged, skipped and listed in the result.
+    joined to every module name with a slash, e.g. a Go module path. Paths
+    matching the plugin's `library_excludes` or `excludes` are skipped.
+    Files that cannot be read are logged, skipped and listed in the result.
     """
     classifier = classifier or Classifier()
     symbols: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
@@ -76,7 +82,9 @@ def build_catalog(
         logger.warning(f"cannot read '{path}'")
         unreadable.append(path)
 
-    scanner = Scanner([plugin], {}, excludes, default_plugin=plugin)
+    scanner = Scanner(
+        [plugin], {}, [*plugin.library_excludes, *excludes], default_plugin=plugin
+    )
     for library_root, path, _ in scanner.walk([root], on_error):
         logger.info(f"parsing '{path}'")
         try:
@@ -85,7 +93,7 @@ def build_catalog(
             on_error(path, e)
             continue
         for definition in definitions:
-            module = (prefix + definition.module).rstrip("/")
+            module = join_module(prefix, definition.module)
             api_types = classifier.classify(definition.search_text)
             symbols[module][definition.name] += api_types or [f"library/{library}"]
     modules = {

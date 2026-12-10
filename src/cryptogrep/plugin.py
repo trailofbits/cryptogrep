@@ -26,7 +26,9 @@ class LanguagePlugin(ABC):
     `cryptogrep/languages/` that contains:
 
       - `language.toml` with `name` (the package name), `grammar` (a
-        tree-sitter-language-pack name) and `extensions`
+        tree-sitter-language-pack name), `extensions` and optionally
+        `library_excludes`, exclude patterns for paths in a library's
+        source that are not part of its API (used to build catalogs)
       - `queries.scm` with the tree-sitter queries the plugin runs
       - `__init__.py` defining `Plugin`, a subclass of this class
     """
@@ -42,6 +44,9 @@ class LanguagePlugin(ABC):
             )
         self.name: str = config["name"]
         self.extensions: frozenset[str] = frozenset(config["extensions"])
+        self.library_excludes: tuple[str, ...] = tuple(
+            config.get("library_excludes", ())
+        )
         self.grammar = Grammar(config["grammar"])
         self.query = self.grammar.query(query_source)
         self.fingerprint = fingerprint(directory)

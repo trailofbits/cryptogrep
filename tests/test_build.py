@@ -103,3 +103,54 @@ def test_build_lists_unreadable_files(
     assert f"cannot read '{bad}'\n" in log_sink.getvalue()
     assert f"parsing '{good}'\n" in log_sink.getvalue()
     assert list(tomllib.loads(result.catalog)["modules"]) == [good.name]
+
+
+def test_build_go_skips_directories_the_go_tool_ignores(tmp_path: Path) -> None:
+    for directory in [
+        "testdata",
+        "_asm",
+        ".hidden/pkg",
+        "internal/poly",
+        "pkg/internal",
+    ]:
+        write(tmp_path / directory / "x.go", "package x\nfunc Hidden() {}\n")
+    write(tmp_path / "pkg" / "p.go", "package pkg\nfunc Seal() {}\n")
+    result = build_catalog(load_plugin("go"), tmp_path, "example", prefix="ex.com/m")
+    assert list(tomllib.loads(result.catalog)["modules"]) == ["ex.com/m/pkg"]
+
+
+def test_go_definitions_keep_hidden_directory_names(tmp_path: Path) -> None:
+    hidden = write(tmp_path / ".hidden" / "pkg" / "x.go", "package x\nfunc F() {}\n")
+    top = write(tmp_path / "x.go", "package x\nfunc G() {}\n")
+    plugin = load_plugin("go")
+    assert plugin.definitions(hidden, tmp_path) == [
+        Definition(".hidden/pkg", "F", "x.F")
+    ]
+    assert plugin.definitions(top, tmp_path) == [Definition("", "G", "x.G")]
+
+
+@pytest.mark.parametrize(
+    "prefix", ["example.com/lib", "example.com/lib/", "example.com/lib//"]
+)
+def test_build_go_joins_the_prefix_with_one_slash(tmp_path: Path, prefix: str) -> None:
+    write(tmp_path / "lib.go", "package lib\nfunc Seal() {}\n")
+    write(tmp_path / "aead" / "aead.go", "package aead\nfunc Open() {}\n")
+    result = build_catalog(load_plugin("go"), tmp_path, "example", prefix=prefix)
+    modules = tomllib.loads(result.catalog)["modules"]
+    assert sorted(modules) == ["example.com/lib", "example.com/lib/aead"]
+
+
+@pytest.mark.parametrize(
+    "prefix, module",
+    [
+        ("", "lib/hash.h"),
+        ("vendor", "vendor/lib/hash.h"),
+        ("vendor/", "vendor/lib/hash.h"),
+    ],
+)
+def test_build_cpp_joins_the_prefix_with_one_slash(
+    tmp_path: Path, prefix: str, module: str
+) -> None:
+    write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(const char *in);\n")
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", prefix=prefix)
+    assert list(tomllib.loads(result.catalog)["modules"]) == [module]

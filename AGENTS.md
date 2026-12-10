@@ -44,6 +44,11 @@ tables and their colors, and JSON indented with four spaces. This is a product
 requirement, not legacy support. When a change to the interface is needed,
 say why in the commit message.
 
+All new or changed user-visible text (help, log messages, warnings, errors,
+summaries, report output) must be approved by the user before it is
+committed; approved wording is recorded in .claude/plans/ui-strings.md
+(local). Paths in user-visible text are quoted with single quotes.
+
 ## Tooling
 
 The project uses uv, ruff, ty and prek. All are dev dependencies locked in

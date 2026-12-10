@@ -37,8 +37,6 @@ Language grammars are downloaded the first time each language is scanned.
 
 ## Scanning a code base
 
-![Output from cryptogrep report](doc/cryptogrep-report.gif)
-
 All scanning commands take the files or directories to scan as arguments, and
 scan the current directory by default. Use `-l LANGUAGE` (repeatable) to
 restrict languages. Run any command with `--help` for all options.

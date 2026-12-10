@@ -97,7 +97,8 @@ def make_plugin_package(directory: Path, name: str) -> None:
         "from cryptogrep.plugin import LanguagePlugin\n"
         "class Plugin(LanguagePlugin):\n"
         "    def scan_file(self, file: SourceFile) -> FileScan:\n"
-        "        return FileScan([])\n"
+        "        data = file.path.read_bytes()\n"
+        "        return FileScan([], {file.path: self.digest(data)})\n"
     )
     (directory / "language.toml").write_text(
         f'name = "{name}"\ngrammar = "go"\nextensions = ["go"]\n'

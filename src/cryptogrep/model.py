@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import codecs
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -177,7 +177,7 @@ class FileScan:
     # bytes that were read, rather than hashing the files afterwards, keeps a
     # file that changes during a scan from being cached under its new
     # contents.
-    dependencies: dict[Path, str | None] = field(default_factory=dict)
+    dependencies: dict[Path, str | None]
 
 
 @dataclass(frozen=True)

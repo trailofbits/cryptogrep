@@ -209,6 +209,11 @@ class Scanner:
                 return sites
         logger.info(f"parsing '{file.path}'")
         result = plugin.scan_file(file)
+        if result.dependencies.get(file.path) is None:
+            # A cache entry without it would stay valid whatever the file holds.
+            raise ValueError(
+                f"the {plugin.name} plugin did not record the digest of '{file.path}'"
+            )
         if cache is not None:
             cache.put(file, plugin.fingerprint, result)
         return result.sites

@@ -405,3 +405,21 @@ def test_a_reused_scanner_sees_edited_headers(tmp_path: Path) -> None:
     header.write_text("#include <openssl/md5.h>\n")
     second = scanner.scan([source])
     assert [finding.module for finding in second.findings] == ["openssl/md5.h"]
+
+
+@pytest.mark.parametrize(
+    "dependencies", [{}, {Path("/elsewhere.go"): "0" * 64}], ids=["none", "others"]
+)
+def test_a_scan_without_the_digest_of_the_scanned_file_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dependencies: dict[Path, str]
+) -> None:
+    source = write(tmp_path / "a.go", GO_SOURCE)
+    plugin = load_plugin("go")
+
+    def scan_file(file: SourceFile) -> FileScan:
+        return FileScan([], dict(dependencies))
+
+    monkeypatch.setattr(plugin, "scan_file", scan_file)
+    scanner = Scanner([plugin], {"go": Catalog()})
+    with pytest.raises(ValueError, match="did not record the digest of '.*a.go'"):
+        scanner.scan([source])

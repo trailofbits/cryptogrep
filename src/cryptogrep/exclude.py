@@ -55,6 +55,11 @@ def _translate(pattern: str) -> str:
     i = 0
     while i < len(pattern):
         char = pattern[i]
+        if char == "\\" and i + 1 < len(pattern):
+            # Gitignore's escape: the next character is always literal.
+            parts.append(re.escape(pattern[i + 1]))
+            i += 2
+            continue
         if pattern.startswith("**", i) and (i == 0 or pattern[i - 1] == "/"):
             if i + 2 == len(pattern):
                 parts.append(".*")
@@ -92,10 +97,25 @@ def _translate_class(content: str) -> str:
     negated = content.startswith("!")
     if negated:
         content = content[1:]
-    content = content.replace("\\", "\\\\")
+    # A `]` right after `[` or `[!` is a literal member, not the closing
+    # bracket (see `_class_end`); it must stay first so `re` reads it the
+    # same way. A `^` there would otherwise be read as negation.
+    prefix = ""
+    if content.startswith("]"):
+        prefix, content = "]", content[1:]
+    elif not negated and content.startswith("^"):
+        prefix, content = "\\^", content[1:]
+    members = []
+    for member in content:
+        if member == "/":
+            continue  # Like `*` and `?`, a class never matches a separator.
+        if member in "\\[&~|":
+            members.append("\\" + member)
+        else:
+            members.append(member)
+    body = "".join(members)
     if negated:
-        # Like `*` and `?`, a negated class never matches a separator.
-        return f"[^/{content}]"
-    if content.startswith("^"):
-        content = "\\" + content
-    return f"[{content}]"
+        return f"[^{prefix}/{body}]"
+    if not prefix and not body:
+        return "(?!)"  # An empty class never matches.
+    return f"[{prefix}{body}]"

@@ -1,3 +1,5 @@
+import warnings
+
 import pytest
 
 from cryptogrep.exclude import Excludes
@@ -16,6 +18,16 @@ from cryptogrep.exclude import Excludes
         ("?.go", "pkg/a.go", False, True),
         ("[ab].go", "pkg/b.go", False, True),
         ("[!ab].go", "pkg/b.go", False, False),
+        # A `]` right after `[` or `[!` is a literal member of the class.
+        ("[!]]x", "ax", False, True),
+        ("[!]]x", "]x", False, False),
+        ("[]a]x", "]x", False, True),
+        # A character class never matches a path separator, even if `/` is
+        # one of its members.
+        ("a[/]b", "a/b", False, False),
+        # `\x` is a literal `x`, not the special character `x`.
+        (r"\*.go", "*.go", False, True),
+        (r"\*.go", "a.go", False, False),
         # With a slash, a pattern is anchored to the root.
         ("vendor/legacy", "vendor/legacy", True, True),
         ("vendor/legacy", "x/vendor/legacy", True, False),
@@ -52,3 +64,18 @@ def test_any_pattern_excludes() -> None:
 
 def test_no_patterns_exclude_nothing() -> None:
     assert not Excludes([]).match("a.go", False)
+
+
+@pytest.mark.parametrize(
+    "pattern, path, matches",
+    [
+        ("[[]x", "[x", True),
+        ("[[]x", "ax", False),
+    ],
+)
+def test_character_class_with_bracket_does_not_warn(
+    pattern: str, path: str, matches: bool
+) -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert Excludes([pattern]).match(path, False) == matches

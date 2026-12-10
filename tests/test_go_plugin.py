@@ -1,0 +1,66 @@
+import pytest
+
+from cryptogrep.languages import load_plugin
+from cryptogrep.languages.go import default_package_name
+from cryptogrep.model import Span
+
+
+@pytest.mark.parametrize(
+    "import_path, name",
+    [
+        ("crypto/sha512", "sha512"),
+        ("crypto", "crypto"),
+        ("github.com/tink-crypto/tink-go/v2", "tink-go"),
+        ("github.com/tink-crypto/tink-go/v2/aead", "aead"),
+        ("gopkg.in/yaml.v3", "yaml"),
+    ],
+)
+def test_default_package_name(import_path, name):
+    assert default_package_name(import_path) == name
+
+
+def test_scan_file_resolves_imports(tmp_path):
+    source = tmp_path / "main.go"
+    source.write_text(
+        "package main\n"
+        "import (\n"
+        '  h "crypto/sha512"\n'
+        '  . "crypto/md5"\n'
+        '  _ "crypto/sha256"\n'
+        '  "crypto/aes"\n'
+        ")\n"
+        "func main() { h.New(); Sum(nil); aes.NewCipher(k); local.Call(); a.b.c() }\n"
+    )
+    sites = load_plugin("go").scan_file(source).sites
+    assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
+        ("h.New", "New", {"crypto/sha512"}),
+        ("Sum", "Sum", {"crypto/md5"}),
+        ("aes.NewCipher", "NewCipher", {"crypto/aes"}),
+    ]
+    assert sites[0].location.path == source.resolve()
+    assert sites[0].location.span == Span(8, 15, 8, 20)
+
+
+def test_generic_calls(tmp_path):
+    source = tmp_path / "main.go"
+    source.write_text(
+        "package main\n"
+        'import (\n  "example.com/kdf"\n  . "example.com/util"\n)\n'
+        "func main() { kdf.Derive[Key](x); kdf.Pair[A, B](y); Map[int](z) }\n"
+    )
+    sites = load_plugin("go").scan_file(source).sites
+    assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
+        ("kdf.Derive[Key]", "Derive", {"example.com/kdf"}),
+        ("kdf.Pair[A, B]", "Pair", {"example.com/kdf"}),
+        ("Map[int]", "Map", {"example.com/util"}),
+    ]
+
+
+def test_columns_count_characters(tmp_path):
+    source = tmp_path / "main.go"
+    source.write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n'
+    )
+    [site] = load_plugin("go").scan_file(source).sites
+    # "é" is two bytes in UTF-8 but one character.
+    assert site.location.span == Span(3, 24, 3, 31)

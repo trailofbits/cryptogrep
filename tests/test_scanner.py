@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.cache import Cache
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import FileScan, LocalOrigin, SourceFile
@@ -274,3 +275,34 @@ def test_scan_follows_headers_outside_the_scanned_directory(tmp_path: Path) -> N
     assert result.dependencies == {(tmp_path / "include" / "app.h").resolve()}
     [finding] = create_scanner(["cpp"]).scan([tmp_path / "src"]).findings
     assert (finding.relative_path, finding.text) == (Path("m.c"), "SHA256")
+
+
+def test_scan_uses_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    source = write(tmp_path / "src" / "main.go", GO_SOURCE)
+    plugin = load_plugin("go")
+    catalog = Catalog()
+    catalog.add(GO_CATALOG)
+    with Cache(tmp_path / "cache.db") as cache:
+        scanner = Scanner([plugin], {"go": catalog}, cache=cache)
+        first = scanner.scan([tmp_path / "src"])
+        assert len(first.findings) == 1
+
+        def fail(file: SourceFile) -> FileScan:
+            raise AssertionError(f"{file.path} was parsed despite a cache hit")
+
+        monkeypatch.setattr(plugin, "scan_file", fail)
+        assert scanner.scan([tmp_path / "src"]) == first
+    assert "INFO" in log_sink.getvalue()
+    assert "using cached results for 'main.go'\n" in log_sink.getvalue()
+    assert f"parsing {source}\n" in log_sink.getvalue()
+
+
+def test_create_scanner_passes_the_cache(tmp_path: Path) -> None:
+    path = write(tmp_path / "main.go", GO_SOURCE)
+    with Cache(tmp_path / "cache.db") as cache:
+        create_scanner(["go"], cache=cache).scan([path])
+    with Cache(tmp_path / "cache.db") as cache:
+        file = SourceFile(path, LocalOrigin())
+        assert cache.get(file, load_plugin("go").fingerprint) is not None

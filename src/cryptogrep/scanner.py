@@ -8,10 +8,11 @@ from pathlib import Path
 
 from loguru import logger
 
+from .cache import Cache
 from .catalog import Catalog
 from .exclude import Excludes
 from .languages import available_languages, load_plugin
-from .model import Finding, LocalOrigin, SourceFile
+from .model import Finding, LocalOrigin, SourceFile, UsageSite
 from .plugin import LanguagePlugin
 
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
@@ -44,7 +45,8 @@ class Scanner:
     """
     Scans files with language plugins and matches their usage sites against
     each language's catalog. `default_plugin`, if given, scans explicitly
-    named files whose extension no plugin claims.
+    named files whose extension no plugin claims. With a `cache`, files whose
+    usage sites are cached are not parsed again.
     """
 
     def __init__(
@@ -53,8 +55,10 @@ class Scanner:
         catalogs: dict[str, Catalog],
         excludes: Sequence[str] = (),
         default_plugin: LanguagePlugin | None = None,
+        cache: Cache | None = None,
     ) -> None:
         self._plugins = list(plugins)
+        self._cache = cache
         self._catalogs = catalogs
         self._excludes = Excludes(excludes)
         self._default_plugin = default_plugin
@@ -157,14 +161,13 @@ class Scanner:
             unreadable.append(path)
 
         for root, path, plugin in self.walk(roots, on_error):
-            logger.info(f"parsing {path}")
             try:
-                result = plugin.scan_file(SourceFile(path, LocalOrigin()))
+                sites = self._scan_file(root, SourceFile(path, LocalOrigin()), plugin)
             except OSError as e:
                 on_error(path, e)
                 continue
             catalog = self._catalogs[plugin.name]
-            for site in result.sites:
+            for site in sites:
                 for hit in catalog.lookup(site.target):
                     findings.append(
                         Finding(
@@ -177,6 +180,21 @@ class Scanner:
                         )
                     )
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
+
+    def _scan_file(
+        self, root: Path, file: SourceFile, plugin: LanguagePlugin
+    ) -> list[UsageSite]:
+        if self._cache is not None:
+            sites = self._cache.get(file, plugin.fingerprint)
+            if sites is not None:
+                relative = file.path.relative_to(root)
+                logger.info(f"using cached results for '{relative}'")
+                return sites
+        logger.info(f"parsing {file.path}")
+        result = plugin.scan_file(file)
+        if self._cache is not None:
+            self._cache.put(file, plugin.fingerprint, result)
+        return result.sites
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
         return self._by_extension.get(path.suffix.removeprefix("."))
@@ -192,6 +210,7 @@ def create_scanner(
     catalog_dirs: Sequence[Path] = (),
     excludes: Sequence[str] = (),
     ignore_api_types: str | None = None,
+    cache: Cache | None = None,
 ) -> Scanner:
     """
     Creates a scanner for `languages` (default: all). Catalogs are loaded from
@@ -210,4 +229,4 @@ def create_scanner(
         catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
     default_plugin = plugins[0] if len(requested) == 1 else None
-    return Scanner(plugins, catalogs, excludes, default_plugin)
+    return Scanner(plugins, catalogs, excludes, default_plugin, cache)

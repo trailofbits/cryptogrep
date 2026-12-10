@@ -8,6 +8,7 @@ from cryptogrep.build import Classifier, build_catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
 from cryptogrep.model import Definition
+from cryptogrep.scanner import create_scanner
 
 
 @pytest.mark.parametrize(
@@ -154,3 +155,23 @@ def test_build_cpp_joins_the_prefix_with_one_slash(
     write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(const char *in);\n")
     result = build_catalog(load_plugin("cpp"), tmp_path, "lib", prefix=prefix)
     assert list(tomllib.loads(result.catalog)["modules"]) == [module]
+
+
+def test_a_built_catalog_finds_uses_of_the_library(tmp_path: Path) -> None:
+    write(tmp_path / "lib" / "aead" / "aead.go", "package aead\nfunc Seal() {}\n")
+    result = build_catalog(
+        load_plugin("go"), tmp_path / "lib", "Example", prefix="example.com/lib"
+    )
+    catalogs = tmp_path / "catalogs" / "go"
+    write(catalogs / "example.toml", result.catalog)
+    source = write(
+        tmp_path / "app" / "main.go",
+        'package main\nimport "example.com/lib/aead"\nfunc main() { aead.Seal() }\n',
+    )
+    scanner = create_scanner(["go"], [tmp_path / "catalogs"])
+    [finding] = scanner.scan([source]).findings
+    assert (finding.library, finding.module, finding.api_type) == (
+        "Example",
+        "example.com/lib/aead",
+        "library/Example",
+    )

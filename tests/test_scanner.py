@@ -1,5 +1,6 @@
 import io
 import os
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -341,3 +342,52 @@ def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
     with Cache(tmp_path / "cache.db") as cache:
         file = SourceFile(source, LocalOrigin())
         assert cache.get(file, plugin.fingerprint) is None
+
+
+def test_cached_sites_are_matched_against_the_current_catalog(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = write(tmp_path / "main.go", GO_SOURCE)
+    plugin = load_plugin("go")
+    first = Catalog()
+    first.add(GO_CATALOG)
+    with Cache(tmp_path / "cache.db") as cache:
+        Scanner([plugin], {"go": first}).scan([source], cache)
+
+        def fail(file: SourceFile) -> FileScan:
+            raise AssertionError(f"{file.path} was parsed despite a cache hit")
+
+        monkeypatch.setattr(plugin, "scan_file", fail)
+        renamed = Catalog()
+        renamed.add({**GO_CATALOG, "library": "renamed"})
+        result = Scanner([plugin], {"go": renamed}).scan([source], cache)
+        assert [finding.library for finding in result.findings] == ["renamed"]
+        ignoring = Catalog(re.compile("MD5"))
+        ignoring.add(GO_CATALOG)
+        assert Scanner([plugin], {"go": ignoring}).scan([source], cache).findings == []
+
+
+def test_editing_a_header_rescans_only_its_includers(
+    tmp_path: Path, log_sink: io.StringIO
+) -> None:
+    write(tmp_path / "crypto.h", "#include <openssl/sha.h>\n")
+    write(tmp_path / "other.h", "#include <openssl/rand.h>\n")
+    write(tmp_path / "a.c", '#include "crypto.h"\nvoid f(void) { SHA256(d, 1, o); }\n')
+    write(tmp_path / "b.c", '#include "other.h"\nvoid g(void) { RAND_bytes(b, 1); }\n')
+    scanner = create_scanner(["cpp"])
+    with Cache(tmp_path / "cache.db") as cache:
+        scanner.scan([tmp_path], cache)
+    write(tmp_path / "crypto.h", "#include <openssl/md5.h>\n")
+    log_sink.truncate(0)
+    log_sink.seek(0)
+    with Cache(tmp_path / "cache.db") as cache:
+        result = create_scanner(["cpp"]).scan([tmp_path], cache)
+    parsed = sorted(
+        Path(line.split("parsing '")[1].rstrip("'")).name
+        for line in log_sink.getvalue().splitlines()
+        if "parsing '" in line
+    )
+    assert parsed == ["a.c", "crypto.h"]
+    assert [(f.relative_path.name, f.module) for f in result.findings] == [
+        ("b.c", "openssl/rand.h")
+    ]

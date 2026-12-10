@@ -1,9 +1,10 @@
-import logging
+import io
 import os
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from loguru import logger
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
@@ -216,24 +217,28 @@ def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -
     assert result.unreadable == [locked]
 
 
-def test_walk_logs_a_dangling_symlink(
-    scanner: Scanner, tmp_path: Path, caplog: pytest.LogCaptureFixture
-) -> None:
+def test_walk_logs_a_dangling_symlink(scanner: Scanner, tmp_path: Path) -> None:
     (tmp_path / "broken.go").symlink_to(tmp_path / "missing.go")
-    with caplog.at_level(logging.INFO):
+    sink = io.StringIO()
+    handler_id = logger.add(sink, level="INFO")
+    try:
         assert list(scanner.walk([tmp_path])) == []
-    assert "broken.go" in caplog.text
+    finally:
+        logger.remove(handler_id)
+    assert "broken.go" in sink.getvalue()
 
 
-def test_walk_logs_a_symlinked_directory(
-    scanner: Scanner, tmp_path: Path, caplog: pytest.LogCaptureFixture
-) -> None:
+def test_walk_logs_a_symlinked_directory(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "real" / "a.go", GO_SOURCE)
     (tmp_path / "link").symlink_to(tmp_path / "real")
-    with caplog.at_level(logging.INFO):
+    sink = io.StringIO()
+    handler_id = logger.add(sink, level="INFO")
+    try:
         paths = [path.name for _, path, _ in scanner.walk([tmp_path])]
+    finally:
+        logger.remove(handler_id)
     assert paths == ["a.go"]
-    assert "link" in caplog.text
+    assert "link" in sink.getvalue()
 
 
 def test_scan_continues_past_a_directory_that_cannot_be_entered(

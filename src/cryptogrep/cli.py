@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import json
-import logging
 from pathlib import Path
 
 import click
 from click_help_colors import HelpColorsGroup
 
+from . import log
 from .catalog import CatalogError
 from .languages import available_languages
 from .scanner import UnknownFileTypeError, create_scanner
@@ -15,11 +15,12 @@ from .scanner import UnknownFileTypeError, create_scanner
 @click.group(
     cls=HelpColorsGroup, help_headers_color="yellow", help_options_color="blue"
 )
-@click.option("-v", "--verbose", count=True, help="Log more (repeat for debug output).")
-def main(verbose: int) -> None:
+def main() -> None:
     """Inventory cryptographic API use in source code."""
-    level = {0: logging.WARNING, 1: logging.INFO}.get(verbose, logging.DEBUG)
-    logging.basicConfig(level=level, format="%(levelname)s %(message)s")
+    try:
+        log.init()
+    except log.InvalidLevelError as e:
+        raise click.UsageError(str(e)) from e
 
 
 @main.command()

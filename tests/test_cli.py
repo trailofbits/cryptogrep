@@ -28,10 +28,34 @@ def test_help_without_a_terminal_is_plain() -> None:
     assert "\x1b[" not in result.output
 
 
+def test_scan_logs_parsing_at_the_default_level() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    assert f"🚀 - parsing {FIXTURE}" in result.stderr
+
+
+def test_scan_logs_nothing_above_the_log_level(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("LOG_LEVEL", "WARNING")
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    assert "🚀" not in result.stderr
+
+
+def test_scan_rejects_an_invalid_log_level(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LOG_LEVEL", "VERBOSE")
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert "VERBOSE" in result.output
+    for level in ["TRACE", "DEBUG", "INFO", "WARNING", "ERROR"]:
+        assert level in result.output
+
+
 def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
-    findings = json.loads(result.output)
+    findings = json.loads(result.stdout)
     assert ("sha.New", "algorithm/hash/SHA2") in {
         (finding["text"], finding["api_type"]) for finding in findings
     }
@@ -40,7 +64,7 @@ def test_scan_prints_json_findings() -> None:
 def test_scan_json_has_only_uri_locations() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
-    findings = json.loads(result.output)
+    findings = json.loads(result.stdout)
     assert findings
     for finding in findings:
         assert set(finding) == {"uri", "text", "library", "module", "api_type"}
@@ -55,7 +79,7 @@ def test_scan_ignore_api_types() -> None:
         main, ["scan", str(FIXTURE), "--ignore-api-types", "library|generic"]
     )
     assert result.exit_code == 0, result.output
-    api_types = {finding["api_type"] for finding in json.loads(result.output)}
+    api_types = {finding["api_type"] for finding in json.loads(result.stdout)}
     assert api_types and not any(
         t.startswith(("library", "generic")) for t in api_types
     )
@@ -76,7 +100,7 @@ def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
         main, ["scan", str(source), "--catalog", str(tmp_path / "catalogs")]
     )
     assert result.exit_code == 0, result.output
-    assert [f["library"] for f in json.loads(result.output)] == ["kms"]
+    assert [f["library"] for f in json.loads(result.stdout)] == ["kms"]
 
 
 def test_scan_defaults_to_current_directory_and_excludes(
@@ -92,7 +116,7 @@ def test_scan_defaults_to_current_directory_and_excludes(
         main, ["scan", "--exclude", "vendor", "--exclude", "*_test.go"]
     )
     assert result.exit_code == 0, result.output
-    [finding] = json.loads(result.output)
+    [finding] = json.loads(result.stdout)
     assert uri_path(finding["uri"]) == (tmp_path / "main.go").as_uri()
 
 
@@ -104,7 +128,7 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         main, ["scan", str(tmp_path / "a.go"), str(tmp_path / "b.go")]
     )
     assert result.exit_code == 0, result.output
-    assert [uri_path(f["uri"]) for f in json.loads(result.output)] == [
+    assert [uri_path(f["uri"]) for f in json.loads(result.stdout)] == [
         (tmp_path / "a.go").as_uri(),
         (tmp_path / "b.go").as_uri(),
     ]
@@ -133,7 +157,7 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     assert "-l/--language" in result.output
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(notes)])
     assert result.exit_code == 0, result.output
-    assert len(json.loads(result.output)) == 1
+    assert len(json.loads(result.stdout)) == 1
 
 
 def test_scan_help_mentions_symlinked_directories_are_not_followed() -> None:

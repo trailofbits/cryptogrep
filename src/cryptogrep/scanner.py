@@ -1,19 +1,18 @@
 from __future__ import annotations
 
-import logging
 import os
 import re
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from loguru import logger
+
 from .catalog import Catalog
 from .exclude import Excludes
 from .languages import available_languages, load_plugin
 from .model import Finding, LocalOrigin, SourceFile
 from .plugin import LanguagePlugin
-
-logger = logging.getLogger(__name__)
 
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
 
@@ -30,7 +29,7 @@ ErrorHandler = Callable[[Path, OSError], None]
 
 
 def _warn(path: Path, error: OSError) -> None:
-    logger.warning("cannot read %s: %s", path, error.strerror or error)
+    logger.warning(f"cannot read {path}: {error.strerror or error}")
 
 
 class UnknownFileTypeError(Exception):
@@ -123,7 +122,7 @@ class Scanner:
             )
             for name in dirnames:
                 if Path(directory, name).is_symlink():
-                    logger.info("not following symlinked directory %s", prefix + name)
+                    logger.info(f"not following symlinked directory {prefix + name}")
             for name in sorted(filenames):
                 plugin = self._plugin_for(Path(name))
                 if plugin is None or self._excluded(prefix + name, is_dir=False):
@@ -137,11 +136,11 @@ class Scanner:
                 if is_file:
                     yield root, path, plugin
                 elif path.is_symlink():
-                    logger.info("not following dangling symlink %s", prefix + name)
+                    logger.info(f"not following dangling symlink {prefix + name}")
 
     def _excluded(self, relative: str, is_dir: bool) -> bool:
         if self._excludes.match(relative, is_dir):
-            logger.debug("excluding %s", relative)
+            logger.debug(f"excluding {relative}")
             return True
         return False
 
@@ -158,7 +157,7 @@ class Scanner:
             unreadable.append(path)
 
         for root, path, plugin in self.walk(roots, on_error):
-            logger.info("scanning %s", path)
+            logger.info(f"parsing {path}")
             try:
                 result = plugin.scan_file(SourceFile(path, LocalOrigin()))
             except OSError as e:

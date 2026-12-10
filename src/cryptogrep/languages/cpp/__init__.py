@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import NamedTuple
 
+from loguru import logger
+
 from ...model import FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
@@ -39,16 +41,18 @@ def qualified_name(text: str) -> str:
 class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
-        # The direct includes of each file read so far. They depend only on
-        # the file's contents, so they can be shared between scanned files.
-        self._direct: dict[Path, list[Include]] = {}
+        # The direct includes of each file read so far (None if it could not
+        # be read). They depend only on the file's contents, so they can be
+        # shared between scanned files.
+        self._direct: dict[Path, list[Include] | None] = {}
 
     def scan_file(self, file: SourceFile) -> FileScan:
         path = file.path.resolve()
         data, tree = self.parse(file.path)
         captures = matches(self.query, tree.root_node)
-        self._direct[path] = self._includes(data, captures)
-        modules, headers = self._transitive_includes(path)
+        includes = self._includes(data, captures)
+        self._direct[path] = includes
+        modules, headers = self._transitive_includes(path, includes)
         sites: list[UsageSite] = []
         # No catalog symbol can match without an include.
         for capture in captures if modules else []:
@@ -77,35 +81,47 @@ class Plugin(LanguagePlugin):
                 includes.append(Include(name, node.type == "system_lib_string"))
         return includes
 
-    def _direct_includes(self, path: Path) -> list[Include]:
-        if path not in self._direct:
-            data, tree = self.parse(path)
-            self._direct[path] = self._includes(
-                data, matches(self.query, tree.root_node)
-            )
-        return self._direct[path]
+    def _header_includes(self, header: Path) -> list[Include] | None:
+        """Returns the direct includes of `header`, or None if it cannot be read."""
+        if header not in self._direct:
+            try:
+                data, tree = self.parse(header)
+            except OSError:
+                logger.warning(f"cannot read '{header}'")
+                self._direct[header] = None
+            else:
+                self._direct[header] = self._includes(
+                    data, matches(self.query, tree.root_node)
+                )
+        return self._direct[header]
 
     def _transitive_includes(
-        self, path: Path
+        self, path: Path, includes: list[Include]
     ) -> tuple[frozenset[str], frozenset[Path]]:
         """
-        Returns the names of all headers included by `path`, and the local
-        header files that were read to find them. Local (`"..."`) includes are
-        followed relative to the including file; system (`<...>`) includes are
-        not. Each header is visited once, which breaks include cycles.
+        Returns the names of all headers included by `path`, whose direct
+        includes are `includes`, and the local header files that were read
+        to find them. Local (`"..."`) includes are followed relative to the
+        including file; system (`<...>`) includes are not. A local header
+        that does not exist or cannot be read is unresolved: its name is
+        kept, but it is not followed. Each header is visited once, which
+        breaks include cycles.
         """
         names: set[str] = set()
         headers: set[Path] = set()
-        pending = [path]
+        pending = [(path.parent, includes)]
         while pending:
-            current = pending.pop()
-            for include in self._direct_includes(current):
+            directory, current = pending.pop()
+            for include in current:
                 names.add(include.name)
                 if include.system:
                     continue
-                header = (current.parent / include.name).resolve()
+                header = (directory / include.name).resolve()
                 if header == path or header in headers or not header.is_file():
                     continue
+                header_includes = self._header_includes(header)
+                if header_includes is None:
+                    continue
                 headers.add(header)
-                pending.append(header)
+                pending.append((header.parent, header_includes))
         return frozenset(names), frozenset(headers)

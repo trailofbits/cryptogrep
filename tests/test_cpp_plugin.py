@@ -1,6 +1,8 @@
+import io
 from pathlib import Path
 
 import pytest
+import tree_sitter
 
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import qualified_name, strip_template_arguments
@@ -119,3 +121,27 @@ def test_deep_include_chains_are_followed(tmp_path: Path) -> None:
     [site] = result.sites
     assert "openssl/sha.h" in site.target.modules
     assert len(result.dependencies) == depth + 1
+
+
+def test_an_unreadable_header_is_logged_and_treated_as_unresolved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    secret = write(tmp_path / "secret.h", "#include <openssl/sha.h>\n").resolve()
+    write(
+        tmp_path / "m.c",
+        '#include <openssl/rand.h>\n#include "secret.h"\n'
+        "void g(void) { RAND_bytes(b, 1); }\n",
+    )
+    plugin = load_plugin("cpp")
+    parse = plugin.parse
+
+    def failing_parse(path: Path) -> tuple[bytes, tree_sitter.Tree]:
+        if path == secret:
+            raise PermissionError(13, "Permission denied", str(path))
+        return parse(path)
+
+    monkeypatch.setattr(plugin, "parse", failing_parse)
+    [site] = plugin.scan_file(local(tmp_path / "m.c")).sites
+    assert site.target.modules == {"openssl/rand.h", "secret.h"}
+    assert f"cannot read '{secret}'\n" in log_sink.getvalue()
+    assert "WARNING" in log_sink.getvalue()

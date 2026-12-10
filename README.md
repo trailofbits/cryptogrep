@@ -74,8 +74,10 @@ Results are cached per file in `./cryptogrep.db`. A file is parsed again when
 it changes, when a header it includes changes or appears, or when cryptogrep
 itself changes. Catalogs are not part of the cache, so catalog edits and
 `--ignore-api-types` take effect immediately. Use `--cache-path PATH` (`-c`)
-to move the cache, or `--no-cache` to disable it. If cryptogrep reports that
-it cannot use the cache, delete the file.
+to move the cache, or `--no-cache` to disable it. Several scans can use one
+cache at the same time. If the cache fails during a scan, cryptogrep logs a
+warning and carries on without it. If cryptogrep reports that it cannot use
+the cache at all, delete the file.
 
 ## Adding libraries
 
@@ -106,14 +108,25 @@ that match no keyword get the API type `library/<name>`:
 
 ```
 cryptogrep build -l go -n Example path/to/library \
-    --library-prefix example.com/crypto/ --exclude testdata > example.toml
+    --library-prefix example.com/crypto > example.toml
 ```
 
-For Go, `--library-prefix` is the module path, which is prepended to each
-package directory. For C/C++, the module is the header's path after an
-`include/` directory, or its path relative to the library root.
+For Go, `--library-prefix` is the module path, which is joined to each
+package directory with a slash. Directories the go tool ignores (`testdata`,
+and names starting with `_` or `.`) and `internal` packages are skipped. For
+C/C++, the module is the header's path after an `include/` directory, or its
+path relative to the library root.
 
-Then review the result. To use a catalog without changing cryptogrep, put it
+Then review the result:
+
+- C++ functions are recorded without their namespace or class, and methods
+  are left out. Qualify the names by hand (`Lib::sha256_digest`, not
+  `sha256_digest`) and add the methods you need.
+- A library used through an umbrella header (such as `<sodium.h>`) needs
+  `paths` on each module that lists the umbrella header, since the built
+  catalog only names the header that declares each function.
+
+To use a catalog without changing cryptogrep, put it
 in `<dir>/<language>/` (`<dir>/go/example.toml`) and pass `--catalog <dir>`.
 To ship it with cryptogrep, add it to `src/cryptogrep/catalogs/<language>/`,
 with fixtures (see [`doc/developing.md`](doc/developing.md)).

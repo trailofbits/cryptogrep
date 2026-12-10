@@ -42,8 +42,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
    an `Origin` that turns locations into URIs.
 2. The plugin (`languages/<name>/`) parses the file with tree-sitter and
-   returns a `FileScan`: the file's `UsageSite`s, and the other paths its
-   result depends on, such as included headers. Each site has a `Location`
+   returns a `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
+   file it read to find them (the file itself and, say, included headers),
+   with `None` for paths it looked up but could not read. Each site has a `Location`
    in the scanned file, its source text, and a target `Symbol`: a name, such
    as `New`, plus the modules that may export it, such as
    `{"crypto/sha512"}`.
@@ -53,9 +54,12 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 4. `Cache` (`cache.py`) stores each file's usage sites in SQLite. An entry is
    valid while the plugin's fingerprint (its code, queries and configuration,
    the core modules that build sites, and the tree-sitter and grammar
-   versions) and the SHA-256 of the file and of each dependency are
-   unchanged. Locations are stored without their file, and rebuilt with the
-   `SourceFile` being scanned.
+   versions) is unchanged and the file and each dependency still have the
+   digest the plugin read. Locations are stored without their file, and
+   rebuilt with the `SourceFile` being scanned. Each distinct module set is
+   stored once per entry. The cache uses write-ahead logging and commits
+   each entry as it is written, so several scans can share it; once open,
+   a failing cache is logged and dropped rather than failing the scan.
 5. `scan` prints findings as JSON. The reports (`report.py`) render them as
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
    classifies them with the keyword lists in `data/keywords.toml`.
@@ -75,7 +79,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 1. Check that `tree-sitter-language-pack` has a grammar for it:
    `uv run python -c "import tree_sitter_language_pack as p; print(p.has_language('python'))"`.
 2. Create `src/cryptogrep/languages/<name>/` with:
-   - `language.toml`: `name` (the package name), `grammar` and `extensions`.
+   - `language.toml`: `name` (the package name), `grammar`, `extensions` and
+     optionally `library_excludes`, exclude patterns for paths that `build`
+     skips because they are not part of a library's API.
    - `queries.scm`: tree-sitter queries. By convention, `@import.*` captures
      imports, `@call.*` or `@use.*` captures uses and `@def.name` captures
      definitions.
@@ -83,7 +89,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      `scan_file(file: SourceFile) -> FileScan`. It reads `file.path`, turns
      import captures into a map from local names to module paths, and turns
      each use into a `UsageSite` whose target is a `Symbol`, located with
-     `Location.from_node(file, data, node)`. It never rewrites the path.
+     `Location.from_node(file, data, node)`. It never rewrites the path. It
+     records the digest (`self.digest(data)`) of every file it reads in the
+     `FileScan`.
      Implement `definitions(path, root)` to support `build`.
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.

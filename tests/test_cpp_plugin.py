@@ -5,7 +5,6 @@ import pytest
 import tree_sitter
 
 from cryptogrep.languages import load_plugin
-from cryptogrep.languages.cpp import qualified_name, strip_template_arguments
 from cryptogrep.model import LocalOrigin, SourceFile
 
 PROJECT = Path(__file__).parent / "fixtures" / "cpp" / "project"
@@ -15,28 +14,30 @@ def local(path: Path) -> SourceFile:
     return SourceFile(path, LocalOrigin())
 
 
-@pytest.mark.parametrize(
-    "text, expected",
-    [
-        ("a::b", "a::b"),
-        ("std::make_unique<Botan::AES_128>", "std::make_unique"),
-        ("a::b<c<d>, e>::f", "a::b::f"),
-    ],
-)
-def test_strip_template_arguments(text: str, expected: str) -> None:
-    assert strip_template_arguments(text) == expected
+def write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return path
 
 
 @pytest.mark.parametrize(
-    "text, name",
+    "call, name",
     [
-        ("Botan::HashFunction::create", "Botan::HashFunction::create"),
-        ("::RAND_bytes", "RAND_bytes"),
-        ("ns :: make<T>", "ns::make"),
+        ("a::b()", "a::b"),
+        ("std::make_unique<Botan::AES_128>()", "std::make_unique"),
+        ("a::b<c<d>, e>::f()", "a::b::f"),
+        ("Botan::HashFunction::create()", "Botan::HashFunction::create"),
+        ("::RAND_bytes()", "RAND_bytes"),
+        ("ns :: make<T>()", "ns::make"),
+        ("std::operator<<(a, b)", "std::operator<<"),
+        ("ns::template make<int>()", "ns::make"),
+        ("x::~Y()", "x::~Y"),
     ],
 )
-def test_qualified_name(text: str, name: str) -> None:
-    assert qualified_name(text) == name
+def test_qualified_names(tmp_path: Path, call: str, name: str) -> None:
+    source = write(tmp_path / "main.cpp", f"#include <lib.h>\nvoid f() {{ {call}; }}\n")
+    [site] = load_plugin("cpp").scan_file(local(source)).sites
+    assert site.target.name == name
 
 
 def test_template_arguments_are_not_part_of_the_name(tmp_path: Path) -> None:
@@ -68,12 +69,6 @@ def test_includes_are_followed_transitively_through_cycles() -> None:
         (headers / "crypto.h").resolve(),
         (headers / "util.h").resolve(),
     }
-
-
-def write(path: Path, text: str) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
-    return path
 
 
 def write_cycle(directory: Path) -> None:

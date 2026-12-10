@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import NamedTuple
 
+import tree_sitter
 from loguru import logger
 
 from ...model import FileScan, Location, SourceFile, Symbol, UsageSite
@@ -15,27 +16,37 @@ class Include(NamedTuple):
     system: bool
 
 
-def strip_template_arguments(text: str) -> str:
-    """Removes (possibly nested) template arguments: `a::b<c<d>>::e` -> `a::b::e`."""
-    result = []
-    depth = 0
-    for char in text:
-        if char == "<":
-            depth += 1
-        elif char == ">":
-            depth = max(depth - 1, 0)
-        elif depth == 0:
-            result.append(char)
-    return "".join(result)
+def qualified_name(data: bytes, node: tree_sitter.Node) -> str:
+    """
+    Returns the name in a `qualified_identifier` without template arguments,
+    whitespace or a leading global qualifier: `::ns :: f<T>` -> `ns::f`.
+    """
+    parts: list[str] = []
+    current: tree_sitter.Node | None = node
+    while current is not None and current.type == "qualified_identifier":
+        scope = current.child_by_field_name("scope")
+        if scope is not None:
+            parts.append(_name(data, scope))
+        current = current.child_by_field_name("name")
+    if current is not None:
+        parts.append(_name(data, current))
+    return "::".join(parts)
 
 
-def qualified_name(text: str) -> str:
-    """
-    Normalizes the name in a qualified call: removes template arguments,
-    whitespace and a leading global qualifier. `::ns :: f<T>` -> `ns::f`.
-    """
-    parts = [part.strip() for part in strip_template_arguments(text).split("::")]
-    return "::".join(parts).removeprefix("::")
+def _name(data: bytes, node: tree_sitter.Node) -> str:
+    """Returns one component of a qualified name."""
+    if node.type in ("template_type", "template_function"):
+        name = node.child_by_field_name("name")
+        return _name(data, name) if name is not None else node_text(data, node)
+    if node.type == "dependent_name":
+        # `template make<int>` in `ns::template make<int>`.
+        return _name(data, node.named_children[0])
+    if node.type == "operator_name":
+        # `operator <<` -> `operator<<`, but `operator new` keeps its space.
+        _, *rest = (node_text(data, child) for child in node.children)
+        symbol = "".join(rest)
+        return "operator" + (" " if symbol[:1].isalnum() else "") + symbol
+    return "".join(node_text(data, node).split())
 
 
 class Plugin(LanguagePlugin):
@@ -60,7 +71,7 @@ class Plugin(LanguagePlugin):
                 continue
             callee = capture["call.callee"][0]
             if "call.qualified" in capture:
-                name = qualified_name(node_text(data, capture["call.qualified"][0]))
+                name = qualified_name(data, capture["call.qualified"][0])
             else:
                 name = node_text(data, capture["call.name"][0])
             sites.append(

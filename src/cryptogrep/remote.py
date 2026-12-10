@@ -336,5 +336,4 @@ def check_out(remote: Remote) -> Generator[GitOrigin]:
         logger.info(f"cloning '{remote.clone_url}' at '{remote.ref}'")
     with tempfile.TemporaryDirectory(prefix="cryptogrep-") as directory:
         checkout = clone(remote.clone_url, remote.ref, Path(directory))
-        logger.info(f"scanning '{remote.web_url}' at {checkout.commit}")
         yield GitOrigin(remote.web_url, checkout.commit, checkout.root, remote.host)

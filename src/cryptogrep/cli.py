@@ -14,6 +14,7 @@ from types import FrameType
 import click
 from click.shell_completion import CompletionItem
 from click_help_colors import HelpColorsGroup
+from loguru import logger
 
 from . import log
 from . import report as reports
@@ -150,7 +151,8 @@ class ScanOptions:
         Scans the paths, turning errors into messages for the user. Remote
         repositories are cloned into temporary directories, which are
         removed afterwards, also on SIGTERM and SIGHUP, and their files are
-        never cached.
+        never cached. A commit of a repository given more than once is
+        scanned once.
         """
         try:
             with exiting_on_termination():
@@ -184,12 +186,27 @@ class ScanOptions:
         scanner.check(local)
         with ExitStack() as stack:
             roots: list[Root] = []
+            cloned: set[tuple[str, str | None]] = set()
+            scanned: set[tuple[str, str]] = set()
             for path in paths:
                 if isinstance(path, Path):
                     roots.append(path)
-                else:
-                    origin = stack.enter_context(check_out(path))
+                    continue
+                # The same repository at the same ref, perhaps written
+                # differently, is cloned once.
+                if (path.web_url, path.ref) in cloned:
+                    continue
+                cloned.add((path.web_url, path.ref))
+                with ExitStack() as checkout:
+                    origin = checkout.enter_context(check_out(path))
+                    # Another ref may name a commit already checked out; its
+                    # checkout is removed at once.
+                    if (origin.web_url, origin.commit) in scanned:
+                        continue
+                    scanned.add((origin.web_url, origin.commit))
+                    logger.info(f"scanning '{origin.web_url}' at {origin.commit}")
                     roots.append(ScanRoot(origin.root, origin))
+                    stack.push(checkout.pop_all())
             if self.no_cache or not local:
                 return scanner.scan(roots)
             cache = stack.enter_context(Cache(self.cache_path))

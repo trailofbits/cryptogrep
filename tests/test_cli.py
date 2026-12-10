@@ -671,6 +671,28 @@ def test_scan_mixes_local_and_remote_paths(github: Path, tmp_path: Path) -> None
     ]
 
 
+def test_a_remote_repository_is_scanned_once(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "https://github.com/o/r",
+            # The same repository and ref: not cloned again.
+            "git@github.com:o/r",
+            # The same commit: cloned, but not scanned again.
+            "https://github.com/o/r@main",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    sha = commit(github)
+    assert [f["uri"] for f in json.loads(result.stdout)] == [
+        f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3-L3"
+    ]
+    assert result.stderr.count("cloning ") == 2
+    assert result.stderr.count(f"scanning 'https://github.com/o/r' at {sha}\n") == 1
+    assert list(temporary.iterdir()) == []
+
+
 def test_scanning_only_remote_repositories_creates_no_cache(
     github: Path, isolated: Path
 ) -> None:

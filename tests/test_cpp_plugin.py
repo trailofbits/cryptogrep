@@ -153,3 +153,35 @@ def test_a_macro_include_is_ignored(tmp_path: Path) -> None:
     [site] = result.sites
     assert site.target.modules == {"openssl/sha.h"}
     assert result.dependencies == frozenset()
+
+
+def test_a_missing_local_header_is_a_module_and_a_dependency(
+    tmp_path: Path,
+) -> None:
+    write(
+        tmp_path / "m.c",
+        '#include <openssl/sha.h>\n#include "config.h"\n'
+        "void g(void) { SHA256(d, 1, o); }\n",
+    )
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    [site] = result.sites
+    assert site.target.modules == {"openssl/sha.h", "config.h"}
+    # The cache notices when the header appears.
+    assert result.dependencies == {(tmp_path / "config.h").resolve()}
+
+
+def test_an_unreadable_header_is_a_dependency(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    secret = write(tmp_path / "secret.h", "").resolve()
+    write(tmp_path / "m.c", '#include "secret.h"\n')
+    plugin = load_plugin("cpp")
+    parse = plugin.parse
+
+    def failing_parse(path: Path) -> tuple[bytes, tree_sitter.Tree]:
+        if path == secret:
+            raise PermissionError(13, "Permission denied", str(path))
+        return parse(path)
+
+    monkeypatch.setattr(plugin, "parse", failing_parse)
+    assert plugin.scan_file(local(tmp_path / "m.c")).dependencies == {secret}

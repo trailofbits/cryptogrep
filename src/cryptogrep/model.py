@@ -124,7 +124,10 @@ class FileScan:
     """The result of scanning one file with a language plugin."""
 
     sites: list[UsageSite]
-    # Other files whose contents affected the result (e.g. included headers).
+    # Other paths whose contents affected the result, e.g. included headers.
+    # This includes paths that were looked up but did not exist or could not
+    # be read (e.g. a missing local header), so that a cache keyed on the
+    # dependencies' contents notices when such a file appears.
     dependencies: frozenset[Path] = field(default_factory=frozenset)
 
 

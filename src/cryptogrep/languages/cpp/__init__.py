@@ -111,15 +111,17 @@ class Plugin(LanguagePlugin):
     ) -> tuple[frozenset[str], frozenset[Path]]:
         """
         Returns the names of all headers included by `path`, whose direct
-        includes are `includes`, and the local header files that were read
-        to find them. Local (`"..."`) includes are followed relative to the
-        including file; system (`<...>`) includes are not. A local header
-        that does not exist or cannot be read is unresolved: its name is
-        kept, but it is not followed. Each header is visited once, which
-        breaks include cycles.
+        includes are `includes`, and the local header paths the result
+        depends on: the headers that were read, and the paths looked up for
+        unresolved local includes. Local (`"..."`) includes are followed
+        relative to the including file; system (`<...>`) includes are not. A
+        local header that does not exist or cannot be read is unresolved: its
+        name is kept, but it is not followed. Each header is visited once,
+        which breaks include cycles.
         """
         names: set[str] = set()
         headers: set[Path] = set()
+        unresolved: set[Path] = set()
         pending = [(path.parent, includes)]
         while pending:
             directory, current = pending.pop()
@@ -128,11 +130,14 @@ class Plugin(LanguagePlugin):
                 if include.system:
                     continue
                 header = (directory / include.name).resolve()
-                if header == path or header in headers or not header.is_file():
+                if header == path or header in headers or header in unresolved:
                     continue
-                header_includes = self._header_includes(header)
+                header_includes = (
+                    self._header_includes(header) if header.is_file() else None
+                )
                 if header_includes is None:
+                    unresolved.add(header)
                     continue
                 headers.add(header)
                 pending.append((header.parent, header_includes))
-        return frozenset(names), frozenset(headers)
+        return frozenset(names), frozenset(headers | unresolved)

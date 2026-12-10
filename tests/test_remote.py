@@ -16,6 +16,7 @@ from cryptogrep.remote import (
     is_remote,
     parse_remote,
 )
+from cryptogrep.scanner import ScanRoot, create_scanner
 
 SHA = "27282b6b0b5d6b8e1df1e2d3a1ad19ec5fc3cb30"
 ROOT = Path("/tmp/checkout")
@@ -280,3 +281,25 @@ def test_clone_without_git(
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
     with pytest.raises(GitNotFoundError):
         clone(upstream.as_uri(), None, tmp_path / "work")
+
+
+def test_a_cloned_checkout_scans_with_permalinks(tmp_path: Path) -> None:
+    repo = tmp_path / "upstream"
+    (repo / "pkg").mkdir(parents=True)
+    (repo / "pkg" / "main.go").write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    )
+    git("init", "-q", "-b", "main", cwd=repo)
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    remote = parse_remote("https://github.com/o/r@main")
+    checkout = clone(repo.as_uri(), remote.ref, tmp_path / "work")
+    origin = GitOrigin(remote.web_url, checkout.commit, checkout.root, remote.host)
+    findings = create_scanner(["go"]).scan([ScanRoot(checkout.root, origin)]).findings
+    md5 = [f for f in findings if f.text == "md5.Sum"]
+    assert [(str(f.location), f.relative_path) for f in md5] == [
+        (
+            f"https://github.com/o/r/blob/{checkout.commit}/pkg/main.go#L3-L3",
+            Path("pkg/main.go"),
+        )
+    ]

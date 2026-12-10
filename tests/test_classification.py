@@ -167,6 +167,24 @@ def found(data: dict[str, Any]) -> Classification:
             },
             ("public key", "", "unknown"),
         ),
+        # Keys whose curve or group is not known.
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "key-pair",
+                "curve": unknown("selected-by-argument", 1),
+                "operation": "generate-key",
+            },
+            ("key pair", "generate-key", "unknown"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "group": unknown("set-elsewhere"),
+            },
+            ("private key", "", "unknown"),
+        ),
         (
             {
                 "asset_type": "related-crypto-material",
@@ -308,6 +326,10 @@ def test_to_dict() -> None:
         "related_material": "private-key",
         "material_format": "pkcs1",
     }
+    # Numbers are sorted as numbers.
+    assert found({"algorithm": ["DES", "Ed448"]}).to_dict(registry)[
+        "security_bits"
+    ] == [56, 224]
     assert found({}).to_dict(registry) == {}
 
 

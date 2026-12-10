@@ -516,5 +516,6 @@ def _json(value: object) -> object:
     if isinstance(value, Unknown):
         return value.to_dict()
     if isinstance(value, frozenset):
-        return sorted(value, key=str)
+        # Numbers sort numerically, before strings.
+        return sorted(value, key=lambda v: (isinstance(v, str), v))
     return value

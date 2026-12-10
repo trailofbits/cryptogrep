@@ -16,11 +16,13 @@ COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 # The accepted forms of a remote, each followed by an optional `@<ref>`. The
 # ref starts at the first `@` in the repository path, which is unambiguous
 # because no supported host allows `@` in owner, group or repository names.
+# A user may not start with `-`, so that ssh cannot read it as an option.
+USER = r"[A-Za-z0-9_][A-Za-z0-9_.-]*"
 REMOTE_FORMS = [
     re.compile(r"https://(?P<host>[^/@:]+)/(?P<path>.+)"),
-    re.compile(r"ssh://(?:[^/@:]+@)?(?P<host>[^/@:]+)(?::[0-9]+)?/(?P<path>.+)"),
+    re.compile(rf"ssh://(?:{USER}@)?(?P<host>[^/@:]+)(?::[0-9]+)?/(?P<path>.+)"),
     # scp-like syntax, which needs a user so that it is not taken for a path.
-    re.compile(r"[^/@:\s]+@(?P<host>[^/@:\s]+):(?P<path>[^/].*)"),
+    re.compile(rf"{USER}@(?P<host>[^/@:\s]+):(?P<path>[^/].*)"),
 ]
 # What looks like a remote rather than a local path: a URL, or scp-like
 # syntax with a user.
@@ -28,7 +30,8 @@ REMOTE_LIKE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://|[^/@:\s]+@[^/@:\s]+:")
 # A branch, tag or commit: anything git might accept, except an option (a
 # leading `-`), a refspec (`:`) and characters no ref name may contain.
 REF = re.compile(r"[^-\s\x00-\x1f\x7f:~^?*\[\\][^\s\x00-\x1f\x7f:~^?*\[\\]*")
-SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
+# An owner, group or repository name, which may not start with `-`.
+SEGMENT = re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*")
 # A ref that may be an abbreviated commit ID, which servers cannot fetch.
 ABBREVIATED_COMMIT = re.compile(r"[0-9a-f]{4,39}")
 

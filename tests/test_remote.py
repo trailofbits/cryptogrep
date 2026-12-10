@@ -112,6 +112,8 @@ def test_origin_rejects_a_relative_root() -> None:
         ("ssh://git@github.com/o/r", "ssh://git@github.com/o/r", None),
         ("ssh://github.com:22/o/r.git@a/b", "ssh://github.com:22/o/r.git", "a/b"),
         ("https://GitHub.com/o/r@release@2", "https://GitHub.com/o/r", "release@2"),
+        ("my_user.n-1@github.com:o/r", "my_user.n-1@github.com:o/r", None),
+        ("ssh://_u@github.com/o/r", "ssh://_u@github.com/o/r", None),
     ],
 )
 def test_parse_remote_splits_url_and_ref(
@@ -128,6 +130,7 @@ def test_parse_remote_splits_url_and_ref(
         ("git@bitbucket.org:o/r.git", "https://bitbucket.org/o/r", Host.BITBUCKET),
         ("ssh://git@codeberg.org/o/r", "https://codeberg.org/o/r", Host.FORGEJO),
         ("https://github.com/o/my.repo", "https://github.com/o/my.repo", Host.GITHUB),
+        ("https://github.com/o/.github", "https://github.com/o/.github", Host.GITHUB),
     ],
 )
 def test_parse_remote_maps_hosts_and_web_urls(
@@ -170,6 +173,14 @@ def test_parse_remote_rejects_unknown_hosts(spec: str) -> None:
         "github.com/o/r",
         "git@github.com:/o/r",
         "./src",
+        "-oProxyCommand=touch${IFS}pwn@github.com:o/r",
+        "ssh://-oProxyCommand=touch${IFS}pwn@github.com/o/r",
+        "ssh://-oProxyCommand=touch pwn@github.com/o/r",
+        ".git@github.com:o/r",
+        "git@github.com:-o/r",
+        "git@github.com:o/-r",
+        "https://github.com/-o/r",
+        "https://gitlab.com/g/-sub/r",
     ],
 )
 def test_parse_remote_rejects_other_specs(spec: str) -> None:

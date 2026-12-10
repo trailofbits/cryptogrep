@@ -45,8 +45,7 @@ class Scanner:
     """
     Scans files with language plugins and matches their usage sites against
     each language's catalog. `default_plugin`, if given, scans explicitly
-    named files whose extension no plugin claims. With a `cache`, files whose
-    usage sites are cached are not parsed again.
+    named files whose extension no plugin claims.
     """
 
     def __init__(
@@ -55,10 +54,8 @@ class Scanner:
         catalogs: dict[str, Catalog],
         excludes: Sequence[str] = (),
         default_plugin: LanguagePlugin | None = None,
-        cache: Cache | None = None,
     ) -> None:
         self._plugins = list(plugins)
-        self._cache = cache
         self._catalogs = catalogs
         self._excludes = Excludes(excludes)
         self._default_plugin = default_plugin
@@ -89,15 +86,11 @@ class Scanner:
         seen: set[Path] = set()
         for root in roots:
             root = _normalise(root)
-            if root.is_file():
-                plugin = self._plugin_for(root) or self._default_plugin
-                if plugin is None:
-                    raise UnknownFileTypeError(root)
+            plugin = self._check_root(root)
+            if plugin is not None:
                 candidates = [(root.parent, root, plugin)]
-            elif root.is_dir():
-                candidates = self._walk_directory(root, on_error)
             else:
-                raise FileNotFoundError(f"{root} does not exist")
+                candidates = self._walk_directory(root, on_error)
             for root_dir, path, plugin in candidates:
                 try:
                     key = path.resolve()
@@ -107,6 +100,25 @@ class Scanner:
                 if key not in seen:
                     seen.add(key)
                     yield root_dir, path, plugin
+
+    def check(self, roots: Sequence[Path]) -> None:
+        """
+        Raises the error that `walk` would raise for `roots`, if any, without
+        walking them: `UnknownFileTypeError` or `FileNotFoundError`.
+        """
+        for root in roots:
+            self._check_root(_normalise(root))
+
+    def _check_root(self, root: Path) -> LanguagePlugin | None:
+        """Returns the plugin that scans `root` if it is a file, else None."""
+        if root.is_file():
+            plugin = self._plugin_for(root) or self._default_plugin
+            if plugin is None:
+                raise UnknownFileTypeError(root)
+            return plugin
+        if not root.is_dir():
+            raise FileNotFoundError(f"{root} does not exist")
+        return None
 
     def _walk_directory(
         self, root: Path, on_error: ErrorHandler
@@ -148,10 +160,11 @@ class Scanner:
             return True
         return False
 
-    def scan(self, roots: Sequence[Path]) -> ScanResult:
+    def scan(self, roots: Sequence[Path], cache: Cache | None = None) -> ScanResult:
         """
         Scans `roots`. Files and directories that cannot be read are logged,
-        skipped and listed in the result; the scan carries on.
+        skipped and listed in the result; the scan carries on. With a
+        `cache`, files whose usage sites are cached are not parsed again.
         """
         findings: list[Finding] = []
         unreadable: list[Path] = []
@@ -162,7 +175,8 @@ class Scanner:
 
         for root, path, plugin in self.walk(roots, on_error):
             try:
-                sites = self._scan_file(root, SourceFile(path, LocalOrigin()), plugin)
+                file = SourceFile(path, LocalOrigin())
+                sites = self._scan_file(root, file, plugin, cache)
             except OSError as e:
                 on_error(path, e)
                 continue
@@ -182,18 +196,18 @@ class Scanner:
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
 
     def _scan_file(
-        self, root: Path, file: SourceFile, plugin: LanguagePlugin
+        self, root: Path, file: SourceFile, plugin: LanguagePlugin, cache: Cache | None
     ) -> list[UsageSite]:
-        if self._cache is not None:
-            sites = self._cache.get(file, plugin.fingerprint)
+        if cache is not None:
+            sites = cache.get(file, plugin.fingerprint)
             if sites is not None:
                 relative = file.path.relative_to(root)
                 logger.info(f"using cached results for '{relative}'")
                 return sites
         logger.info(f"parsing {file.path}")
         result = plugin.scan_file(file)
-        if self._cache is not None:
-            self._cache.put(file, plugin.fingerprint, result)
+        if cache is not None:
+            cache.put(file, plugin.fingerprint, result)
         return result.sites
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
@@ -210,7 +224,6 @@ def create_scanner(
     catalog_dirs: Sequence[Path] = (),
     excludes: Sequence[str] = (),
     ignore_api_types: str | None = None,
-    cache: Cache | None = None,
 ) -> Scanner:
     """
     Creates a scanner for `languages` (default: all). Catalogs are loaded from
@@ -229,4 +242,4 @@ def create_scanner(
         catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
     default_plugin = plugins[0] if len(requested) == 1 else None
-    return Scanner(plugins, catalogs, excludes, default_plugin, cache)
+    return Scanner(plugins, catalogs, excludes, default_plugin)

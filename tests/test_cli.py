@@ -167,6 +167,31 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "api-type"],
+    ],
+)
+def test_errors_before_scanning_create_no_cache(
+    command: list[str], isolated: Path, tmp_path: Path
+) -> None:
+    notes = tmp_path / "notes.txt"
+    notes.write_text("")
+    result = CliRunner().invoke(main, [*command, str(notes)])
+    assert result.exit_code == 2
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "bad.toml").write_text('library = "bad"\nversion = 2\n')
+    catalog = ["--catalog", str(tmp_path / "catalogs")]
+    result = CliRunner().invoke(main, [*command, *catalog, str(FIXTURE)])
+    assert result.exit_code == 1
+    assert list(isolated.iterdir()) == []
+
+
 def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)

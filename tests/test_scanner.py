@@ -285,27 +285,30 @@ def test_scan_uses_cache(
     catalog = Catalog()
     catalog.add(GO_CATALOG)
     with Cache(tmp_path / "cache.db") as cache:
-        scanner = Scanner([plugin], {"go": catalog}, cache=cache)
-        first = scanner.scan([tmp_path / "src"])
+        scanner = Scanner([plugin], {"go": catalog})
+        first = scanner.scan([tmp_path / "src"], cache)
         assert len(first.findings) == 1
 
         def fail(file: SourceFile) -> FileScan:
             raise AssertionError(f"{file.path} was parsed despite a cache hit")
 
         monkeypatch.setattr(plugin, "scan_file", fail)
-        assert scanner.scan([tmp_path / "src"]) == first
+        assert scanner.scan([tmp_path / "src"], cache) == first
     assert "INFO" in log_sink.getvalue()
     assert "using cached results for 'main.go'\n" in log_sink.getvalue()
     assert f"parsing {source}\n" in log_sink.getvalue()
 
 
-def test_create_scanner_passes_the_cache(tmp_path: Path) -> None:
-    path = write(tmp_path / "main.go", GO_SOURCE)
-    with Cache(tmp_path / "cache.db") as cache:
-        create_scanner(["go"], cache=cache).scan([path])
-    with Cache(tmp_path / "cache.db") as cache:
-        file = SourceFile(path, LocalOrigin())
-        assert cache.get(file, load_plugin("go").fingerprint) is not None
+def test_check_rejects_files_of_unknown_type_before_scanning(
+    scanner: Scanner, tmp_path: Path
+) -> None:
+    write(tmp_path / "a.go", GO_SOURCE)
+    notes = write(tmp_path / "notes.txt", GO_SOURCE)
+    scanner.check([tmp_path, tmp_path / "a.go"])
+    with pytest.raises(UnknownFileTypeError):
+        scanner.check([tmp_path, notes])
+    with pytest.raises(FileNotFoundError):
+        scanner.check([tmp_path / "missing"])
 
 
 def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
@@ -325,7 +328,7 @@ def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
     catalog = Catalog()
     catalog.add(GO_CATALOG)
     with Cache(tmp_path / "cache.db") as cache:
-        Scanner([plugin], {"go": catalog}, cache=cache).scan([source])
+        Scanner([plugin], {"go": catalog}).scan([source], cache)
     with Cache(tmp_path / "cache.db") as cache:
         file = SourceFile(source, LocalOrigin())
         assert cache.get(file, plugin.fingerprint) is None

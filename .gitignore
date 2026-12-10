@@ -139,3 +139,8 @@ cython_debug/
 
 # Claude Code (local plans and settings)
 .claude/
+
+# cryptogrep's default cache, with its write-ahead log
+cryptogrep.db
+cryptogrep.db-shm
+cryptogrep.db-wal

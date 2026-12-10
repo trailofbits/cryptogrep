@@ -54,19 +54,16 @@ class ScanOptions:
     def scan(self) -> ScanResult:
         """Scans the paths, turning errors into messages for the user."""
         try:
-            cache = None if self.no_cache else Cache(self.cache_path)
-            try:
-                scanner = create_scanner(
-                    self.languages,
-                    self.catalog_dirs,
-                    self.excludes,
-                    self.ignore_api_types,
-                    cache,
-                )
-                return scanner.scan(self.paths or [Path(".")])
-            finally:
-                if cache is not None:
-                    cache.close()
+            scanner = create_scanner(
+                self.languages, self.catalog_dirs, self.excludes, self.ignore_api_types
+            )
+            roots = self.paths or (Path("."),)
+            # Fail on bad paths before the cache file is created.
+            scanner.check(roots)
+            if self.no_cache:
+                return scanner.scan(roots)
+            with Cache(self.cache_path) as cache:
+                return scanner.scan(roots, cache)
         except CatalogError as e:
             raise click.ClickException(str(e)) from e
         except CacheError as e:

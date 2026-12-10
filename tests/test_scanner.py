@@ -436,7 +436,8 @@ def test_a_scan_without_the_digest_of_the_scanned_file_is_rejected(
         scanner.scan([source])
 
 
-SHA = "27282b6b0b5d6b8e1df1e2d3a1ad19ec5fc3cb30"
+# Not a real commit.
+SHA = "0123456789abcdef0123456789abcdef01234567"
 
 
 def git_origin(root: Path) -> GitOrigin:

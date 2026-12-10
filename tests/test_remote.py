@@ -22,7 +22,8 @@ from cryptogrep.remote import (
 )
 from cryptogrep.scanner import ScanRoot, create_scanner
 
-SHA = "27282b6b0b5d6b8e1df1e2d3a1ad19ec5fc3cb30"
+# Not a real commit.
+SHA = "0123456789abcdef0123456789abcdef01234567"
 ROOT = Path("/tmp/checkout")
 
 
@@ -301,6 +302,29 @@ def test_clone_failure_for_a_missing_repository(tmp_path: Path) -> None:
     with pytest.raises(CloneError) as error:
         clone((tmp_path / "nope").as_uri(), None, tmp_path / "work")
     assert "nope" in error.value.stderr
+
+
+def test_clone_passes_the_ref_after_the_options(upstream: Path, tmp_path: Path) -> None:
+    marker = tmp_path / "marker"
+    with pytest.raises(CloneError):
+        clone(upstream.as_uri(), f"--upload-pack=touch {marker}", tmp_path / "work")
+    assert not marker.exists()
+
+
+def test_clone_into_a_directory_that_is_not_empty(
+    upstream: Path, tmp_path: Path
+) -> None:
+    work = tmp_path / "work"
+    work.mkdir()
+    (work / "file").touch()
+    with pytest.raises(ValueError):
+        clone(upstream.as_uri(), None, work)
+
+
+def test_clone_into_an_existing_empty_directory(upstream: Path, tmp_path: Path) -> None:
+    (tmp_path / "work").mkdir()
+    checkout = clone(upstream.as_uri(), None, tmp_path / "work")
+    assert files(checkout.root) == ["a.go", "b.go"]
 
 
 def test_clone_without_git(

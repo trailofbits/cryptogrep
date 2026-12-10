@@ -195,7 +195,8 @@ class Checkout:
 def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     """
     Checks out `ref` (default: the remote's HEAD) of the repository at `url`
-    into `directory`, which should be a new temporary directory. Only that
+    into `directory`, which must not exist or be empty, e.g. a new
+    temporary directory; anything else is a ValueError. Only that
     commit is fetched, without history. An abbreviated commit ID cannot be
     fetched on its own, so for one the whole repository is fetched instead.
     `url` is anything git accepts, including `file://` URLs and paths.
@@ -209,6 +210,8 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     is not installed and `CloneError` if git fails.
     """
     directory = Path(os.path.normpath(directory.absolute()))
+    if directory.exists() and any(directory.iterdir()):
+        raise ValueError(f"'{directory}' is not empty")
     git_dir = directory / "git"
     root = directory / "checkout"
     root.mkdir(parents=True)

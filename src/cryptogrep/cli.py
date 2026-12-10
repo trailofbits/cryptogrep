@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,9 +33,26 @@ EXCLUDE = click.option(
         "a slash matches at any depth."
     ),
 )
+
+
+def check_regex(
+    context: click.Context, parameter: click.Parameter, value: str | None
+) -> str | None:
+    """Rejects a value that is not a valid regular expression."""
+    if value is not None:
+        try:
+            re.compile(value)
+        except re.error as e:
+            raise click.BadParameter(
+                f"'{value}' is not a valid regular expression: {e}"
+            ) from e
+    return value
+
+
 IGNORE_API_TYPES = click.option(
     "--ignore-api-types",
     metavar="REGEX",
+    callback=check_regex,
     help="Ignore API types matching this pattern.",
 )
 

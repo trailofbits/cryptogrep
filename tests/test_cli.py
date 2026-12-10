@@ -192,6 +192,28 @@ def test_errors_before_scanning_create_no_cache(
     assert list(isolated.iterdir()) == []
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan", str(FIXTURE)],
+        ["report", "libraries", str(FIXTURE)],
+        ["report", "hotspots", str(FIXTURE)],
+        ["report", "api-type", str(FIXTURE)],
+        ["build", "-l", "go", "-n", "Lib", str(FIXTURE)],
+    ],
+)
+def test_an_invalid_ignore_api_types_pattern_is_a_usage_error(
+    command: list[str],
+) -> None:
+    result = CliRunner().invoke(main, [*command, "--ignore-api-types", "("])
+    assert result.exit_code == 2
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert (
+        "Invalid value for '--ignore-api-types': '(' is not a valid regular "
+        "expression: missing ), unterminated subpattern at position 0"
+    ) in result.output
+
+
 def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)

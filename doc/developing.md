@@ -70,11 +70,20 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    origin is not local: cache entries are keyed by absolute path, and a
    checkout's path is new each time. `clone` fetches the ref at depth 1
    into a bare repository and checks the commit out next to it. git runs
-   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, ssh in
-   batch mode), with `core.symlinks=false` so that an untrusted repository
+   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, an empty
+   `GIT_ASKPASS`, which also disables `core.askPass` and `SSH_ASKPASS`,
+   `GCM_INTERACTIVE=never`, and `-o BatchMode=yes` appended to the user's
+   ssh command when that runs OpenSSH; other ssh clients may still
+   prompt), with `core.symlinks=false` so that an untrusted repository
    cannot point the scan outside the checkout, and with
    `GIT_LFS_SKIP_SMUDGE=1`; submodules are not fetched. An abbreviated
    commit falls back to fetching every branch and tag with full history.
+   The CLI clones every remote, in an `ExitStack`, before scanning any of
+   them, so all checkouts exist until the scan ends; a remote given again
+   at the same ref is not cloned again, and a checkout of a commit already
+   checked out is removed at once. While scanning, SIGTERM and SIGHUP
+   raise `SystemExit(128 + signum)` (`exiting_on_termination`), so the
+   checkouts are removed and `subprocess.run` kills git, as on Ctrl-C.
    Not handled yet: a server that refuses to fetch a full commit ID at
    depth 1 (all four supported hosts allow it) gets no fallback, and the
    abbreviated-commit fallback fetches every blob rather than making a

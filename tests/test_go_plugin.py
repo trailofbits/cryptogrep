@@ -10,9 +10,14 @@ from cryptogrep.model import Span
     [
         ("crypto/sha512", "sha512"),
         ("crypto", "crypto"),
-        ("github.com/tink-crypto/tink-go/v2", "tink-go"),
+        ("github.com/tink-crypto/tink-go/v2", "tink"),
         ("github.com/tink-crypto/tink-go/v2/aead", "aead"),
+        ("github.com/go-jose/go-jose/v4", "jose"),
         ("gopkg.in/yaml.v3", "yaml"),
+        ("example.com/v2", "example"),
+        ("v2", "v2"),
+        ("example.com/héllo-world", "héllo"),
+        ("example.com/go-x_1.v2", "x_1"),
     ],
 )
 def test_default_package_name(import_path, name):

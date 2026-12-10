@@ -126,7 +126,7 @@ def test_variants_inherit_family_facts() -> None:
     assert gcm.strength == "symmetric"
     aes = registry.algorithm("AES")
     assert aes.is_family
-    assert aes.primitives == {"aead", "block-cipher"}
+    assert aes.primitives == {"aead", "block-cipher", "key-wrap", "mac"}
     assert aes.key_sizes == (128, 192, 256)
 
 

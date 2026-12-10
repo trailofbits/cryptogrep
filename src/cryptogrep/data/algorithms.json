@@ -235,7 +235,9 @@
         "AES": {
             "primitives": [
                 "aead",
-                "block-cipher"
+                "block-cipher",
+                "key-wrap",
+                "mac"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -288,6 +290,22 @@
                 "AES-GCM-SIV": {
                     "primitive": "aead",
                     "source": "RFC 8452"
+                },
+                "AES-KW": {
+                    "primitive": "key-wrap",
+                    "source": "SP 800-38F"
+                },
+                "AES-KWP": {
+                    "primitive": "key-wrap",
+                    "source": "SP 800-38F"
+                },
+                "AES-GMAC": {
+                    "primitive": "mac",
+                    "source": "SP 800-38D"
+                },
+                "AES-CMAC": {
+                    "primitive": "mac",
+                    "source": "SP 800-38B"
                 }
             }
         },
@@ -674,6 +692,7 @@
             "primitives": [
                 "kem",
                 "key-agreement",
+                "public-key-encryption",
                 "signature"
             ],
             "quantum_safe": false

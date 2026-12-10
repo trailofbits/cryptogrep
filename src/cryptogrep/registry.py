@@ -47,7 +47,7 @@ class Algorithm:
     A family or a variant, with the facts a variant inherits from its family
     filled in. `family` is the ID of the family, which is `id` itself for a
     family. `primitives` has several elements when the algorithm can be used
-    in several ways (the AES family is a block cipher and an AEAD).
+    in several ways (the AES family encrypts, wraps keys and computes MACs).
     """
 
     id: str

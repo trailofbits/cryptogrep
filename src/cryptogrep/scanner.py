@@ -108,7 +108,7 @@ class Scanner:
                 continue
             catalog = self._catalogs[plugin.name]
             for site in result.sites:
-                for hit in catalog.lookup(site):
+                for hit in catalog.lookup(site.target):
                     findings.append(
                         Finding(
                             location=site.location,

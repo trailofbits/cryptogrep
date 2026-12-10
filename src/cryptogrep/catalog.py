@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import NotRequired, TypedDict, TypeGuard
 
-from .model import UsageSite
+from .model import Symbol
 
 FORMAT_VERSION = 2
 
@@ -118,10 +118,10 @@ class Catalog:
                 for path in paths:
                     self._index[(path, name)].append(hit)
 
-    def lookup(self, site: UsageSite) -> list[Hit]:
-        symbol = site.target
+    def lookup(self, symbol: Symbol) -> list[Hit]:
+        """Returns the catalog entries for `symbol`, without duplicates."""
         hits: dict[Hit, None] = {}
-        for module_path in sorted(symbol.modules):
+        for module_path in symbol.modules:
             for hit in self._index.get((module_path, symbol.name), ()):
                 hits[hit] = None
         return list(hits)

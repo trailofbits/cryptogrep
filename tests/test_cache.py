@@ -3,9 +3,11 @@ from __future__ import annotations
 import hashlib
 import io
 import multiprocessing
+import os
 import re
 import sqlite3
 import threading
+import time
 from dataclasses import dataclass
 from multiprocessing.queues import Queue
 from multiprocessing.synchronize import Barrier
@@ -245,13 +247,13 @@ def open_new_caches(
     sink = io.StringIO()
     cache_module.logger.add(sink, level="WARNING")
     for path in paths:
-        barrier.wait()
         try:
+            barrier.wait()
             with Cache(path) as cache:
                 cache.put(file, "v1", scanned(file))
                 hit = cache.get(file, "v1") is not None
-        except CacheError as e:
-            results.put(f"'{path}': {e}")
+        except Exception as e:  # Report every failure; a dead worker hangs the rest.
+            results.put(f"'{path}': {e!r}")
             continue
         results.put(None if hit and not sink.getvalue() else sink.getvalue())
 
@@ -260,17 +262,27 @@ def test_processes_can_open_a_new_cache_at_once(tmp_path: Path) -> None:
     source = write(tmp_path / "a.go", "package a").path
     paths = [tmp_path / f"cache-{index}.db" for index in range(10)]
     context = multiprocessing.get_context("spawn")
-    barrier = context.Barrier(6)
+    # A barrier timeout and daemon processes make a crashing worker fail the
+    # test instead of leaving the others, and pytest, waiting forever.
+    barrier = context.Barrier(6, timeout=30)
     results: Queue[str | None] = context.Queue()
     processes = [
-        context.Process(target=open_new_caches, args=(barrier, results, paths, source))
+        context.Process(
+            target=open_new_caches,
+            args=(barrier, results, paths, source),
+            daemon=True,
+        )
         for _ in range(6)
     ]
-    for process in processes:
-        process.start()
-    failures = [results.get(timeout=60) for _ in range(len(paths) * len(processes))]
-    for process in processes:
-        process.join()
+    try:
+        for process in processes:
+            process.start()
+        count = len(paths) * len(processes)
+        failures = [results.get(timeout=60) for _ in range(count)]
+    finally:
+        for process in processes:
+            process.terminate()
+            process.join()
     assert [failure for failure in failures if failure] == []
 
 
@@ -375,3 +387,31 @@ def test_module_sets_are_stored_once_per_file(tmp_path: Path) -> None:
     db.close()
     # Repeating the 50 module names for each site would take over 1 KB.
     assert size / len(calls) < 200
+
+
+@pytest.mark.parametrize(
+    "where", ["missing directory", "read-only directory", "device"]
+)
+def test_a_cache_that_cannot_be_opened_warns_at_once(
+    tmp_path: Path, log_sink: io.StringIO, where: str
+) -> None:
+    # Only a busy database is worth waiting for; with the default timeout, a
+    # cache that cannot be opened at all must not delay the scan. (Retrying
+    # every error would make the device case wait the full timeout.)
+    if where == "missing directory":
+        path = tmp_path / "missing" / "cache.db"
+    elif where == "read-only directory":
+        directory = tmp_path / "read-only"
+        directory.mkdir()
+        directory.chmod(0o555)
+        if os.access(directory, os.W_OK):
+            pytest.skip("running as root")
+        path = directory / "cache.db"
+    else:
+        path = Path("/dev/null")
+    source = write(tmp_path / "a.go", "package a")
+    started = time.monotonic()
+    with Cache(path) as cache:
+        assert cache.get(source, "v1") is None
+    assert time.monotonic() - started < 1
+    assert log_sink.getvalue().count("cannot use the cache") == 1

@@ -75,9 +75,10 @@ it changes, when a header it includes changes or appears, or when cryptogrep
 itself changes. Catalogs are not part of the cache, so catalog edits and
 `--ignore-api-types` take effect immediately. Use `--cache-path PATH` (`-c`)
 to move the cache, or `--no-cache` to disable it. Several scans can use one
-cache at the same time. If the cache fails during a scan, cryptogrep logs a
-warning and carries on without it. If cryptogrep reports that it cannot use
-the cache at all, delete the file.
+cache at the same time. If the cache cannot be used when it is opened or
+during a scan, for example because another program keeps it busy, cryptogrep
+logs a warning and carries on without it. If cryptogrep says the file does not
+seem to be a cryptogrep cache, delete it or pass `--no-cache`.
 
 ## Adding libraries
 

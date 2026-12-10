@@ -58,8 +58,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    digest the plugin read. Locations are stored without their file, and
    rebuilt with the `SourceFile` being scanned. Each distinct module set is
    stored once per entry. The cache uses write-ahead logging and commits
-   each entry as it is written, so several scans can share it; once open,
-   a failing cache is logged and dropped rather than failing the scan.
+   each entry as it is written, so several scans can share it. A cache that
+   fails, when it is opened or later, is logged and dropped rather than
+   failing the scan; only a file that is not a cryptogrep cache is an error.
 5. `scan` prints findings as JSON. The reports (`report.py`) render them as
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
    classifies them with the keyword lists in `data/keywords.toml`.

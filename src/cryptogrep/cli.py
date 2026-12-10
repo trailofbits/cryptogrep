@@ -70,9 +70,7 @@ class ScanOptions:
         except CatalogError as e:
             raise click.ClickException(str(e)) from e
         except CacheError as e:
-            raise click.ClickException(
-                f"cannot use the cache {e}; delete it or pass --no-cache"
-            ) from e
+            raise click.ClickException(f"{e}; delete it or pass --no-cache") from e
         except UnknownFileTypeError as e:
             raise click.UsageError(
                 f"cannot tell the language of {e.path}; "

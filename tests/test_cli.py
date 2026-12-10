@@ -1,5 +1,6 @@
 import json
 import os
+import sqlite3
 import tomllib
 from collections.abc import Iterator
 from pathlib import Path
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
+from cryptogrep import cache as cache_module
 from cryptogrep.cli import main
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -243,8 +245,28 @@ def test_scan_rejects_a_cache_that_is_not_a_cache(tmp_path: Path) -> None:
     )
     assert result.exit_code == 1
     assert result.exception is None or isinstance(result.exception, SystemExit)
-    assert f"Error: cannot use the cache {cache}: " in result.output
+    assert f"Error: cannot use the cache '{cache}': " in result.output
     assert "delete it or pass --no-cache" in result.output
+
+
+def test_scan_continues_without_a_cache_that_is_busy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    cache = tmp_path / "busy.db"
+    expected = CliRunner().invoke(main, ["scan", str(FIXTURE), "--no-cache"])
+    CliRunner().invoke(main, ["scan", str(FIXTURES / "cpp"), "-c", str(cache)])
+    holder = sqlite3.connect(cache)
+    holder.execute("BEGIN IMMEDIATE")
+    try:
+        result = CliRunner().invoke(main, ["scan", str(FIXTURE), "-c", str(cache)])
+    finally:
+        holder.rollback()
+        holder.close()
+    assert result.exit_code == 0, result.output
+    assert result.stdout == expected.stdout
+    assert f"cannot use the cache '{cache}': database is locked; " in result.stderr
+    assert "continuing without it" in result.stderr
 
 
 @pytest.mark.parametrize(

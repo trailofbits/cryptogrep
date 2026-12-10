@@ -4,9 +4,11 @@ import hashlib
 import json
 import sqlite3
 from collections.abc import Generator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from types import TracebackType
+
+from loguru import logger
 
 from .model import FileScan, SourceFile, UsageSite
 
@@ -18,6 +20,7 @@ CREATE TABLE IF NOT EXISTS scans (
     sites TEXT NOT NULL
 )
 """
+COLUMNS = "path, fingerprint, digests, sites"
 
 
 def file_digest(path: Path) -> str | None:
@@ -28,8 +31,16 @@ def file_digest(path: Path) -> str | None:
         return None
 
 
+# How long, in seconds, a write waits for another process's write to finish.
+# Writes are committed one at a time, so they are short.
+BUSY_TIMEOUT = 30.0
+
+
 class CacheError(Exception):
     """The cache file cannot be used, e.g. because it is not a cache."""
+
+    def __init__(self, path: Path, reason: object) -> None:
+        super().__init__(f"cannot use the cache '{path}': {reason}")
 
 
 class Cache:
@@ -37,18 +48,33 @@ class Cache:
     Caches the usage sites found in each file. An entry is reused only if the
     plugin fingerprint matches and neither the file nor any path it depends
     on (e.g. included headers, or headers that were missing) differs from
-    what the plugin read.
-    Catalogs are not part of the key, since matching sites against catalogs
-    is cheap. Writes are committed on `close()`. Database errors, e.g. from
-    a file that is not a cache or a cache in another format, are raised as
-    `CacheError`.
+    what the plugin read. Catalogs are not part of the key, since matching
+    sites against catalogs is cheap.
+
+    Several processes can use one cache at once: each write is committed
+    immediately. A file that cannot be opened as a cache, e.g. one that is
+    not a cache or a cache in another format, raises `CacheError`. Once the
+    cache is open, it is only an optimisation: if it fails, e.g. because
+    another process keeps it locked, a warning is logged and the cache is
+    no longer used, so `get` misses and `put` does nothing.
     """
 
     def __init__(self, path: Path) -> None:
         self.path = path
-        with self._errors():
-            self._db = sqlite3.connect(path)
+        self._db: sqlite3.Connection | None = None
+        try:
+            # Without an implicit transaction, each statement is committed
+            # as soon as it runs.
+            self._db = sqlite3.connect(path, timeout=BUSY_TIMEOUT, isolation_level=None)
+            # Write-ahead logging lets other processes read while one writes.
+            self._db.execute("PRAGMA journal_mode=WAL")
+            self._db.execute("PRAGMA synchronous=NORMAL")
             self._db.execute(SCHEMA)
+            self._db.execute(f"SELECT {COLUMNS} FROM scans LIMIT 0")
+        except sqlite3.Error as e:
+            if self._db is not None:
+                self._db.close()
+            raise CacheError(path, e) from e
 
     def __enter__(self) -> Cache:
         return self
@@ -62,27 +88,39 @@ class Cache:
         self.close()
 
     def close(self) -> None:
-        with self._errors():
-            self._db.commit()
-            self._db.close()
+        """Closes the cache. Errors are logged, never raised."""
+        with self._errors() as db:
+            if db is not None:
+                db.close()
+        self._db = None
 
     @contextmanager
-    def _errors(self) -> Generator[None]:
+    def _errors(self) -> Generator[sqlite3.Connection | None]:
+        """
+        Yields the database connection, or None if the cache is not in use.
+        A database error stops using the cache and logs a warning.
+        """
         try:
-            yield
+            yield self._db
         except sqlite3.Error as e:
-            raise CacheError(f"{self.path}: {e}") from e
+            logger.warning(f"{CacheError(self.path, e)}; continuing without it")
+            if self._db is not None:
+                with suppress(sqlite3.Error):
+                    self._db.close()
+            self._db = None
 
     def get(self, file: SourceFile, fingerprint: str) -> list[UsageSite] | None:
         """
         Returns the cached usage sites for `file`, located in `file`, or None
         if there is no valid entry.
         """
-        with self._errors():
-            row = self._db.execute(
-                "SELECT fingerprint, digests, sites FROM scans WHERE path = ?",
-                (str(file.path),),
-            ).fetchone()
+        row = None
+        with self._errors() as db:
+            if db is not None:
+                row = db.execute(
+                    "SELECT fingerprint, digests, sites FROM scans WHERE path = ?",
+                    (str(file.path),),
+                ).fetchone()
         if row is None or row[0] != fingerprint:
             return None
         for dependency, digest in json.loads(row[1]).items():
@@ -97,8 +135,14 @@ class Cache:
         """
         digests = {str(path): digest for path, digest in result.dependencies.items()}
         sites = [site.to_dict() for site in result.sites]
-        with self._errors():
-            self._db.execute(
-                "INSERT OR REPLACE INTO scans VALUES (?, ?, ?, ?)",
-                (str(file.path), fingerprint, json.dumps(digests), json.dumps(sites)),
-            )
+        with self._errors() as db:
+            if db is not None:
+                db.execute(
+                    f"INSERT OR REPLACE INTO scans ({COLUMNS}) VALUES (?, ?, ?, ?)",
+                    (
+                        str(file.path),
+                        fingerprint,
+                        json.dumps(digests),
+                        json.dumps(sites),
+                    ),
+                )

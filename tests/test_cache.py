@@ -1,4 +1,5 @@
 import hashlib
+import io
 import re
 import sqlite3
 from dataclasses import dataclass
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep import cache as cache_module
 from cryptogrep.cache import Cache, CacheError
 from cryptogrep.model import (
     FileScan,
@@ -118,3 +120,37 @@ def test_a_cache_in_another_format_is_an_error(tmp_path: Path) -> None:
     source = write(tmp_path / "a.go", "package a")
     with pytest.raises(CacheError), Cache(path) as cache:
         cache.get(source, "v1")
+
+
+def test_two_caches_on_one_file_can_be_used_at_once(tmp_path: Path) -> None:
+    a = write(tmp_path / "a.go", "package a")
+    b = write(tmp_path / "b.go", "package b")
+    with Cache(tmp_path / "cache.db") as first, Cache(tmp_path / "cache.db") as second:
+        first.put(a, "v1", scanned(a))
+        assert second.get(a, "v1") == [site(a)]
+        second.put(b, "v1", scanned(b))
+        assert first.get(b, "v1") == [site(b)]
+
+
+def test_a_cache_that_fails_once_open_is_dropped_with_one_warning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    path = tmp_path / "cache.db"
+    source = write(tmp_path / "a.go", "package a")
+    with Cache(path) as writer, Cache(path) as cache:
+        writer.put(source, "v1", scanned(source))
+        holder = sqlite3.connect(path)
+        holder.execute("BEGIN IMMEDIATE")
+        # Another scan is writing: reads still work, but this write times out.
+        assert cache.get(source, "v1") == [site(source)]
+        cache.put(source, "v1", scanned(source))
+        assert cache.get(source, "v1") is None
+        cache.put(source, "v1", scanned(source))
+        holder.rollback()
+        holder.close()
+    warning = (
+        f"cannot use the cache '{path}': database is locked; continuing without it"
+    )
+    assert log_sink.getvalue().count(warning) == 1
+    assert "WARNING" in log_sink.getvalue()

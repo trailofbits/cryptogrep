@@ -272,7 +272,7 @@ def test_scan_follows_headers_outside_the_scanned_directory(tmp_path: Path) -> N
     )
     plugin = load_plugin("cpp")
     result = plugin.scan_file(SourceFile(tmp_path / "src" / "m.c", LocalOrigin()))
-    assert result.dependencies == {(tmp_path / "include" / "app.h").resolve()}
+    assert (tmp_path / "include" / "app.h").resolve() in result.dependencies
     [finding] = create_scanner(["cpp"]).scan([tmp_path / "src"]).findings
     assert (finding.relative_path, finding.text) == (Path("m.c"), "SHA256")
 
@@ -306,3 +306,26 @@ def test_create_scanner_passes_the_cache(tmp_path: Path) -> None:
     with Cache(tmp_path / "cache.db") as cache:
         file = SourceFile(path, LocalOrigin())
         assert cache.get(file, load_plugin("go").fingerprint) is not None
+
+
+def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = write(tmp_path / "main.go", GO_SOURCE)
+    plugin = load_plugin("go")
+    scan_file = plugin.scan_file
+
+    def save_during_scan(file: SourceFile) -> FileScan:
+        result = scan_file(file)
+        # An editor saves the file while the scan is running.
+        source.write_text(GO_SOURCE.replace("md5", "sha256"))
+        return result
+
+    monkeypatch.setattr(plugin, "scan_file", save_during_scan)
+    catalog = Catalog()
+    catalog.add(GO_CATALOG)
+    with Cache(tmp_path / "cache.db") as cache:
+        Scanner([plugin], {"go": catalog}, cache=cache).scan([source])
+    with Cache(tmp_path / "cache.db") as cache:
+        file = SourceFile(source, LocalOrigin())
+        assert cache.get(file, plugin.fingerprint) is None

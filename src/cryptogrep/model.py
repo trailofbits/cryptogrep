@@ -169,11 +169,15 @@ class FileScan:
     """The result of scanning one file with a language plugin."""
 
     sites: list[UsageSite]
-    # Other paths whose contents affected the result, e.g. included headers.
-    # This includes paths that were looked up but did not exist or could not
-    # be read (e.g. a missing local header), so that a cache keyed on the
-    # dependencies' contents notices when such a file appears.
-    dependencies: frozenset[Path] = field(default_factory=frozenset)
+    # The paths whose contents determined the result, each with the SHA-256
+    # of the bytes the plugin read: the scanned file itself and e.g. its
+    # included headers. Paths that were looked up but did not exist or could
+    # not be read (e.g. a missing local header) map to None, so that a cache
+    # keyed on these digests notices when such a file appears. Recording the
+    # bytes that were read, rather than hashing the files afterwards, keeps a
+    # file that changes during a scan from being cached under its new
+    # contents.
+    dependencies: dict[Path, str | None] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

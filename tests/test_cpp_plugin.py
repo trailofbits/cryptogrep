@@ -1,3 +1,4 @@
+import hashlib
 import io
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,6 +20,14 @@ def write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     return path
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def digests(*paths: Path) -> dict[Path, str]:
+    return {path: sha256(path) for path in paths}
 
 
 @pytest.mark.parametrize(
@@ -66,10 +75,9 @@ def test_includes_are_followed_transitively_through_cycles() -> None:
         "openssl/sha.h",
     }
     headers = PROJECT / "include" / "app"
-    assert result.dependencies == {
-        (headers / "crypto.h").resolve(),
-        (headers / "util.h").resolve(),
-    }
+    assert result.dependencies == digests(
+        file.path, (headers / "crypto.h").resolve(), (headers / "util.h").resolve()
+    )
 
 
 def write_cycle(directory: Path) -> None:
@@ -92,9 +100,9 @@ def test_include_cycles_give_the_same_result_whatever_was_scanned_before(
     result = plugin.scan_file(local(tmp_path / "file2.c"))
     [site] = result.sites
     assert site.target.modules == {"a.h", "b.h", "c.h", "openssl/sha.h"}
-    assert result.dependencies == {
-        (tmp_path / name).resolve() for name in ("a.h", "b.h", "c.h")
-    }
+    assert result.dependencies == digests(
+        tmp_path / "file2.c", *((tmp_path / f"{name}.h").resolve() for name in "abc")
+    )
 
 
 def test_a_scanned_header_in_a_cycle_is_not_its_own_dependency(
@@ -102,9 +110,9 @@ def test_a_scanned_header_in_a_cycle_is_not_its_own_dependency(
 ) -> None:
     write_cycle(tmp_path)
     result = load_plugin("cpp").scan_file(local(tmp_path / "a.h"))
-    assert result.dependencies == {
-        (tmp_path / name).resolve() for name in ("b.h", "c.h")
-    }
+    assert result.dependencies == digests(
+        tmp_path / "a.h", *((tmp_path / f"{name}.h").resolve() for name in "bc")
+    )
 
 
 def test_deep_include_chains_are_followed(tmp_path: Path) -> None:
@@ -116,7 +124,7 @@ def test_deep_include_chains_are_followed(tmp_path: Path) -> None:
     result = load_plugin("cpp").scan_file(local(tmp_path / "main.c"))
     [site] = result.sites
     assert "openssl/sha.h" in site.target.modules
-    assert len(result.dependencies) == depth + 1
+    assert len(result.dependencies) == depth + 2
 
 
 def test_an_unreadable_header_is_logged_and_treated_as_unresolved(
@@ -153,7 +161,7 @@ def test_a_macro_include_is_ignored(tmp_path: Path) -> None:
     result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
     [site] = result.sites
     assert site.target.modules == {"openssl/sha.h"}
-    assert result.dependencies == frozenset()
+    assert result.dependencies == digests(tmp_path / "m.c")
 
 
 def test_a_missing_local_header_is_a_module_and_a_dependency(
@@ -168,7 +176,10 @@ def test_a_missing_local_header_is_a_module_and_a_dependency(
     [site] = result.sites
     assert site.target.modules == {"openssl/sha.h", "config.h"}
     # The cache notices when the header appears.
-    assert result.dependencies == {(tmp_path / "config.h").resolve()}
+    assert result.dependencies == {
+        **digests(tmp_path / "m.c"),
+        (tmp_path / "config.h").resolve(): None,
+    }
 
 
 def test_an_unreadable_header_is_a_dependency(
@@ -185,7 +196,26 @@ def test_an_unreadable_header_is_a_dependency(
         return parse(path)
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
-    assert plugin.scan_file(local(tmp_path / "m.c")).dependencies == {secret}
+    assert plugin.scan_file(local(tmp_path / "m.c")).dependencies == {
+        **digests(tmp_path / "m.c"),
+        secret: None,
+    }
+
+
+def test_dependencies_are_the_digests_of_the_bytes_that_were_parsed(
+    tmp_path: Path,
+) -> None:
+    header = write(tmp_path / "h.h", "#include <openssl/sha.h>\n").resolve()
+    parsed = sha256(header)
+    write(tmp_path / "a.c", '#include "h.h"\n')
+    write(tmp_path / "b.c", '#include "h.h"\n')
+    plugin = load_plugin("cpp")
+    plugin.scan_file(local(tmp_path / "a.c"))
+    # The header's includes were read while scanning a.c and are reused for
+    # b.c, so b.c's result depends on the header as it was then.
+    header.write_text("#include <openssl/md5.h>\n")
+    result = plugin.scan_file(local(tmp_path / "b.c"))
+    assert result.dependencies == {**digests(tmp_path / "b.c"), header: parsed}
 
 
 @dataclass(frozen=True)
@@ -215,4 +245,4 @@ def test_system_includes_are_not_followed_even_if_the_file_exists(
     result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
     [site] = result.sites
     assert site.target.modules == {"lib.h"}
-    assert result.dependencies == frozenset()
+    assert result.dependencies == digests(tmp_path / "m.c")

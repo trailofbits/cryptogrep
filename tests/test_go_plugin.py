@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 
 import pytest
@@ -53,6 +54,15 @@ def test_scan_file_resolves_imports(tmp_path: Path) -> None:
         ("aes.NewCipher", "NewCipher", {"crypto/aes"}),
     ]
     assert sites[0].location == Location(file, 9, 3, 9, 8)
+
+
+def test_the_dependencies_are_the_digest_of_the_parsed_file(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text('package main\nimport "crypto/md5"\nfunc f() { md5.New() }\n')
+    result = load_plugin("go").scan_file(local(source))
+    assert result.dependencies == {
+        source: hashlib.sha256(source.read_bytes()).hexdigest()
+    }
 
 
 def test_generic_calls(tmp_path: Path) -> None:

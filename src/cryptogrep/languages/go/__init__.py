@@ -56,7 +56,7 @@ class Plugin(LanguagePlugin):
                     location=Location.from_node(file, data, use),
                 )
             )
-        return FileScan(sites)
+        return FileScan(sites, {file.path: self.digest(data)})
 
     def definitions(self, path: Path, root: Path) -> list[Definition]:
         """

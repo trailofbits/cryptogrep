@@ -1,3 +1,4 @@
+import hashlib
 import re
 import sqlite3
 from dataclasses import dataclass
@@ -29,11 +30,21 @@ def write(path: Path, text: str) -> SourceFile:
     return SourceFile(path, LocalOrigin())
 
 
+def digest(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+
+
+def scanned(file: SourceFile, *dependencies: Path) -> FileScan:
+    """A scan of `file` that read it and `dependencies` as they are now."""
+    paths = [file.path, *dependencies]
+    return FileScan([site(file)], {path: digest(path) for path in paths})
+
+
 def test_hit_requires_same_fingerprint(tmp_path: Path) -> None:
     source = write(tmp_path / "a.go", "package a")
     with Cache(tmp_path / "cache.db") as cache:
         assert cache.get(source, "v1") is None
-        cache.put(source, "v1", FileScan([site(source)]))
+        cache.put(source, "v1", scanned(source))
         assert cache.get(source, "v1") == [site(source)]
         assert cache.get(source, "v2") is None
 
@@ -42,19 +53,29 @@ def test_changed_file_or_dependency_is_a_miss(tmp_path: Path) -> None:
     source = write(tmp_path / "a.c", '#include "a.h"')
     header = write(tmp_path / "a.h", "").path
     with Cache(tmp_path / "cache.db") as cache:
-        cache.put(source, "v1", FileScan([site(source)], frozenset({header})))
+        cache.put(source, "v1", scanned(source, header))
         header.write_text("// changed")
         assert cache.get(source, "v1") is None
-        cache.put(source, "v1", FileScan([site(source)], frozenset({header})))
+        cache.put(source, "v1", scanned(source, header))
         source.path.write_text("// changed")
         assert cache.get(source, "v1") is None
+
+
+def test_entries_are_keyed_on_the_digests_the_plugin_read(tmp_path: Path) -> None:
+    source = write(tmp_path / "a.go", "package b")
+    parsed = hashlib.sha256(b"package a").hexdigest()
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(source, "v1", FileScan([site(source)], {source.path: parsed}))
+        assert cache.get(source, "v1") is None
+        source.path.write_text("package a")
+        assert cache.get(source, "v1") == [site(source)]
 
 
 def test_a_missing_dependency_that_appears_is_a_miss(tmp_path: Path) -> None:
     source = write(tmp_path / "a.c", '#include "config.h"')
     header = tmp_path / "config.h"
     with Cache(tmp_path / "cache.db") as cache:
-        cache.put(source, "v1", FileScan([site(source)], frozenset({header})))
+        cache.put(source, "v1", scanned(source, header))
         assert cache.get(source, "v1") == [site(source)]
         header.write_text("")
         assert cache.get(source, "v1") is None
@@ -69,7 +90,7 @@ class OtherOrigin:
 def test_cached_sites_are_located_in_the_file_being_scanned(tmp_path: Path) -> None:
     source = write(tmp_path / "a.go", "package a")
     with Cache(tmp_path / "cache.db") as cache:
-        cache.put(source, "v1", FileScan([site(source)]))
+        cache.put(source, "v1", scanned(source))
         now = SourceFile(source.path, OtherOrigin())
         assert cache.get(now, "v1") == [site(now)]
 
@@ -77,7 +98,7 @@ def test_cached_sites_are_located_in_the_file_being_scanned(tmp_path: Path) -> N
 def test_entries_persist(tmp_path: Path) -> None:
     source = write(tmp_path / "a.go", "package a")
     with Cache(tmp_path / "cache.db") as cache:
-        cache.put(source, "v1", FileScan([site(source)]))
+        cache.put(source, "v1", scanned(source))
     with Cache(tmp_path / "cache.db") as cache:
         assert cache.get(source, "v1") == [site(source)]
 

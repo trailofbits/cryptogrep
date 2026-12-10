@@ -50,12 +50,18 @@ class LanguagePlugin(ABC):
         data = path.read_bytes()
         return data, self.grammar.parse(data)
 
+    @staticmethod
+    def digest(data: bytes) -> str:
+        """Returns the digest of file contents recorded in `FileScan`."""
+        return hashlib.sha256(data).hexdigest()
+
     @abstractmethod
     def scan_file(self, file: SourceFile) -> FileScan:
         """
-        Returns the usage sites in `file`. Plugins read `file.path` and pass
-        `file` to `Location.from_node`; they never rewrite the path (the
-        scanner owns path normalisation).
+        Returns the usage sites in `file`, and the digest of every file read
+        to find them, `file.path` included. Plugins read `file.path` and
+        pass `file` to `Location.from_node`; they never rewrite the path
+        (the scanner owns path normalisation).
         """
 
     def definitions(self, path: Path, root: Path) -> list[Definition]:

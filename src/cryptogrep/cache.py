@@ -36,7 +36,8 @@ class Cache:
     """
     Caches the usage sites found in each file. An entry is reused only if the
     plugin fingerprint matches and neither the file nor any path it depends
-    on (e.g. included headers, or headers that were missing) has changed.
+    on (e.g. included headers, or headers that were missing) differs from
+    what the plugin read.
     Catalogs are not part of the key, since matching sites against catalogs
     is cheap. Writes are committed on `close()`. Database errors, e.g. from
     a file that is not a cache or a cache in another format, are raised as
@@ -90,9 +91,11 @@ class Cache:
         return [UsageSite.from_dict(site, file) for site in json.loads(row[2])]
 
     def put(self, file: SourceFile, fingerprint: str, result: FileScan) -> None:
-        digests = {
-            str(path): file_digest(path) for path in {file.path, *result.dependencies}
-        }
+        """
+        Stores `result` for `file`, keyed on the digests the plugin recorded
+        for the contents it read.
+        """
+        digests = {str(path): digest for path, digest in result.dependencies.items()}
         sites = [site.to_dict() for site in result.sites]
         with self._errors():
             self._db.execute(

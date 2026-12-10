@@ -1,0 +1,4613 @@
+{
+    "library": "Botan",
+    "version": 3,
+    "modules": {
+        "botan/adler32.h": {
+            "symbols": [
+                "Adler32",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "output_length"
+            ]
+        },
+        "botan/aead.h": {
+            "symbols": [
+                "associated_data_requires_key",
+                "authenticated",
+                "create_or_throw",
+                "default_nonce_length",
+                "get_aead",
+                "maximum_associated_data_inputs",
+                "set_ad",
+                "set_associated_data",
+                "set_associated_data_n",
+                "set_associated_data_vec"
+            ]
+        },
+        "botan/aes.h": {
+            "symbols": [
+                "aesni_key_schedule",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "hw_aes_decrypt_n",
+                "hw_aes_encrypt_n",
+                "key_schedule",
+                "name",
+                "parallelism",
+                "provider",
+                "vperm_decrypt_n",
+                "vperm_encrypt_n",
+                "vperm_key_schedule"
+            ]
+        },
+        "botan/argon2.h": {
+            "symbols": [
+                "Argon2",
+                "M",
+                "argon2",
+                "argon2_check_pwhash",
+                "argon2_generate_pwhash",
+                "default_params",
+                "derive_key",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "memory_param",
+                "name",
+                "p",
+                "parallelism",
+                "t",
+                "to_string",
+                "total_memory_usage",
+                "tune"
+            ]
+        },
+        "botan/aria.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/asn1_obj.h": {
+            "symbols": [
+                "ASN1_Object",
+                "ASN1_String",
+                "ASN1_Time",
+                "AlgorithmIdentifier",
+                "BER_Bad_Tag",
+                "BER_Decoding_Error",
+                "BER_Object",
+                "BER_encode",
+                "OID",
+                "as_string",
+                "asn1_class_to_string",
+                "asn1_tag_to_string",
+                "assert_is_a",
+                "bits",
+                "clear",
+                "decode_from",
+                "empty",
+                "encode_into",
+                "from_string",
+                "get_class",
+                "get_components",
+                "get_id",
+                "get_oid",
+                "get_parameters",
+                "has_value",
+                "is_a",
+                "is_set",
+                "is_string_type",
+                "iso_8859",
+                "length",
+                "maybe_BER",
+                "mutable_bits",
+                "parameters_are_empty",
+                "parameters_are_null",
+                "parameters_are_null_or_empty",
+                "passes_sanity_check",
+                "put_in_sequence",
+                "set_tagging",
+                "size",
+                "tagging",
+                "time_since_epoch",
+                "to_formatted_string",
+                "to_std_timepoint",
+                "to_string",
+                "type",
+                "value"
+            ]
+        },
+        "botan/asn1_print.h": {
+            "symbols": [
+                "ASN1_Formatter",
+                "ASN1_Pretty_Printer",
+                "BOTAN_PUBLIC_API",
+                "format",
+                "format_bin",
+                "print",
+                "print_to_stream"
+            ]
+        },
+        "botan/assert.h": {
+            "symbols": [
+                "assertion_failure",
+                "throw_invalid_argument",
+                "throw_invalid_state"
+            ]
+        },
+        "botan/auto_rng.h": {
+            "symbols": [
+                "AutoSeeded_RNG",
+                "accepts_input",
+                "add_entropy",
+                "clear",
+                "force_reseed",
+                "is_seeded",
+                "name",
+                "randomize_with_input",
+                "reseed"
+            ]
+        },
+        "botan/base32.h": {
+            "symbols": [
+                "base32_decode",
+                "base32_encode"
+            ]
+        },
+        "botan/base58.h": {
+            "symbols": [
+                "base58_check_decode",
+                "base58_check_encode",
+                "base58_decode",
+                "base58_encode"
+            ]
+        },
+        "botan/base64.h": {
+            "symbols": [
+                "base64_decode",
+                "base64_decode_max_output",
+                "base64_encode",
+                "base64_encode_max_output"
+            ]
+        },
+        "botan/bcrypt.h": {
+            "symbols": [
+                "check_bcrypt",
+                "generate_bcrypt"
+            ]
+        },
+        "botan/bcrypt_pbkdf.h": {
+            "symbols": [
+                "Bcrypt_PBKDF",
+                "bcrypt_pbkdf",
+                "default_params",
+                "derive_key",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "memory_param",
+                "name",
+                "parallelism",
+                "to_string",
+                "total_memory_usage",
+                "tune"
+            ]
+        },
+        "botan/ber_dec.h": {
+            "symbols": [
+                "BER_Decoder",
+                "decode",
+                "decode_and_check",
+                "decode_constrained_integer",
+                "decode_integer_type",
+                "decode_list",
+                "decode_null",
+                "decode_octet_string_bigint",
+                "decode_optional",
+                "decode_optional_implicit",
+                "decode_optional_string",
+                "discard_remaining",
+                "end_cons",
+                "get_next",
+                "get_next_object",
+                "get_next_octet_string",
+                "get_next_value",
+                "more_items",
+                "push_back",
+                "raw_bytes",
+                "start_cons",
+                "verify_end"
+            ]
+        },
+        "botan/bigint.h": {
+            "symbols": [
+                "BigInt",
+                "abs",
+                "add",
+                "add2",
+                "binary_decode",
+                "binary_encode",
+                "bits",
+                "byte_at",
+                "bytes",
+                "calc_sig_words",
+                "clear",
+                "clear_bit",
+                "cmp",
+                "cmp_word",
+                "cond_flip_sign",
+                "conditionally_set_bit",
+                "const_data",
+                "const_time_lookup",
+                "const_time_poison",
+                "const_time_unpoison",
+                "const_vector",
+                "ct_cond_add",
+                "ct_cond_assign",
+                "ct_cond_swap",
+                "ct_reduce_below",
+                "data",
+                "decode",
+                "encode",
+                "encode_1363",
+                "encode_fixed_length_int_pair",
+                "encode_locked",
+                "encode_words",
+                "encoded_size",
+                "flip_sign",
+                "get_bit",
+                "get_substring",
+                "get_word_at",
+                "get_word_vector",
+                "grow_to",
+                "invalidate_sig_words",
+                "is_equal",
+                "is_even",
+                "is_less_than",
+                "is_negative",
+                "is_nonzero",
+                "is_odd",
+                "is_positive",
+                "is_zero",
+                "mask_bits",
+                "mod_add",
+                "mod_mul",
+                "mod_sub",
+                "mul",
+                "mutable_data",
+                "mutable_vector",
+                "power_of_2",
+                "random_integer",
+                "randomize",
+                "reduce_below",
+                "resize",
+                "rev_sub",
+                "reverse_sign",
+                "set_bit",
+                "set_sign",
+                "set_size",
+                "set_to_zero",
+                "set_word_at",
+                "set_words",
+                "shrink_to_fit",
+                "sig_words",
+                "sign",
+                "size",
+                "square",
+                "sub",
+                "swap",
+                "swap_reg",
+                "to_dec_string",
+                "to_hex_string",
+                "to_u32bit",
+                "top_bits_free",
+                "word_at"
+            ]
+        },
+        "botan/blake2b.h": {
+            "symbols": [
+                "BLAKE2b",
+                "clear",
+                "clone",
+                "compress",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "name",
+                "output_length",
+                "state_init"
+            ]
+        },
+        "botan/blinding.h": {
+            "symbols": [
+                "Blinder",
+                "blind",
+                "blinding_nonce",
+                "rng",
+                "unblind"
+            ]
+        },
+        "botan/block_cipher.h": {
+            "symbols": [
+                "block_size",
+                "clone",
+                "create_or_throw",
+                "decrypt",
+                "decrypt_n",
+                "decrypt_n_xex",
+                "encrypt",
+                "encrypt_n",
+                "encrypt_n_xex",
+                "parallel_bytes",
+                "parallelism",
+                "provider",
+                "providers",
+                "set_tweak"
+            ]
+        },
+        "botan/blowfish.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "eks_key_schedule",
+                "generate_sbox",
+                "key_expansion",
+                "name",
+                "salted_set_key"
+            ]
+        },
+        "botan/bswap.h": {
+            "symbols": [
+                "bswap_4",
+                "reverse_bytes"
+            ]
+        },
+        "botan/buf_comp.h": {
+            "symbols": [
+                "add_data",
+                "final",
+                "final_result",
+                "final_stdvec",
+                "output",
+                "output_length",
+                "process",
+                "update",
+                "update_be",
+                "update_le"
+            ]
+        },
+        "botan/calendar.h": {
+            "symbols": [
+                "calendar_value",
+                "to_std_timepoint",
+                "to_string"
+            ]
+        },
+        "botan/camellia.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/cascade.h": {
+            "symbols": [
+                "Cascade_Cipher",
+                "block_size",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_spec",
+                "name"
+            ]
+        },
+        "botan/cast128.h": {
+            "symbols": [
+                "cast_ks",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/cast256.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/cbc.h": {
+            "symbols": [
+                "CTS_Decryption",
+                "CTS_Encryption",
+                "block_size",
+                "cipher",
+                "finish",
+                "key_schedule",
+                "minimum_final_size",
+                "output_length",
+                "padding",
+                "process",
+                "reset",
+                "state",
+                "state_ptr",
+                "valid_nonce_length"
+            ]
+        },
+        "botan/cbc_mac.h": {
+            "symbols": [
+                "CBC_MAC",
+                "clear",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "output_length"
+            ]
+        },
+        "botan/cecpq1.h": {
+            "symbols": [
+                "CECPQ1_accept",
+                "CECPQ1_finish",
+                "CECPQ1_offer"
+            ]
+        },
+        "botan/certstor.h": {
+            "symbols": [
+                "Certificate_Store_In_Memory",
+                "add_certificate",
+                "add_crl",
+                "all_subjects",
+                "certificate_known",
+                "find_all_certs",
+                "find_cert",
+                "find_cert_by_pubkey_sha1",
+                "find_cert_by_raw_subject_dn_sha256",
+                "find_crl_for"
+            ]
+        },
+        "botan/certstor_flatfile.h": {
+            "symbols": [
+                "Flatfile_Certificate_Store",
+                "all_subjects",
+                "find_all_certs",
+                "find_cert_by_pubkey_sha1",
+                "find_cert_by_raw_subject_dn_sha256",
+                "find_crl_for"
+            ]
+        },
+        "botan/certstor_macos.h": {
+            "symbols": [
+                "Certificate_Store_MacOS",
+                "all_subjects",
+                "find_all_certs",
+                "find_cert",
+                "find_cert_by_pubkey_sha1",
+                "find_cert_by_raw_subject_dn_sha256",
+                "find_crl_for"
+            ]
+        },
+        "botan/certstor_sql.h": {
+            "symbols": [
+                "Certificate_Store_In_SQL",
+                "affirm_cert",
+                "all_subjects",
+                "find_all_certs",
+                "find_cert",
+                "find_cert_by_pubkey_sha1",
+                "find_cert_by_raw_subject_dn_sha256",
+                "find_certs_for_key",
+                "find_crl_for",
+                "find_key",
+                "generate_crls",
+                "insert_cert",
+                "insert_key",
+                "remove_cert",
+                "remove_key",
+                "revoke_cert"
+            ]
+        },
+        "botan/certstor_system.h": {
+            "symbols": [
+                "all_subjects",
+                "find_all_certs",
+                "find_cert",
+                "find_cert_by_pubkey_sha1",
+                "find_cert_by_raw_subject_dn_sha256",
+                "find_crl_for"
+            ]
+        },
+        "botan/cfb.h": {
+            "symbols": [
+                "block_size",
+                "cipher",
+                "feedback",
+                "finish",
+                "key_schedule",
+                "process",
+                "shift_register"
+            ]
+        },
+        "botan/chacha.h": {
+            "symbols": [
+                "ChaCha",
+                "chacha_avx2_x8",
+                "chacha_simd32_x4",
+                "chacha_x8",
+                "cipher",
+                "clear",
+                "clone",
+                "default_iv_length",
+                "initialize_state",
+                "key_spec",
+                "name",
+                "provider",
+                "seek",
+                "set_iv",
+                "valid_iv_length",
+                "write_keystream"
+            ]
+        },
+        "botan/chacha20poly1305.h": {
+            "symbols": [
+                "cfrg_version",
+                "finish",
+                "key_schedule",
+                "minimum_final_size",
+                "process",
+                "update_len"
+            ]
+        },
+        "botan/chacha_rng.h": {
+            "symbols": [
+                "ChaCha_RNG",
+                "clear_state",
+                "generate_output",
+                "max_number_of_bytes_per_request",
+                "name",
+                "security_level"
+            ]
+        },
+        "botan/charset.h": {
+            "symbols": [
+                "caseless_cmp",
+                "char2digit",
+                "digit2char",
+                "is_digit",
+                "is_space",
+                "transcode",
+                "ucs2_to_utf8",
+                "ucs4_to_utf8",
+                "utf8_to_latin1"
+            ]
+        },
+        "botan/cipher_mode.h": {
+            "symbols": [
+                "authenticated",
+                "create",
+                "create_or_throw",
+                "default_nonce_length",
+                "finish",
+                "get_cipher_mode",
+                "minimum_final_size",
+                "output_length",
+                "process",
+                "provider",
+                "reset",
+                "start",
+                "start_msg",
+                "tag_size",
+                "update",
+                "update_granularity",
+                "valid_nonce_length"
+            ]
+        },
+        "botan/cmac.h": {
+            "symbols": [
+                "CMAC",
+                "clear",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "output_length",
+                "poly_double"
+            ]
+        },
+        "botan/comb4p.h": {
+            "symbols": [
+                "add_data",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/compression.h": {
+            "symbols": [
+                "clear",
+                "create_or_throw",
+                "error_code",
+                "error_type",
+                "finish",
+                "make_compressor",
+                "make_decompressor",
+                "name",
+                "start",
+                "update"
+            ]
+        },
+        "botan/cpuid.h": {
+            "symbols": [
+                "CPUID_Data",
+                "bit_from_string",
+                "cache_line_size",
+                "clear_cpuid_bit",
+                "has_adx",
+                "has_aes_ni",
+                "has_altivec",
+                "has_arm_aes",
+                "has_arm_pmull",
+                "has_arm_sha1",
+                "has_arm_sha2",
+                "has_arm_sha2_512",
+                "has_arm_sha3",
+                "has_arm_sm3",
+                "has_arm_sm4",
+                "has_arm_sve",
+                "has_avx2",
+                "has_avx512_aes",
+                "has_avx512_clmul",
+                "has_avx512_icelake",
+                "has_avx512bw",
+                "has_avx512dq",
+                "has_avx512f",
+                "has_bmi1",
+                "has_bmi2",
+                "has_carryless_multiply",
+                "has_clmul",
+                "has_cpuid_bit",
+                "has_darn_rng",
+                "has_hw_aes",
+                "has_intel_sha",
+                "has_neon",
+                "has_power_crypto",
+                "has_rdrand",
+                "has_rdseed",
+                "has_rdtsc",
+                "has_simd_32",
+                "has_sse2",
+                "has_sse41",
+                "has_sse42",
+                "has_ssse3",
+                "has_vperm",
+                "initialize",
+                "is_big_endian",
+                "is_little_endian",
+                "print",
+                "to_string"
+            ]
+        },
+        "botan/crc24.h": {
+            "symbols": [
+                "CRC24",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "output_length"
+            ]
+        },
+        "botan/crc32.h": {
+            "symbols": [
+                "CRC32",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "output_length"
+            ]
+        },
+        "botan/credentials_manager.h": {
+            "symbols": [
+                "attempt_srp",
+                "cert_chain",
+                "cert_chain_single_type",
+                "find_cert_chain",
+                "private_key_for",
+                "psk",
+                "psk_identity",
+                "psk_identity_hint",
+                "srp_identifier",
+                "srp_password",
+                "srp_verifier",
+                "trusted_certificate_authorities"
+            ]
+        },
+        "botan/cryptobox.h": {
+            "symbols": [
+                "decrypt",
+                "decrypt_bin",
+                "encrypt"
+            ]
+        },
+        "botan/ctr.h": {
+            "symbols": [
+                "CTR_BE",
+                "add_counter",
+                "clear",
+                "clone",
+                "default_iv_length",
+                "key_spec",
+                "name",
+                "seek",
+                "set_iv",
+                "valid_iv_length"
+            ]
+        },
+        "botan/curve25519.h": {
+            "symbols": [
+                "Curve25519_PrivateKey",
+                "Curve25519_PublicKey",
+                "agree",
+                "algorithm_identifier",
+                "check_key",
+                "create_key_agreement_op",
+                "curve25519_basepoint",
+                "curve25519_donna",
+                "estimated_strength",
+                "get_x",
+                "key_length",
+                "private_key_bits",
+                "public_key_bits",
+                "public_value"
+            ]
+        },
+        "botan/curve_gfp.h": {
+            "symbols": [
+                "CurveGFp",
+                "a_is_minus_3",
+                "a_is_zero",
+                "curve_mul",
+                "curve_mul_words",
+                "curve_sqr",
+                "curve_sqr_words",
+                "from_curve_rep",
+                "from_rep",
+                "from_rep_to_tmp",
+                "get_1_rep",
+                "get_a",
+                "get_a_rep",
+                "get_b",
+                "get_b_rep",
+                "get_p",
+                "get_p_words",
+                "get_ws_size",
+                "invert_element",
+                "is_one",
+                "mul",
+                "mul_to_tmp",
+                "sqr",
+                "sqr_to_tmp",
+                "swap",
+                "to_curve_rep",
+                "to_rep",
+                "xt"
+            ]
+        },
+        "botan/curve_nistp.h": {
+            "symbols": [
+                "prime_p192",
+                "prime_p224",
+                "prime_p256",
+                "prime_p384",
+                "prime_p521",
+                "redc_p192",
+                "redc_p224",
+                "redc_p256",
+                "redc_p384",
+                "redc_p521"
+            ]
+        },
+        "botan/data_snk.h": {
+            "symbols": [
+                "DataSink",
+                "DataSink_Stream",
+                "end_msg",
+                "name",
+                "write"
+            ]
+        },
+        "botan/data_src.h": {
+            "symbols": [
+                "DataSource",
+                "DataSource_Memory",
+                "DataSource_Stream",
+                "check_available",
+                "discard_next",
+                "end_of_data",
+                "get_bytes_read",
+                "id",
+                "peek",
+                "peek_byte",
+                "read",
+                "read_byte"
+            ]
+        },
+        "botan/database.h": {
+            "symbols": [
+                "SQL_DB_Error",
+                "bind",
+                "create_table",
+                "error_code",
+                "error_type",
+                "get_blob",
+                "get_size_t",
+                "get_str",
+                "new_statement",
+                "row_count",
+                "spin",
+                "step"
+            ]
+        },
+        "botan/datastor.h": {
+            "symbols": [
+                "add",
+                "create_alt_name",
+                "create_dn",
+                "get",
+                "get1",
+                "get1_memvec",
+                "get1_uint32",
+                "has_value",
+                "search_for"
+            ]
+        },
+        "botan/der_enc.h": {
+            "symbols": [
+                "DER_Encoder",
+                "DER_Sequence",
+                "add_bytes",
+                "add_object",
+                "encode",
+                "encode_if",
+                "encode_list",
+                "encode_null",
+                "encode_optional",
+                "end_cons",
+                "end_explicit",
+                "get_contents",
+                "push_contents",
+                "raw_bytes",
+                "start_cons",
+                "start_explicit",
+                "tag_of"
+            ]
+        },
+        "botan/des.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/desx.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/dh.h": {
+            "symbols": [
+                "DH_PrivateKey",
+                "DH_PublicKey",
+                "create_key_agreement_op",
+                "group_format",
+                "public_value"
+            ]
+        },
+        "botan/divide.h": {
+            "symbols": [
+                "ct_divide",
+                "ct_divide_u8",
+                "ct_modulo",
+                "divide",
+                "vartime_divide"
+            ]
+        },
+        "botan/dl_algo.h": {
+            "symbols": [
+                "DL_Scheme_PrivateKey",
+                "DL_Scheme_PublicKey",
+                "check_key",
+                "estimated_strength",
+                "get_domain",
+                "get_group",
+                "get_x",
+                "get_y",
+                "group_format",
+                "group_g",
+                "group_p",
+                "group_q",
+                "key_length",
+                "private_key_bits"
+            ]
+        },
+        "botan/dl_group.h": {
+            "symbols": [
+                "BER_decode",
+                "BER_decode_DL_group",
+                "DER_encode",
+                "DL_Group",
+                "DL_Group_from_PEM",
+                "DL_group_info",
+                "PEM_decode",
+                "PEM_encode",
+                "PEM_for_named_group",
+                "data",
+                "estimated_strength",
+                "exponent_bits",
+                "get_g",
+                "get_p",
+                "get_q",
+                "inverse_mod_p",
+                "inverse_mod_q",
+                "load_DL_group_info",
+                "mod_p",
+                "mod_q",
+                "monty_params_p",
+                "multi_exponentiate",
+                "multiply_mod_p",
+                "multiply_mod_q",
+                "p_bits",
+                "p_bytes",
+                "power_g_p",
+                "q_bits",
+                "q_bytes",
+                "source",
+                "square_mod_q",
+                "verify_element_pair",
+                "verify_group",
+                "verify_public_element"
+            ]
+        },
+        "botan/dlies.h": {
+            "symbols": [
+                "DLIES_Decryptor",
+                "DLIES_Encryptor",
+                "ciphertext_length",
+                "maximum_input_size",
+                "plaintext_length",
+                "set_initialization_vector",
+                "set_other_key"
+            ]
+        },
+        "botan/dsa.h": {
+            "symbols": [
+                "DSA_PrivateKey",
+                "DSA_PublicKey",
+                "check_key",
+                "create_signature_op",
+                "create_verification_op",
+                "group_format",
+                "message_part_size",
+                "message_parts"
+            ]
+        },
+        "botan/dyn_load.h": {
+            "symbols": [
+                "resolve",
+                "resolve_symbol"
+            ]
+        },
+        "botan/eax.h": {
+            "symbols": [
+                "finish",
+                "minimum_final_size",
+                "process"
+            ]
+        },
+        "botan/ec_group.h": {
+            "symbols": [
+                "BER_decode_EC_group",
+                "DER_encode",
+                "EC_Group",
+                "EC_Group_from_PEM",
+                "EC_group_info",
+                "OS2ECP",
+                "PEM_encode",
+                "PEM_for_named_group",
+                "a_is_minus_3",
+                "a_is_zero",
+                "blinded_base_point_multiply",
+                "blinded_base_point_multiply_x",
+                "blinded_var_point_multiply",
+                "clear_registered_curve_data",
+                "data",
+                "get_a",
+                "get_b",
+                "get_base_point",
+                "get_cofactor",
+                "get_curve",
+                "get_curve_oid",
+                "get_g_x",
+                "get_g_y",
+                "get_oid",
+                "get_order",
+                "get_order_bits",
+                "get_order_bytes",
+                "get_p",
+                "get_p_bits",
+                "get_p_bytes",
+                "initialized",
+                "inverse_mod_order",
+                "known_named_groups",
+                "load_EC_group_info",
+                "mod_order",
+                "multiply_mod_order",
+                "point",
+                "point_multiply",
+                "point_size",
+                "random_scalar",
+                "source",
+                "square_mod_order",
+                "verify_group",
+                "verify_public_element",
+                "zero_point"
+            ]
+        },
+        "botan/ecc_key.h": {
+            "symbols": [
+                "DER_domain",
+                "EC_PrivateKey",
+                "EC_PublicKey",
+                "algorithm_identifier",
+                "check_key",
+                "domain",
+                "domain_format",
+                "estimated_strength",
+                "key_length",
+                "point_encoding",
+                "private_key_bits",
+                "private_value",
+                "public_key_bits",
+                "public_point",
+                "set_parameter_encoding",
+                "set_point_encoding"
+            ]
+        },
+        "botan/ecdh.h": {
+            "symbols": [
+                "ECDH_PublicKey",
+                "algo_name",
+                "public_value"
+            ]
+        },
+        "botan/ecdsa.h": {
+            "symbols": [
+                "ECDSA_PublicKey",
+                "algo_name",
+                "create_verification_op",
+                "message_part_size",
+                "message_parts",
+                "recovery_param"
+            ]
+        },
+        "botan/ecgdsa.h": {
+            "symbols": [
+                "ECGDSA_PublicKey",
+                "algo_name",
+                "create_verification_op",
+                "message_part_size",
+                "message_parts"
+            ]
+        },
+        "botan/ecies.h": {
+            "symbols": [
+                "ECIES_Encryptor",
+                "ECIES_KA_Params",
+                "ECIES_System_Params",
+                "check_mode",
+                "cofactor_mode",
+                "compression_type",
+                "create_cipher",
+                "create_mac",
+                "dem_keylen",
+                "derive_secret",
+                "domain",
+                "kdf_spec",
+                "mac_keylen",
+                "old_cofactor_mode",
+                "plaintext_length",
+                "secret_length",
+                "set_initialization_vector",
+                "set_label",
+                "set_other_key",
+                "single_hash_mode"
+            ]
+        },
+        "botan/eckcdsa.h": {
+            "symbols": [
+                "ECKCDSA_PublicKey",
+                "algo_name",
+                "create_verification_op",
+                "message_part_size",
+                "message_parts"
+            ]
+        },
+        "botan/ed25519.h": {
+            "symbols": [
+                "Ed25519_PrivateKey",
+                "Ed25519_PublicKey",
+                "algorithm_identifier",
+                "check_key",
+                "create_signature_op",
+                "create_verification_op",
+                "ed25519_gen_keypair",
+                "ed25519_sign",
+                "ed25519_verify",
+                "estimated_strength",
+                "get_private_key",
+                "get_public_key",
+                "key_length",
+                "private_key_bits",
+                "public_key_bits"
+            ]
+        },
+        "botan/elgamal.h": {
+            "symbols": [
+                "ElGamal_PrivateKey",
+                "ElGamal_PublicKey",
+                "create_decryption_op",
+                "create_encryption_op",
+                "group_format"
+            ]
+        },
+        "botan/eme.h": {
+            "symbols": [
+                "encode",
+                "get_eme",
+                "maximum_input_size",
+                "pad",
+                "unpad"
+            ]
+        },
+        "botan/eme_pkcs.h": {
+            "symbols": [
+                "pad",
+                "unpad"
+            ]
+        },
+        "botan/eme_raw.h": {
+            "symbols": [
+                "EME_Raw",
+                "unpad"
+            ]
+        },
+        "botan/emsa.h": {
+            "symbols": [
+                "clone",
+                "config_for_x509",
+                "encoding_of",
+                "get_emsa",
+                "hash_for_emsa",
+                "name",
+                "raw_data",
+                "update",
+                "verify"
+            ]
+        },
+        "botan/emsa1.h": {
+            "symbols": [
+                "EMSA1",
+                "clone",
+                "config_for_x509",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "update",
+                "verify"
+            ]
+        },
+        "botan/emsa_pkcs1.h": {
+            "symbols": [
+                "EMSA_PKCS1v15_Raw",
+                "clone",
+                "config_for_x509",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "update",
+                "verify"
+            ]
+        },
+        "botan/emsa_raw.h": {
+            "symbols": [
+                "EMSA_Raw",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "verify"
+            ]
+        },
+        "botan/emsa_x931.h": {
+            "symbols": [
+                "clone",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "verify"
+            ]
+        },
+        "botan/entropy_src.h": {
+            "symbols": [
+                "Entropy_Source",
+                "Entropy_Sources",
+                "add_source",
+                "enabled_sources",
+                "name",
+                "poll",
+                "poll_just"
+            ]
+        },
+        "botan/exceptn.h": {
+            "symbols": [
+                "Algorithm_Not_Found",
+                "Decoding_Error",
+                "Encoding_Error",
+                "Exception",
+                "Internal_Error",
+                "Invalid_Algorithm_Name",
+                "Invalid_Argument",
+                "Invalid_Authentication_Tag",
+                "Invalid_OID",
+                "Invalid_State",
+                "Key_Not_Set",
+                "Lookup_Error",
+                "No_Provider_Found",
+                "Not_Implemented",
+                "PRNG_Unseeded",
+                "Policy_Violation",
+                "Self_Test_Failure",
+                "Stream_IO_Error",
+                "System_Error",
+                "Unsupported_Argument",
+                "do_throw_error",
+                "error_code",
+                "error_type",
+                "to_string",
+                "what"
+            ]
+        },
+        "botan/ffi.h": {
+            "symbols": [
+                "botan_base64_decode",
+                "botan_base64_encode",
+                "botan_bcrypt_generate",
+                "botan_bcrypt_is_valid",
+                "botan_block_cipher_block_size",
+                "botan_block_cipher_clear",
+                "botan_block_cipher_decrypt_blocks",
+                "botan_block_cipher_destroy",
+                "botan_block_cipher_encrypt_blocks",
+                "botan_block_cipher_get_keyspec",
+                "botan_block_cipher_init",
+                "botan_block_cipher_name",
+                "botan_block_cipher_set_key",
+                "botan_cipher_clear",
+                "botan_cipher_destroy",
+                "botan_cipher_get_default_nonce_length",
+                "botan_cipher_get_keyspec",
+                "botan_cipher_get_tag_length",
+                "botan_cipher_get_update_granularity",
+                "botan_cipher_init",
+                "botan_cipher_name",
+                "botan_cipher_output_length",
+                "botan_cipher_query_keylen",
+                "botan_cipher_reset",
+                "botan_cipher_set_associated_data",
+                "botan_cipher_set_key",
+                "botan_cipher_start",
+                "botan_cipher_update",
+                "botan_cipher_valid_nonce_length",
+                "botan_constant_time_compare",
+                "botan_error_description",
+                "botan_ffi_api_version",
+                "botan_ffi_supports_api",
+                "botan_fpe_decrypt",
+                "botan_fpe_destroy",
+                "botan_fpe_encrypt",
+                "botan_fpe_fe1_init",
+                "botan_hash_block_size",
+                "botan_hash_clear",
+                "botan_hash_copy_state",
+                "botan_hash_destroy",
+                "botan_hash_final",
+                "botan_hash_init",
+                "botan_hash_name",
+                "botan_hash_output_length",
+                "botan_hash_update",
+                "botan_hex_decode",
+                "botan_hex_encode",
+                "botan_hotp_check",
+                "botan_hotp_destroy",
+                "botan_hotp_generate",
+                "botan_hotp_init",
+                "botan_kdf",
+                "botan_key_unwrap3394",
+                "botan_key_wrap3394",
+                "botan_mac_clear",
+                "botan_mac_destroy",
+                "botan_mac_final",
+                "botan_mac_get_keyspec",
+                "botan_mac_init",
+                "botan_mac_name",
+                "botan_mac_output_length",
+                "botan_mac_set_key",
+                "botan_mac_update",
+                "botan_mceies_decrypt",
+                "botan_mceies_encrypt",
+                "botan_mp_add",
+                "botan_mp_add_u32",
+                "botan_mp_clear",
+                "botan_mp_clear_bit",
+                "botan_mp_cmp",
+                "botan_mp_destroy",
+                "botan_mp_div",
+                "botan_mp_equal",
+                "botan_mp_flip_sign",
+                "botan_mp_from_bin",
+                "botan_mp_gcd",
+                "botan_mp_get_bit",
+                "botan_mp_init",
+                "botan_mp_is_even",
+                "botan_mp_is_negative",
+                "botan_mp_is_odd",
+                "botan_mp_is_positive",
+                "botan_mp_is_prime",
+                "botan_mp_is_zero",
+                "botan_mp_lshift",
+                "botan_mp_mod_inverse",
+                "botan_mp_mod_mul",
+                "botan_mp_mul",
+                "botan_mp_num_bits",
+                "botan_mp_num_bytes",
+                "botan_mp_powmod",
+                "botan_mp_rand_bits",
+                "botan_mp_rand_range",
+                "botan_mp_rshift",
+                "botan_mp_set_bit",
+                "botan_mp_set_from_int",
+                "botan_mp_set_from_mp",
+                "botan_mp_set_from_radix_str",
+                "botan_mp_set_from_str",
+                "botan_mp_sub",
+                "botan_mp_sub_u32",
+                "botan_mp_swap",
+                "botan_mp_to_bin",
+                "botan_mp_to_hex",
+                "botan_mp_to_str",
+                "botan_mp_to_uint32",
+                "botan_pbkdf",
+                "botan_pbkdf_timed",
+                "botan_pk_op_decrypt",
+                "botan_pk_op_decrypt_create",
+                "botan_pk_op_decrypt_destroy",
+                "botan_pk_op_decrypt_output_length",
+                "botan_pk_op_encrypt",
+                "botan_pk_op_encrypt_create",
+                "botan_pk_op_encrypt_destroy",
+                "botan_pk_op_encrypt_output_length",
+                "botan_pk_op_key_agreement",
+                "botan_pk_op_key_agreement_create",
+                "botan_pk_op_key_agreement_destroy",
+                "botan_pk_op_key_agreement_export_public",
+                "botan_pk_op_key_agreement_size",
+                "botan_pk_op_sign_create",
+                "botan_pk_op_sign_destroy",
+                "botan_pk_op_sign_finish",
+                "botan_pk_op_sign_output_length",
+                "botan_pk_op_sign_update",
+                "botan_pk_op_verify_create",
+                "botan_pk_op_verify_destroy",
+                "botan_pk_op_verify_finish",
+                "botan_pk_op_verify_update",
+                "botan_pkcs_hash_id",
+                "botan_privkey_algo_name",
+                "botan_privkey_check_key",
+                "botan_privkey_create",
+                "botan_privkey_create_dh",
+                "botan_privkey_create_dsa",
+                "botan_privkey_create_ecdh",
+                "botan_privkey_create_ecdsa",
+                "botan_privkey_create_elgamal",
+                "botan_privkey_create_mceliece",
+                "botan_privkey_create_rsa",
+                "botan_privkey_destroy",
+                "botan_privkey_dsa_get_x",
+                "botan_privkey_ed25519_get_privkey",
+                "botan_privkey_export",
+                "botan_privkey_export_encrypted",
+                "botan_privkey_export_encrypted_pbkdf_iter",
+                "botan_privkey_export_encrypted_pbkdf_msec",
+                "botan_privkey_export_pubkey",
+                "botan_privkey_get_field",
+                "botan_privkey_load",
+                "botan_privkey_load_dh",
+                "botan_privkey_load_dsa",
+                "botan_privkey_load_ecdh",
+                "botan_privkey_load_ecdsa",
+                "botan_privkey_load_ed25519",
+                "botan_privkey_load_elgamal",
+                "botan_privkey_load_rsa",
+                "botan_privkey_load_rsa_pkcs1",
+                "botan_privkey_load_sm2",
+                "botan_privkey_load_sm2_enc",
+                "botan_privkey_load_x25519",
+                "botan_privkey_rsa_get_d",
+                "botan_privkey_rsa_get_e",
+                "botan_privkey_rsa_get_n",
+                "botan_privkey_rsa_get_p",
+                "botan_privkey_rsa_get_privkey",
+                "botan_privkey_rsa_get_q",
+                "botan_privkey_x25519_get_privkey",
+                "botan_pubkey_algo_name",
+                "botan_pubkey_check_key",
+                "botan_pubkey_destroy",
+                "botan_pubkey_dsa_get_g",
+                "botan_pubkey_dsa_get_p",
+                "botan_pubkey_dsa_get_q",
+                "botan_pubkey_dsa_get_y",
+                "botan_pubkey_ed25519_get_pubkey",
+                "botan_pubkey_estimated_strength",
+                "botan_pubkey_export",
+                "botan_pubkey_fingerprint",
+                "botan_pubkey_get_field",
+                "botan_pubkey_load",
+                "botan_pubkey_load_dh",
+                "botan_pubkey_load_dsa",
+                "botan_pubkey_load_ecdh",
+                "botan_pubkey_load_ecdsa",
+                "botan_pubkey_load_ed25519",
+                "botan_pubkey_load_elgamal",
+                "botan_pubkey_load_rsa",
+                "botan_pubkey_load_sm2",
+                "botan_pubkey_load_sm2_enc",
+                "botan_pubkey_load_x25519",
+                "botan_pubkey_rsa_get_e",
+                "botan_pubkey_rsa_get_n",
+                "botan_pubkey_sm2_compute_za",
+                "botan_pubkey_x25519_get_pubkey",
+                "botan_pwdhash",
+                "botan_pwdhash_timed",
+                "botan_rng_add_entropy",
+                "botan_rng_destroy",
+                "botan_rng_get",
+                "botan_rng_init",
+                "botan_rng_init_custom",
+                "botan_rng_reseed",
+                "botan_rng_reseed_from_rng",
+                "botan_same_mem",
+                "botan_scrub_mem",
+                "botan_scrypt",
+                "botan_totp_check",
+                "botan_totp_destroy",
+                "botan_totp_generate",
+                "botan_totp_init",
+                "botan_version_datestamp",
+                "botan_version_major",
+                "botan_version_minor",
+                "botan_version_patch",
+                "botan_version_string",
+                "botan_x509_cert_allowed_usage",
+                "botan_x509_cert_destroy",
+                "botan_x509_cert_dup",
+                "botan_x509_cert_get_authority_key_id",
+                "botan_x509_cert_get_fingerprint",
+                "botan_x509_cert_get_issuer_dn",
+                "botan_x509_cert_get_public_key",
+                "botan_x509_cert_get_public_key_bits",
+                "botan_x509_cert_get_serial_number",
+                "botan_x509_cert_get_subject_dn",
+                "botan_x509_cert_get_subject_key_id",
+                "botan_x509_cert_get_time_expires",
+                "botan_x509_cert_get_time_starts",
+                "botan_x509_cert_hostname_match",
+                "botan_x509_cert_load",
+                "botan_x509_cert_load_file",
+                "botan_x509_cert_not_after",
+                "botan_x509_cert_not_before",
+                "botan_x509_cert_to_string",
+                "botan_x509_cert_validation_status",
+                "botan_x509_cert_verify",
+                "botan_x509_cert_verify_with_crl",
+                "botan_x509_crl_destroy",
+                "botan_x509_crl_load",
+                "botan_x509_crl_load_file",
+                "botan_x509_is_revoked"
+            ]
+        },
+        "botan/filter.h": {
+            "symbols": [
+                "Filter",
+                "attach",
+                "attachable",
+                "current_port",
+                "end_msg",
+                "finish_msg",
+                "get_next",
+                "name",
+                "owns",
+                "send",
+                "set_next",
+                "set_port",
+                "start_msg",
+                "total_ports",
+                "write"
+            ]
+        },
+        "botan/filters.h": {
+            "symbols": [
+                "Base64_Decoder",
+                "Base64_Encoder",
+                "Buffered_Filter",
+                "Chain",
+                "Cipher_Mode_Filter",
+                "Compression_Filter",
+                "Decompression_Filter",
+                "Fork",
+                "Hash_Filter",
+                "Hex_Decoder",
+                "Hex_Encoder",
+                "MAC_Filter",
+                "StreamCipher_Filter",
+                "Threaded_Fork",
+                "buffer_reset",
+                "buffered_block",
+                "buffered_block_size",
+                "buffered_final",
+                "c",
+                "current_position",
+                "do_output",
+                "end_msg",
+                "flush",
+                "get_cipher",
+                "key_spec",
+                "name",
+                "send",
+                "set_iv",
+                "set_key",
+                "start_msg",
+                "thread_delegate_work",
+                "thread_entry",
+                "valid_iv_length",
+                "valid_keylength",
+                "write"
+            ]
+        },
+        "botan/fpe_fe1.h": {
+            "symbols": [
+                "F",
+                "clear",
+                "compute_tweak_mac",
+                "decrypt",
+                "encrypt",
+                "fe1_decrypt",
+                "fe1_encrypt",
+                "key_spec",
+                "name"
+            ]
+        },
+        "botan/gcm.h": {
+            "symbols": [
+                "finish",
+                "key_schedule",
+                "minimum_final_size",
+                "output_length",
+                "process"
+            ]
+        },
+        "botan/gf2m_small_m.h": {
+            "symbols": [
+                "GF2m_Field",
+                "_gf_modq_1",
+                "decode_gf2m",
+                "encode_gf2m",
+                "get_cardinality",
+                "get_extension_degree",
+                "gf_div",
+                "gf_div_nrr",
+                "gf_div_rnn",
+                "gf_div_rnr",
+                "gf_div_zzr",
+                "gf_exp",
+                "gf_inv",
+                "gf_inv_rn",
+                "gf_l_from_n",
+                "gf_log",
+                "gf_mul",
+                "gf_mul_fast",
+                "gf_mul_lll",
+                "gf_mul_lnn",
+                "gf_mul_nnr",
+                "gf_mul_nrn",
+                "gf_mul_nrr",
+                "gf_mul_rnn",
+                "gf_mul_rnr",
+                "gf_mul_rrn",
+                "gf_mul_rrr",
+                "gf_mul_zrz",
+                "gf_mul_zzr",
+                "gf_ord",
+                "gf_sqrt",
+                "gf_square",
+                "gf_square_ln",
+                "gf_square_rr",
+                "square_rr"
+            ]
+        },
+        "botan/ghash.h": {
+            "symbols": [
+                "add_final_block",
+                "clear",
+                "final",
+                "ghash_multiply",
+                "ghash_multiply_cpu",
+                "ghash_multiply_vperm",
+                "ghash_precompute_cpu",
+                "ghash_update",
+                "key_schedule",
+                "key_spec",
+                "mac",
+                "name",
+                "nonce_hash",
+                "provider",
+                "reset",
+                "start",
+                "update",
+                "update_associated_data",
+                "y0"
+            ]
+        },
+        "botan/gmac.h": {
+            "symbols": [
+                "GMAC",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "name",
+                "output_length",
+                "start_msg"
+            ]
+        },
+        "botan/gost_28147.h": {
+            "symbols": [
+                "GOST_28147_89",
+                "GOST_28147_89_Params",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_schedule",
+                "name",
+                "param_name",
+                "sbox_pair"
+            ]
+        },
+        "botan/gost_3410.h": {
+            "symbols": [
+                "GOST_3410_PublicKey",
+                "algo_name",
+                "algorithm_identifier",
+                "create_signature_op",
+                "create_verification_op",
+                "default_x509_signature_format",
+                "message_part_size",
+                "message_parts",
+                "pkcs8_algorithm_identifier",
+                "public_key_bits"
+            ]
+        },
+        "botan/gost_3411.h": {
+            "symbols": [
+                "add_data",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "output_length"
+            ]
+        },
+        "botan/hash.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "copy_state",
+                "create_or_throw",
+                "hash_block_size",
+                "name",
+                "provider",
+                "providers"
+            ]
+        },
+        "botan/hash_id.h": {
+            "symbols": [
+                "ieee1363_hash_id",
+                "pkcs_hash_id"
+            ]
+        },
+        "botan/hex.h": {
+            "symbols": [
+                "hex_decode",
+                "hex_decode_locked",
+                "hex_encode"
+            ]
+        },
+        "botan/hkdf.h": {
+            "symbols": [
+                "HKDF",
+                "HKDF_Expand",
+                "HKDF_Extract",
+                "clone",
+                "hkdf_expand_label",
+                "kdf",
+                "name"
+            ]
+        },
+        "botan/hmac.h": {
+            "symbols": [
+                "HMAC",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/hmac_drbg.h": {
+            "symbols": [
+                "HMAC_DRBG",
+                "clear_state",
+                "generate_output",
+                "max_number_of_bytes_per_request",
+                "name",
+                "security_level"
+            ]
+        },
+        "botan/http_util.h": {
+            "symbols": [
+                "GET_sync",
+                "HTTP_Error",
+                "POST_sync",
+                "Response",
+                "error_type",
+                "http_sync",
+                "url_encode"
+            ]
+        },
+        "botan/idea.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_schedule",
+                "name",
+                "parallelism",
+                "provider",
+                "sse2_idea_op_8"
+            ]
+        },
+        "botan/init.h": {
+            "symbols": [
+                "LibraryInitializer",
+                "deinitialize",
+                "initialize"
+            ]
+        },
+        "botan/iso9796.h": {
+            "symbols": [
+                "ISO_9796_DS2",
+                "clone",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "verify"
+            ]
+        },
+        "botan/kasumi.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/kdf.h": {
+            "symbols": [
+                "clone",
+                "create",
+                "create_or_throw",
+                "derive_key",
+                "get_kdf",
+                "kdf",
+                "key",
+                "name",
+                "providers"
+            ]
+        },
+        "botan/kdf1.h": {
+            "symbols": [
+                "KDF1",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/kdf1_iso18033.h": {
+            "symbols": [
+                "KDF1_18033",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/kdf2.h": {
+            "symbols": [
+                "KDF2",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/keccak.h": {
+            "symbols": [
+                "Keccak_1600",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/keypair.h": {
+            "symbols": [
+                "encryption_consistency_check",
+                "signature_consistency_check"
+            ]
+        },
+        "botan/lion.h": {
+            "symbols": [
+                "Lion",
+                "block_size",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_spec",
+                "name",
+                "right_size"
+            ]
+        },
+        "botan/loadstor.h": {
+            "symbols": [
+                "copy_out_be",
+                "copy_out_le",
+                "copy_out_vec_be",
+                "copy_out_vec_le",
+                "get_byte",
+                "load_be",
+                "load_le",
+                "make_uint16",
+                "make_uint32",
+                "make_uint64",
+                "store_be",
+                "store_le"
+            ]
+        },
+        "botan/locking_allocator.h": {
+            "symbols": [
+                "allocate",
+                "deallocate",
+                "mlock_allocator"
+            ]
+        },
+        "botan/lookup.h": {
+            "symbols": [
+                "get_block_cipher",
+                "get_block_cipher_providers",
+                "get_hash",
+                "get_hash_function",
+                "get_hash_function_providers",
+                "get_mac",
+                "get_mac_providers",
+                "get_stream_cipher",
+                "get_stream_cipher_providers",
+                "make_block_cipher",
+                "make_hash_function",
+                "make_message_auth",
+                "make_stream_cipher"
+            ]
+        },
+        "botan/mac.h": {
+            "symbols": [
+                "clone",
+                "create_or_throw",
+                "provider",
+                "providers",
+                "start",
+                "start_msg",
+                "verify_mac"
+            ]
+        },
+        "botan/mceies.h": {
+            "symbols": [
+                "mceies_decrypt",
+                "mceies_encrypt"
+            ]
+        },
+        "botan/mceliece.h": {
+            "symbols": [
+                "McEliece_PrivateKey",
+                "McEliece_PublicKey",
+                "algo_name",
+                "algorithm_identifier",
+                "check_key",
+                "create_kem_decryption_op",
+                "create_kem_encryption_op",
+                "estimated_strength",
+                "get_H_coeffs",
+                "get_Linv",
+                "get_code_length",
+                "get_codimension",
+                "get_dimension",
+                "get_goppa_polyn",
+                "get_message_word_bit_length",
+                "get_public_matrix",
+                "get_sqrtmod",
+                "get_t",
+                "key_length",
+                "mceliece_work_factor",
+                "private_key_bits",
+                "public_key_bits",
+                "random_plaintext_element"
+            ]
+        },
+        "botan/md4.h": {
+            "symbols": [
+                "MD4",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length"
+            ]
+        },
+        "botan/md5.h": {
+            "symbols": [
+                "MD5",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length"
+            ]
+        },
+        "botan/mdx_hash.h": {
+            "symbols": [
+                "clear",
+                "compress_n",
+                "copy_out",
+                "final_result",
+                "hash_block_size",
+                "write_count"
+            ]
+        },
+        "botan/mem_ops.h": {
+            "symbols": [
+                "Allocator_Initializer",
+                "allocate_memory",
+                "buffer_insert",
+                "cast_char_ptr_to_uint8",
+                "cast_uint8_ptr_to_char",
+                "clear_bytes",
+                "clear_mem",
+                "constant_time_compare",
+                "copy_mem",
+                "ct_compare_u8",
+                "deallocate_memory",
+                "same_mem",
+                "secure_scrub_memory",
+                "set_mem",
+                "typecast_copy",
+                "xor_buf"
+            ]
+        },
+        "botan/mgf1.h": {
+            "symbols": [
+                "mgf1_mask"
+            ]
+        },
+        "botan/misty1.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/mode_pad.h": {
+            "symbols": [
+                "add_padding",
+                "get_bc_pad",
+                "name",
+                "unpad",
+                "valid_blocksize"
+            ]
+        },
+        "botan/monty.h": {
+            "symbols": [
+                "Montgomery_Int",
+                "Montgomery_Params",
+                "R1",
+                "R2",
+                "R3",
+                "add",
+                "additive_inverse",
+                "const_time_poison",
+                "const_time_unpoison",
+                "fix_size",
+                "inv_mod_p",
+                "is_one",
+                "is_zero",
+                "mul",
+                "mul_by",
+                "mul_by_2",
+                "mul_by_3",
+                "mul_by_4",
+                "mul_by_8",
+                "multiplicative_inverse",
+                "p",
+                "p_dash",
+                "p_words",
+                "redc",
+                "repr",
+                "serialize",
+                "size",
+                "sqr",
+                "square",
+                "square_this",
+                "square_this_n_times",
+                "sub",
+                "value"
+            ]
+        },
+        "botan/mul128.h": {
+            "symbols": [
+                "mul64x64_128"
+            ]
+        },
+        "botan/mutex.h": {
+            "symbols": [
+                "lock_guard"
+            ]
+        },
+        "botan/newhope.h": {
+            "symbols": [
+                "newhope_keygen",
+                "newhope_shareda",
+                "newhope_sharedb"
+            ]
+        },
+        "botan/nist_keywrap.h": {
+            "symbols": [
+                "nist_key_unwrap",
+                "nist_key_unwrap_padded",
+                "nist_key_wrap",
+                "nist_key_wrap_padded"
+            ]
+        },
+        "botan/noekeon.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_schedule",
+                "name",
+                "parallelism",
+                "provider",
+                "simd_decrypt_4",
+                "simd_encrypt_4"
+            ]
+        },
+        "botan/numthry.h": {
+            "symbols": [
+                "abs",
+                "almost_montgomery_inverse",
+                "check_prime",
+                "ct_inverse_mod_odd_modulus",
+                "gcd",
+                "generate_dsa_primes",
+                "generate_rsa_prime",
+                "inverse_euclid",
+                "inverse_mod",
+                "is_perfect_square",
+                "is_prime",
+                "jacobi",
+                "lcm",
+                "low_zero_bits",
+                "monty_inverse",
+                "mul_add",
+                "mul_sub",
+                "normalized_montgomery_inverse",
+                "power_mod",
+                "quick_check_prime",
+                "random_prime",
+                "random_safe_prime",
+                "ressol",
+                "square",
+                "sub_mul",
+                "verify_prime"
+            ]
+        },
+        "botan/oaep.h": {
+            "symbols": [
+                "OAEP"
+            ]
+        },
+        "botan/ocb.h": {
+            "symbols": [
+                "finish",
+                "minimum_final_size",
+                "process"
+            ]
+        },
+        "botan/ocsp.h": {
+            "symbols": [
+                "BER_encode",
+                "CertID",
+                "Request",
+                "Response",
+                "base64_encode",
+                "cert_status",
+                "certid",
+                "certificates",
+                "check_signature",
+                "decode_from",
+                "encode_into",
+                "is_id_for",
+                "issuer",
+                "issuer_key_hash",
+                "next_update",
+                "online_check",
+                "produced_at",
+                "raw_bits",
+                "signer_key_hash",
+                "signer_name",
+                "status",
+                "status_for",
+                "subject",
+                "this_update",
+                "verify_signature"
+            ]
+        },
+        "botan/ofb.h": {
+            "symbols": [
+                "OFB",
+                "clear",
+                "clone",
+                "default_iv_length",
+                "key_spec",
+                "name",
+                "seek",
+                "set_iv",
+                "valid_iv_length"
+            ]
+        },
+        "botan/oids.h": {
+            "symbols": [
+                "add_oid",
+                "add_oid2str",
+                "add_oidstr",
+                "add_str2oid",
+                "have_oid",
+                "load_oid2str_map",
+                "load_str2oid_map",
+                "lookup",
+                "name_of",
+                "oid2str",
+                "oid2str_or_empty",
+                "oid2str_or_throw",
+                "str2oid",
+                "str2oid_or_empty"
+            ]
+        },
+        "botan/otp.h": {
+            "symbols": [
+                "HOTP",
+                "TOTP",
+                "generate_hotp",
+                "generate_totp",
+                "verify_hotp",
+                "verify_totp"
+            ]
+        },
+        "botan/p11.h": {
+            "symbols": [
+                "C_CancelFunction",
+                "C_CloseAllSessions",
+                "C_CloseSession",
+                "C_CopyObject",
+                "C_CreateObject",
+                "C_Decrypt",
+                "C_DecryptDigestUpdate",
+                "C_DecryptFinal",
+                "C_DecryptInit",
+                "C_DecryptUpdate",
+                "C_DecryptVerifyUpdate",
+                "C_DeriveKey",
+                "C_DestroyObject",
+                "C_Digest",
+                "C_DigestEncryptUpdate",
+                "C_DigestFinal",
+                "C_DigestInit",
+                "C_DigestKey",
+                "C_DigestUpdate",
+                "C_Encrypt",
+                "C_EncryptFinal",
+                "C_EncryptInit",
+                "C_EncryptUpdate",
+                "C_Finalize",
+                "C_FindObjects",
+                "C_FindObjectsFinal",
+                "C_FindObjectsInit",
+                "C_GenerateKey",
+                "C_GenerateKeyPair",
+                "C_GenerateRandom",
+                "C_GetAttributeValue",
+                "C_GetFunctionList",
+                "C_GetFunctionStatus",
+                "C_GetInfo",
+                "C_GetMechanismInfo",
+                "C_GetMechanismList",
+                "C_GetObjectSize",
+                "C_GetOperationState",
+                "C_GetSessionInfo",
+                "C_GetSlotInfo",
+                "C_GetSlotList",
+                "C_GetTokenInfo",
+                "C_InitPIN",
+                "C_InitToken",
+                "C_Initialize",
+                "C_Login",
+                "C_Logout",
+                "C_OpenSession",
+                "C_SeedRandom",
+                "C_SetAttributeValue",
+                "C_SetOperationState",
+                "C_SetPIN",
+                "C_Sign",
+                "C_SignEncryptUpdate",
+                "C_SignFinal",
+                "C_SignInit",
+                "C_SignRecover",
+                "C_SignRecoverInit",
+                "C_SignUpdate",
+                "C_UnwrapKey",
+                "C_Verify",
+                "C_VerifyFinal",
+                "C_VerifyInit",
+                "C_VerifyRecover",
+                "C_VerifyRecoverInit",
+                "C_VerifyUpdate",
+                "C_WaitForSlotEvent",
+                "C_WrapKey",
+                "LowLevel",
+                "PKCS11_Error",
+                "PKCS11_ReturnError",
+                "change_pin",
+                "change_so_pin",
+                "error_code",
+                "error_type",
+                "flags",
+                "get_return_value",
+                "initialize_token",
+                "operator",
+                "set_pin"
+            ]
+        },
+        "botan/p11_ecc_key.h": {
+            "symbols": [
+                "PKCS11_EC_PrivateKey",
+                "PKCS11_EC_PublicKey",
+                "algorithm_identifier",
+                "check_key",
+                "domain",
+                "ec_params",
+                "ec_point",
+                "estimated_strength",
+                "key_length",
+                "point_encoding",
+                "public_key_bits",
+                "public_point",
+                "set_public_point",
+                "value"
+            ]
+        },
+        "botan/p11_ecdh.h": {
+            "symbols": [
+                "PKCS11_ECDH_PrivateKey",
+                "PKCS11_ECDH_PublicKey",
+                "algo_name",
+                "create_key_agreement_op",
+                "export_key",
+                "generate_ecdh_keypair",
+                "private_key_bits",
+                "public_value"
+            ]
+        },
+        "botan/p11_ecdsa.h": {
+            "symbols": [
+                "PKCS11_ECDSA_PrivateKey",
+                "PKCS11_ECDSA_PublicKey",
+                "algo_name",
+                "check_key",
+                "create_signature_op",
+                "create_verification_op",
+                "export_key",
+                "generate_ecdsa_keypair",
+                "message_part_size",
+                "message_parts",
+                "private_key_bits"
+            ]
+        },
+        "botan/p11_object.h": {
+            "symbols": [
+                "AttributeContainer",
+                "Object",
+                "ObjectFinder",
+                "add_binary",
+                "add_bool",
+                "add_class",
+                "add_numeric",
+                "add_string",
+                "attributes",
+                "cert_type",
+                "copy",
+                "count",
+                "data",
+                "destroy",
+                "find",
+                "finder",
+                "finish",
+                "get_attribute_value",
+                "handle",
+                "key_type",
+                "module",
+                "object_class",
+                "reset_handle",
+                "search",
+                "search_template",
+                "session",
+                "set_allowed_mechanisms",
+                "set_always_authenticate",
+                "set_application",
+                "set_attribute_value",
+                "set_category",
+                "set_check_value",
+                "set_copyable",
+                "set_decrypt",
+                "set_derive",
+                "set_destroyable",
+                "set_encrypt",
+                "set_end_date",
+                "set_extractable",
+                "set_id",
+                "set_label",
+                "set_modifiable",
+                "set_object_id",
+                "set_private",
+                "set_public_key_info",
+                "set_sensitive",
+                "set_sign",
+                "set_sign_recover",
+                "set_start_date",
+                "set_subject",
+                "set_token",
+                "set_trusted",
+                "set_unwrap",
+                "set_unwrap_template",
+                "set_value",
+                "set_verify",
+                "set_verify_recover",
+                "set_wrap",
+                "set_wrap_template",
+                "set_wrap_with_trusted"
+            ]
+        },
+        "botan/p11_randomgenerator.h": {
+            "symbols": [
+                "accepts_input",
+                "add_entropy",
+                "is_seeded",
+                "module",
+                "name",
+                "randomize",
+                "reseed"
+            ]
+        },
+        "botan/p11_rsa.h": {
+            "symbols": [
+                "PKCS11_RSA_PrivateKey",
+                "PKCS11_RSA_PublicKey",
+                "RSA_PublicKeyGenerationProperties",
+                "create_decryption_op",
+                "create_encryption_op",
+                "create_signature_op",
+                "create_verification_op",
+                "export_key",
+                "generate_rsa_keypair",
+                "modulus",
+                "priv_exponent",
+                "private_key_bits",
+                "pub_exponent",
+                "set_coefficient",
+                "set_exponent_1",
+                "set_exponent_2",
+                "set_prime_1",
+                "set_prime_2",
+                "set_pub_exponent"
+            ]
+        },
+        "botan/p11_types.h": {
+            "symbols": [
+                "Module",
+                "Session",
+                "get_available_slots",
+                "get_info",
+                "get_mechanism_info",
+                "get_mechanism_list",
+                "get_slot_info",
+                "get_token_info",
+                "handle",
+                "init_pin",
+                "initialize",
+                "login",
+                "logoff",
+                "module",
+                "release",
+                "reload",
+                "set_pin",
+                "slot",
+                "slot_id"
+            ]
+        },
+        "botan/p11_x509.h": {
+            "symbols": [
+                "PKCS11_X509_Certificate",
+                "X509_CertificateProperties",
+                "set_hash_alg",
+                "set_id",
+                "set_issuer",
+                "set_issuer_pubkey_hash",
+                "set_serial",
+                "set_subject_pubkey_hash",
+                "subject",
+                "value"
+            ]
+        },
+        "botan/package.h": {
+            "symbols": [
+                "aont_package",
+                "aont_unpackage"
+            ]
+        },
+        "botan/par_hash.h": {
+            "symbols": [
+                "Parallel",
+                "add_data",
+                "clone",
+                "copy_state",
+                "final_result",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/parsing.h": {
+            "symbols": [
+                "clean_ws",
+                "erase_chars",
+                "host_wildcard_match",
+                "ipv4_to_string",
+                "parse_algorithm_name",
+                "parse_asn1_oid",
+                "read_kv",
+                "replace_char",
+                "replace_chars",
+                "split_on",
+                "split_on_pred",
+                "string_join",
+                "string_to_ipv4",
+                "timespec_to_u32bit",
+                "to_u32bit",
+                "to_uint16",
+                "tolower_string",
+                "x500_name_cmp"
+            ]
+        },
+        "botan/passhash9.h": {
+            "symbols": [
+                "check_passhash9",
+                "generate_passhash9",
+                "is_passhash9_alg_supported"
+            ]
+        },
+        "botan/pbes2.h": {
+            "symbols": [
+                "pbes2_decrypt",
+                "pbes2_encrypt",
+                "pbes2_encrypt_iter",
+                "pbes2_encrypt_msec"
+            ]
+        },
+        "botan/pbkdf.h": {
+            "symbols": [
+                "clone",
+                "create_or_throw",
+                "derive_key",
+                "get_pbkdf",
+                "get_s2k",
+                "name",
+                "pbkdf",
+                "pbkdf_iterations",
+                "pbkdf_timed",
+                "providers"
+            ]
+        },
+        "botan/pbkdf1.h": {
+            "symbols": [
+                "PKCS5_PBKDF1",
+                "clone",
+                "name",
+                "pbkdf"
+            ]
+        },
+        "botan/pbkdf2.h": {
+            "symbols": [
+                "PBKDF2",
+                "PKCS5_PBKDF2",
+                "clone",
+                "default_params",
+                "derive_key",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "name",
+                "pbkdf",
+                "pbkdf2",
+                "to_string",
+                "tune"
+            ]
+        },
+        "botan/pem.h": {
+            "symbols": [
+                "decode",
+                "decode_check_label",
+                "encode",
+                "matches"
+            ]
+        },
+        "botan/pgp_s2k.h": {
+            "symbols": [
+                "OpenPGP_S2K",
+                "RFC4880_decode_count",
+                "RFC4880_encode_count",
+                "RFC4880_round_iterations",
+                "clone",
+                "decode_count",
+                "default_params",
+                "derive_key",
+                "encode_count",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "name",
+                "pbkdf",
+                "to_string",
+                "tune"
+            ]
+        },
+        "botan/pipe.h": {
+            "symbols": [
+                "Pipe",
+                "append",
+                "append_filter",
+                "check_available",
+                "check_available_msg",
+                "clear_endpoints",
+                "default_msg",
+                "do_append",
+                "do_prepend",
+                "end_msg",
+                "end_of_data",
+                "find_endpoints",
+                "get_bytes_read",
+                "get_message_no",
+                "message_count",
+                "peek",
+                "pop",
+                "prepend",
+                "prepend_filter",
+                "process_msg",
+                "read",
+                "read_all",
+                "read_all_as_string",
+                "remaining",
+                "reset",
+                "set_default_msg",
+                "start_msg",
+                "write"
+            ]
+        },
+        "botan/pk_algs.h": {
+            "symbols": [
+                "create_private_key",
+                "load_private_key",
+                "load_public_key",
+                "probe_provider_private_key"
+            ]
+        },
+        "botan/pk_keys.h": {
+            "symbols": [
+                "PK_Key_Agreement_Key",
+                "Private_Key",
+                "Public_Key",
+                "algo_name",
+                "algorithm_identifier",
+                "check_key",
+                "create_decryption_op",
+                "create_encryption_op",
+                "create_hex_fingerprint",
+                "create_kem_decryption_op",
+                "create_kem_encryption_op",
+                "create_key_agreement_op",
+                "create_signature_op",
+                "create_verification_op",
+                "default_x509_signature_format",
+                "estimated_strength",
+                "fingerprint",
+                "fingerprint_private",
+                "fingerprint_public",
+                "get_oid",
+                "key_length",
+                "message_part_size",
+                "message_parts",
+                "pkcs8_algorithm_identifier",
+                "private_key_bits",
+                "private_key_info",
+                "public_key_bits",
+                "public_value",
+                "stateful_operation",
+                "subject_public_key"
+            ]
+        },
+        "botan/pk_ops.h": {
+            "symbols": [
+                "agree",
+                "agreed_value_size",
+                "ciphertext_length",
+                "decrypt",
+                "encrypt",
+                "is_valid_signature",
+                "kem_decrypt",
+                "kem_encrypt",
+                "max_input_bits",
+                "plaintext_length",
+                "sign",
+                "signature_length",
+                "update"
+            ]
+        },
+        "botan/pkcs10.h": {
+            "symbols": [
+                "PKCS10_Request",
+                "alternate_PEM_labels",
+                "challenge_password",
+                "constraints",
+                "create",
+                "data",
+                "ex_constraints",
+                "extensions",
+                "force_decode",
+                "is_CA",
+                "path_limit",
+                "raw_public_key",
+                "subject_alt_name",
+                "subject_dn"
+            ]
+        },
+        "botan/pkcs8.h": {
+            "symbols": [
+                "BER_encode",
+                "BER_encode_encrypted_pbkdf_iter",
+                "BER_encode_encrypted_pbkdf_msec",
+                "PEM_encode",
+                "PEM_encode_encrypted_pbkdf_iter",
+                "PEM_encode_encrypted_pbkdf_msec",
+                "PKCS8_Exception",
+                "copy_key",
+                "load_key"
+            ]
+        },
+        "botan/pkix_enums.h": {
+            "symbols": [
+                "to_string"
+            ]
+        },
+        "botan/pkix_types.h": {
+            "symbols": [
+                "AlternativeName",
+                "Attribute",
+                "Extensions",
+                "Extensions_Info",
+                "GeneralName",
+                "GeneralSubtree",
+                "NameConstraints",
+                "X509_DN",
+                "add",
+                "add_attribute",
+                "add_new",
+                "base",
+                "contents",
+                "contents_to",
+                "copy",
+                "critical_extension_set",
+                "decode_from",
+                "decode_inner",
+                "deref_info_field",
+                "dn",
+                "dn_info",
+                "empty",
+                "encode_inner",
+                "encode_into",
+                "excluded",
+                "extension_set",
+                "extensions",
+                "extensions_raw",
+                "get",
+                "get_attribute",
+                "get_attributes",
+                "get_bits",
+                "get_extension_bits",
+                "get_extension_object",
+                "get_extension_object_as",
+                "get_extension_oids",
+                "get_first_attribute",
+                "get_oid",
+                "get_othernames",
+                "get_parameters",
+                "get_raw",
+                "has_field",
+                "has_items",
+                "lookup_ub",
+                "matches",
+                "matches_dn",
+                "matches_dns",
+                "matches_ip",
+                "maximum",
+                "minimum",
+                "name",
+                "oid_name",
+                "oid_of",
+                "permitted",
+                "remove",
+                "replace",
+                "should_encode",
+                "to_string",
+                "type",
+                "validate",
+                "verify_cert_constraints_valid_for_key_type"
+            ]
+        },
+        "botan/point_gfp.h": {
+            "symbols": [
+                "EC2OSP",
+                "Illegal_Point",
+                "Illegal_Transformation",
+                "OS2ECP",
+                "PointGFp",
+                "add",
+                "add_affine",
+                "blinded_multiply",
+                "double_of",
+                "encode",
+                "force_affine",
+                "force_all_affine",
+                "get_affine_x",
+                "get_affine_y",
+                "get_curve",
+                "get_x",
+                "get_y",
+                "get_z",
+                "is_affine",
+                "is_zero",
+                "mult2",
+                "mult2i",
+                "multi_exponentiate",
+                "negate",
+                "on_the_curve",
+                "plus",
+                "randomize_repr",
+                "swap",
+                "swap_coords",
+                "tmp",
+                "zero"
+            ]
+        },
+        "botan/poly1305.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "output_length"
+            ]
+        },
+        "botan/polyn_gf2m.h": {
+            "symbols": [
+                "find_roots_gf2m_decomp",
+                "polyn_gf2m",
+                "random_code_element",
+                "random_gf2m",
+                "syndrome_init"
+            ]
+        },
+        "botan/pow_mod.h": {
+            "symbols": [
+                "Fixed_Base_Power_Mod",
+                "Fixed_Exponent_Power_Mod",
+                "Power_Mod",
+                "execute",
+                "set_base",
+                "set_exponent",
+                "set_modulus",
+                "window_bits"
+            ]
+        },
+        "botan/prf_tls.h": {
+            "symbols": [
+                "TLS_12_PRF",
+                "TLS_PRF",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/prf_x942.h": {
+            "symbols": [
+                "X942_PRF",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/processor_rng.h": {
+            "symbols": [
+                "accepts_input",
+                "add_entropy",
+                "available",
+                "is_seeded",
+                "name",
+                "randomize",
+                "reseed"
+            ]
+        },
+        "botan/psk_db.h": {
+            "symbols": [
+                "get",
+                "get_str",
+                "is_encrypted",
+                "kv_del",
+                "kv_get",
+                "kv_get_all",
+                "kv_set",
+                "list_names",
+                "remove",
+                "set",
+                "set_str",
+                "set_vec"
+            ]
+        },
+        "botan/pssr.h": {
+            "symbols": [
+                "PSSR",
+                "PSSR_Raw",
+                "clone",
+                "config_for_x509",
+                "encoding_of",
+                "name",
+                "raw_data",
+                "verify"
+            ]
+        },
+        "botan/pubkey.h": {
+            "symbols": [
+                "PK_Decryptor",
+                "PK_Decryptor_EME",
+                "PK_Encryptor",
+                "PK_Encryptor_EME",
+                "PK_KEM_Decryptor",
+                "PK_KEM_Encryptor",
+                "PK_Key_Agreement",
+                "PK_Signer",
+                "PK_Verifier",
+                "agreed_value_size",
+                "check_signature",
+                "ciphertext_length",
+                "decrypt",
+                "decrypt_or_random",
+                "derive_key",
+                "do_decrypt",
+                "enc",
+                "encrypt",
+                "maximum_input_size",
+                "plaintext_length",
+                "set_input_format",
+                "set_output_format",
+                "sign_message",
+                "signature",
+                "signature_length",
+                "update",
+                "verify_message"
+            ]
+        },
+        "botan/pwdhash.h": {
+            "symbols": [
+                "create_or_throw",
+                "default_params",
+                "derive_key",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "memory_param",
+                "name",
+                "parallelism",
+                "providers",
+                "to_string",
+                "total_memory_usage",
+                "tune"
+            ]
+        },
+        "botan/rc4.h": {
+            "symbols": [
+                "RC4",
+                "clear",
+                "clone",
+                "generate",
+                "key_spec",
+                "name",
+                "seek",
+                "set_iv"
+            ]
+        },
+        "botan/rdrand_rng.h": {
+            "symbols": [
+                "accepts_input",
+                "add_entropy",
+                "available",
+                "is_seeded",
+                "name",
+                "randomize",
+                "rdrand_status",
+                "reseed"
+            ]
+        },
+        "botan/reducer.h": {
+            "symbols": [
+                "Modular_Reducer",
+                "cube",
+                "get_modulus",
+                "initialized",
+                "multiply",
+                "reduce",
+                "square"
+            ]
+        },
+        "botan/rfc3394.h": {
+            "symbols": [
+                "rfc3394_keyunwrap",
+                "rfc3394_keywrap"
+            ]
+        },
+        "botan/rfc6979.h": {
+            "symbols": [
+                "generate_rfc6979_nonce",
+                "nonce_for"
+            ]
+        },
+        "botan/rmd160.h": {
+            "symbols": [
+                "RIPEMD_160",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length"
+            ]
+        },
+        "botan/rng.h": {
+            "symbols": [
+                "RandomNumberGenerator",
+                "Serialized_RNG",
+                "accepts_input",
+                "add_entropy",
+                "add_entropy_T",
+                "clear",
+                "is_seeded",
+                "lock",
+                "make_rng",
+                "name",
+                "next_byte",
+                "next_nonzero_byte",
+                "random_vec",
+                "randomize",
+                "randomize_with_input",
+                "randomize_with_ts_input",
+                "reseed",
+                "reseed_from_rng"
+            ]
+        },
+        "botan/rotate.h": {
+            "symbols": [
+                "rotate_left",
+                "rotate_right",
+                "rotl",
+                "rotl_var",
+                "rotr",
+                "rotr_var"
+            ]
+        },
+        "botan/roughtime.h": {
+            "symbols": [
+                "Chain",
+                "Nonce",
+                "Roughtime_Error",
+                "addresses",
+                "append",
+                "encode_request",
+                "error_type",
+                "from_bits",
+                "get_nonce",
+                "links",
+                "name",
+                "next_nonce",
+                "nonce_from_blind",
+                "nonce_or_blind",
+                "online_request",
+                "public_key",
+                "response",
+                "responses",
+                "servers_from_str",
+                "to_string",
+                "utc_midpoint",
+                "utc_radius",
+                "validate"
+            ]
+        },
+        "botan/rsa.h": {
+            "symbols": [
+                "RSA_PrivateKey",
+                "RSA_PublicKey",
+                "algo_name",
+                "algorithm_identifier",
+                "check_key",
+                "create_decryption_op",
+                "create_encryption_op",
+                "create_kem_decryption_op",
+                "create_kem_encryption_op",
+                "create_signature_op",
+                "create_verification_op",
+                "estimated_strength",
+                "get_c",
+                "get_d",
+                "get_d1",
+                "get_d2",
+                "get_e",
+                "get_n",
+                "get_p",
+                "get_q",
+                "init",
+                "key_length",
+                "private_data",
+                "private_key_bits",
+                "public_data",
+                "public_key_bits"
+            ]
+        },
+        "botan/salsa20.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "default_iv_length",
+                "hsalsa20",
+                "initialize_state",
+                "key_spec",
+                "name",
+                "salsa_core",
+                "seek",
+                "set_iv",
+                "valid_iv_length"
+            ]
+        },
+        "botan/scan_name.h": {
+            "symbols": [
+                "SCAN_Name",
+                "algo_name",
+                "arg",
+                "arg_as_integer",
+                "arg_count",
+                "arg_count_between",
+                "as_string",
+                "cipher_mode",
+                "cipher_mode_pad",
+                "o",
+                "probe_providers_of",
+                "to_string"
+            ]
+        },
+        "botan/scrypt.h": {
+            "symbols": [
+                "N",
+                "Scrypt",
+                "default_params",
+                "derive_key",
+                "from_iterations",
+                "from_params",
+                "iterations",
+                "memory_param",
+                "p",
+                "parallelism",
+                "r",
+                "scrypt",
+                "scrypt_memory_usage",
+                "to_string",
+                "total_memory_usage",
+                "tune"
+            ]
+        },
+        "botan/secmem.h": {
+            "symbols": [
+                "secure_allocator",
+                "unlock",
+                "zap",
+                "zeroise"
+            ]
+        },
+        "botan/secqueue.h": {
+            "symbols": [
+                "SecureQueue"
+            ]
+        },
+        "botan/seed.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/serpent.h": {
+            "symbols": [
+                "avx2_decrypt_8",
+                "avx2_encrypt_8",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_schedule",
+                "name",
+                "parallelism",
+                "provider",
+                "simd_decrypt_4",
+                "simd_encrypt_4"
+            ]
+        },
+        "botan/sha160.h": {
+            "symbols": [
+                "SHA_160",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length",
+                "sha1_armv8_compress_n",
+                "sha1_compress_x86",
+                "sse2_compress_n"
+            ]
+        },
+        "botan/sha2_32.h": {
+            "symbols": [
+                "SHA_224",
+                "SHA_256",
+                "clear",
+                "clone",
+                "compress_digest",
+                "compress_digest_armv8",
+                "compress_digest_x86",
+                "compress_digest_x86_bmi2",
+                "compress_n",
+                "copy_out",
+                "copy_state",
+                "output_length",
+                "provider"
+            ]
+        },
+        "botan/sha2_64.h": {
+            "symbols": [
+                "SHA_384",
+                "SHA_512",
+                "SHA_512_256",
+                "clear",
+                "clone",
+                "compress_digest",
+                "compress_digest_bmi2",
+                "copy_out",
+                "copy_state",
+                "output_length",
+                "provider"
+            ]
+        },
+        "botan/sha3.h": {
+            "symbols": [
+                "SHA_3",
+                "absorb",
+                "clear",
+                "clone",
+                "copy_state",
+                "expand",
+                "final_result",
+                "finish",
+                "hash_block_size",
+                "name",
+                "output_length",
+                "permute",
+                "permute_bmi2",
+                "provider"
+            ]
+        },
+        "botan/shacal2.h": {
+            "symbols": [
+                "avx2_decrypt_8",
+                "avx2_encrypt_8",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name",
+                "parallelism",
+                "provider",
+                "simd_decrypt_4",
+                "simd_encrypt_4",
+                "x86_encrypt_blocks"
+            ]
+        },
+        "botan/shake.h": {
+            "symbols": [
+                "SHAKE_128",
+                "SHAKE_256",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/shake_cipher.h": {
+            "symbols": [
+                "cipher",
+                "clear",
+                "clone",
+                "key_spec",
+                "name",
+                "seek",
+                "set_iv"
+            ]
+        },
+        "botan/siphash.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/skein_512.h": {
+            "symbols": [
+                "add_data",
+                "clear",
+                "clone",
+                "copy_state",
+                "final_result",
+                "hash_block_size",
+                "initial_block",
+                "name",
+                "output_length",
+                "reset_tweak",
+                "ubi_512"
+            ]
+        },
+        "botan/sm2.h": {
+            "symbols": [
+                "SM2_PrivateKey",
+                "SM2_PublicKey",
+                "algo_name",
+                "check_key",
+                "create_decryption_op",
+                "create_encryption_op",
+                "create_signature_op",
+                "create_verification_op",
+                "get_da_inv",
+                "message_part_size",
+                "message_parts",
+                "sm2_compute_za"
+            ]
+        },
+        "botan/sm3.h": {
+            "symbols": [
+                "SM3",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length"
+            ]
+        },
+        "botan/sm4.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name",
+                "parallelism",
+                "provider",
+                "sm4_armv8_decrypt",
+                "sm4_armv8_encrypt"
+            ]
+        },
+        "botan/sodium.h": {
+            "symbols": [
+                "crypto_aead_chacha20poly1305_abytes",
+                "crypto_aead_chacha20poly1305_decrypt",
+                "crypto_aead_chacha20poly1305_decrypt_detached",
+                "crypto_aead_chacha20poly1305_encrypt",
+                "crypto_aead_chacha20poly1305_encrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_abytes",
+                "crypto_aead_chacha20poly1305_ietf_decrypt",
+                "crypto_aead_chacha20poly1305_ietf_decrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_encrypt",
+                "crypto_aead_chacha20poly1305_ietf_encrypt_detached",
+                "crypto_aead_chacha20poly1305_ietf_keybytes",
+                "crypto_aead_chacha20poly1305_ietf_keygen",
+                "crypto_aead_chacha20poly1305_ietf_messagebytes_max",
+                "crypto_aead_chacha20poly1305_ietf_npubbytes",
+                "crypto_aead_chacha20poly1305_ietf_nsecbytes",
+                "crypto_aead_chacha20poly1305_keybytes",
+                "crypto_aead_chacha20poly1305_keygen",
+                "crypto_aead_chacha20poly1305_messagebytes_max",
+                "crypto_aead_chacha20poly1305_npubbytes",
+                "crypto_aead_chacha20poly1305_nsecbytes",
+                "crypto_aead_xchacha20poly1305_ietf_abytes",
+                "crypto_aead_xchacha20poly1305_ietf_decrypt",
+                "crypto_aead_xchacha20poly1305_ietf_decrypt_detached",
+                "crypto_aead_xchacha20poly1305_ietf_encrypt",
+                "crypto_aead_xchacha20poly1305_ietf_encrypt_detached",
+                "crypto_aead_xchacha20poly1305_ietf_keybytes",
+                "crypto_aead_xchacha20poly1305_ietf_keygen",
+                "crypto_aead_xchacha20poly1305_ietf_messagebytes_max",
+                "crypto_aead_xchacha20poly1305_ietf_npubbytes",
+                "crypto_aead_xchacha20poly1305_ietf_nsecbytes",
+                "crypto_auth",
+                "crypto_auth_bytes",
+                "crypto_auth_hmacsha256",
+                "crypto_auth_hmacsha256_bytes",
+                "crypto_auth_hmacsha256_keybytes",
+                "crypto_auth_hmacsha256_keygen",
+                "crypto_auth_hmacsha256_verify",
+                "crypto_auth_hmacsha512",
+                "crypto_auth_hmacsha512256",
+                "crypto_auth_hmacsha512256_bytes",
+                "crypto_auth_hmacsha512256_keybytes",
+                "crypto_auth_hmacsha512256_keygen",
+                "crypto_auth_hmacsha512256_verify",
+                "crypto_auth_hmacsha512_bytes",
+                "crypto_auth_hmacsha512_keybytes",
+                "crypto_auth_hmacsha512_keygen",
+                "crypto_auth_hmacsha512_verify",
+                "crypto_auth_keybytes",
+                "crypto_auth_keygen",
+                "crypto_auth_primitive",
+                "crypto_auth_verify",
+                "crypto_box",
+                "crypto_box_afternm",
+                "crypto_box_beforenm",
+                "crypto_box_beforenmbytes",
+                "crypto_box_boxzerobytes",
+                "crypto_box_curve25519xsalsa20poly1305",
+                "crypto_box_curve25519xsalsa20poly1305_afternm",
+                "crypto_box_curve25519xsalsa20poly1305_beforenm",
+                "crypto_box_curve25519xsalsa20poly1305_beforenmbytes",
+                "crypto_box_curve25519xsalsa20poly1305_boxzerobytes",
+                "crypto_box_curve25519xsalsa20poly1305_keypair",
+                "crypto_box_curve25519xsalsa20poly1305_macbytes",
+                "crypto_box_curve25519xsalsa20poly1305_messagebytes_max",
+                "crypto_box_curve25519xsalsa20poly1305_noncebytes",
+                "crypto_box_curve25519xsalsa20poly1305_open",
+                "crypto_box_curve25519xsalsa20poly1305_open_afternm",
+                "crypto_box_curve25519xsalsa20poly1305_publickeybytes",
+                "crypto_box_curve25519xsalsa20poly1305_secretkeybytes",
+                "crypto_box_curve25519xsalsa20poly1305_seed_keypair",
+                "crypto_box_curve25519xsalsa20poly1305_seedbytes",
+                "crypto_box_curve25519xsalsa20poly1305_zerobytes",
+                "crypto_box_detached",
+                "crypto_box_detached_afternm",
+                "crypto_box_easy",
+                "crypto_box_easy_afternm",
+                "crypto_box_keypair",
+                "crypto_box_macbytes",
+                "crypto_box_messagebytes_max",
+                "crypto_box_noncebytes",
+                "crypto_box_open",
+                "crypto_box_open_afternm",
+                "crypto_box_open_detached",
+                "crypto_box_open_detached_afternm",
+                "crypto_box_open_easy",
+                "crypto_box_open_easy_afternm",
+                "crypto_box_primitive",
+                "crypto_box_publickeybytes",
+                "crypto_box_secretkeybytes",
+                "crypto_box_seed_keypair",
+                "crypto_box_seedbytes",
+                "crypto_box_zerobytes",
+                "crypto_core_hsalsa20",
+                "crypto_core_hsalsa20_constbytes",
+                "crypto_core_hsalsa20_inputbytes",
+                "crypto_core_hsalsa20_keybytes",
+                "crypto_core_hsalsa20_outputbytes",
+                "crypto_hash",
+                "crypto_hash_bytes",
+                "crypto_hash_primitive",
+                "crypto_hash_sha256",
+                "crypto_hash_sha256_bytes",
+                "crypto_hash_sha512",
+                "crypto_hash_sha512_bytes",
+                "crypto_onetimeauth",
+                "crypto_onetimeauth_bytes",
+                "crypto_onetimeauth_keybytes",
+                "crypto_onetimeauth_keygen",
+                "crypto_onetimeauth_poly1305",
+                "crypto_onetimeauth_poly1305_bytes",
+                "crypto_onetimeauth_poly1305_keybytes",
+                "crypto_onetimeauth_poly1305_keygen",
+                "crypto_onetimeauth_poly1305_verify",
+                "crypto_onetimeauth_primitive",
+                "crypto_onetimeauth_verify",
+                "crypto_scalarmult",
+                "crypto_scalarmult_base",
+                "crypto_scalarmult_bytes",
+                "crypto_scalarmult_curve25519",
+                "crypto_scalarmult_curve25519_base",
+                "crypto_scalarmult_curve25519_bytes",
+                "crypto_scalarmult_curve25519_scalarbytes",
+                "crypto_scalarmult_primitive",
+                "crypto_scalarmult_scalarbytes",
+                "crypto_secretbox",
+                "crypto_secretbox_boxzerobytes",
+                "crypto_secretbox_detached",
+                "crypto_secretbox_easy",
+                "crypto_secretbox_keybytes",
+                "crypto_secretbox_keygen",
+                "crypto_secretbox_macbytes",
+                "crypto_secretbox_messagebytes_max",
+                "crypto_secretbox_noncebytes",
+                "crypto_secretbox_open",
+                "crypto_secretbox_open_detached",
+                "crypto_secretbox_open_easy",
+                "crypto_secretbox_primitive",
+                "crypto_secretbox_xsalsa20poly1305",
+                "crypto_secretbox_xsalsa20poly1305_boxzerobytes",
+                "crypto_secretbox_xsalsa20poly1305_keybytes",
+                "crypto_secretbox_xsalsa20poly1305_keygen",
+                "crypto_secretbox_xsalsa20poly1305_macbytes",
+                "crypto_secretbox_xsalsa20poly1305_messagebytes_max",
+                "crypto_secretbox_xsalsa20poly1305_noncebytes",
+                "crypto_secretbox_xsalsa20poly1305_open",
+                "crypto_secretbox_xsalsa20poly1305_zerobytes",
+                "crypto_secretbox_zerobytes",
+                "crypto_shorthash",
+                "crypto_shorthash_bytes",
+                "crypto_shorthash_keybytes",
+                "crypto_shorthash_keygen",
+                "crypto_shorthash_primitive",
+                "crypto_shorthash_siphash24",
+                "crypto_shorthash_siphash24_bytes",
+                "crypto_shorthash_siphash24_keybytes",
+                "crypto_sign_bytes",
+                "crypto_sign_detached",
+                "crypto_sign_ed25519_bytes",
+                "crypto_sign_ed25519_detached",
+                "crypto_sign_ed25519_keypair",
+                "crypto_sign_ed25519_messagebytes_max",
+                "crypto_sign_ed25519_publickeybytes",
+                "crypto_sign_ed25519_secretkeybytes",
+                "crypto_sign_ed25519_seed_keypair",
+                "crypto_sign_ed25519_seedbytes",
+                "crypto_sign_ed25519_verify_detached",
+                "crypto_sign_keypair",
+                "crypto_sign_messagebytes_max",
+                "crypto_sign_primitive",
+                "crypto_sign_publickeybytes",
+                "crypto_sign_secretkeybytes",
+                "crypto_sign_seed_keypair",
+                "crypto_sign_seedbytes",
+                "crypto_sign_verify_detached",
+                "crypto_stream",
+                "crypto_stream_chacha20",
+                "crypto_stream_chacha20_ietf",
+                "crypto_stream_chacha20_ietf_keybytes",
+                "crypto_stream_chacha20_ietf_keygen",
+                "crypto_stream_chacha20_ietf_messagebytes_max",
+                "crypto_stream_chacha20_ietf_noncebytes",
+                "crypto_stream_chacha20_ietf_xor",
+                "crypto_stream_chacha20_ietf_xor_ic",
+                "crypto_stream_chacha20_keybytes",
+                "crypto_stream_chacha20_keygen",
+                "crypto_stream_chacha20_messagebytes_max",
+                "crypto_stream_chacha20_noncebytes",
+                "crypto_stream_chacha20_xor",
+                "crypto_stream_chacha20_xor_ic",
+                "crypto_stream_keybytes",
+                "crypto_stream_keygen",
+                "crypto_stream_messagebytes_max",
+                "crypto_stream_noncebytes",
+                "crypto_stream_primitive",
+                "crypto_stream_salsa20",
+                "crypto_stream_salsa20_keybytes",
+                "crypto_stream_salsa20_keygen",
+                "crypto_stream_salsa20_messagebytes_max",
+                "crypto_stream_salsa20_noncebytes",
+                "crypto_stream_salsa20_xor",
+                "crypto_stream_salsa20_xor_ic",
+                "crypto_stream_xchacha20",
+                "crypto_stream_xchacha20_keybytes",
+                "crypto_stream_xchacha20_keygen",
+                "crypto_stream_xchacha20_messagebytes_max",
+                "crypto_stream_xchacha20_noncebytes",
+                "crypto_stream_xchacha20_xor",
+                "crypto_stream_xchacha20_xor_ic",
+                "crypto_stream_xor",
+                "crypto_stream_xsalsa20",
+                "crypto_stream_xsalsa20_keybytes",
+                "crypto_stream_xsalsa20_keygen",
+                "crypto_stream_xsalsa20_messagebytes_max",
+                "crypto_stream_xsalsa20_noncebytes",
+                "crypto_stream_xsalsa20_xor",
+                "crypto_stream_xsalsa20_xor_ic",
+                "crypto_verify_16",
+                "crypto_verify_32",
+                "crypto_verify_64",
+                "randombytes",
+                "randombytes_buf",
+                "randombytes_buf_deterministic",
+                "randombytes_close",
+                "randombytes_implementation_name",
+                "randombytes_random",
+                "randombytes_seedbytes",
+                "randombytes_stir",
+                "randombytes_uniform",
+                "sodium_add",
+                "sodium_allocarray",
+                "sodium_compare",
+                "sodium_free",
+                "sodium_increment",
+                "sodium_init",
+                "sodium_is_zero",
+                "sodium_library_minimal",
+                "sodium_library_version_major",
+                "sodium_library_version_minor",
+                "sodium_malloc",
+                "sodium_memcmp",
+                "sodium_memzero",
+                "sodium_mprotect_noaccess",
+                "sodium_mprotect_readwrite",
+                "sodium_version_string"
+            ]
+        },
+        "botan/sp800_108.h": {
+            "symbols": [
+                "SP800_108_Counter",
+                "SP800_108_Feedback",
+                "SP800_108_Pipeline",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/sp800_56a.h": {
+            "symbols": [
+                "SP800_56A_HMAC",
+                "SP800_56A_Hash",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/sp800_56c.h": {
+            "symbols": [
+                "SP800_56C",
+                "clone",
+                "kdf"
+            ]
+        },
+        "botan/sqlite3.h": {
+            "symbols": [
+                "Sqlite3_Statement",
+                "bind",
+                "create_table",
+                "get_blob",
+                "get_size_t",
+                "get_str",
+                "new_statement",
+                "row_count",
+                "spin",
+                "step"
+            ]
+        },
+        "botan/srp6.h": {
+            "symbols": [
+                "generate_srp6_verifier",
+                "srp6_client_agree",
+                "srp6_group_identifier",
+                "step1",
+                "step2"
+            ]
+        },
+        "botan/stateful_rng.h": {
+            "symbols": [
+                "Stateful_RNG",
+                "accepts_input",
+                "add_entropy",
+                "clear",
+                "clear_state",
+                "force_reseed",
+                "generate_output",
+                "initialize_with",
+                "is_seeded",
+                "max_number_of_bytes_per_request",
+                "randomize",
+                "randomize_with_input",
+                "randomize_with_ts_input",
+                "reseed",
+                "reseed_from_rng",
+                "reseed_interval",
+                "security_level",
+                "update"
+            ]
+        },
+        "botan/stl_compatibility.h": {
+            "symbols": [
+                "make_unique"
+            ]
+        },
+        "botan/stream_cipher.h": {
+            "symbols": [
+                "cipher",
+                "cipher1",
+                "clone",
+                "create",
+                "create_or_throw",
+                "decrypt",
+                "default_iv_length",
+                "encipher",
+                "encrypt",
+                "provider",
+                "providers",
+                "seek",
+                "set_iv",
+                "valid_iv_length",
+                "write_keystream"
+            ]
+        },
+        "botan/stream_mode.h": {
+            "symbols": [
+                "Stream_Cipher_Mode",
+                "clear",
+                "default_nonce_length",
+                "finish",
+                "key_schedule",
+                "key_spec",
+                "minimum_final_size",
+                "name",
+                "output_length",
+                "process",
+                "reset",
+                "update_granularity",
+                "valid_nonce_length"
+            ]
+        },
+        "botan/streebog.h": {
+            "symbols": [
+                "compress",
+                "compress_64",
+                "final_result"
+            ]
+        },
+        "botan/sym_algo.h": {
+            "symbols": [
+                "Key_Length_Specification",
+                "clear",
+                "key_schedule",
+                "key_spec",
+                "keylength_multiple",
+                "maximum_keylength",
+                "minimum_keylength",
+                "multiple",
+                "name",
+                "set_key",
+                "valid_keylength"
+            ]
+        },
+        "botan/symkey.h": {
+            "symbols": [
+                "OctetString",
+                "as_string",
+                "begin",
+                "bits_of",
+                "end",
+                "set_odd_parity",
+                "size",
+                "to_string"
+            ]
+        },
+        "botan/system_rng.h": {
+            "symbols": [
+                "accepts_input",
+                "add_entropy",
+                "clear",
+                "is_seeded",
+                "randomize",
+                "system_rng"
+            ]
+        },
+        "botan/threefish_512.h": {
+            "symbols": [
+                "avx2_decrypt_n",
+                "avx2_encrypt_n",
+                "clear",
+                "clone",
+                "decrypt_n",
+                "key_schedule",
+                "name",
+                "parallelism",
+                "provider",
+                "set_tweak",
+                "skein_feedfwd"
+            ]
+        },
+        "botan/tiger.h": {
+            "symbols": [
+                "Tiger",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length",
+                "pass"
+            ]
+        },
+        "botan/tls_alert.h": {
+            "symbols": [
+                "Alert",
+                "is_fatal",
+                "is_valid",
+                "serialize",
+                "type",
+                "type_string"
+            ]
+        },
+        "botan/tls_algos.h": {
+            "symbols": [
+                "all_signature_schemes",
+                "auth_method_from_string",
+                "auth_method_to_string",
+                "group_param_from_string",
+                "group_param_is_dh",
+                "group_param_to_string",
+                "hash_function_of_scheme",
+                "kdf_algo_to_string",
+                "kex_method_from_string",
+                "kex_method_to_string",
+                "key_exchange_is_psk",
+                "padding_string_for_scheme",
+                "sig_scheme_to_string",
+                "signature_algorithm_of_scheme",
+                "signature_scheme_is_known"
+            ]
+        },
+        "botan/tls_blocking.h": {
+            "symbols": [
+                "Blocking_Client",
+                "alert_cb",
+                "alert_notification",
+                "close",
+                "data_cb",
+                "handshake_complete",
+                "is_closed",
+                "peer_cert_chain",
+                "underlying_channel"
+            ]
+        },
+        "botan/tls_callbacks.h": {
+            "symbols": [
+                "Compat_Callbacks",
+                "tls_alert",
+                "tls_decode_group_param",
+                "tls_dh_agree",
+                "tls_ecdh_agree",
+                "tls_emit_data",
+                "tls_examine_extensions",
+                "tls_inspect_handshake_msg",
+                "tls_log_debug",
+                "tls_log_debug_bin",
+                "tls_log_error",
+                "tls_modify_extensions",
+                "tls_peer_network_identity",
+                "tls_provide_cert_status",
+                "tls_record_received",
+                "tls_server_choose_app_protocol",
+                "tls_session_activated",
+                "tls_session_established",
+                "tls_sign_message",
+                "tls_verify_cert_chain",
+                "tls_verify_cert_chain_ocsp_timeout",
+                "tls_verify_message"
+            ]
+        },
+        "botan/tls_channel.h": {
+            "symbols": [
+                "Channel",
+                "activate_session",
+                "active_state",
+                "application_protocol",
+                "callbacks",
+                "change_cipher_spec_reader",
+                "change_cipher_spec_writer",
+                "close",
+                "create_handshake_state",
+                "get_peer_cert_chain",
+                "initiate_handshake",
+                "inspect_handshake_message",
+                "is_active",
+                "is_closed",
+                "key_material_export",
+                "new_handshake_state",
+                "peer_cert_chain",
+                "pending_state",
+                "policy",
+                "process_alert",
+                "process_application_data",
+                "process_handshake_ccs",
+                "process_handshake_msg",
+                "read_cipher_state_epoch",
+                "received_data",
+                "renegotiate",
+                "reset_active_association_state",
+                "reset_state",
+                "rng",
+                "save_session",
+                "secure_renegotiation_check",
+                "secure_renegotiation_data_for_client_hello",
+                "secure_renegotiation_data_for_server_hello",
+                "secure_renegotiation_supported",
+                "send",
+                "send_alert",
+                "send_fatal_alert",
+                "send_record",
+                "send_record_array",
+                "send_record_under_epoch",
+                "send_warning_alert",
+                "sequence_numbers",
+                "session_manager",
+                "timeout_check",
+                "write_cipher_state_epoch",
+                "write_record"
+            ]
+        },
+        "botan/tls_ciphersuite.h": {
+            "symbols": [
+                "Ciphersuite",
+                "all_known_ciphersuites",
+                "auth_method",
+                "by_id",
+                "cbc_ciphersuite",
+                "cipher_algo",
+                "cipher_keylen",
+                "ciphersuite_code",
+                "ecc_ciphersuite",
+                "from_name",
+                "is_scsv",
+                "kex_algo",
+                "kex_method",
+                "mac_algo",
+                "mac_keylen",
+                "nonce_bytes_from_handshake",
+                "nonce_bytes_from_record",
+                "nonce_format",
+                "prf_algo",
+                "psk_ciphersuite",
+                "sig_algo",
+                "signature_used",
+                "to_string",
+                "usable_in_version",
+                "valid"
+            ]
+        },
+        "botan/tls_client.h": {
+            "symbols": [
+                "Client",
+                "application_protocol",
+                "get_peer_cert_chain",
+                "initiate_handshake",
+                "new_handshake_state",
+                "process_handshake_msg",
+                "send_client_hello"
+            ]
+        },
+        "botan/tls_exceptn.h": {
+            "symbols": [
+                "Unexpected_Message",
+                "error_code",
+                "error_type"
+            ]
+        },
+        "botan/tls_extensions.h": {
+            "symbols": [
+                "Application_Layer_Protocol_Notification",
+                "Certificate_Status_Request",
+                "Encrypt_then_MAC",
+                "Extended_Master_Secret",
+                "Extensions",
+                "Renegotiation_Extension",
+                "SRP_Identifier",
+                "SRTP_Protection_Profiles",
+                "Server_Name_Indicator",
+                "Session_Ticket",
+                "Signature_Algorithms",
+                "Supported_Groups",
+                "Supported_Point_Formats",
+                "Supported_Versions",
+                "add",
+                "contents",
+                "deserialize",
+                "dh_groups",
+                "ec_groups",
+                "empty",
+                "get",
+                "get_request_extensions",
+                "get_responder_id_list",
+                "has",
+                "host_name",
+                "identifier",
+                "prefers_compressed",
+                "profiles",
+                "protocols",
+                "remove_extension",
+                "renegotiation_info",
+                "serialize",
+                "single_protocol",
+                "static_type",
+                "supported_schemes",
+                "supports",
+                "type",
+                "value",
+                "versions"
+            ]
+        },
+        "botan/tls_handshake_msg.h": {
+            "symbols": [
+                "serialize",
+                "type"
+            ]
+        },
+        "botan/tls_magic.h": {
+            "symbols": [
+                "handshake_type_to_string"
+            ]
+        },
+        "botan/tls_messages.h": {
+            "symbols": [
+                "Certificate",
+                "Certificate_Req",
+                "Certificate_Status",
+                "Certificate_Verify",
+                "Client_Hello",
+                "Finished",
+                "Hello_Request",
+                "Hello_Verify_Request",
+                "New_Session_Ticket",
+                "Server_Hello",
+                "Server_Hello_Done",
+                "Server_Key_Exchange",
+                "acceptable_CAs",
+                "acceptable_cert_types",
+                "cert_chain",
+                "ciphersuite",
+                "ciphersuites",
+                "compression_method",
+                "compression_methods",
+                "cookie",
+                "cookie_input_data",
+                "count",
+                "empty",
+                "extension_types",
+                "extensions",
+                "hostname",
+                "make_hello_random",
+                "next_protocol",
+                "next_protocols",
+                "offer_session_ticket",
+                "offered_suite",
+                "prefers_compressed_ec_points",
+                "protocol_version",
+                "random",
+                "random_signals_downgrade",
+                "renegotiation_info",
+                "secure_renegotiation",
+                "sent_fallback_scsv",
+                "sent_signature_algorithms",
+                "session_id",
+                "session_ticket",
+                "signature_schemes",
+                "sni_hostname",
+                "srp_identifier",
+                "srtp_profile",
+                "srtp_profiles",
+                "supported_dh_groups",
+                "supported_ecc_curves",
+                "supported_versions",
+                "supports_alpn",
+                "supports_cert_status_message",
+                "supports_certificate_status_message",
+                "supports_encrypt_then_mac",
+                "supports_extended_master_secret",
+                "supports_session_ticket",
+                "type",
+                "update_hello_cookie",
+                "version"
+            ]
+        },
+        "botan/tls_policy.h": {
+            "symbols": [
+                "Text_Policy",
+                "abort_connection_on_undesired_renegotiation",
+                "acceptable_ciphersuite",
+                "acceptable_protocol_version",
+                "allow_client_initiated_renegotiation",
+                "allow_dtls10",
+                "allow_dtls12",
+                "allow_dtls_epoch0_restart",
+                "allow_insecure_renegotiation",
+                "allow_resumption_for_renegotiation",
+                "allow_server_initiated_renegotiation",
+                "allow_tls10",
+                "allow_tls11",
+                "allow_tls12",
+                "allowed_key_exchange_methods",
+                "allowed_macs",
+                "allowed_signature_hash",
+                "allowed_signature_hashes",
+                "allowed_signature_method",
+                "allowed_signature_methods",
+                "allowed_signature_schemes",
+                "check_peer_key_acceptable",
+                "choose_key_exchange_group",
+                "ciphersuite_list",
+                "default_dh_group",
+                "dtls_default_mtu",
+                "dtls_initial_timeout",
+                "dtls_maximum_timeout",
+                "hide_unknown_users",
+                "include_time_in_hello_random",
+                "key_exchange_groups",
+                "latest_supported_version",
+                "maximum_certificate_chain_size",
+                "minimum_dh_group_size",
+                "minimum_dsa_group_size",
+                "minimum_ecdh_group_size",
+                "minimum_ecdsa_group_size",
+                "minimum_rsa_bits",
+                "minimum_signature_strength",
+                "negotiate_encrypt_then_mac",
+                "only_resume_with_exact_version",
+                "print",
+                "request_client_certificate_authentication",
+                "require_cert_revocation_info",
+                "require_client_certificate_authentication",
+                "send_fallback_scsv",
+                "server_uses_own_ciphersuite_preferences",
+                "session_ticket_lifetime",
+                "set",
+                "srtp_profiles",
+                "support_cert_status_message",
+                "to_string",
+                "use_ecc_point_compression"
+            ]
+        },
+        "botan/tls_server.h": {
+            "symbols": [
+                "Server",
+                "application_protocol",
+                "initiate_handshake",
+                "new_handshake_state",
+                "next_protocol",
+                "process_certificate_msg",
+                "process_certificate_verify_msg",
+                "process_change_cipher_spec_msg",
+                "process_client_hello_msg",
+                "process_client_key_exchange_msg",
+                "process_finished_msg",
+                "process_handshake_msg",
+                "session_create",
+                "session_resume"
+            ]
+        },
+        "botan/tls_server_info.h": {
+            "symbols": [
+                "Server_Information",
+                "empty",
+                "hostname",
+                "port",
+                "service"
+            ]
+        },
+        "botan/tls_session.h": {
+            "symbols": [
+                "DER_encode",
+                "PEM_encode",
+                "Session",
+                "ciphersuite",
+                "ciphersuite_code",
+                "decrypt",
+                "dtls_srtp_profile",
+                "encrypt",
+                "master_secret",
+                "peer_certs",
+                "server_info",
+                "session_age",
+                "session_id",
+                "session_ticket",
+                "side",
+                "srp_identifier",
+                "start_time",
+                "supports_encrypt_then_mac",
+                "supports_extended_master_secret",
+                "version"
+            ]
+        },
+        "botan/tls_session_manager.h": {
+            "symbols": [
+                "load_from_server_info",
+                "load_from_session_id",
+                "remove_all",
+                "remove_entry",
+                "save",
+                "session_lifetime"
+            ]
+        },
+        "botan/tls_session_manager_sql.h": {
+            "symbols": [
+                "Session_Manager_SQL",
+                "load_from_server_info",
+                "load_from_session_id",
+                "remove_all",
+                "remove_entry",
+                "save",
+                "session_lifetime"
+            ]
+        },
+        "botan/tls_version.h": {
+            "symbols": [
+                "Protocol_Version",
+                "is_datagram_protocol",
+                "known_version",
+                "latest_dtls_version",
+                "latest_tls_version",
+                "major_version",
+                "minor_version",
+                "supports_aead_modes",
+                "supports_ciphersuite_specific_prf",
+                "supports_explicit_cbc_ivs",
+                "supports_negotiable_signature_algorithms",
+                "to_string",
+                "valid",
+                "version_code"
+            ]
+        },
+        "botan/tss.h": {
+            "symbols": [
+                "RTSS_Share",
+                "data",
+                "initialized",
+                "reconstruct",
+                "share_id",
+                "size",
+                "split",
+                "to_string"
+            ]
+        },
+        "botan/twofish.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/uuid.h": {
+            "symbols": [
+                "UUID",
+                "binary_value",
+                "is_valid",
+                "to_string"
+            ]
+        },
+        "botan/version.h": {
+            "symbols": [
+                "runtime_version_check",
+                "short_version_cstr",
+                "short_version_string",
+                "version_cstr",
+                "version_datestamp",
+                "version_major",
+                "version_minor",
+                "version_patch",
+                "version_string"
+            ]
+        },
+        "botan/whrlpool.h": {
+            "symbols": [
+                "Whirlpool",
+                "clear",
+                "clone",
+                "copy_out",
+                "copy_state",
+                "output_length"
+            ]
+        },
+        "botan/workfactor.h": {
+            "symbols": [
+                "dl_exponent_size",
+                "dl_work_factor",
+                "ecp_work_factor",
+                "if_work_factor"
+            ]
+        },
+        "botan/x509_ca.h": {
+            "symbols": [
+                "X509_CA",
+                "ca_certificate",
+                "choose_sig_format",
+                "make_cert",
+                "make_crl",
+                "new_crl",
+                "sign_request",
+                "update_crl"
+            ]
+        },
+        "botan/x509_crl.h": {
+            "symbols": [
+                "CRL_Entry",
+                "X509_CRL",
+                "X509_CRL_Error",
+                "alternate_PEM_labels",
+                "authority_key_id",
+                "crl_issuing_distribution_point",
+                "crl_number",
+                "data",
+                "decode_from",
+                "expire_time",
+                "extensions",
+                "force_decode",
+                "get_revoked",
+                "is_revoked",
+                "issuer_dn",
+                "next_update",
+                "reason_code",
+                "serial_number",
+                "this_update"
+            ]
+        },
+        "botan/x509_ext.h": {
+            "symbols": [
+                "Authority_Information_Access",
+                "Authority_Key_ID",
+                "Basic_Constraints",
+                "CRL_Distribution_Points",
+                "CRL_Issuing_Distribution_Point",
+                "CRL_Number",
+                "CRL_ReasonCode",
+                "Certificate_Policies",
+                "Extended_Key_Usage",
+                "Issuer_Alternative_Name",
+                "Key_Usage",
+                "Name_Constraints",
+                "Subject_Alternative_Name",
+                "Subject_Key_ID",
+                "ca_issuers",
+                "contents_to",
+                "copy",
+                "crl_distribution_urls",
+                "decode_from",
+                "decode_inner",
+                "distribution_points",
+                "encode_inner",
+                "extension_contents",
+                "get_alt_name",
+                "get_constraints",
+                "get_crl_number",
+                "get_is_ca",
+                "get_key_id",
+                "get_name_constraints",
+                "get_oids",
+                "get_path_limit",
+                "get_policy_oids",
+                "get_reason",
+                "is_critical_extension",
+                "ocsp_responder",
+                "oid_of",
+                "point",
+                "should_encode",
+                "static_oid",
+                "validate"
+            ]
+        },
+        "botan/x509_key.h": {
+            "symbols": [
+                "BER_encode",
+                "PEM_encode",
+                "copy_key",
+                "load_key"
+            ]
+        },
+        "botan/x509_obj.h": {
+            "symbols": [
+                "PEM_encode",
+                "PEM_label",
+                "X509_Object",
+                "alternate_PEM_labels",
+                "check_signature",
+                "choose_sig_format",
+                "decode_from",
+                "encode_into",
+                "force_decode",
+                "load_data",
+                "verify_signature"
+            ]
+        },
+        "botan/x509cert.h": {
+            "symbols": [
+                "X509_Certificate",
+                "allowed_extended_usage",
+                "allowed_usage",
+                "alternate_PEM_labels",
+                "authority_key_id",
+                "ca_issuers",
+                "certificate_policy_oids",
+                "constraints",
+                "crl_distribution_point",
+                "data",
+                "end_time",
+                "ex_constraints",
+                "extended_key_usage",
+                "fingerprint",
+                "force_decode",
+                "has_constraints",
+                "has_ex_constraint",
+                "is_CA_cert",
+                "is_critical",
+                "is_self_signed",
+                "is_serial_negative",
+                "issuer_alt_name",
+                "issuer_dn",
+                "issuer_info",
+                "load_subject_public_key",
+                "matches_dns_name",
+                "name_constraints",
+                "not_after",
+                "not_before",
+                "ocsp_responder",
+                "path_limit",
+                "policies",
+                "raw_issuer_dn",
+                "raw_issuer_dn_sha256",
+                "raw_subject_dn",
+                "raw_subject_dn_sha256",
+                "serial_number",
+                "start_time",
+                "subject_alt_name",
+                "subject_dn",
+                "subject_info",
+                "subject_key_id",
+                "subject_public_key_algo",
+                "subject_public_key_bits",
+                "subject_public_key_bitstring",
+                "subject_public_key_bitstring_sha1",
+                "subject_public_key_info",
+                "to_string",
+                "v2_issuer_key_id",
+                "v2_subject_key_id",
+                "v3_extensions",
+                "x509_version"
+            ]
+        },
+        "botan/x509path.h": {
+            "symbols": [
+                "Path_Validation_Restrictions",
+                "Path_Validation_Result",
+                "all_statuses",
+                "cert_path",
+                "max_ocsp_age",
+                "minimum_key_strength",
+                "no_warnings",
+                "ocsp_all_intermediates",
+                "require_revocation_information",
+                "result",
+                "result_string",
+                "status_string",
+                "successful_validation",
+                "trust_root",
+                "trusted_hashes",
+                "warnings",
+                "warnings_string"
+            ]
+        },
+        "botan/x509self.h": {
+            "symbols": [
+                "CA_key",
+                "X509_Cert_Options",
+                "add_constraints",
+                "add_ex_constraint",
+                "create_cert_req",
+                "create_self_signed_cert",
+                "not_after",
+                "not_before",
+                "set_padding_scheme"
+            ]
+        },
+        "botan/x919_mac.h": {
+            "symbols": [
+                "ANSI_X919_MAC",
+                "clone",
+                "final_result",
+                "key_schedule",
+                "key_spec",
+                "name",
+                "output_length"
+            ]
+        },
+        "botan/xmss.h": {
+            "symbols": [
+                "XMSS_PrivateKey",
+                "XMSS_PublicKey",
+                "algo_name",
+                "algorithm_identifier",
+                "check_key",
+                "create_signature_op",
+                "create_verification_op",
+                "estimated_strength",
+                "key_length",
+                "prf",
+                "private_key_bits",
+                "public_key_bits",
+                "public_seed",
+                "raw_private_key",
+                "raw_public_key",
+                "reserve_unused_leaf_index",
+                "root",
+                "set_public_seed",
+                "set_root",
+                "set_unused_leaf_index",
+                "set_xmss_oid",
+                "size",
+                "stateful_operation",
+                "tree_hash",
+                "tree_hash_subtree",
+                "unused_leaf_index",
+                "wots_oid",
+                "wots_parameters",
+                "wots_private_key",
+                "xmss_hash_function",
+                "xmss_oid",
+                "xmss_parameters"
+            ]
+        },
+        "botan/xmss_hash.h": {
+            "symbols": [
+                "XMSS_Hash"
+            ]
+        },
+        "botan/xmss_key_pair.h": {
+            "symbols": [
+                "XMSS_Key_Pair",
+                "private_key",
+                "public_key"
+            ]
+        },
+        "botan/xmss_parameters.h": {
+            "symbols": [
+                "XMSS_Parameters",
+                "element_size",
+                "estimated_strength",
+                "hash_function_name",
+                "len",
+                "name",
+                "oid",
+                "ots_oid",
+                "tree_height",
+                "wots_parameter",
+                "xmss_id_from_string"
+            ]
+        },
+        "botan/xmss_wots.h": {
+            "symbols": [
+                "TreeSignature",
+                "XMSS_WOTS_Parameters",
+                "XMSS_WOTS_PrivateKey",
+                "XMSS_WOTS_PublicKey"
+            ]
+        },
+        "botan/xtea.h": {
+            "symbols": [
+                "clear",
+                "clone",
+                "decrypt_n",
+                "name"
+            ]
+        },
+        "botan/xts.h": {
+            "symbols": [
+                "XTS_Decryption",
+                "XTS_Encryption",
+                "cipher",
+                "cipher_block_size",
+                "finish",
+                "key_schedule",
+                "output_length",
+                "process",
+                "tweak",
+                "tweak_set",
+                "update_tweak"
+            ]
+        },
+        "botan/zlib.h": {
+            "symbols": [
+                "Gzip_Compression",
+                "name"
+            ]
+        }
+    }
+}

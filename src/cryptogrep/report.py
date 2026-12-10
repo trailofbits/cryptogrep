@@ -2,35 +2,25 @@
 
 from __future__ import annotations
 
-import re
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Hashable, Sequence
 from dataclasses import dataclass, field
-from pathlib import PurePath
+from fnmatch import fnmatchcase
+from typing import TypeVar
 
 import click
 
 from .model import Finding
 
-# API types that are highlighted in reports.
-DENY_LIST = re.compile(
-    "|".join(
-        [
-            # Hash functions
-            "md2", "md4", "md5", "ripemd", "sha1", "whirlpool", "streebog",
-            # Symmetric ciphers
-            "arcfour", "blowfish", "cast", "camellia", "des", "idea",
-            "kasumi", "magma", "rc2", "rc4", "tdea",
-        ]
-    ),
-    re.ASCII | re.IGNORECASE,
-)  # fmt: skip
-
 HOTSPOT_LIMIT = 10
 
+# Whether a finding is highlighted. Nothing is, until policies decide it.
+Flagged = Callable[[Finding], bool]
+K = TypeVar("K", bound=Hashable)
 
-def is_denied(api_type: str) -> bool:
-    return DENY_LIST.search(api_type) is not None
+
+def _nothing(finding: Finding) -> bool:
+    return False
 
 
 @dataclass
@@ -39,10 +29,10 @@ class Table:
 
     name: str
     kind: str
-    denied: bool
+    flagged: bool
     headers: list[str]
     right_aligned: set[int] = field(default_factory=set)
-    # Each row is (cells, denied).
+    # Each row is (cells, flagged).
     rows: list[tuple[list[str], bool]] = field(default_factory=list)
 
 
@@ -71,45 +61,62 @@ def _render_table(table: Table, widths: list[int]) -> str:
             line += " " + (click.style(padded, fg=color) if color else padded) + " |"
         return line
 
-    title = click.style(f"\n  {table.name}", fg="red" if table.denied else "blue")
-    title += f" ({table.kind})" + (" 💥" if table.denied else "")
+    title = click.style(f"\n  {table.name}", fg="red" if table.flagged else "blue")
+    title += f" ({table.kind})" + (" 💥" if table.flagged else "")
     lines = [title, border, row(table.headers, "yellow"), border]
-    for cells, denied in table.rows:
-        lines.append(row(cells, "red") + " 💥" if denied else row(cells, None))
+    for cells, flagged in table.rows:
+        lines.append(row(cells, "red") + " 💥" if flagged else row(cells, None))
     lines.append(border)
     return "\n".join(lines)
 
 
-def _by_count(counts: Counter[str]) -> list[tuple[str, int]]:
+def _by_count(counts: Counter[K]) -> list[tuple[K, int]]:
     """Most common first; ties keep the order in which they were first seen."""
     return sorted(counts.items(), key=lambda entry: -entry[1])
 
 
-def libraries_report(findings: Sequence[Finding]) -> str:
-    """API types used, by library."""
-    counts: dict[str, Counter[str]] = defaultdict(Counter)
+def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
+    """The algorithms used from each library, with their operations and bits."""
+    counts: dict[str, Counter[tuple[str, str, str]]] = defaultdict(Counter)
+    flagged_rows: set[tuple[str, tuple[str, str, str]]] = set()
     for finding in findings:
-        counts[finding.library][finding.api_type] += 1
+        cells = (
+            finding.columns.algorithm,
+            finding.columns.operation,
+            finding.columns.bits,
+        )
+        counts[finding.library][cells] += 1
+        if flagged(finding):
+            flagged_rows.add((finding.library, cells))
     tables = []
-    for library, api_types in sorted(counts.items()):
-        table = Table(library, "API use by library", False, ["API type", "Calls"], {1})
-        for api_type, count in _by_count(api_types):
-            table.rows.append(([api_type, str(count)], is_denied(api_type)))
-        tables.append(table)
-    return render(tables, [50, 5])
-
-
-def hotspots_report(findings: Sequence[Finding]) -> str:
-    """The files with the most uses of each API type."""
-    counts: dict[str, Counter[str]] = defaultdict(Counter)
-    for finding in findings:
-        counts[finding.api_type][str(finding.relative_path)] += 1
-    tables = []
-    for api_type, paths in sorted(counts.items()):
+    for library, rows in sorted(counts.items()):
         table = Table(
-            api_type,
-            "Hotspots by API type",
-            is_denied(api_type),
+            library,
+            "API use by library",
+            False,
+            ["Algorithm", "Operation", "Bits", "Calls"],
+            {2, 3},
+        )
+        for cells, count in _by_count(rows):
+            table.rows.append(([*cells, str(count)], (library, cells) in flagged_rows))
+        tables.append(table)
+    return render(tables, [30, 15, 7, 5])
+
+
+def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
+    """The files with the most uses of each algorithm."""
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    flagged_algorithms: set[str] = set()
+    for finding in findings:
+        counts[finding.columns.algorithm][str(finding.relative_path)] += 1
+        if flagged(finding):
+            flagged_algorithms.add(finding.columns.algorithm)
+    tables = []
+    for algorithm, paths in sorted(counts.items()):
+        table = Table(
+            algorithm,
+            "Hotspots by algorithm",
+            algorithm in flagged_algorithms,
             ["Relative path", "Calls"],
             {1},
         )
@@ -119,22 +126,22 @@ def hotspots_report(findings: Sequence[Finding]) -> str:
     return render(tables, [50, 5])
 
 
-def api_type_report(findings: Sequence[Finding], pattern: str = "**/*") -> str:
-    """
-    Every use of each API type matching `pattern`, a glob that matches from
-    the right like `PurePath.match`.
-    """
+def algorithm_report(
+    findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
+) -> str:
+    """Every use of each algorithm matching `pattern`, a glob."""
     selected: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
-        if PurePath(finding.api_type).match(pattern):
-            selected[finding.api_type].append(finding)
+        if fnmatchcase(finding.columns.algorithm, pattern):
+            selected[finding.columns.algorithm].append(finding)
     tables = []
-    for api_type, matches in sorted(selected.items()):
+    for algorithm, matches in sorted(selected.items()):
         table = Table(
-            api_type,
+            algorithm,
             "Matches by location",
-            is_denied(api_type),
-            ["Location", "Library", "API"],
+            any(flagged(finding) for finding in matches),
+            ["Location", "Library", "API", "Operation", "Bits"],
+            {4},
         )
         by_location = sorted(
             matches,
@@ -146,6 +153,8 @@ def api_type_report(findings: Sequence[Finding], pattern: str = "**/*") -> str:
         )
         for finding in by_location:
             location = f"{finding.relative_path}#{finding.location.fragment}"
-            table.rows.append(([location, finding.library, finding.text], False))
+            cells = [location, finding.library, finding.text]
+            cells += [finding.columns.operation, finding.columns.bits]
+            table.rows.append((cells, flagged(finding)))
         tables.append(table)
-    return render(tables, [25, 15, 15])
+    return render(tables, [25, 15, 15, 15, 7])

@@ -1,0 +1,46 @@
+{
+    "library": "Tink",
+    "version": 3,
+    "modules": {
+        "github.com/tink-crypto/tink-go/v2/aead": {
+            "symbols": {
+                "AES256GCMKeyTemplate": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "New": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the keyset decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/core/registry": {
+            "symbols": {
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/keyset": {
+            "symbols": {
+                "NewHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms": {
+            "symbols": {
+                "NewClient": {
+                    "note": "AWS KMS client"
+                }
+            }
+        }
+    }
+}

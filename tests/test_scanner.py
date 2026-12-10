@@ -8,6 +8,7 @@ import pytest
 
 from cryptogrep.cache import Cache
 from cryptogrep.catalog import Catalog
+from cryptogrep.classification import Classification, Columns
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import FileScan, LocalOrigin, SourceFile
 from cryptogrep.remote import GitOrigin, Host
@@ -20,18 +21,28 @@ from cryptogrep.scanner import (
 )
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
-GO_CATALOG = {
-    "library": "crypto",
-    "version": 2,
-    "modules": {"crypto/md5": {"symbols": {"Sum": ["algorithm/hash/MD5"]}}},
-}
+MD5 = {"default": {"algorithm": "MD5", "operation": "hash"}}
+
+
+def go_catalog(
+    libraries: tuple[str, ...] = ("crypto",), ignore: re.Pattern[str] | None = None
+) -> Catalog:
+    catalog = Catalog(ignore_algorithms=ignore)
+    for library in libraries:
+        modules = {"crypto/md5": {"symbols": ["Sum"]}}
+        catalog.add_symbols({"library": library, "version": 3, "modules": modules}, "")
+        classification = {
+            "library": library,
+            "version": 3,
+            "modules": {"crypto/md5": MD5},
+        }
+        catalog.add_classification(classification, "")
+    return catalog
 
 
 @pytest.fixture
 def scanner() -> Scanner:
-    catalog = Catalog()
-    catalog.add(GO_CATALOG)
-    return Scanner([load_plugin("go")], {"go": catalog})
+    return Scanner([load_plugin("go")], {"go": go_catalog()})
 
 
 def write(path: Path, text: str) -> Path:
@@ -139,11 +150,20 @@ def test_walk_rejects_paths_that_are_not_files_or_directories(
 def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "main.go", GO_SOURCE)
     [finding] = scanner.scan([tmp_path]).findings
-    assert (finding.relative_path, finding.text, finding.api_type) == (
+    assert (finding.relative_path, finding.text, finding.symbol) == (
         Path("main.go"),
         "md5.Sum",
-        "algorithm/hash/MD5",
+        "Sum",
     )
+    assert finding.columns == Columns("MD5", "hash", "")
+    assert finding.classification == Classification.from_data(MD5["default"])
+
+
+def test_scan_reports_one_finding_per_library(tmp_path: Path) -> None:
+    write(tmp_path / "main.go", GO_SOURCE)
+    catalog = go_catalog(("crypto", "other"))
+    result = Scanner([load_plugin("go")], {"go": catalog}).scan([tmp_path])
+    assert [finding.library for finding in result.findings] == ["crypto", "other"]
 
 
 def test_scan_locations_use_a_local_origin_under_the_root(
@@ -207,8 +227,7 @@ def test_scan_continues_after_unreadable_files(
         return scan_file(file)
 
     monkeypatch.setattr(plugin, "scan_file", failing_scan_file)
-    catalog = Catalog()
-    catalog.add(GO_CATALOG)
+    catalog = go_catalog()
     result = Scanner([plugin], {"go": catalog}).scan([tmp_path])
     assert [f.location.path for f in result.findings] == [good]
     assert result.unreadable == [bad]
@@ -303,8 +322,7 @@ def test_scan_uses_cache(
 ) -> None:
     source = write(tmp_path / "src" / "main.go", GO_SOURCE)
     plugin = load_plugin("go")
-    catalog = Catalog()
-    catalog.add(GO_CATALOG)
+    catalog = go_catalog()
     with Cache(tmp_path / "cache.db") as cache:
         scanner = Scanner([plugin], {"go": catalog})
         first = scanner.scan([tmp_path / "src"], cache)
@@ -346,8 +364,7 @@ def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
         return result
 
     monkeypatch.setattr(plugin, "scan_file", save_during_scan)
-    catalog = Catalog()
-    catalog.add(GO_CATALOG)
+    catalog = go_catalog()
     with Cache(tmp_path / "cache.db") as cache:
         Scanner([plugin], {"go": catalog}).scan([source], cache)
     with Cache(tmp_path / "cache.db") as cache:
@@ -360,8 +377,7 @@ def test_cached_sites_are_matched_against_the_current_catalog(
 ) -> None:
     source = write(tmp_path / "main.go", GO_SOURCE)
     plugin = load_plugin("go")
-    first = Catalog()
-    first.add(GO_CATALOG)
+    first = go_catalog()
     with Cache(tmp_path / "cache.db") as cache:
         Scanner([plugin], {"go": first}).scan([source], cache)
 
@@ -369,12 +385,10 @@ def test_cached_sites_are_matched_against_the_current_catalog(
             raise AssertionError(f"{file.path} was parsed despite a cache hit")
 
         monkeypatch.setattr(plugin, "scan_file", fail)
-        renamed = Catalog()
-        renamed.add({**GO_CATALOG, "library": "renamed"})
+        renamed = go_catalog(("renamed",))
         result = Scanner([plugin], {"go": renamed}).scan([source], cache)
         assert [finding.library for finding in result.findings] == ["renamed"]
-        ignoring = Catalog(re.compile("MD5"))
-        ignoring.add(GO_CATALOG)
+        ignoring = go_catalog(ignore=re.compile("MD5"))
         assert Scanner([plugin], {"go": ignoring}).scan([source], cache).findings == []
 
 

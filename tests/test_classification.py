@@ -273,22 +273,22 @@ RULES = {
 
 
 def test_resolution_order() -> None:
-    rules = Rules.from_data(RULES, "'f.json'")
+    rules = Rules.from_data(RULES)
     assert rules.resolve("NewCBCEncrypter") == Classification.from_data(S)
     assert rules.resolve("NewCBCDecrypter") == Classification.from_data(Q)
     assert rules.resolve("NewCTR") == Classification.from_data(P)
     assert rules.resolve("Other") == Classification.from_data(D)
-    without_default = Rules.from_data({"prefixes": {"New": P}}, "'f.json'")
+    without_default = Rules.from_data({"prefixes": {"New": P}})
     assert without_default.resolve("Other") is None
 
 
 def test_rule_of() -> None:
-    rules = Rules.from_data(RULES, "'f.json'")
+    rules = Rules.from_data(RULES)
     assert rules.rule_of("NewCBCEncrypter") == ("symbol", "NewCBCEncrypter")
     assert rules.rule_of("NewCBCDecrypter") == ("prefix", "NewCBC")
     assert rules.rule_of("NewCTR") == ("prefix", "New")
     assert rules.rule_of("Other") == ("default", "")
-    without_default = Rules.from_data({"prefixes": {"New": P}}, "'f.json'")
+    without_default = Rules.from_data({"prefixes": {"New": P}})
     assert without_default.rule_of("Other") is None
 
 

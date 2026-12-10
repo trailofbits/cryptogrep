@@ -14,6 +14,7 @@ from .exclude import Excludes
 from .languages import available_languages, load_plugin
 from .model import Finding, LocalOrigin, Origin, SourceFile, UsageSite
 from .plugin import LanguagePlugin
+from .registry import default_registry
 
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
 
@@ -227,7 +228,9 @@ class Scanner:
                             text=site.text,
                             library=hit.library,
                             module=hit.module,
-                            api_type=hit.api_type,
+                            symbol=hit.symbol,
+                            classification=hit.classification,
+                            columns=hit.columns,
                         )
                     )
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
@@ -272,22 +275,24 @@ def create_scanner(
     languages: Sequence[str] = (),
     catalog_dirs: Sequence[Path] = (),
     excludes: Sequence[str] = (),
-    ignore_api_types: str | None = None,
+    ignore_algorithms: str | None = None,
 ) -> Scanner:
     """
-    Creates a scanner for `languages` (default: all). Catalogs are loaded from
-    the built-in catalog directory and then from each of `catalog_dirs`, which
-    use the same `<dir>/<language>/*.toml` layout. If exactly one language is
-    requested, it scans explicitly named files of unknown type.
+    Creates a scanner for `languages` (default: all). Catalogs and
+    classification files are loaded from the built-in catalog directory and
+    from each of `catalog_dirs`, which use the same `<dir>/<language>/*.json`
+    layout. Findings whose algorithm column matches `ignore_algorithms` are
+    left out. If exactly one language is requested, it scans explicitly named
+    files of unknown type.
     """
     requested = list(dict.fromkeys(languages))
     names = requested or available_languages()
-    ignore = re.compile(ignore_api_types, re.IGNORECASE) if ignore_api_types else None
+    ignore = re.compile(ignore_algorithms, re.IGNORECASE) if ignore_algorithms else None
+    registry = default_registry()
     catalogs = {}
     for name in names:
-        catalog = Catalog(ignore)
-        for directory in [BUILTIN_CATALOGS, *catalog_dirs]:
-            catalog.add_dir(directory / name)
+        catalog = Catalog(registry, ignore)
+        catalog.add_dirs([BUILTIN_CATALOGS / name, *(d / name for d in catalog_dirs)])
         catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
     default_plugin = plugins[0] if len(requested) == 1 else None

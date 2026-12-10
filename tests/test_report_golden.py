@@ -1,35 +1,105 @@
 """
 Checks that the reports render byte for byte as cryptogrep 0.2's did. The
 0.2 report code is taken from git history and run on the same findings, with
-colors on. Only the location column of the api-type report differs: 0.2
-showed `path:line:column`, cryptogrep now shows `path#L12-L14`.
+colors on. These deliberate differences are substituted into 0.2's source,
+each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
+
+1. Findings are shown by algorithm, operation and bits instead of one API
+   type. 0.2's evidence type is the algorithm column, and for the libraries
+   report the three columns joined by tabs; evidence objects also carry
+   `operation` and `bits`.
+2. The libraries report has the columns Algorithm, Operation, Bits and
+   Calls, with minimum widths 30, 15, 7 and 5, Bits and Calls right-aligned,
+   and one row per (algorithm, operation, bits).
+3. The hotspots report's kind is "Hotspots by algorithm".
+4. The algorithm report (0.2's API type report) adds the columns Operation
+   and Bits (minimum widths 15 and 7, Bits right-aligned). Its glob is
+   `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
+   `/`, which algorithm cells never contain; both are given `*`.
+5. The location column of the algorithm report: 0.2 showed
+   `path:line:column`, cryptogrep shows `path#L12-L14`.
+6. Nothing is highlighted: 0.2's reporters get a deny list that matches
+   nothing, since policies decide what is flagged.
 """
 
 import importlib
 import subprocess
 import sys
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 
 import pytest
 
+from cryptogrep.classification import Classification, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
-from cryptogrep.report import api_type_report, hotspots_report, libraries_report
+from cryptogrep.registry import default_registry
+from cryptogrep.report import algorithm_report, hotspots_report, libraries_report
 from cryptogrep.scanner import create_scanner
 
 REPOSITORY = Path(__file__).parent.parent
 FIXTURES = Path(__file__).parent / "fixtures"
 COMMIT = "2ff9205"  # cryptogrep 0.2
 PACKAGE = "cryptogrep_0_2"
-LOCATION_0_2 = (
-    'location = f"{evd.source_path.relative_to(evd.root_path)}"  # type: ignore\n'
-    '            location += f":{evd.start_line}:{evd.start_column}"\n'
-)
-LOCATION_NOW = (
-    'location = f"{evd.source_path.relative_to(evd.root_path)}"\n'
-    '            location += f"#L{evd.start_line}-L{evd.end_line}"\n'
-)
+# (0.2's text, the replacement, how often 0.2's text occurs)
+SUBSTITUTIONS = [
+    # 2. The libraries report's columns.
+    (
+        "        super().__init__(allow_list, deny_list)\n"
+        "        self.column_widths = [50, 5]\n\n"
+        "    def get_table(self, evd_types",
+        "        super().__init__(allow_list, deny_list)\n"
+        "        self.column_widths = [30, 15, 7, 5]\n\n"
+        "    def get_table(self, evd_types",
+        1,
+    ),
+    (
+        '.with_titles(["API type", "Calls"], color=Color.YELLOW)\n'
+        "            .with_alignments([Alignment.LEFT, Alignment.RIGHT])",
+        '.with_titles(["Algorithm", "Operation", "Bits", "Calls"], '
+        "color=Color.YELLOW)\n"
+        "            .with_alignments([Alignment.LEFT, Alignment.LEFT, "
+        "Alignment.RIGHT, Alignment.RIGHT])",
+        1,
+    ),
+    ("[evd_type, count]", '[*evd_type.split("\\t"), count]', 2),
+    # 3. The hotspots report's kind.
+    ("(Hotspots by API type)", "(Hotspots by algorithm)", 2),
+    # 4. The algorithm report's columns.
+    (
+        "self.column_widths = [25, 15, 15]",
+        "self.column_widths = [25, 15, 15, 15, 7]",
+        1,
+    ),
+    (
+        '.with_titles(["Location", "Library", "API"], color=Color.YELLOW)',
+        '.with_titles(["Location", "Library", "API", "Operation", "Bits"], '
+        "color=Color.YELLOW)",
+        1,
+    ),
+    (
+        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])",
+        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT, "
+        "Alignment.LEFT, Alignment.RIGHT])",
+        1,
+    ),
+    (
+        "table.add_row([location, evd.library_name, evd.matching_str])",
+        "table.add_row([location, evd.library_name, evd.matching_str, "
+        "evd.operation, evd.bits])",
+        1,
+    ),
+    # 5. The location column.
+    (
+        'location = f"{evd.source_path.relative_to(evd.root_path)}"  # type: ignore\n'
+        '            location += f":{evd.start_line}:{evd.start_column}"\n',
+        'location = f"{evd.source_path.relative_to(evd.root_path)}"\n'
+        '            location += f"#L{evd.start_line}-L{evd.end_line}"\n',
+        1,
+    ),
+]
+# 6. A deny list that matches nothing; an empty one would match everything.
+NO_DENY_LIST = ["(?!)"]
 
 
 def git_show(path: str) -> str:
@@ -56,8 +126,10 @@ def reporter(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ModuleType]:
     for name in ["ascii_table", "color", "error", "keyword_list"]:
         (package / f"{name}.py").write_text(git_show(f"src/cryptogrep/{name}.py"))
     source = git_show("src/cryptogrep/reporter.py")
-    assert source.count(LOCATION_0_2) == 1
-    (package / "reporter.py").write_text(source.replace(LOCATION_0_2, LOCATION_NOW))
+    for old, new, count in SUBSTITUTIONS:
+        assert source.count(old) == count, old
+        source = source.replace(old, new)
+    (package / "reporter.py").write_text(source)
     sys.path.insert(0, str(directory))
     try:
         # 0.2 colors only when stdout is a terminal.
@@ -69,11 +141,27 @@ def reporter(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ModuleType]:
             del sys.modules[name]
 
 
-def evidence(findings: Sequence[Finding]) -> list[SimpleNamespace]:
+def evidence(
+    findings: Sequence[Finding], all_columns: bool = False
+) -> list[SimpleNamespace]:
+    """
+    0.2's evidence for `findings`. Its type is the algorithm column, or with
+    `all_columns` the three columns joined by tabs (1.).
+    """
     return [
         SimpleNamespace(
             library_name=finding.library,
-            evidence_type=finding.api_type,
+            evidence_type="\t".join(
+                (
+                    finding.columns.algorithm,
+                    finding.columns.operation,
+                    finding.columns.bits,
+                )
+            )
+            if all_columns
+            else finding.columns.algorithm,
+            operation=finding.columns.operation,
+            bits=finding.columns.bits,
             source_path=finding.location.path,
             root_path=finding.root,
             start_line=finding.location.start_line,
@@ -86,16 +174,19 @@ def evidence(findings: Sequence[Finding]) -> list[SimpleNamespace]:
 
 
 def finding(
-    path: str, line: int, api_type: str, library: str, text: str = "f"
+    path: str, line: int, data: Mapping[str, object], library: str, text: str = "f"
 ) -> Finding:
     file = SourceFile(Path("/src") / path, LocalOrigin())
+    classification = Classification.from_data(data)
     return Finding(
         location=Location(file, line, 5, line + 1, 9),
         root=Path("/src"),
         text=text,
         library=library,
         module="m",
-        api_type=api_type,
+        symbol="f",
+        classification=classification,
+        columns=columns(classification, default_registry()),
     )
 
 
@@ -104,22 +195,26 @@ def fixture_findings() -> list[Finding]:
 
 
 def synthetic_findings() -> list[Finding]:
-    """Ties, more than ten hotspots, denied types and wide cells."""
+    """
+    Ties, more than ten hotspots, wide cells, unknown bits and empty
+    operation cells.
+    """
     findings = [
-        finding(f"pkg/file{index:02}.go", line, "algorithm/hash/SHA1", "crypto")
+        finding(f"pkg/file{index:02}.go", line, SHA1, "crypto")
         for index in range(13)
         for line in range(1, 3 + index % 4)
     ]
     findings += [
-        finding("b.c", 7, "algorithm/symmetric/block-cipher/DES", "OpenSSL"),
-        finding("a.c", 3, "algorithm/hash/SHA2", "OpenSSL"),
-        finding("a.c", 3, "algorithm/symmetric/block-cipher/AES", "OpenSSL"),
-        finding("a-b/c.c", 1, "algorithm/hash/SHA2", "OpenSSL"),
-        finding("a/b.c", 1, "algorithm/hash/SHA2", "OpenSSL"),
+        finding("b.c", 7, {"algorithm": "DES", "operation": "encrypt"}, "OpenSSL"),
+        finding("a.c", 3, {"algorithm": "SHA-256"}, "OpenSSL"),
+        finding("a.c", 3, AES_256_GCM, "OpenSSL"),
+        finding("a-b/c.c", 1, {"algorithm": "SHA-256"}, "OpenSSL"),
+        finding("a/b.c", 1, {"algorithm": "SHA-256"}, "OpenSSL"),
+        finding("c.c", 2, {"algorithm": "AES"}, "OpenSSL"),
         finding(
             "a/very/long/path/to/some/deeply/nested/source/file/main.cpp",
             123,
-            "algorithm/asymmetric/signature/a-very-long-api-type-name/ECDSA",
+            {"algorithm": "ECDSA", "operation": ["sign", "verify"]},
             "A library with a long name",
             "Botan::PK_Signer::sign_message_with_a_long_name",
         ),
@@ -127,24 +222,36 @@ def synthetic_findings() -> list[Finding]:
     return findings
 
 
+SHA1 = {"algorithm": "SHA-1", "operation": "hash"}
+AES_256_GCM = {"algorithm": "AES-GCM", "key_bits": 256, "operation": "encrypt"}
+
+
 Report = Callable[[ModuleType, list[SimpleNamespace]], str]
 
 REPORTS: dict[str, tuple[Report, Callable[[list[Finding]], str]]] = {
     "libraries": (
-        lambda module, evd: module.LibraryReporter().get_report(evd),
+        lambda module, evd: module.LibraryReporter(deny_list=NO_DENY_LIST).get_report(
+            evd
+        ),
         libraries_report,
     ),
     "hotspots": (
-        lambda module, evd: module.HotspotReporter().get_report(evd),
+        lambda module, evd: module.HotspotReporter(deny_list=NO_DENY_LIST).get_report(
+            evd
+        ),
         hotspots_report,
     ),
-    "api-type": (
-        lambda module, evd: module.ApiGlobReporter("**/*").get_report(evd),
-        api_type_report,
+    "algorithm": (
+        lambda module, evd: module.ApiGlobReporter(
+            "*", deny_list=NO_DENY_LIST
+        ).get_report(evd),
+        algorithm_report,
     ),
-    "api-type hash/*": (
-        lambda module, evd: module.ApiGlobReporter("hash/*").get_report(evd),
-        lambda findings: api_type_report(findings, "hash/*"),
+    "algorithm SHA-*": (
+        lambda module, evd: module.ApiGlobReporter(
+            "SHA-*", deny_list=NO_DENY_LIST
+        ).get_report(evd),
+        lambda findings: algorithm_report(findings, "SHA-*"),
     ),
 }
 
@@ -156,4 +263,11 @@ def test_reports_render_as_in_0_2(
 ) -> None:
     old, new = REPORTS[name]
     selected = findings()
-    assert new(selected) == old(reporter, evidence(selected))
+    evd = evidence(selected, all_columns=name == "libraries")
+    assert new(selected) == old(reporter, evd)
+
+
+def test_synthetic_findings_cover_the_columns() -> None:
+    cells = {finding.columns for finding in synthetic_findings()}
+    assert {c.bits for c in cells} == {"", "56", "256", "unknown"}
+    assert "" in {c.operation for c in cells}

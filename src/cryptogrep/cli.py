@@ -14,10 +14,11 @@ from click_help_colors import HelpColorsGroup
 
 from . import log
 from . import report as reports
-from .build import Classifier, build_catalog
+from .build import build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
+from .registry import default_registry
 from .remote import (
     CloneError,
     GitNotFoundError,
@@ -64,11 +65,11 @@ def check_regex(
     return value
 
 
-IGNORE_API_TYPES = click.option(
-    "--ignore-api-types",
+IGNORE_ALGORITHMS = click.option(
+    "--ignore-algorithms",
     metavar="REGEX",
     callback=check_regex,
-    help="Ignore API types matching this pattern.",
+    help="Ignore findings whose algorithm matches this pattern.",
 )
 
 
@@ -110,7 +111,7 @@ class ScanOptions:
     paths: tuple[Path | Remote, ...]
     catalog_dirs: tuple[Path, ...]
     excludes: tuple[str, ...]
-    ignore_api_types: str | None
+    ignore_algorithms: str | None
     cache_path: Path
     no_cache: bool
 
@@ -122,7 +123,10 @@ class ScanOptions:
         """
         try:
             scanner = create_scanner(
-                self.languages, self.catalog_dirs, self.excludes, self.ignore_api_types
+                self.languages,
+                self.catalog_dirs,
+                self.excludes,
+                self.ignore_algorithms,
             )
             paths = self.paths or (Path("."),)
             local = [path for path in paths if isinstance(path, Path)]
@@ -177,10 +181,10 @@ SCAN_OPTIONS = [
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         metavar="PATH",
         multiple=True,
-        help="Extra catalog directory, laid out as <dir>/<language>/*.toml.",
+        help="Extra catalog directory, laid out as <dir>/<language>/*.json.",
     ),
     EXCLUDE,
-    IGNORE_API_TYPES,
+    IGNORE_ALGORITHMS,
     click.option(
         "--cache-path",
         "-c",
@@ -209,7 +213,7 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
         paths: tuple[Path | Remote, ...],
         catalog_dirs: tuple[Path, ...],
         excludes: tuple[str, ...],
-        ignore_api_types: str | None,
+        ignore_algorithms: str | None,
         cache_path: Path,
         no_cache: bool,
         # The command's own options. Every one of them is a `str` today; a
@@ -222,7 +226,7 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
             paths,
             catalog_dirs,
             excludes,
-            ignore_api_types,
+            ignore_algorithms,
             cache_path,
             no_cache,
         )
@@ -263,7 +267,9 @@ def scan(options: ScanOptions) -> None:
     and print findings as JSON. Symlinked directories are not followed.
     """
     result = options.scan()
-    click.echo(json.dumps([finding.to_dict() for finding in result.findings], indent=4))
+    registry = default_registry()
+    findings = [finding.to_dict(registry) for finding in result.findings]
+    click.echo(json.dumps(findings, indent=4))
     exit_if_unreadable(result.unreadable)
 
 
@@ -276,8 +282,9 @@ def report() -> None:
 @scan_options
 def libraries(options: ScanOptions) -> None:
     """
-    Report the API types used from each library. Scans PATHS (files,
-    directories or remote Git repositories, default '.').
+    Report the algorithms used from each library, with their operations and
+    bits. Scans PATHS (files, directories or remote Git repositories, default
+    '.').
     """
     result = options.scan()
     click.echo(reports.libraries_report(result.findings))
@@ -288,7 +295,7 @@ def libraries(options: ScanOptions) -> None:
 @scan_options
 def hotspots(options: ScanOptions) -> None:
     """
-    Report the files that use each API type the most. Scans PATHS (files,
+    Report the files that use each algorithm the most. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
     result = options.scan()
@@ -296,25 +303,22 @@ def hotspots(options: ScanOptions) -> None:
     exit_if_unreadable(result.unreadable)
 
 
-@report.command("api-type")
+@report.command("algorithm")
 @scan_options
 @click.option(
-    "--api-type",
-    "-t",
-    default="**/*",
+    "--algorithm",
+    "-a",
+    default="*",
     metavar="GLOB",
-    help=(
-        "Only report API types matching this pattern, which matches from the "
-        "right (default is '**/*')."
-    ),
+    help="Only report algorithms matching this pattern (default is '*').",
 )
-def api_type(options: ScanOptions, api_type: str) -> None:
+def algorithm(options: ScanOptions, algorithm: str) -> None:
     """
-    Report every use of the API types matching --api-type. Scans PATHS
+    Report every use of the algorithms matching --algorithm. Scans PATHS
     (files, directories or remote Git repositories, default '.').
     """
     result = options.scan()
-    click.echo(reports.api_type_report(result.findings, api_type))
+    click.echo(reports.algorithm_report(result.findings, algorithm))
     exit_if_unreadable(result.unreadable)
 
 
@@ -345,14 +349,12 @@ def api_type(options: ScanOptions, api_type: str) -> None:
     help="Prefix added to all module names.",
 )
 @EXCLUDE
-@IGNORE_API_TYPES
 def build(
     language: str,
     library_name: str,
     path: Path,
     library_prefix: str,
     excludes: tuple[str, ...],
-    ignore_api_types: str | None,
 ) -> None:
     """
     Build a catalog from a library's source code and print it. PATH is the
@@ -365,7 +367,6 @@ def build(
             library_name,
             library_prefix,
             excludes,
-            Classifier(ignore_api_types=ignore_api_types),
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

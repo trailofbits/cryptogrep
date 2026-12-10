@@ -11,16 +11,16 @@ import (
 )
 
 func Encrypt(key, plaintext []byte) []byte {
-	block, _ := aes.NewCipher(key)  // expect: algorithm/symmetric/block-cipher/AES
-	gcm, _ := cipher.NewGCM(block)  // expect: generic/Crypto
+	block, _ := aes.NewCipher(key)  // expect: AES | | unknown
+	gcm, _ := cipher.NewGCM(block)  // expect: aead | | unknown
 	nonce := make([]byte, gcm.NonceSize())
-	rand.Read(nonce)  // expect: library/crypto
+	rand.Read(nonce)  // expect: OS-RNG | generate-random |
 	return gcm.Seal(nil, nonce, plaintext, nil)
 }
 
 func Hashes(data []byte) {
-	sha.New()  // expect: algorithm/hash/SHA2
-	Sum(data)  // expect: algorithm/hash/MD5
-	mac := hmac.New(sha256.New, data)  // expect: algorithm/mac/HMAC, algorithm/hash/SHA2
+	sha.New()  // expect: SHA-512 | hash |
+	Sum(data)  // expect: MD5 | hash |
+	mac := hmac.New(sha256.New, data)  // expect: HMAC | authenticate |, SHA-256 | hash |
 	mac.Write(data)
 }

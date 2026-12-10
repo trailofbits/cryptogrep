@@ -105,7 +105,7 @@ class Plugin(LanguagePlugin):
         data, tree = self.parse(path)
         module = header_module(path, root)
         return [
-            Definition(module, name, name)
+            Definition(module, name)
             for capture in matches(self.query, tree.root_node)
             if "def.name" in capture
             for name in [node_text(data, capture["def.name"][0])]

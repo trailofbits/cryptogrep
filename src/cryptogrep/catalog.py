@@ -2,182 +2,247 @@ from __future__ import annotations
 
 import json
 import re
-import tomllib
 from collections import defaultdict
-from collections.abc import KeysView, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import NotRequired, TypedDict, TypeGuard
+from typing import Any, NotRequired, TypedDict
 
+from .classification import (
+    CatalogError,
+    Classification,
+    Columns,
+    Rules,
+    check_rules,
+    columns,
+)
 from .model import Symbol
+from .registry import Registry, default_registry
+from .validate import ValidationError, validate
 
-FORMAT_VERSION = 2
+__all__ = ["Catalog", "CatalogError", "Hit", "ModuleEntry", "dump_catalog"]
 
-
-class CatalogError(Exception):
-    pass
+FORMAT_VERSION = 3
+CLASSIFICATION_SUFFIX = ".classification.json"
 
 
 class ModuleEntry(TypedDict):
     """A module in a catalog: its symbols and, optionally, alternative paths."""
 
-    symbols: dict[str, list[str]]
+    symbols: list[str]
     paths: NotRequired[list[str]]
 
 
 @dataclass(frozen=True)
 class Hit:
+    """
+    A catalog symbol that a usage site names. `classification` is as a
+    finding reports it (`Classification.as_found`), or None if no
+    classification file covers the symbol.
+    """
+
     library: str
     module: str
-    api_type: str
+    symbol: str
+    classification: Classification | None
+    columns: Columns
+
+
+# The module of a library: (library, module).
+ModuleKey = tuple[str, str]
 
 
 class Catalog:
     """
-    An index of library symbols for one language, loaded from TOML files:
+    An index of library symbols for one language, loaded from JSON files. A
+    catalog (`<library>.json`, written by `cryptogrep build`) declares the
+    symbols of a library's modules:
 
-        library = "OpenSSL"
-        version = 2
+        {"library": "OpenSSL", "version": 3, "modules": {
+            "openssl/evp.h": {"paths": ["openssl/evp.h"], "symbols": ["EVP_rc4"]}}}
 
-        [modules."openssl/evp.h"]
-        paths = ["openssl/evp.h"]          # optional, defaults to the key
+    A classification file (`<library>.classification.json`, curated) says
+    what the symbols are and do, by module default, prefix or exact symbol:
 
-        [modules."openssl/evp.h".symbols]
-        EVP_EncryptInit = ["generic/Crypto"]
+        {"library": "OpenSSL", "version": 3, "modules": {
+            "openssl/evp.h": {"symbols": {"EVP_rc4": {"algorithm": "RC4"}}}}}
+
+    A classification file can only classify modules that the catalogs added
+    before it declare.
     """
 
-    def __init__(self, ignore_api_types: re.Pattern[str] | None = None) -> None:
-        self._index: dict[tuple[str, str], list[Hit]] = defaultdict(list)
-        self._ignore_api_types = ignore_api_types
-        self._libraries: dict[str, None] = {}
+    def __init__(
+        self,
+        registry: Registry | None = None,
+        ignore_algorithms: re.Pattern[str] | None = None,
+    ) -> None:
+        self._registry = registry or default_registry()
+        self._ignore_algorithms = ignore_algorithms
+        self._libraries: set[str] = set()
+        self._symbols: dict[ModuleKey, set[str]] = defaultdict(set)
+        self._index: dict[tuple[str, str], dict[ModuleKey, None]] = defaultdict(dict)
+        self._rules: dict[ModuleKey, Rules] = {}
+        # Which file classified each (module, rule), to reject a second one.
+        self._owners: dict[tuple[ModuleKey, str], str] = {}
+        self._hits: dict[tuple[ModuleKey, str], Hit] = {}
 
-    @property
-    def libraries(self) -> KeysView[str]:
-        """The libraries added so far, in the order they were first added."""
-        return self._libraries.keys()
+    def add_dirs(self, directories: Iterable[Path]) -> None:
+        """
+        Adds the catalogs (`*.json`) of every directory in order, then their
+        classification files (`*.classification.json`) in the same order, so
+        that a classification file covers symbols that catalogs in later
+        directories add. Missing directories are ignored.
+        """
+        existing = [directory for directory in directories if directory.is_dir()]
+        for directory in existing:
+            for path in sorted(directory.glob("*.json")):
+                if not path.name.endswith(CLASSIFICATION_SUFFIX):
+                    self.add_symbols_file(path)
+        for directory in existing:
+            for path in sorted(directory.glob(f"*{CLASSIFICATION_SUFFIX}")):
+                self.add_classification_file(path)
 
-    def add_dir(self, directory: Path) -> None:
-        """Adds every `*.toml` file in `directory`. Missing directories are ignored."""
-        if directory.is_dir():
-            for path in sorted(directory.glob("*.toml")):
-                self.add_file(path)
+    def add_symbols_file(self, path: Path) -> None:
+        self.add_symbols(_read(path), f"'{path}'")
 
-    def add_file(self, path: Path) -> None:
-        try:
-            data = tomllib.loads(path.read_bytes().decode("utf-8"))
-        except OSError as e:
-            raise CatalogError(f"'{path}': {e.strerror}") from e
-        except UnicodeDecodeError as e:
-            raise CatalogError(f"'{path}': not valid UTF-8: {e}") from e
-        except tomllib.TOMLDecodeError as e:
-            raise CatalogError(f"'{path}': invalid TOML: {e}") from e
-        self.add(data, source=f"'{path}'")
+    def add_classification_file(self, path: Path) -> None:
+        self.add_classification(_read(path), f"'{path}'")
 
-    def add(self, data: Mapping[str, object], source: str = "<catalog>") -> None:
+    def add_symbols(self, data: object, source: str) -> None:
         """
         Adds a parsed catalog. Raises `CatalogError` if it is invalid, with a
         message that starts with `source` (for a file, its quoted path).
         """
-        _check_keys(data, _TOP_LEVEL_KEYS, "", source)
-        if "library" not in data:
-            raise CatalogError(f"{source}: missing 'library'")
+        _validate("catalog", data, source)
+        assert isinstance(data, dict)
         library = data["library"]
-        if not isinstance(library, str) or not library:
-            raise CatalogError(f"{source}: 'library' must be a non-empty string")
-        if "version" not in data:
-            raise CatalogError(f"{source}: missing 'version'")
-        version = data["version"]
-        if type(version) is not int or version != FORMAT_VERSION:
-            raise CatalogError(f"{source}: 'version' must be {FORMAT_VERSION}")
-        if "modules" not in data:
-            raise CatalogError(f"{source}: missing 'modules'")
-        modules = data["modules"]
-        if not isinstance(modules, dict) or not modules:
-            raise CatalogError(f"{source}: 'modules' must be a non-empty table")
-        for module, entry in modules.items():
-            self._add_module(library, module, entry, source)
-        self._libraries[library] = None
+        for module, entry in data["modules"].items():
+            key = (library, module)
+            self._symbols[key].update(entry["symbols"])
+            for path in entry.get("paths", [module]):
+                for name in entry["symbols"]:
+                    self._index[(path, name)][key] = None
+        self._libraries.add(library)
+        self._hits.clear()
 
-    def _add_module(
-        self, library: str, module: str, entry: object, source: str
-    ) -> None:
-        key = f"modules.{module}"
-        if not isinstance(entry, dict):
-            raise CatalogError(f"{source}: {key} must be a table")
-        _check_keys(entry, _MODULE_KEYS, f"{key}.", source)
-        paths = entry.get("paths", [module])
-        if not _is_string_list(paths):
-            raise CatalogError(
-                f"{source}: {key}.paths must be a non-empty list of strings"
-            )
-        if "symbols" not in entry:
-            raise CatalogError(f"{source}: {key}.symbols is missing")
-        symbols = entry["symbols"]
-        if not isinstance(symbols, dict) or not symbols:
-            raise CatalogError(f"{source}: {key}.symbols must be a non-empty table")
-        for name, api_types in symbols.items():
-            if not _is_string_list(api_types):
+    def add_classification(self, data: object, source: str) -> None:
+        """
+        Adds a parsed classification file. Raises `CatalogError` if it is
+        invalid, with a message that starts with `source`.
+        """
+        _validate("classification", data, source)
+        assert isinstance(data, dict)
+        library = data["library"]
+        if library not in self._libraries:
+            raise CatalogError(f"{source}: no catalog for library '{library}'")
+        modules: dict[str, Any] = data["modules"]
+        for module, entry in modules.items():
+            key = (library, module)
+            if key not in self._symbols:
                 raise CatalogError(
-                    f"{source}: {key}.symbols.{name} must be a non-empty list of "
-                    "strings"
+                    f"{source}: modules.{module}: no catalog declares this module "
+                    f"for library '{library}'"
                 )
-            for api_type in api_types:
-                if self._ignore_api_types and self._ignore_api_types.search(api_type):
-                    continue
-                hit = Hit(library, module, api_type)
-                for path in paths:
-                    self._index[(path, name)].append(hit)
+            check_rules(
+                entry, frozenset(self._symbols[key]), self._registry, source, module
+            )
+            for rule in _rule_names(entry):
+                other = self._owners.get((key, rule))
+                if other is not None:
+                    raise CatalogError(
+                        f"{source}: modules.{module}.{rule}: also classified in {other}"
+                    )
+        for module, entry in modules.items():
+            key = (library, module)
+            for rule in _rule_names(entry):
+                self._owners[(key, rule)] = source
+            self._rules[key] = _merge(self._rules.get(key), Rules.from_data(entry))
+        self._hits.clear()
 
     def lookup(self, symbol: Symbol) -> list[Hit]:
-        """Returns the catalog entries for `symbol`, without duplicates."""
-        hits: dict[Hit, None] = {}
-        for module_path in symbol.modules:
-            for hit in self._index.get((module_path, symbol.name), ()):
-                hits[hit] = None
-        return list(hits)
+        """
+        Returns one hit per library module that declares `symbol` under one
+        of its module paths, leaving out those whose algorithm column matches
+        `ignore_algorithms`.
+        """
+        keys: dict[ModuleKey, None] = {}
+        for module_path in sorted(symbol.modules):
+            keys.update(self._index.get((module_path, symbol.name), {}))
+        hits = [self._hit(key, symbol.name) for key in keys]
+        ignore = self._ignore_algorithms
+        return [h for h in hits if not (ignore and ignore.search(h.columns.algorithm))]
+
+    def _hit(self, key: ModuleKey, name: str) -> Hit:
+        hit = self._hits.get((key, name))
+        if hit is None:
+            rules = self._rules.get(key)
+            classification = rules.resolve(name) if rules else None
+            if classification is not None:
+                classification = classification.as_found()
+            hit = Hit(
+                library=key[0],
+                module=key[1],
+                symbol=name,
+                classification=classification,
+                columns=columns(classification, self._registry),
+            )
+            self._hits[(key, name)] = hit
+        return hit
+
+
+def _read(path: Path) -> object:
+    try:
+        return json.loads(path.read_bytes().decode("utf-8"))
+    except OSError as e:
+        raise CatalogError(f"'{path}': {e.strerror}") from e
+    except UnicodeDecodeError as e:
+        raise CatalogError(f"'{path}': not valid UTF-8: {e}") from e
+    except json.JSONDecodeError as e:
+        raise CatalogError(
+            f"'{path}': invalid JSON: {e.msg} (line {e.lineno}, column {e.colno})"
+        ) from e
+
+
+def _validate(schema_name: str, data: object, source: str) -> None:
+    try:
+        validate(schema_name, data, source)
+    except ValidationError as e:
+        raise CatalogError(str(e)) from e
+
+
+def _rule_names(entry: Mapping[str, Any]) -> list[str]:
+    """The rules of a module entry as in messages: `default`, `prefixes.<p>`, …"""
+    names = ["default"] if "default" in entry else []
+    for kind in ("prefixes", "symbols"):
+        names += [f"{kind}.{name}" for name in entry.get(kind, {})]
+    return names
+
+
+def _merge(rules: Rules | None, more: Rules) -> Rules:
+    """Rules from two files, which classify different rules of a module."""
+    if rules is None:
+        return more
+    return Rules(
+        default=more.default if more.default is not None else rules.default,
+        prefixes=rules.prefixes | more.prefixes,
+        symbols=rules.symbols | more.symbols,
+    )
 
 
 def dump_catalog(library: str, modules: Mapping[str, ModuleEntry]) -> str:
     """
-    Serializes a catalog in the format read by `Catalog.add`. Output is
-    sorted so that regenerated files diff cleanly.
+    Serializes a catalog in the format read by `Catalog`, sorted so that
+    regenerated files diff cleanly.
     """
-    lines = [f"library = {_quote(library)}", f"version = {FORMAT_VERSION}"]
-    for module in sorted(modules):
-        entry = modules[module]
-        lines += ["", f"[modules.{_quote(module)}]"]
-        if "paths" in entry:
-            paths = ", ".join(_quote(p) for p in entry["paths"])
-            lines.append(f"paths = [{paths}]")
-        lines += ["", f"[modules.{_quote(module)}.symbols]"]
-        for name in sorted(entry["symbols"]):
-            api_types = ", ".join(
-                _quote(t) for t in sorted(set(entry["symbols"][name]))
-            )
-            lines.append(f"{_quote(name)} = [{api_types}]")
-    return "\n".join(lines) + "\n"
-
-
-def _quote(value: str) -> str:
-    # JSON string escapes are a subset of TOML basic string escapes.
-    return json.dumps(value, ensure_ascii=False)
-
-
-_TOP_LEVEL_KEYS = frozenset({"library", "version", "modules"})
-_MODULE_KEYS = frozenset({"paths", "symbols"})
-
-
-def _check_keys(
-    table: Mapping[str, object], allowed: frozenset[str], prefix: str, source: str
-) -> None:
-    for key in table:
-        if key not in allowed:
-            raise CatalogError(f"{source}: unknown key '{prefix}{key}'")
-
-
-def _is_string_list(value: object) -> TypeGuard[list[str]]:
-    return (
-        isinstance(value, list)
-        and len(value) > 0
-        and all(isinstance(item, str) for item in value)
-    )
+    data = {
+        "library": library,
+        "version": FORMAT_VERSION,
+        "modules": {
+            module: {
+                **({"paths": list(entry["paths"])} if "paths" in entry else {}),
+                "symbols": sorted(set(entry["symbols"])),
+            }
+            for module, entry in sorted(modules.items())
+        },
+    }
+    return json.dumps(data, indent=4, ensure_ascii=False) + "\n"

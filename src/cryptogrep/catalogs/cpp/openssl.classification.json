@@ -1,0 +1,55 @@
+{
+    "library": "OpenSSL",
+    "version": 3,
+    "modules": {
+        "openssl/evp.h": {
+            "symbols": {
+                "EVP_CIPHER_CTX_new": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_EncryptInit_ex": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt"
+                },
+                "EVP_aes_256_gcm": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                }
+            }
+        },
+        "openssl/rand.h": {
+            "symbols": {
+                "RAND_bytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the DRBG is configurable"
+                }
+            }
+        },
+        "openssl/sha.h": {
+            "symbols": {
+                "SHA256": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                }
+            }
+        }
+    }
+}

@@ -8,8 +8,8 @@ import (
 )
 
 func Tink() {
-	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: library/Tink, algorithm/symmetric/block-cipher/AES
-	primitive, _ := aead.New(handle)  // expect: library/Tink
-	registry.NewKey(nil)  // expect: library/Tink
-	awskms.NewClient("aws-kms://")  // expect: library/Tink
+	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: key | generate-key |, AES-256-GCM | | 256
+	primitive, _ := aead.New(handle)  // expect: aead | | unknown
+	registry.NewKey(nil)  // expect: key | generate-key |
+	awskms.NewClient("aws-kms://")  // expect: library | |
 }

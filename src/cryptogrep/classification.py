@@ -143,11 +143,11 @@ class Classification:
     def security_bits(self, registry: Registry) -> Derived:
         """
         The classical security strength: from the algorithm and its key
-        length, curve or group; for keys and domain parameters, from their curve or
-        group. Unknown when a parameter it needs is unknown or not given (a
-        catalog that does not state a key length means it is chosen at run
-        time). None when nothing here has a strength (hashes, MACs, keys
-        without a curve or group).
+        length, curve or group; for keys, domain parameters and other related
+        material, from their curve or group. Unknown when a parameter it needs
+        is unknown or not given (a catalog that does not state a key length
+        means it is chosen at run time). None when nothing here has a strength
+        (hashes, MACs, keys without a curve or group).
         """
         if isinstance(self.algorithm, Unknown):
             if isinstance(self.primitive, str) and not _keyed(registry, self.primitive):
@@ -214,19 +214,18 @@ class Classification:
 @dataclass(frozen=True)
 class Rules:
     """
-    The classification rules of one module of a library, from one
-    classification file. A symbol's classification is its exact entry, else
-    the entry of the longest prefix it starts with, else the default. The
-    most specific entry replaces the others; entries are not merged.
+    The classification rules of one module of a library. A symbol's
+    classification is its exact entry, else the entry of the longest prefix
+    it starts with, else the default. The most specific entry replaces the
+    others; entries are not merged.
     """
 
     default: Classification | None
     prefixes: dict[str, Classification]
     symbols: dict[str, Classification]
-    source: str
 
     @staticmethod
-    def from_data(entry: Mapping[str, Any], source: str) -> Rules:
+    def from_data(entry: Mapping[str, Any]) -> Rules:
         """Builds the rules from a schema-valid module entry."""
         default = entry.get("default")
         return Rules(
@@ -239,7 +238,6 @@ class Rules:
                 symbol: Classification.from_data(data)
                 for symbol, data in entry.get("symbols", {}).items()
             },
-            source=source,
         )
 
     def resolve(self, symbol: str) -> Classification | None:

@@ -1,7 +1,17 @@
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from cryptogrep.model import LocalOrigin, Location, SourceFile, Symbol, UsageSite
+from cryptogrep.classification import Classification, columns
+from cryptogrep.model import (
+    Finding,
+    LocalOrigin,
+    Location,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
+from cryptogrep.registry import default_registry
 
 
 @dataclass(frozen=True)
@@ -29,3 +39,62 @@ def test_serialized_usage_site_does_not_depend_on_the_file() -> None:
     data = site(file).to_dict()
     assert data == site(moved).to_dict()
     assert UsageSite.from_dict(data, moved) == site(moved)
+
+
+NEW_GCM = """\
+{
+    "uri": "file:///src/main.go#L15-L15",
+    "text": "cipher.NewGCM(block)",
+    "library": "crypto",
+    "module": "crypto/cipher",
+    "symbol": "NewGCM",
+    "classification": {
+        "asset_type": "algorithm",
+        "primitive": "aead",
+        "algorithm": {
+            "unknown": "not-captured-yet",
+            "argument": 1
+        },
+        "family": {
+            "unknown": "not-captured-yet",
+            "argument": 1
+        },
+        "mode": "gcm",
+        "security_bits": {
+            "unknown": "not-captured-yet",
+            "argument": 1
+        },
+        "basis": {
+            "unknown": "not-captured-yet",
+            "argument": 1
+        },
+        "quantum_safe": {
+            "unknown": "not-captured-yet",
+            "argument": 1
+        }
+    }
+}"""
+
+
+def test_finding_serialization() -> None:
+    registry = default_registry()
+    classification = Classification.from_data(
+        {
+            "primitive": "aead",
+            "mode": "gcm",
+            "algorithm": {"unknown": "selected-by-argument", "argument": 1},
+        }
+    ).as_found()
+    finding = Finding(
+        location=Location(
+            SourceFile(Path("/src/main.go"), LocalOrigin()), 15, 11, 15, 31
+        ),
+        root=Path("/src"),
+        text="cipher.NewGCM(block)",
+        library="crypto",
+        module="crypto/cipher",
+        symbol="NewGCM",
+        classification=classification,
+        columns=columns(classification, registry),
+    )
+    assert json.dumps(finding.to_dict(registry), indent=4) == NEW_GCM

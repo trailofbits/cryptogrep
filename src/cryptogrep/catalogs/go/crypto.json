@@ -1,0 +1,242 @@
+{
+    "library": "crypto",
+    "version": 3,
+    "modules": {
+        "crypto": {
+            "symbols": [
+                "RegisterHash"
+            ]
+        },
+        "crypto/aes": {
+            "symbols": [
+                "NewCipher"
+            ]
+        },
+        "crypto/cipher": {
+            "symbols": [
+                "NewCBCDecrypter",
+                "NewCBCEncrypter",
+                "NewCFBDecrypter",
+                "NewCFBEncrypter",
+                "NewCTR",
+                "NewGCM",
+                "NewGCMWithNonceSize",
+                "NewGCMWithTagSize",
+                "NewOFB"
+            ]
+        },
+        "crypto/des": {
+            "symbols": [
+                "NewCipher",
+                "NewTripleDESCipher"
+            ]
+        },
+        "crypto/dsa": {
+            "symbols": [
+                "GenerateKey",
+                "GenerateParameters",
+                "Sign",
+                "Verify"
+            ]
+        },
+        "crypto/ecdsa": {
+            "symbols": [
+                "GenerateKey",
+                "Sign",
+                "SignASN1",
+                "Verify",
+                "VerifyASN1"
+            ]
+        },
+        "crypto/ed25519": {
+            "symbols": [
+                "GenerateKey",
+                "NewKeyFromSeed",
+                "Sign",
+                "Verify"
+            ]
+        },
+        "crypto/edwards25519": {
+            "symbols": [
+                "FeAdd",
+                "FeCMove",
+                "FeCombine",
+                "FeCopy",
+                "FeFromBytes",
+                "FeInvert",
+                "FeIsNegative",
+                "FeIsNonZero",
+                "FeMul",
+                "FeNeg",
+                "FeOne",
+                "FeSquare",
+                "FeSquare2",
+                "FeSub",
+                "FeToBytes",
+                "FeZero",
+                "GeDoubleScalarMultVartime",
+                "GeScalarMultBase",
+                "PreComputedGroupElementCMove",
+                "ScMinimal",
+                "ScMulAdd",
+                "ScReduce"
+            ]
+        },
+        "crypto/elliptic": {
+            "symbols": [
+                "GenerateKey",
+                "Marshal",
+                "MarshalCompressed",
+                "P224",
+                "P256",
+                "P384",
+                "P521",
+                "Unmarshal",
+                "UnmarshalCompressed"
+            ]
+        },
+        "crypto/hmac": {
+            "symbols": [
+                "Equal",
+                "New"
+            ]
+        },
+        "crypto/macOS": {
+            "symbols": [
+                "CFArrayGetCount",
+                "CFArrayGetValueAtIndex",
+                "CFDataGetBytePtr",
+                "CFDataGetLength",
+                "CFDataToSlice",
+                "CFDictionaryGetValueIfPresent",
+                "CFEqual",
+                "CFNumberGetValue",
+                "CFRelease",
+                "SecItemExport",
+                "SecPolicyCopyProperties",
+                "SecTrustSettingsCopyCertificates",
+                "SecTrustSettingsCopyTrustSettings",
+                "StringToCFString"
+            ]
+        },
+        "crypto/md5": {
+            "symbols": [
+                "New",
+                "Sum"
+            ]
+        },
+        "crypto/rand": {
+            "symbols": [
+                "Int",
+                "Prime",
+                "Read"
+            ]
+        },
+        "crypto/randutil": {
+            "symbols": [
+                "MaybeReadByte"
+            ]
+        },
+        "crypto/rc4": {
+            "symbols": [
+                "NewCipher"
+            ]
+        },
+        "crypto/rsa": {
+            "symbols": [
+                "DecryptOAEP",
+                "DecryptPKCS1v15",
+                "DecryptPKCS1v15SessionKey",
+                "EncryptOAEP",
+                "EncryptPKCS1v15",
+                "GenerateKey",
+                "GenerateMultiPrimeKey",
+                "SignPKCS1v15",
+                "SignPSS",
+                "VerifyPKCS1v15",
+                "VerifyPSS"
+            ]
+        },
+        "crypto/sha1": {
+            "symbols": [
+                "New",
+                "Sum"
+            ]
+        },
+        "crypto/sha256": {
+            "symbols": [
+                "New",
+                "New224",
+                "Sum224",
+                "Sum256"
+            ]
+        },
+        "crypto/sha512": {
+            "symbols": [
+                "New",
+                "New384",
+                "New512_224",
+                "New512_256",
+                "Sum384",
+                "Sum512",
+                "Sum512_224",
+                "Sum512_256"
+            ]
+        },
+        "crypto/subtle": {
+            "symbols": [
+                "AnyOverlap",
+                "ConstantTimeByteEq",
+                "ConstantTimeCompare",
+                "ConstantTimeCopy",
+                "ConstantTimeEq",
+                "ConstantTimeLessOrEq",
+                "ConstantTimeSelect",
+                "InexactOverlap"
+            ]
+        },
+        "crypto/tls": {
+            "symbols": [
+                "CipherSuiteName",
+                "CipherSuites",
+                "Client",
+                "Dial",
+                "DialWithDialer",
+                "InsecureCipherSuites",
+                "Listen",
+                "LoadX509KeyPair",
+                "NewLRUClientSessionCache",
+                "NewListener",
+                "Server",
+                "X509KeyPair"
+            ]
+        },
+        "crypto/x509": {
+            "symbols": [
+                "CreateCertificate",
+                "CreateCertificateRequest",
+                "CreateRevocationList",
+                "DecryptPEMBlock",
+                "EncryptPEMBlock",
+                "IsEncryptedPEMBlock",
+                "MarshalECPrivateKey",
+                "MarshalPKCS1PrivateKey",
+                "MarshalPKCS1PublicKey",
+                "MarshalPKCS8PrivateKey",
+                "MarshalPKIXPublicKey",
+                "NewCertPool",
+                "ParseCRL",
+                "ParseCertificate",
+                "ParseCertificateRequest",
+                "ParseCertificates",
+                "ParseDERCRL",
+                "ParseECPrivateKey",
+                "ParsePKCS1PrivateKey",
+                "ParsePKCS1PublicKey",
+                "ParsePKCS8PrivateKey",
+                "ParsePKIXPublicKey",
+                "SystemCertPool"
+            ]
+        }
+    }
+}

@@ -3,7 +3,6 @@ import os
 import sqlite3
 import subprocess
 import tempfile
-import tomllib
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -38,7 +37,7 @@ def uri_path(uri: str) -> str:
         ["report"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "api-type"],
+        ["report", "algorithm"],
         ["build"],
     ],
 )
@@ -91,9 +90,14 @@ def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
     findings = json.loads(result.stdout)
-    assert ("sha.New", "algorithm/hash/SHA2") in {
-        (finding["text"], finding["api_type"]) for finding in findings
+    [new_gcm] = [f for f in findings if f["text"] == "cipher.NewGCM"]
+    assert new_gcm["symbol"] == "NewGCM"
+    assert new_gcm["classification"]["algorithm"] == {
+        "unknown": "not-captured-yet",
+        "argument": 1,
     }
+    [sha] = [f for f in findings if f["text"] == "sha.New"]
+    assert sha["classification"]["algorithm"] == "SHA-512"
 
 
 def test_scan_json_has_only_uri_locations() -> None:
@@ -102,22 +106,43 @@ def test_scan_json_has_only_uri_locations() -> None:
     findings = json.loads(result.stdout)
     assert findings
     for finding in findings:
-        assert set(finding) == {"uri", "text", "library", "module", "api_type"}
+        assert list(finding) == [
+            "uri",
+            "text",
+            "library",
+            "module",
+            "symbol",
+            "classification",
+        ]
     assert any(
         f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14-L14"
         for f in findings
     )
 
 
-def test_scan_ignore_api_types() -> None:
-    result = CliRunner().invoke(
-        main, ["scan", str(FIXTURE), "--ignore-api-types", "library|generic"]
-    )
+def test_scan_ignore_algorithms() -> None:
+    arguments = ["scan", str(FIXTURE), "--ignore-algorithms", "^sha|aead"]
+    result = CliRunner().invoke(main, arguments)
     assert result.exit_code == 0, result.output
-    api_types = {finding["api_type"] for finding in json.loads(result.stdout)}
-    assert api_types and not any(
-        t.startswith(("library", "generic")) for t in api_types
-    )
+    texts = {finding["text"] for finding in json.loads(result.stdout)}
+    assert "aes.NewCipher" in texts
+    assert not texts & {"sha.New", "sha256.New", "cipher.NewGCM"}
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["scan", "--ignore-api-types", "x", str(FIXTURE)],
+        ["report", "api-type", str(FIXTURE)],
+        ["report", "algorithm", "-t", "x", str(FIXTURE)],
+        ["build", "-l", "go", "-n", "x", "--ignore-api-types", "x", str(FIXTURE)],
+        ["build", "-l", "go", "-n", "x", "--ignore-algorithms", "x", str(FIXTURE)],
+    ],
+)
+def test_removed_commands_and_options_are_usage_errors(arguments: list[str]) -> None:
+    result = CliRunner().invoke(main, arguments)
+    assert result.exit_code == 2
+    assert "No such " in result.output
 
 
 def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
@@ -127,15 +152,25 @@ def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
     )
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)
-    (catalogs / "kms.toml").write_text(
-        'library = "kms"\nversion = 2\n'
-        '[modules."example.com/kms".symbols]\nWrap = ["library/kms"]\n'
-    )
+    modules = {"example.com/kms": {"symbols": ["Wrap"]}}
+    catalog = {"library": "kms", "version": 3, "modules": modules}
+    (catalogs / "kms.json").write_text(json.dumps(catalog))
+    modules = {"example.com/kms": {"default": {}}}
+    classification = {"library": "kms", "version": 3, "modules": modules}
+    (catalogs / "kms.classification.json").write_text(json.dumps(classification))
     result = CliRunner().invoke(
         main, ["scan", str(source), "--catalog", str(tmp_path / "catalogs")]
     )
     assert result.exit_code == 0, result.output
-    assert [f["library"] for f in json.loads(result.stdout)] == ["kms"]
+    [finding] = json.loads(result.stdout)
+    assert (finding["library"], finding["classification"]) == ("kms", {})
+
+
+def test_catalog_help() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
+    assert "Extra catalog directory, laid out as <dir>/<language>/*.json." in (
+        result.output
+    )
 
 
 def test_scan_defaults_to_current_directory_and_excludes(
@@ -175,7 +210,7 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "api-type"],
+        ["report", "algorithm"],
     ],
 )
 def test_errors_before_scanning_create_no_cache(
@@ -187,7 +222,7 @@ def test_errors_before_scanning_create_no_cache(
     assert result.exit_code == 2
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)
-    (catalogs / "bad.toml").write_text('library = "bad"\nversion = 2\n')
+    (catalogs / "bad.json").write_text('{"library": "bad", "version": 3}')
     catalog = ["--catalog", str(tmp_path / "catalogs")]
     result = CliRunner().invoke(main, [*command, *catalog, str(FIXTURE)])
     assert result.exit_code == 1
@@ -200,7 +235,7 @@ def test_errors_before_scanning_create_no_cache(
         ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "api-type"],
+        ["report", "algorithm"],
         ["build", "-l", "go", "-n", "example"],
     ],
 )
@@ -225,18 +260,17 @@ def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
         ["scan", str(FIXTURE)],
         ["report", "libraries", str(FIXTURE)],
         ["report", "hotspots", str(FIXTURE)],
-        ["report", "api-type", str(FIXTURE)],
-        ["build", "-l", "go", "-n", "Lib", str(FIXTURE)],
+        ["report", "algorithm", str(FIXTURE)],
     ],
 )
-def test_an_invalid_ignore_api_types_pattern_is_a_usage_error(
+def test_an_invalid_ignore_algorithms_pattern_is_a_usage_error(
     command: list[str],
 ) -> None:
-    result = CliRunner().invoke(main, [*command, "--ignore-api-types", "("])
+    result = CliRunner().invoke(main, [*command, "--ignore-algorithms", "("])
     assert result.exit_code == 2
     assert result.exception is None or isinstance(result.exception, SystemExit)
     assert (
-        "Invalid value for '--ignore-api-types': '(' is not a valid regular "
+        "Invalid value for '--ignore-algorithms': '(' is not a valid regular "
         "expression: missing ), unterminated subpattern at position 0"
     ) in result.output
 
@@ -244,13 +278,25 @@ def test_an_invalid_ignore_api_types_pattern_is_a_usage_error(
 def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)
-    (catalogs / "bad.toml").write_text('library = "bad"\nversion = 2\n')
+    (catalogs / "bad.json").write_text('{"library": "bad", "version": 3}')
     result = CliRunner().invoke(
         main, ["scan", str(FIXTURE), "--catalog", str(tmp_path / "catalogs")]
     )
     assert result.exit_code == 1
     assert result.exception is None or isinstance(result.exception, SystemExit)
-    assert f"Error: '{catalogs / 'bad.toml'}': missing 'modules'" in result.output
+    assert f"Error: '{catalogs / 'bad.json'}': missing 'modules'" in result.output
+
+
+def test_scan_reports_classification_errors(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    bad = catalogs / "x.classification.json"
+    bad.write_text('{"library": "x", "version": 3, "modules": {"m": {"default": {}}}}')
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--catalog", str(tmp_path / "catalogs")]
+    )
+    assert result.exit_code == 1
+    assert f"Error: '{bad}': no catalog for library 'x'" in result.output
 
 
 def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> None:
@@ -351,8 +397,9 @@ def test_scan_continues_without_a_cache_that_is_busy(
     "command, expected",
     [
         (["libraries"], "OpenSSL (API use by library)"),
-        (["hotspots"], "algorithm/hash/MD5 (Hotspots by API type) 💥"),
-        (["api-type", "-t", "hash/SHA2"], "cpp/project/src/main.c#L5-L5"),
+        (["libraries"], "| Algorithm "),
+        (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
+        (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5-L5"),
     ],
 )
 def test_reports(command: list[str], expected: str) -> None:
@@ -360,6 +407,7 @@ def test_reports(command: list[str], expected: str) -> None:
     assert result.exit_code == 0, result.output
     assert expected in result.stdout
     assert "\x1b[" not in result.stdout
+    assert "💥" not in result.stdout
 
 
 def test_reports_are_colored_on_a_terminal() -> None:
@@ -370,13 +418,57 @@ def test_reports_are_colored_on_a_terminal() -> None:
     assert "\x1b[34m\n  OpenSSL\x1b[0m (API use by library)" in result.stdout
 
 
-def test_api_type_report_filters_api_types() -> None:
+def test_algorithm_report_filters_algorithms() -> None:
     result = CliRunner().invoke(
-        main, ["report", "api-type", "--api-type", "hash/MD5", str(FIXTURES)]
+        main, ["report", "algorithm", "--algorithm", "MD*", str(FIXTURES)]
     )
     assert result.exit_code == 0, result.output
-    assert "algorithm/hash/MD5 (Matches by location)" in result.stdout
-    assert "SHA2" not in result.stdout
+    assert "MD5 (Matches by location)" in result.stdout
+    assert "SHA" not in result.stdout
+
+
+def test_algorithm_report_selects_every_algorithm_by_default() -> None:
+    result = CliRunner().invoke(main, ["report", "algorithm", str(FIXTURES)])
+    assert result.exit_code == 0, result.output
+    assert "library (Matches by location)" in result.stdout
+    assert "MD5 (Matches by location)" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("command", "text"),
+    [
+        (
+            ["report", "libraries"],
+            "Report the algorithms used from each library, with their operations "
+            "and bits. Scans PATHS (files, directories or remote Git repositories, "
+            "default '.').",
+        ),
+        (
+            ["report", "hotspots"],
+            "Report the files that use each algorithm the most. Scans PATHS "
+            "(files, directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "algorithm"],
+            "Report every use of the algorithms matching --algorithm. Scans PATHS "
+            "(files, directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "algorithm"],
+            "-a, --algorithm GLOB Only report algorithms matching this pattern "
+            "(default is '*').",
+        ),
+        (
+            ["scan"],
+            "--ignore-algorithms REGEX Ignore findings whose algorithm matches this "
+            "pattern.",
+        ),
+    ],
+)
+def test_report_help(command: list[str], text: str) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"])
+    assert result.exit_code == 0, result.output
+    assert text in " ".join(result.output.split())
 
 
 def test_report_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
@@ -407,11 +499,12 @@ def test_build(tmp_path: Path) -> None:
         ["build", "-l", "cpp", "-n", "lib", str(tmp_path / "lib"), "--exclude", "test"],
     )
     assert result.exit_code == 0, result.output
-    catalog = tomllib.loads(result.stdout)
-    assert catalog["library"] == "lib"
-    assert catalog["modules"] == {
-        "lib/hash.h": {"symbols": {"lib_sha256": ["algorithm/hash/SHA2"]}}
+    assert json.loads(result.stdout) == {
+        "library": "lib",
+        "version": 3,
+        "modules": {"lib/hash.h": {"symbols": ["lib_sha256"]}},
     }
+    assert result.stdout.startswith('{\n    "library": "lib",\n')
 
 
 def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
@@ -421,8 +514,8 @@ def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
         ["build", "-l", "go", "-n", "x", "--library-prefix", "example.com/x/"],
     )
     assert result.exit_code == 0, result.output
-    assert tomllib.loads(result.stdout)["modules"] == {
-        "example.com/x": {"symbols": {"Seal": ["library/x"]}}
+    assert json.loads(result.stdout)["modules"] == {
+        "example.com/x": {"symbols": ["Seal"]}
     }
 
 
@@ -440,7 +533,7 @@ def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     finally:
         locked.chmod(0o755)
     assert result.exit_code == 1
-    assert "a.h" in tomllib.loads(result.stdout)["modules"]
+    assert "a.h" in json.loads(result.stdout)["modules"]
     assert "could not read 1 path" in result.stderr
 
 
@@ -596,14 +689,14 @@ def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
 
 def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     result = CliRunner().invoke(
-        main, ["report", "api-type", "-t", "hash/MD5", "https://github.com/o/r"]
+        main, ["report", "algorithm", "-a", "MD5", "https://github.com/o/r"]
     )
     assert result.exit_code == 0, result.output
     assert "pkg/main.go#L3-L3" in result.stdout
     assert "/pkg/main.go" not in result.stdout
 
 
-@pytest.mark.parametrize("command", [["libraries"], ["hotspots"], ["api-type"]])
+@pytest.mark.parametrize("command", [["libraries"], ["hotspots"], ["algorithm"]])
 def test_every_report_scans_remote_repositories(
     github: Path, command: list[str]
 ) -> None:
@@ -683,7 +776,12 @@ def test_checkouts_are_removed_when_interrupted(
 
 @pytest.mark.parametrize(
     "command",
-    [["scan"], ["report", "libraries"], ["report", "hotspots"], ["report", "api-type"]],
+    [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "algorithm"],
+    ],
 )
 def test_help_mentions_remote_repositories(command: list[str]) -> None:
     result = CliRunner().invoke(main, [*command, "--help"])

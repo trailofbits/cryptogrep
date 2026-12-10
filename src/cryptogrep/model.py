@@ -3,9 +3,13 @@ from __future__ import annotations
 import codecs
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 import tree_sitter
+
+if TYPE_CHECKING:
+    from .classification import Classification, Columns
+    from .registry import Registry
 
 
 class Origin(Protocol):
@@ -160,8 +164,6 @@ class Definition:
 
     module: str
     name: str
-    # The text matched against the generic keyword lists, e.g. "sha512.New".
-    search_text: str
 
 
 @dataclass(frozen=True)
@@ -183,8 +185,10 @@ class FileScan:
 @dataclass(frozen=True)
 class Finding:
     """
-    A usage site that matched a catalog entry. `root` is the scanned
-    directory that contains the file.
+    A usage site that matched a catalog symbol. `root` is the scanned
+    directory that contains the file. `classification` is None if no
+    classification file covers the symbol; `columns` is how text reports
+    show it.
     """
 
     location: Location
@@ -192,7 +196,9 @@ class Finding:
     text: str
     library: str
     module: str
-    api_type: str
+    symbol: str
+    classification: Classification | None
+    columns: Columns
 
     @property
     def relative_path(self) -> Path:
@@ -206,14 +212,22 @@ class Finding:
             location.start_column,
             self.library,
             self.module,
-            self.api_type,
+            self.symbol,
         )
 
-    def to_dict(self) -> dict[str, str]:
-        return {
+    def to_dict(self, registry: Registry) -> dict[str, Any]:
+        """
+        Returns the finding as JSON-compatible data. `classification` is left
+        out if the finding is unclassified, and `{}` if it is not a
+        cryptographic asset.
+        """
+        data: dict[str, Any] = {
             "uri": str(self.location),
             "text": self.text,
             "library": self.library,
             "module": self.module,
-            "api_type": self.api_type,
+            "symbol": self.symbol,
         }
+        if self.classification is not None:
+            data["classification"] = self.classification.to_dict(registry)
+        return data

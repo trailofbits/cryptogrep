@@ -37,6 +37,7 @@ packages = ["src/cryptogrep"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: timing tests, deselect with '-m \"not slow\"'"]
 filterwarnings = [
     "error",
     "ignore:'MultiCommand' is deprecated:DeprecationWarning:click_help_colors",

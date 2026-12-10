@@ -2,9 +2,11 @@
 Runs every file under tests/fixtures/<language>/ through the scanner with the
 built-in catalogs and checks the findings against annotations in the file.
 
-A line annotated `// expect: <api type>, <api type>` (or with `#` comments)
-must produce exactly those API types, each once per listing; every other
-line must produce none.
+A line annotated `// expect: <finding>, <finding>` (or with `#` comments)
+must produce exactly those findings, each once per listing; every other line
+must produce none. A finding is written as its three report cells,
+`<algorithm> | <operation> | <bits>`, where empty cells stay empty (for
+example `SHA-256 | hash |`).
 """
 
 import re
@@ -13,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.classification import Columns
 from cryptogrep.languages import available_languages
 from cryptogrep.scanner import create_scanner
 
@@ -29,19 +32,25 @@ def fixture_files() -> list[tuple[str, Path]]:
     ]
 
 
-def expected_findings(text: str) -> dict[int, Counter[str]]:
-    expected: dict[int, Counter[str]] = {}
+def parse_columns(item: str) -> Columns:
+    algorithm, operation, bits = (cell.strip() for cell in item.split("|"))
+    return Columns(algorithm, operation, bits)
+
+
+def expected_findings(text: str) -> dict[int, Counter[Columns]]:
+    expected: dict[int, Counter[Columns]] = {}
     for number, line in enumerate(text.splitlines(), 1):
         if match := EXPECT.search(line):
             expected[number] = Counter(
-                item.strip() for item in match.group(1).split(",")
+                parse_columns(item) for item in match.group(1).split(",")
             )
     return expected
 
 
 def test_expectations_are_multisets() -> None:
-    assert expected_findings("x\nf()  // expect: a/b, a/b, c\n") == {
-        2: Counter({"a/b": 2, "c": 1})
+    text = "x\nf()  // expect: AES | | 128, AES | | 128, SHA-256 | hash |\n"
+    assert expected_findings(text) == {
+        2: Counter({Columns("AES", "", "128"): 2, Columns("SHA-256", "hash", ""): 1})
     }
 
 
@@ -57,7 +66,7 @@ def test_every_language_has_fixtures(language: str) -> None:
 )
 def test_fixture(language: str, path: Path) -> None:
     scanner = create_scanner([language])
-    actual: defaultdict[int, Counter[str]] = defaultdict(Counter)
+    actual: defaultdict[int, Counter[Columns]] = defaultdict(Counter)
     for finding in scanner.scan([path]).findings:
-        actual[finding.location.start_line][finding.api_type] += 1
+        actual[finding.location.start_line][finding.columns] += 1
     assert dict(actual) == expected_findings(path.read_text(encoding="utf-8"))

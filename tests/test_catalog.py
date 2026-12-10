@@ -1,177 +1,279 @@
+import json
 import os
 import re
-import tomllib
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from cryptogrep.catalog import Catalog, CatalogError, Hit, ModuleEntry, dump_catalog
+from cryptogrep.classification import Classification, Columns
 from cryptogrep.model import Symbol
+from cryptogrep.validate import validate
 
 MODULES: dict[str, ModuleEntry] = {
-    "crypto/sha512": {
-        "symbols": {
-            "New": ["algorithm/hash/SHA2"],
-            "Sum512": ["algorithm/hash/SHA2", "generic/Crypto"],
-        }
-    },
+    "crypto/sha512": {"symbols": ["New", "Sum512"]},
+    "crypto/hmac": {"symbols": ["New"]},
     "example.com/v2/aead": {
         "paths": ["example.com/v2/aead", "example.com/aead"],
-        "symbols": {"New": ["library/Example"]},
+        "symbols": ["New"],
     },
 }
-CATALOG = {"library": "crypto", "version": 2, "modules": MODULES}
+CATALOG = {"library": "crypto", "version": 3, "modules": MODULES}
+SHA512 = {"algorithm": "SHA-512", "operation": "hash"}
+CLASSIFICATION = {
+    "library": "crypto",
+    "version": 3,
+    "modules": {
+        "crypto/sha512": {"prefixes": {"S": SHA512}, "symbols": {"New": SHA512}},
+        "crypto/hmac": {
+            "default": {
+                "algorithm": "HMAC",
+                "hash": {"unknown": "selected-by-argument", "argument": 1},
+            }
+        },
+        "example.com/v2/aead": {"default": {}},
+    },
+}
 
 
 def symbol(name: str, *modules: str) -> Symbol:
     return Symbol(name, frozenset(modules))
 
 
+def catalog(ignore_algorithms: re.Pattern[str] | None = None) -> Catalog:
+    result = Catalog(ignore_algorithms=ignore_algorithms)
+    result.add_symbols(CATALOG, "'crypto.json'")
+    result.add_classification(CLASSIFICATION, "'crypto.classification.json'")
+    return result
+
+
+def hit(module: str, name: str, data: dict[str, Any] | None, columns: Columns) -> Hit:
+    classification = None if data is None else Classification.from_data(data)
+    return Hit("crypto", module, name, classification, columns)
+
+
 def test_lookup_matches_name_and_module() -> None:
-    catalog = Catalog()
-    catalog.add(CATALOG)
-    assert catalog.lookup(symbol("New", "crypto/sha512")) == [
-        Hit("crypto", "crypto/sha512", "algorithm/hash/SHA2")
+    assert catalog().lookup(symbol("New", "crypto/sha512")) == [
+        hit("crypto/sha512", "New", SHA512, Columns("SHA-512", "hash", ""))
     ]
-    assert catalog.lookup(symbol("New", "crypto/md5")) == []
-    assert catalog.lookup(symbol("Missing", "crypto/sha512")) == []
+    assert catalog().lookup(symbol("New", "crypto/md5")) == []
+    assert catalog().lookup(symbol("Missing", "crypto/sha512")) == []
 
 
-def test_lookup_returns_every_api_type() -> None:
-    catalog = Catalog()
-    catalog.add(CATALOG)
-    assert {
-        hit.api_type for hit in catalog.lookup(symbol("Sum512", "crypto/sha512"))
-    } == {
-        "algorithm/hash/SHA2",
-        "generic/Crypto",
-    }
+def test_lookup_classifies_through_a_prefix() -> None:
+    [found] = catalog().lookup(symbol("Sum512", "crypto/sha512"))
+    assert found.classification == Classification.from_data(SHA512)
+
+
+def test_hits_are_classified_as_found() -> None:
+    [found] = catalog().lookup(symbol("New", "crypto/hmac"))
+    assert found.classification is not None
+    assert (
+        found.classification.hash
+        == Classification.from_data(
+            {"hash": {"unknown": "not-captured-yet", "argument": 1}}
+        ).hash
+    )
+    assert found.columns == Columns("HMAC", "", "")
 
 
 def test_lookup_uses_alternative_paths_without_duplicates() -> None:
-    catalog = Catalog()
-    catalog.add(CATALOG)
-    expected = [Hit("crypto", "example.com/v2/aead", "library/Example")]
-    assert catalog.lookup(symbol("New", "example.com/aead")) == expected
-    assert (
-        catalog.lookup(symbol("New", "example.com/aead", "example.com/v2/aead"))
-        == expected
+    expected = [hit("example.com/v2/aead", "New", {}, Columns("library", "", ""))]
+    assert catalog().lookup(symbol("New", "example.com/aead")) == expected
+    both = symbol("New", "example.com/aead", "example.com/v2/aead")
+    assert catalog().lookup(both) == expected
+
+
+def test_unclassified_symbols() -> None:
+    plain = Catalog()
+    plain.add_symbols(CATALOG, "'crypto.json'")
+    assert plain.lookup(symbol("New", "crypto/sha512")) == [
+        hit("crypto/sha512", "New", None, Columns("unclassified", "", ""))
+    ]
+
+
+def test_a_symbol_of_two_libraries_gives_two_hits() -> None:
+    both = catalog()
+    modules = {"crypto/hmac": {"symbols": ["New"]}}
+    both.add_symbols({"library": "other", "version": 3, "modules": modules}, "'o'")
+    assert [h.library for h in both.lookup(symbol("New", "crypto/hmac"))] == [
+        "crypto",
+        "other",
+    ]
+
+
+def test_ignored_algorithms_are_dropped() -> None:
+    ignoring = catalog(ignore_algorithms=re.compile("^hash$|SHA", re.IGNORECASE))
+    assert ignoring.lookup(symbol("New", "crypto/sha512")) == []
+    assert len(ignoring.lookup(symbol("New", "crypto/hmac"))) == 1
+    ignoring = catalog(ignore_algorithms=re.compile("^library$"))
+    assert ignoring.lookup(symbol("New", "example.com/aead")) == []
+
+
+def write(path: Path, data: object) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data))
+    return path
+
+
+def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> None:
+    builtin, extra = tmp_path / "builtin", tmp_path / "extra"
+    write(builtin / "crypto.json", CATALOG)
+    write(builtin / "crypto.classification.json", CLASSIFICATION)
+    modules = {"crypto/sha512": {"symbols": ["Sum384"]}}
+    write(extra / "more.json", {"library": "crypto", "version": 3, "modules": modules})
+    loaded = Catalog()
+    loaded.add_dirs([builtin, extra, tmp_path / "missing"])
+    [found] = loaded.lookup(symbol("Sum384", "crypto/sha512"))
+    assert found.columns == Columns("SHA-512", "hash", "")
+
+
+def test_dump_catalog_validates_and_round_trips() -> None:
+    text = dump_catalog("crypto", MODULES)
+    data = json.loads(text)
+    validate("catalog", data, "'x'")
+    assert data == {
+        "library": "crypto",
+        "version": 3,
+        "modules": {name: MODULES[name] for name in sorted(MODULES)},
+    }
+    assert text.startswith('{\n    "library": "crypto",')
+
+
+def test_dump_catalog_sorts_symbols_and_drops_duplicates() -> None:
+    text = dump_catalog("x", {"m": {"symbols": ["b", "a", "b"]}})
+    assert json.loads(text)["modules"] == {"m": {"symbols": ["a", "b"]}}
+
+
+def error(add: Callable[[Any, str], None], data: object) -> str:
+    with pytest.raises(CatalogError) as e:
+        add(data, "'f.json'")
+    return str(e.value)
+
+
+def test_invalid_catalogs_are_rejected() -> None:
+    assert error(Catalog().add_symbols, {**CATALOG, "version": 2}) == (
+        "'f.json': version: must be 3"
+    )
+    assert error(Catalog().add_symbols, {"library": "x", "version": 3}) == (
+        "'f.json': missing 'modules'"
     )
 
 
-def test_ignored_api_types_are_dropped() -> None:
-    catalog = Catalog(ignore_api_types=re.compile("generic", re.IGNORECASE))
-    catalog.add(CATALOG)
-    assert [
-        hit.api_type for hit in catalog.lookup(symbol("Sum512", "crypto/sha512"))
-    ] == ["algorithm/hash/SHA2"]
+def classification_error(modules: dict[str, Any], library: str = "crypto") -> str:
+    loaded = Catalog()
+    loaded.add_symbols(CATALOG, "'crypto.json'")
+    data = {"library": library, "version": 3, "modules": modules}
+    return error(loaded.add_classification, data)
 
 
-def module(entry: object) -> dict[str, object]:
-    return {"library": "x", "version": 2, "modules": {"m": entry}}
+def test_invalid_classifications_are_rejected() -> None:
+    bad = {"crypto/sha512": {"default": {"mode": "xyz"}}}
+    assert classification_error(bad).startswith(
+        "'f.json': modules.crypto/sha512.default.mode: must be one of: cbc,"
+    )
+    bad = {"crypto/sha512": {"symbols": {"New": {"algorithm": "XYZ"}}}}
+    assert classification_error(bad) == (
+        "'f.json': modules.crypto/sha512.symbols.New.algorithm: unknown algorithm 'XYZ'"
+    )
 
 
-SYMBOLS = {"f": ["t"]}
+def test_classification_of_a_library_without_catalog() -> None:
+    assert classification_error({"m": {"default": {}}}, library="other") == (
+        "'f.json': no catalog for library 'other'"
+    )
+
+
+def test_classification_of_an_undeclared_module() -> None:
+    assert classification_error({"crypto/md5": {"default": {}}}) == (
+        "'f.json': modules.crypto/md5: no catalog declares this module for "
+        "library 'crypto'"
+    )
 
 
 @pytest.mark.parametrize(
-    "data, message",
+    ("first", "second", "where"),
     [
-        ({"version": 2, "modules": {}}, "missing 'library'"),
-        ({"library": "", "version": 2, "modules": {}}, "'library' must be a"),
-        ({"library": 1, "version": 2, "modules": {}}, "'library' must be a"),
-        ({"library": "x", "modules": {"m": {}}}, "missing 'version'"),
-        ({"library": "x", "version": 1, "modules": {}}, "'version' must be 2"),
-        ({"library": "x", "version": 2.0, "modules": {}}, "'version' must be 2"),
-        ({"library": "x", "version": "2", "modules": {}}, "'version' must be 2"),
-        ({"library": "x", "version": 2}, "missing 'modules'"),
-        ({"library": "x", "version": 2, "modules": {}}, "'modules' must be a"),
-        ({"library": "x", "version": 2, "modules": []}, "'modules' must be a"),
-        (
-            {"library": "x", "version": 2, "modules": {}, "libary": "y"},
-            "unknown key 'libary'",
-        ),
-        (module(1), "modules.m must be a table"),
-        (module({}), "modules.m.symbols is missing"),
-        (module({"symbols": {}}), "modules.m.symbols must be a non-empty table"),
-        (module({"symbols": ["f"]}), "modules.m.symbols must be a non-empty table"),
-        (module({"symbols": 3}), "modules.m.symbols must be a non-empty table"),
-        (
-            module({"symbols": {"f": "t"}}),
-            "modules.m.symbols.f must be a non-empty list of strings",
-        ),
-        (
-            module({"symbols": {"f": []}}),
-            "modules.m.symbols.f must be a non-empty list of strings",
-        ),
-        (
-            module({"symbols": SYMBOLS, "paths": "m"}),
-            "modules.m.paths must be a non-empty list of strings",
-        ),
-        (
-            module({"symbols": SYMBOLS, "pahts": ["m"]}),
-            "unknown key 'modules.m.pahts'",
-        ),
+        ({"default": {}}, {"default": {}}, "default"),
+        ({"prefixes": {"S": {}}}, {"prefixes": {"S": {}}}, "prefixes.S"),
+        ({"symbols": {"New": {}}}, {"symbols": {"New": {}}}, "symbols.New"),
     ],
 )
-def test_invalid_catalogs_are_rejected(data: dict[str, object], message: str) -> None:
-    with pytest.raises(CatalogError, match=re.escape(message)):
-        Catalog().add(data)
+def test_rules_classified_by_two_files(
+    first: dict[str, Any], second: dict[str, Any], where: str
+) -> None:
+    loaded = Catalog()
+    loaded.add_symbols(CATALOG, "'crypto.json'")
+    data = {"library": "crypto", "version": 3, "modules": {"crypto/sha512": first}}
+    loaded.add_classification(data, "'a.json'")
+    data["modules"] = {"crypto/sha512": second}
+    assert error(loaded.add_classification, data) == (
+        f"'f.json': modules.crypto/sha512.{where}: also classified in 'a.json'"
+    )
 
 
-def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path: Path) -> None:
-    (tmp_path / "crypto.toml").write_text(dump_catalog("crypto", MODULES))
-    catalog = Catalog()
-    catalog.add_dir(tmp_path)
-    catalog.add_dir(tmp_path / "missing")
-    assert list(catalog.libraries) == ["crypto"]
-
-
-def test_dump_catalog_round_trips() -> None:
-    text = dump_catalog("crypto", MODULES)
-    assert tomllib.loads(text) == CATALOG
+def test_two_files_can_classify_different_rules_of_a_module() -> None:
+    loaded = Catalog()
+    loaded.add_symbols(CATALOG, "'crypto.json'")
+    for modules in (
+        {"crypto/sha512": {"symbols": {"New": SHA512}}},
+        {"crypto/sha512": {"default": {}}},
+    ):
+        data = {"library": "crypto", "version": 3, "modules": modules}
+        loaded.add_classification(data, "'x.json'")
+    assert loaded.lookup(symbol("New", "crypto/sha512"))[0].columns.algorithm == (
+        "SHA-512"
+    )
+    assert loaded.lookup(symbol("Sum512", "crypto/sha512"))[0].columns.algorithm == (
+        "library"
+    )
 
 
 @pytest.mark.parametrize(
-    "text, message",
-    [("library = ", "invalid TOML"), (b"\xff", "not valid UTF-8")],
+    ("text", "message"),
+    [
+        ('{"library": ', "invalid JSON: Expecting value (line 1, column 13)"),
+        (b"\xff", "not valid UTF-8: "),
+    ],
 )
 def test_unreadable_catalog_files_are_rejected(
     tmp_path: Path, text: str | bytes, message: str
 ) -> None:
-    path = tmp_path / "bad.toml"
+    path = tmp_path / "bad.json"
     if isinstance(text, bytes):
         path.write_bytes(text)
     else:
         path.write_text(text)
-    with pytest.raises(CatalogError, match=f"{re.escape(repr(str(path)))}: {message}"):
-        Catalog().add_file(path)
+    with pytest.raises(CatalogError) as e:
+        Catalog().add_symbols_file(path)
+    assert str(e.value).startswith(f"'{path}': {message}")
 
 
 def test_unreadable_catalog_file_is_rejected(tmp_path: Path) -> None:
-    path = tmp_path / "bad.toml"
-    path.write_text(dump_catalog("crypto", MODULES))
+    path = write(tmp_path / "bad.json", CATALOG)
     path.chmod(0)
     try:
         if os.access(path, os.R_OK):
             pytest.skip("permissions are not enforced (running as root?)")
-        with pytest.raises(CatalogError, match=re.escape(f"'{path}':")):
-            Catalog().add_file(path)
+        with pytest.raises(CatalogError, match=re.escape(f"'{path}': ")):
+            Catalog().add_symbols_file(path)
     finally:
         path.chmod(0o644)
 
 
 def test_catalog_file_that_is_a_directory_is_rejected(tmp_path: Path) -> None:
-    path = tmp_path / "bad.toml"
+    path = tmp_path / "bad.json"
     path.mkdir()
-    with pytest.raises(CatalogError, match=re.escape(f"'{path}':")):
-        Catalog().add_file(path)
+    with pytest.raises(CatalogError, match=re.escape(f"'{path}': ")):
+        Catalog().add_symbols_file(path)
 
 
-def test_libraries_are_listed_once_and_read_only() -> None:
-    catalog = Catalog()
-    catalog.add(CATALOG)
-    catalog.add({**CATALOG, "library": "other"})
-    catalog.add(CATALOG)
-    assert list(catalog.libraries) == ["crypto", "other"]
-    assert not hasattr(catalog.libraries, "append")
+def test_classification_file_errors_name_the_file(tmp_path: Path) -> None:
+    loaded = Catalog()
+    loaded.add_symbols(CATALOG, "'crypto.json'")
+    path = write(tmp_path / "c.classification.json", {"library": "crypto"})
+    with pytest.raises(CatalogError) as e:
+        loaded.add_classification_file(path)
+    assert str(e.value) == f"'{path}': missing 'version'"

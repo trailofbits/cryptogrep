@@ -2,7 +2,9 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.classification import Classification, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
+from cryptogrep.registry import default_registry
 
 
 def local(path: str) -> SourceFile:
@@ -63,20 +65,43 @@ def test_uri_comes_from_the_origin() -> None:
     assert location.path == Path("/src/main.go")
 
 
-def test_finding_to_dict() -> None:
-    finding = Finding(
+def finding(classification: Classification | None) -> Finding:
+    return Finding(
         location=Location(local("/src/pkg/main.go"), 3, 5, 3, 15),
         root=Path("/src"),
         text="sha512.New",
         library="crypto",
         module="crypto/sha512",
-        api_type="algorithm/hash/SHA2",
+        symbol="New",
+        classification=classification,
+        columns=columns(classification, default_registry()),
     )
-    assert finding.relative_path == Path("pkg/main.go")
-    assert finding.to_dict() == {
+
+
+def test_finding_to_dict() -> None:
+    sha512 = Classification.from_data({"algorithm": "SHA-512", "operation": "hash"})
+    assert finding(sha512).relative_path == Path("pkg/main.go")
+    assert finding(sha512).to_dict(default_registry()) == {
         "uri": "file:///src/pkg/main.go#L3-L3",
         "text": "sha512.New",
         "library": "crypto",
         "module": "crypto/sha512",
-        "api_type": "algorithm/hash/SHA2",
+        "symbol": "New",
+        "classification": {
+            "asset_type": "algorithm",
+            "algorithm": "SHA-512",
+            "family": "SHA-2",
+            "operation": "hash",
+            "basis": "symmetric",
+            "quantum_safe": True,
+        },
     }
+
+
+def test_unclassified_finding_to_dict_has_no_classification() -> None:
+    assert "classification" not in finding(None).to_dict(default_registry())
+
+
+def test_library_finding_to_dict_has_an_empty_classification() -> None:
+    data = finding(Classification.from_data({})).to_dict(default_registry())
+    assert data["classification"] == {}

@@ -61,24 +61,16 @@ class Plugin(LanguagePlugin):
     def definitions(self, path: Path, root: Path) -> list[Definition]:
         """
         Exported functions outside tests. The module is the directory relative
-        to `root` (the library's module path is added by `build`), and the
-        search text is `package.Name`.
+        to `root` (the library's module path is added by `build`).
         """
         if path.name.endswith("_test.go"):
             return []
         data, tree = self.parse(path)
         captures = matches(self.query, tree.root_node)
-        package = next(
-            (node_text(data, c["package"][0]) for c in captures if "package" in c), ""
-        )
         relative = path.parent.relative_to(root).as_posix()
         module = "" if relative == "." else relative
         names = [node_text(data, c["def.name"][0]) for c in captures if "def.name" in c]
-        return [
-            Definition(module, name, f"{package}.{name}")
-            for name in names
-            if name[0].isupper()
-        ]
+        return [Definition(module, name) for name in names if name[0].isupper()]
 
     def _imports(
         self, data: bytes, captures: list[Captures]

@@ -2,5 +2,5 @@
 
 void app_hash(const unsigned char *data, unsigned long len) {
   unsigned char digest[32];
-  SHA256(data, len, digest);  // expect: algorithm/hash/SHA2
+  SHA256(data, len, digest);  // expect: SHA-256 | hash |
 }

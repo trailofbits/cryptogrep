@@ -1,0 +1,102 @@
+{
+    "library": "NaCl",
+    "version": 3,
+    "modules": {
+        "crypto_core_hsalsa20.h": {
+            "symbols": [
+                "crypto_core_hsalsa20_ref"
+            ]
+        },
+        "crypto_core_salsa20.h": {
+            "symbols": [
+                "crypto_core_salsa20_ref"
+            ]
+        },
+        "crypto_core_salsa2012.h": {
+            "symbols": [
+                "crypto_core_salsa2012_ref"
+            ]
+        },
+        "crypto_core_salsa208.h": {
+            "symbols": [
+                "crypto_core_salsa208_ref"
+            ]
+        },
+        "crypto_hash_sha256.h": {
+            "symbols": [
+                "crypto_hash_sha256_ref"
+            ]
+        },
+        "crypto_hash_sha512.h": {
+            "symbols": [
+                "crypto_hash_sha512_ref"
+            ]
+        },
+        "crypto_hashblocks_sha256.h": {
+            "symbols": [
+                "crypto_hashblocks_sha256_ref"
+            ]
+        },
+        "crypto_hashblocks_sha512.h": {
+            "symbols": [
+                "crypto_hashblocks_sha512_inplace"
+            ]
+        },
+        "crypto_scalarmult_curve25519.h": {
+            "symbols": [
+                "crypto_scalarmult_curve25519_donna_c64",
+                "crypto_scalarmult_curve25519_donna_c64_base"
+            ]
+        },
+        "crypto_stream_aes128ctr.h": {
+            "symbols": [
+                "crypto_stream_aes128ctr_portable",
+                "crypto_stream_aes128ctr_portable_afternm",
+                "crypto_stream_aes128ctr_portable_beforenm",
+                "crypto_stream_aes128ctr_portable_xor",
+                "crypto_stream_aes128ctr_portable_xor_afternm"
+            ]
+        },
+        "crypto_stream_salsa20.h": {
+            "symbols": [
+                "crypto_stream_salsa20_amd64_xmm6",
+                "crypto_stream_salsa20_amd64_xmm6_afternm",
+                "crypto_stream_salsa20_amd64_xmm6_beforenm",
+                "crypto_stream_salsa20_amd64_xmm6_xor",
+                "crypto_stream_salsa20_amd64_xmm6_xor_afternm"
+            ]
+        },
+        "crypto_stream_salsa2012.h": {
+            "symbols": [
+                "crypto_stream_salsa2012_amd64_xmm6",
+                "crypto_stream_salsa2012_amd64_xmm6_afternm",
+                "crypto_stream_salsa2012_amd64_xmm6_beforenm",
+                "crypto_stream_salsa2012_amd64_xmm6_xor",
+                "crypto_stream_salsa2012_amd64_xmm6_xor_afternm"
+            ]
+        },
+        "crypto_stream_salsa208.h": {
+            "symbols": [
+                "crypto_stream_salsa208_amd64_xmm6",
+                "crypto_stream_salsa208_amd64_xmm6_afternm",
+                "crypto_stream_salsa208_amd64_xmm6_beforenm",
+                "crypto_stream_salsa208_amd64_xmm6_xor",
+                "crypto_stream_salsa208_amd64_xmm6_xor_afternm"
+            ]
+        },
+        "crypto_stream_xsalsa20.h": {
+            "symbols": [
+                "crypto_stream_xsalsa20_ref",
+                "crypto_stream_xsalsa20_ref_afternm",
+                "crypto_stream_xsalsa20_ref_beforenm",
+                "crypto_stream_xsalsa20_ref_xor",
+                "crypto_stream_xsalsa20_ref_xor_afternm"
+            ]
+        },
+        "randombytes.h": {
+            "symbols": [
+                "randombytes"
+            ]
+        }
+    }
+}

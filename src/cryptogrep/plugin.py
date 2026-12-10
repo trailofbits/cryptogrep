@@ -60,6 +60,15 @@ class LanguagePlugin(ABC):
         """Returns the digest of file contents recorded in `FileScan`."""
         return hashlib.sha256(data).hexdigest()
 
+    def start_scan(self) -> None:
+        """
+        Called by the scanner at the start of each scan. A plugin that keeps
+        state between the files of a scan, e.g. what it read from shared
+        headers, clears it here, since files may change between scans.
+        Most plugins keep no such state.
+        """
+        return
+
     @abstractmethod
     def scan_file(self, file: SourceFile) -> FileScan:
         """

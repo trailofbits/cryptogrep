@@ -391,3 +391,17 @@ def test_editing_a_header_rescans_only_its_includers(
     assert [(f.relative_path.name, f.module) for f in result.findings] == [
         ("b.c", "openssl/rand.h")
     ]
+
+
+def test_a_reused_scanner_sees_edited_headers(tmp_path: Path) -> None:
+    source = write(
+        tmp_path / "a.c",
+        '#include "crypto.h"\nvoid f(void) { SHA256(d, 1, o); MD5(d, 1, o); }\n',
+    )
+    header = write(tmp_path / "crypto.h", "#include <openssl/sha.h>\n")
+    scanner = create_scanner(["cpp"])
+    first = scanner.scan([source])
+    assert [finding.module for finding in first.findings] == ["openssl/sha.h"]
+    header.write_text("#include <openssl/md5.h>\n")
+    second = scanner.scan([source])
+    assert [finding.module for finding in second.findings] == ["openssl/md5.h"]

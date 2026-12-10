@@ -166,6 +166,9 @@ class Scanner:
         skipped and listed in the result; the scan carries on. With a
         `cache`, files whose usage sites are cached are not parsed again.
         """
+        default = [self._default_plugin] if self._default_plugin else []
+        for plugin in {*self._plugins, *default}:
+            plugin.start_scan()
         findings: list[Finding] = []
         unreadable: list[Path] = []
 

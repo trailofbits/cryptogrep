@@ -91,7 +91,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      each use into a `UsageSite` whose target is a `Symbol`, located with
      `Location.from_node(file, data, node)`. It never rewrites the path. It
      records the digest (`self.digest(data)`) of every file it reads in the
-     `FileScan`.
+     `FileScan`. A plugin that keeps state between files, e.g. the
+     includes of headers it has read, clears it in `start_scan()`, which the
+     scanner calls at the start of each scan.
      Implement `definitions(path, root)` to support `build`.
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.

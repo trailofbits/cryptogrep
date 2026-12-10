@@ -63,10 +63,13 @@ def header_module(path: Path, root: Path) -> str:
 class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
-        # The digest and direct includes of each file read so far (None if
-        # it could not be read). They depend only on the file's contents, so
-        # they can be shared between scanned files.
+        # The digest and direct includes of each file read so far in this
+        # scan (None if it could not be read). They depend only on the
+        # file's contents, so they can be shared between scanned files.
         self._direct: dict[Path, tuple[str, list[Include]] | None] = {}
+
+    def start_scan(self) -> None:
+        self._direct.clear()
 
     def scan_file(self, file: SourceFile) -> FileScan:
         path = file.path.resolve()

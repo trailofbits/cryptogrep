@@ -6,7 +6,7 @@ from typing import NamedTuple
 import tree_sitter
 from loguru import logger
 
-from ...model import FileScan, Location, SourceFile, Symbol, UsageSite
+from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
 
@@ -49,6 +49,17 @@ def _name(data: bytes, node: tree_sitter.Node) -> str:
     return "".join(node_text(data, node).split())
 
 
+def header_module(path: Path, root: Path) -> str:
+    """
+    Guesses the include path for a header: the part after an `include`
+    directory if there is one, and otherwise the path relative to `root`.
+    """
+    parts = path.relative_to(root).parts
+    if "include" in parts[:-1]:
+        parts = parts[parts.index("include") + 1 :]
+    return Path(*parts).as_posix()
+
+
 class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
@@ -82,6 +93,19 @@ class Plugin(LanguagePlugin):
                 )
             )
         return FileScan(sites, headers)
+
+    def definitions(self, path: Path, root: Path) -> list[Definition]:
+        """Functions declared or defined in header files."""
+        if not path.suffix.lower().startswith(".h"):
+            return []
+        data, tree = self.parse(path)
+        module = header_module(path, root)
+        return [
+            Definition(module, name, name)
+            for capture in matches(self.query, tree.root_node)
+            if "def.name" in capture
+            for name in [node_text(data, capture["def.name"][0])]
+        ]
 
     def _includes(self, data: bytes, captures: list[Captures]) -> list[Include]:
         includes: list[Include] = []

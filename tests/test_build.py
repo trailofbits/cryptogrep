@@ -1,0 +1,105 @@
+import io
+import tomllib
+from pathlib import Path
+
+import pytest
+
+from cryptogrep.build import Classifier, build_catalog
+from cryptogrep.languages import load_plugin
+from cryptogrep.languages.cpp import header_module
+from cryptogrep.model import Definition
+
+
+@pytest.mark.parametrize(
+    "name, api_types",
+    [
+        ("EVP_aes_256_gcm", ["algorithm/symmetric/block-cipher/AES"]),
+        ("EVP_EncryptInit", ["generic/Crypto"]),
+        ("tigerbalm", []),
+    ],
+)
+def test_classifier(name: str, api_types: list[str]) -> None:
+    assert Classifier().classify(name) == api_types
+
+
+def test_classifier_ignores_api_types() -> None:
+    classifier = Classifier(ignore_api_types="block-cipher")
+    assert classifier.classify("EVP_aes_256_gcm") == []
+
+
+@pytest.mark.parametrize(
+    "relative_path, module",
+    [
+        ("include/openssl/evp.h", "openssl/evp.h"),
+        ("src/include/sodium/core.h", "sodium/core.h"),
+        ("monocypher.h", "monocypher.h"),
+        ("include.h", "include.h"),
+    ],
+)
+def test_header_module(relative_path: str, module: str) -> None:
+    assert header_module(Path("/lib") / relative_path, Path("/lib")) == module
+
+
+def write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return path
+
+
+def test_build_go_catalog(tmp_path: Path) -> None:
+    write(
+        tmp_path / "aead" / "aead.go",
+        "package aead\nfunc NewAES256GCM() {}\nfunc Open() {}\nfunc helper() {}\n",
+    )
+    write(tmp_path / "aead" / "aead_test.go", "package aead\nfunc TestX() {}\n")
+    write(tmp_path / "lib.go", "package lib\nfunc Seal() {}\n")
+    result = build_catalog(
+        load_plugin("go"), tmp_path, "example", prefix="example.com/lib/"
+    )
+    assert result.unreadable == []
+    assert tomllib.loads(result.catalog)["modules"] == {
+        "example.com/lib": {"symbols": {"Seal": ["library/example"]}},
+        "example.com/lib/aead": {
+            "symbols": {
+                "NewAES256GCM": ["algorithm/symmetric/block-cipher/AES"],
+                "Open": ["library/example"],
+            }
+        },
+    }
+
+
+def test_build_cpp_catalog(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(const char *in);\n")
+    write(tmp_path / "src" / "hash.c", "int lib_sha256(const char *in) { return 0; }\n")
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib")
+    assert tomllib.loads(result.catalog)["modules"] == {
+        "lib/hash.h": {"symbols": {"lib_sha256": ["algorithm/hash/SHA2"]}}
+    }
+
+
+def test_build_skips_excluded_paths(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib.h", "int lib_sha256(const char *in);\n")
+    write(tmp_path / "test" / "include" / "t.h", "int test_md5(void);\n")
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", excludes=["test/"])
+    assert list(tomllib.loads(result.catalog)["modules"]) == ["lib.h"]
+
+
+def test_build_lists_unreadable_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    good = write(tmp_path / "a.h", "int a_sha256(void);\n")
+    bad = write(tmp_path / "b.h", "int b_md5(void);\n")
+    plugin = load_plugin("cpp")
+    definitions = plugin.definitions
+
+    def failing_definitions(path: Path, root: Path) -> list[Definition]:
+        if path == bad:
+            raise PermissionError(13, "Permission denied", str(path))
+        return definitions(path, root)
+
+    monkeypatch.setattr(plugin, "definitions", failing_definitions)
+    result = build_catalog(plugin, tmp_path, "lib")
+    assert result.unreadable == [bad]
+    assert f"cannot read '{bad}'\n" in log_sink.getvalue()
+    assert f"parsing '{good}'\n" in log_sink.getvalue()
+    assert list(tomllib.loads(result.catalog)["modules"]) == [good.name]

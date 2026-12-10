@@ -26,3 +26,10 @@
 (type_conversion_expression
   type: (generic_type
     type: (type_identifier) @use.name) @use)
+
+; Definitions, for building catalogs.
+(package_clause
+  (package_identifier) @package)
+
+(function_declaration
+  name: (identifier) @def.name)

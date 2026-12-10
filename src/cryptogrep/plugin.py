@@ -10,7 +10,7 @@ from pathlib import Path
 import tree_sitter
 
 from . import __version__
-from .model import FileScan, SourceFile
+from .model import Definition, FileScan, SourceFile
 from .treesitter import Grammar
 
 # The core modules whose code shapes usage sites, and the distributions that
@@ -57,6 +57,13 @@ class LanguagePlugin(ABC):
         `file` to `Location.from_node`; they never rewrite the path (the
         scanner owns path normalisation).
         """
+
+    def definitions(self, path: Path, root: Path) -> list[Definition]:
+        """
+        Returns the exported functions defined in the file at `path`, which is
+        part of a library rooted at `root`. Used to build catalogs.
+        """
+        raise NotImplementedError(f"{self.name} does not support building catalogs")
 
 
 def fingerprint(directory: Path) -> str:

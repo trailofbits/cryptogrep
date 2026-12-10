@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from pathlib import Path
 
-from ...model import FileScan, Location, SourceFile, Symbol, UsageSite
+from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
 
@@ -56,6 +57,27 @@ class Plugin(LanguagePlugin):
                 )
             )
         return FileScan(sites)
+
+    def definitions(self, path: Path, root: Path) -> list[Definition]:
+        """
+        Exported functions outside tests. The module is the directory relative
+        to `root` (the library's module path is added by `build`), and the
+        search text is `package.Name`.
+        """
+        if path.name.endswith("_test.go"):
+            return []
+        data, tree = self.parse(path)
+        captures = matches(self.query, tree.root_node)
+        package = next(
+            (node_text(data, c["package"][0]) for c in captures if "package" in c), ""
+        )
+        module = path.parent.relative_to(root).as_posix().removeprefix(".")
+        names = [node_text(data, c["def.name"][0]) for c in captures if "def.name" in c]
+        return [
+            Definition(module, name, f"{package}.{name}")
+            for name in names
+            if name[0].isupper()
+        ]
 
     def _imports(
         self, data: bytes, captures: list[Captures]

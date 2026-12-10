@@ -37,7 +37,8 @@ Language grammars are downloaded the first time each language is scanned.
 
 ## Scanning a code base
 
-All scanning commands take the files or directories to scan as arguments, and
+All scanning commands take the files, directories or remote Git repositories
+to scan as arguments (see [Remote repositories](#remote-repositories)), and
 scan the current directory by default. Use `-l LANGUAGE` (repeatable) to
 restrict languages. Run any command with `--help` for all options.
 
@@ -51,8 +52,9 @@ restrict languages. Run any command with `--help` for all options.
   from the right, like Python's `PurePath.match`.
 - `cryptogrep scan` prints all findings as JSON for further processing. Each
   finding has a `uri` that names the file and lines, such as
-  `file:///src/main.go#L3-L3`, the matched `text`, and the `library`,
-  `module` and `api_type`.
+  `file:///src/main.go#L3-L3` or, for a remote repository, a permalink at
+  the scanned commit, the matched `text`, and the `library`, `module` and
+  `api_type`.
 
 Other options:
 
@@ -67,6 +69,46 @@ Other options:
 Symlinked directories are not followed. If a file or directory cannot be
 read, cryptogrep logs a warning, scans everything else, and exits with
 status 1.
+
+### Remote repositories
+
+Instead of a local path, pass a repository on github.com, gitlab.com,
+bitbucket.org or codeberg.org, optionally followed by `@` and a branch, tag
+or commit (the default branch otherwise):
+
+```
+cryptogrep scan https://github.com/FiloSottile/age@27282b6
+cryptogrep report libraries git@gitlab.com:group/subgroup/repo.git@v1.2.0
+```
+
+A repository is written `https://HOST/OWNER/REPO`,
+`ssh://[USER@]HOST[:PORT]/OWNER/REPO` or `USER@HOST:OWNER/REPO`, where
+`REPO` may end in `.git` and GitLab repositories may be in subgroups. Local
+and remote paths can be mixed in one command.
+
+Each repository is cloned with `git`, which must be installed, into a
+temporary directory that is removed when the scan ends. Only the commit to
+scan is fetched, without history. A server cannot fetch an abbreviated
+commit ID on its own, so for one (like `@27282b6`) the whole repository is
+fetched instead, which can take long for a large repository. There is no
+size limit. Files from a remote repository are never cached. Their `uri` in
+`scan` output is a permalink to the lines at the scanned commit, such as
+`https://github.com/FiloSottile/age/blob/27282b6f4feedd127d810e21e119d1ca61fcbadb/x25519.go#L190-L190`,
+and the reports show paths relative to the repository root.
+
+git runs without prompting. A private repository can be cloned over SSH
+with a key from your SSH agent, or over https with a credential helper;
+credentials in the URL are not accepted. An SSH host whose key is not yet
+known fails; connect to it once with `ssh` first. Symlinks in the
+repository are checked out as plain files containing the link target, so
+they are not followed. Git LFS files are not downloaded and submodules are
+not fetched, so neither is scanned.
+
+An unsupported host or a malformed repository is reported before anything
+is cloned, with exit status 2. If a repository cannot be cloned, for
+example because it or the ref does not exist, cryptogrep stops with
+`cannot clone '<url>'` and exit status 1; run `git clone` on the URL to see
+why. If git is missing, it stops with `failed to run git` and exit status 1.
 
 ### The cache
 

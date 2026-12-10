@@ -61,7 +61,26 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    each entry as it is written, so several scans can share it. A cache that
    fails, when it is opened or later, is logged and dropped rather than
    failing the scan; only a file that is not a cryptogrep cache is an error.
-5. `scan` prints findings as JSON. The reports (`report.py`) render them as
+5. Remote repositories (`remote.py`): the CLI tells them from paths with
+   `is_remote` and parses them with `parse_remote` into a `Remote` (clone
+   URL, web URL, host, ref). `check_out` clones one into a temporary
+   directory with `clone` and yields a `GitOrigin`, whose URIs are
+   permalinks in the host's format; the CLI scans the checkout as a
+   `ScanRoot(origin.root, origin)`. The scanner never caches files whose
+   origin is not local: cache entries are keyed by absolute path, and a
+   checkout's path is new each time. `clone` fetches the ref at depth 1
+   into a bare repository and checks the commit out next to it. git runs
+   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, ssh in
+   batch mode), with `core.symlinks=false` so that an untrusted repository
+   cannot point the scan outside the checkout, and with
+   `GIT_LFS_SKIP_SMUDGE=1`; submodules are not fetched. An abbreviated
+   commit falls back to fetching every branch and tag with full history.
+   Not handled yet: a server that refuses to fetch a full commit ID at
+   depth 1 (all four supported hosts allow it) gets no fallback, and the
+   abbreviated-commit fallback fetches every blob rather than making a
+   partial clone (`--filter=blob:none`). Tests clone local repositories
+   only, redirecting `https://github.com/` with git's `url.insteadOf`.
+6. `scan` prints findings as JSON. The reports (`report.py`) render them as
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
    classifies them with the keyword lists in `data/keywords.toml`.
 

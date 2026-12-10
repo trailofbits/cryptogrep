@@ -44,9 +44,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 2. The plugin (`languages/<name>/`) parses the file with tree-sitter and
    returns a `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
    file it read to find them (the file itself and, say, included headers),
-   with `None` for paths it looked up but could not read. Each site has a `Location`
-   in the scanned file, its source text, and a target `Symbol`: a name, such
-   as `New`, plus the modules that may export it, such as
+   with `None` for paths it looked up but could not read. Each site has a
+   `Location` in the scanned file, its source text, and a target `Symbol`: a
+   name, such as `New`, plus the modules that may export it, such as
    `{"crypto/sha512"}`.
 3. `Catalog.lookup` (`catalog.py`) matches each site's symbol against the
    catalogs in `catalogs/<language>/` and the scanner turns each hit into a

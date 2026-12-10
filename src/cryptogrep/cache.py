@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from collections.abc import Generator
+from contextlib import contextmanager
 from pathlib import Path
 from types import TracebackType
 
@@ -26,18 +28,26 @@ def file_digest(path: Path) -> str | None:
         return None
 
 
+class CacheError(Exception):
+    """The cache file cannot be used, e.g. because it is not a cache."""
+
+
 class Cache:
     """
     Caches the usage sites found in each file. An entry is reused only if the
     plugin fingerprint matches and neither the file nor any path it depends
     on (e.g. included headers, or headers that were missing) has changed.
     Catalogs are not part of the key, since matching sites against catalogs
-    is cheap. Writes are committed on `close()`.
+    is cheap. Writes are committed on `close()`. Database errors, e.g. from
+    a file that is not a cache or a cache in another format, are raised as
+    `CacheError`.
     """
 
     def __init__(self, path: Path) -> None:
-        self._db = sqlite3.connect(path)
-        self._db.execute(SCHEMA)
+        self.path = path
+        with self._errors():
+            self._db = sqlite3.connect(path)
+            self._db.execute(SCHEMA)
 
     def __enter__(self) -> Cache:
         return self
@@ -51,18 +61,27 @@ class Cache:
         self.close()
 
     def close(self) -> None:
-        self._db.commit()
-        self._db.close()
+        with self._errors():
+            self._db.commit()
+            self._db.close()
+
+    @contextmanager
+    def _errors(self) -> Generator[None]:
+        try:
+            yield
+        except sqlite3.Error as e:
+            raise CacheError(f"{self.path}: {e}") from e
 
     def get(self, file: SourceFile, fingerprint: str) -> list[UsageSite] | None:
         """
         Returns the cached usage sites for `file`, located in `file`, or None
         if there is no valid entry.
         """
-        row = self._db.execute(
-            "SELECT fingerprint, digests, sites FROM scans WHERE path = ?",
-            (str(file.path),),
-        ).fetchone()
+        with self._errors():
+            row = self._db.execute(
+                "SELECT fingerprint, digests, sites FROM scans WHERE path = ?",
+                (str(file.path),),
+            ).fetchone()
         if row is None or row[0] != fingerprint:
             return None
         for dependency, digest in json.loads(row[1]).items():
@@ -75,7 +94,8 @@ class Cache:
             str(path): file_digest(path) for path in {file.path, *result.dependencies}
         }
         sites = [site.to_dict() for site in result.sites]
-        self._db.execute(
-            "INSERT OR REPLACE INTO scans VALUES (?, ?, ?, ?)",
-            (str(file.path), fingerprint, json.dumps(digests), json.dumps(sites)),
-        )
+        with self._errors():
+            self._db.execute(
+                "INSERT OR REPLACE INTO scans VALUES (?, ?, ?, ?)",
+                (str(file.path), fingerprint, json.dumps(digests), json.dumps(sites)),
+            )

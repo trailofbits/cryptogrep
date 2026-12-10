@@ -1,7 +1,11 @@
+import re
+import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
-from cryptogrep.cache import Cache
+import pytest
+
+from cryptogrep.cache import Cache, CacheError
 from cryptogrep.model import (
     FileScan,
     LocalOrigin,
@@ -76,3 +80,20 @@ def test_entries_persist(tmp_path: Path) -> None:
         cache.put(source, "v1", FileScan([site(source)]))
     with Cache(tmp_path / "cache.db") as cache:
         assert cache.get(source, "v1") == [site(source)]
+
+
+def test_a_file_that_is_not_a_cache_is_an_error(tmp_path: Path) -> None:
+    path = tmp_path / "cache.db"
+    path.write_text("not a database\n" * 100)
+    with pytest.raises(CacheError, match=re.escape(str(path))):
+        Cache(path)
+
+
+def test_a_cache_in_another_format_is_an_error(tmp_path: Path) -> None:
+    path = tmp_path / "cache.db"
+    db = sqlite3.connect(path)
+    db.execute("CREATE TABLE scans (path TEXT PRIMARY KEY, data TEXT)")
+    db.close()
+    source = write(tmp_path / "a.go", "package a")
+    with pytest.raises(CacheError), Cache(path) as cache:
+        cache.get(source, "v1")

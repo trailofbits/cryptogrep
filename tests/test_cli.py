@@ -1,5 +1,7 @@
 import json
 import os
+import tomllib
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -7,14 +9,35 @@ from click.testing import CliRunner
 
 from cryptogrep.cli import main
 
-FIXTURE = Path(__file__).parent / "fixtures" / "go" / "stdlib.go"
+FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURE = FIXTURES / "go" / "stdlib.go"
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """Runs in an empty directory: the default cache path is relative to it."""
+    directory = tmp_path / "cwd"
+    directory.mkdir()
+    monkeypatch.chdir(directory)
+    yield directory
 
 
 def uri_path(uri: str) -> str:
     return uri.split("#", 1)[0]
 
 
-@pytest.mark.parametrize("command", [[], ["scan"]])
+@pytest.mark.parametrize(
+    "command",
+    [
+        [],
+        ["scan"],
+        ["report"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "api-type"],
+        ["build"],
+    ],
+)
 def test_help_is_colored(command: list[str]) -> None:
     result = CliRunner().invoke(main, [*command, "--help"], color=True)
     assert result.exit_code == 0, result.output
@@ -189,4 +212,133 @@ def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     assert result.exit_code == 1
     [finding] = json.loads(result.stdout)
     assert uri_path(finding["uri"]) == (tmp_path / "a.go").as_uri()
+    assert "could not read 1 path" in result.stderr
+
+
+def test_scan_writes_cache_unless_disabled(isolated: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", str(FIXTURE), "--no-cache"])
+    assert result.exit_code == 0, result.output
+    assert not (isolated / "cryptogrep.db").exists()
+    first = CliRunner().invoke(main, ["scan", str(FIXTURE)])
+    assert first.exit_code == 0, first.output
+    assert (isolated / "cryptogrep.db").exists()
+    second = CliRunner().invoke(main, ["scan", str(FIXTURE)])
+    assert second.exit_code == 0, second.output
+    assert second.stdout == first.stdout
+    assert "🚀 - using cached results for 'stdlib.go'" in second.stderr
+
+
+def test_scan_cache_path(tmp_path: Path) -> None:
+    cache = tmp_path / "elsewhere.db"
+    result = CliRunner().invoke(main, ["scan", str(FIXTURE), "-c", str(cache)])
+    assert result.exit_code == 0, result.output
+    assert cache.exists()
+
+
+def test_scan_rejects_a_cache_that_is_not_a_cache(tmp_path: Path) -> None:
+    cache = tmp_path / "notes.db"
+    cache.write_text("not a database\n" * 100)
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--cache-path", str(cache)]
+    )
+    assert result.exit_code == 1
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert f"Error: cannot use the cache {cache}: " in result.output
+    assert "delete it or pass --no-cache" in result.output
+
+
+@pytest.mark.parametrize(
+    "command, expected",
+    [
+        (["libraries"], "OpenSSL (API use by library)"),
+        (["hotspots"], "algorithm/hash/MD5 (Hotspots by API type) 💥"),
+        (["api-type", "-t", "hash/SHA2"], "cpp/project/src/main.c#L5-L5"),
+    ],
+)
+def test_reports(command: list[str], expected: str) -> None:
+    result = CliRunner().invoke(main, ["report", *command, str(FIXTURES)])
+    assert result.exit_code == 0, result.output
+    assert expected in result.stdout
+    assert "\x1b[" not in result.stdout
+
+
+def test_reports_are_colored_on_a_terminal() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "libraries", str(FIXTURES)], color=True
+    )
+    assert result.exit_code == 0, result.output
+    assert "\x1b[34m\n  OpenSSL\x1b[0m (API use by library)" in result.stdout
+
+
+def test_api_type_report_filters_api_types() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "api-type", "--api-type", "hash/MD5", str(FIXTURES)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "algorithm/hash/MD5 (Matches by location)" in result.stdout
+    assert "SHA2" not in result.stdout
+
+
+def test_report_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["report", "libraries", str(tmp_path)])
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    assert "crypto (API use by library)" in result.stdout
+    assert "could not read 1 path" in result.stderr
+
+
+def test_build(tmp_path: Path) -> None:
+    header = tmp_path / "lib" / "include" / "lib" / "hash.h"
+    header.parent.mkdir(parents=True)
+    header.write_text("int lib_sha256(const char *in);\n")
+    (tmp_path / "lib" / "test").mkdir()
+    (tmp_path / "lib" / "test" / "t.h").write_text("int t_md5(void);\n")
+    result = CliRunner().invoke(
+        main,
+        ["build", "-l", "cpp", "-n", "lib", str(tmp_path / "lib"), "--exclude", "test"],
+    )
+    assert result.exit_code == 0, result.output
+    catalog = tomllib.loads(result.stdout)
+    assert catalog["library"] == "lib"
+    assert catalog["modules"] == {
+        "lib/hash.h": {"symbols": {"lib_sha256": ["algorithm/hash/SHA2"]}}
+    }
+
+
+def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
+    (isolated / "aead.go").write_text("package aead\nfunc Seal() {}\n")
+    result = CliRunner().invoke(
+        main,
+        ["build", "-l", "go", "-n", "x", "--library-prefix", "example.com/x/"],
+    )
+    assert result.exit_code == 0, result.output
+    assert tomllib.loads(result.stdout)["modules"] == {
+        "example.com/x": {"symbols": {"Seal": ["library/x"]}}
+    }
+
+
+def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    (tmp_path / "a.h").write_text("int a_sha256(void);\n")
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(
+            main, ["build", "-l", "cpp", "-n", "a", str(tmp_path)]
+        )
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    assert "a.h" in tomllib.loads(result.stdout)["modules"]
     assert "could not read 1 path" in result.stderr

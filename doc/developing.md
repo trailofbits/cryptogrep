@@ -1,76 +1,94 @@
 # Development
 
+Read [`AGENTS.md`](../AGENTS.md) first. Its rules apply to everyone working
+on cryptogrep, not only to AI agents.
 
-## Setting up the Environment
+## Setup
 
-To set up your development environment install `pipenv` and run `pipenv shell`.
-
-```
-  pip3 install pipenv --user
-  pipenv shell
-```
-
-This will install `pipenv`, create a virtual environment containing all (build
-and development) dependencies specified in `Pipfile.lock`, and drop you into
-a development shell. (To exit this shell simply type `ctrl-d` when you're
-done.)
-
-To test that everything is working correctly run the following commands from
-the project root directory.
+Install [uv](https://docs.astral.sh/uv/), then from the repository root:
 
 ```
-  PYTHONPATH=src pytest && python src/cli.py
+uv sync
+uv run prek install
+uv run pytest
 ```
 
-This should run the unit tests under the `tests` directory and display the help
-message for Cryptogrep.
+The project uses uv for environments and locking, ruff for linting and
+formatting, ty for type checking, and prek for git hooks. All of them are dev
+dependencies locked in `uv.lock`.
 
-
-## Setting up Pre-Commit Hooks
-
-The Cryptogrep repository has a workflow installed which runs `pytest` and
-`flake8` on each pull request. To run `black` (for uniform code formatting),
-`flake8` (for PEP8 code standards), and Toml file validation on each new commit
-install the pre-commit hook defined in `.pre-commit-hook.yaml` by running the
-following command in the project root.
+`uv run prek install` installs a git hook that runs the checks configured in
+`prek.toml` on each commit: ruff (lint and format), ty, and TOML, YAML and
+whitespace checks. To run them by hand:
 
 ```
-  pre-commit install
+uv run prek run --all-files   # everything
+uv run ruff check --fix       # lint
+uv run ruff format            # format
+uv run ty check               # types
 ```
 
-(The `pre-commit` command and any dependencies should be automatically
-installed by `pipenv`.)
+CI runs `prek run --all-files` and `pytest` on Linux and macOS with Python
+3.11 and 3.13. pytest treats warnings as errors.
 
-To run the pre-commit hook on a set of files from the command line, run the
-following command.
+`tests/test_report_golden.py` checks that the reports render exactly as
+cryptogrep 0.2's did, by running 0.2's report code from git history
+(commit `2ff9205`). It needs a clone with full history.
 
-```
-  pre-commit run --files <FILES TO TEST>
-```
+## How it works
 
-To test against the files staged for commit, you can simply run `pre-commit`.
+1. `Scanner` (`scanner.py`) walks the paths to scan and picks a language
+   plugin by file extension. It owns path handling: each file becomes a
+   `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
+   an `Origin` that turns locations into URIs.
+2. The plugin (`languages/<name>/`) parses the file with tree-sitter and
+   returns a `FileScan`: the file's `UsageSite`s, and the other paths its
+   result depends on, such as included headers. Each site has a `Location`
+   in the scanned file, its source text, and a target `Symbol`: a name, such
+   as `New`, plus the modules that may export it, such as
+   `{"crypto/sha512"}`.
+3. `Catalog.lookup` (`catalog.py`) matches each site's symbol against the
+   catalogs in `catalogs/<language>/` and the scanner turns each hit into a
+   `Finding`.
+4. `Cache` (`cache.py`) stores each file's usage sites in SQLite. An entry is
+   valid while the plugin's fingerprint (its code, queries and configuration,
+   the core modules that build sites, and the tree-sitter and grammar
+   versions) and the SHA-256 of the file and of each dependency are
+   unchanged. Locations are stored without their file, and rebuilt with the
+   `SourceFile` being scanned.
+5. `scan` prints findings as JSON. The reports (`report.py`) render them as
+   tables. `build` (`build.py`) asks a plugin for a library's definitions and
+   classifies them with the keyword lists in `data/keywords.toml`.
 
+## Adding a library
 
-## Testing and Code Coverage
+1. Generate a catalog with `cryptogrep build` and review it.
+2. Save it as `src/cryptogrep/catalogs/<language>/<library>.toml`.
+3. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
+   library's functions. End each line that should match with
+   `// expect: <api type>, ...`. Lines without an annotation must not
+   match.
+4. Run `uv run pytest tests/test_fixtures.py`.
 
-Cryptogrep uses `pytest` for unit testing the code base to get a code coverage
-report, run the following command.
+## Adding a language
 
-```
-  PYTHONPATH=src pytest --cov=cryptogrep
-```
+1. Check that `tree-sitter-language-pack` has a grammar for it:
+   `uv run python -c "import tree_sitter_language_pack as p; print(p.has_language('python'))"`.
+2. Create `src/cryptogrep/languages/<name>/` with:
+   - `language.toml`: `name` (the package name), `grammar` and `extensions`.
+   - `queries.scm`: tree-sitter queries. By convention, `@import.*` captures
+     imports, `@call.*` or `@use.*` captures uses and `@def.name` captures
+     definitions.
+   - `__init__.py`: `class Plugin(LanguagePlugin)` implementing
+     `scan_file(file: SourceFile) -> FileScan`. It reads `file.path`, turns
+     import captures into a map from local names to module paths, and turns
+     each use into a `UsageSite` whose target is a `Symbol`, located with
+     `Location.from_node(file, data, node)`. It never rewrites the path.
+     Implement `definitions(path, root)` to support `build`.
+3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
+   `tests/fixtures/<name>/`.
 
-
-## Troubleshooting
-
-If `git commit` fails because `black` has reformatted one or more files you
-will get the following message.
-
-```
-black....................................................................Failed
-- hook id: black
-- files were modified by this hook
-```
-
-To commit you need to re-add the reformatted files using `git add` (since they
-have been updated by `black`).
+Language knowledge belongs in the plugin and library knowledge in the
+catalogs; the core knows about neither. The Go plugin
+(`languages/go/__init__.py`) is the simplest example. The C/C++ plugin shows
+include resolution and file dependencies.

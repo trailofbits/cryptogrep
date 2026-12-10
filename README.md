@@ -2,190 +2,132 @@
 
 [![CI](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yaml/badge.svg)](https://github.com/trailofbits/cryptogrep/actions/workflows/ci.yaml)
 
-Find and audit use of cryptographic APIs in your code base.
-
+Find and audit use of cryptographic APIs in your code base, without building it.
 
 ## Overview
 
-Cryptogrep uses tree-sitter parsers to parse your code base and then tries to
-match function calls against the APIs of known cryptographic libraries. It
-comes with built in support for the following cryptographic APIs:
+Cryptogrep parses your code with tree-sitter and resolves each function call
+through the file's imports or includes. It then looks the call up in catalogs
+of known cryptographic libraries. It comes with catalogs for:
 
-  - `Botan` (C/C++)
-  - `GnuTLS` (C/C++)
-  - `libgcrypt` (C/C++)
-  - `libsodium` (C/C++)
-  - `libtomcrypt` (C/C++)
-  - `mbedtls` (C/C++)
-  - `Monocypher` (C/C++)
-  - `NaCl` (C/C++)
-  - `Nettle` (C/C++)
-  - `OpenSSL` (C/C++)
-  - `Sweet B` (C++)
-  - `tweetnacl` (C/C++)
-  - `Windows Crypto API` (C/C++)
-  - `crypto` (Go)
-  - `Tink` (Go)
+| Language | Libraries |
+|---|---|
+| C/C++ | Botan, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
+| Go | `crypto` (standard library), Tink |
 
-And, it is easy to add support for new libraries!
+Matching is exact: a call is reported only if its name, resolved through the
+file's imports, is listed in a catalog. In C and C++, local includes
+(`#include "..."`) are followed relative to the including file, so a call
+counts if the header that declares it is included directly or through local
+headers. System includes (`#include <...>`) are not followed.
 
+Adding libraries and languages is easy (see below).
 
 ## Installing
 
-To clone the repository, use the `--recursive` flag to initialize the
-tree-sitter submodules. Alternatively, if you've already cloned or downloaded
-the repository, run
+Cryptogrep needs Python 3.11 or later.
 
 ```
-  git submodule update --init
+uv tool install git+https://github.com/trailofbits/cryptogrep
+# or
+pipx install git+https://github.com/trailofbits/cryptogrep
 ```
 
-to initialize submodules. To install Cryptogrep, run
+Language grammars are downloaded the first time each language is scanned.
 
-```
-  python3 setup.py install
-```
-
-
-## Scanning a Code Base
+## Scanning a code base
 
 ![Output from cryptogrep report](doc/cryptogrep-report.gif)
 
+All scanning commands take the files or directories to scan as arguments, and
+scan the current directory by default. Use `-l LANGUAGE` (repeatable) to
+restrict languages. Run any command with `--help` for all options.
 
-### `cryptogrep report libraries`
+- `cryptogrep report libraries` lists the libraries used and the API types
+  (algorithms, protocols) used from each. API types considered deprecated,
+  such as MD5 and SHA-1, are highlighted.
+- `cryptogrep report hotspots` lists, for each API type, the files that use it
+  the most.
+- `cryptogrep report api-type -t 'asymmetric/*'` lists every use of the API
+  types matching a pattern, as `relative/path#L12-L14`. The pattern matches
+  from the right, like Python's `PurePath.match`.
+- `cryptogrep scan` prints all findings as JSON for further processing. Each
+  finding has a `uri` that names the file and lines, such as
+  `file:///src/main.go#L3-L3`, the matched `text`, and the `library`,
+  `module` and `api_type`.
 
-To generate a quick report of which cryptographic APIs are used throughout
-a code base you simply run `cryptogrep report libraries`. This generates
-a report of which libraries and cryptographic algorithms and/or protocols are
-used by the code base.
+Other options:
 
-```
-  Usage: cryptogrep report libraries [OPTIONS]
+- `--exclude PATTERN` (repeatable) skips files and directories matching a
+  gitignore-like pattern, relative to each scanned directory. A pattern
+  without a slash matches at any depth, so `--exclude vendor` skips every
+  `vendor` directory. Excluded directories are never entered.
+- `--ignore-api-types REGEX` drops API types matching a regular expression,
+  e.g. `--ignore-api-types 'library|generic'`.
+- `--catalog PATH` adds a directory of catalogs (see below).
 
-    generate report of API types ordered by library.
+Symlinked directories are not followed. If a file or directory cannot be
+read, cryptogrep logs a warning, scans everything else, and exits with
+status 1.
 
-  Options:
-    -l, --language STR      source code language.  [required]
-    -p, --source-path PATH  path to source root directory (default is '.').
-    --ignore-files STR      ignore paths matching the given pattern.
-    --ignore-keywords STR   ignore keywords matching the given pattern.
-    --help                  Show this message and exit.
-```
+### The cache
 
-It also is possible to pass in a list of allowed and/or denied algorithms, and
-Cryptogrep will warn you if an algorithm or a protocol which is not allowed is
-used anywhere in the code base. (If no allow or deny list is given, Cryptogrep
-will use sensible defaults to highlight use of deprecated cryptographic
-primitives such as MD5 and SHA1.)
+Results are cached per file in `./cryptogrep.db`. A file is parsed again when
+it changes, when a header it includes changes or appears, or when cryptogrep
+itself changes. Catalogs are not part of the cache, so catalog edits and
+`--ignore-api-types` take effect immediately. Use `--cache-path PATH` (`-c`)
+to move the cache, or `--no-cache` to disable it. If cryptogrep reports that
+it cannot use the cache, delete the file.
 
+## Adding libraries
 
-### `cryptogrep report hotspots`
+A catalog is a TOML file that lists a library's symbols by module (Go import
+path or C/C++ header), with a list of API types for each:
 
-To drill down and get a report of where any of the algorithms and protocols
-reported by Cryptogrep are used, simply run `cryptogrep report hotspots`. This
-generates a report listing the source files containing a high frequency of
-calls to a given cryptographic API.
+```toml
+library = "Example"
+version = 2
 
-```
-  Usage: cryptogrep report hotspots [OPTIONS]
+[modules."example.com/crypto/aead"]
+paths = ["example.com/crypto/aead", "example.com/crypto/v2/aead"]  # optional
 
-    Generate report of hotspots ordered by API type.
-
-  Options:
-    -l, --language STR      Source code language.  [required]
-    -p, --source-path PATH  Path to source root directory (default is '.').
-    --ignore-files STR      Ignore paths matching the given pattern.
-    --ignore-keywords STR   Ignore keywords matching the given pattern.
-    --help                  Show this message and exit.
-```
-
-### `cryptogrep report api-type`
-
-To get more information about a specific family of APIs (like all asymmetric
-ciphers or all hash functions) used in the code base you can use `cryptogrep
-report api-type`. This creates a report containing all locations a specific API
-type is used. The API type can be specified as a glob-like pattern. (Thus,
-specifying `--api-type="algorithm/asymmetric/*"` would generate a report
-containing all locations where asymmetric ciphers are used in the code base.)
-The report also contains the name of the API used at each location.
-
-```
-  Usage: cryptogrep report api-type [OPTIONS]
-
-    Generate report for a specific family of API types.
-
-  Options:
-    -l, --language STR      Source code language.  [required]
-    -p, --source-path PATH  Path to source root directory (default is '.').
-    -t, --api-type STR      Include API types matching the given pattern.
-    --ignore-files STR      Ignore paths matching the given pattern.
-    --ignore-keywords STR   Ignore keywords matching the given pattern.
-    --help                  Show this message and exit.
+[modules."example.com/crypto/aead".symbols]
+"NewAESGCM" = ["algorithm/symmetric/block-cipher/AES"]
+"Open" = ["library/Example"]
 ```
 
+`paths` lists the import paths or header names under which the module can be
+imported, if there are several (for example, a library's v1 and v2 import
+paths, or an umbrella header that includes the module's header). C++ symbols
+are listed by their full qualified name, e.g. `Botan::HashFunction::create`.
 
-### `cryptogrep scan`
-
-The reports generated by Cryptogrep are made for human consumption, to get
-a quick overview of what is used where throughout the code. However, if you
-want to perform further analysis on the output it is also possible to get all
-findings generated by the tool as a JSON list. To get unprocessed JSON output
-run `cryptogrep scan`.
-
-```
-  Usage: cryptogrep scan [OPTIONS]
-
-    Scan code base for API calls.
-
-  Options:
-    -l, --language STR      Source code language.  [required]
-    -p, --source-path PATH  Path to source root directory (default is '.').
-    --ignore-files STR      Ignore paths matching the given pattern.
-    --ignore-keywords STR   Ignore keywords matching the given pattern.
-    --help                  Show this message and exit.
-```
-
-
-## Adding Support for new Libraries
-
-Adding support for new libraries is easy. Simply run `cryptogrep build` and
-pass in the root directory of the library code base. This will parse each
-source file under the given root directory, looking for function definitions.
-The resulting API definition will be written to stdout. To add the API to the
-list of APIs recognized by Cryptogrep, pipe the result to a file with the
-extension `.toml` under the `cryptogrep/data/<language>` directory. The
-`--ignore-files` option can be used to exclude tests and benchmarks. The
-`--ignore-keywords` option can be used to exclude false positives.
+`cryptogrep build` generates a first version from the library's source code.
+It lists the library's exported Go functions, or the functions declared in
+its C/C++ headers, and classifies each using generic keyword lists. Functions
+that match no keyword get the API type `library/<name>`:
 
 ```
-  Usage: cryptogrep build [OPTIONS]
-
-    Build a new library API definition.
-
-  Options:
-    -l, --language STR       Source code language.  [required]
-    -v, --version INT        Version of the API definition.  [required]
-    -n, --library-name STR   Name of the parsed library.  [required]
-    -p, --library-path PATH  Path to library root directory (default is '.').
-    --library-prefix STR     a prefix which is added to all module names
-    --ignore-files STR       Ignore paths matching the given pattern.
-    --ignore-keywords STR    ignore keywords matching the given pattern.
-    --help                   Show this message and exit.
+cryptogrep build -l go -n Example path/to/library \
+    --library-prefix example.com/crypto/ --exclude testdata > example.toml
 ```
 
+For Go, `--library-prefix` is the module path, which is prepended to each
+package directory. For C/C++, the module is the header's path after an
+`include/` directory, or its path relative to the library root.
 
-## Supported Languages
+Then review the result. To use a catalog without changing cryptogrep, put it
+in `<dir>/<language>/` (`<dir>/go/example.toml`) and pass `--catalog <dir>`.
+To ship it with cryptogrep, add it to `src/cryptogrep/catalogs/<language>/`,
+with fixtures (see [`doc/developing.md`](doc/developing.md)).
 
-Cryptogrep currently supports the following languages:
+## Supported languages
 
-  - C/C++
-  - Go
-
-Support for Rust is planned for the near future.
-
+C/C++ and Go. See [`doc/developing.md`](doc/developing.md) for how to add a
+language.
 
 ## Troubleshooting
 
-To troubleshoot any issues it is possible to increase the verbosity of the
-logging system by setting the environment variable `LOG_LEVEL` to either
-`DEBUG` (verbose output) or `TRACE` (very verbose output).
+Cryptogrep logs its progress to stderr. Set `LOG_LEVEL` to `TRACE`, `DEBUG`,
+`INFO` (the default), `WARNING` or `ERROR` to see more or less, e.g.
+`LOG_LEVEL=DEBUG cryptogrep scan`. At `DEBUG`, cryptogrep also logs each
+excluded path.

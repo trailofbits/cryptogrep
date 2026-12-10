@@ -303,3 +303,25 @@ def test_a_cloned_checkout_scans_with_permalinks(tmp_path: Path) -> None:
             Path("pkg/main.go"),
         )
     ]
+
+
+def test_cloned_symlinks_do_not_reach_outside_the_checkout(tmp_path: Path) -> None:
+    outside = tmp_path / "outside.go"
+    outside.write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    )
+    repo = tmp_path / "upstream"
+    repo.mkdir()
+    (repo / "evil.go").symlink_to(outside)
+    git("init", "-q", "-b", "main", cwd=repo)
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    checkout = clone(repo.as_uri(), None, tmp_path / "work")
+    evil = checkout.root / "evil.go"
+    assert not evil.is_symlink()
+    assert evil.read_text() == str(outside)
+    origin = GitOrigin(
+        "https://github.com/o/r", checkout.commit, checkout.root, Host.GITHUB
+    )
+    result = create_scanner(["go"]).scan([ScanRoot(checkout.root, origin)])
+    assert [f.text for f in result.findings if f.text == "md5.Sum"] == []

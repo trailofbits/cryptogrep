@@ -189,7 +189,8 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     `url` is anything git accepts, including `file://` URLs and paths.
 
     The files are checked out to `directory/checkout`, which has no `.git`;
-    the repository is in `directory/git`. Raises `GitNotFoundError` if git
+    the repository is in `directory/git`. Symlinks are checked out as plain
+    files that contain the link's target. Raises `GitNotFoundError` if git
     is not installed and `CloneError` if git fails.
     """
     directory = Path(os.path.normpath(directory.absolute()))
@@ -200,7 +201,10 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     def run(*args: str) -> subprocess.CompletedProcess[str]:
         try:
             return subprocess.run(
-                ["git", "--git-dir", str(git_dir), *args],
+                # Symlinks are checked out as plain files holding the link's
+                # target, so that the repository cannot point the scan at
+                # files outside the checkout.
+                ["git", "-c", "core.symlinks=false", "--git-dir", str(git_dir), *args],
                 capture_output=True,
                 text=True,
                 check=False,

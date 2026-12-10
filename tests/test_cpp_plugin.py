@@ -145,3 +145,16 @@ def test_an_unreadable_header_is_logged_and_treated_as_unresolved(
     assert site.target.modules == {"openssl/rand.h", "secret.h"}
     assert f"cannot read '{secret}'\n" in log_sink.getvalue()
     assert "WARNING" in log_sink.getvalue()
+
+
+def test_a_macro_include_is_ignored(tmp_path: Path) -> None:
+    write(tmp_path / "CONFIG_FILE", "#include <openssl/rand.h>\n")
+    write(
+        tmp_path / "m.c",
+        "#include <openssl/sha.h>\n#include CONFIG_FILE\n"
+        "void g(void) { SHA256(d, 1, o); }\n",
+    )
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    [site] = result.sites
+    assert site.target.modules == {"openssl/sha.h"}
+    assert result.dependencies == frozenset()

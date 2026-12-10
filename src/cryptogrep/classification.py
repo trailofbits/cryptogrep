@@ -11,9 +11,9 @@ A fact is absent (None) when it does not apply, such as the curve of AES, and
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Hashable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypeAlias, TypeVar
 
 from . import vocabulary
 from .registry import Registry
@@ -71,7 +71,10 @@ class Unknown:
 
 Value = str | frozenset[str] | Unknown  # primitive, algorithm, operation
 Single = str | Unknown  # the other text facts
-Derived = Any  # a value, a frozenset of values, an Unknown, or None
+T = TypeVar("T", bound=Hashable)
+# A fact derived through the registry: a value, a set of two or more values
+# (one per algorithm of a set), an Unknown, or None.
+Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
 
@@ -121,10 +124,10 @@ class Classification:
         }
         return dataclasses.replace(self, **changes)
 
-    def family(self, registry: Registry) -> Derived:
+    def family(self, registry: Registry) -> Derived[str]:
         return _over_algorithms(self.algorithm, lambda a: registry.algorithm(a).family)
 
-    def basis(self, registry: Registry) -> Derived:
+    def basis(self, registry: Registry) -> Derived[str]:
         if self.algorithm is None:
             if isinstance(self.curve, str):
                 return registry.curve(self.curve).basis
@@ -135,12 +138,12 @@ class Classification:
             self.algorithm, lambda a: _single(registry.algorithm(a).basis)
         )
 
-    def quantum_safe(self, registry: Registry) -> Derived:
+    def quantum_safe(self, registry: Registry) -> Derived[bool]:
         return _over_algorithms(
             self.algorithm, lambda a: registry.algorithm(a).quantum_safe
         )
 
-    def security_bits(self, registry: Registry) -> Derived:
+    def security_bits(self, registry: Registry) -> Derived[int]:
         """
         The classical security strength: from the algorithm and its key
         length, curve or group; for keys, domain parameters and other related
@@ -454,7 +457,7 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
     return name
 
 
-def _show(value: Derived) -> str:
+def _show(value: Value | Derived[int]) -> str:
     if value is None:
         return ""
     if isinstance(value, Unknown):
@@ -473,7 +476,9 @@ def _keyed(registry: Registry, primitive: str) -> bool:
     )
 
 
-def _over_algorithms(algorithm: Value | None, fact: Callable[[str], Any]) -> Derived:
+def _over_algorithms(
+    algorithm: Value | None, fact: Callable[[str], Derived[T]]
+) -> Derived[T]:
     """
     A derived fact of one algorithm, or of a set of them: the common value,
     or the set of values. An unknown algorithm makes the fact unknown too.
@@ -482,17 +487,18 @@ def _over_algorithms(algorithm: Value | None, fact: Callable[[str], Any]) -> Der
         return algorithm
     if isinstance(algorithm, str):
         return fact(algorithm)
-    values = [fact(a) for a in sorted(algorithm)]
-    unknowns = [v for v in values if isinstance(v, Unknown)]
-    if unknowns:
-        return unknowns[0]
-    known = {v for v in values if v is not None}
+    known: list[T | frozenset[T]] = []
+    for value in map(fact, sorted(algorithm)):
+        if isinstance(value, Unknown):
+            return value
+        if value is not None:
+            known.append(value)
     if not known:
         return None
     return _single(frozenset(_flatten(known)))
 
 
-def _flatten(values: Iterable[Any]) -> Iterable[Any]:
+def _flatten(values: Iterable[T | frozenset[T]]) -> Iterator[T]:
     for value in values:
         if isinstance(value, frozenset):
             yield from value
@@ -500,7 +506,7 @@ def _flatten(values: Iterable[Any]) -> Iterable[Any]:
             yield value
 
 
-def _single(values: frozenset[Any]) -> Derived:
+def _single(values: frozenset[T]) -> T | frozenset[T]:
     return next(iter(values)) if len(values) == 1 else values
 
 

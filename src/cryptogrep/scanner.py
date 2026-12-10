@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -38,10 +39,14 @@ class Scanner:
         Yields `(root, path, plugin)` for each file to scan. A root that is a
         file is always scanned; if its extension is unknown and only one
         language is enabled, that language is used.
+
+        Paths are absolute and normalised but not symlink-resolved, so each
+        path stays under its root. A file reached through several paths is
+        yielded once, under the first.
         """
         seen: set[Path] = set()
         for root in roots:
-            root = root.resolve()
+            root = _normalise(root)
             if root.is_file():
                 plugin = self._plugin_for(root)
                 if plugin is None and len(self._plugins) == 1:
@@ -63,9 +68,9 @@ class Scanner:
             else:
                 raise FileNotFoundError(f"{root} does not exist")
             for root_dir, path, plugin in candidates:
-                path = path.resolve()
-                if path not in seen:
-                    seen.add(path)
+                key = path.resolve()
+                if key not in seen:
+                    seen.add(key)
                     yield root_dir, path, plugin
 
     def scan(self, roots: Sequence[Path]) -> list[Finding]:
@@ -94,6 +99,11 @@ class Scanner:
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
         return self._by_extension.get(path.suffix.removeprefix("."))
+
+
+def _normalise(path: Path) -> Path:
+    # Not `resolve()`: following symlinks could move a path out of its root.
+    return Path(os.path.normpath(path.absolute()))
 
 
 def create_scanner(

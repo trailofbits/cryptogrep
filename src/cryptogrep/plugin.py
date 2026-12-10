@@ -48,4 +48,7 @@ class LanguagePlugin(ABC):
 
     @abstractmethod
     def scan_file(self, path: Path) -> FileScan:
-        """Returns the usage sites in the file at `path`."""
+        """
+        Returns the usage sites in the file at `path`. Locations use `path`
+        exactly as given: the scanner owns path normalisation.
+        """

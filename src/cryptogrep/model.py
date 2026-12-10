@@ -37,7 +37,10 @@ def _column(data: bytes, offset: int, byte_column: int) -> int:
 
 @dataclass(frozen=True)
 class Location:
-    """A range in a file. `path` is absolute."""
+    """
+    A range in a file. `path` is absolute and normalised, but symlinks are
+    not resolved, so it is the path the user sees.
+    """
 
     path: Path
     span: Span

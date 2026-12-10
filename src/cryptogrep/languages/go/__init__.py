@@ -24,7 +24,6 @@ def default_package_name(import_path: str) -> str:
 
 class Plugin(LanguagePlugin):
     def scan_file(self, path: Path) -> FileScan:
-        path = path.resolve()
         data, tree = self.parse(path)
         captures = matches(self.query, tree.root_node)
         packages, dot_imports = self._imports(data, captures)

@@ -63,3 +63,26 @@ def test_scan_reports_findings(scanner, tmp_path):
         "md5.Sum",
         "algorithm/hash/MD5",
     )
+
+
+def test_symlink_outside_root_is_reported_under_link_path(scanner, tmp_path):
+    outside = write(tmp_path / "outside" / "o.go", GO_SOURCE)
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "link.go").symlink_to(outside)
+    [finding] = scanner.scan([root])
+    assert finding.location.path == root / "link.go"
+    assert finding.relative_path == Path("link.go")
+
+
+def test_walk_scans_each_file_once_under_its_first_path(scanner, tmp_path):
+    a = write(tmp_path / "a.go", GO_SOURCE)
+    (tmp_path / "b.go").symlink_to(a)
+    assert [path for _, path, _ in scanner.walk([tmp_path])] == [a]
+
+
+def test_walk_normalises_paths_without_resolving_symlinks(scanner, tmp_path):
+    write(tmp_path / "real" / "a.go", GO_SOURCE)
+    (tmp_path / "link").symlink_to(tmp_path / "real")
+    [(root, path, _)] = scanner.walk([tmp_path / "link" / "x" / ".."])
+    assert (root, path) == (tmp_path / "link", tmp_path / "link" / "a.go")

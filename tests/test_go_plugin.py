@@ -37,7 +37,7 @@ def test_scan_file_resolves_imports(tmp_path):
         ("Sum", "Sum", {"crypto/md5"}),
         ("aes.NewCipher", "NewCipher", {"crypto/aes"}),
     ]
-    assert sites[0].location.path == source.resolve()
+    assert sites[0].location.path == source
     assert sites[0].location.span == Span(8, 15, 8, 20)
 
 
@@ -64,3 +64,14 @@ def test_columns_count_characters(tmp_path):
     [site] = load_plugin("go").scan_file(source).sites
     # "é" is two bytes in UTF-8 but one character.
     assert site.location.span == Span(3, 24, 3, 31)
+
+
+def test_scan_file_keeps_the_given_path(tmp_path):
+    source = tmp_path / "real.go"
+    source.write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    )
+    link = tmp_path / "link.go"
+    link.symlink_to(source)
+    [site] = load_plugin("go").scan_file(link).sites
+    assert site.location.path == link

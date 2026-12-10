@@ -188,3 +188,30 @@ def test_quantum_safety() -> None:
         assert registry.algorithm(id).quantum_safe, id
     assert registry.algorithm("GOSTR3411-2012").quantum_safe
     assert not registry.algorithm("GOSTR3410-2012").quantum_safe
+
+
+def test_names_include_aliases() -> None:
+    names = default_registry().names()
+    assert names["tdea"] == "3DES"
+    assert names["sha256"] == "SHA-256"
+    assert names[normalise("SHA-512/256")] == "SHA-512-256"
+    assert names["arcfour"] == "RC4"
+
+
+def test_registry_ids_have_no_slash() -> None:
+    registry = default_registry()
+    assert all("/" not in a.id for a in registry.algorithms())
+
+
+def test_schema_enums_match_vocabulary() -> None:
+    defs = json.loads(SCHEMA.read_bytes())["$defs"]
+    assert defs["primitive"]["enum"] == list(vocabulary.PRIMITIVES)
+    assert defs["mode"]["enum"] == list(vocabulary.MODES)
+    assert defs["padding"]["enum"] == list(vocabulary.PADDINGS)
+
+
+def test_curve_sources() -> None:
+    registry = default_registry()
+    assert registry.curve("P-256").security_bits == 128
+    assert registry.curve("Curve448").security_bits == 224
+    assert "prime256v1" in registry.curve("P-256").aliases

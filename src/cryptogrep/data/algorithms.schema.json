@@ -1,0 +1,99 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep algorithm registry",
+    "description": "Algorithm families with their variants, and elliptic curves. Facts only, never verdicts: verdicts belong in policies.",
+    "type": "object",
+    "required": ["version", "families", "curves"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {"type": "string"},
+        "version": {"const": 1},
+        "families": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/family"}
+        },
+        "curves": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/curve"}
+        }
+    },
+    "$defs": {
+        "id": {
+            "description": "Registry IDs never contain '/', so that a label has at most two parts.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
+        },
+        "primitive": {
+            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner"]
+        },
+        "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr"]},
+        "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw"]},
+        "strength": {
+            "description": "How the security strength follows from the parameters: the key length (symmetric), the modulus length (modulus: SP 800-57 Part 1 Rev. 5, Table 2) or the curve (curve).",
+            "enum": ["symmetric", "modulus", "curve"]
+        },
+        "bits": {"type": "integer", "minimum": 1},
+        "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "facts": {
+            "description": "Facts shared by families and variants. A variant inherits every fact its family has and does not set.",
+            "type": "object",
+            "properties": {
+                "quantum_safe": {"type": "boolean"},
+                "strength": {"$ref": "#/$defs/strength"},
+                "key_bits": {"$ref": "#/$defs/bits"},
+                "curve": {"type": "string"},
+                "mode": {"$ref": "#/$defs/mode"},
+                "padding": {"$ref": "#/$defs/padding"},
+                "hash": {"type": "string"},
+                "security_bits": {"$ref": "#/$defs/bits"},
+                "components": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        },
+        "family": {
+            "allOf": [{"$ref": "#/$defs/facts"}],
+            "required": ["primitives", "quantum_safe"],
+            "unevaluatedProperties": false,
+            "properties": {
+                "primitives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}},
+                "key_sizes": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/bits"}},
+                "addition": {
+                    "description": "Why cryptogrep adds a family that CycloneDX's registry does not have.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "variants": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"$ref": "#/$defs/id"},
+                    "additionalProperties": {"$ref": "#/$defs/variant"}
+                }
+            }
+        },
+        "variant": {
+            "allOf": [{"$ref": "#/$defs/facts"}],
+            "unevaluatedProperties": false,
+            "properties": {
+                "primitive": {
+                    "description": "Narrows the family's primitives for this variant.",
+                    "$ref": "#/$defs/primitive"
+                }
+            }
+        },
+        "curve": {
+            "type": "object",
+            "required": ["security_bits", "source"],
+            "additionalProperties": false,
+            "properties": {
+                "security_bits": {"$ref": "#/$defs/bits"},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        }
+    }
+}

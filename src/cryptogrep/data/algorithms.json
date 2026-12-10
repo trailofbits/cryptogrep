@@ -1,0 +1,1175 @@
+{
+    "$schema": "algorithms.schema.json",
+    "version": 1,
+    "families": {
+        "RSASSA-PKCS1": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "padding": "pkcs1v15",
+            "source": "RFC 8017"
+        },
+        "RSASSA-PSS": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "source": "RFC 8017"
+        },
+        "RSA-X931": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "source": "ANSI X9.31"
+        },
+        "RSAES-PKCS1": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "padding": "pkcs1v15",
+            "source": "RFC 8017"
+        },
+        "RSAES-OAEP": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "padding": "oaep",
+            "source": "RFC 8017"
+        },
+        "EdDSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "source": "FIPS 186-5",
+            "variants": {
+                "Ed25519": {
+                    "curve": "Edwards25519"
+                },
+                "Ed448": {
+                    "curve": "Edwards448"
+                }
+            }
+        },
+        "ECDSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "source": "FIPS 186-5"
+        },
+        "ECIES": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "curve"
+        },
+        "HPKE": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false
+        },
+        "MQV": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "variants": {
+                "FFMQV": {
+                    "strength": "modulus",
+                    "source": "SP 800-56A Rev. 3"
+                },
+                "ECMQV": {
+                    "strength": "curve",
+                    "source": "SP 800-56A Rev. 3"
+                }
+            }
+        },
+        "ElGamal": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus"
+        },
+        "DSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "source": "FIPS 186-4"
+        },
+        "ECDH": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "source": "SP 800-56A Rev. 3",
+            "variants": {
+                "X25519": {
+                    "curve": "Curve25519",
+                    "source": "RFC 7748"
+                },
+                "X448": {
+                    "curve": "Curve448",
+                    "source": "RFC 7748"
+                }
+            }
+        },
+        "FFDH": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "aliases": [
+                "DH",
+                "Diffie-Hellman"
+            ],
+            "source": "SP 800-56A Rev. 3"
+        },
+        "SRP": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "source": "RFC 5054"
+        },
+        "J-PAKE": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false
+        },
+        "SHA-1": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "SHA1",
+                "SHA-160"
+            ],
+            "source": "FIPS 180-4"
+        },
+        "SHA-2": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "FIPS 180-4",
+            "variants": {
+                "SHA-224": {},
+                "SHA-256": {},
+                "SHA-384": {},
+                "SHA-512": {},
+                "SHA-512-224": {
+                    "aliases": [
+                        "SHA-512/224"
+                    ]
+                },
+                "SHA-512-256": {
+                    "aliases": [
+                        "SHA-512/256"
+                    ]
+                }
+            }
+        },
+        "SHA-3": {
+            "primitives": [
+                "hash",
+                "mac",
+                "xof"
+            ],
+            "quantum_safe": true,
+            "source": "FIPS 202",
+            "variants": {
+                "SHA3-224": {
+                    "primitive": "hash"
+                },
+                "SHA3-256": {
+                    "primitive": "hash"
+                },
+                "SHA3-384": {
+                    "primitive": "hash"
+                },
+                "SHA3-512": {
+                    "primitive": "hash"
+                },
+                "SHAKE128": {
+                    "primitive": "xof"
+                },
+                "SHAKE256": {
+                    "primitive": "xof"
+                },
+                "cSHAKE128": {
+                    "primitive": "xof"
+                },
+                "cSHAKE256": {
+                    "primitive": "xof"
+                },
+                "KMAC128": {
+                    "primitive": "mac"
+                },
+                "KMAC256": {
+                    "primitive": "mac"
+                }
+            }
+        },
+        "AES": {
+            "primitives": [
+                "aead",
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ],
+            "source": "FIPS 197",
+            "variants": {
+                "AES-128": {
+                    "key_bits": 128
+                },
+                "AES-192": {
+                    "key_bits": 192
+                },
+                "AES-256": {
+                    "key_bits": 256
+                },
+                "AES-ECB": {
+                    "primitive": "block-cipher",
+                    "mode": "ecb"
+                },
+                "AES-CBC": {
+                    "primitive": "block-cipher",
+                    "mode": "cbc"
+                },
+                "AES-CFB": {
+                    "primitive": "block-cipher",
+                    "mode": "cfb"
+                },
+                "AES-OFB": {
+                    "primitive": "block-cipher",
+                    "mode": "ofb"
+                },
+                "AES-CTR": {
+                    "primitive": "block-cipher",
+                    "mode": "ctr"
+                },
+                "AES-GCM": {
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "source": "SP 800-38D"
+                },
+                "AES-CCM": {
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "source": "SP 800-38C"
+                },
+                "AES-GCM-SIV": {
+                    "primitive": "aead",
+                    "source": "RFC 8452"
+                }
+            }
+        },
+        "HKDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 5869"
+        },
+        "HMAC": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "FIPS 198-1",
+            "variants": {
+                "HMAC-SHA-1": {
+                    "hash": "SHA-1"
+                },
+                "HMAC-SHA-256": {
+                    "hash": "SHA-256"
+                },
+                "HMAC-SHA-384": {
+                    "hash": "SHA-384"
+                },
+                "HMAC-SHA-512": {
+                    "hash": "SHA-512"
+                }
+            }
+        },
+        "CMAC": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-38B"
+        },
+        "UMAC": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 4418"
+        },
+        "ChaCha": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric"
+        },
+        "Poly1305": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 8439"
+        },
+        "ChaCha20": {
+            "primitives": [
+                "aead",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 256,
+            "source": "RFC 8439",
+            "variants": {
+                "XChaCha20": {
+                    "primitive": "stream-cipher"
+                },
+                "ChaCha20-Poly1305": {
+                    "primitive": "aead",
+                    "components": [
+                        "ChaCha20",
+                        "Poly1305"
+                    ],
+                    "source": "RFC 8439"
+                },
+                "XChaCha20-Poly1305": {
+                    "primitive": "aead",
+                    "components": [
+                        "XChaCha20",
+                        "Poly1305"
+                    ]
+                }
+            }
+        },
+        "Salsa20": {
+            "primitives": [
+                "aead",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 256,
+            "variants": {
+                "XSalsa20": {
+                    "primitive": "stream-cipher"
+                },
+                "XSalsa20-Poly1305": {
+                    "primitive": "aead",
+                    "components": [
+                        "XSalsa20",
+                        "Poly1305"
+                    ],
+                    "aliases": [
+                        "secretbox"
+                    ]
+                }
+            }
+        },
+        "RC4": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "aliases": [
+                "ARC4",
+                "ARCFOUR"
+            ]
+        },
+        "3DES": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "aliases": [
+                "TDEA",
+                "Triple DES",
+                "DES-EDE"
+            ],
+            "source": "SP 800-67 Rev. 2",
+            "variants": {
+                "3DES-2KEY": {
+                    "key_bits": 112,
+                    "security_bits": 80,
+                    "aliases": [
+                        "2TDEA",
+                        "DES-EDE2"
+                    ],
+                    "source": "SP 800-57 Part 1 Rev. 5, Table 2"
+                },
+                "3DES-3KEY": {
+                    "key_bits": 168,
+                    "security_bits": 112,
+                    "aliases": [
+                        "3TDEA",
+                        "DES-EDE3"
+                    ],
+                    "source": "SP 800-57 Part 1 Rev. 5, Table 2"
+                }
+            }
+        },
+        "DES": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 56,
+            "source": "FIPS 46-3 (withdrawn 2005)"
+        },
+        "IDEA": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128
+        },
+        "RC2": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "source": "RFC 2268"
+        },
+        "ML-DSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "Dilithium"
+            ],
+            "source": "FIPS 204",
+            "variants": {
+                "ML-DSA-44": {
+                    "security_bits": 128,
+                    "source": "NIST IR 8547, Table 3"
+                },
+                "ML-DSA-65": {
+                    "security_bits": 192,
+                    "source": "NIST IR 8547, Table 3"
+                },
+                "ML-DSA-87": {
+                    "security_bits": 256,
+                    "source": "NIST IR 8547, Table 3"
+                }
+            }
+        },
+        "Composite-ML-DSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true
+        },
+        "SLH-DSA": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "SPHINCS+"
+            ],
+            "source": "FIPS 205"
+        },
+        "Falcon": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "FN-DSA"
+            ]
+        },
+        "XMSS": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-208"
+        },
+        "LMS": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-208"
+        },
+        "ML-KEM": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "Kyber"
+            ],
+            "source": "FIPS 203",
+            "variants": {
+                "ML-KEM-512": {
+                    "security_bits": 128,
+                    "source": "NIST IR 8547, Table 5"
+                },
+                "ML-KEM-768": {
+                    "security_bits": 192,
+                    "source": "NIST IR 8547, Table 5"
+                },
+                "ML-KEM-1024": {
+                    "security_bits": 256,
+                    "source": "NIST IR 8547, Table 5"
+                }
+            }
+        },
+        "HQC": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": true
+        },
+        "FrodoKEM": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": true
+        },
+        "Classic-McEliece": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "McEliece"
+            ]
+        },
+        "BIKE": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": true
+        },
+        "IKE-PRF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "ANSI-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "SSH-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "TLS-PRF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "GOST": {
+            "primitives": [
+                "block-cipher",
+                "hash",
+                "mac",
+                "signature"
+            ],
+            "quantum_safe": true,
+            "variants": {
+                "GOST28147": {
+                    "primitive": "block-cipher",
+                    "strength": "symmetric",
+                    "key_bits": 256,
+                    "aliases": [
+                        "GOST 28147-89",
+                        "Magma"
+                    ],
+                    "source": "RFC 5830"
+                },
+                "GOSTR3411-2012": {
+                    "primitive": "hash",
+                    "aliases": [
+                        "Streebog"
+                    ],
+                    "source": "RFC 6986"
+                },
+                "GOSTR3410-2012": {
+                    "primitive": "signature",
+                    "quantum_safe": false,
+                    "strength": "curve",
+                    "source": "RFC 7091"
+                }
+            }
+        },
+        "SM2": {
+            "primitives": [
+                "key-agreement",
+                "public-key-encryption",
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "curve": "SM2-P256",
+            "source": "GB/T 32918"
+        },
+        "SM3": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "GB/T 32905-2016"
+        },
+        "SM4": {
+            "primitives": [
+                "aead",
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128,
+            "source": "GB/T 32907-2016"
+        },
+        "SM9": {
+            "primitives": [
+                "kem",
+                "key-agreement",
+                "signature"
+            ],
+            "quantum_safe": false
+        },
+        "SEED": {
+            "primitives": [
+                "aead",
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128,
+            "source": "RFC 4269"
+        },
+        "ARIA": {
+            "primitives": [
+                "aead",
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ],
+            "source": "RFC 5794"
+        },
+        "CAMELLIA": {
+            "primitives": [
+                "aead",
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ],
+            "source": "RFC 3713"
+        },
+        "Twofish": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ]
+        },
+        "Blowfish": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric"
+        },
+        "Skipjack": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 80
+        },
+        "SP800-108": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-108 Rev. 1"
+        },
+        "SP800-56C": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-56C Rev. 2"
+        },
+        "BLAKE2": {
+            "primitives": [
+                "hash",
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 7693",
+            "variants": {
+                "BLAKE2b": {},
+                "BLAKE2s": {}
+            }
+        },
+        "BLAKE3": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true
+        },
+        "X3DH": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false
+        },
+        "BLS": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false
+        },
+        "OPAQUE": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false
+        },
+        "MILENAGE": {
+            "primitives": [
+                "kdf",
+                "mac"
+            ],
+            "quantum_safe": true
+        },
+        "SPAKE2": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false
+        },
+        "SPAKE2PLUS": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false
+        },
+        "TUAK": {
+            "primitives": [
+                "kdf",
+                "mac"
+            ],
+            "quantum_safe": true
+        },
+        "ZUC": {
+            "primitives": [
+                "mac",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128
+        },
+        "SNOW3G": {
+            "primitives": [
+                "mac",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128
+        },
+        "3GPP-XOR": {
+            "primitives": [
+                "kdf",
+                "mac"
+            ],
+            "quantum_safe": true
+        },
+        "MD2": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 1319"
+        },
+        "MD4": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 1320"
+        },
+        "MD5": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 1321"
+        },
+        "RIPEMD": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "variants": {
+                "RIPEMD-128": {},
+                "RIPEMD-160": {},
+                "RIPEMD-256": {},
+                "RIPEMD-320": {}
+            }
+        },
+        "Whirlpool": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true
+        },
+        "Serpent": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ]
+        },
+        "CAST5": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "aliases": [
+                "CAST-128"
+            ],
+            "source": "RFC 2144"
+        },
+        "CAST6": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "aliases": [
+                "CAST-256"
+            ],
+            "source": "RFC 2612"
+        },
+        "RC5": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric"
+        },
+        "RC6": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric"
+        },
+        "HC": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric"
+        },
+        "RABBIT": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128,
+            "source": "RFC 4503"
+        },
+        "Ascon": {
+            "primitives": [
+                "aead",
+                "hash",
+                "xof"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-232",
+            "variants": {
+                "Ascon-AEAD128": {
+                    "primitive": "aead",
+                    "key_bits": 128,
+                    "security_bits": 128
+                },
+                "Ascon-Hash256": {
+                    "primitive": "hash"
+                },
+                "Ascon-XOF128": {
+                    "primitive": "xof"
+                }
+            }
+        },
+        "SipHash": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true
+        },
+        "Argon2": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 9106",
+            "variants": {
+                "Argon2d": {},
+                "Argon2i": {},
+                "Argon2id": {}
+            }
+        },
+        "PBKDF1": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 8018"
+        },
+        "PBKDF2": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-132"
+        },
+        "PBES1": {
+            "primitives": [
+                "block-cipher",
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 8018"
+        },
+        "PBES2": {
+            "primitives": [
+                "block-cipher",
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 8018"
+        },
+        "PBMAC1": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true
+        },
+        "bcrypt": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "scrypt": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 7914"
+        },
+        "yescrypt": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true
+        },
+        "CMEA": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true
+        },
+        "Fortuna": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true
+        },
+        "Yarrow": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true
+        },
+        "CTR_DRBG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-90A Rev. 1"
+        },
+        "Hash_DRBG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-90A Rev. 1"
+        },
+        "HMAC_DRBG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "source": "SP 800-90A Rev. 1"
+        }
+    },
+    "curves": {
+        "secp160r1": {
+            "security_bits": 80,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)"
+        },
+        "P-192": {
+            "security_bits": 80,
+            "aliases": [
+                "secp192r1",
+                "prime192v1"
+            ],
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)"
+        },
+        "P-224": {
+            "security_bits": 112,
+            "aliases": [
+                "secp224r1"
+            ],
+            "source": "SP 800-186, Table 1"
+        },
+        "P-256": {
+            "security_bits": 128,
+            "aliases": [
+                "secp256r1",
+                "prime256v1"
+            ],
+            "source": "SP 800-186, Table 1"
+        },
+        "P-384": {
+            "security_bits": 192,
+            "aliases": [
+                "secp384r1"
+            ],
+            "source": "SP 800-186, Table 1"
+        },
+        "P-521": {
+            "security_bits": 256,
+            "aliases": [
+                "secp521r1"
+            ],
+            "source": "SP 800-186, Table 1"
+        },
+        "secp256k1": {
+            "security_bits": 128,
+            "source": "SP 800-186, Appendix H"
+        },
+        "brainpoolP224r1": {
+            "security_bits": 112,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)"
+        },
+        "brainpoolP256r1": {
+            "security_bits": 128,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)"
+        },
+        "brainpoolP320r1": {
+            "security_bits": 128,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)"
+        },
+        "brainpoolP384r1": {
+            "security_bits": 192,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 384-511)"
+        },
+        "brainpoolP512r1": {
+            "security_bits": 256,
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 512+)"
+        },
+        "Curve25519": {
+            "security_bits": 128,
+            "source": "SP 800-186, Table 1"
+        },
+        "Curve448": {
+            "security_bits": 224,
+            "source": "SP 800-186, Table 1"
+        },
+        "Edwards25519": {
+            "security_bits": 128,
+            "source": "SP 800-186, Table 1"
+        },
+        "Edwards448": {
+            "security_bits": 224,
+            "source": "SP 800-186, Table 1"
+        },
+        "SM2-P256": {
+            "security_bits": 128,
+            "aliases": [
+                "sm2p256v1"
+            ],
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)"
+        }
+    }
+}

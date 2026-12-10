@@ -190,3 +190,20 @@ def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -
         locked.chmod(0o755)
     assert [f.relative_path for f in result.findings] == [Path("a.go")]
     assert result.unreadable == [locked]
+
+
+def test_scan_continues_past_a_directory_that_cannot_be_entered(
+    scanner: Scanner, tmp_path: Path
+) -> None:
+    write(tmp_path / "a.go", GO_SOURCE)
+    noexec = tmp_path / "noexec"
+    write(noexec / "b.go", GO_SOURCE)
+    noexec.chmod(0o644)
+    try:
+        if os.access(noexec, os.X_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = scanner.scan([tmp_path])
+    finally:
+        noexec.chmod(0o755)
+    assert [f.relative_path for f in result.findings] == [Path("a.go")]
+    assert result.unreadable == [noexec / "b.go"]

@@ -96,7 +96,11 @@ class Scanner:
             else:
                 raise FileNotFoundError(f"{root} does not exist")
             for root_dir, path, plugin in candidates:
-                key = path.resolve()
+                try:
+                    key = path.resolve()
+                except OSError as e:
+                    on_error(path, e)
+                    continue
                 if key not in seen:
                     seen.add(key)
                     yield root_dir, path, plugin
@@ -122,7 +126,12 @@ class Scanner:
                 if plugin is None or self._excluded(prefix + name, is_dir=False):
                     continue
                 path = Path(directory, name)
-                if path.is_file():
+                try:
+                    is_file = path.is_file()
+                except OSError as e:
+                    on_error(path, e)
+                    continue
+                if is_file:
                     yield root, path, plugin
 
     def _excluded(self, relative: str, is_dir: bool) -> bool:

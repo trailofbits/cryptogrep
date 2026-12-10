@@ -93,11 +93,10 @@ def test_plugin_class_must_be_a_language_plugin(
 def make_plugin_package(directory: Path, name: str) -> None:
     directory.mkdir()
     (directory / "__init__.py").write_text(
-        "from pathlib import Path\n"
-        "from cryptogrep.model import FileScan\n"
+        "from cryptogrep.model import FileScan, SourceFile\n"
         "from cryptogrep.plugin import LanguagePlugin\n"
         "class Plugin(LanguagePlugin):\n"
-        "    def scan_file(self, path: Path) -> FileScan:\n"
+        "    def scan_file(self, file: SourceFile) -> FileScan:\n"
         "        return FileScan([])\n"
     )
     (directory / "language.toml").write_text(

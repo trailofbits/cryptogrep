@@ -59,5 +59,5 @@ def test_fixture(language: str, path: Path) -> None:
     scanner = create_scanner([language])
     actual: defaultdict[int, Counter[str]] = defaultdict(Counter)
     for finding in scanner.scan([path]).findings:
-        actual[finding.location.span.start_line][finding.api_type] += 1
+        actual[finding.location.start_line][finding.api_type] += 1
     assert dict(actual) == expected_findings(path.read_text(encoding="utf-8"))

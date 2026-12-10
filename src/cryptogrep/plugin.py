@@ -10,7 +10,7 @@ from pathlib import Path
 import tree_sitter
 
 from . import __version__
-from .model import FileScan
+from .model import FileScan, SourceFile
 from .treesitter import Grammar
 
 # The core modules whose code shapes usage sites, and the distributions that
@@ -51,10 +51,11 @@ class LanguagePlugin(ABC):
         return data, self.grammar.parse(data)
 
     @abstractmethod
-    def scan_file(self, path: Path) -> FileScan:
+    def scan_file(self, file: SourceFile) -> FileScan:
         """
-        Returns the usage sites in the file at `path`. Locations use `path`
-        exactly as given: the scanner owns path normalisation.
+        Returns the usage sites in `file`. Plugins read `file.path` and pass
+        `file` to `Location.from_node`; they never rewrite the path (the
+        scanner owns path normalisation).
         """
 
 

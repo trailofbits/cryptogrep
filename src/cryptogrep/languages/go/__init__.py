@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from pathlib import Path
 
-from ...model import FileScan, Location, Span, Symbol, UsageSite
+from ...model import FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
 
@@ -29,8 +28,8 @@ def default_package_name(import_path: str) -> str:
 
 
 class Plugin(LanguagePlugin):
-    def scan_file(self, path: Path) -> FileScan:
-        data, tree = self.parse(path)
+    def scan_file(self, file: SourceFile) -> FileScan:
+        data, tree = self.parse(file.path)
         captures = matches(self.query, tree.root_node)
         packages, dot_imports = self._imports(data, captures)
         sites: list[UsageSite] = []
@@ -53,7 +52,7 @@ class Plugin(LanguagePlugin):
                 UsageSite(
                     target=Symbol(name, frozenset(modules)),
                     text=node_text(data, use),
-                    location=Location(path, Span.from_node(data, use)),
+                    location=Location.from_node(file, data, use),
                 )
             )
         return FileScan(sites)

@@ -1,21 +1,44 @@
 from pathlib import Path
 
-from cryptogrep.model import Finding, Location, Span
+from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
 
 
-def test_location_uri() -> None:
-    location = Location(Path("/src/my code/main.go"), Span(3, 5, 4, 15))
-    assert location.uri == "file:///src/my%20code/main.go#L3C5-L4C15"
+def local(path: str) -> SourceFile:
+    return SourceFile(Path(path), LocalOrigin())
 
 
-def test_location_uri_encodes_non_ascii_characters() -> None:
-    location = Location(Path("/src/dir é/ü.go"), Span(1, 1, 1, 2))
-    assert location.uri == "file:///src/dir%20%C3%A9/%C3%BC.go#L1C1-L1C2"
+def test_local_uri_names_lines_only() -> None:
+    location = Location(local("/src/my code/main.go"), 3, 5, 4, 15)
+    assert location.uri == "file:///src/my%20code/main.go#L3-L4"
+
+
+def test_single_line_uri_repeats_the_line() -> None:
+    location = Location(local("/src/main.go"), 7, 2, 7, 9)
+    assert location.uri == "file:///src/main.go#L7-L7"
+
+
+def test_fragment_names_lines() -> None:
+    assert Location(local("/src/main.go"), 3, 5, 4, 15).fragment == "L3-L4"
+
+
+def test_str_is_the_uri() -> None:
+    location = Location(local("/src/main.go"), 7, 2, 7, 9)
+    assert str(location) == location.uri
+
+
+def test_uri_comes_from_the_origin() -> None:
+    class FakeOrigin:
+        def uri(self, path: Path, start_line: int, end_line: int) -> str:
+            return f"fake:{path.name}:{start_line}:{end_line}"
+
+    location = Location(SourceFile(Path("/src/main.go"), FakeOrigin()), 3, 1, 4, 2)
+    assert str(location) == "fake:main.go:3:4"
+    assert location.path == Path("/src/main.go")
 
 
 def test_finding_to_dict() -> None:
     finding = Finding(
-        location=Location(Path("/src/pkg/main.go"), Span(3, 5, 3, 15)),
+        location=Location(local("/src/pkg/main.go"), 3, 5, 3, 15),
         root=Path("/src"),
         text="sha512.New",
         library="crypto",
@@ -24,7 +47,7 @@ def test_finding_to_dict() -> None:
     )
     assert finding.relative_path == Path("pkg/main.go")
     assert finding.to_dict() == {
-        "uri": "file:///src/pkg/main.go#L3C5-L3C15",
+        "uri": "file:///src/pkg/main.go#L3-L3",
         "path": "/src/pkg/main.go",
         "relative_path": "pkg/main.go",
         "start_line": 3,

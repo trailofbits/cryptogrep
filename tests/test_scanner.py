@@ -7,7 +7,7 @@ import pytest
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
-from cryptogrep.model import FileScan
+from cryptogrep.model import FileScan, LocalOrigin, SourceFile
 from cryptogrep.scanner import Scanner, UnknownFileTypeError, create_scanner
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
@@ -133,6 +133,16 @@ def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
     )
 
 
+def test_scan_locations_use_a_local_origin_under_the_root(
+    scanner: Scanner, tmp_path: Path
+) -> None:
+    write(tmp_path / "main.go", GO_SOURCE)
+    [finding] = scanner.scan([tmp_path]).findings
+    assert isinstance(finding.location.file.origin, LocalOrigin)
+    assert finding.location.path == tmp_path / "main.go"
+    assert finding.location.path.is_relative_to(tmp_path)
+
+
 def test_symlink_outside_root_is_reported_under_link_path(
     scanner: Scanner, tmp_path: Path
 ) -> None:
@@ -170,10 +180,10 @@ def test_scan_continues_after_unreadable_files(
     plugin = load_plugin("go")
     scan_file = plugin.scan_file
 
-    def failing_scan_file(path: Path) -> FileScan:
-        if path == bad:
-            raise PermissionError(13, "Permission denied", str(path))
-        return scan_file(path)
+    def failing_scan_file(file: SourceFile) -> FileScan:
+        if file.path == bad:
+            raise PermissionError(13, "Permission denied", str(file.path))
+        return scan_file(file)
 
     monkeypatch.setattr(plugin, "scan_file", failing_scan_file)
     catalog = Catalog()

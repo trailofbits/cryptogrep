@@ -3,31 +3,31 @@ from __future__ import annotations
 import codecs
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Protocol
 
 import tree_sitter
 
 
+class Origin(Protocol):
+    """Where scanned files come from. Turns a file location into a URI."""
+
+    def uri(self, path: Path, start_line: int, end_line: int) -> str: ...
+
+
 @dataclass(frozen=True)
-class Span:
-    """
-    A 1-based source range. Columns count characters (Unicode code points),
-    not bytes, so they match what an editor shows.
-    """
+class LocalOrigin:
+    """Files on the local file system: `file:///src/main.go#L3-L4`."""
 
-    start_line: int
-    start_column: int
-    end_line: int
-    end_column: int
+    def uri(self, path: Path, start_line: int, end_line: int) -> str:
+        return f"{path.as_uri()}#L{start_line}-L{end_line}"
 
-    @staticmethod
-    def from_node(data: bytes, node: tree_sitter.Node) -> Span:
-        """Returns the span of `node` in `data`, the bytes it was parsed from."""
-        return Span(
-            start_line=node.start_point[0] + 1,
-            start_column=_column(data, node.start_byte, node.start_point[1]),
-            end_line=node.end_point[0] + 1,
-            end_column=_column(data, node.end_byte, node.end_point[1]),
-        )
+
+@dataclass(frozen=True)
+class SourceFile:
+    """A file to scan. `path` is absolute and normalised (not symlink-resolved)."""
+
+    path: Path
+    origin: Origin
 
 
 def _column(data: bytes, offset: int, byte_column: int) -> int:
@@ -43,21 +43,44 @@ def _column(data: bytes, offset: int, byte_column: int) -> int:
 @dataclass(frozen=True)
 class Location:
     """
-    A range in a file. `path` is absolute and normalised, but symlinks are
-    not resolved, so it is the path the user sees.
+    A range in a source file. Lines and columns are 1-based, and columns count
+    characters (Unicode code points), so they match an editor. Columns are kept
+    for precise output formats (e.g. SARIF) but are not shown to users.
     """
 
-    path: Path
-    span: Span
+    file: SourceFile
+    start_line: int
+    start_column: int
+    end_line: int
+    end_column: int
+
+    @staticmethod
+    def from_node(file: SourceFile, data: bytes, node: tree_sitter.Node) -> Location:
+        """Returns the location of `node` in `data`, the bytes it was parsed from."""
+        return Location(
+            file=file,
+            start_line=node.start_point[0] + 1,
+            start_column=_column(data, node.start_byte, node.start_point[1]),
+            end_line=node.end_point[0] + 1,
+            end_column=_column(data, node.end_byte, node.end_point[1]),
+        )
+
+    @property
+    def path(self) -> Path:
+        return self.file.path
+
+    @property
+    def fragment(self) -> str:
+        """The host-independent display form used by text reports: `L3-L4`."""
+        return f"L{self.start_line}-L{self.end_line}"
 
     @property
     def uri(self) -> str:
-        """The location as a URI, e.g. `file:///src/main.go#L3C5-L3C15`."""
-        span = self.span
-        return (
-            f"{self.path.as_uri()}#L{span.start_line}C{span.start_column}"
-            f"-L{span.end_line}C{span.end_column}"
-        )
+        """The location as a URI, e.g. `file:///src/main.go#L3-L4`."""
+        return self.file.origin.uri(self.path, self.start_line, self.end_line)
+
+    def __str__(self) -> str:
+        return self.uri
 
 
 @dataclass(frozen=True)
@@ -115,26 +138,26 @@ class Finding:
         return self.location.path.relative_to(self.root)
 
     def sort_key(self) -> tuple[str, int, int, str, str, str]:
-        span = self.location.span
+        location = self.location
         return (
-            str(self.location.path),
-            span.start_line,
-            span.start_column,
+            str(location.path),
+            location.start_line,
+            location.start_column,
             self.library,
             self.module,
             self.api_type,
         )
 
     def to_dict(self) -> dict[str, str | int]:
-        span = self.location.span
+        location = self.location
         return {
-            "uri": self.location.uri,
-            "path": str(self.location.path),
+            "uri": location.uri,
+            "path": str(location.path),
             "relative_path": str(self.relative_path),
-            "start_line": span.start_line,
-            "start_column": span.start_column,
-            "end_line": span.end_line,
-            "end_column": span.end_column,
+            "start_line": location.start_line,
+            "start_column": location.start_column,
+            "end_line": location.end_line,
+            "end_column": location.end_column,
             "text": self.text,
             "library": self.library,
             "module": self.module,

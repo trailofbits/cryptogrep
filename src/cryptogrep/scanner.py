@@ -10,7 +10,7 @@ from pathlib import Path
 from .catalog import Catalog
 from .exclude import Excludes
 from .languages import available_languages, load_plugin
-from .model import Finding
+from .model import Finding, LocalOrigin, SourceFile
 from .plugin import LanguagePlugin
 
 logger = logging.getLogger(__name__)
@@ -160,7 +160,7 @@ class Scanner:
         for root, path, plugin in self.walk(roots, on_error):
             logger.info("scanning %s", path)
             try:
-                result = plugin.scan_file(path)
+                result = plugin.scan_file(SourceFile(path, LocalOrigin()))
             except OSError as e:
                 on_error(path, e)
                 continue

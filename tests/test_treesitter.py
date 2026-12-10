@@ -3,7 +3,7 @@ from cryptogrep.treesitter import Grammar, matches, node_text
 SOURCE = b'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
 
 
-def test_matches_returns_named_captures():
+def test_matches_returns_named_captures() -> None:
     grammar = Grammar("go")
     tree = grammar.parse(SOURCE)
     query = grammar.query(

@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from cryptogrep.catalog import Catalog, CatalogError, Hit, dump_catalog
+from cryptogrep.catalog import Catalog, CatalogError, Hit, ModuleEntry, dump_catalog
 from cryptogrep.model import Location, Span, Symbol, UsageSite
 
-MODULES: dict[str, dict] = {
+MODULES: dict[str, ModuleEntry] = {
     "crypto/sha512": {
         "symbols": {
             "New": ["algorithm/hash/SHA2"],
@@ -27,7 +27,7 @@ def site(name: str, *modules: str) -> UsageSite:
     return UsageSite(Symbol(name, frozenset(modules)), name, location)
 
 
-def test_lookup_matches_name_and_module():
+def test_lookup_matches_name_and_module() -> None:
     catalog = Catalog()
     catalog.add(CATALOG)
     assert catalog.lookup(site("New", "crypto/sha512")) == [
@@ -37,7 +37,7 @@ def test_lookup_matches_name_and_module():
     assert catalog.lookup(site("Missing", "crypto/sha512")) == []
 
 
-def test_lookup_returns_every_api_type():
+def test_lookup_returns_every_api_type() -> None:
     catalog = Catalog()
     catalog.add(CATALOG)
     assert {
@@ -48,7 +48,7 @@ def test_lookup_returns_every_api_type():
     }
 
 
-def test_lookup_uses_alternative_paths_without_duplicates():
+def test_lookup_uses_alternative_paths_without_duplicates() -> None:
     catalog = Catalog()
     catalog.add(CATALOG)
     expected = [Hit("crypto", "example.com/v2/aead", "library/Example")]
@@ -59,7 +59,7 @@ def test_lookup_uses_alternative_paths_without_duplicates():
     )
 
 
-def test_ignored_api_types_are_dropped():
+def test_ignored_api_types_are_dropped() -> None:
     catalog = Catalog(ignore_api_types=re.compile("generic", re.IGNORECASE))
     catalog.add(CATALOG)
     assert [
@@ -114,12 +114,12 @@ SYMBOLS = {"f": ["t"]}
         ),
     ],
 )
-def test_invalid_catalogs_are_rejected(data, message):
+def test_invalid_catalogs_are_rejected(data: dict[str, object], message: str) -> None:
     with pytest.raises(CatalogError, match=re.escape(message)):
         Catalog().add(data)
 
 
-def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path):
+def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path: Path) -> None:
     (tmp_path / "crypto.toml").write_text(dump_catalog("crypto", MODULES))
     catalog = Catalog()
     catalog.add_dir(tmp_path)
@@ -127,7 +127,7 @@ def test_add_dir_loads_toml_files_and_ignores_missing_dirs(tmp_path):
     assert catalog.libraries == ["crypto"]
 
 
-def test_dump_catalog_round_trips():
+def test_dump_catalog_round_trips() -> None:
     text = dump_catalog("crypto", MODULES)
     assert tomllib.loads(text) == CATALOG
 

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import pytest
 from click.testing import CliRunner
 
 from cryptogrep.cli import main
@@ -8,7 +9,7 @@ from cryptogrep.cli import main
 FIXTURE = Path(__file__).parent / "fixtures" / "go" / "stdlib.go"
 
 
-def test_scan_prints_json_findings():
+def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
     findings = json.loads(result.output)
@@ -17,7 +18,7 @@ def test_scan_prints_json_findings():
     }
 
 
-def test_scan_ignore_api_types():
+def test_scan_ignore_api_types() -> None:
     result = CliRunner().invoke(
         main, ["scan", str(FIXTURE), "--ignore-api-types", "library|generic"]
     )
@@ -28,7 +29,7 @@ def test_scan_ignore_api_types():
     )
 
 
-def test_scan_extra_catalog_dir(tmp_path):
+def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
         'package main\nimport "example.com/kms"\nfunc main() { kms.Wrap() }\n'
@@ -46,7 +47,9 @@ def test_scan_extra_catalog_dir(tmp_path):
     assert [f["library"] for f in json.loads(result.output)] == ["kms"]
 
 
-def test_scan_defaults_to_current_directory_and_excludes(tmp_path, monkeypatch):
+def test_scan_defaults_to_current_directory_and_excludes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "vendor").mkdir()
     (tmp_path / "vendor" / "v.go").write_text(source)
@@ -60,7 +63,7 @@ def test_scan_defaults_to_current_directory_and_excludes(tmp_path, monkeypatch):
     assert [f["relative_path"] for f in json.loads(result.output)] == ["main.go"]
 
 
-def test_scan_accepts_several_paths(tmp_path):
+def test_scan_accepts_several_paths(tmp_path: Path) -> None:
     source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     (tmp_path / "a.go").write_text(source)
     (tmp_path / "b.go").write_text(source)
@@ -71,7 +74,7 @@ def test_scan_accepts_several_paths(tmp_path):
     assert [f["relative_path"] for f in json.loads(result.output)] == ["a.go", "b.go"]
 
 
-def test_scan_reports_catalog_errors_without_traceback(tmp_path):
+def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)
     (catalogs / "bad.toml").write_text('library = "bad"\nversion = 2\n')

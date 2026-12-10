@@ -3,12 +3,12 @@ from pathlib import Path
 from cryptogrep.model import Finding, Location, Span
 
 
-def test_location_uri():
+def test_location_uri() -> None:
     location = Location(Path("/src/my code/main.go"), Span(3, 5, 4, 15))
     assert location.uri == "file:///src/my%20code/main.go#L3C5-L4C15"
 
 
-def test_finding_to_dict():
+def test_finding_to_dict() -> None:
     finding = Finding(
         location=Location(Path("/src/pkg/main.go"), Span(3, 5, 3, 15)),
         root=Path("/src"),

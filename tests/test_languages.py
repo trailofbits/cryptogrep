@@ -1,4 +1,6 @@
 import shutil
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -7,17 +9,17 @@ from cryptogrep import plugin
 from cryptogrep.languages import available_languages, load_plugin
 
 
-def test_go_is_available():
+def test_go_is_available() -> None:
     assert "go" in available_languages()
 
 
-def test_load_plugin_reads_language_config():
+def test_load_plugin_reads_language_config() -> None:
     plugin = load_plugin("go")
     assert (plugin.name, plugin.extensions) == ("go", {"go"})
     assert len(plugin.fingerprint) == 64
 
 
-def test_unknown_language_is_rejected():
+def test_unknown_language_is_rejected() -> None:
     with pytest.raises(ValueError, match="unsupported language: cobol"):
         load_plugin("cobol")
 
@@ -75,3 +77,13 @@ def test_fingerprint_covers_tree_sitter_versions(
 
 def test_fingerprint_is_stable(plugin_copy: Path) -> None:
     assert plugin.fingerprint(plugin_copy) == plugin.fingerprint(plugin_copy)
+
+
+def test_plugin_class_must_be_a_language_plugin(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = types.ModuleType("cryptogrep.languages.go")
+    vars(module)["Plugin"] = object
+    monkeypatch.setitem(sys.modules, "cryptogrep.languages.go", module)
+    with pytest.raises(TypeError, match="Plugin must be a LanguagePlugin subclass"):
+        load_plugin("go")

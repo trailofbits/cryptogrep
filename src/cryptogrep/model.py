@@ -109,7 +109,7 @@ class Finding:
     def relative_path(self) -> Path:
         return self.location.path.relative_to(self.root)
 
-    def sort_key(self) -> tuple:
+    def sort_key(self) -> tuple[str, int, int, str, str, str]:
         span = self.location.span
         return (
             str(self.location.path),
@@ -120,7 +120,7 @@ class Finding:
             self.api_type,
         )
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, str | int]:
         span = self.location.span
         return {
             "uri": self.location.uri,

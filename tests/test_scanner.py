@@ -1,4 +1,5 @@
 import os
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -28,7 +29,7 @@ def write(path: Path, text: str) -> Path:
     return path
 
 
-def test_walk_finds_files_by_extension(scanner, tmp_path):
+def test_walk_finds_files_by_extension(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
     write(tmp_path / "sub" / "b.go", GO_SOURCE)
     write(tmp_path / "README.md", "")
@@ -38,7 +39,7 @@ def test_walk_finds_files_by_extension(scanner, tmp_path):
     ]
 
 
-def test_walk_skips_excluded_files_and_duplicates(tmp_path):
+def test_walk_skips_excluded_files_and_duplicates(tmp_path: Path) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
     write(tmp_path / "a_test.go", GO_SOURCE)
     scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["*_test.go"])
@@ -46,7 +47,9 @@ def test_walk_skips_excluded_files_and_duplicates(tmp_path):
     assert paths == ["a.go"]
 
 
-def test_walk_never_enters_excluded_directories(tmp_path, monkeypatch):
+def test_walk_never_enters_excluded_directories(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
     write(tmp_path / "vendor" / "x" / "v.go", GO_SOURCE)
     write(tmp_path / "pkg" / "testdata" / "t.go", GO_SOURCE)
@@ -54,7 +57,7 @@ def test_walk_never_enters_excluded_directories(tmp_path, monkeypatch):
     listed = []
     scandir = os.scandir
 
-    def recording_scandir(path):
+    def recording_scandir(path: str) -> Iterator[os.DirEntry[str]]:
         listed.append(Path(path).relative_to(tmp_path).as_posix())
         return scandir(path)
 
@@ -67,7 +70,7 @@ def test_walk_never_enters_excluded_directories(tmp_path, monkeypatch):
     assert sorted(listed) == [".", "pkg"]
 
 
-def test_excludes_are_relative_to_the_root(tmp_path):
+def test_excludes_are_relative_to_the_root(tmp_path: Path) -> None:
     write(tmp_path / "src" / "gen" / "g.go", GO_SOURCE)
     write(tmp_path / "src" / "a.go", GO_SOURCE)
     scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["/gen"])
@@ -75,23 +78,25 @@ def test_excludes_are_relative_to_the_root(tmp_path):
     assert paths == ["a.go"]
 
 
-def test_explicit_files_are_not_excluded(tmp_path):
+def test_explicit_files_are_not_excluded(tmp_path: Path) -> None:
     path = write(tmp_path / "a_test.go", GO_SOURCE)
     scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["*_test.go"])
     assert [p for _, p, _ in scanner.walk([path])] == [path]
 
 
-def test_walk_accepts_explicit_file_with_unknown_extension(scanner, tmp_path):
+def test_walk_accepts_explicit_file_with_unknown_extension(
+    scanner: Scanner, tmp_path: Path
+) -> None:
     path = write(tmp_path / "main.txt", GO_SOURCE)
     assert [p for _, p, _ in scanner.walk([path])] == [path.resolve()]
 
 
-def test_walk_rejects_missing_paths(scanner, tmp_path):
+def test_walk_rejects_missing_paths(scanner: Scanner, tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         list(scanner.walk([tmp_path / "missing"]))
 
 
-def test_scan_reports_findings(scanner, tmp_path):
+def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "main.go", GO_SOURCE)
     [finding] = scanner.scan([tmp_path])
     assert (finding.relative_path, finding.text, finding.api_type) == (
@@ -101,7 +106,9 @@ def test_scan_reports_findings(scanner, tmp_path):
     )
 
 
-def test_symlink_outside_root_is_reported_under_link_path(scanner, tmp_path):
+def test_symlink_outside_root_is_reported_under_link_path(
+    scanner: Scanner, tmp_path: Path
+) -> None:
     outside = write(tmp_path / "outside" / "o.go", GO_SOURCE)
     root = tmp_path / "root"
     root.mkdir()
@@ -111,13 +118,17 @@ def test_symlink_outside_root_is_reported_under_link_path(scanner, tmp_path):
     assert finding.relative_path == Path("link.go")
 
 
-def test_walk_scans_each_file_once_under_its_first_path(scanner, tmp_path):
+def test_walk_scans_each_file_once_under_its_first_path(
+    scanner: Scanner, tmp_path: Path
+) -> None:
     a = write(tmp_path / "a.go", GO_SOURCE)
     (tmp_path / "b.go").symlink_to(a)
     assert [path for _, path, _ in scanner.walk([tmp_path])] == [a]
 
 
-def test_walk_normalises_paths_without_resolving_symlinks(scanner, tmp_path):
+def test_walk_normalises_paths_without_resolving_symlinks(
+    scanner: Scanner, tmp_path: Path
+) -> None:
     write(tmp_path / "real" / "a.go", GO_SOURCE)
     (tmp_path / "link").symlink_to(tmp_path / "real")
     [(root, path, _)] = scanner.walk([tmp_path / "link" / "x" / ".."])

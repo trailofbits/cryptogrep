@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from cryptogrep.languages import load_plugin
@@ -20,11 +22,11 @@ from cryptogrep.model import Span
         ("example.com/go-x_1.v2", "x_1"),
     ],
 )
-def test_default_package_name(import_path, name):
+def test_default_package_name(import_path: str, name: str) -> None:
     assert default_package_name(import_path) == name
 
 
-def test_scan_file_resolves_imports(tmp_path):
+def test_scan_file_resolves_imports(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
         "package main\n"
@@ -46,7 +48,7 @@ def test_scan_file_resolves_imports(tmp_path):
     assert sites[0].location.span == Span(8, 15, 8, 20)
 
 
-def test_generic_calls(tmp_path):
+def test_generic_calls(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
         "package main\n"
@@ -61,7 +63,7 @@ def test_generic_calls(tmp_path):
     ]
 
 
-def test_columns_count_characters(tmp_path):
+def test_columns_count_characters(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
         'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n'
@@ -71,7 +73,7 @@ def test_columns_count_characters(tmp_path):
     assert site.location.span == Span(3, 24, 3, 31)
 
 
-def test_scan_file_keeps_the_given_path(tmp_path):
+def test_scan_file_keeps_the_given_path(tmp_path: Path) -> None:
     source = tmp_path / "real.go"
     source.write_text(
         'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
@@ -82,7 +84,7 @@ def test_scan_file_keeps_the_given_path(tmp_path):
     assert site.location.path == link
 
 
-def test_package_qualified_function_values(tmp_path):
+def test_package_qualified_function_values(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text(
         "package main\n"

@@ -9,7 +9,7 @@ Captures = dict[str, list[tree_sitter.Node]]
 class Grammar:
     """A tree-sitter grammar from tree-sitter-language-pack (fetched on first use)."""
 
-    def __init__(self, name: str):
+    def __init__(self, name: str) -> None:
         self.language = tree_sitter_language_pack.get_language(name)
         self.parser = tree_sitter.Parser(self.language)
 

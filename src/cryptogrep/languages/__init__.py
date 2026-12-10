@@ -21,4 +21,7 @@ def load_plugin(name: str) -> LanguagePlugin:
     if name not in available_languages():
         raise ValueError(f"unsupported language: {name}")
     module = importlib.import_module(f"{__name__}.{name}")
-    return module.Plugin()
+    cls: object = getattr(module, "Plugin", None)
+    if not (isinstance(cls, type) and issubclass(cls, LanguagePlugin)):
+        raise TypeError(f"{module.__name__}.Plugin must be a LanguagePlugin subclass")
+    return cls()

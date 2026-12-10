@@ -19,9 +19,9 @@ FIXTURES = Path(__file__).parent / "fixtures"
 EXPECT = re.compile(r"(?://|#)\s*expect:\s*(.+?)\s*$", re.MULTILINE)
 
 
-def fixture_files() -> list:
+def fixture_files() -> list[tuple[str, Path]]:
     return [
-        pytest.param(language, path, id=f"{language}/{path.name}")
+        (language, path)
         for language in available_languages()
         for path in sorted((FIXTURES / language).glob("**/*"))
         if path.is_file()
@@ -29,17 +29,21 @@ def fixture_files() -> list:
 
 
 def expected_findings(path: Path) -> dict[int, set[str]]:
-    expected = {}
+    expected: dict[int, set[str]] = {}
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if match := EXPECT.search(line):
             expected[number] = {item.strip() for item in match.group(1).split(",")}
     return expected
 
 
-@pytest.mark.parametrize("language, path", fixture_files())
-def test_fixture(language, path):
+@pytest.mark.parametrize(
+    "language, path",
+    fixture_files(),
+    ids=[f"{language}/{path.name}" for language, path in fixture_files()],
+)
+def test_fixture(language: str, path: Path) -> None:
     scanner = create_scanner([language])
-    actual = defaultdict(set)
+    actual: defaultdict[int, set[str]] = defaultdict(set)
     for finding in scanner.scan([path]):
         actual[finding.location.span.start_line].add(finding.api_type)
     assert dict(actual) == expected_findings(path)

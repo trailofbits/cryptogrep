@@ -7,6 +7,7 @@ from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NotRequired, TypedDict, TypeGuard
 
 from .model import UsageSite
 
@@ -15,6 +16,13 @@ FORMAT_VERSION = 2
 
 class CatalogError(Exception):
     pass
+
+
+class ModuleEntry(TypedDict):
+    """A module in a catalog: its symbols and, optionally, alternative paths."""
+
+    symbols: dict[str, list[str]]
+    paths: NotRequired[list[str]]
 
 
 @dataclass(frozen=True)
@@ -38,7 +46,7 @@ class Catalog:
         EVP_EncryptInit = ["generic/Crypto"]
     """
 
-    def __init__(self, ignore_api_types: re.Pattern | None = None):
+    def __init__(self, ignore_api_types: re.Pattern[str] | None = None) -> None:
         self._index: dict[tuple[str, str], list[Hit]] = defaultdict(list)
         self._ignore_api_types = ignore_api_types
         self.libraries: list[str] = []
@@ -119,11 +127,10 @@ class Catalog:
         return list(hits)
 
 
-def dump_catalog(library: str, modules: dict[str, dict]) -> str:
+def dump_catalog(library: str, modules: Mapping[str, ModuleEntry]) -> str:
     """
-    Serializes a catalog in the format read by `Catalog.add`. `modules` maps
-    a module key to `{"symbols": {name: [api_type, ...]}}`, optionally with
-    `"paths": [...]`. Output is sorted so that regenerated files diff cleanly.
+    Serializes a catalog in the format read by `Catalog.add`. Output is
+    sorted so that regenerated files diff cleanly.
     """
     lines = [f"library = {_quote(library)}", f"version = {FORMAT_VERSION}"]
     for module in sorted(modules):
@@ -158,7 +165,7 @@ def _check_keys(
             raise CatalogError(f"{source}: unknown key '{prefix}{key}'")
 
 
-def _is_string_list(value) -> bool:
+def _is_string_list(value: object) -> TypeGuard[list[str]]:
     return (
         isinstance(value, list)
         and len(value) > 0

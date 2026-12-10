@@ -23,7 +23,7 @@ class Scanner:
         plugins: Sequence[LanguagePlugin],
         catalogs: dict[str, Catalog],
         excludes: Sequence[str] = (),
-    ):
+    ) -> None:
         self._plugins = list(plugins)
         self._catalogs = catalogs
         self._excludes = Excludes(excludes)

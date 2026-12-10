@@ -1,0 +1,349 @@
+"""
+What a catalog symbol is and does: its classification, the facts that follow
+from it through the registry, and how findings show it (the algorithm,
+operation and bits columns).
+
+A fact is absent (None) when it does not apply, such as the curve of AES, and
+`Unknown` when it applies but is not known. `primitive`, `algorithm` and
+`operation` can also be a set of two or more values, meaning "one of these".
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from .registry import Registry
+
+UNCLASSIFIED = "unclassified"
+NOT_AN_ASSET = "library"
+UNKNOWN = "unknown"
+
+# How protocols are named in the algorithm column.
+PROTOCOL_NAMES = {
+    "tls": "TLS",
+    "ssh": "SSH",
+    "ipsec": "IPsec",
+    "ike": "IKE",
+    "sstp": "SSTP",
+    "wpa": "WPA",
+    "dtls": "DTLS",
+    "quic": "QUIC",
+    "eap-aka": "EAP-AKA",
+    "eap-aka-prime": "EAP-AKA'",
+    "prins": "PRINS",
+    "5g-aka": "5G-AKA",
+    "openpgp": "OpenPGP",
+    "cms": "CMS",
+    "jose": "JOSE",
+    "ocsp": "OCSP",
+    "acme": "ACME",
+}
+SSL_VERSIONS = {"ssl2": "SSL 2.0", "ssl3": "SSL 3.0"}
+NOT_ALGORITHMS = {
+    "certificate": "certificate",
+    "key-storage": "key storage",
+    "encoding": "encoding",
+    "utility": "utility",
+}
+
+
+@dataclass(frozen=True)
+class Unknown:
+    """A fact that applies but is not known, and why."""
+
+    reason: str
+    argument: int | None = None  # 1-based, for the selected-by-*argument reasons
+
+    def to_dict(self) -> dict[str, Any]:
+        data: dict[str, Any] = {"unknown": self.reason}
+        if self.argument is not None:
+            data["argument"] = self.argument
+        return data
+
+
+Value = str | frozenset[str] | Unknown  # primitive, algorithm, operation
+Single = str | Unknown  # the other text facts
+Derived = Any  # a value, a frozenset of values, an Unknown, or None
+
+ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
+
+
+@dataclass(frozen=True)
+class Classification:
+    asset_type: str | None = None  # None only for {}: not a cryptographic asset
+    primitive: Value | None = None
+    algorithm: Value | None = None
+    operation: Value | None = None
+    mode: Single | None = None
+    padding: Single | None = None
+    key_bits: int | Unknown | None = None
+    curve: Single | None = None
+    group: Single | None = None
+    hash: Single | None = None
+    protocol: Single | None = None
+    version: Single | None = None
+    related_material: Single | None = None
+    material_format: Single | None = None
+
+    @staticmethod
+    def from_data(data: Mapping[str, Any]) -> Classification:
+        """
+        Builds a classification from schema-valid data. `asset_type` defaults
+        to `algorithm` when an algorithm fact is given; `note` is dropped.
+        """
+        facts: dict[str, Any] = {}
+        for field in dataclasses.fields(Classification):
+            if field.name in data:
+                facts[field.name] = _fact(data[field.name])
+        if "asset_type" not in facts and any(f in facts for f in ALGORITHM_FACTS):
+            facts["asset_type"] = "algorithm"
+        return Classification(**facts)
+
+    def as_found(self) -> Classification:
+        """
+        The classification as a finding reports it: a fact selected by an
+        argument is `not-captured-yet`, because cryptogrep does not read
+        argument values yet.
+        """
+        changes = {
+            field.name: Unknown("not-captured-yet", value.argument)
+            for field in dataclasses.fields(self)
+            if isinstance(value := getattr(self, field.name), Unknown)
+            and value.reason == "selected-by-argument"
+        }
+        return dataclasses.replace(self, **changes)
+
+    def family(self, registry: Registry) -> Derived:
+        return _over_algorithms(self.algorithm, lambda a: registry.algorithm(a).family)
+
+    def basis(self, registry: Registry) -> Derived:
+        if self.algorithm is None:
+            if isinstance(self.curve, str):
+                return registry.curve(self.curve).basis
+            if isinstance(self.group, str):
+                return "finite-field"
+            return None
+        return _over_algorithms(
+            self.algorithm, lambda a: _single(registry.algorithm(a).basis)
+        )
+
+    def quantum_safe(self, registry: Registry) -> Derived:
+        return _over_algorithms(
+            self.algorithm, lambda a: registry.algorithm(a).quantum_safe
+        )
+
+    def security_bits(self, registry: Registry) -> Derived:
+        """
+        The classical security strength: from the algorithm and its key
+        length, curve or group; for keys and domain parameters, from their curve or
+        group. Unknown when a parameter it needs is unknown or not given (a
+        catalog that does not state a key length means it is chosen at run
+        time). None when nothing here has a strength (hashes, MACs, keys
+        without a curve or group).
+        """
+        if isinstance(self.algorithm, Unknown):
+            if isinstance(self.primitive, str) and not _keyed(registry, self.primitive):
+                return None
+            return self.algorithm
+        if self.algorithm is None:
+            if self.asset_type != "related-crypto-material":
+                return None
+            if isinstance(self.curve, str):
+                return registry.curve(self.curve).security_bits
+            if isinstance(self.group, str):
+                return registry.group(self.group).security_bits
+            return self.curve if self.curve is not None else self.group
+        return _over_algorithms(self.algorithm, lambda a: self._bits_of(registry, a))
+
+    def _bits_of(self, registry: Registry, id: str) -> int | Unknown | None:
+        algorithm = registry.algorithm(id)
+        if algorithm.security_bits is not None:
+            return algorithm.security_bits
+        if algorithm.strength is None:
+            return None
+        key_bits = self.key_bits if isinstance(self.key_bits, int) else None
+        curve = self.curve if isinstance(self.curve, str) else None
+        group = self.group if isinstance(self.group, str) else None
+        bits = registry.security_bits(id, key_bits, curve, group)
+        if bits is not None or key_bits is not None:
+            return bits
+        needs = {
+            "symmetric": [self.key_bits],
+            "tdea": [self.key_bits],
+            "modulus": [self.key_bits, self.group],
+            "curve": [self.curve],
+        }[algorithm.strength]
+        return next(
+            (fact for fact in needs if isinstance(fact, Unknown)),
+            Unknown("runtime-value"),
+        )
+
+    def to_dict(self, registry: Registry) -> dict[str, Any]:
+        """The classification and its derived facts as JSON-compatible data."""
+        facts: dict[str, Any] = {
+            "asset_type": self.asset_type,
+            "primitive": self.primitive,
+            "algorithm": self.algorithm,
+            "family": self.family(registry),
+            "operation": self.operation,
+            "mode": self.mode,
+            "padding": self.padding,
+            "key_bits": self.key_bits,
+            "curve": self.curve,
+            "group": self.group,
+            "hash": self.hash,
+            "security_bits": self.security_bits(registry),
+            "basis": self.basis(registry),
+            "quantum_safe": self.quantum_safe(registry),
+            "protocol": self.protocol,
+            "version": self.version,
+            "related_material": self.related_material,
+            "material_format": self.material_format,
+        }
+        return {key: _json(value) for key, value in facts.items() if value is not None}
+
+
+@dataclass(frozen=True)
+class Columns:
+    """How a finding is shown in text reports. Empty cells are left out."""
+
+    algorithm: str
+    operation: str
+    bits: str
+
+
+def columns(classification: Classification | None, registry: Registry) -> Columns:
+    if classification is None:
+        return Columns(UNCLASSIFIED, "", "")
+    operation = _show(classification.operation)
+    if classification.asset_type is None:
+        return Columns(NOT_AN_ASSET, operation, "")
+    bits = ""
+    if classification.asset_type in ("algorithm", "related-crypto-material"):
+        bits = _show(classification.security_bits(registry))
+    return Columns(_algorithm_column(classification, registry), operation, bits)
+
+
+def _algorithm_column(c: Classification, registry: Registry) -> str:
+    """The most specific thing known about what the finding uses."""
+    match c.asset_type:
+        case "algorithm":
+            if isinstance(c.algorithm, str):
+                return algorithm_name(c, c.algorithm, registry)
+            if isinstance(c.algorithm, frozenset):
+                return " or ".join(
+                    algorithm_name(c, id, registry) for id in sorted(c.algorithm)
+                )
+            return c.primitive if isinstance(c.primitive, str) else UNKNOWN
+        case "protocol":
+            if not isinstance(c.protocol, str):
+                return "protocol"
+            name = PROTOCOL_NAMES[c.protocol]
+            if not isinstance(c.version, str):
+                return name
+            return SSL_VERSIONS.get(c.version, f"{name} {c.version}")
+        case "related-crypto-material":
+            if not isinstance(c.related_material, str):
+                return "crypto material"
+            name = c.related_material.replace("-", " ")
+            parameter = c.curve if isinstance(c.curve, str) else c.group
+            if isinstance(parameter, str):
+                return f"{name} ({parameter})"
+            return name
+        case asset_type:
+            return NOT_ALGORITHMS[str(asset_type)]
+
+
+def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
+    """
+    The registry ID with the parameters the classification adds and the ID
+    does not fix, in CycloneDX's order: `AES-GCM` with 256-bit keys is
+    `AES-256-GCM`, `ECDSA` on P-256 with SHA-256 is `ECDSA-P-256-SHA-256`.
+    """
+    algorithm = registry.algorithm(id)
+    name = id
+    if isinstance(c.key_bits, int) and algorithm.key_bits is None:
+        if algorithm.strength in ("symmetric", "tdea") and id.startswith(
+            algorithm.family
+        ):
+            name = f"{algorithm.family}-{c.key_bits}{id[len(algorithm.family) :]}"
+        elif algorithm.strength == "modulus":
+            name = f"{name}-{c.key_bits}"
+    if isinstance(c.mode, str) and algorithm.mode is None:
+        name = f"{name}-{c.mode.upper()}"
+    if algorithm.curve is None and algorithm.strength in ("curve", "modulus"):
+        parameter = c.curve if algorithm.strength == "curve" else c.group
+        if isinstance(parameter, str):
+            name = f"{name}-{parameter}"
+    if isinstance(c.hash, str) and algorithm.hash is None:
+        name = f"{name}-{c.hash}"
+    return name
+
+
+def _show(value: Derived) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, Unknown):
+        return UNKNOWN
+    if isinstance(value, frozenset):
+        return " or ".join(str(v) for v in sorted(value))
+    return str(value)
+
+
+def _keyed(registry: Registry, primitive: str) -> bool:
+    """Whether some algorithm with this primitive has a security strength."""
+    return any(
+        primitive in a.primitives
+        and (a.strength is not None or a.security_bits is not None)
+        for a in registry.algorithms()
+    )
+
+
+def _over_algorithms(algorithm: Value | None, fact: Callable[[str], Any]) -> Derived:
+    """
+    A derived fact of one algorithm, or of a set of them: the common value,
+    or the set of values. An unknown algorithm makes the fact unknown too.
+    """
+    if algorithm is None or isinstance(algorithm, Unknown):
+        return algorithm
+    if isinstance(algorithm, str):
+        return fact(algorithm)
+    values = [fact(a) for a in sorted(algorithm)]
+    unknowns = [v for v in values if isinstance(v, Unknown)]
+    if unknowns:
+        return unknowns[0]
+    known = {v for v in values if v is not None}
+    if not known:
+        return None
+    return _single(frozenset(_flatten(known)))
+
+
+def _flatten(values: Iterable[Any]) -> Iterable[Any]:
+    for value in values:
+        if isinstance(value, frozenset):
+            yield from value
+        else:
+            yield value
+
+
+def _single(values: frozenset[Any]) -> Derived:
+    return next(iter(values)) if len(values) == 1 else values
+
+
+def _fact(value: object) -> object:
+    if isinstance(value, dict):
+        return Unknown(value["unknown"], value.get("argument"))
+    if isinstance(value, list):
+        return frozenset(value)
+    return value
+
+
+def _json(value: object) -> object:
+    if isinstance(value, Unknown):
+        return value.to_dict()
+    if isinstance(value, frozenset):
+        return sorted(value, key=str)
+    return value

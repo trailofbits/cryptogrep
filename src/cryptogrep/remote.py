@@ -13,6 +13,8 @@ from urllib.parse import quote
 # A full commit ID: SHA-1, or SHA-256 in repositories that use it.
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
+# A repository's page: an https URL with a path but no trailing slash.
+WEB_URL = re.compile(r"https://[^/\s]+(?:/[^/\s]+)+")
 # The accepted forms of a remote, each followed by an optional `@<ref>`. The
 # ref starts at the first `@` in the repository path, which is unambiguous
 # because no supported host allows `@` in owner, group or repository names.
@@ -139,13 +141,20 @@ class GitOrigin:
     host: Host
 
     def __post_init__(self) -> None:
+        if not WEB_URL.fullmatch(self.web_url):
+            raise ValueError(f"'{self.web_url}': not an https URL of a repository")
         if not COMMIT.fullmatch(self.commit):
             raise ValueError(f"{self.commit!r}: not a full commit ID")
         if not self.root.is_absolute():
             raise ValueError(f"'{self.root}': not an absolute path")
 
     def uri(self, path: Path, start_line: int, end_line: int) -> str:
-        """`path` must be a file under `root`; anything else is a ValueError."""
+        """
+        `path` must be a normalised path to a file under `root`; anything
+        else, including a path with a `..` part, is a ValueError.
+        """
+        if ".." in path.parts:
+            raise ValueError(f"'{path}' is not normalised")
         parts = path.relative_to(self.root).parts
         if not parts:
             raise ValueError(f"'{path}' is the checkout itself, not a file in it")

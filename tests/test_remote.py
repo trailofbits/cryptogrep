@@ -77,7 +77,9 @@ def test_uri_quotes_each_path_segment() -> None:
     )
 
 
-@pytest.mark.parametrize("path", [Path("/elsewhere/a.go"), ROOT])
+@pytest.mark.parametrize(
+    "path", [Path("/elsewhere/a.go"), ROOT, ROOT / "a/../../x.go", ROOT / "a/../b.go"]
+)
 def test_uri_rejects_paths_outside_the_checkout(path: Path) -> None:
     with pytest.raises(ValueError):
         origin(Host.GITHUB, "https://github.com/o/r").uri(path, 1, 1)
@@ -93,6 +95,17 @@ def test_location_uri_comes_from_the_git_origin() -> None:
 def test_origin_rejects_a_commit_that_is_not_a_full_sha() -> None:
     with pytest.raises(ValueError):
         GitOrigin("https://github.com/o/r", "27282b6", ROOT, Host.GITHUB)
+
+
+@pytest.mark.parametrize(
+    "web_url",
+    ["https://github.com/o/r/", "http://github.com/o/r", "github.com/o/r", ""],
+)
+def test_origin_rejects_a_web_url_that_is_not_https_without_a_trailing_slash(
+    web_url: str,
+) -> None:
+    with pytest.raises(ValueError):
+        GitOrigin(web_url, SHA, ROOT, Host.GITHUB)
 
 
 def test_origin_rejects_a_relative_root() -> None:

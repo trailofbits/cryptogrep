@@ -13,10 +13,10 @@ from . import __version__
 from .model import Definition, FileScan, SourceFile
 from .treesitter import Grammar
 
-# The core modules whose code shapes usage sites, and the distributions that
-# provide the parser and the grammars.
+# The core modules whose code shapes usage sites or the way the cache stores
+# them, and the distributions that provide the parser and the grammars.
 CORE_DIRECTORY = Path(__file__).parent
-CORE_MODULES = ("model.py", "treesitter.py", "plugin.py")
+CORE_MODULES = ("model.py", "treesitter.py", "plugin.py", "cache.py")
 GRAMMAR_DISTRIBUTIONS = ("tree-sitter", "tree-sitter-language-pack")
 
 

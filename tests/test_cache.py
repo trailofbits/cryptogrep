@@ -9,6 +9,7 @@ import pytest
 
 from cryptogrep import cache as cache_module
 from cryptogrep.cache import Cache, CacheError
+from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     FileScan,
     LocalOrigin,
@@ -154,3 +155,66 @@ def test_a_cache_that_fails_once_open_is_dropped_with_one_warning(
     )
     assert log_sink.getvalue().count(warning) == 1
     assert "WARNING" in log_sink.getvalue()
+
+
+def test_rows_for_paths_that_no_longer_exist_are_dropped_on_close(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "cache.db"
+    kept = write(tmp_path / "a.go", "package a")
+    deleted = write(tmp_path / "b.go", "package b")
+    with Cache(path) as cache:
+        cache.put(kept, "v1", scanned(kept))
+        cache.put(deleted, "v1", scanned(deleted))
+    deleted.path.unlink()
+    with Cache(path):
+        pass
+    db = sqlite3.connect(path)
+    assert db.execute("SELECT path FROM scans").fetchall() == [(str(kept.path),)]
+    db.close()
+
+
+def test_closing_a_busy_cache_does_not_raise(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    path = tmp_path / "cache.db"
+    source = write(tmp_path / "a.go", "package a")
+    cache = Cache(path)
+    cache.put(source, "v1", scanned(source))
+    source.path.unlink()
+    holder = sqlite3.connect(path)
+    holder.execute("BEGIN IMMEDIATE")
+    try:
+        cache.close()
+    finally:
+        holder.rollback()
+        holder.close()
+    assert "database is locked; continuing without it" in log_sink.getvalue()
+
+
+def test_module_sets_are_stored_once_per_file(tmp_path: Path) -> None:
+    headers = [f"lib/header_{index}.h" for index in range(50)]
+    calls = [f"  lib_function_{index}(a, b);\n" for index in range(200)]
+    source = tmp_path / "main.c"
+    source.write_text(
+        "".join(f"#include <{header}>\n" for header in headers)
+        + "void f(void) {\n"
+        + "".join(calls)
+        + "}\n"
+    )
+    plugin = load_plugin("cpp")
+    file = SourceFile(source, LocalOrigin())
+    result = plugin.scan_file(file)
+    assert len(result.sites) == len(calls)
+    path = tmp_path / "cache.db"
+    with Cache(path) as cache:
+        cache.put(file, plugin.fingerprint, result)
+        assert cache.get(file, plugin.fingerprint) == result.sites
+    db = sqlite3.connect(path)
+    [(size,)] = db.execute(
+        "SELECT length(digests) + length(modules) + length(sites) FROM scans"
+    ).fetchall()
+    db.close()
+    # Repeating the 50 module names for each site would take over 1 KB.
+    assert size / len(calls) < 200

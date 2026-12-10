@@ -17,10 +17,11 @@ CREATE TABLE IF NOT EXISTS scans (
     path TEXT PRIMARY KEY,
     fingerprint TEXT NOT NULL,
     digests TEXT NOT NULL,
+    modules TEXT NOT NULL,
     sites TEXT NOT NULL
 )
 """
-COLUMNS = "path, fingerprint, digests, sites"
+COLUMNS = "path, fingerprint, digests, modules, sites"
 
 
 def file_digest(path: Path) -> str | None:
@@ -36,6 +37,10 @@ def file_digest(path: Path) -> str | None:
 BUSY_TIMEOUT = 30.0
 
 
+def _dumps(data: object) -> str:
+    return json.dumps(data, separators=(",", ":"))
+
+
 class CacheError(Exception):
     """The cache file cannot be used, e.g. because it is not a cache."""
 
@@ -49,7 +54,10 @@ class Cache:
     plugin fingerprint matches and neither the file nor any path it depends
     on (e.g. included headers, or headers that were missing) differs from
     what the plugin read. Catalogs are not part of the key, since matching
-    sites against catalogs is cheap.
+    sites against catalogs is cheap. Each entry stores each distinct set of
+    modules once (in C/C++, every site in a file has the same set, its
+    includes), and entries for paths that no longer exist are dropped when
+    the cache is closed.
 
     Several processes can use one cache at once: each write is committed
     immediately. A file that cannot be opened as a cache, e.g. one that is
@@ -88,9 +96,17 @@ class Cache:
         self.close()
 
     def close(self) -> None:
-        """Closes the cache. Errors are logged, never raised."""
+        """
+        Drops entries for paths that no longer exist and closes the cache.
+        Errors are logged, never raised.
+        """
         with self._errors() as db:
             if db is not None:
+                paths = [path for (path,) in db.execute("SELECT path FROM scans")]
+                missing = [(path,) for path in paths if not Path(path).exists()]
+                with db:
+                    db.execute("BEGIN")
+                    db.executemany("DELETE FROM scans WHERE path = ?", missing)
                 db.close()
         self._db = None
 
@@ -118,7 +134,8 @@ class Cache:
         with self._errors() as db:
             if db is not None:
                 row = db.execute(
-                    "SELECT fingerprint, digests, sites FROM scans WHERE path = ?",
+                    "SELECT fingerprint, digests, modules, sites FROM scans "
+                    "WHERE path = ?",
                     (str(file.path),),
                 ).fetchone()
         if row is None or row[0] != fingerprint:
@@ -126,7 +143,11 @@ class Cache:
         for dependency, digest in json.loads(row[1]).items():
             if file_digest(Path(dependency)) != digest:
                 return None
-        return [UsageSite.from_dict(site, file) for site in json.loads(row[2])]
+        module_sets = [frozenset(modules) for modules in json.loads(row[2])]
+        sites = json.loads(row[3])
+        for site in sites:
+            site["target"]["modules"] = module_sets[site["target"]["modules"]]
+        return [UsageSite.from_dict(site, file) for site in sites]
 
     def put(self, file: SourceFile, fingerprint: str, result: FileScan) -> None:
         """
@@ -134,15 +155,24 @@ class Cache:
         for the contents it read.
         """
         digests = {str(path): digest for path, digest in result.dependencies.items()}
+        # Each site refers to its set of modules by its index in `module_sets`.
+        module_sets: dict[frozenset[str], int] = {}
         sites = [site.to_dict() for site in result.sites]
+        for site, data in zip(result.sites, sites, strict=True):
+            modules = site.target.modules
+            data["target"]["modules"] = module_sets.setdefault(
+                modules, len(module_sets)
+            )
+        modules = [sorted(modules) for modules in module_sets]
         with self._errors() as db:
             if db is not None:
                 db.execute(
-                    f"INSERT OR REPLACE INTO scans ({COLUMNS}) VALUES (?, ?, ?, ?)",
+                    f"INSERT OR REPLACE INTO scans ({COLUMNS}) VALUES (?, ?, ?, ?, ?)",
                     (
                         str(file.path),
                         fingerprint,
-                        json.dumps(digests),
-                        json.dumps(sites),
+                        _dumps(digests),
+                        _dumps(modules),
+                        _dumps(sites),
                     ),
                 )

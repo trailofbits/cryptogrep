@@ -614,12 +614,14 @@
                 "MarshalPKCS1PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": "RSA",
                     "operation": "serialize",
                     "material_format": "pkcs1"
                 },
                 "MarshalPKCS1PublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": "RSA",
                     "operation": "serialize",
                     "material_format": "pkcs1"
                 },
@@ -677,12 +679,14 @@
                 "ParsePKCS1PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": "RSA",
                     "operation": "parse",
                     "material_format": "pkcs1"
                 },
                 "ParsePKCS1PublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": "RSA",
                     "operation": "parse",
                     "material_format": "pkcs1"
                 },

@@ -130,8 +130,8 @@ crypto/x509	DecryptPEMBlock	private key	decrypt		related_material=private-key;ma
 crypto/x509	EncryptPEMBlock	private key	encrypt		related_material=private-key;material_format=pem	symbol
 crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
 crypto/x509	MarshalECPrivateKey	private key	serialize		related_material=private-key;material_format=sec1	symbol
-crypto/x509	MarshalPKCS1PrivateKey	private key	serialize		related_material=private-key;material_format=pkcs1	symbol
-crypto/x509	MarshalPKCS1PublicKey	public key	serialize		related_material=public-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS1PrivateKey	private key (RSA)	serialize	unknown	related_material=private-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS1PublicKey	public key (RSA)	serialize	unknown	related_material=public-key;material_format=pkcs1	symbol
 crypto/x509	MarshalPKCS8PrivateKey	private key	serialize		related_material=private-key;material_format=pkcs8	symbol
 crypto/x509	MarshalPKIXPublicKey	public key	serialize		related_material=public-key;material_format=spki	symbol
 crypto/x509	NewCertPool	certificate	configure			symbol
@@ -141,8 +141,8 @@ crypto/x509	ParseCertificateRequest	certificate signing request	parse		related_m
 crypto/x509	ParseCertificates	certificate	parse			symbol
 crypto/x509	ParseDERCRL	certificate revocation list	parse		related_material=certificate-revocation-list;material_format=der	symbol
 crypto/x509	ParseECPrivateKey	private key	parse		related_material=private-key;material_format=sec1	symbol
-crypto/x509	ParsePKCS1PrivateKey	private key	parse		related_material=private-key;material_format=pkcs1	symbol
-crypto/x509	ParsePKCS1PublicKey	public key	parse		related_material=public-key;material_format=pkcs1	symbol
+crypto/x509	ParsePKCS1PrivateKey	private key (RSA)	parse	unknown	related_material=private-key;material_format=pkcs1	symbol
+crypto/x509	ParsePKCS1PublicKey	public key (RSA)	parse	unknown	related_material=public-key;material_format=pkcs1	symbol
 crypto/x509	ParsePKCS8PrivateKey	private key	parse		related_material=private-key;material_format=pkcs8	symbol
 crypto/x509	ParsePKIXPublicKey	public key	parse		related_material=public-key;material_format=spki	symbol
 crypto/x509	SystemCertPool	certificate	configure			symbol

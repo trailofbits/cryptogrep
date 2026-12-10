@@ -319,8 +319,10 @@ def test_scan_rejects_a_cache_that_is_not_a_cache(tmp_path: Path) -> None:
     )
     assert result.exit_code == 1
     assert result.exception is None or isinstance(result.exception, SystemExit)
-    assert f"Error: cannot use the cache '{cache}': " in result.output
-    assert "delete it or pass --no-cache" in result.output
+    assert (
+        f"Error: '{cache}' does not seem to be a cryptogrep cache; "
+        "delete it or pass --no-cache\n"
+    ) in result.output
 
 
 def test_scan_continues_without_a_cache_that_is_busy(

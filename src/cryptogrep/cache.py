@@ -48,10 +48,10 @@ def _dumps(data: object) -> str:
 
 
 class CacheError(Exception):
-    """The cache file cannot be used, e.g. because it is not a cache."""
+    """The cache file is not a cryptogrep cache."""
 
-    def __init__(self, path: Path, reason: object) -> None:
-        super().__init__(f"cannot use the cache '{path}': {reason}")
+    def __init__(self, path: Path) -> None:
+        super().__init__(f"'{path}' does not seem to be a cryptogrep cache")
 
 
 class Cache:
@@ -99,12 +99,12 @@ class Cache:
             }
         except sqlite3.DatabaseError as e:
             if e.sqlite_errorcode in NOT_A_CACHE:
-                raise CacheError(self.path, e) from e
+                raise CacheError(self.path) from e
             raise
         if tables:
             columns = [row[1] for row in db.execute("PRAGMA table_info(scans)")]
             if tables != {"scans"} or ", ".join(columns) != COLUMNS:
-                raise CacheError(self.path, "not a cryptogrep cache")
+                raise CacheError(self.path)
         # Write-ahead logging lets other processes read while one writes.
         db.execute("PRAGMA journal_mode=WAL")
         db.execute("PRAGMA synchronous=NORMAL")
@@ -145,7 +145,9 @@ class Cache:
         try:
             yield self._db
         except sqlite3.Error as e:
-            logger.warning(f"{CacheError(self.path, e)}; continuing without it")
+            logger.warning(
+                f"cannot use the cache '{self.path}': {e}; continuing without it"
+            )
             if self._db is not None:
                 with suppress(sqlite3.Error):
                     self._db.close()

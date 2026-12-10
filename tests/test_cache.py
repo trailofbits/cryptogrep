@@ -137,8 +137,9 @@ def test_a_database_that_is_not_a_cache_is_an_error_and_left_alone(
         db.execute(statement)
     db.close()
     contents = path.read_bytes()
-    with pytest.raises(CacheError, match="not a cryptogrep cache"):
+    with pytest.raises(CacheError) as error:
         Cache(path)
+    assert str(error.value) == f"'{path}' does not seem to be a cryptogrep cache"
     assert path.read_bytes() == contents
     db = sqlite3.connect(path)
     assert db.execute("PRAGMA journal_mode").fetchall() == [("delete",)]

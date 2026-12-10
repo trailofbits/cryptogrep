@@ -6,6 +6,7 @@ import pytest
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
+from cryptogrep.model import FileScan
 from cryptogrep.scanner import Scanner, UnknownFileTypeError, create_scanner
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
@@ -106,7 +107,7 @@ def test_create_scanner_defaults_to_a_single_requested_language(
     tmp_path: Path,
 ) -> None:
     path = write(tmp_path / "main.txt", GO_SOURCE)
-    assert len(create_scanner(["go"]).scan([path])) == 1
+    assert len(create_scanner(["go"]).scan([path]).findings) == 1
     with pytest.raises(UnknownFileTypeError):
         create_scanner().scan([path])
 
@@ -118,7 +119,7 @@ def test_walk_rejects_missing_paths(scanner: Scanner, tmp_path: Path) -> None:
 
 def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "main.go", GO_SOURCE)
-    [finding] = scanner.scan([tmp_path])
+    [finding] = scanner.scan([tmp_path]).findings
     assert (finding.relative_path, finding.text, finding.api_type) == (
         Path("main.go"),
         "md5.Sum",
@@ -133,7 +134,7 @@ def test_symlink_outside_root_is_reported_under_link_path(
     root = tmp_path / "root"
     root.mkdir()
     (root / "link.go").symlink_to(outside)
-    [finding] = scanner.scan([root])
+    [finding] = scanner.scan([root]).findings
     assert finding.location.path == root / "link.go"
     assert finding.relative_path == Path("link.go")
 
@@ -153,3 +154,39 @@ def test_walk_normalises_paths_without_resolving_symlinks(
     (tmp_path / "link").symlink_to(tmp_path / "real")
     [(root, path, _)] = scanner.walk([tmp_path / "link" / "x" / ".."])
     assert (root, path) == (tmp_path / "link", tmp_path / "link" / "a.go")
+
+
+def test_scan_continues_after_unreadable_files(
+    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    good = write(tmp_path / "a.go", GO_SOURCE)
+    bad = write(tmp_path / "b.go", GO_SOURCE)
+    plugin = load_plugin("go")
+    scan_file = plugin.scan_file
+
+    def failing_scan_file(path: Path) -> FileScan:
+        if path == bad:
+            raise PermissionError(13, "Permission denied", str(path))
+        return scan_file(path)
+
+    monkeypatch.setattr(plugin, "scan_file", failing_scan_file)
+    catalog = Catalog()
+    catalog.add(GO_CATALOG)
+    result = Scanner([plugin], {"go": catalog}).scan([tmp_path])
+    assert [f.location.path for f in result.findings] == [good]
+    assert result.unreadable == [bad]
+
+
+def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -> None:
+    write(tmp_path / "a.go", GO_SOURCE)
+    locked = tmp_path / "locked"
+    write(locked / "b.go", GO_SOURCE)
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = scanner.scan([tmp_path])
+    finally:
+        locked.chmod(0o755)
+    assert [f.relative_path for f in result.findings] == [Path("a.go")]
+    assert result.unreadable == [locked]

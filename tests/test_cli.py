@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -98,3 +99,20 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(notes)])
     assert result.exit_code == 0, result.output
     assert len(json.loads(result.output)) == 1
+
+
+def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    assert [f["relative_path"] for f in json.loads(result.stdout)] == ["a.go"]
+    assert "could not read 1 path" in result.stderr

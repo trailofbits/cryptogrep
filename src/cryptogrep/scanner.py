@@ -3,7 +3,8 @@ from __future__ import annotations
 import logging
 import os
 import re
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 
 from .catalog import Catalog
@@ -15,6 +16,21 @@ from .plugin import LanguagePlugin
 logger = logging.getLogger(__name__)
 
 BUILTIN_CATALOGS = Path(__file__).parent / "catalogs"
+
+
+@dataclass(frozen=True)
+class ScanResult:
+    """Sorted findings, and the files and directories that could not be read."""
+
+    findings: list[Finding]
+    unreadable: list[Path]
+
+
+ErrorHandler = Callable[[Path, OSError], None]
+
+
+def _warn(path: Path, error: OSError) -> None:
+    logger.warning("cannot read %s: %s", path, error.strerror or error)
 
 
 class UnknownFileTypeError(Exception):
@@ -50,7 +66,7 @@ class Scanner:
         }
 
     def walk(
-        self, roots: Sequence[Path]
+        self, roots: Sequence[Path], on_error: ErrorHandler = _warn
     ) -> Iterator[tuple[Path, Path, LanguagePlugin]]:
         """
         Yields `(root, path, plugin)` for each file to scan. A root that is a
@@ -60,7 +76,8 @@ class Scanner:
 
         Directories are walked without following symlinks to directories.
         Files and directories matching an exclude pattern are skipped, and
-        excluded directories are never entered.
+        excluded directories are never entered. A directory that cannot be
+        listed is passed to `on_error` and skipped.
 
         Paths are absolute and normalised but not symlink-resolved, so each
         path stays under its root. A file reached through several paths is
@@ -75,7 +92,7 @@ class Scanner:
                     raise UnknownFileTypeError(root)
                 candidates = [(root.parent, root, plugin)]
             elif root.is_dir():
-                candidates = self._walk_directory(root)
+                candidates = self._walk_directory(root, on_error)
             else:
                 raise FileNotFoundError(f"{root} does not exist")
             for root_dir, path, plugin in candidates:
@@ -85,9 +102,12 @@ class Scanner:
                     yield root_dir, path, plugin
 
     def _walk_directory(
-        self, root: Path
+        self, root: Path, on_error: ErrorHandler
     ) -> Iterator[tuple[Path, Path, LanguagePlugin]]:
-        for directory, dirnames, filenames in os.walk(root):
+        def walk_error(error: OSError) -> None:
+            on_error(Path(error.filename), error)
+
+        for directory, dirnames, filenames in os.walk(root, onerror=walk_error):
             relative = Path(directory).relative_to(root).as_posix()
             prefix = "" if relative == "." else relative + "/"
             # Sorting each directory keeps the choice among duplicate paths
@@ -111,14 +131,24 @@ class Scanner:
             return True
         return False
 
-    def scan(self, roots: Sequence[Path]) -> list[Finding]:
-        findings = []
-        for root, path, plugin in self.walk(roots):
+    def scan(self, roots: Sequence[Path]) -> ScanResult:
+        """
+        Scans `roots`. Files and directories that cannot be read are logged,
+        skipped and listed in the result; the scan carries on.
+        """
+        findings: list[Finding] = []
+        unreadable: list[Path] = []
+
+        def on_error(path: Path, error: OSError) -> None:
+            _warn(path, error)
+            unreadable.append(path)
+
+        for root, path, plugin in self.walk(roots, on_error):
             logger.info("scanning %s", path)
             try:
                 result = plugin.scan_file(path)
             except OSError as e:
-                logger.warning("failed to read %s: %s", path, e)
+                on_error(path, e)
                 continue
             catalog = self._catalogs[plugin.name]
             for site in result.sites:
@@ -133,7 +163,7 @@ class Scanner:
                             api_type=hit.api_type,
                         )
                     )
-        return sorted(findings, key=Finding.sort_key)
+        return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
         return self._by_extension.get(path.suffix.removeprefix("."))

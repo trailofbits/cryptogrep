@@ -71,9 +71,17 @@ def scan(
     except CatalogError as e:
         raise click.ClickException(str(e)) from e
     try:
-        findings = scanner.scan(paths or [Path(".")])
+        result = scanner.scan(paths or [Path(".")])
     except UnknownFileTypeError as e:
         raise click.UsageError(
             f"cannot tell the language of {e.path}; pass one -l/--language to scan it"
         ) from e
-    click.echo(json.dumps([finding.to_dict() for finding in findings], indent=2))
+    click.echo(json.dumps([finding.to_dict() for finding in result.findings], indent=2))
+    if result.unreadable:
+        count = len(result.unreadable)
+        click.echo(
+            f"cryptogrep: could not read {count} path{'s' if count != 1 else ''} "
+            "(see the warnings above)",
+            err=True,
+        )
+        click.get_current_context().exit(1)

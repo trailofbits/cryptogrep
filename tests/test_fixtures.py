@@ -44,6 +44,6 @@ def expected_findings(path: Path) -> dict[int, set[str]]:
 def test_fixture(language: str, path: Path) -> None:
     scanner = create_scanner([language])
     actual: defaultdict[int, set[str]] = defaultdict(set)
-    for finding in scanner.scan([path]):
+    for finding in scanner.scan([path]).findings:
         actual[finding.location.span.start_line].add(finding.api_type)
     assert dict(actual) == expected_findings(path)

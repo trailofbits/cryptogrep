@@ -1,0 +1,148 @@
+crypto	RegisterHash	library				default
+crypto/aes	NewCipher	AES		unknown	primitive=block-cipher;key_bits=runtime-value	default
+crypto/cipher	NewCBCDecrypter	block-cipher	decrypt	unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
+crypto/cipher	NewCBCEncrypter	block-cipher	encrypt	unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
+crypto/cipher	NewCFBDecrypter	block-cipher	decrypt	unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=cfb	symbol
+crypto/cipher	NewCFBEncrypter	block-cipher	encrypt	unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=cfb	symbol
+crypto/cipher	NewCTR	block-cipher		unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=ctr	prefix:NewCTR
+crypto/cipher	NewGCM	aead		unknown	primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
+crypto/cipher	NewGCMWithNonceSize	aead		unknown	primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
+crypto/cipher	NewGCMWithTagSize	aead		unknown	primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
+crypto/cipher	NewOFB	block-cipher		unknown	primitive=block-cipher;algorithm=selected-by-argument:1;mode=ofb	prefix:NewOFB
+crypto/des	NewCipher	DES		56		symbol
+crypto/des	NewTripleDESCipher	3DES		unknown	key_bits=runtime-value	symbol
+crypto/dsa	GenerateKey	DSA	generate-key	unknown	key_bits=set-elsewhere	symbol
+crypto/dsa	GenerateParameters	DSA		unknown	key_bits=selected-by-argument:3	symbol
+crypto/dsa	Sign	DSA	sign	unknown	key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/dsa	Verify	DSA	verify	unknown	key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/ecdsa	GenerateKey	ECDSA	generate-key	unknown	curve=selected-by-argument:1	symbol
+crypto/ecdsa	Sign	ECDSA	sign	unknown	curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	SignASN1	ECDSA	sign	unknown	curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	Verify	ECDSA	verify	unknown	curve=set-elsewhere;hash=set-elsewhere	prefix:Verify
+crypto/ecdsa	VerifyASN1	ECDSA	verify	unknown	curve=set-elsewhere;hash=set-elsewhere	prefix:Verify
+crypto/ed25519	GenerateKey	Ed25519	generate-key	128		symbol
+crypto/ed25519	NewKeyFromSeed	Ed25519	generate-key	128		symbol
+crypto/ed25519	Sign	Ed25519	sign	128		symbol
+crypto/ed25519	Verify	Ed25519	verify	128		symbol
+crypto/edwards25519	FeAdd	library				default
+crypto/edwards25519	FeCMove	library				default
+crypto/edwards25519	FeCombine	library				default
+crypto/edwards25519	FeCopy	library				default
+crypto/edwards25519	FeFromBytes	library				default
+crypto/edwards25519	FeInvert	library				default
+crypto/edwards25519	FeIsNegative	library				default
+crypto/edwards25519	FeIsNonZero	library				default
+crypto/edwards25519	FeMul	library				default
+crypto/edwards25519	FeNeg	library				default
+crypto/edwards25519	FeOne	library				default
+crypto/edwards25519	FeSquare	library				default
+crypto/edwards25519	FeSquare2	library				default
+crypto/edwards25519	FeSub	library				default
+crypto/edwards25519	FeToBytes	library				default
+crypto/edwards25519	FeZero	library				default
+crypto/edwards25519	GeDoubleScalarMultVartime	library				default
+crypto/edwards25519	GeScalarMultBase	library				default
+crypto/edwards25519	PreComputedGroupElementCMove	library				default
+crypto/edwards25519	ScMinimal	library				default
+crypto/edwards25519	ScMulAdd	library				default
+crypto/edwards25519	ScReduce	library				default
+crypto/elliptic	GenerateKey	key pair	generate-key	unknown	curve=selected-by-argument:1;related_material=key-pair	symbol
+crypto/elliptic	Marshal	public key	serialize	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+crypto/elliptic	MarshalCompressed	public key	serialize	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+crypto/elliptic	P224	domain parameters (P-224)		112	curve=P-224;related_material=domain-parameters	symbol
+crypto/elliptic	P256	domain parameters (P-256)		128	curve=P-256;related_material=domain-parameters	symbol
+crypto/elliptic	P384	domain parameters (P-384)		192	curve=P-384;related_material=domain-parameters	symbol
+crypto/elliptic	P521	domain parameters (P-521)		256	curve=P-521;related_material=domain-parameters	symbol
+crypto/elliptic	Unmarshal	public key	parse	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+crypto/elliptic	UnmarshalCompressed	public key	parse	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+crypto/hmac	Equal	utility	compare			symbol
+crypto/hmac	New	HMAC	authenticate		hash=selected-by-argument:1	symbol
+crypto/macOS	CFArrayGetCount	library				default
+crypto/macOS	CFArrayGetValueAtIndex	library				default
+crypto/macOS	CFDataGetBytePtr	library				default
+crypto/macOS	CFDataGetLength	library				default
+crypto/macOS	CFDataToSlice	library				default
+crypto/macOS	CFDictionaryGetValueIfPresent	library				default
+crypto/macOS	CFEqual	library				default
+crypto/macOS	CFNumberGetValue	library				default
+crypto/macOS	CFRelease	library				default
+crypto/macOS	SecItemExport	library				default
+crypto/macOS	SecPolicyCopyProperties	library				default
+crypto/macOS	SecTrustSettingsCopyCertificates	library				default
+crypto/macOS	SecTrustSettingsCopyTrustSettings	library				default
+crypto/macOS	StringToCFString	library				default
+crypto/md5	New	MD5	hash			default
+crypto/md5	Sum	MD5	hash			default
+crypto/rand	Int	rng	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
+crypto/rand	Prime	rng	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
+crypto/rand	Read	OS-RNG	generate-random			symbol
+crypto/randutil	MaybeReadByte	library				default
+crypto/rc4	NewCipher	RC4				default
+crypto/rsa	DecryptOAEP	RSAES-OAEP	decrypt	unknown	key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+crypto/rsa	DecryptPKCS1v15	RSAES-PKCS1	decrypt	unknown	key_bits=set-elsewhere	symbol
+crypto/rsa	DecryptPKCS1v15SessionKey	RSAES-PKCS1	decrypt	unknown	key_bits=set-elsewhere	symbol
+crypto/rsa	EncryptOAEP	RSAES-OAEP	encrypt	unknown	key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	encrypt	unknown	key_bits=set-elsewhere	symbol
+crypto/rsa	GenerateKey	RSA	generate-key	unknown	key_bits=selected-by-argument:2	symbol
+crypto/rsa	GenerateMultiPrimeKey	RSA	generate-key	unknown	key_bits=selected-by-argument:3	symbol
+crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	sign	unknown	key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+crypto/rsa	SignPSS	RSASSA-PSS	sign	unknown	key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	verify	unknown	key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
+crypto/rsa	VerifyPSS	RSASSA-PSS	verify	unknown	key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
+crypto/sha1	New	SHA-1	hash			default
+crypto/sha1	Sum	SHA-1	hash			default
+crypto/sha256	New	SHA-256	hash			default
+crypto/sha256	New224	SHA-224	hash			prefix:New224
+crypto/sha256	Sum224	SHA-224	hash			prefix:Sum224
+crypto/sha256	Sum256	SHA-256	hash			default
+crypto/sha512	New	SHA-512	hash			default
+crypto/sha512	New384	SHA-384	hash			prefix:New384
+crypto/sha512	New512_224	SHA-512-224	hash			prefix:New512_224
+crypto/sha512	New512_256	SHA-512-256	hash			prefix:New512_256
+crypto/sha512	Sum384	SHA-384	hash			prefix:Sum384
+crypto/sha512	Sum512	SHA-512	hash			default
+crypto/sha512	Sum512_224	SHA-512-224	hash			prefix:Sum512_224
+crypto/sha512	Sum512_256	SHA-512-256	hash			prefix:Sum512_256
+crypto/subtle	AnyOverlap	library				symbol
+crypto/subtle	ConstantTimeByteEq	utility	compare			symbol
+crypto/subtle	ConstantTimeCompare	utility	compare			symbol
+crypto/subtle	ConstantTimeCopy	utility				symbol
+crypto/subtle	ConstantTimeEq	utility	compare			symbol
+crypto/subtle	ConstantTimeLessOrEq	utility	compare			symbol
+crypto/subtle	ConstantTimeSelect	utility				symbol
+crypto/subtle	InexactOverlap	library				symbol
+crypto/tls	CipherSuiteName	TLS	inspect		protocol=tls	symbol
+crypto/tls	CipherSuites	TLS	inspect		protocol=tls	symbol
+crypto/tls	Client	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	Dial	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	DialWithDialer	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	InsecureCipherSuites	TLS	inspect		protocol=tls	symbol
+crypto/tls	Listen	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	LoadX509KeyPair	key pair	parse		related_material=key-pair;material_format=pem	symbol
+crypto/tls	NewLRUClientSessionCache	TLS	configure		protocol=tls	symbol
+crypto/tls	NewListener	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	Server	TLS	configure		protocol=tls;version=negotiated	default
+crypto/tls	X509KeyPair	key pair	parse		related_material=key-pair;material_format=pem	symbol
+crypto/x509	CreateCertificate	certificate	serialize			symbol
+crypto/x509	CreateCertificateRequest	certificate signing request	serialize		related_material=certificate-signing-request;material_format=der	symbol
+crypto/x509	CreateRevocationList	certificate revocation list	serialize		related_material=certificate-revocation-list;material_format=der	symbol
+crypto/x509	DecryptPEMBlock	private key	decrypt		related_material=private-key;material_format=pem	symbol
+crypto/x509	EncryptPEMBlock	private key	encrypt		related_material=private-key;material_format=pem	symbol
+crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
+crypto/x509	MarshalECPrivateKey	private key	serialize		related_material=private-key;material_format=sec1	symbol
+crypto/x509	MarshalPKCS1PrivateKey	private key	serialize		related_material=private-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS1PublicKey	public key	serialize		related_material=public-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS8PrivateKey	private key	serialize		related_material=private-key;material_format=pkcs8	symbol
+crypto/x509	MarshalPKIXPublicKey	public key	serialize		related_material=public-key;material_format=spki	symbol
+crypto/x509	NewCertPool	certificate	configure			symbol
+crypto/x509	ParseCRL	certificate revocation list	parse		related_material=certificate-revocation-list	symbol
+crypto/x509	ParseCertificate	certificate	parse			symbol
+crypto/x509	ParseCertificateRequest	certificate signing request	parse		related_material=certificate-signing-request;material_format=der	symbol
+crypto/x509	ParseCertificates	certificate	parse			symbol
+crypto/x509	ParseDERCRL	certificate revocation list	parse		related_material=certificate-revocation-list;material_format=der	symbol
+crypto/x509	ParseECPrivateKey	private key	parse		related_material=private-key;material_format=sec1	symbol
+crypto/x509	ParsePKCS1PrivateKey	private key	parse		related_material=private-key;material_format=pkcs1	symbol
+crypto/x509	ParsePKCS1PublicKey	public key	parse		related_material=public-key;material_format=pkcs1	symbol
+crypto/x509	ParsePKCS8PrivateKey	private key	parse		related_material=private-key;material_format=pkcs8	symbol
+crypto/x509	ParsePKIXPublicKey	public key	parse		related_material=public-key;material_format=spki	symbol
+crypto/x509	SystemCertPool	certificate	configure			symbol

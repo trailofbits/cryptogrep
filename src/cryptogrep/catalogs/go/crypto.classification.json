@@ -18,22 +18,6 @@
         },
         "crypto/cipher": {
             "prefixes": {
-                "NewCBC": {
-                    "primitive": "block-cipher",
-                    "mode": "cbc",
-                    "algorithm": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    }
-                },
-                "NewCFB": {
-                    "primitive": "block-cipher",
-                    "mode": "cfb",
-                    "algorithm": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    }
-                },
                 "NewCTR": {
                     "primitive": "block-cipher",
                     "mode": "ctr",

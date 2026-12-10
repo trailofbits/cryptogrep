@@ -1,0 +1,42 @@
+You classify the symbols of the library below for cryptogrep. Write
+`<library>.classification.json` in the format described (version 3).
+
+- Classify by what calling the symbol *does*, from its name and your
+  knowledge of the library's documentation. Use the old API types only as
+  hints; they have known errors.
+- Prefer a module `default`, then `prefixes`, then exact `symbols` entries.
+  Use a prefix only when every symbol it matches gets the same
+  classification, including symbols added later.
+- When a fact applies but is not fixed by the symbol, give it as unknown
+  with a reason:
+  - `selected-by-argument` with the 1-based `argument`;
+  - `selected-by-receiver` (a method on an object created elsewhere);
+  - `set-elsewhere` (configured on a context or key);
+  - `runtime-value` (a size taken from a buffer length);
+  - `selected-by-type-argument` with the 1-based `argument` (a generic type
+    parameter, e.g. `Hmac<D>`);
+  - `library-default` (the library picks it when the caller does not);
+  - `negotiated` (decided by a protocol handshake).
+
+  Never guess a value.
+- Leave out facts that do not apply. An empty object `{}` means "not a
+  cryptographic asset" (memory, errors, initialisation, encoding helpers,
+  KMS clients). Always add a `note` to `{}` saying what the symbols are.
+- Constant-time comparison and zeroization helpers are
+  `{"asset_type": "utility"}` with the operation `compare` or `zeroize`.
+- Functions that return or construct a named curve or Diffie-Hellman group
+  (`elliptic.P256`, `EC_GROUP_new_by_curve_name`, `DH_get_2048_256`) are
+  `{"asset_type": "related-crypto-material", "related_material":
+  "domain-parameters", "curve": "<curve ID>"}` (or `"group"`); give the
+  curve as `selected-by-argument` when an argument chooses it.
+- Use the operations `serialize` (PEM/DER writers), `validate` (certificate
+  path or key checks), `wrap-key`/`unwrap-key`, `compare` and `zeroize`
+  where they fit, and `material_format` for key and certificate encodings.
+- Use only registry IDs and vocabulary values. If an algorithm is missing,
+  add it to `registry-additions.json` with a primary source (an RFC, a NIST
+  publication or the library's documentation). Variants go under their
+  family.
+- Add a `note` to every entry you are not sure about, starting with
+  `UNSURE:`.
+- Run `uv run scripts/classify.py check <language> <library> --file
+  <draft>` and fix every problem before you finish.

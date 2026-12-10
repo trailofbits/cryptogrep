@@ -1,0 +1,173 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPOSITORY = Path(__file__).parent.parent
+SCRIPT = REPOSITORY / "scripts" / "classify.py"
+SNAPSHOTS = Path(__file__).parent / "snapshots"
+
+SYMBOLS = {
+    "library": "x",
+    "version": 3,
+    "modules": {
+        "x/cipher": {"symbols": ["Helper", "NewAES", "NewDES", "Open"]},
+        "x/hash": {"symbols": ["SHA256Sum"]},
+    },
+}
+CLASSIFICATION = {
+    "library": "x",
+    "version": 3,
+    "modules": {
+        "x/cipher": {
+            "default": {"note": "helpers"},
+            "prefixes": {
+                "New": {"algorithm": "AES", "key_bits": {"unknown": "runtime-value"}}
+            },
+            "symbols": {
+                "Open": {
+                    "algorithm": "AES-GCM",
+                    "operation": "decrypt",
+                    "note": "UNSURE: maybe encrypt",
+                }
+            },
+        }
+    },
+}
+
+
+@pytest.fixture
+def catalogs(tmp_path: Path) -> Path:
+    directory = tmp_path / "catalogs" / "go"
+    directory.mkdir(parents=True)
+    (directory / "x.json").write_text(json.dumps(SYMBOLS))
+    (directory / "x.classification.json").write_text(json.dumps(CLASSIFICATION))
+    return tmp_path / "catalogs"
+
+
+def run(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *map(str, arguments)],
+        capture_output=True,
+        text=True,
+        cwd=REPOSITORY,
+    )
+
+
+def test_snapshot(catalogs: Path) -> None:
+    result = run("snapshot", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == (
+        "x/cipher\tHelper\tlibrary\t\t\t\tdefault\n"
+        "x/cipher\tNewAES\tAES\t\tunknown\tkey_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tNewDES\tAES\t\tunknown\tkey_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tOpen\tAES-GCM\tdecrypt\tunknown\t\tsymbol\n"
+        "x/hash\tSHA256Sum\tunclassified\t\t\t\t\n"
+    )
+
+
+def test_check_reports_lint_hits_and_unclassified_symbols(catalogs: Path) -> None:
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 1
+    assert result.stdout == (
+        "lint: x/cipher.NewDES: names DES, which prefix New does not reflect\n"
+        "unclassified: x/hash.SHA256Sum\n"
+    )
+
+
+def test_check_reports_load_errors_of_a_draft(catalogs: Path, tmp_path: Path) -> None:
+    draft = tmp_path / "draft.json"
+    draft.write_text(json.dumps({**CLASSIFICATION, "version": 2}))
+    result = run("check", "go", "x", "--catalogs", catalogs, "--file", draft)
+    assert result.returncode == 1
+    assert result.stdout == f"'{draft}': version: must be 3\n"
+
+
+def test_check_runs_acceptance_queries(catalogs: Path, tmp_path: Path) -> None:
+    acceptance = tmp_path / "acceptance" / "go"
+    acceptance.mkdir(parents=True)
+    queries = [
+        {"module": "x/cipher", "symbol": "Open", "algorithm": "AES-GCM"},
+        {"module": "x/cipher", "symbol": "NewDES", "algorithm": "DES", "bits": "56"},
+    ]
+    (acceptance / "x.json").write_text(json.dumps(queries))
+    arguments = ["--catalogs", catalogs, "--acceptance", tmp_path / "acceptance"]
+    result = run("check", "go", "x", *arguments)
+    assert result.returncode == 1
+    assert (
+        "acceptance: x/cipher.NewDES: algorithm is 'AES', expected 'DES'\n"
+        "acceptance: x/cipher.NewDES: bits is 'unknown', expected '56'\n"
+    ) in result.stdout
+
+
+def test_check_passes_a_complete_library(catalogs: Path) -> None:
+    complete = json.loads(json.dumps(CLASSIFICATION))
+    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {"algorithm": "DES"}
+    complete["modules"]["x/hash"] = {"default": {"algorithm": "SHA-256"}}
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(complete))
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    assert (result.returncode, result.stdout) == (0, "")
+
+
+def test_review(catalogs: Path) -> None:
+    result = run("review", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == (
+        "# Classification review: x (go)\n"
+        "\n"
+        "## Needs attention\n"
+        "\n"
+        "| # | Module | Symbol | Rule | Algorithm | Why |\n"
+        "|---|---|---|---|---|---|\n"
+        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES | names DES |\n"
+        "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM "
+        "| UNSURE: maybe encrypt |\n"
+        "| 3 | `x/hash` | `SHA256Sum` | | unclassified | no rule |\n"
+        "\n"
+        "## Rules\n"
+        "\n"
+        "| # | Module | Rule | Algorithm | Operation | Bits | Other facts "
+        "| Symbols | Examples | Note |\n"
+        "|---|---|---|---|---|---|---|---|---|---|\n"
+        "| 4 | `x/cipher` | default | library | | | | 1 | `Helper` | helpers |\n"
+        "| 5 | `x/cipher` | prefix `New` | AES | | unknown "
+        "| key_bits: runtime-value | 2 | `NewAES`, `NewDES` | |\n"
+        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | decrypt | unknown | | 1 | "
+        "| UNSURE: maybe encrypt |\n"
+    )
+
+
+def test_review_shows_facts_as_found() -> None:
+    result = run("review", "go", "crypto")
+    assert result.returncode == 0, result.stderr
+    assert (
+        "| `crypto/cipher` | prefix `NewGCM` | aead | | unknown "
+        "| primitive: aead, algorithm: not-captured-yet (argument 1), mode: gcm |"
+    ) in result.stdout
+
+
+def test_packet(catalogs: Path) -> None:
+    result = run("packet", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 0, result.stderr
+    packet = result.stdout
+    assert packet.startswith("You classify the symbols of the library below")
+    assert "## Vocabulary" in packet
+    assert "- operation: generate-random, generate-key," in packet
+    assert "## Registry" in packet
+    assert "- `AES`: aead, block-cipher, key-wrap, mac; basis symmetric" in packet
+    assert "- `P-256` (aliases: " in packet
+    assert "### `x/cipher`" in packet
+    assert "- `NewDES`: names DES" in packet
+
+
+def test_snapshot_of_go_crypto_is_up_to_date() -> None:
+    result = run("snapshot", "go", "crypto")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == (SNAPSHOTS / "go" / "crypto.tsv").read_text()
+
+
+def test_go_crypto_passes_check() -> None:
+    result = run("check", "go", "crypto")
+    assert (result.returncode, result.stdout) == (0, "")

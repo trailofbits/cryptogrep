@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -27,6 +29,8 @@ REMOTE_LIKE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://|[^/@:\s]+@[^/@:\s]+:")
 # leading `-`), a refspec (`:`) and characters no ref name may contain.
 REF = re.compile(r"[^-\s\x00-\x1f\x7f:~^?*\[\\][^\s\x00-\x1f\x7f:~^?*\[\\]*")
 SEGMENT = re.compile(r"[A-Za-z0-9_.-]+")
+# A ref that may be an abbreviated commit ID, which servers cannot fetch.
+ABBREVIATED_COMMIT = re.compile(r"[0-9a-f]{4,39}")
 
 
 class Host(Enum):
@@ -153,3 +157,97 @@ class GitOrigin:
                 return f"{base}/src/{commit}/{quoted}#lines-{start_line}:{end_line}"
             case Host.FORGEJO:
                 return f"{base}/src/commit/{commit}/{quoted}#L{start_line}-L{end_line}"
+
+
+class GitNotFoundError(Exception):
+    """The `git` executable is not on the PATH."""
+
+
+class CloneError(Exception):
+    """git could not clone a repository. `stderr` is what git printed."""
+
+    def __init__(self, url: str, stderr: str) -> None:
+        super().__init__(url, stderr)
+        self.url = url
+        self.stderr = stderr
+
+
+@dataclass(frozen=True)
+class Checkout:
+    """A checked out commit: its files are under `root`."""
+
+    root: Path
+    commit: str
+
+
+def clone(url: str, ref: str | None, directory: Path) -> Checkout:
+    """
+    Checks out `ref` (default: the remote's HEAD) of the repository at `url`
+    into `directory`, which should be a new temporary directory. Only that
+    commit is fetched, without history. An abbreviated commit ID cannot be
+    fetched on its own, so for one the whole repository is fetched instead.
+    `url` is anything git accepts, including `file://` URLs and paths.
+
+    The files are checked out to `directory/checkout`, which has no `.git`;
+    the repository is in `directory/git`. Raises `GitNotFoundError` if git
+    is not installed and `CloneError` if git fails.
+    """
+    directory = Path(os.path.normpath(directory.absolute()))
+    git_dir = directory / "git"
+    root = directory / "checkout"
+    root.mkdir(parents=True)
+
+    def run(*args: str) -> subprocess.CompletedProcess[str]:
+        try:
+            return subprocess.run(
+                ["git", "--git-dir", str(git_dir), *args],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        except FileNotFoundError as e:
+            raise GitNotFoundError() from e
+
+    def check(result: subprocess.CompletedProcess[str]) -> str:
+        if result.returncode != 0:
+            raise CloneError(url, result.stderr.strip())
+        return result.stdout.strip()
+
+    check(run("init", "--quiet", "--bare", str(git_dir)))
+    # `--` keeps git from reading the URL or ref as an option.
+    fetched = run("fetch", "--quiet", "--depth", "1", "--", url, ref or "HEAD")
+    if fetched.returncode == 0:
+        revision = "FETCH_HEAD^{commit}"
+    elif ref is not None and ABBREVIATED_COMMIT.fullmatch(ref):
+        check(
+            run(
+                "fetch",
+                "--quiet",
+                "--",
+                url,
+                "+refs/heads/*:refs/heads/*",
+                "+refs/tags/*:refs/tags/*",
+            )
+        )
+        revision = f"{ref}^{{commit}}"
+    else:
+        raise CloneError(url, fetched.stderr.strip())
+    resolved = run("rev-parse", "--verify", "--quiet", "--end-of-options", revision)
+    if resolved.returncode != 0:
+        # Most likely an abbreviated commit that is not in the repository:
+        # the first fetch says so better than rev-parse.
+        raise CloneError(url, fetched.stderr.strip())
+    commit = resolved.stdout.strip()
+    check(
+        run(
+            "--work-tree",
+            str(root),
+            "checkout",
+            "--quiet",
+            "--force",
+            commit,
+            "--",
+            ".",
+        )
+    )
+    return Checkout(root, commit)

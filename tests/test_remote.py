@@ -1,14 +1,18 @@
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from cryptogrep.model import Location, SourceFile
 from cryptogrep.remote import (
+    CloneError,
+    GitNotFoundError,
     GitOrigin,
     Host,
     InvalidRemoteError,
     Remote,
     UnknownHostError,
+    clone,
     is_remote,
     parse_remote,
 )
@@ -189,3 +193,90 @@ def test_parse_remote_rejects_other_specs(spec: str) -> None:
 )
 def test_is_remote_tells_specs_from_paths(argument: str, expected: bool) -> None:
     assert is_remote(argument) is expected
+
+
+def git(*args: str, cwd: Path) -> str:
+    result = subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+        cwd=cwd,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+@pytest.fixture
+def upstream(tmp_path: Path) -> Path:
+    """A repository with two commits on `main`, the second tagged `v1`."""
+    repo = tmp_path / "upstream"
+    repo.mkdir()
+    git("init", "-q", "-b", "main", cwd=repo)
+    (repo / "a.go").write_text("package a\n")
+    git("add", "a.go", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    (repo / "b.go").write_text("package b\n")
+    git("add", "b.go", cwd=repo)
+    git("commit", "-q", "-m", "two", cwd=repo)
+    git("tag", "-a", "v1", "-m", "v1", cwd=repo)
+    return repo
+
+
+def files(root: Path) -> list[str]:
+    return sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+
+
+@pytest.mark.parametrize("ref", [None, "main", "v1"])
+def test_clone_checks_out_the_ref(
+    upstream: Path, tmp_path: Path, ref: str | None
+) -> None:
+    checkout = clone(upstream.as_uri(), ref, tmp_path / "work")
+    assert checkout.commit == git("rev-parse", "HEAD", cwd=upstream)
+    assert files(checkout.root) == ["a.go", "b.go"]
+    assert checkout.root.is_relative_to(tmp_path / "work")
+
+
+def test_clone_accepts_a_path_and_a_full_commit(upstream: Path, tmp_path: Path) -> None:
+    first = git("rev-parse", "HEAD~1", cwd=upstream)
+    checkout = clone(str(upstream), first, tmp_path / "work")
+    assert (checkout.commit, files(checkout.root)) == (first, ["a.go"])
+
+
+def test_clone_resolves_an_abbreviated_commit(upstream: Path, tmp_path: Path) -> None:
+    first = git("rev-parse", "HEAD~1", cwd=upstream)
+    checkout = clone(upstream.as_uri(), first[:7], tmp_path / "work")
+    assert (checkout.commit, files(checkout.root)) == (first, ["a.go"])
+
+
+def test_clone_is_shallow(upstream: Path, tmp_path: Path) -> None:
+    clone(upstream.as_uri(), "main", tmp_path / "work")
+    git_dir = str(tmp_path / "work" / "git")
+    count = git("--git-dir", git_dir, "rev-list", "--count", "FETCH_HEAD", cwd=tmp_path)
+    assert count == "1"
+    assert (
+        git("--git-dir", git_dir, "rev-parse", "--is-shallow-repository", cwd=tmp_path)
+        == "true"
+    )
+
+
+@pytest.mark.parametrize("ref", ["missing", "abcdef1"])
+def test_clone_failure_carries_gits_stderr(
+    upstream: Path, tmp_path: Path, ref: str
+) -> None:
+    with pytest.raises(CloneError) as error:
+        clone(upstream.as_uri(), ref, tmp_path / "work")
+    assert error.value.stderr
+
+
+def test_clone_failure_for_a_missing_repository(tmp_path: Path) -> None:
+    with pytest.raises(CloneError) as error:
+        clone((tmp_path / "nope").as_uri(), None, tmp_path / "work")
+    assert "nope" in error.value.stderr
+
+
+def test_clone_without_git(
+    upstream: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    with pytest.raises(GitNotFoundError):
+        clone(upstream.as_uri(), None, tmp_path / "work")

@@ -15,6 +15,12 @@ of known cryptographic libraries. It comes with catalogs for:
 | C/C++ | Botan, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink |
 
+Each library's catalog lists its symbols, and a classification file says what
+each symbol is and does: the algorithm, the operation and the security
+strength in bits. Go's `crypto` is classified completely. The other libraries
+are classified only for a few symbols so far; their other uses are reported
+as `unclassified`.
+
 Matching is exact: a call is reported only if its name, resolved through the
 file's imports, is listed in a catalog. In C and C++, local includes
 (`#include "..."`) are followed relative to the including file, so a call
@@ -42,19 +48,34 @@ to scan as arguments (see [Remote repositories](#remote-repositories)), and
 scan the current directory by default. Use `-l LANGUAGE` (repeatable) to
 restrict languages. Run any command with `--help` for all options.
 
-- `cryptogrep report libraries` lists the libraries used and the API types
-  (algorithms, protocols) used from each. API types considered deprecated,
-  such as MD5 and SHA-1, are highlighted.
-- `cryptogrep report hotspots` lists, for each API type, the files that use it
-  the most.
-- `cryptogrep report api-type -t 'asymmetric/*'` lists every use of the API
-  types matching a pattern, as `relative/path#L12-L14`. The pattern matches
-  from the right, like Python's `PurePath.match`.
-- `cryptogrep scan` prints all findings as JSON for further processing. Each
-  finding has a `uri` that names the file and lines, such as
-  `file:///src/main.go#L3-L3` or, for a remote repository, a permalink at
-  the scanned commit, the matched `text`, and the `library`, `module` and
-  `api_type`.
+- `cryptogrep report libraries` lists the libraries used and, for each, the
+  algorithms used with their operations and bits, and how often.
+- `cryptogrep report hotspots` lists, for each algorithm, the files that use
+  it the most.
+- `cryptogrep report algorithm -a 'AES*'` lists every use of the algorithms
+  matching a glob (default `*`, every finding), as `relative/path#L12-L14`.
+- `cryptogrep scan` prints all findings as JSON for further processing (see
+  [JSON output](#json-output)).
+
+Reports show each finding in three columns:
+
+- **Algorithm**: the most specific thing known. An algorithm is its registry
+  ID with the parameters the call fixes, in the order key length, mode,
+  curve or group, hash: `AES-256-GCM`, `RSA-2048`, `ECDSA-P-256-SHA-256`,
+  `HMAC-SHA-256`. Several possible algorithms read `ECDSA or RSA`. When the
+  algorithm is not known, the column shows the kind of primitive (`aead`,
+  `hash`, `rng`), and `unknown` if not even that is known. Findings that are
+  not algorithms show their kind: `TLS 1.2`, `certificate`, `private key`,
+  `domain parameters (P-256)`, `utility`. A call that is not a cryptographic
+  asset (initialisation, a KMS client) shows `library`, and a symbol that no
+  classification file covers shows `unclassified`.
+- **Operation**: what the call does (`encrypt`, `sign or verify`,
+  `generate-key`), `unknown`, or empty when it does not apply.
+- **Bits**: the security strength in bits, from NIST where NIST gives one
+  (SP 800-57, SP 800-186). It is `unknown` when it depends on a value
+  cryptogrep does not know, such as a key length chosen at run time or an
+  algorithm passed as an argument, and empty for things without a security
+  strength, such as hash functions.
 
 Other options:
 
@@ -62,13 +83,52 @@ Other options:
   gitignore-like pattern, relative to each scanned directory. A pattern
   without a slash matches at any depth, so `--exclude vendor` skips every
   `vendor` directory. Excluded directories are never entered.
-- `--ignore-api-types REGEX` drops API types matching a regular expression,
-  e.g. `--ignore-api-types 'library|generic'`.
+- `--ignore-algorithms REGEX` drops findings whose algorithm column matches a
+  regular expression (case-insensitive), e.g.
+  `--ignore-algorithms '^(library|unclassified)$'`.
 - `--catalog PATH` adds a directory of catalogs (see below).
 
 Symlinked directories are not followed. If a file or directory cannot be
 read, cryptogrep logs a warning, scans everything else, and exits with
 status 1.
+
+### JSON output
+
+`cryptogrep scan` prints a list of findings, indented with four spaces:
+
+```json
+{
+    "uri": "file:///src/main.go#L15-L15",
+    "text": "cipher.NewGCM",
+    "library": "crypto",
+    "module": "crypto/cipher",
+    "symbol": "NewGCM",
+    "classification": {
+        "asset_type": "algorithm",
+        "primitive": "aead",
+        "algorithm": {"unknown": "not-captured-yet", "argument": 1},
+        "family": {"unknown": "not-captured-yet", "argument": 1},
+        "mode": "gcm",
+        "security_bits": {"unknown": "not-captured-yet", "argument": 1},
+        "basis": {"unknown": "not-captured-yet", "argument": 1},
+        "quantum_safe": {"unknown": "not-captured-yet", "argument": 1}
+    }
+}
+```
+
+`uri` names the file and lines, or for a remote repository gives a permalink
+at the scanned commit. `text` is the matched source text, and `symbol` the
+catalog symbol in `module` of `library`. `classification` holds the facts
+from the classification file and those derived from cryptogrep's algorithm
+registry (`family`, `security_bits`, `basis`, `quantum_safe`). Facts that do
+not apply are left out. A fact that applies but is not known is
+`{"unknown": "<reason>"}`, where the reason is `selected-by-argument`,
+`selected-by-receiver`, `set-elsewhere`, `runtime-value`,
+`selected-by-type-argument`, `library-default`, `negotiated` or
+`not-captured-yet`. cryptogrep does not read argument values yet, so a fact
+chosen by an argument is reported as `not-captured-yet`, with the argument's
+position. `classification` is `{}` for a call that is not a cryptographic
+asset, and left out for an unclassified one.
 
 ### Remote repositories
 
@@ -115,7 +175,7 @@ why. If git is missing, it stops with `failed to run git` and exit status 1.
 Results are cached per file in `./cryptogrep.db`. A file is parsed again when
 it changes, when a header it includes changes or appears, or when cryptogrep
 itself changes. Catalogs are not part of the cache, so catalog edits and
-`--ignore-api-types` take effect immediately. Use `--cache-path PATH` (`-c`)
+`--ignore-algorithms` take effect immediately. Use `--cache-path PATH` (`-c`)
 to move the cache, or `--no-cache` to disable it. Several scans can use one
 cache at the same time. If the cache cannot be used when it is opened or
 during a scan, for example because another program keeps it busy, cryptogrep
@@ -124,34 +184,38 @@ seem to be a cryptogrep cache, delete it or pass `--no-cache`.
 
 ## Adding libraries
 
-A catalog is a TOML file that lists a library's symbols by module (Go import
-path or C/C++ header), with a list of API types for each:
+A library is described by two JSON files in `<dir>/<language>/`: a catalog,
+`<library>.json`, that lists its symbols, and a classification file,
+`<library>.classification.json`, that says what they are and do.
 
-```toml
-library = "Example"
-version = 2
+The catalog lists the symbols by module (Go import path or C/C++ header):
 
-[modules."example.com/crypto/aead"]
-paths = ["example.com/crypto/aead", "example.com/crypto/v2/aead"]  # optional
-
-[modules."example.com/crypto/aead".symbols]
-"NewAESGCM" = ["algorithm/symmetric/block-cipher/AES"]
-"Open" = ["library/Example"]
+```json
+{
+    "library": "Example",
+    "version": 3,
+    "modules": {
+        "example.com/crypto/aead": {
+            "paths": ["example.com/crypto/aead", "example.com/crypto/v2/aead"],
+            "symbols": ["NewAESGCM", "Open", "Seal"]
+        }
+    }
+}
 ```
 
-`paths` lists the import paths or header names under which the module can be
-imported, if there are several (for example, a library's v1 and v2 import
-paths, or an umbrella header that includes the module's header). C++ symbols
-are listed by their full qualified name, e.g. `Botan::HashFunction::create`.
+`paths` is optional and lists the import paths or header names under which
+the module can be imported, if there are several (for example, a library's v1
+and v2 import paths, or an umbrella header that includes the module's
+header). C++ symbols are listed by their full qualified name, e.g.
+`Botan::HashFunction::create`.
 
-`cryptogrep build` generates a first version from the library's source code.
-It lists the library's exported Go functions, or the functions declared in
-its C/C++ headers, and classifies each using generic keyword lists. Functions
-that match no keyword get the API type `library/<name>`:
+`cryptogrep build` generates the catalog from the library's source code. It
+lists the library's exported Go functions, or the functions declared in its
+C/C++ headers:
 
 ```
 cryptogrep build -l go -n Example path/to/library \
-    --library-prefix example.com/crypto > example.toml
+    --library-prefix example.com/crypto > example.json
 ```
 
 For Go, `--library-prefix` is the module path, which is joined to each
@@ -170,9 +234,57 @@ Then review the result:
   `paths` on each module that lists the umbrella header, since the built
   catalog only names the header that declares each function.
 
-To use a catalog without changing cryptogrep, put it
-in `<dir>/<language>/` (`<dir>/go/example.toml`) and pass `--catalog <dir>`.
-To ship it with cryptogrep, add it to `src/cryptogrep/catalogs/<language>/`,
+The classification file is written by hand. For each module, it gives a
+`default` classification, classifications by symbol prefix, and
+classifications of single symbols. A symbol gets its own entry if it has
+one, else the entry of the longest prefix it starts with, else the default;
+entries are not merged.
+
+```json
+{
+    "library": "Example",
+    "version": 3,
+    "modules": {
+        "example.com/crypto/aead": {
+            "default": {"note": "buffer helpers"},
+            "prefixes": {
+                "New": {
+                    "primitive": "aead",
+                    "algorithm": {"unknown": "selected-by-argument", "argument": 1}
+                }
+            },
+            "symbols": {
+                "NewAESGCM": {"algorithm": "AES-GCM", "key_bits": 256},
+                "Seal": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}, "operation": "encrypt"}
+            }
+        }
+    }
+}
+```
+
+A classification is an object of facts: `asset_type` (`algorithm` when an
+algorithm fact is given), `primitive`, `algorithm` (an ID from cryptogrep's
+registry in `src/cryptogrep/data/algorithms.json`), `operation`, `mode`,
+`padding`, `key_bits`, `curve`, `group`, `hash`, `protocol`, `version`,
+`related_material` and `material_format`, plus a free-text `note`.
+`primitive`, `algorithm` and `operation` can be a list of two or more
+values. Leave out facts that do not apply; give a fact that applies but is
+not fixed by the symbol as unknown with one of the reasons listed under
+[JSON output](#json-output) except `not-captured-yet`, adding `"argument"`
+(1-based) for `selected-by-argument` and `selected-by-type-argument`. `{}`
+means the symbol is not a cryptographic asset. The JSON Schemas in
+`src/cryptogrep/data/` describe both files, and cryptogrep rejects files
+that do not follow them or that name unknown algorithms, curves, groups,
+modules or symbols.
+
+To use a library without changing cryptogrep, put its files in
+`<dir>/<language>/` (`<dir>/go/example.json` and
+`<dir>/go/example.classification.json`) and pass `--catalog <dir>`.
+Classification files are read after every catalog, so a classification file
+in `<dir>` can cover a built-in library's symbols, and the built-in
+classification files cover symbols that a catalog in `<dir>` adds to their
+modules. Each rule may be classified by only one file. To ship a library
+with cryptogrep, add its files to `src/cryptogrep/catalogs/<language>/`,
 with fixtures (see [`doc/developing.md`](doc/developing.md)).
 
 ## Supported languages

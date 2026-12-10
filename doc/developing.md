@@ -80,19 +80,37 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    abbreviated-commit fallback fetches every blob rather than making a
    partial clone (`--filter=blob:none`). Tests clone local repositories
    only, redirecting `https://github.com/` with git's `url.insteadOf`.
-6. `scan` prints findings as JSON. The reports (`report.py`) render them as
+6. The catalog (`catalog.py`) loads each language's catalogs and then its
+   classification files, validating them against the JSON Schemas in
+   `data/` (`validate.py`) and checking them against the algorithm registry
+   (`registry.py`, `data/algorithms.json`). A finding carries the symbol's
+   classification and the three report columns (`classification.py`).
+7. `scan` prints findings as JSON. The reports (`report.py`) render them as
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
-   classifies them with the keyword lists in `data/keywords.toml`.
+   writes them as a catalog.
 
 ## Adding a library
 
 1. Generate a catalog with `cryptogrep build` and review it.
-2. Save it as `src/cryptogrep/catalogs/<language>/<library>.toml`.
-3. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
+2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
+3. Write `<library>.classification.json` next to it. `scripts/classify.py`
+   helps: `packet` writes the material for drafting it (the prompt in
+   `scripts/classify_prompt.md`, the vocabulary, the registry and the
+   library's symbols with hints), `check` reports load errors, unclassified
+   symbols, symbol names that their rule does not reflect, and failed
+   acceptance queries from `tests/acceptance/<language>/<library>.json`,
+   and `review` renders a table of the rules for review. Run them as
+   `uv run scripts/classify.py <command> <language> <library>`.
+4. Once every symbol is classified, add the library to `COMPLETE` in
+   `tests/test_classification_data.py` and write its snapshot with
+   `uv run scripts/classify.py snapshot <language> <library> >
+   tests/snapshots/<language>/<library>.tsv`.
+5. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
    library's functions. End each line that should match with
-   `// expect: <api type>, ...`. Lines without an annotation must not
-   match.
-4. Run `uv run pytest tests/test_fixtures.py`.
+   `// expect: <algorithm> | <operation> | <bits>, ...`, the report cells of
+   each finding (empty cells stay empty, as in `SHA-256 | hash |`). Lines
+   without an annotation must not match.
+6. Run `uv run pytest tests/test_fixtures.py`.
 
 ## Adding a language
 

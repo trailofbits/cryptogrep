@@ -195,6 +195,31 @@ def test_errors_before_scanning_create_no_cache(
 @pytest.mark.parametrize(
     "command",
     [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "api-type"],
+        ["build", "-l", "go", "-n", "example"],
+    ],
+)
+@pytest.mark.parametrize("kind", ["device", "fifo"])
+def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
+    command: list[str], kind: str, isolated: Path, tmp_path: Path
+) -> None:
+    if kind == "device":
+        path = Path(os.devnull)
+    else:
+        path = tmp_path / "fifo"
+        os.mkfifo(path)
+    result = CliRunner().invoke(main, [*command, str(path)])
+    assert result.exit_code == 2
+    assert f"Error: '{path}' is not a file or directory\n" in result.output
+    assert list(isolated.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
         ["scan", str(FIXTURE)],
         ["report", "libraries", str(FIXTURE)],
         ["report", "hotspots", str(FIXTURE)],

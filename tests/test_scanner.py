@@ -10,7 +10,12 @@ from cryptogrep.cache import Cache
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import FileScan, LocalOrigin, SourceFile
-from cryptogrep.scanner import Scanner, UnknownFileTypeError, create_scanner
+from cryptogrep.scanner import (
+    NotFileOrDirectoryError,
+    Scanner,
+    UnknownFileTypeError,
+    create_scanner,
+)
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
 GO_CATALOG = {
@@ -120,9 +125,13 @@ def test_create_scanner_deduplicates_repeated_languages(tmp_path: Path) -> None:
     assert len(create_scanner(["go", "go"]).scan([path]).findings) == 1
 
 
-def test_walk_rejects_missing_paths(scanner: Scanner, tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError):
-        list(scanner.walk([tmp_path / "missing"]))
+@pytest.mark.parametrize("name", ["missing", os.devnull])
+def test_walk_rejects_paths_that_are_not_files_or_directories(
+    scanner: Scanner, tmp_path: Path, name: str
+) -> None:
+    path = tmp_path / name
+    with pytest.raises(NotFileOrDirectoryError, match="is not a file or directory"):
+        list(scanner.walk([path]))
 
 
 def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
@@ -317,7 +326,7 @@ def test_check_rejects_files_of_unknown_type_before_scanning(
     scanner.check([tmp_path, tmp_path / "a.go"])
     with pytest.raises(UnknownFileTypeError):
         scanner.check([tmp_path, notes])
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(NotFileOrDirectoryError):
         scanner.check([tmp_path / "missing"])
 
 

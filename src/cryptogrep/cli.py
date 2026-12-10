@@ -16,7 +16,12 @@ from .build import Classifier, build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
-from .scanner import ScanResult, UnknownFileTypeError, create_scanner
+from .scanner import (
+    NotFileOrDirectoryError,
+    ScanResult,
+    UnknownFileTypeError,
+    create_scanner,
+)
 
 HELP_COLORS = {"help_headers_color": "yellow", "help_options_color": "blue"}
 LANGUAGE = click.Choice(available_languages())
@@ -87,6 +92,8 @@ class ScanOptions:
                 f"cannot tell the language of '{e.path}'; "
                 "pass one -l/--language to scan it"
             ) from e
+        except NotFileOrDirectoryError as e:
+            raise click.UsageError(str(e)) from e
 
 
 SCAN_OPTIONS = [
@@ -290,13 +297,16 @@ def build(
     Build a catalog from a library's source code and print it. PATH is the
     library's root directory or a single file (default '.').
     """
-    result = build_catalog(
-        load_plugin(language),
-        path,
-        library_name,
-        library_prefix,
-        excludes,
-        Classifier(ignore_api_types=ignore_api_types),
-    )
+    try:
+        result = build_catalog(
+            load_plugin(language),
+            path,
+            library_name,
+            library_prefix,
+            excludes,
+            Classifier(ignore_api_types=ignore_api_types),
+        )
+    except NotFileOrDirectoryError as e:
+        raise click.UsageError(str(e)) from e
     click.echo(result.catalog, nl=False)
     exit_if_unreadable(result.unreadable)

@@ -41,6 +41,14 @@ class UnknownFileTypeError(Exception):
         self.path = path
 
 
+class NotFileOrDirectoryError(Exception):
+    """A path to scan is neither a file nor a directory, e.g. a device."""
+
+    def __init__(self, path: Path) -> None:
+        super().__init__(f"'{path}' is not a file or directory")
+        self.path = path
+
+
 class Scanner:
     """
     Scans files with language plugins and matches their usage sites against
@@ -72,7 +80,8 @@ class Scanner:
         Yields `(root, path, plugin)` for each file to scan. A root that is a
         file is always scanned. If no plugin claims its extension, the
         default plugin scans it; without one, `UnknownFileTypeError` is
-        raised.
+        raised. A root that is neither a file nor a directory, or does not
+        exist, raises `NotFileOrDirectoryError`.
 
         Directories are walked without following symlinks to directories.
         Files and directories matching an exclude pattern are skipped, and
@@ -104,7 +113,7 @@ class Scanner:
     def check(self, roots: Sequence[Path]) -> None:
         """
         Raises the error that `walk` would raise for `roots`, if any, without
-        walking them: `UnknownFileTypeError` or `FileNotFoundError`.
+        walking them: `UnknownFileTypeError` or `NotFileOrDirectoryError`.
         """
         for root in roots:
             self._check_root(_normalise(root))
@@ -117,7 +126,7 @@ class Scanner:
                 raise UnknownFileTypeError(root)
             return plugin
         if not root.is_dir():
-            raise FileNotFoundError(f"'{root}' does not exist")
+            raise NotFileOrDirectoryError(root)
         return None
 
     def _walk_directory(

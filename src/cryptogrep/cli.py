@@ -82,7 +82,7 @@ def scan(
         raise click.UsageError(
             f"cannot tell the language of {e.path}; pass one -l/--language to scan it"
         ) from e
-    click.echo(json.dumps([finding.to_dict() for finding in result.findings], indent=2))
+    click.echo(json.dumps([finding.to_dict() for finding in result.findings], indent=4))
     if result.unreadable:
         count = len(result.unreadable)
         click.echo(

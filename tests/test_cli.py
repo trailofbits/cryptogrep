@@ -52,6 +52,14 @@ def test_scan_rejects_an_invalid_log_level(monkeypatch: pytest.MonkeyPatch) -> N
         assert level in result.output
 
 
+def test_scan_indents_json_with_four_spaces() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    lines = result.stdout.splitlines()
+    assert lines[0] == "["
+    assert lines[1].startswith("    {")
+
+
 def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output

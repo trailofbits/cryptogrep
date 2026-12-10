@@ -215,3 +215,9 @@ def test_curve_sources() -> None:
     assert registry.curve("P-256").security_bits == 128
     assert registry.curve("Curve448").security_bits == 224
     assert "prime256v1" in registry.curve("P-256").aliases
+
+
+def test_password_hashes() -> None:
+    registry = default_registry()
+    for id in ("Argon2", "Argon2id", "bcrypt", "scrypt", "yescrypt", "PBKDF2"):
+        assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id

@@ -996,7 +996,8 @@
         },
         "Argon2": {
             "primitives": [
-                "kdf"
+                "kdf",
+                "password-hash"
             ],
             "quantum_safe": true,
             "source": "RFC 9106",
@@ -1015,7 +1016,8 @@
         },
         "PBKDF2": {
             "primitives": [
-                "kdf"
+                "kdf",
+                "password-hash"
             ],
             "quantum_safe": true,
             "source": "SP 800-132"
@@ -1044,20 +1046,23 @@
         },
         "bcrypt": {
             "primitives": [
-                "kdf"
+                "kdf",
+                "password-hash"
             ],
             "quantum_safe": true
         },
         "scrypt": {
             "primitives": [
-                "kdf"
+                "kdf",
+                "password-hash"
             ],
             "quantum_safe": true,
             "source": "RFC 7914"
         },
         "yescrypt": {
             "primitives": [
-                "kdf"
+                "kdf",
+                "password-hash"
             ],
             "quantum_safe": true
         },

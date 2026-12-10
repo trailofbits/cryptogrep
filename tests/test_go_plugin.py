@@ -104,3 +104,14 @@ def test_package_qualified_function_values(tmp_path: Path) -> None:
         ("kdf.Derive", "Derive", {"example.com/kdf"}),
     ]
     assert sites[1].location.span == Span(8, 12, 8, 22)
+
+
+def test_dot_imports_only_provide_exported_names(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text(
+        "package main\n"
+        'import . "crypto/md5"\n'
+        "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n"
+    )
+    sites = load_plugin("go").scan_file(source).sites
+    assert [s.text for s in sites] == ["Sum", "Énorme"]

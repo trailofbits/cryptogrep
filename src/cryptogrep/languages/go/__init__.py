@@ -33,22 +33,25 @@ class Plugin(LanguagePlugin):
         data, tree = self.parse(path)
         captures = matches(self.query, tree.root_node)
         packages, dot_imports = self._imports(data, captures)
-        sites = []
+        sites: list[UsageSite] = []
         for capture in captures:
             if "use.name" not in capture:
                 continue
+            name = node_text(data, capture["use.name"][0])
             if "use.receiver" in capture:
                 modules = packages.get(node_text(data, capture["use.receiver"][0]))
-            else:
+            elif name[0].isupper():
+                # A dot import only brings exported (capitalised) names into
+                # scope.
                 modules = dot_imports
+            else:
+                continue
             if not modules:
                 continue
             use = capture["use"][0]
             sites.append(
                 UsageSite(
-                    target=Symbol(
-                        node_text(data, capture["use.name"][0]), frozenset(modules)
-                    ),
+                    target=Symbol(name, frozenset(modules)),
                     text=node_text(data, use),
                     location=Location(path, Span.from_node(data, use)),
                 )

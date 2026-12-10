@@ -428,6 +428,27 @@ def test_find_curve_resolves_aliases() -> None:
     assert registry.find_curve("P-999") is None
 
 
+@pytest.mark.parametrize(
+    ("name", "id"),
+    [
+        ("TC26-256-B", "CryptoPro-A"),
+        ("CryptoPro-XchA", "CryptoPro-A"),
+        ("id-tc26-gost-3410-2012-256-paramSetB", "CryptoPro-A"),
+        ("gc256b", "CryptoPro-A"),
+        ("TC26-256-C", "CryptoPro-B"),
+        ("TC26-256-D", "CryptoPro-C"),
+        ("CryptoPro-XchB", "CryptoPro-C"),
+        ("id-tc26-gost-3410-2012-256-paramSetA", "TC26-256-A"),
+        ("id-tc26-gost-3410-12-512-paramSetA", "TC26-512-A"),
+        ("gc512a", "TC26-512-A"),
+        ("id-tc26-gost-3410-2012-512-paramSetC", "TC26-512-C"),
+    ],
+)
+def test_gost_curve_names(name: str, id: str) -> None:
+    registry = default_registry()
+    assert registry.find_curve(name) == registry.curve(id)
+
+
 # The data below decides policy results, so changes to it must be deliberate:
 # a test that fails here is updated together with the data, in review.
 
@@ -463,7 +484,9 @@ CURVE_STRENGTHS = {
     "Edwards25519": 128, "Edwards448": 224, "SM2-P256": 128, "K-163": 80,
     "B-163": 80, "K-233": 112, "B-233": 112, "K-283": 128, "B-283": 128,
     "K-409": 192, "B-409": 192, "K-571": 256, "B-571": 256,
-    "GOST2012-256": 128, "GOST2012-512": 256, "ristretto255": 128,
+    "TC26-256-A": 112, "CryptoPro-A": 128, "CryptoPro-B": 128,
+    "CryptoPro-C": 128, "TC26-512-A": 256, "TC26-512-B": 256,
+    "TC26-512-C": 192, "ristretto255": 128,
     "decaf448": 224, "BLS12-381": 112, "BN254": 112, "SM9-BN256": 128,
 }  # fmt: skip
 

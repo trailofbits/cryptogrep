@@ -2094,23 +2094,82 @@
             ],
             "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2"
         },
-        "GOST2012-256": {
+        "TC26-256-A": {
+            "security_bits": 112,
+            "field_bits": 256,
+            "basis": "elliptic-curve",
+            "aliases": [
+                "id-tc26-gost-3410-2012-256-paramSetA"
+            ],
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits)"
+        },
+        "CryptoPro-A": {
             "security_bits": 128,
             "field_bits": 256,
             "basis": "elliptic-curve",
             "aliases": [
-                "gost256"
+                "TC26-256-B",
+                "CryptoPro-XchA",
+                "id-GostR3410-2001-CryptoPro-A-ParamSet",
+                "id-GostR3410-2001-CryptoPro-XchA-ParamSet",
+                "id-tc26-gost-3410-2012-256-paramSetB",
+                "gc256b"
             ],
-            "source": "RFC 7836; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
         },
-        "GOST2012-512": {
+        "CryptoPro-B": {
+            "security_bits": 128,
+            "field_bits": 256,
+            "basis": "elliptic-curve",
+            "aliases": [
+                "TC26-256-C",
+                "id-GostR3410-2001-CryptoPro-B-ParamSet",
+                "id-tc26-gost-3410-2012-256-paramSetC"
+            ],
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+        },
+        "CryptoPro-C": {
+            "security_bits": 128,
+            "field_bits": 256,
+            "basis": "elliptic-curve",
+            "aliases": [
+                "TC26-256-D",
+                "CryptoPro-XchB",
+                "id-GostR3410-2001-CryptoPro-C-ParamSet",
+                "id-GostR3410-2001-CryptoPro-XchB-ParamSet",
+                "id-tc26-gost-3410-2012-256-paramSetD"
+            ],
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+        },
+        "TC26-512-A": {
             "security_bits": 256,
             "field_bits": 512,
             "basis": "elliptic-curve",
             "aliases": [
-                "gost512"
+                "id-tc26-gost-3410-12-512-paramSetA",
+                "id-tc26-gost-3410-2012-512-paramSetA",
+                "gc512a"
             ],
-            "source": "RFC 7836; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+        },
+        "TC26-512-B": {
+            "security_bits": 256,
+            "field_bits": 512,
+            "basis": "elliptic-curve",
+            "aliases": [
+                "id-tc26-gost-3410-12-512-paramSetB",
+                "id-tc26-gost-3410-2012-512-paramSetB"
+            ],
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+        },
+        "TC26-512-C": {
+            "security_bits": 192,
+            "field_bits": 512,
+            "basis": "elliptic-curve",
+            "aliases": [
+                "id-tc26-gost-3410-2012-512-paramSetC"
+            ],
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 510 bits)"
         },
         "ristretto255": {
             "security_bits": 128,

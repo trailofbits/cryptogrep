@@ -325,6 +325,13 @@ def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> Non
     for id in algorithms:
         if id not in registry:
             raise CatalogError(f"{where}.algorithm: unknown algorithm '{id}'")
+    key_bits = data.get("key_bits")
+    if isinstance(key_bits, int):
+        for id in algorithms:
+            if not registry.is_key_length(id, key_bits):
+                raise CatalogError(
+                    f"{where}.key_bits: {key_bits} is not a key length of '{id}'"
+                )
     for primitive in _values(data.get("primitive")):
         for id in algorithms:
             if primitive not in registry.algorithm(id).primitives:

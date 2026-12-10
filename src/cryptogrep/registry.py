@@ -254,6 +254,23 @@ class Registry:
             return self._curves[curve].security_bits
         return None
 
+    def is_key_length(self, id: str, key_bits: int) -> bool:
+        """
+        Whether `key_bits` is an effective key length of algorithm `id`: its
+        own key length if it fixes one, else one its strength rule accepts.
+        Algorithms whose strength depends on something else (a curve) or that
+        list no key lengths accept any.
+        """
+        algorithm = self._algorithms[id]
+        if algorithm.key_bits is not None:
+            return key_bits == algorithm.key_bits
+        if algorithm.strength == "tdea":
+            return key_bits in TDEA_STRENGTHS
+        if algorithm.strength == "symmetric":
+            key_sizes = self._algorithms[algorithm.family].key_sizes
+            return not key_sizes or key_bits in key_sizes
+        return True
+
     def names(self) -> dict[str, str]:
         """Every algorithm ID and alias, normalised, mapped to its algorithm ID."""
         return {

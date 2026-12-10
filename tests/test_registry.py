@@ -300,6 +300,28 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
     assert registry.group(group).security_bits == expected
 
 
+@pytest.mark.parametrize(
+    ("id", "key_bits", "expected"),
+    [
+        ("AES", 256, True),
+        ("AES-GCM", 192, True),
+        ("AES", 100, False),
+        ("AES-256", 256, True),
+        ("AES-256", 128, False),
+        ("DES", 56, True),
+        ("DES", 64, False),
+        ("3DES", 112, True),
+        ("3DES", 168, True),
+        ("3DES", 128, False),
+        ("Blowfish", 40, True),
+        ("RSA", 1000, True),
+        ("ECDSA", 256, True),
+    ],
+)
+def test_is_key_length(id: str, key_bits: int, expected: bool) -> None:
+    assert default_registry().is_key_length(id, key_bits) is expected
+
+
 def test_curves_have_basis_and_field_size() -> None:
     registry = default_registry()
     assert registry.curve("P-256").field_bits == 256

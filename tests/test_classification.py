@@ -383,6 +383,30 @@ def test_check_protocol_version() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("algorithm", "key_bits", "id"),
+    [("AES", 100, "AES"), (["AES-256", "RSA"], 128, "AES-256"), ("3DES", 128, "3DES")],
+)
+def test_check_key_length(algorithm: object, key_bits: int, id: str) -> None:
+    entry = {"default": {"algorithm": algorithm, "key_bits": key_bits}}
+    assert check(entry) == (
+        f"'f.json': modules.m.default.key_bits: {key_bits} is not a key length "
+        f"of '{id}'"
+    )
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        {"algorithm": "ECDSA", "key_bits": 256},
+        {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
+        {"algorithm": "AES", "key_bits": unknown("runtime-value")},
+    ],
+)
+def test_check_accepts_key_length(facts: dict[str, Any]) -> None:
+    check_rules({"default": facts}, DECLARED, default_registry(), "'f.json'", "m")
+
+
 @pytest.mark.parametrize("protocol", ["jose", unknown("set-elsewhere")])
 def test_check_version_without_known_versions(protocol: object) -> None:
     entry = {

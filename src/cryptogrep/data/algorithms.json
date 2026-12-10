@@ -1987,24 +1987,37 @@
         },
         "Curve25519": {
             "security_bits": 128,
+            "aliases": [
+                "X25519"
+            ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
             "basis": "elliptic-curve"
         },
         "Curve448": {
             "security_bits": 224,
+            "aliases": [
+                "X448"
+            ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
             "basis": "elliptic-curve"
         },
         "Edwards25519": {
             "security_bits": 128,
+            "aliases": [
+                "Ed25519"
+            ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
             "basis": "elliptic-curve"
         },
         "Edwards448": {
             "security_bits": 224,
+            "aliases": [
+                "Ed448",
+                "Ed448-Goldilocks"
+            ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
             "basis": "elliptic-curve"

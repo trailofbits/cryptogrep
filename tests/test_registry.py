@@ -520,6 +520,13 @@ def test_find_curve_resolves_aliases() -> None:
     assert registry.find_curve("nistp384") == registry.curve("P-384")
     assert registry.find_curve("sect571r1") == registry.curve("B-571")
     assert registry.find_curve("P-999") is None
+    # Group names: X25519 and X448 are the Montgomery curves, Ed25519 and
+    # Ed448 the Edwards curves.
+    assert registry.find_curve("X25519") == registry.curve("Curve25519")
+    assert registry.find_curve("X448") == registry.curve("Curve448")
+    assert registry.find_curve("Ed25519") == registry.curve("Edwards25519")
+    assert registry.find_curve("Ed448") == registry.curve("Edwards448")
+    assert registry.find_curve("Ed448-Goldilocks") == registry.curve("Edwards448")
 
 
 @pytest.mark.parametrize(

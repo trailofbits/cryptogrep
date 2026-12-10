@@ -261,3 +261,16 @@ def test_scan_finds_calls_behind_an_include_cycle_in_any_walk_order(
     write(tmp_path / "file2.c", '#include "b.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
     [finding] = create_scanner(["cpp"]).scan([tmp_path]).findings
     assert (finding.relative_path, finding.text) == (Path("file2.c"), "SHA256")
+
+
+def test_scan_follows_headers_outside_the_scanned_directory(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "app.h", "#include <openssl/sha.h>\n")
+    write(
+        tmp_path / "src" / "m.c",
+        '#include "../include/app.h"\nvoid g(void) { SHA256(d, 1, o); }\n',
+    )
+    plugin = load_plugin("cpp")
+    result = plugin.scan_file(SourceFile(tmp_path / "src" / "m.c", LocalOrigin()))
+    assert result.dependencies == {(tmp_path / "include" / "app.h").resolve()}
+    [finding] = create_scanner(["cpp"]).scan([tmp_path / "src"]).findings
+    assert (finding.relative_path, finding.text) == (Path("m.c"), "SHA256")

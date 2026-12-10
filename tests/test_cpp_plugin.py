@@ -1,4 +1,5 @@
 import io
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -185,3 +186,33 @@ def test_an_unreadable_header_is_a_dependency(
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
     assert plugin.scan_file(local(tmp_path / "m.c")).dependencies == {secret}
+
+
+@dataclass(frozen=True)
+class StubOrigin:
+    def uri(self, path: Path, start_line: int, end_line: int) -> str:
+        return f"stub:{path.name}#{start_line}"
+
+
+def test_sites_come_only_from_the_scanned_file(tmp_path: Path) -> None:
+    write(
+        tmp_path / "crypto.h",
+        "#include <openssl/sha.h>\nstatic inline void h(void) { SHA1(d, 1, o); }\n",
+    )
+    write(tmp_path / "m.c", '#include "crypto.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
+    file = SourceFile(tmp_path / "m.c", StubOrigin())
+    sites = load_plugin("cpp").scan_file(file).sites
+    assert [site.target.name for site in sites] == ["SHA256"]
+    assert all(site.location.file == file for site in sites)
+    assert [str(site.location) for site in sites] == ["stub:m.c#2"]
+
+
+def test_system_includes_are_not_followed_even_if_the_file_exists(
+    tmp_path: Path,
+) -> None:
+    write(tmp_path / "lib.h", "#include <openssl/sha.h>\n")
+    write(tmp_path / "m.c", "#include <lib.h>\nvoid g(void) { SHA256(d, 1, o); }\n")
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    [site] = result.sites
+    assert site.target.modules == {"lib.h"}
+    assert result.dependencies == frozenset()

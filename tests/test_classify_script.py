@@ -77,6 +77,46 @@ def test_check_reports_lint_hits_and_unclassified_symbols(catalogs: Path) -> Non
     )
 
 
+def test_check_reports_contradictory_facts(catalogs: Path) -> None:
+    contradictory = {
+        "library": "x",
+        "version": 3,
+        "modules": {
+            "x/cipher": {
+                "symbols": {
+                    "Helper": {"operation": "compare"},
+                    "NewAES": {
+                        "algorithm": "RSA",
+                        "key_bits": 2048,
+                        "group": "ffdhe2048",
+                    },
+                    "NewDES": {"algorithm": "Ed25519", "curve": "P-256"},
+                    "Open": {"algorithm": ["ECDSA", "RSA"], "curve": "P-256"},
+                }
+            },
+            "x/hash": {
+                "symbols": {
+                    "SHA256Sum": {
+                        "asset_type": "related-crypto-material",
+                        "related_material": "private-key",
+                        "algorithm": ["AES", "RSA"],
+                        "curve": "P-256",
+                    }
+                }
+            },
+        },
+    }
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(contradictory))
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 1
+    assert result.stdout == (
+        "lint: x/cipher symbol Helper: operation without an asset type\n"
+        "lint: x/cipher symbol NewAES: group ffdhe2048 does not apply to RSA\n"
+        "lint: x/cipher symbol NewDES: curve P-256 is not the curve of Ed25519\n"
+        "lint: x/hash symbol SHA256Sum: curve P-256 does not apply to AES or RSA\n"
+    )
+
+
 def test_check_reports_load_errors_of_a_draft(catalogs: Path, tmp_path: Path) -> None:
     draft = tmp_path / "draft.json"
     draft.write_text(json.dumps({**CLASSIFICATION, "version": 2}))

@@ -229,6 +229,54 @@ def lint(library: Library) -> list[tuple[str, str, tuple[str, str], list[str]]]:
     return hits
 
 
+CURVE_BASES = frozenset({"elliptic-curve", "pairing"})
+
+
+def contradictions(library: Library) -> list[tuple[str, str, str]]:
+    """
+    Rules whose facts contradict each other, as (module, rule, problem): a
+    curve or group that none of the algorithms takes, a curve other than the
+    one an algorithm fixes, or facts without an asset type.
+    """
+    hits = []
+    for module in sorted(library.rules):
+        rules = library.rules[module]
+        entries = [(("default", ""), rules.default)]
+        entries += [(("prefix", p), c) for p, c in sorted(rules.prefixes.items())]
+        entries += [(("symbol", s), c) for s, c in sorted(rules.symbols.items())]
+        for rule, c in entries:
+            if c is not None:
+                text = _rule_text(rule).replace("`", "")
+                hits += [(module, text, p) for p in _contradictions(c, library)]
+    return hits
+
+
+def _contradictions(c: Classification, library: Library) -> list[str]:
+    if c.asset_type is None:
+        return ["operation without an asset type"] if c.operation is not None else []
+    if isinstance(c.algorithm, str):
+        ids = [c.algorithm]
+    elif isinstance(c.algorithm, frozenset):
+        ids = sorted(c.algorithm)
+    else:
+        return []
+    algorithms = [library.registry.algorithm(id) for id in ids]
+    problems = []
+    for fact, value, bases in (
+        ("curve", c.curve, CURVE_BASES),
+        ("group", c.group, frozenset({"finite-field"})),
+    ):
+        if isinstance(value, str) and not any(a.basis & bases for a in algorithms):
+            problems.append(f"{fact} {value} does not apply to {' or '.join(ids)}")
+    if isinstance(c.curve, str):
+        problems += [
+            f"curve {c.curve} is not the curve of {a.id}"
+            for a in algorithms
+            if a.curve is not None and a.curve != c.curve
+        ]
+    return problems
+
+
 def unclassified(library: Library) -> list[tuple[str, str]]:
     return [
         (module, symbol)
@@ -254,6 +302,7 @@ def check(library: Library, acceptance: Path) -> int:
                 f"lint: {module}.{symbol}: names {', '.join(missing)}, which "
                 f"{_rule_text(rule).replace('`', '')} does not reflect"
             )
+        problems += [f"lint: {m} {r}: {p}" for m, r, p in contradictions(library)]
         problems += [f"unclassified: {m}.{s}" for m, s in unclassified(library)]
         problems += acceptance_problems(library, acceptance)
     for problem in problems:

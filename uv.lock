@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-12-03T11:31:30.256481Z"
+exclude-newer = "2026-12-03T11:49:32.151436Z"
 exclude-newer-span = "P1W"
 
 [[package]]
@@ -49,6 +49,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "colorama" },
     { name = "prek" },
     { name = "pytest" },
     { name = "ruff" },
@@ -66,6 +67,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "colorama", specifier = ">=0.4.6" },
     { name = "prek", specifier = ">=0.6" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.14" },

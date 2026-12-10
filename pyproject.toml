@@ -16,7 +16,13 @@ dependencies = [
 cryptogrep = "cryptogrep.cli:main"
 
 [dependency-groups]
-dev = ["prek>=0.6", "pytest>=8", "ruff>=0.14", "ty>=1.0"]
+dev = [
+    "colorama>=0.4.6",
+    "prek>=0.6",
+    "pytest>=8",
+    "ruff>=0.14",
+    "ty>=1.0",
+]
 
 [build-system]
 requires = ["hatchling"]

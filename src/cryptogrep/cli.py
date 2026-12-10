@@ -144,6 +144,9 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
         ignore_api_types: str | None,
         cache_path: Path,
         no_cache: bool,
+        # The command's own options. Every one of them is a `str` today; a
+        # command that adds an option of another type must change this
+        # annotation, since ty cannot check it against the option.
         **own: str,
     ) -> None:
         options = ScanOptions(

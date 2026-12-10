@@ -202,13 +202,25 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
 
     The files are checked out to `directory/checkout`, which has no `.git`;
     the repository is in `directory/git`. Symlinks are checked out as plain
-    files that contain the link's target. Raises `GitNotFoundError` if git
+    files that contain the link's target. git never prompts: a repository
+    that needs credentials, or an ssh host whose key is unknown, fails
+    unless a credential helper or ssh agent answers. Git LFS files stay
+    pointer files and submodules are not fetched. Raises `GitNotFoundError` if git
     is not installed and `CloneError` if git fails.
     """
     directory = Path(os.path.normpath(directory.absolute()))
     git_dir = directory / "git"
     root = directory / "checkout"
     root.mkdir(parents=True)
+    # git must fail rather than wait for input: no credential or host key
+    # prompts (keys from an ssh agent still work), and no Git LFS downloads.
+    ssh = os.environ.get("GIT_SSH_COMMAND") or "ssh"
+    environment = {
+        **os.environ,
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_SSH_COMMAND": f"{ssh} -o BatchMode=yes",
+        "GIT_LFS_SKIP_SMUDGE": "1",
+    }
 
     def run(*args: str) -> subprocess.CompletedProcess[str]:
         try:
@@ -217,9 +229,11 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
                 # target, so that the repository cannot point the scan at
                 # files outside the checkout.
                 ["git", "-c", "core.symlinks=false", "--git-dir", str(git_dir), *args],
+                stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
                 check=False,
+                env=environment,
             )
         except FileNotFoundError as e:
             raise GitNotFoundError() from e

@@ -1,4 +1,8 @@
 import subprocess
+import threading
+import time
+from collections.abc import Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -349,3 +353,69 @@ def test_cloned_symlinks_do_not_reach_outside_the_checkout(tmp_path: Path) -> No
     )
     result = create_scanner(["go"]).scan([ScanRoot(checkout.root, origin)])
     assert [f.text for f in result.findings if f.text == "md5.Sum"] == []
+
+
+class AuthRequired(BaseHTTPRequestHandler):
+    def do_GET(self) -> None:
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="r"')
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+@pytest.fixture
+def private_url() -> Iterator[str]:
+    """The URL of a repository that needs credentials."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), AuthRequired)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{server.server_port}/o/r"
+    server.shutdown()
+    thread.join()
+    server.server_close()
+
+
+def test_clone_does_not_prompt_for_credentials(
+    private_url: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # No credential helper from the user's configuration answers instead.
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+    start = time.monotonic()
+    with pytest.raises(CloneError) as error:
+        clone(private_url, None, tmp_path / "work")
+    assert time.monotonic() - start < 10
+    assert "terminal prompts disabled" in error.value.stderr
+
+
+def test_clone_runs_ssh_in_batch_mode(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    arguments = tmp_path / "ssh-arguments"
+    ssh = tmp_path / "ssh"
+    ssh.write_text(f'#!/bin/sh\necho "$@" > "{arguments}"\nexit 1\n')
+    ssh.chmod(0o755)
+    monkeypatch.setenv("GIT_SSH_COMMAND", str(ssh))
+    with pytest.raises(CloneError):
+        clone("ssh://git@example.org/o/r", None, tmp_path / "work")
+    assert "-o BatchMode=yes" in arguments.read_text()
+
+
+def test_clone_skips_git_lfs_downloads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A stand-in for git-lfs's smudge filter that shows what it was told.
+    config = tmp_path / "gitconfig"
+    config.write_text('[filter "lfs"]\n\tsmudge = "echo skip=$GIT_LFS_SKIP_SMUDGE"\n')
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    repo = tmp_path / "upstream"
+    repo.mkdir()
+    (repo / ".gitattributes").write_text("*.bin filter=lfs\n")
+    (repo / "big.bin").write_text("pointer\n")
+    git("init", "-q", "-b", "main", cwd=repo)
+    git("-c", "filter.lfs.clean=cat", "add", ".", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    checkout = clone(repo.as_uri(), None, tmp_path / "work")
+    assert (checkout.root / "big.bin").read_text() == "skip=1\n"

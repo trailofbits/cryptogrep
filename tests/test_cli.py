@@ -56,7 +56,7 @@ def test_help_without_a_terminal_is_plain() -> None:
 def test_scan_logs_parsing_at_the_default_level() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
-    assert f"🚀 - parsing {FIXTURE}" in result.stderr
+    assert f"🚀 - parsing '{FIXTURE}'" in result.stderr
 
 
 def test_scan_logs_nothing_above_the_log_level(
@@ -223,7 +223,7 @@ def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
     )
     assert result.exit_code == 1
     assert result.exception is None or isinstance(result.exception, SystemExit)
-    assert f"Error: {catalogs / 'bad.toml'}: missing 'modules'" in result.output
+    assert f"Error: '{catalogs / 'bad.toml'}': missing 'modules'" in result.output
 
 
 def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> None:
@@ -233,8 +233,9 @@ def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> N
     )
     result = CliRunner().invoke(main, ["scan", str(notes)])
     assert result.exit_code == 2
-    assert str(notes) in result.output
-    assert "-l/--language" in result.output
+    assert (
+        f"cannot tell the language of '{notes}'; pass one -l/--language to scan it"
+    ) in result.output
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(notes)])
     assert result.exit_code == 0, result.output
     assert len(json.loads(result.stdout)) == 1
@@ -261,7 +262,8 @@ def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     assert result.exit_code == 1
     [finding] = json.loads(result.stdout)
     assert uri_path(finding["uri"]) == (tmp_path / "a.go").as_uri()
-    assert "could not read 1 path" in result.stderr
+    assert result.stderr.endswith("could not read 1 path (see warnings above)\n")
+    assert f"cannot read '{locked}'\n" in result.stderr
 
 
 def test_scan_writes_cache_unless_disabled(isolated: Path) -> None:
@@ -411,3 +413,26 @@ def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     assert result.exit_code == 1
     assert "a.h" in tomllib.loads(result.stdout)["modules"]
     assert "could not read 1 path" in result.stderr
+
+
+def test_exclude_help() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
+    assert (
+        "Skip files and directories matching this gitignore-like pattern.\n"
+    ) in result.output
+
+
+def test_the_summary_counts_unreadable_paths(tmp_path: Path) -> None:
+    for name in ("a", "b"):
+        locked = tmp_path / name
+        locked.mkdir()
+        locked.chmod(0)
+    try:
+        if os.access(tmp_path / "a", os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
+    finally:
+        for name in ("a", "b"):
+            (tmp_path / name).chmod(0o755)
+    assert result.exit_code == 1
+    assert result.stderr.endswith("could not read 2 paths (see warnings above)\n")

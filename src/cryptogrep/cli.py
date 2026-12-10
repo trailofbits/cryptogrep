@@ -27,11 +27,7 @@ EXCLUDE = click.option(
     "excludes",
     metavar="PATTERN",
     multiple=True,
-    help=(
-        "Skip files and directories matching this gitignore-like pattern, "
-        "relative to each scanned directory (repeatable). A pattern without "
-        "a slash matches at any depth."
-    ),
+    help="Skip files and directories matching this gitignore-like pattern.",
 )
 
 
@@ -88,7 +84,7 @@ class ScanOptions:
             raise click.ClickException(f"{e}; delete it or pass --no-cache") from e
         except UnknownFileTypeError as e:
             raise click.UsageError(
-                f"cannot tell the language of {e.path}; "
+                f"cannot tell the language of '{e.path}'; "
                 "pass one -l/--language to scan it"
             ) from e
 
@@ -172,8 +168,8 @@ def exit_if_unreadable(unreadable: list[Path]) -> None:
     if unreadable:
         count = len(unreadable)
         click.echo(
-            f"cryptogrep: could not read {count} path{'s' if count != 1 else ''} "
-            "(see the warnings above)",
+            f"could not read {count} path{'s' if count != 1 else ''} "
+            "(see warnings above)",
             err=True,
         )
         click.get_current_context().exit(1)

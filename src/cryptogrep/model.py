@@ -35,7 +35,7 @@ class SourceFile:
 
     def __post_init__(self) -> None:
         if not self.path.is_absolute():
-            raise ValueError(f"{self.path}: not an absolute path")
+            raise ValueError(f"'{self.path}': not an absolute path")
 
 
 def _column(data: bytes, offset: int, byte_column: int) -> int:

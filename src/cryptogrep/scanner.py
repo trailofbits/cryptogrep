@@ -30,14 +30,14 @@ ErrorHandler = Callable[[Path, OSError], None]
 
 
 def _warn(path: Path, error: OSError) -> None:
-    logger.warning(f"cannot read {path}: {error.strerror or error}")
+    logger.warning(f"cannot read '{path}'")
 
 
 class UnknownFileTypeError(Exception):
     """A file to scan was named explicitly, but its language is unknown."""
 
     def __init__(self, path: Path) -> None:
-        super().__init__(f"unknown file type: {path}")
+        super().__init__(f"unknown file type: '{path}'")
         self.path = path
 
 
@@ -117,7 +117,7 @@ class Scanner:
                 raise UnknownFileTypeError(root)
             return plugin
         if not root.is_dir():
-            raise FileNotFoundError(f"{root} does not exist")
+            raise FileNotFoundError(f"'{root}' does not exist")
         return None
 
     def _walk_directory(
@@ -138,7 +138,7 @@ class Scanner:
             )
             for name in dirnames:
                 if Path(directory, name).is_symlink():
-                    logger.info(f"not following symlinked directory {prefix + name}")
+                    logger.info(f"not following symlink '{prefix + name}'")
             for name in sorted(filenames):
                 plugin = self._plugin_for(Path(name))
                 if plugin is None or self._excluded(prefix + name, is_dir=False):
@@ -152,11 +152,11 @@ class Scanner:
                 if is_file:
                     yield root, path, plugin
                 elif path.is_symlink():
-                    logger.info(f"not following dangling symlink {prefix + name}")
+                    logger.info(f"not following broken symlink '{prefix + name}'")
 
     def _excluded(self, relative: str, is_dir: bool) -> bool:
         if self._excludes.match(relative, is_dir):
-            logger.debug(f"excluding {relative}")
+            logger.debug(f"excluding '{relative}'")
             return True
         return False
 
@@ -204,7 +204,7 @@ class Scanner:
                 relative = file.path.relative_to(root)
                 logger.info(f"using cached results for '{relative}'")
                 return sites
-        logger.info(f"parsing {file.path}")
+        logger.info(f"parsing '{file.path}'")
         result = plugin.scan_file(file)
         if cache is not None:
             cache.put(file, plugin.fingerprint, result)

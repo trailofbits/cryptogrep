@@ -144,7 +144,7 @@ def test_unreadable_catalog_files_are_rejected(
         path.write_bytes(text)
     else:
         path.write_text(text)
-    with pytest.raises(CatalogError, match=f"{re.escape(str(path))}: {message}"):
+    with pytest.raises(CatalogError, match=f"{re.escape(repr(str(path)))}: {message}"):
         Catalog().add_file(path)
 
 
@@ -155,7 +155,7 @@ def test_unreadable_catalog_file_is_rejected(tmp_path: Path) -> None:
     try:
         if os.access(path, os.R_OK):
             pytest.skip("permissions are not enforced (running as root?)")
-        with pytest.raises(CatalogError, match=re.escape(f"{path}:")):
+        with pytest.raises(CatalogError, match=re.escape(f"'{path}':")):
             Catalog().add_file(path)
     finally:
         path.chmod(0o644)
@@ -164,7 +164,7 @@ def test_unreadable_catalog_file_is_rejected(tmp_path: Path) -> None:
 def test_catalog_file_that_is_a_directory_is_rejected(tmp_path: Path) -> None:
     path = tmp_path / "bad.toml"
     path.mkdir()
-    with pytest.raises(CatalogError, match=re.escape(f"{path}:")):
+    with pytest.raises(CatalogError, match=re.escape(f"'{path}':")):
         Catalog().add_file(path)
 
 

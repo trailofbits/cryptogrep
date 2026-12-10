@@ -66,15 +66,18 @@ class Catalog:
         try:
             data = tomllib.loads(path.read_bytes().decode("utf-8"))
         except OSError as e:
-            raise CatalogError(f"{path}: {e.strerror}") from e
+            raise CatalogError(f"'{path}': {e.strerror}") from e
         except UnicodeDecodeError as e:
-            raise CatalogError(f"{path}: not valid UTF-8: {e}") from e
+            raise CatalogError(f"'{path}': not valid UTF-8: {e}") from e
         except tomllib.TOMLDecodeError as e:
-            raise CatalogError(f"{path}: invalid TOML: {e}") from e
-        self.add(data, source=str(path))
+            raise CatalogError(f"'{path}': invalid TOML: {e}") from e
+        self.add(data, source=f"'{path}'")
 
     def add(self, data: Mapping[str, object], source: str = "<catalog>") -> None:
-        """Adds a parsed catalog. Raises `CatalogError` if it is invalid."""
+        """
+        Adds a parsed catalog. Raises `CatalogError` if it is invalid, with a
+        message that starts with `source` (for a file, its quoted path).
+        """
         _check_keys(data, _TOP_LEVEL_KEYS, "", source)
         if "library" not in data:
             raise CatalogError(f"{source}: missing 'library'")

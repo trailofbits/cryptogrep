@@ -182,7 +182,7 @@ def test_walk_normalises_paths_without_resolving_symlinks(
 
 
 def test_scan_continues_after_unreadable_files(
-    scanner: Scanner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
 ) -> None:
     good = write(tmp_path / "a.go", GO_SOURCE)
     bad = write(tmp_path / "b.go", GO_SOURCE)
@@ -200,6 +200,7 @@ def test_scan_continues_after_unreadable_files(
     result = Scanner([plugin], {"go": catalog}).scan([tmp_path])
     assert [f.location.path for f in result.findings] == [good]
     assert result.unreadable == [bad]
+    assert f"cannot read '{bad}'\n" in log_sink.getvalue()
 
 
 def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -> None:
@@ -220,9 +221,10 @@ def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -
 def test_walk_logs_a_dangling_symlink(
     scanner: Scanner, tmp_path: Path, log_sink: io.StringIO
 ) -> None:
-    (tmp_path / "broken.go").symlink_to(tmp_path / "missing.go")
-    assert list(scanner.walk([tmp_path])) == []
-    assert "broken.go" in log_sink.getvalue()
+    write(tmp_path / "sub" / "a.go", GO_SOURCE)
+    (tmp_path / "sub" / "broken.go").symlink_to(tmp_path / "missing.go")
+    assert [path.name for _, path, _ in scanner.walk([tmp_path])] == ["a.go"]
+    assert "not following broken symlink 'sub/broken.go'\n" in log_sink.getvalue()
 
 
 def test_walk_logs_a_symlinked_directory(
@@ -232,7 +234,14 @@ def test_walk_logs_a_symlinked_directory(
     (tmp_path / "link").symlink_to(tmp_path / "real")
     paths = [path.name for _, path, _ in scanner.walk([tmp_path])]
     assert paths == ["a.go"]
-    assert "link" in log_sink.getvalue()
+    assert "not following symlink 'link'\n" in log_sink.getvalue()
+
+
+def test_walk_logs_exclusions(tmp_path: Path, log_sink: io.StringIO) -> None:
+    write(tmp_path / "sub" / "a_test.go", GO_SOURCE)
+    scanner = Scanner([load_plugin("go")], {"go": Catalog()}, excludes=["*_test.go"])
+    assert list(scanner.walk([tmp_path])) == []
+    assert "excluding 'sub/a_test.go'\n" in log_sink.getvalue()
 
 
 def test_scan_continues_past_a_directory_that_cannot_be_entered(
@@ -296,7 +305,7 @@ def test_scan_uses_cache(
         assert scanner.scan([tmp_path / "src"], cache) == first
     assert "INFO" in log_sink.getvalue()
     assert "using cached results for 'main.go'\n" in log_sink.getvalue()
-    assert f"parsing {source}\n" in log_sink.getvalue()
+    assert f"parsing '{source}'\n" in log_sink.getvalue()
 
 
 def test_check_rejects_files_of_unknown_type_before_scanning(

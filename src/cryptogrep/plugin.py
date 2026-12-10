@@ -37,7 +37,7 @@ class LanguagePlugin(ABC):
         query_source = (directory / "queries.scm").read_text(encoding="utf-8")
         if config["name"] != directory.name:
             raise ValueError(
-                f"{directory / 'language.toml'}: name {config['name']!r} does not "
+                f"'{directory / 'language.toml'}': name {config['name']!r} does not "
                 f"match the plugin package name {directory.name!r}"
             )
         self.name: str = config["name"]

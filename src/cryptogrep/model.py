@@ -3,7 +3,7 @@ from __future__ import annotations
 import codecs
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 import tree_sitter
 
@@ -117,6 +117,51 @@ class UsageSite:
     target: Symbol
     text: str
     location: Location
+
+    def to_dict(self) -> dict[str, Any]:
+        """
+        Returns the site as JSON-compatible data. The location's file is left
+        out: `from_dict` takes the file being scanned now, so cached sites
+        always carry the current path and origin.
+        """
+        location = self.location
+        return {
+            "target": {
+                "name": self.target.name,
+                "modules": sorted(self.target.modules),
+            },
+            "text": self.text,
+            "start_line": location.start_line,
+            "start_column": location.start_column,
+            "end_line": location.end_line,
+            "end_column": location.end_column,
+        }
+
+    @staticmethod
+    def from_dict(data: dict[str, Any], file: SourceFile) -> UsageSite:
+        """Returns the site that `to_dict` serialized, located in `file`."""
+        target = data["target"]
+        return UsageSite(
+            target=Symbol(target["name"], frozenset(target["modules"])),
+            text=data["text"],
+            location=Location(
+                file=file,
+                start_line=data["start_line"],
+                start_column=data["start_column"],
+                end_line=data["end_line"],
+                end_column=data["end_column"],
+            ),
+        )
+
+
+@dataclass(frozen=True)
+class Definition:
+    """A function exported by a library, used to build catalogs."""
+
+    module: str
+    name: str
+    # The text matched against the generic keyword lists, e.g. "sha512.New".
+    search_text: str
 
 
 @dataclass(frozen=True)

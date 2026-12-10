@@ -359,20 +359,29 @@ def test_a_cloned_checkout_scans_with_permalinks(tmp_path: Path) -> None:
 
 
 def test_cloned_symlinks_do_not_reach_outside_the_checkout(tmp_path: Path) -> None:
-    outside = tmp_path / "outside.go"
-    outside.write_text(
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "md5.go").write_text(
         'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
     )
     repo = tmp_path / "upstream"
-    repo.mkdir()
-    (repo / "evil.go").symlink_to(outside)
+    (repo / "sub" / "deep").mkdir(parents=True)
+    links = {
+        "evil.go": outside / "md5.go",
+        "sub/deep/evil.go": outside / "md5.go",
+        "dir": outside,
+        "sub/deep/dir": Path("../../../outside"),
+    }
+    for name, target in links.items():
+        (repo / name).symlink_to(target)
     git("init", "-q", "-b", "main", cwd=repo)
     git("add", ".", cwd=repo)
     git("commit", "-q", "-m", "one", cwd=repo)
     checkout = clone(repo.as_uri(), None, tmp_path / "work")
-    evil = checkout.root / "evil.go"
-    assert not evil.is_symlink()
-    assert evil.read_text() == str(outside)
+    for name, target in links.items():
+        link = checkout.root / name
+        assert link.is_file() and not link.is_symlink(), name
+        assert link.read_text() == str(target)
     origin = GitOrigin(
         "https://github.com/o/r", checkout.commit, checkout.root, Host.GITHUB
     )

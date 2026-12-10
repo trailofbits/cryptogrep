@@ -1,6 +1,8 @@
 import json
 import os
 import sqlite3
+import subprocess
+import tempfile
 import tomllib
 from collections.abc import Iterator
 from pathlib import Path
@@ -463,3 +465,231 @@ def test_the_summary_counts_unreadable_paths(tmp_path: Path) -> None:
             (tmp_path / name).chmod(0o755)
     assert result.exit_code == 1
     assert result.stderr.endswith("could not read 2 paths (see warnings above)\n")
+
+
+MD5_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+
+
+def git(*args: str, cwd: Path) -> str:
+    result = subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+        cwd=cwd,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+@pytest.fixture
+def github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """
+    A local stand-in for github.com: git fetches `https://github.com/o/r` and
+    `git@github.com:o/r` from `<returned directory>/o/r`. It holds `o/r`,
+    with `pkg/main.go` using MD5 on `main` and a tag `v1` one commit earlier.
+    """
+    hosts = tmp_path / "github"
+    config = tmp_path / "gitconfig"
+    config.write_text(
+        f'[url "{hosts.as_uri()}/"]\n'
+        "\tinsteadOf = https://github.com/\n"
+        "\tinsteadOf = git@github.com:\n"
+    )
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    repo = hosts / "o" / "r"
+    (repo / "pkg").mkdir(parents=True)
+    git("init", "-q", "-b", "main", cwd=repo)
+    (repo / "README").write_text("r\n")
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    git("tag", "v1", cwd=repo)
+    (repo / "pkg" / "main.go").write_text(MD5_SOURCE)
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "two", cwd=repo)
+    return hosts
+
+
+@pytest.fixture
+def temporary(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """The directory that temporary checkouts are created in."""
+    directory = tmp_path / "tmp"
+    directory.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(directory))
+    return directory
+
+
+def commit(github: Path, ref: str = "main") -> str:
+    return git("rev-parse", ref, cwd=github / "o" / "r")
+
+
+@pytest.mark.parametrize("spec", ["https://github.com/o/r", "git@github.com:o/r@main"])
+def test_scan_a_remote_repository_with_permalinks(github: Path, spec: str) -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", spec])
+    assert result.exit_code == 0, result.output
+    sha = commit(github)
+    assert [(f["uri"], f["text"]) for f in json.loads(result.stdout)] == [
+        (f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3-L3", "md5.Sum")
+    ]
+
+
+def test_scan_a_remote_repository_at_a_ref(github: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r@v1"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout) == []
+
+
+def test_scan_logs_cloning_and_the_commit(github: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "https://github.com/o/r", "https://github.com/o/r@main"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "cloning 'https://github.com/o/r'\n" in result.stderr
+    assert "cloning 'https://github.com/o/r' at 'main'\n" in result.stderr
+    assert f"scanning 'https://github.com/o/r' at {commit(github)}\n" in (result.stderr)
+
+
+def test_scan_logs_fetching_everything_for_an_abbreviated_commit(
+    github: Path,
+) -> None:
+    sha = commit(github, "v1")
+    result = CliRunner().invoke(main, ["scan", f"https://github.com/o/r@{sha[:7]}"])
+    assert result.exit_code == 0, result.output
+    assert (
+        f"cannot fetch '{sha[:7]}' alone; fetching the whole repository\n"
+        in result.stderr
+    )
+    assert f"scanning 'https://github.com/o/r' at {sha}\n" in result.stderr
+
+
+def test_scan_mixes_local_and_remote_paths(github: Path, tmp_path: Path) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    result = CliRunner().invoke(
+        main, ["scan", str(local), "https://github.com/o/r", "--no-cache"]
+    )
+    assert result.exit_code == 0, result.output
+    assert sorted(f["uri"] for f in json.loads(result.stdout)) == [
+        f"{local.as_uri()}#L3-L3",
+        f"https://github.com/o/r/blob/{commit(github)}/pkg/main.go#L3-L3",
+    ]
+
+
+def test_scanning_only_remote_repositories_creates_no_cache(
+    github: Path, isolated: Path
+) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    arguments = ["scan", str(local), "https://github.com/o/r"]
+    assert CliRunner().invoke(main, arguments).exit_code == 0
+    result = CliRunner().invoke(main, arguments)
+    assert result.exit_code == 0, result.output
+    assert "using cached results for 'local.go'" in result.stderr
+    assert "pkg/main.go'\n" in result.stderr
+    assert "using cached results for 'pkg/main.go'" not in result.stderr
+
+
+def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["report", "api-type", "-t", "hash/MD5", "https://github.com/o/r"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "pkg/main.go#L3-L3" in result.stdout
+    assert "/pkg/main.go" not in result.stdout
+
+
+@pytest.mark.parametrize("command", [["libraries"], ["hotspots"], ["api-type"]])
+def test_every_report_scans_remote_repositories(
+    github: Path, command: list[str]
+) -> None:
+    result = CliRunner().invoke(main, ["report", *command, "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert "MD5" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("spec", "message"),
+    [
+        (
+            "https://example.org/o/r",
+            "'example.org' is not a supported Git host; "
+            "use github.com, gitlab.com, bitbucket.org or codeberg.org",
+        ),
+        (
+            "https://github.com/o/r/tree/main",
+            "'https://github.com/o/r/tree/main' is not a repository URL",
+        ),
+    ],
+)
+def test_a_bad_remote_spec_is_a_usage_error(
+    github: Path, isolated: Path, spec: str, message: str
+) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", spec])
+    assert result.exit_code == 2
+    assert f"Error: {message}\n" in result.stderr
+    assert "cloning" not in result.stderr
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+def test_a_missing_local_path_fails_before_cloning(github: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", "missing"])
+    assert result.exit_code == 2
+    assert "cloning" not in result.stderr
+
+
+def test_a_failed_clone_is_an_error(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "https://github.com/o/r", "https://github.com/o/missing"]
+    )
+    assert result.exit_code == 1
+    assert result.stderr.endswith(
+        "Error: cannot clone 'https://github.com/o/missing'\n"
+    )
+    assert list(temporary.iterdir()) == []
+
+
+def test_scanning_without_git_is_an_error(
+    github: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert result.stderr.endswith("Error: failed to run git\n")
+
+
+def test_checkouts_are_removed_after_a_scan(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert list(temporary.iterdir()) == []
+
+
+def test_checkouts_are_removed_when_interrupted(
+    github: Path, temporary: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def interrupt(*args: object, **kwargs: object) -> None:
+        assert list(temporary.iterdir()) != []
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("cryptogrep.scanner.Scanner.scan", interrupt)
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert list(temporary.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "command",
+    [["scan"], ["report", "libraries"], ["report", "hotspots"], ["report", "api-type"]],
+)
+def test_help_mentions_remote_repositories(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"])
+    assert result.exit_code == 0, result.output
+    help_text = " ".join(result.output.split())
+    assert (
+        "PATHS (files, directories or remote Git repositories, default '.')"
+        in help_text
+    )

@@ -4,10 +4,12 @@ import functools
 import json
 import re
 from collections.abc import Callable
+from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 
 import click
+from click.shell_completion import CompletionItem
 from click_help_colors import HelpColorsGroup
 
 from . import log
@@ -16,9 +18,21 @@ from .build import Classifier, build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
+from .remote import (
+    CloneError,
+    GitNotFoundError,
+    InvalidRemoteError,
+    Remote,
+    UnknownHostError,
+    check_out,
+    is_remote,
+    parse_remote,
+)
 from .scanner import (
     NotFileOrDirectoryError,
+    Root,
     ScanResult,
+    ScanRoot,
     UnknownFileTypeError,
     create_scanner,
 )
@@ -58,12 +72,42 @@ IGNORE_API_TYPES = click.option(
 )
 
 
+class PathOrRemote(click.ParamType):
+    """An existing file or directory, or a remote Git repository."""
+
+    name = "path"
+
+    def __init__(self) -> None:
+        self._path = click.Path(exists=True, path_type=Path)
+
+    def convert(
+        self, value: str, param: click.Parameter | None, ctx: click.Context | None
+    ) -> Path | Remote:
+        if not is_remote(value):
+            return self._path.convert(value, param, ctx)
+        try:
+            return parse_remote(value)
+        except UnknownHostError as e:
+            raise click.UsageError(
+                f"'{e.host}' is not a supported Git host; "
+                "use github.com, gitlab.com, bitbucket.org or codeberg.org",
+                ctx,
+            ) from e
+        except InvalidRemoteError as e:
+            raise click.UsageError(f"'{e.spec}' is not a repository URL", ctx) from e
+
+    def shell_complete(
+        self, ctx: click.Context, param: click.Parameter, incomplete: str
+    ) -> list[CompletionItem]:
+        return self._path.shell_complete(ctx, param, incomplete)
+
+
 @dataclass(frozen=True)
 class ScanOptions:
     """The options shared by `scan` and the `report` commands."""
 
     languages: tuple[str, ...]
-    paths: tuple[Path, ...]
+    paths: tuple[Path | Remote, ...]
     catalog_dirs: tuple[Path, ...]
     excludes: tuple[str, ...]
     ignore_api_types: str | None
@@ -71,18 +115,35 @@ class ScanOptions:
     no_cache: bool
 
     def scan(self) -> ScanResult:
-        """Scans the paths, turning errors into messages for the user."""
+        """
+        Scans the paths, turning errors into messages for the user. Remote
+        repositories are cloned into temporary directories, which are
+        removed afterwards, and their files are never cached.
+        """
         try:
             scanner = create_scanner(
                 self.languages, self.catalog_dirs, self.excludes, self.ignore_api_types
             )
-            roots = self.paths or (Path("."),)
-            # Fail on bad paths before the cache file is created.
-            scanner.check(roots)
-            if self.no_cache:
-                return scanner.scan(roots)
-            with Cache(self.cache_path) as cache:
+            paths = self.paths or (Path("."),)
+            local = [path for path in paths if isinstance(path, Path)]
+            # Fail on bad paths before cloning or creating the cache file.
+            scanner.check(local)
+            with ExitStack() as stack:
+                roots: list[Root] = []
+                for path in paths:
+                    if isinstance(path, Path):
+                        roots.append(path)
+                    else:
+                        origin = stack.enter_context(check_out(path))
+                        roots.append(ScanRoot(origin.root, origin))
+                if self.no_cache or not local:
+                    return scanner.scan(roots)
+                cache = stack.enter_context(Cache(self.cache_path))
                 return scanner.scan(roots, cache)
+        except CloneError as e:
+            raise click.ClickException(f"cannot clone '{e.url}'") from e
+        except GitNotFoundError as e:
+            raise click.ClickException("failed to run git") from e
         except CatalogError as e:
             raise click.ClickException(str(e)) from e
         except CacheError as e:
@@ -108,7 +169,7 @@ SCAN_OPTIONS = [
     click.argument(
         "paths",
         nargs=-1,
-        type=click.Path(exists=True, path_type=Path),
+        type=PathOrRemote(),
     ),
     click.option(
         "--catalog",
@@ -145,7 +206,7 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
     @functools.wraps(command)
     def wrapper(
         languages: tuple[str, ...],
-        paths: tuple[Path, ...],
+        paths: tuple[Path | Remote, ...],
         catalog_dirs: tuple[Path, ...],
         excludes: tuple[str, ...],
         ignore_api_types: str | None,
@@ -198,8 +259,8 @@ def main() -> None:
 @scan_options
 def scan(options: ScanOptions) -> None:
     """
-    Scan PATHS (files or directories, default '.') and print findings as
-    JSON. Symlinked directories are not followed.
+    Scan PATHS (files, directories or remote Git repositories, default '.')
+    and print findings as JSON. Symlinked directories are not followed.
     """
     result = options.scan()
     click.echo(json.dumps([finding.to_dict() for finding in result.findings], indent=4))
@@ -215,8 +276,8 @@ def report() -> None:
 @scan_options
 def libraries(options: ScanOptions) -> None:
     """
-    Report the API types used from each library. Scans PATHS (files or
-    directories, default '.').
+    Report the API types used from each library. Scans PATHS (files,
+    directories or remote Git repositories, default '.').
     """
     result = options.scan()
     click.echo(reports.libraries_report(result.findings))
@@ -227,8 +288,8 @@ def libraries(options: ScanOptions) -> None:
 @scan_options
 def hotspots(options: ScanOptions) -> None:
     """
-    Report the files that use each API type the most. Scans PATHS (files or
-    directories, default '.').
+    Report the files that use each API type the most. Scans PATHS (files,
+    directories or remote Git repositories, default '.').
     """
     result = options.scan()
     click.echo(reports.hotspots_report(result.findings))
@@ -250,7 +311,7 @@ def hotspots(options: ScanOptions) -> None:
 def api_type(options: ScanOptions, api_type: str) -> None:
     """
     Report every use of the API types matching --api-type. Scans PATHS
-    (files or directories, default '.').
+    (files, directories or remote Git repositories, default '.').
     """
     result = options.scan()
     click.echo(reports.api_type_report(result.findings, api_type))

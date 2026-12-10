@@ -5,10 +5,15 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import tempfile
+from collections.abc import Generator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 from urllib.parse import quote
+
+from loguru import logger
 
 # A full commit ID: SHA-1, or SHA-256 in repositories that use it.
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
@@ -252,6 +257,7 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
     if fetched.returncode == 0:
         revision = "FETCH_HEAD^{commit}"
     elif ref is not None and ABBREVIATED_COMMIT.fullmatch(ref):
+        logger.info(f"cannot fetch '{ref}' alone; fetching the whole repository")
         check(
             run(
                 "fetch",
@@ -284,3 +290,20 @@ def clone(url: str, ref: str | None, directory: Path) -> Checkout:
         )
     )
     return Checkout(root, commit)
+
+
+@contextmanager
+def check_out(remote: Remote) -> Generator[GitOrigin]:
+    """
+    Clones `remote` into a temporary directory and yields the origin of its
+    files, which are under the origin's `root`. The directory is removed on
+    leaving the context, also on errors. Raises like `clone`.
+    """
+    if remote.ref is None:
+        logger.info(f"cloning '{remote.clone_url}'")
+    else:
+        logger.info(f"cloning '{remote.clone_url}' at '{remote.ref}'")
+    with tempfile.TemporaryDirectory(prefix="cryptogrep-") as directory:
+        checkout = clone(remote.clone_url, remote.ref, Path(directory))
+        logger.info(f"scanning '{remote.web_url}' at {checkout.commit}")
+        yield GitOrigin(remote.web_url, checkout.commit, checkout.root, remote.host)

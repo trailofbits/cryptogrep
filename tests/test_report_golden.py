@@ -196,8 +196,8 @@ def fixture_findings() -> list[Finding]:
 
 def synthetic_findings() -> list[Finding]:
     """
-    Ties, more than ten hotspots, wide cells, unknown bits and empty
-    operation cells.
+    Ties, more than ten hotspots, cells wider than every column's minimum
+    width, unknown bits and empty operation cells.
     """
     findings = [
         finding(f"pkg/file{index:02}.go", line, SHA1, "crypto")
@@ -218,12 +218,21 @@ def synthetic_findings() -> list[Finding]:
             "A library with a long name",
             "Botan::PK_Signer::sign_message_with_a_long_name",
         ),
+        finding("d.c", 4, WIDE, "OpenSSL"),
     ]
     return findings
 
 
 SHA1 = {"algorithm": "SHA-1", "operation": "hash"}
 AES_256_GCM = {"algorithm": "AES-GCM", "key_bits": 256, "operation": "encrypt"}
+# Wider than the minimum widths of the libraries report's columns.
+WIDE = {
+    "algorithm": ["ECDSA", "RSA"],
+    "curve": "brainpoolP512r1",
+    "hash": "SHA3-512",
+    "key_bits": 4096,
+    "operation": ["sign", "verify", "generate-key"],
+}
 
 
 Report = Callable[[ModuleType, list[SimpleNamespace]], str]
@@ -269,5 +278,9 @@ def test_reports_render_as_in_0_2(
 
 def test_synthetic_findings_cover_the_columns() -> None:
     cells = {finding.columns for finding in synthetic_findings()}
-    assert {c.bits for c in cells} == {"", "56", "256", "unknown"}
+    assert {c.bits for c in cells} == {"", "56", "256", "unknown", "128 or 256"}
     assert "" in {c.operation for c in cells}
+    # Each column of the libraries report grows past its minimum width.
+    assert max(len(c.algorithm) for c in cells) > 30
+    assert max(len(c.operation) for c in cells) > 15
+    assert max(len(c.bits) for c in cells) > 7

@@ -4,6 +4,7 @@ import hashlib
 import inspect
 import tomllib
 from abc import ABC, abstractmethod
+from importlib.metadata import version
 from pathlib import Path
 
 import tree_sitter
@@ -11,6 +12,12 @@ import tree_sitter
 from . import __version__
 from .model import FileScan
 from .treesitter import Grammar
+
+# The core modules whose code shapes usage sites, and the distributions that
+# provide the parser and the grammars.
+CORE_DIRECTORY = Path(__file__).parent
+CORE_MODULES = ("model.py", "treesitter.py", "plugin.py")
+GRAMMAR_DISTRIBUTIONS = ("tree-sitter", "tree-sitter-language-pack")
 
 
 class LanguagePlugin(ABC):
@@ -25,22 +32,14 @@ class LanguagePlugin(ABC):
     """
 
     def __init__(self) -> None:
-        source = Path(inspect.getfile(type(self)))
-        directory = source.parent
-        config_bytes = (directory / "language.toml").read_bytes()
-        config = tomllib.loads(config_bytes.decode("utf-8"))
+        directory = Path(inspect.getfile(type(self))).parent
+        config = tomllib.loads((directory / "language.toml").read_text("utf-8"))
         query_source = (directory / "queries.scm").read_text(encoding="utf-8")
         self.name: str = config["name"]
         self.extensions: frozenset[str] = frozenset(config["extensions"])
         self.grammar = Grammar(config["grammar"])
         self.query = self.grammar.query(query_source)
-
-        # Changes whenever the plugin's code, queries or configuration change.
-        digest = hashlib.sha256(__version__.encode())
-        digest.update(config_bytes)
-        digest.update(query_source.encode("utf-8"))
-        digest.update(source.read_bytes())
-        self.fingerprint = digest.hexdigest()
+        self.fingerprint = fingerprint(directory)
 
     def parse(self, path: Path) -> tuple[bytes, tree_sitter.Tree]:
         data = path.read_bytes()
@@ -52,3 +51,32 @@ class LanguagePlugin(ABC):
         Returns the usage sites in the file at `path`. Locations use `path`
         exactly as given: the scanner owns path normalisation.
         """
+
+
+def fingerprint(directory: Path) -> str:
+    """
+    Returns a digest of everything that determines the usage sites produced
+    by the plugin package in `directory`: its Python modules, configuration
+    and queries, the core modules that build sites, and the versions of
+    tree-sitter and the grammars.
+    """
+    digest = hashlib.sha256()
+
+    def add(label: str, data: bytes) -> None:
+        for part in (label.encode("utf-8"), data):
+            digest.update(len(part).to_bytes(8, "big"))
+            digest.update(part)
+
+    add("cryptogrep", __version__.encode("utf-8"))
+    for distribution in GRAMMAR_DISTRIBUTIONS:
+        add(distribution, version(distribution).encode("utf-8"))
+    for name in CORE_MODULES:
+        add(f"core/{name}", (CORE_DIRECTORY / name).read_bytes())
+    plugin_files = [
+        *sorted(directory.rglob("*.py")),
+        directory / "language.toml",
+        directory / "queries.scm",
+    ]
+    for path in plugin_files:
+        add(f"plugin/{path.relative_to(directory).as_posix()}", path.read_bytes())
+    return digest.hexdigest()

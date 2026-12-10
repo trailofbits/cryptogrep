@@ -58,10 +58,10 @@ def test_walk_never_enters_excluded_directories(tmp_path, monkeypatch):
         listed.append(Path(path).relative_to(tmp_path).as_posix())
         return scandir(path)
 
-    monkeypatch.setattr(os, "scandir", recording_scandir)
     scanner = Scanner(
         [load_plugin("go")], {"go": Catalog()}, excludes=["vendor", "pkg/testdata"]
     )
+    monkeypatch.setattr(os, "scandir", recording_scandir)
     paths = [path.relative_to(tmp_path) for _, path, _ in scanner.walk([tmp_path])]
     assert paths == [Path("a.go"), Path("pkg/p.go")]
     assert sorted(listed) == [".", "pkg"]

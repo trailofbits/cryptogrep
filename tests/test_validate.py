@@ -1,0 +1,146 @@
+import json
+from typing import Any
+
+import pytest
+
+from cryptogrep import vocabulary
+from cryptogrep.registry import DATA
+from cryptogrep.validate import ValidationError, validate
+
+SOURCE = "'f.json'"
+
+
+def message(schema: str, data: object) -> str:
+    with pytest.raises(ValidationError) as error:
+        validate(schema, data, SOURCE)
+    return str(error.value)
+
+
+def classification(**default: object) -> dict[str, Any]:
+    return {"library": "x", "version": 3, "modules": {"m": {"default": default}}}
+
+
+def test_valid_documents_pass() -> None:
+    validate(
+        "catalog",
+        {"library": "x", "version": 3, "modules": {"m": {"symbols": ["New"]}}},
+        SOURCE,
+    )
+    validate(
+        "classification",
+        classification(algorithm="AES", key_bits={"unknown": "runtime-value"}),
+        SOURCE,
+    )
+
+
+def test_not_an_object() -> None:
+    assert message("catalog", []) == "'f.json': must be a JSON object"
+
+
+def test_missing_key() -> None:
+    assert (
+        message("catalog", {"version": 3, "modules": {}})
+        == "'f.json': missing 'library'"
+    )
+
+
+def test_unknown_key() -> None:
+    data = {"library": "x", "version": 3, "modules": {"m": {"symbol": {}}}}
+    assert (
+        message("classification", data) == "'f.json': modules.m: unknown key 'symbol'"
+    )
+
+
+def test_enum() -> None:
+    assert message("classification", classification(asset_type="key")) == (
+        "'f.json': modules.m.default.asset_type: must be one of: "
+        + ", ".join(vocabulary.ASSET_TYPES)
+    )
+
+
+def test_any_of_uses_its_x_error() -> None:
+    assert message("classification", classification(mode="xyz")) == (
+        "'f.json': modules.m.default.mode: must be one of: "
+        + ", ".join(vocabulary.MODES)
+        + ", or an unknown"
+    )
+
+
+@pytest.mark.parametrize(
+    "unknown",
+    [
+        {"unknown": "selected-by-argument"},
+        {"unknown": "runtime-value", "argument": 2},
+        {"unknown": "not-captured-yet"},
+    ],
+)
+def test_malformed_unknowns(unknown: dict[str, Any]) -> None:
+    assert message("classification", classification(algorithm=unknown)) == (
+        "'f.json': modules.m.default.algorithm: must be a registry algorithm, "
+        "a list of two or more, or an unknown"
+    )
+
+
+def test_wrong_version() -> None:
+    data = {"library": "x", "version": 2, "modules": {"m": {"default": {}}}}
+    assert message("classification", data) == "'f.json': version: must be 3"
+
+
+FAILING = {"type", "const", "pattern", "minItems", "minProperties", "minLength",
+           "minimum", "uniqueItems", "anyOf", "if", "not"}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", ["catalog", "classification"])
+def test_every_failing_node_has_an_x_error(name: str) -> None:
+    """
+    Every node that can fail with a keyword other than required,
+    additionalProperties or enum has an x-error on itself or an ancestor.
+    A definition counts as covered when every reference to it is.
+    """
+    schema = json.loads((DATA / f"{name}.schema.json").read_bytes())
+    uncovered: list[str] = []
+    references: dict[str, list[bool]] = {}
+
+    # validate() reports an error inside anyOf, if or not as that node, so
+    # below one the nearest x-error is the node's; elsewhere each property
+    # needs its own.
+    def walk(node: object, covered: bool, inside: bool, path: str) -> None:
+        if isinstance(node, list):
+            for i, item in enumerate(node):
+                walk(item, covered, inside, f"{path}/{i}")
+        elif isinstance(node, dict):
+            covered = covered or "x-error" in node
+            if "$ref" in node:
+                references.setdefault(node["$ref"], []).append(covered)
+            if FAILING & node.keys() and not covered:
+                uncovered.append(path)
+            for key, value in node.items():
+                if key in ("$defs", "enum", "required", "x-error", "description"):
+                    continue
+                child_inside = inside or key in ("anyOf", "if", "then", "else", "not")
+                child_covered = covered and (child_inside or key != "properties")
+                walk(value, child_covered, child_inside, f"{path}/{key}")
+
+    walk({k: v for k, v in schema.items() if k != "$defs"}, False, False, "#")
+    for definition, node in schema.get("$defs", {}).items():
+        walk(node, False, False, f"#/$defs/{definition}")
+    missing = [
+        path
+        for path in uncovered
+        if not all(references.get("/".join(path.split("/")[:3]), [False]))
+    ]
+    assert missing == []
+
+
+def test_classification_enums_match_vocabulary() -> None:
+    defs = json.loads((DATA / "classification.schema.json").read_bytes())["$defs"]
+    assert defs["asset_type"]["enum"] == list(vocabulary.ASSET_TYPES)
+    assert defs["primitive"]["enum"] == list(vocabulary.PRIMITIVES)
+    assert defs["operation"]["enum"] == list(vocabulary.OPERATIONS)
+    assert defs["mode"]["enum"] == list(vocabulary.MODES)
+    assert defs["padding"]["enum"] == list(vocabulary.PADDINGS)
+    assert defs["protocol"]["enum"] == list(vocabulary.PROTOCOLS)
+    assert defs["related_material"]["enum"] == list(vocabulary.RELATED_MATERIALS)
+    assert defs["material_format"]["enum"] == list(vocabulary.MATERIAL_FORMATS)
+    reasons = [r for r in vocabulary.UNKNOWN_REASONS if r != "not-captured-yet"]
+    assert defs["unknown"]["properties"]["unknown"]["enum"] == reasons

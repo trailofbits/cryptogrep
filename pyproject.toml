@@ -7,6 +7,7 @@ requires-python = ">=3.11"
 dependencies = [
     "click>=8.1,<9",
     "click-help-colors>=0.9.4",
+    "jsonschema>=4.23",
     "loguru>=0.8.0",
     "tree-sitter>=0.25",
     "tree-sitter-language-pack>=1.0",
@@ -18,7 +19,6 @@ cryptogrep = "cryptogrep.cli:main"
 [dependency-groups]
 dev = [
     "colorama>=0.4.6",
-    "jsonschema>=4.23",
     "prek>=0.6",
     "pytest>=8",
     "ruff>=0.14",

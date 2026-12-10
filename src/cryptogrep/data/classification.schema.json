@@ -1,0 +1,469 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep classification: what each symbol of a library is and does",
+    "description": "Curated per library. A symbol's classification is its entry in 'symbols', else the entry of the longest matching key in 'prefixes', else the module's 'default'. The most specific entry replaces the others; entries are not merged.",
+    "type": "object",
+    "required": [
+        "library",
+        "version",
+        "modules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "x-error": "must be a string"
+        },
+        "library": {
+            "type": "string",
+            "minLength": 1,
+            "x-error": "must be a non-empty string"
+        },
+        "version": {
+            "const": 3,
+            "x-error": "must be 3"
+        },
+        "modules": {
+            "type": "object",
+            "minProperties": 1,
+            "x-error": "must be a non-empty object",
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/module"
+            }
+        }
+    },
+    "$defs": {
+        "module": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "x-error": "must have 'default', 'prefixes' or 'symbols'",
+            "properties": {
+                "default": {
+                    "$ref": "#/$defs/classification"
+                },
+                "prefixes": {
+                    "$ref": "#/$defs/rules"
+                },
+                "symbols": {
+                    "$ref": "#/$defs/rules"
+                }
+            }
+        },
+        "rules": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/classification"
+            },
+            "x-error": "must be a non-empty object of classifications"
+        },
+        "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
+        },
+        "unknown": {
+            "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it. 'not-captured-yet' is not used here.",
+            "type": "object",
+            "required": [
+                "unknown"
+            ],
+            "additionalProperties": false,
+            "x-error": "must be {\"unknown\": \"<reason>\"}, with \"argument\" only for selected-by-argument and selected-by-type-argument",
+            "properties": {
+                "unknown": {
+                    "enum": [
+                        "selected-by-argument",
+                        "selected-by-receiver",
+                        "set-elsewhere",
+                        "runtime-value",
+                        "selected-by-type-argument",
+                        "library-default",
+                        "negotiated"
+                    ]
+                },
+                "argument": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "x-error": "must be a positive integer"
+                }
+            },
+            "if": {
+                "properties": {
+                    "unknown": {
+                        "enum": [
+                            "selected-by-argument",
+                            "selected-by-type-argument"
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "required": [
+                    "argument"
+                ]
+            },
+            "else": {
+                "not": {
+                    "required": [
+                        "argument"
+                    ]
+                }
+            }
+        },
+        "asset_type": {
+            "enum": [
+                "algorithm",
+                "certificate",
+                "protocol",
+                "related-crypto-material",
+                "key-storage",
+                "encoding",
+                "utility"
+            ]
+        },
+        "primitive": {
+            "enum": [
+                "rng",
+                "hash",
+                "xof",
+                "mac",
+                "block-cipher",
+                "stream-cipher",
+                "aead",
+                "public-key-encryption",
+                "signature",
+                "key-agreement",
+                "kem",
+                "kdf",
+                "password-hash",
+                "key-wrap",
+                "combiner",
+                "non-cryptographic-hash"
+            ]
+        },
+        "operation": {
+            "enum": [
+                "generate-random",
+                "generate-key",
+                "encrypt",
+                "decrypt",
+                "hash",
+                "authenticate",
+                "derive-key",
+                "sign",
+                "verify",
+                "encapsulate",
+                "decapsulate",
+                "inspect",
+                "parse",
+                "configure",
+                "serialize",
+                "wrap-key",
+                "unwrap-key",
+                "validate",
+                "compare",
+                "zeroize"
+            ]
+        },
+        "mode": {
+            "enum": [
+                "cbc",
+                "ecb",
+                "ccm",
+                "gcm",
+                "cfb",
+                "ofb",
+                "ctr",
+                "xts",
+                "cbc-cts",
+                "ocb",
+                "eax",
+                "siv",
+                "gcm-siv",
+                "kw",
+                "kwp"
+            ]
+        },
+        "padding": {
+            "enum": [
+                "pkcs5",
+                "pkcs7",
+                "pkcs1v15",
+                "oaep",
+                "raw",
+                "pss",
+                "none",
+                "iso10126",
+                "ansi-x923",
+                "iso7816-4",
+                "zero"
+            ]
+        },
+        "protocol": {
+            "enum": [
+                "tls",
+                "ssh",
+                "ipsec",
+                "ike",
+                "sstp",
+                "wpa",
+                "dtls",
+                "quic",
+                "eap-aka",
+                "eap-aka-prime",
+                "prins",
+                "5g-aka",
+                "openpgp",
+                "cms",
+                "jose",
+                "ocsp",
+                "acme"
+            ]
+        },
+        "related_material": {
+            "enum": [
+                "private-key",
+                "public-key",
+                "secret-key",
+                "key",
+                "ciphertext",
+                "signature",
+                "digest",
+                "initialization-vector",
+                "nonce",
+                "seed",
+                "salt",
+                "shared-secret",
+                "tag",
+                "additional-data",
+                "password",
+                "credential",
+                "token",
+                "certificate-signing-request",
+                "certificate-revocation-list",
+                "key-pair",
+                "domain-parameters"
+            ]
+        },
+        "material_format": {
+            "enum": [
+                "pem",
+                "der",
+                "pkcs1",
+                "pkcs8",
+                "spki",
+                "sec1",
+                "x509",
+                "pkcs12",
+                "jks",
+                "jwk",
+                "openssh",
+                "raw"
+            ]
+        },
+        "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-error": "must be an object of facts",
+            "properties": {
+                "asset_type": {
+                    "$ref": "#/$defs/asset_type"
+                },
+                "primitive": {
+                    "anyOf": [
+                        {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/primitive"
+                                },
+                                {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "uniqueItems": true,
+                                    "items": {
+                                        "$ref": "#/$defs/primitive"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a primitive, a list of two or more, or an unknown"
+                },
+                "algorithm": {
+                    "anyOf": [
+                        {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/id"
+                                },
+                                {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "uniqueItems": true,
+                                    "items": {
+                                        "$ref": "#/$defs/id"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a registry algorithm, a list of two or more, or an unknown"
+                },
+                "operation": {
+                    "anyOf": [
+                        {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/operation"
+                                },
+                                {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "uniqueItems": true,
+                                    "items": {
+                                        "$ref": "#/$defs/operation"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be an operation, a list of two or more, or an unknown"
+                },
+                "mode": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/mode"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be one of: cbc, ecb, ccm, gcm, cfb, ofb, ctr, xts, cbc-cts, ocb, eax, siv, gcm-siv, kw, kwp, or an unknown"
+                },
+                "padding": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/padding"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be one of: pkcs5, pkcs7, pkcs1v15, oaep, raw, pss, none, iso10126, ansi-x923, iso7816-4, zero, or an unknown"
+                },
+                "key_bits": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a positive integer or an unknown"
+                },
+                "curve": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/id"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a registry curve or an unknown"
+                },
+                "group": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/id"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a registry group or an unknown"
+                },
+                "hash": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/id"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a registry hash or an unknown"
+                },
+                "protocol": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/protocol"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be one of: tls, ssh, ipsec, ike, sstp, wpa, dtls, quic, eap-aka, eap-aka-prime, prins, 5g-aka, openpgp, cms, jose, ocsp, acme, or an unknown"
+                },
+                "version": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a protocol version or an unknown"
+                },
+                "related_material": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/related_material"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be a related material type or an unknown"
+                },
+                "material_format": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/material_format"
+                        },
+                        {
+                            "$ref": "#/$defs/unknown"
+                        }
+                    ],
+                    "x-error": "must be one of: pem, der, pkcs1, pkcs8, spki, sec1, x509, pkcs12, jks, jwk, openssh, raw, or an unknown"
+                },
+                "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                }
+            }
+        }
+    },
+    "x-error": "must be a JSON object"
+}

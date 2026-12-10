@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-12-03T13:50:39.778182Z"
+exclude-newer = "2026-12-03T14:51:34.125557Z"
 exclude-newer-span = "P1W"
 
 [[package]]
@@ -51,6 +51,7 @@ source = { editable = "." }
 dependencies = [
     { name = "click" },
     { name = "click-help-colors" },
+    { name = "jsonschema" },
     { name = "loguru" },
     { name = "tree-sitter" },
     { name = "tree-sitter-language-pack" },
@@ -59,7 +60,6 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "colorama" },
-    { name = "jsonschema" },
     { name = "prek" },
     { name = "pytest" },
     { name = "ruff" },
@@ -70,6 +70,7 @@ dev = [
 requires-dist = [
     { name = "click", specifier = ">=8.1,<9" },
     { name = "click-help-colors", specifier = ">=0.9.4" },
+    { name = "jsonschema", specifier = ">=4.23" },
     { name = "loguru", specifier = ">=0.8.0" },
     { name = "tree-sitter", specifier = ">=0.25" },
     { name = "tree-sitter-language-pack", specifier = ">=1.0" },
@@ -78,7 +79,6 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "colorama", specifier = ">=0.4.6" },
-    { name = "jsonschema", specifier = ">=4.23" },
     { name = "prek", specifier = ">=0.6" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.14" },

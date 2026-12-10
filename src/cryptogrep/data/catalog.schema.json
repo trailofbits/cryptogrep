@@ -1,0 +1,71 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep catalog: the symbols of a library",
+    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers); 'paths' lists other paths the module is imported under.",
+    "type": "object",
+    "required": [
+        "library",
+        "version",
+        "modules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "x-error": "must be a string"
+        },
+        "library": {
+            "type": "string",
+            "minLength": 1,
+            "x-error": "must be a non-empty string"
+        },
+        "version": {
+            "const": 3,
+            "x-error": "must be 3"
+        },
+        "modules": {
+            "type": "object",
+            "minProperties": 1,
+            "x-error": "must be a non-empty object",
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/module"
+            }
+        }
+    },
+    "$defs": {
+        "module": {
+            "type": "object",
+            "required": [
+                "symbols"
+            ],
+            "additionalProperties": false,
+            "x-error": "must be an object with 'symbols'",
+            "properties": {
+                "paths": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "x-error": "must be a non-empty list of distinct strings"
+                },
+                "symbols": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "x-error": "must be a non-empty list of distinct strings"
+                }
+            }
+        }
+    },
+    "x-error": "must be a JSON object"
+}

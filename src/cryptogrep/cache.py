@@ -89,24 +89,26 @@ class Cache:
 
     def _prepare(self, db: sqlite3.Connection) -> None:
         """
-        Sets up the database, raising `CacheError` if it is not a cache.
-        Other errors, e.g. a busy database, are raised as they are.
+        Sets up the database, raising `CacheError`, before writing anything,
+        if it is not empty and not a cache. Other errors, e.g. a busy
+        database, are raised as they are.
         """
         try:
-            # Write-ahead logging lets other processes read while one writes.
-            db.execute("PRAGMA journal_mode=WAL")
-            db.execute("PRAGMA synchronous=NORMAL")
-            db.execute(SCHEMA)
+            tables = {
+                name for (name,) in db.execute("SELECT tbl_name FROM sqlite_master")
+            }
         except sqlite3.DatabaseError as e:
             if e.sqlite_errorcode in NOT_A_CACHE:
                 raise CacheError(self.path, e) from e
             raise
-        try:
-            db.execute(f"SELECT {COLUMNS} FROM scans LIMIT 0")
-        except sqlite3.OperationalError as e:
-            if _is_busy(e):
-                raise
-            raise CacheError(self.path, e) from e
+        if tables:
+            columns = [row[1] for row in db.execute("PRAGMA table_info(scans)")]
+            if tables != {"scans"} or ", ".join(columns) != COLUMNS:
+                raise CacheError(self.path, "not a cryptogrep cache")
+        # Write-ahead logging lets other processes read while one writes.
+        db.execute("PRAGMA journal_mode=WAL")
+        db.execute("PRAGMA synchronous=NORMAL")
+        db.execute(SCHEMA)
 
     def __enter__(self) -> Cache:
         return self

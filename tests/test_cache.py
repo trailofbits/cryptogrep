@@ -119,14 +119,39 @@ def test_a_file_that_is_not_a_cache_is_an_error(tmp_path: Path) -> None:
         Cache(path)
 
 
-def test_a_cache_in_another_format_is_an_error(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "schema",
+    [
+        ["CREATE TABLE scans (path TEXT PRIMARY KEY, data TEXT)"],
+        ["CREATE TABLE users (name TEXT)"],
+        [cache_module.SCHEMA, "CREATE TABLE users (name TEXT)"],
+    ],
+    ids=["another format", "another database", "an extra table"],
+)
+def test_a_database_that_is_not_a_cache_is_an_error_and_left_alone(
+    tmp_path: Path, schema: list[str]
+) -> None:
     path = tmp_path / "cache.db"
     db = sqlite3.connect(path)
-    db.execute("CREATE TABLE scans (path TEXT PRIMARY KEY, data TEXT)")
+    for statement in schema:
+        db.execute(statement)
     db.close()
+    contents = path.read_bytes()
+    with pytest.raises(CacheError, match="not a cryptogrep cache"):
+        Cache(path)
+    assert path.read_bytes() == contents
+    db = sqlite3.connect(path)
+    assert db.execute("PRAGMA journal_mode").fetchall() == [("delete",)]
+    db.close()
+
+
+def test_an_empty_database_becomes_a_cache(tmp_path: Path) -> None:
+    path = tmp_path / "cache.db"
+    sqlite3.connect(path).close()
     source = write(tmp_path / "a.go", "package a")
-    with pytest.raises(CacheError), Cache(path) as cache:
-        cache.get(source, "v1")
+    with Cache(path) as cache:
+        cache.put(source, "v1", scanned(source))
+        assert cache.get(source, "v1") == [site(source)]
 
 
 def test_two_caches_on_one_file_can_be_used_at_once(tmp_path: Path) -> None:

@@ -134,6 +134,12 @@ def test_variants_inherit_family_facts() -> None:
     ("id", "key_bits", "curve", "expected"),
     [
         # SP 800-57 Part 1 Rev. 5, Table 2
+        ("RSA", 1024, None, 80),
+        ("RSA", 2048, None, 112),
+        ("RSA", 3072, None, 128),
+        ("RSA", 7680, None, 192),
+        ("RSA", 15360, None, 256),
+        ("RSA", None, None, None),
         ("DSA", 2047, None, 80),
         ("FFDH", 4096, None, 128),
         ("3DES-2KEY", None, None, 80),
@@ -152,6 +158,7 @@ def test_variants_inherit_family_facts() -> None:
         ("Ed25519", None, None, 128),
         ("Ed448", None, None, 224),
         ("X25519", None, None, 128),
+        ("NaCl-box", None, None, 128),
         ("ECMQV", None, "P-384", 192),
         ("FFMQV", 2048, None, 112),
         # NIST IR 8547, Tables 3 and 5
@@ -177,11 +184,12 @@ def test_elliptic_curve_algorithms() -> None:
     assert registry.algorithm("ECMQV").elliptic_curve
     assert not registry.algorithm("FFMQV").elliptic_curve
     assert not registry.algorithm("MQV").elliptic_curve
+    assert not registry.algorithm("RSA").elliptic_curve
 
 
 def test_quantum_safety() -> None:
     registry = default_registry()
-    vulnerable = {"RSAES-OAEP", "DSA", "ECDSA", "Ed25519", "X25519", "FFDH"}
+    vulnerable = {"RSA", "RSAES-OAEP", "DSA", "ECDSA", "Ed25519", "X25519", "FFDH"}
     for id in vulnerable:
         assert not registry.algorithm(id).quantum_safe, id
     for id in ("AES-128", "SHA-256", "ML-KEM-768", "ML-DSA-44", "SLH-DSA", "LMS"):
@@ -222,3 +230,9 @@ def test_password_hashes() -> None:
     registry = default_registry()
     for id in ("Argon2", "Argon2id", "bcrypt", "scrypt", "yescrypt", "PBKDF2"):
         assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id
+
+
+def test_families_cryptogrep_adds() -> None:
+    registry = default_registry()
+    for id in ("RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI"):
+        assert registry.algorithm(id).is_family, id

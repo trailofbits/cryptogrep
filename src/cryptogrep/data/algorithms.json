@@ -1105,6 +1105,71 @@
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1"
         },
+        "RSA": {
+            "primitives": [
+                "public-key-encryption",
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "source": "RFC 8017",
+            "addition": "RSA keys and raw RSA, used by all RSA schemes; CycloneDX has only the schemes"
+        },
+        "OS-RNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "getrandom",
+                "urandom",
+                "BCryptGenRandom"
+            ],
+            "addition": "operating-system random sources, which vocabulary.json puts under rng"
+        },
+        "NaCl-box": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "curve": "Curve25519",
+            "components": [
+                "X25519",
+                "XSalsa20-Poly1305"
+            ],
+            "aliases": [
+                "crypto_box",
+                "curve25519xsalsa20poly1305"
+            ],
+            "source": "https://nacl.cr.yp.to/box.html",
+            "addition": "NaCl's and libsodium's crypto_box, which CycloneDX does not name"
+        },
+        "Tiger": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "addition": "hash in libgcrypt, Botan and LibTomCrypt"
+        },
+        "MDC2": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "source": "ISO/IEC 10118-2",
+            "addition": "hash in OpenSSL"
+        },
+        "KASUMI": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128,
+            "source": "3GPP TS 35.202",
+            "addition": "block cipher in Botan"
+        },
         "A5-1": {
             "primitives": [
                 "stream-cipher"

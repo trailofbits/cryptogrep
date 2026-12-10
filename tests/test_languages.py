@@ -112,8 +112,11 @@ def test_language_name_must_match_package_name(
     make_plugin_package(tmp_path / "golang", "go")
     monkeypatch.syspath_prepend(tmp_path)
     module = importlib.import_module("golang")
-    with pytest.raises(ValueError, match="name 'go' does not match .* 'golang'"):
-        module.Plugin()
+    try:
+        with pytest.raises(ValueError, match="name 'go' does not match .* 'golang'"):
+            module.Plugin()
+    finally:
+        monkeypatch.delitem(sys.modules, "golang", raising=False)
 
 
 def test_language_name_matching_package_name_is_accepted(
@@ -121,4 +124,8 @@ def test_language_name_matching_package_name_is_accepted(
 ) -> None:
     make_plugin_package(tmp_path / "golang2", "golang2")
     monkeypatch.syspath_prepend(tmp_path)
-    assert importlib.import_module("golang2").Plugin().name == "golang2"
+    module = importlib.import_module("golang2")
+    try:
+        assert module.Plugin().name == "golang2"
+    finally:
+        monkeypatch.delitem(sys.modules, "golang2", raising=False)

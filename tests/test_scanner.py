@@ -113,6 +113,11 @@ def test_create_scanner_defaults_to_a_single_requested_language(
         create_scanner().scan([path])
 
 
+def test_create_scanner_deduplicates_repeated_languages(tmp_path: Path) -> None:
+    path = write(tmp_path / "main.txt", GO_SOURCE)
+    assert len(create_scanner(["go", "go"]).scan([path]).findings) == 1
+
+
 def test_walk_rejects_missing_paths(scanner: Scanner, tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         list(scanner.walk([tmp_path / "missing"]))

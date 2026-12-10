@@ -200,7 +200,8 @@ def create_scanner(
     use the same `<dir>/<language>/*.toml` layout. If exactly one language is
     requested, it scans explicitly named files of unknown type.
     """
-    names = list(languages) or available_languages()
+    requested = list(dict.fromkeys(languages))
+    names = requested or available_languages()
     ignore = re.compile(ignore_api_types, re.IGNORECASE) if ignore_api_types else None
     catalogs = {}
     for name in names:
@@ -209,5 +210,5 @@ def create_scanner(
             catalog.add_dir(directory / name)
         catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
-    default_plugin = plugins[0] if len(languages) == 1 else None
+    default_plugin = plugins[0] if len(requested) == 1 else None
     return Scanner(plugins, catalogs, excludes, default_plugin)

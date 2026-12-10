@@ -195,6 +195,7 @@ def test_names_include_aliases() -> None:
     assert names["tdea"] == "3DES"
     assert names["sha256"] == "SHA-256"
     assert names[normalise("SHA-512/256")] == "SHA-512-256"
+    assert names[normalise("A5/1")] == "A5-1"
     assert names["arcfour"] == "RC4"
 
 

@@ -1104,6 +1104,24 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1"
+        },
+        "A5-1": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "A5/1"
+            ]
+        },
+        "A5-2": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "aliases": [
+                "A5/2"
+            ]
         }
     },
     "curves": {

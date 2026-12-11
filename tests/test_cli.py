@@ -1003,8 +1003,12 @@ def test_signal_handlers_are_restored_and_ignored_signals_stay_ignored() -> None
             signal.signal(signum, handler)
 
 
+# How long a subprocess may take to start or to stop on a loaded machine.
+PATIENCE = 120
+
+
 def wait_for(path: Path) -> None:
-    deadline = time.monotonic() + 20
+    deadline = time.monotonic() + PATIENCE
     while not path.exists():
         assert time.monotonic() < deadline, f"'{path}' was not created"
         time.sleep(0.05)
@@ -1030,7 +1034,8 @@ def is_running(pid: int) -> bool:
 def test_checkouts_are_removed_when_signalled_during_a_fetch(
     github: Path, tmp_path: Path, signum: signal.Signals, status: int
 ) -> None:
-    # git, except that `git fetch` records its process ID and hangs.
+    # git, except that `git fetch` records its process ID and hangs for
+    # longer than cryptogrep may take to stop.
     real_git = shutil.which("git")
     assert real_git is not None
     fetching = tmp_path / "fetching"
@@ -1041,7 +1046,7 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         "#!/bin/sh\n"
         'for arg; do if [ "$arg" = fetch ]; then\n'
         f'  echo $$ > "{fetching}.tmp"; mv "{fetching}.tmp" "{fetching}"\n'
-        "  exec sleep 60\n"
+        f"  exec sleep {3 * PATIENCE}\n"
         "fi; done\n"
         f'exec "{real_git}" "$@"\n'
     )
@@ -1053,22 +1058,22 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
         "TMPDIR": str(temporary),
     }
-    process = subprocess.Popen(
+    # Leaving the `with` closes the pipes, also after a timeout.
+    with subprocess.Popen(
         [sys.executable, "-m", "cryptogrep", "scan", "https://github.com/o/r"],
         env=environment,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
-    )
-    try:
-        wait_for(fetching)
-        assert list(temporary.iterdir()) != []
-        # Only to cryptogrep, as `kill` does: git must be stopped by it.
-        process.send_signal(signum)
-        _, stderr = process.communicate(timeout=20)
-    finally:
-        process.kill()
-        process.wait()
+    ) as process:
+        try:
+            wait_for(fetching)
+            assert list(temporary.iterdir()) != []
+            # Only to cryptogrep, as `kill` does: git must be stopped by it.
+            process.send_signal(signum)
+            _, stderr = process.communicate(timeout=PATIENCE)
+        finally:
+            process.kill()
     assert process.returncode == status, stderr
     assert "Traceback" not in stderr
     assert list(temporary.iterdir()) == []

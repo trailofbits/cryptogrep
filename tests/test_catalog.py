@@ -131,6 +131,21 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     assert found.columns == Columns("SHA-512", "hash", "")
 
 
+def test_add_dirs_checks_schemas_except_in_prevalidated_directories(
+    tmp_path: Path,
+) -> None:
+    # The schemas reject unknown keys, which loading itself ignores.
+    shipped, extra = tmp_path / "shipped", tmp_path / "extra"
+    write(shipped / "crypto.json", {**CATALOG, "x": 1})
+    write(shipped / "crypto.classification.json", {**CLASSIFICATION, "x": 1})
+    Catalog().add_dirs([shipped], prevalidated=[shipped])
+    with pytest.raises(CatalogError, match="unknown key 'x'"):
+        Catalog().add_dirs([shipped])
+    write(extra / "more.json", {"library": "more", "version": 3, "modules": {}, "x": 1})
+    with pytest.raises(CatalogError, match="more.json"):
+        Catalog().add_dirs([shipped, extra], prevalidated=[shipped])
+
+
 def test_dump_catalog_validates_and_round_trips() -> None:
     text = dump_catalog("crypto", MODULES)
     data = json.loads(text)

@@ -10,6 +10,7 @@ from cryptogrep.catalog import Catalog
 from cryptogrep.classification import Rules
 from cryptogrep.languages import available_languages
 from cryptogrep.scanner import BUILTIN_CATALOGS
+from cryptogrep.validate import validate
 
 # The libraries whose classification covers every symbol of their catalog.
 COMPLETE = {("go", "crypto"), ("go", "tink")}
@@ -23,9 +24,22 @@ def catalog_files() -> list[tuple[str, Path]]:
     ]
 
 
+@pytest.mark.parametrize(
+    ("language", "path"), catalog_files(), ids=lambda p: getattr(p, "name", p)
+)
+def test_shipped_files_match_their_schemas(language: str, path: Path) -> None:
+    # The scanner skips the schema check for the built-in catalogs, so this
+    # test is what guarantees it.
+    schema = (
+        "classification" if path.name.endswith(".classification.json") else "catalog"
+    )
+    validate(schema, json.loads(path.read_bytes()), f"'{path}'")
+
+
 def test_every_classification_file_loads() -> None:
     for language in available_languages():
-        Catalog().add_dirs([BUILTIN_CATALOGS / language])
+        directory = BUILTIN_CATALOGS / language
+        Catalog().add_dirs([directory], prevalidated=[directory])
 
 
 @pytest.mark.parametrize(("language", "library"), sorted(COMPLETE))
@@ -53,7 +67,7 @@ def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:
 def test_catalogs_load_quickly() -> None:
     start = time.perf_counter()
     for language in available_languages():
-        Catalog().add_dirs([BUILTIN_CATALOGS / language])
-    # The typed Go catalogs and their classifications (about 2,300 symbols)
-    # take about 0.22 s, mostly JSON Schema validation.
-    assert time.perf_counter() - start < 0.3
+        directory = BUILTIN_CATALOGS / language
+        Catalog().add_dirs([directory], prevalidated=[directory])
+    # About 0.02 s for the typed Go catalogs and their classifications.
+    assert time.perf_counter() - start < 0.1

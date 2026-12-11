@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, TypeVar
@@ -125,34 +125,43 @@ class Catalog:
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
 
-    def add_dirs(self, directories: Iterable[Path]) -> None:
+    def add_dirs(
+        self, directories: Iterable[Path], prevalidated: Collection[Path] = ()
+    ) -> None:
         """
         Adds the catalogs (`*.json`) of every directory in order, then their
         classification files (`*.classification.json`) in the same order, so
         that a classification file covers symbols that catalogs in later
-        directories add. Missing directories are ignored.
+        directories add. Missing directories are ignored. Files in the
+        `prevalidated` directories (the built-in catalogs, which the test
+        suite validates) skip the JSON Schema check, the slowest part of
+        loading.
         """
         existing = [directory for directory in directories if directory.is_dir()]
         for directory in existing:
+            check_schema = directory not in prevalidated
             for path in sorted(directory.glob("*.json")):
                 if not path.name.endswith(CLASSIFICATION_SUFFIX):
-                    self.add_symbols_file(path)
+                    self.add_symbols_file(path, check_schema)
         for directory in existing:
+            check_schema = directory not in prevalidated
             for path in sorted(directory.glob(f"*{CLASSIFICATION_SUFFIX}")):
-                self.add_classification_file(path)
+                self.add_classification_file(path, check_schema)
 
-    def add_symbols_file(self, path: Path) -> None:
-        self.add_symbols(_read(path), f"'{path}'")
+    def add_symbols_file(self, path: Path, check_schema: bool = True) -> None:
+        self.add_symbols(_read(path), f"'{path}'", check_schema)
 
-    def add_classification_file(self, path: Path) -> None:
-        self.add_classification(_read(path), f"'{path}'")
+    def add_classification_file(self, path: Path, check_schema: bool = True) -> None:
+        self.add_classification(_read(path), f"'{path}'", check_schema)
 
-    def add_symbols(self, data: object, source: str) -> None:
+    def add_symbols(self, data: object, source: str, check_schema: bool = True) -> None:
         """
         Adds a parsed catalog. Raises `CatalogError` if it is invalid, with a
         message that starts with `source` (for a file, its quoted path).
+        Without `check_schema`, `data` must be known to match the schema.
         """
-        _validate("catalog", data, source)
+        if check_schema:
+            _validate("catalog", data, source)
         assert isinstance(data, dict)
         library = data["library"]
         for module, entry in data["modules"].items():
@@ -178,12 +187,17 @@ class Catalog:
         self._fingerprint_data.append((library, data["modules"]))
         self._fingerprint = None
 
-    def add_classification(self, data: object, source: str) -> None:
+    def add_classification(
+        self, data: object, source: str, check_schema: bool = True
+    ) -> None:
         """
         Adds a parsed classification file. Raises `CatalogError` if it is
-        invalid, with a message that starts with `source`.
+        invalid, with a message that starts with `source`. Without
+        `check_schema`, `data` must be known to match the schema; the checks
+        against the catalogs and the registry still apply.
         """
-        _validate("classification", data, source)
+        if check_schema:
+            _validate("classification", data, source)
         assert isinstance(data, dict)
         library = data["library"]
         if library not in self._libraries:

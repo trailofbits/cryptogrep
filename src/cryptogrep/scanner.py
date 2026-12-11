@@ -305,7 +305,10 @@ def create_scanner(
     catalogs = {}
     for name in names:
         catalog = Catalog(registry, ignore)
-        catalog.add_dirs([BUILTIN_CATALOGS / name, *(d / name for d in catalog_dirs)])
+        builtin = BUILTIN_CATALOGS / name
+        catalog.add_dirs(
+            [builtin, *(d / name for d in catalog_dirs)], prevalidated=[builtin]
+        )
         catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
     default_plugin = plugins[0] if len(requested) == 1 else None

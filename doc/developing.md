@@ -99,7 +99,9 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 6. The catalog (`catalog.py`) loads each language's catalogs and then its
    classification files, validating them against the JSON Schemas in
    `data/` (`validate.py`) and checking them against the algorithm registry
-   (`registry.py`, `data/algorithms.json`). A finding carries the symbol's
+   (`registry.py`, `data/algorithms.json`). The built-in catalogs skip the
+   schema check, the slowest part of loading; the test suite validates
+   them instead (`tests/test_classification_data.py`). A finding carries the symbol's
    classification and the three report columns (`classification.py`). A
    symbol with several classifications gives one finding per
    classification at the same site.

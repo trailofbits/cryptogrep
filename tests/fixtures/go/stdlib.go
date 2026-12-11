@@ -11,8 +11,8 @@ import (
 )
 
 func Encrypt(key, plaintext []byte) []byte {
-	block, _ := aes.NewCipher(key)  // expect: AES | | unknown
-	gcm, _ := cipher.NewGCM(block)  // expect: aead | | unknown
+	block, _ := aes.NewCipher(key)  // expect: AES | |
+	gcm, _ := cipher.NewGCM(block)  // expect: aead | |
 	nonce := make([]byte, gcm.NonceSize())
 	rand.Read(nonce)  // expect: OS-RNG | generate-random |
 	return gcm.Seal(nil, nonce, plaintext, nil)

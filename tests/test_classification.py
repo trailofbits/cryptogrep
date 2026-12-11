@@ -37,7 +37,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "primitive": "block-cipher",
                 "key_bits": unknown("runtime-value"),
             },
-            ("AES", "", "unknown"),
+            ("AES", "", ""),
         ),
         (
             {"algorithm": "RSA", "key_bits": 1024, "operation": "generate-key"},
@@ -49,7 +49,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "key_bits": unknown("selected-by-argument", 2),
                 "operation": "generate-key",
             },
-            ("RSA", "generate-key", "unknown"),
+            ("RSA", "generate-key", ""),
         ),
         (
             {
@@ -66,7 +66,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "curve": unknown("set-elsewhere"),
                 "operation": "sign",
             },
-            ("ECDSA", "sign", "unknown"),
+            ("ECDSA", "sign", ""),
         ),
         ({"algorithm": "FFDH", "group": "ffdhe2048"}, ("FFDH-ffdhe2048", "", "112")),
         # HPKE's strength is its DHKEM's curve (RFC 9180, Section 7.1).
@@ -78,7 +78,7 @@ def found(data: dict[str, Any]) -> Classification:
             {"algorithm": "HPKE", "curve": "Curve25519", "hash": "SHA-256"},
             ("HPKE-Curve25519-SHA-256", "", "128"),
         ),
-        ({"algorithm": "HPKE", "hash": "SHA-256"}, ("HPKE-SHA-256", "", "unknown")),
+        ({"algorithm": "HPKE", "hash": "SHA-256"}, ("HPKE-SHA-256", "", "")),
         ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "", "")),
         ({"algorithm": "3DES", "key_bits": 112}, ("3DES-112", "", "80")),
         ({"algorithm": "DES"}, ("DES", "", "56")),
@@ -88,16 +88,20 @@ def found(data: dict[str, Any]) -> Classification:
         ),
         ({"algorithm": "SHA-256", "operation": "hash"}, ("SHA-256", "hash", "")),
         (
+            {"algorithm": "SHA-256", "operation": unknown("set-elsewhere")},
+            ("SHA-256", "", ""),
+        ),
+        (
             {"algorithm": "OS-RNG", "operation": "generate-random"},
             ("OS-RNG", "generate-random", ""),
         ),
-        ({"algorithm": ["RSA", "ECDSA"]}, ("ECDSA or RSA", "", "unknown")),
-        # Bits are unknown, never empty, when a key length does not decide them.
-        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "", "unknown")),
-        ({"algorithm": "AES", "key_bits": 100}, ("AES-100", "", "unknown")),
+        ({"algorithm": ["RSA", "ECDSA"]}, ("ECDSA or RSA", "", "")),
+        # Bits are unknown when a key length does not decide them.
+        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "", "")),
+        ({"algorithm": "AES", "key_bits": 100}, ("AES-100", "", "")),
         (
             {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
-            ("ECDSA or RSA-2048", "", "unknown"),
+            ("ECDSA or RSA-2048", "", ""),
         ),
         # Else the primitive, with the algorithm unknown; bits only if keyed.
         (
@@ -106,19 +110,19 @@ def found(data: dict[str, Any]) -> Classification:
                 "mode": "gcm",
                 "algorithm": unknown("selected-by-argument", 1),
             },
-            ("aead", "", "unknown"),
+            ("aead", "", ""),
         ),
         (
             {"primitive": "hash", "algorithm": unknown("selected-by-receiver")},
             ("hash", "", ""),
         ),
-        # Else unknown.
+        # Else unknown, an empty cell like every unknown fact.
         (
             {
                 "primitive": ["aead", "block-cipher"],
                 "algorithm": unknown("set-elsewhere"),
             },
-            ("unknown", "", "unknown"),
+            ("", "", ""),
         ),
         # Kinds that are not algorithms.
         (
@@ -175,7 +179,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "public-key",
                 "curve": unknown("set-elsewhere"),
             },
-            ("public key", "", "unknown"),
+            ("public key", "", ""),
         ),
         # Keys whose curve or group is not known.
         (
@@ -185,7 +189,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "curve": unknown("selected-by-argument", 1),
                 "operation": "generate-key",
             },
-            ("key pair", "generate-key", "unknown"),
+            ("key pair", "generate-key", ""),
         ),
         (
             {
@@ -193,7 +197,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "private-key",
                 "group": unknown("set-elsewhere"),
             },
-            ("private key", "", "unknown"),
+            ("private key", "", ""),
         ),
         (
             {
@@ -210,7 +214,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "private-key",
                 "algorithm": "RSA",
             },
-            ("private key (RSA)", "", "unknown"),
+            ("private key (RSA)", "", ""),
         ),
         (
             {
@@ -236,7 +240,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "key",
                 "algorithm": ["AES", "DES", "3DES"],
             },
-            ("key (3DES or AES or DES)", "", "unknown"),
+            ("key (3DES or AES or DES)", "", ""),
         ),
         (
             {
@@ -263,7 +267,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": unknown("set-elsewhere"),
                 "curve": unknown("selected-by-argument", 1),
             },
-            ("private key", "", "unknown"),
+            ("private key", "", ""),
         ),
         (
             {
@@ -279,7 +283,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "domain-parameters",
                 "curve": unknown("selected-by-argument", 1),
             },
-            ("domain parameters", "", "unknown"),
+            ("domain parameters", "", ""),
         ),
         ({"asset_type": "utility", "operation": "compare"}, ("utility", "compare", "")),
         ({}, ("library", "", "")),

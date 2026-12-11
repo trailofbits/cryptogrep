@@ -11,7 +11,7 @@ import (
 
 func Tink() {
 	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: key | generate-key |, AES-256-GCM | | 256
-	primitive, _ := aead.New(handle)  // expect: aead | | unknown
+	primitive, _ := aead.New(handle)  // expect: aead | |
 	registry.NewKey(nil)  // expect: key | generate-key |
 	awskms.NewClient(context.Background(), "aws-kms://")  // expect: library | |
 }

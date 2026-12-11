@@ -66,7 +66,7 @@ def test_libraries_report() -> None:
         "| Algorithm                      | Operation       |    Bits | Calls |\n"
         "+--------------------------------------------------------------------+\n"
         "| MD5                            | hash            |         |     2 |\n"
-        "| AES                            |                 | unknown |     1 |\n"
+        "| AES                            |                 |         |     1 |\n"
         "+--------------------------------------------------------------------+"
     )
 
@@ -130,7 +130,7 @@ def test_algorithm_report() -> None:
         border,
         "| Location                  | Operation       |    Bits |",
         border,
-        "| b.go#L1-L1                |                 | unknown |",
+        "| b.go#L1-L1                |                 |         |",
         border,
     ]
 
@@ -154,6 +154,34 @@ def test_default_glob_selects_every_algorithm() -> None:
         assert f"\n  {title} (Matches by location)\n" in report
     assert "\n  unclassified (Matches by location)\n" in report
     assert "|     128 |" in report
+
+
+NOTHING_KNOWN = {
+    "primitive": ["aead", "block-cipher"],
+    "algorithm": {"unknown": "set-elsewhere"},
+    "operation": {"unknown": "set-elsewhere"},
+}
+
+
+def test_unknown_cells_are_empty() -> None:
+    findings = [finding("a.go", 1, NOTHING_KNOWN), finding("b.go", 1, AES)]
+    libraries = click.unstyle(libraries_report(findings)).split("\n")
+    assert libraries[5:7] == [
+        "|                                |                 |         |     1 |",
+        "| AES                            |                 |         |     1 |",
+    ]
+    operation = click.unstyle(operation_report(findings))
+    assert "| a.go#L1-L1                |                 |         |\n" in operation
+
+
+def test_unknown_algorithm_titles_read_unknown() -> None:
+    findings = [finding("a.go", 1, NOTHING_KNOWN)]
+    hotspots = click.unstyle(hotspots_report(findings))
+    assert hotspots.startswith("\n  unknown (Hotspots by algorithm)\n")
+    for pattern in ("*", "unknown"):
+        report = click.unstyle(algorithm_report(findings, pattern))
+        assert report.startswith("\n  unknown (Matches by location)\n")
+        assert "| a.go#L1-L1                |                 |         |\n" in report
 
 
 def test_empty_report() -> None:
@@ -459,10 +487,10 @@ POLICY_REPORT = (
     + "-" * 167
     + "+\n"
     + "| c.go#L2-L2                | AES                            |        "
-    + "         | unknown | security_bits: runtime-value                     "
+    + "         |         | security_bits: runtime-value                     "
     + "                            |\n"
     + "| d.go#L5-L5                | ECDSA or RSA                   | sign   "
-    + "         | unknown | security_bits: set-elsewhere, basis: elliptic-cur"
+    + "         |         | security_bits: set-elsewhere, basis: elliptic-cur"
     + "ve or integer-factorization |\n"
     + "| e.go#L9-L9                | unclassified                   |        "
     + "         |         | security_bits: unclassified, basis: unclassified "

@@ -66,9 +66,9 @@ def test_snapshot(catalogs: Path) -> None:
     assert result.returncode == 0, result.stderr
     assert result.stdout == (
         "x/cipher\tHelper\tlibrary\t\t\t\tdefault\n"
-        "x/cipher\tNewAES\tAES\t\tunknown\tkey_bits=runtime-value\tprefix:New\n"
-        "x/cipher\tNewDES\tAES\t\tunknown\tkey_bits=runtime-value\tprefix:New\n"
-        "x/cipher\tOpen\tAES-GCM\tdecrypt\tunknown\t\tsymbol\n"
+        "x/cipher\tNewAES\tAES\t\t\tkey_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tNewDES\tAES\t\t\tkey_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tOpen\tAES-GCM\tdecrypt\t\t\tsymbol\n"
         "x/hash\tSHA256Sum\tunclassified\t\t\t\t\n"
     )
 
@@ -209,7 +209,7 @@ def test_check_runs_acceptance_queries(catalogs: Path, tmp_path: Path) -> None:
     assert result.returncode == 1
     assert (
         "acceptance: x/cipher.NewDES: algorithm is 'AES', expected 'DES'\n"
-        "acceptance: x/cipher.NewDES: bits is 'unknown', expected '56'\n"
+        "acceptance: x/cipher.NewDES: bits is '', expected '56'\n"
     ) in result.stdout
 
 
@@ -262,9 +262,9 @@ def test_review(catalogs: Path) -> None:
         "| Symbols | Examples | Note |\n"
         "|---|---|---|---|---|---|---|---|---|---|\n"
         "| 4 | `x/cipher` | default | library | | | | 1 | `Helper` | helpers |\n"
-        "| 5 | `x/cipher` | prefix `New` | AES | | unknown "
+        "| 5 | `x/cipher` | prefix `New` | AES | | "
         "| key_bits: runtime-value | 2 | `NewAES`, `NewDES` | |\n"
-        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | decrypt | unknown | | 1 | "
+        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | decrypt | | | 1 | "
         "| UNSURE: maybe encrypt |\n"
     )
 
@@ -273,7 +273,7 @@ def test_review_shows_facts_as_found() -> None:
     result = run("review", "go", "crypto")
     assert result.returncode == 0, result.stderr
     assert (
-        "| `crypto/cipher` | prefix `NewGCM` | aead | | unknown "
+        "| `crypto/cipher` | prefix `NewGCM` | aead | | "
         "| primitive: aead, algorithm: not-captured-yet (argument 1), mode: gcm |"
     ) in result.stdout
 

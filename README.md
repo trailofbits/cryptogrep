@@ -74,17 +74,18 @@ Reports show each finding in three columns:
   curve or group, hash: `AES-256-GCM`, `RSA-2048`, `ECDSA-P-256-SHA-256`,
   `HMAC-SHA-256`. Several possible algorithms read `ECDSA or RSA`. When the
   algorithm is not known, the column shows the kind of primitive (`aead`,
-  `hash`, `rng`), and `unknown` if not even that is known. Findings that are
+  `hash`, `rng`), and is empty if not even that is known; `report hotspots`
+  and `report algorithm` list such uses under `unknown`. Findings that are
   not algorithms show their kind: `TLS 1.2`, `certificate`, `private key`,
   `domain parameters (P-256)`, `utility`. A call that is not a cryptographic
   asset (initialisation, a KMS client) shows `library`, and a symbol that no
   classification file covers shows `unclassified`.
 - **Operation**: what the call does (`encrypt`, `sign or verify`,
-  `generate-key`), `unknown`, or empty when it does not apply.
+  `generate-key`), or empty when it is not known or does not apply.
 - **Bits**: the security strength in bits, from NIST where NIST gives one
-  (SP 800-57, SP 800-186). It is `unknown` when it depends on a value
+  (SP 800-57, SP 800-186). It is empty when it depends on a value
   cryptogrep does not know, such as a key length chosen at run time or an
-  algorithm passed as an argument, and empty for things without a security
+  algorithm passed as an argument, and for things without a security
   strength, such as hash functions.
 
 Other options:

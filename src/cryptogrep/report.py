@@ -11,11 +11,13 @@ from typing import TypeVar
 import click
 
 from . import vocabulary
-from .classification import UNKNOWN, Unknown
+from .classification import Unknown
 from .model import Finding
 from .policy import Fact, PolicyResult, Status
 
 HOTSPOT_LIMIT = 10
+# The title of the tables of uses whose algorithm or operation is unknown.
+UNKNOWN = "unknown"
 
 # Whether a finding is highlighted: policies flag it. Nothing is by default.
 Flagged = Callable[[Finding], bool]
@@ -116,9 +118,9 @@ def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) ->
     counts: dict[str, Counter[str]] = defaultdict(Counter)
     flagged_algorithms: set[str] = set()
     for finding in findings:
-        counts[finding.columns.algorithm][str(finding.relative_path)] += 1
+        counts[_algorithm_title(finding)][str(finding.relative_path)] += 1
         if flagged(finding):
-            flagged_algorithms.add(finding.columns.algorithm)
+            flagged_algorithms.add(_algorithm_title(finding))
     tables = []
     for algorithm, paths in sorted(counts.items()):
         table = Table(
@@ -134,14 +136,19 @@ def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) ->
     return render(tables, [50, 5])
 
 
+def _algorithm_title(finding: Finding) -> str:
+    """The title of a finding's algorithm table: its cell, or `unknown`."""
+    return finding.columns.algorithm or UNKNOWN
+
+
 def algorithm_report(
     findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
 ) -> str:
     """Every use of each algorithm matching `pattern`, a glob."""
     selected: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
-        if fnmatchcase(finding.columns.algorithm, pattern):
-            selected[finding.columns.algorithm].append(finding)
+        if fnmatchcase(_algorithm_title(finding), pattern):
+            selected[_algorithm_title(finding)].append(finding)
     return _matches_by_location(
         sorted(selected.items()),
         ["Location", "Operation", "Bits"],

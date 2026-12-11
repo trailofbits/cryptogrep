@@ -20,7 +20,6 @@ from .registry import Algorithm, Registry
 
 UNCLASSIFIED = "unclassified"
 NOT_AN_ASSET = "library"
-UNKNOWN = "unknown"
 
 # How protocols are named in the algorithm column.
 PROTOCOL_NAMES = {
@@ -439,7 +438,10 @@ def _values(value: object) -> list[str]:
 
 @dataclass(frozen=True)
 class Columns:
-    """How a finding is shown in text reports. Empty cells are left out."""
+    """
+    How a finding is shown in text reports. A cell is empty when its fact
+    does not apply or is unknown.
+    """
 
     algorithm: str
     operation: str
@@ -464,7 +466,7 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
         case "algorithm":
             if isinstance(c.algorithm, str | frozenset):
                 return _algorithm_names(c, c.algorithm, registry)
-            return c.primitive if isinstance(c.primitive, str) else UNKNOWN
+            return c.primitive if isinstance(c.primitive, str) else ""
         case "protocol":
             if not isinstance(c.protocol, str):
                 return "protocol"
@@ -522,10 +524,8 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
 
 
 def _show(value: Value | Derived[int]) -> str:
-    if value is None:
+    if value is None or isinstance(value, Unknown):
         return ""
-    if isinstance(value, Unknown):
-        return UNKNOWN
     if isinstance(value, frozenset):
         return " or ".join(str(v) for v in sorted(value))
     return str(value)

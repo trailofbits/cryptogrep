@@ -5,8 +5,8 @@ built-in catalogs and checks the findings against annotations in the file.
 A line annotated `// expect: <finding>, <finding>` (or with `#` comments)
 must produce exactly those findings, each once per listing; every other line
 must produce none. A finding is written as its three report cells,
-`<algorithm> | <operation> | <bits>`, where empty cells stay empty (for
-example `SHA-256 | hash |`).
+`<algorithm> | <operation> | <bits>`, where empty cells, including unknown
+values, stay empty (for example `SHA-256 | hash |` and `AES | |`).
 """
 
 import re

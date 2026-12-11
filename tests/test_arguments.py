@@ -658,3 +658,40 @@ def test_unclassified_and_plain_hits_are_returned_as_they_are() -> None:
 def test_a_reference_cycle_resolves_without_arguments() -> None:
     sites = [call("NewGCM", SiteValue(1)), call("NewGCM", SiteValue(0))]
     assert cells(resolved(*sites)[0]) == [("aead", "", "")]
+
+
+def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"version": "1", "symbols": ["Keygen"]}},
+        },
+        "'lib.json'",
+    )
+    catalog.add_classification(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {
+                "m": {
+                    "symbols": {
+                        "Keygen": {
+                            "operation": "generate-key",
+                            "algorithm": unknown(1),
+                            "key_bits": unknown(2),
+                            "arguments": {
+                                "1": {"strings": {"RSA": {"algorithm": "RSA"}}},
+                                "2": {"integer": "key_bits"},
+                            },
+                        }
+                    }
+                }
+            },
+        },
+        "'f.json'",
+    )
+    site = call("Keygen", Literal("RSA"), Literal(2048))
+    [[found]] = resolve(catalog, [site])
+    assert found.columns == Columns("RSA-2048", "generate-key", "112")

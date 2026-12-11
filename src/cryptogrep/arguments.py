@@ -127,15 +127,19 @@ class _Resolver:
             return [self.unresolved(hit)]
         site = self.sites[index]
         effects: list[Effect] = []
+        # Key lengths are applied last, to the algorithm the other
+        # arguments select.
+        key_lengths: list[Effect] = []
         evidence: list[Evidence] = []
         for position in positions:
             index = position - 1
             argument = site.arguments[index] if index < len(site.arguments) else None
             if argument is None:
                 continue
-            effect = self.argument(hit, c, position, argument)
+            key_length = self.key_length(hit, position, argument)
+            effect = key_length or self.argument(hit, c, position, argument)
             if effect is not None:
-                effects.append(effect)
+                (key_lengths if key_length else effects).append(effect)
                 evidence.append(self.evidence(position, argument))
             elif isinstance(argument, Literal):
                 evidence.append(Evidence(position, argument.value, None, None))
@@ -145,7 +149,7 @@ class _Resolver:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
         found = [c]
-        for effect in effects:
+        for effect in effects + key_lengths:
             found = [result for one in found for result in effect(one)]
         shown = tuple(evidence)
         return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
@@ -161,34 +165,48 @@ class _Resolver:
                 return None
             if isinstance(argument.value, str):
                 return _strings(table, argument.value, position)
-            return self.integer(c, table, argument.value, position)
+            if argument.value in table.integers:
+                return _outcome(table.integers[argument.value], position)
+            return None
         if table is not None:
             for other in self.hits_of(argument.site):
                 if other.library == hit.library and other.symbol in table.constants:
                     return _outcome(table.constants[other.symbol], position)
         return self.transfer(selected, argument.site)
 
-    def integer(
-        self, c: Classification, table: ValueTable, value: int, position: int
-    ) -> Effect | None:
-        """An integer literal: a listed value, else a key length."""
-        if value in table.integers:
-            return _outcome(table.integers[value], position)
-        if table.key_bits_unit is None:
-            return None
-        bits = value * table.key_bits_unit
-        algorithms = (
-            [c.algorithm]
-            if isinstance(c.algorithm, str)
-            else sorted(c.algorithm)
-            if isinstance(c.algorithm, frozenset)
-            else []
-        )
-        if not algorithms or not all(
-            self.registry.is_key_length(id, bits) for id in algorithms
+    def key_length(self, hit: Hit, position: int, argument: Argument) -> Effect | None:
+        """
+        An integer literal that the rule reads as a key length (one it does
+        not list as a value). The length is kept only if the registry
+        accepts it for the algorithm of the classification it is applied
+        to, after the other arguments.
+        """
+        table = hit.arguments.get(position)
+        if (
+            table is None
+            or table.key_bits_unit is None
+            or not isinstance(argument, Literal)
+            or not isinstance(argument.value, int)
+            or argument.value in table.integers
         ):
             return None
-        return lambda c: [dataclasses.replace(c, key_bits=bits)]
+        bits = argument.value * table.key_bits_unit
+
+        def effect(c: Classification) -> list[Classification]:
+            algorithms = (
+                [c.algorithm]
+                if isinstance(c.algorithm, str)
+                else sorted(c.algorithm)
+                if isinstance(c.algorithm, frozenset)
+                else []
+            )
+            if algorithms and all(
+                self.registry.is_key_length(id, bits) for id in algorithms
+            ):
+                return [dataclasses.replace(c, key_bits=bits)]
+            return [c]
+
+        return effect
 
     def transfer(self, selected: list[str], index: int) -> Effect | None:
         """

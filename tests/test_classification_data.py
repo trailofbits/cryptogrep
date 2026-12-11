@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from cryptogrep.catalog import Catalog
-from cryptogrep.classification import Rules
+from cryptogrep.classification import Rules, ValueTable
 from cryptogrep.languages import available_languages
 from cryptogrep.scanner import BUILTIN_CATALOGS
 from cryptogrep.validate import validate
@@ -62,7 +62,11 @@ def test_completeness(language: str, library: str) -> None:
     )
     unclassified = []
     for module, entry in symbols["modules"].items():
-        rules = Rules.from_data(classification["modules"].get(module, {}))
+        tables = {
+            name: ValueTable.from_data(table)
+            for name, table in classification.get("tables", {}).items()
+        }
+        rules = Rules.from_data(classification["modules"].get(module, {}), tables)
         unclassified += [
             f"{module}.{name}" for name in entry["symbols"] if not rules.resolve(name)
         ]

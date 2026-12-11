@@ -209,6 +209,8 @@ def test_variants_inherit_family_facts() -> None:
         ("AES", 128, None, 128),
         ("AES-256", None, None, 256),
         ("DES", None, None, 56),
+        # DESX whitens DES; its strength is the DES key's (no NIST figure).
+        ("DESX", None, None, 56),
         ("AES", 512, None, None),
         ("XSalsa20", None, None, 256),
         ("Salsa20", None, None, None),
@@ -511,7 +513,7 @@ def test_families_cryptogrep_adds() -> None:
     added = (
         "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
         "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
-        "Kyber", "Dilithium", "PKCS12-KDF", "crypt",
+        "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
     )  # fmt: skip
     for id in added:
         assert registry.algorithm(id).is_family, id
@@ -681,6 +683,7 @@ STRENGTH_FACTS = {
     "3DES-2KEY": ("tdea", None, 112, 80),
     "3DES-3KEY": ("tdea", None, 168, 112),
     "DES": ("symmetric", None, 56, None),
+    "DESX": ("symmetric", None, 56, None),
     "IDEA": ("symmetric", None, 128, None),
     "ML-DSA-44": (None, None, None, 128),
     "ML-DSA-65": (None, None, None, 192),
@@ -907,3 +910,17 @@ def test_every_family_has_a_source() -> None:
     assert [
         id for id, family in data["families"].items() if "source" not in family
     ] == []
+
+
+def test_openssl_registry_additions() -> None:
+    registry = default_registry()
+    desx = registry.algorithm("DESX")
+    assert (desx.family, desx.primitives) == ("DES", {"block-cipher"})
+    assert registry.algorithm("X9.42-KDF").primitives == {"kdf"}
+    assert registry.algorithm("CRMF-PBM").primitives == {"mac"}
+    names = registry.names()
+    assert (names["desx"], names["x942kdf"], names["passwordbasedmac"]) == (
+        "DESX",
+        "X9.42-KDF",
+        "CRMF-PBM",
+    )

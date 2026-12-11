@@ -517,6 +517,17 @@
             "source": "SP 800-38B",
             "basis": "symmetric"
         },
+        "CRMF-PBM": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "aliases": [
+                "PasswordBasedMac"
+            ],
+            "source": "RFC 4211, Section 4.4"
+        },
         "UMAC": {
             "primitives": [
                 "mac"
@@ -673,7 +684,15 @@
             "strength": "symmetric",
             "key_bits": 56,
             "source": "FIPS 46-3 (withdrawn 2005)",
-            "basis": "symmetric"
+            "basis": "symmetric",
+            "variants": {
+                "DESX": {
+                    "aliases": [
+                        "DES-X"
+                    ],
+                    "source": "Rivest's DESX: DES with 64-bit pre- and post-whitening keys (Kilian and Rogaway, J. Cryptology 14 (2001)); OpenSSL DES_xcbc_encrypt(3). The strength stays that of the 56-bit DES key: whitening adds at most 64 bits less the logarithm of the known plaintexts."
+                }
+            }
         },
         "IDEA": {
             "primitives": [
@@ -911,6 +930,17 @@
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "ANSI X9.63"
+        },
+        "X9.42-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "aliases": [
+                "X942KDF"
+            ],
+            "source": "ANSI X9.42-2003, Section 7.7; RFC 2631, Section 2.1.2"
         },
         "SSH-KDF": {
             "primitives": [

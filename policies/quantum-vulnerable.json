@@ -1,6 +1,6 @@
 {
     "name": "quantum-vulnerable",
-    "description": "Public-key algorithms that are not post-quantum (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+    "description": "Public-key algorithms that are not post-quantum",
     "source": "https://csrc.nist.gov/pubs/ir/8547/final",
     "rules": [
         {

@@ -5,7 +5,7 @@
     "rules": [
         {
             "id": "ECC-128",
-            "message": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; use P-384, P-521, Curve448 or Edwards448.",
+            "message": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521",
             "source": "SP 800-186, Table 1; SP 800-57 Part 1 Rev. 5, Table 2",
             "when": {
                 "basis": [

@@ -1,6 +1,6 @@
 {
     "name": "legacy",
-    "description": "Legacy algorithms and key sizes (NIST SP 800-131A Rev. 2, FIPS 186-5), broken algorithms NIST never approved, old TLS and 64-bit block ciphers",
+    "description": "Legacy algorithms and key sizes, broken algorithms NIST never approved, and old TLS and 64-bit block ciphers",
     "source": "https://doi.org/10.6028/NIST.SP.800-131Ar2",
     "rules": [
         {
@@ -108,7 +108,7 @@
         },
         {
             "id": "SMALL-BLOCK",
-            "message": "64-bit block cipher; birthday attacks (Sweet32) make it unsafe for large amounts of data.",
+            "message": "Birthday attacks (like Sweet32) make 64-bit block ciphers unsafe to use for large amounts of data.",
             "source": "Bhargavan and Leurent, On the Practical (In-)Security of 64-bit Block Ciphers (CCS 2016); SP 800-67 Rev. 2 (limits on the data encrypted under one TDEA key)",
             "when": {
                 "any": [

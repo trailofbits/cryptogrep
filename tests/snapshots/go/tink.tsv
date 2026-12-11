@@ -449,12 +449,6 @@ github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECIESHKDFSenderKem	ECIES			curve
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPoint	public key (EC)			curve=set-elsewhere;related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPrivateKey	private key (EC)			curve=set-elsewhere;related_material=private-key	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey	public key (EC)			curve=set-elsewhere;related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECPublicKey.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	EciesAEADHKDFDEMHelper	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	EciesAEADHKDFDEMHelper.GetAEADOrDAEAD	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	EciesAEADHKDFDEMHelper.GetSymmetricKeySize	aead	inspect		primitive=aead;algorithm=set-elsewhere	symbol

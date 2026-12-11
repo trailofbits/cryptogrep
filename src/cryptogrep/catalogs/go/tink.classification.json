@@ -2348,54 +2348,6 @@
                         "unknown": "set-elsewhere"
                     }
                 },
-                "ECPublicKey.Add": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "note": "low-level curve arithmetic, promoted from elliptic.Curve"
-                },
-                "ECPublicKey.Double": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "note": "low-level curve arithmetic, promoted from elliptic.Curve"
-                },
-                "ECPublicKey.IsOnCurve": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "operation": "validate"
-                },
-                "ECPublicKey.Params": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "operation": "inspect"
-                },
-                "ECPublicKey.ScalarBaseMult": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "note": "low-level curve arithmetic, promoted from elliptic.Curve"
-                },
-                "ECPublicKey.ScalarMult": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "domain-parameters",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "note": "low-level curve arithmetic, promoted from elliptic.Curve"
-                },
                 "EciesAEADHKDFDEMHelper": {
                     "primitive": "aead",
                     "algorithm": {

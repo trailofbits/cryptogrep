@@ -2078,12 +2078,6 @@
                 "ECPoint",
                 "ECPrivateKey",
                 "ECPublicKey",
-                "ECPublicKey.Add",
-                "ECPublicKey.Double",
-                "ECPublicKey.IsOnCurve",
-                "ECPublicKey.Params",
-                "ECPublicKey.ScalarBaseMult",
-                "ECPublicKey.ScalarMult",
                 "EciesAEADHKDFDEMHelper",
                 "EciesAEADHKDFDEMHelper.GetAEADOrDAEAD",
                 "EciesAEADHKDFDEMHelper.GetSymmetricKeySize",
@@ -2105,57 +2099,16 @@
                 "ECIESHKDFSenderKem": [],
                 "ECPoint": [],
                 "ECPrivateKey": [],
-                "ECPublicKey": [],
+                "ECPublicKey": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ],
                 "EciesAEADHKDFDEMHelper": [],
                 "KEMKey": []
             },
             "returns": {
-                "ECPublicKey.Add": [
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    },
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    }
-                ],
-                "ECPublicKey.Double": [
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    },
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    }
-                ],
-                "ECPublicKey.Params": [
-                    {
-                        "module": "crypto/elliptic",
-                        "name": "CurveParams"
-                    }
-                ],
-                "ECPublicKey.ScalarBaseMult": [
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    },
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    }
-                ],
-                "ECPublicKey.ScalarMult": [
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    },
-                    {
-                        "module": "math/big",
-                        "name": "Int"
-                    }
-                ],
                 "GenerateECDHKeyPair": [
                     {
                         "module": "github.com/tink-crypto/tink-go/v2/hybrid/subtle",

@@ -1,3 +1,4 @@
+import dataclasses
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -5,8 +6,10 @@ from pathlib import Path
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import (
     Finding,
+    Literal,
     LocalOrigin,
     Location,
+    SiteValue,
     SourceFile,
     Symbol,
     UsageSite,
@@ -98,3 +101,37 @@ def test_finding_serialization() -> None:
         columns=columns(classification, registry),
     )
     assert json.dumps(finding.to_dict(registry), indent=4) == NEW_GCM
+
+
+def test_usage_site_arguments_round_trip() -> None:
+    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    with_arguments = dataclasses.replace(
+        site(file),
+        arguments=(Literal("aes-128-gcm"), None, Literal(1024), SiteValue(0)),
+        receiver=SiteValue(2),
+    )
+    data = with_arguments.to_dict()
+    assert data["arguments"] == [
+        {"literal": "aes-128-gcm"},
+        None,
+        {"literal": 1024},
+        {"site": 0},
+    ]
+    assert data["receiver"] == 2
+    assert UsageSite.from_dict(json.loads(json.dumps(data)), file) == with_arguments
+
+
+def test_integer_and_string_literals_stay_distinct() -> None:
+    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    one = dataclasses.replace(site(file), arguments=(Literal(1),))
+    text = dataclasses.replace(site(file), arguments=(Literal("1"),))
+    assert UsageSite.from_dict(json.loads(json.dumps(one.to_dict())), file) == one
+    assert UsageSite.from_dict(json.loads(json.dumps(text.to_dict())), file) == text
+    assert one != text
+
+
+def test_a_site_without_arguments_has_no_argument_keys() -> None:
+    file = SourceFile(Path("/src/main.go"), LocalOrigin())
+    data = site(file).to_dict()
+    assert "arguments" not in data
+    assert "receiver" not in data

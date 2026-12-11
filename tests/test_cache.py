@@ -21,8 +21,10 @@ from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     FileScan,
+    Literal,
     LocalOrigin,
     Location,
+    SiteValue,
     SourceFile,
     Symbol,
     UsageSite,
@@ -427,3 +429,26 @@ def test_a_cache_that_cannot_be_opened_warns_at_once(
         assert cache.get(source, "v1") is None
     assert time.monotonic() - started < 1
     assert log_sink.getvalue().count("cannot use the cache") == 1
+
+
+def test_cache_round_trips_arguments(tmp_path: Path) -> None:
+    file = write(tmp_path / "a.go", "package a")
+    sites = [
+        site(file),
+        UsageSite(
+            Symbol("GenerateKey", frozenset({"crypto/rsa"})),
+            "rsa.GenerateKey",
+            Location(file, 2, 1, 2, 16),
+            arguments=(SiteValue(0), Literal(1024)),
+        ),
+        UsageSite(
+            Symbol("PrivateKey.Sign", frozenset({"crypto/rsa"})),
+            "k.Sign",
+            Location(file, 3, 1, 3, 7),
+            arguments=(None, Literal("x")),
+            receiver=SiteValue(1),
+        ),
+    ]
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))
+        assert cache.get(file, "v1") == sites

@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .catalog import Catalog
-from .model import Symbol
+from .model import Argument, Symbol
 
 
 @dataclass(frozen=True)
@@ -57,9 +57,14 @@ Type = Symbol | LocalType
 
 @dataclass(frozen=True)
 class Value:
-    """A name bound to a variable, parameter or constant of type `type`."""
+    """
+    A name bound to a variable, parameter or constant of type `type`.
+    `known` is its value when the plugin knows it exactly: a constant, or a
+    local that is initialised once and never reassigned.
+    """
 
     type: Type | None
+    known: Argument | None = None
 
 
 # What a name in a scope refers to. A `Symbol` binding names a catalog symbol

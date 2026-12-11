@@ -120,6 +120,32 @@ class Symbol:
     modules: frozenset[str]
 
 
+# String literals longer than this are not captured as argument values
+# (they are data, such as PEM blocks, not names of algorithms).
+MAX_LITERAL = 256
+
+
+@dataclass(frozen=True)
+class Literal:
+    """A string or integer literal argument, or a constant bound to one."""
+
+    value: str | int
+
+
+@dataclass(frozen=True)
+class SiteValue:
+    """
+    The value that site number `site` of the same file scan names, or
+    returns when called: `crypto.SHA256`, `elliptic.P256()`,
+    `aes.NewCipher(k)`.
+    """
+
+    site: int
+
+
+Argument = Literal | SiteValue
+
+
 @dataclass(frozen=True)
 class UsageSite:
     """
@@ -127,11 +153,18 @@ class UsageSite:
     `target` is the symbol the use refers to, and `text` is its source text.
     Method calls also resolve to symbols: once the plugin knows the receiver's
     type, `block.Encrypt(...)` becomes `Block.Encrypt` in `crypto/cipher`.
+
+    `arguments` holds the known values of a call's arguments by position
+    (index 0 is argument 1, a method's receiver not counted), None where a
+    value is not known, without trailing Nones. `receiver` is the value of
+    the receiver of a member (`gcm` in `gcm.Seal`), if known.
     """
 
     target: Symbol
     text: str
     location: Location
+    arguments: tuple[Argument | None, ...] = ()
+    receiver: SiteValue | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """
@@ -140,7 +173,7 @@ class UsageSite:
         always carry the current path and origin.
         """
         location = self.location
-        return {
+        data: dict[str, Any] = {
             "target": {
                 "name": self.target.name,
                 "modules": sorted(self.target.modules),
@@ -151,6 +184,11 @@ class UsageSite:
             "end_line": location.end_line,
             "end_column": location.end_column,
         }
+        if self.arguments:
+            data["arguments"] = [_argument_data(a) for a in self.arguments]
+        if self.receiver is not None:
+            data["receiver"] = self.receiver.site
+        return data
 
     @staticmethod
     def from_dict(data: dict[str, Any], file: SourceFile) -> UsageSite:
@@ -166,7 +204,26 @@ class UsageSite:
                 end_line=data["end_line"],
                 end_column=data["end_column"],
             ),
+            arguments=tuple(map(_argument, data.get("arguments", ()))),
+            receiver=SiteValue(data["receiver"]) if "receiver" in data else None,
         )
+
+
+def _argument_data(argument: Argument | None) -> dict[str, Any] | None:
+    match argument:
+        case Literal(value):
+            return {"literal": value}
+        case SiteValue(site):
+            return {"site": site}
+    return None
+
+
+def _argument(data: dict[str, Any] | None) -> Argument | None:
+    if data is None:
+        return None
+    if "literal" in data:
+        return Literal(data["literal"])
+    return SiteValue(data["site"])
 
 
 @dataclass(frozen=True)

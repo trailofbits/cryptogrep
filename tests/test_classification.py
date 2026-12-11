@@ -413,6 +413,43 @@ def test_family_basis_follows_the_primitive() -> None:
     )
 
 
+SYMMETRIC_ONLY = ["hash", "xof", "kdf", "mac", "rng", "password-hash"]
+
+
+@pytest.mark.parametrize(
+    "primitive", [*SYMMETRIC_ONLY, ["hash", "mac"], ["kdf", "password-hash"]]
+)
+def test_unknown_algorithm_with_symmetric_only_primitives(
+    primitive: str | list[str],
+) -> None:
+    registry = default_registry()
+    data = {"primitive": primitive, "algorithm": unknown("set-elsewhere")}
+    assert found(data).basis(registry) == "symmetric"
+    assert found(data).quantum_safe(registry) is True
+
+
+@pytest.mark.parametrize(
+    "primitive", ["aead", "block-cipher", "signature", ["hash", "signature"]]
+)
+def test_unknown_algorithm_with_other_primitives_stays_unknown(
+    primitive: str | list[str],
+) -> None:
+    registry = default_registry()
+    data = {"primitive": primitive, "algorithm": unknown("set-elsewhere")}
+    assert found(data).basis(registry) == Unknown("set-elsewhere")
+    assert found(data).quantum_safe(registry) == Unknown("set-elsewhere")
+
+
+def test_every_algorithm_with_a_symmetric_only_primitive_is_symmetric() -> None:
+    # What justifies deriving the basis from the primitive alone.
+    registry = default_registry()
+    for algorithm in registry.algorithms():
+        for primitive in algorithm.primitives & set(SYMMETRIC_ONLY):
+            use = found({"primitive": primitive, "algorithm": algorithm.id})
+            assert use.basis(registry) == "symmetric", algorithm.id
+            assert use.quantum_safe(registry) is True, algorithm.id
+
+
 @pytest.mark.parametrize("parameter", [{"curve": "P-256"}, {"group": "dh2048_256"}])
 def test_domain_parameters_are_not_quantum_safe(parameter: dict[str, str]) -> None:
     data = {

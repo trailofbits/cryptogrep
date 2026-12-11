@@ -76,6 +76,8 @@ T = TypeVar("T", bound=Hashable)
 Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
+# Every algorithm with these primitives is symmetric and quantum-safe.
+SYMMETRIC_PRIMITIVES = frozenset({"hash", "xof", "kdf", "mac", "rng", "password-hash"})
 
 
 @dataclass(frozen=True)
@@ -133,6 +135,8 @@ class Classification:
             if isinstance(self.group, str):
                 return "finite-field"
             return None
+        if self._symmetric_by_primitive():
+            return "symmetric"
         return _over_algorithms(self.algorithm, lambda a: self._basis_of(registry, a))
 
     def _basis_of(self, registry: Registry, id: str) -> str | frozenset[str]:
@@ -152,6 +156,8 @@ class Classification:
             if isinstance(self.curve, str) or isinstance(self.group, str):
                 return False
             return None
+        if self._symmetric_by_primitive():
+            return True
         return _over_algorithms(
             self.algorithm, lambda a: self._quantum_safe_of(registry, a)
         )
@@ -167,6 +173,23 @@ class Classification:
         if not values:
             return registry.algorithm(id).quantum_safe
         return _single(frozenset(values))
+
+    def _symmetric_by_primitive(self) -> bool:
+        """
+        Whether an unknown algorithm is symmetric because of its primitives:
+        hashing, deriving keys or generating random numbers is symmetric
+        whatever the algorithm. An `aead` is not: NaCl-box is on a curve.
+        """
+        primitives = (
+            frozenset({self.primitive})
+            if isinstance(self.primitive, str)
+            else self.primitive
+        )
+        return (
+            isinstance(self.algorithm, Unknown)
+            and isinstance(primitives, frozenset)
+            and primitives <= SYMMETRIC_PRIMITIVES
+        )
 
     def _of_variants(
         self, registry: Registry, id: str, fact: Callable[[Algorithm], T]

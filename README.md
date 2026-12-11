@@ -191,7 +191,10 @@ Parameters an algorithm fixes count as facts: X25519 has curve
 `Curve25519`, and `RSAES-PKCS1` has padding `pkcs1v15`. Keys and other
 related material that name their algorithm count as uses of it, so a key
 parsed with `x509.ParsePKCS1PrivateKey` is an RSA use; on a classical curve
-or group they are not quantum-safe.
+or group they are not quantum-safe. A use whose algorithm is unknown but
+whose primitives are all among `hash`, `xof`, `kdf`, `mac`, `rng` and
+`password-hash` is symmetric and quantum-safe, since every algorithm with
+those primitives is.
 
 Facts may be unknown, so a condition is true, false or unknown:
 

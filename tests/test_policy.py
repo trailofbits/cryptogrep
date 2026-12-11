@@ -813,6 +813,14 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         )
         for symbol, argument in [("EncryptPEMBlock", 5), ("DecryptPEMBlock", 1)]
     ],
+    # An unknown algorithm with only symmetric primitives is quantum-safe.
+    (
+        48,
+        {"primitive": "kdf", "algorithm": {"unknown": "set-elsewhere"}},
+        ("unknown", unknown_by_name(SET_ELSEWHERE)),
+        OK,
+        OK,
+    ),
 ]
 
 

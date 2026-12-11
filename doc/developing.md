@@ -120,6 +120,10 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    type (`hash.Hash32.Write` feeds a checksum, `hash.Hash.Write` a
    cryptographic hash). Record the command in `scripts/catalogs/` (see
    `go-crypto.sh` and `go-tink.sh`), so that the catalog can be rebuilt.
+   C libraries whose headers are templates or declare functions through
+   macros are generated and preprocessed before `build`, as
+   `scripts/catalogs/cpp-openssl.sh` does with
+   `scripts/catalogs/flatten_headers.py`.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
@@ -146,11 +150,15 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 1. Check that `tree-sitter-language-pack` has a grammar for it:
    `uv run python -c "import tree_sitter_language_pack as p; print(p.has_language('python'))"`.
 2. Create `src/cryptogrep/languages/<name>/` with:
-   - `language.toml`: `name` (the package name), `grammar`, `extensions` and
-     optionally `library_excludes`, exclude patterns for paths that `build`
-     skips because they are not part of a library's API.
-   - `queries.scm`: tree-sitter queries. By convention, `@import.*` captures
-     imports, `@call.*` or `@use.*` captures uses and `@def.name` captures
+   - `language.toml`: `name` (the package name), `[grammars]` (each
+     tree-sitter-language-pack grammar the plugin uses, with the file
+     extensions it parses; the first one also parses files with other
+     extensions), optionally `separator` (between a type and its members in
+     catalog names, `.` by default) and `library_excludes`, exclude patterns
+     for paths that `build` skips because they are not part of a library's
+     API.
+   - `queries/<grammar>.scm`: tree-sitter queries for each grammar. By
+     convention, `@import.*` captures imports and `@def.name` captures
      definitions.
    - `__init__.py`: `class Plugin(LanguagePlugin)` implementing
      `scan_file(file: SourceFile, catalog: Catalog) -> FileScan`. It reads
@@ -175,9 +183,23 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 Language knowledge belongs in the plugin and library knowledge in the
 catalogs; the core knows about neither. The Go plugin
 (`languages/go/__init__.py`) shows scopes and type tracking. The C/C++
-plugin shows include resolution and file dependencies.
+plugin shows several grammars, include resolution with file dependencies,
+C++ name lookup and re-parsing macro bodies.
 
 ## Known gaps
+
+- The C/C++ plugin does not follow system includes (`#include <...>`) into
+  the scanned project, so a project that includes its own headers that way
+  (nginx) only matches uses in files that include the library's headers
+  themselves.
+- When `#if` branches split a statement, tree-sitter cannot parse the
+  surrounding function; its calls are still reported, but the types of its
+  local variables are unknown.
+- C/C++ overloads share one name, and template arguments, operator
+  overloading and argument-dependent lookup are not resolved. Element types
+  of containers are not tracked (`for (auto &c : certs)`).
+- Uses of a macro are not expanded: a call hidden in a macro defined in
+  another file is not found.
 
 - The registry gives no strength rule to X3DH, OPAQUE, SPAKE2,
   SPAKE2PLUS, J-PAKE, the MQV family (ECMQV has one), the GOST family

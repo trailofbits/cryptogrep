@@ -12,7 +12,7 @@ of known cryptographic libraries. It comes with catalogs for:
 
 | Language | Libraries |
 |---|---|
-| C/C++ | Botan, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
+| C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
 
 Each library's catalog lists its symbols, and a classification file says what
@@ -21,11 +21,21 @@ strength in bits. The Go catalogs are classified completely. The other
 libraries are classified only for a few symbols so far; their other uses are
 reported as `unclassified`.
 
-Matching is exact: a call is reported only if its name, resolved through the
-file's imports, is listed in a catalog. In C and C++, local includes
-(`#include "..."`) are followed relative to the including file, so a call
-counts if the header that declares it is included directly or through local
-headers. System includes (`#include <...>`) are not followed. In Go,
+Matching is exact: a use is reported only if its name, resolved through the
+file's imports or includes, is listed in a catalog. In C and C++, local
+includes (`#include "..."`) are followed relative to the including file, and
+a library header makes visible everything the headers it includes declare,
+so `EVP_MD_CTX` counts in a file that includes `<openssl/evp.h>`. System
+includes (`#include <...>`) of the scanned project are not followed. C files
+are parsed as C and all other files as C++. Calls, functions used as values,
+types named in declarations, parameters, casts and template arguments, and
+calls written inside `#define` bodies are reported; uses of a macro are not
+expanded. Every branch of `#if` is scanned. In C++, names are resolved
+through namespaces, namespace aliases, `using` declarations and directives
+and type aliases, and cryptogrep tracks the types of values, so method calls
+(`hash->update(...)`), constructions (`Botan::AES_128 aes;`, `new ...`) and
+members of the file's own classes and of smart pointers are reported. A
+method of a value whose type is unknown is not reported. In Go,
 cryptogrep also tracks types, so method calls (`gcm.Seal`), field reads and
 writes (`cfg.InsecureSkipVerify`), function parameters, and package variables
 and constants (`tls.VersionTLS10`) are all reported when they are recognized
@@ -432,9 +442,8 @@ The catalog lists the symbols by module (Go import path or C/C++ header):
 `version` is the version of the library that the module was taken from, and
 `commit` the commit of the library's Git checkout, if it was built from one.
 `paths` is optional and lists the import paths or header names under which
-the module can be imported, if there are several (for example, a library's v1
-and v2 import paths, or an umbrella header that includes the module's
-header). C++ symbols are listed by their full qualified name, e.g.
+the module's symbols can be used (e.g. a library's v1 and v2 import paths, or
+the headers that include the module's header). C++ symbols are listed by their full qualified name, e.g.
 `Botan::HashFunction::create`.
 
 A module can also say what types its symbols have, so that cryptogrep can
@@ -458,7 +467,11 @@ type are named `Type.member` (`AEAD.Seal`). A field that has a type in
 
 `cryptogrep build` generates the catalog from the library's source code. It
 lists the library's exported Go functions, types, methods, variables and
-constants with their types, or the functions declared in its C/C++ headers.
+constants with their types, or the functions, types, function-like macros and
+macro aliases (`#define OLD_NAME new_name`) declared in its C/C++ headers,
+C++ classes with their public members and bases, all with fully qualified
+names (`Botan::HashFunction::create`). A header's module also lists, in
+`paths`, every header of the library that includes it.
 Struct fields are listed only if they match a `--field` pattern
 (`<module>.<type>.<field>`, e.g. `'crypto/tls.Config.InsecureSkipVerify'`), so
 that a catalog lists only the fields whose use matters. Methods that the
@@ -479,18 +492,15 @@ Git repository that contains the library's path, if there is one.
 For Go, `--library-prefix` is the module path, which is joined to each
 package directory with a slash. Code the go tool ignores (`testdata` and
 `vendor` directories, and files and directories whose names start with `_` or
-`.`) and `internal` packages are skipped. For
-C/C++, the module is the header's path after an `include/` directory, or its
-path relative to the library root.
+`.`) and `internal` packages are skipped.
 
-Then review the result:
-
-- C++ functions are recorded without their namespace or class, and methods
-  are left out. Qualify the names by hand (`Lib::sha256_digest`, not
-  `sha256_digest`) and add the methods you need.
-- A library used through an umbrella header (such as `<sodium.h>`) needs
-  `paths` on each module that lists the umbrella header, since the built
-  catalog only names the header that declares each function.
+For C/C++, the module is the header's path after an `include/` directory, or
+its path relative to the library root. Headers are parsed with the C++
+grammar unless `--grammar c` says they are C. Object-like macros that are
+constants (`#define SHA256_DIGEST_LENGTH 32`) are not listed. Headers
+generated at build time or that declare functions through macros should be
+generated and preprocessed first; `scripts/catalogs/cpp-openssl.sh` shows how
+(it needs perl, make and a C compiler).
 
 The classification file is written by hand. For each module, it gives a
 `default` classification, classifications by symbol prefix, and

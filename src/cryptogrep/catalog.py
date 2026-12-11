@@ -116,7 +116,7 @@ class Catalog:
         self._rules: dict[ModuleKey, Rules] = {}
         # Which file classified each (module, rule), to reject a second one.
         self._owners: dict[tuple[ModuleKey, str], str] = {}
-        self._hits: dict[tuple[ModuleKey, str], Hit] = {}
+        self._hits: dict[tuple[ModuleKey, str], list[Hit]] = {}
         # Type information, by (module path, name).
         self._module_paths: dict[str, set[str]] = defaultdict(set)
         self._bases: dict[tuple[str, str], list[TypeRef]] = {}
@@ -275,32 +275,34 @@ class Catalog:
     def lookup(self, symbol: Symbol) -> list[Hit]:
         """
         Returns one hit per library module that declares `symbol` under one
-        of its module paths, leaving out those whose algorithm column matches
-        `ignore_algorithms`.
+        of its module paths and per classification of the symbol there (one
+        if it is unclassified), leaving out those whose algorithm column
+        matches `ignore_algorithms`.
         """
         keys: dict[ModuleKey, None] = {}
         for module_path in sorted(symbol.modules):
             keys.update(self._index.get((module_path, symbol.name), {}))
-        hits = [self._hit(key, symbol.name) for key in keys]
+        hits = [hit for key in keys for hit in self._hits_of(key, symbol.name)]
         ignore = self._ignore_algorithms
         return [h for h in hits if not (ignore and ignore.search(h.columns.algorithm))]
 
-    def _hit(self, key: ModuleKey, name: str) -> Hit:
-        hit = self._hits.get((key, name))
-        if hit is None:
+    def _hits_of(self, key: ModuleKey, name: str) -> list[Hit]:
+        hits = self._hits.get((key, name))
+        if hits is None:
             rules = self._rules.get(key)
-            classification = rules.resolve(name) if rules else None
-            if classification is not None:
-                classification = classification.as_found()
-            hit = Hit(
-                library=key[0],
-                module=key[1],
-                symbol=name,
-                classification=classification,
-                columns=columns(classification, self._registry),
-            )
-            self._hits[(key, name)] = hit
-        return hit
+            found = [c.as_found() for c in rules.resolve(name)] if rules else []
+            hits = [
+                Hit(
+                    library=key[0],
+                    module=key[1],
+                    symbol=name,
+                    classification=classification,
+                    columns=columns(classification, self._registry),
+                )
+                for classification in found or [None]
+            ]
+            self._hits[(key, name)] = hits
+        return hits
 
 
 def _read(path: Path) -> object:

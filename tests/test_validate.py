@@ -268,3 +268,22 @@ def rule(**changes: object) -> dict[str, Any]:
 )
 def test_policy_schema_messages(data: object, expected: str) -> None:
     assert message("policy", data) == f"{SOURCE}: {expected}"
+
+
+def test_a_symbol_may_have_a_list_of_two_or_more_classifications() -> None:
+    def symbols(value: object, kind: str = "symbols") -> dict[str, Any]:
+        return {"library": "x", "version": 3, "modules": {"m": {kind: {"S": value}}}}
+
+    rsa, rc4 = {"algorithm": "RSA"}, {"algorithm": "RC4"}
+    validate("classification", symbols([rsa, rc4]), SOURCE)
+    for short in ([], [rsa]):
+        assert message("classification", symbols(short)) == (
+            "'f.json': modules.m.symbols.S: must be an object of facts"
+        )
+    assert message("classification", symbols([rsa, {"x": 1}])) == (
+        "'f.json': modules.m.symbols.S.1: unknown key 'x'"
+    )
+    # Prefixes and defaults name one classification.
+    assert message("classification", symbols([rsa, rc4], "prefixes")) == (
+        "'f.json': modules.m.prefixes.S: must be an object of facts"
+    )

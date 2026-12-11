@@ -68,9 +68,10 @@ class Library:
         rules = self.rules.get(module)
         return rules.rule_of(symbol) if rules else None
 
-    def resolve(self, module: str, symbol: str) -> Classification | None:
+    def resolve(self, module: str, symbol: str) -> tuple[Classification, ...]:
+        """The classifications of a symbol: none, one or (exact entries) several."""
         rules = self.rules.get(module)
-        return rules.resolve(symbol) if rules else None
+        return rules.resolve(symbol) if rules else ()
 
 
 def load(catalogs: Path, language: str, library: str, file: Path | None) -> Library:
@@ -105,7 +106,9 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
         result.reviewed[module] = entry.get("version")
         for kind, name, facts in _entries(entry):
             if "note" in facts:
-                result.notes[(module, _rule_key(kind, name))] = facts["note"]
+                key = (module, _rule_key(kind, name))
+                notes = [result.notes[key]] if key in result.notes else []
+                result.notes[key] = "; ".join([*notes, facts["note"]])
     return result
 
 
@@ -114,7 +117,9 @@ def _entries(entry: dict[str, Any]) -> Iterable[tuple[str, str, dict[str, Any]]]
         yield "default", "", entry["default"]
     for kind, single in (("prefixes", "prefix"), ("symbols", "symbol")):
         for name, facts in entry.get(kind, {}).items():
-            yield single, name, facts
+            # An exact entry may be a list of classifications.
+            for one in facts if isinstance(facts, list) else [facts]:
+                yield single, name, one
 
 
 def _rule_key(kind: str, name: str) -> str:
@@ -203,17 +208,17 @@ def _value(value: object, unknown: str) -> str:
 def snapshot_lines(library: Library) -> list[str]:
     lines = []
     for module, symbol in library.symbols_sorted():
-        c = library.resolve(module, symbol)
         rule = library.rule_of(module, symbol)
-        facts = ""
-        if c is not None:
-            pairs = [(k, _value(v, "{reason}:{argument}")) for k, v in other_facts(c)]
-            facts = ";".join(f"{k}={v}" for k, v in pairs)
-        lines.append(
-            "\t".join(
-                [module, symbol, *cells(c, library.registry), facts, _tsv_rule(rule)]
-            )
-        )
+        # One line per classification, or one for an unclassified symbol.
+        for c in library.resolve(module, symbol) or (None,):
+            facts = ""
+            if c is not None:
+                pairs = [
+                    (k, _value(v, "{reason}:{argument}")) for k, v in other_facts(c)
+                ]
+                facts = ";".join(f"{k}={v}" for k, v in pairs)
+            shown = cells(c, library.registry)
+            lines.append("\t".join([module, symbol, *shown, facts, _tsv_rule(rule)]))
     return lines
 
 
@@ -229,9 +234,10 @@ def lint(library: Library) -> list[tuple[str, str, tuple[str, str], list[str]]]:
     hits = []
     for module, symbol in library.symbols_sorted():
         rule = library.rule_of(module, symbol)
-        c = library.resolve(module, symbol)
-        if rule is None or c is None or rule[0] == "symbol":
+        if rule is None or rule[0] == "symbol":
             continue
+        # Prefixes and defaults have one classification.
+        [c] = library.resolve(module, symbol)
         missing = [
             id
             for id in named_algorithms(symbol, library.registry)
@@ -274,7 +280,11 @@ def contradictions(library: Library) -> list[tuple[str, str, str]]:
         rules = library.rules[module]
         entries = [(("default", ""), rules.default)]
         entries += [(("prefix", p), c) for p, c in sorted(rules.prefixes.items())]
-        entries += [(("symbol", s), c) for s, c in sorted(rules.symbols.items())]
+        entries += [
+            (("symbol", s), c)
+            for s, several in sorted(rules.symbols.items())
+            for c in several
+        ]
         for rule, c in entries:
             if c is not None:
                 text = _rule_text(rule).replace("`", "")
@@ -346,7 +356,7 @@ def unclassified(library: Library) -> list[tuple[str, str]]:
     return [
         (module, symbol)
         for module, symbol in library.symbols_sorted()
-        if library.resolve(module, symbol) is None
+        if not library.resolve(module, symbol)
     ]
 
 
@@ -386,15 +396,30 @@ def acceptance_problems(library: Library, acceptance: Path) -> list[str]:
     if not path.exists():
         return []
     problems = []
+    registry = library.registry
     for query in json.loads(path.read_text()):
         module, symbol = query["module"], query["symbol"]
-        actual = cells(library.resolve(module, symbol), library.registry)
-        for key, value in zip(("algorithm", "operation", "bits"), actual, strict=True):
-            if key in query and query[key] != value:
-                problems.append(
-                    f"acceptance: {module}.{symbol}: {key} is '{value}', "
-                    f"expected '{query[key]}'"
-                )
+        # A symbol with several classifications passes if one of them does.
+        found = [
+            dict(
+                zip(("algorithm", "operation", "bits"), cells(c, registry), strict=True)
+            )
+            for c in library.resolve(module, symbol) or (None,)
+        ]
+        wrong = [
+            [
+                (key, actual[key])
+                for key in actual
+                if key in query and query[key] != actual[key]
+            ]
+            for actual in found
+        ]
+        if all(wrong):
+            problems += [
+                f"acceptance: {module}.{symbol}: {key} is '{value}', "
+                f"expected '{query[key]}'"
+                for key, value in wrong[0]
+            ]
     return problems
 
 
@@ -414,14 +439,17 @@ def review(library: Library, changed_since: str | None) -> int:
         rule = library.rule_of(module, symbol)
         c = library.resolve(module, symbol)
         if rule is None:
-            attention.append(_attention(library, module, symbol, None, None, "no rule"))
+            attention.append(_attention(library, module, symbol, None, (), "no rule"))
             continue
         note = library.notes.get((module, _rule_key(*rule)), "")
         if note.startswith("UNSURE:"):
             attention.append(_attention(library, module, symbol, rule, c, note))
         for hint in hints.get((module, symbol), []):
             named = named_algorithms(hint.rsplit("/", 1)[-1], library.registry)
-            if c and named and not any(reflects(c, i, library.registry) for i in named):
+            reflected = any(
+                reflects(one, i, library.registry) for one in c for i in named
+            )
+            if c and named and not reflected:
                 why = f"0.2 said {hint}"
                 attention.append(_attention(library, module, symbol, rule, c, why))
     number = 0
@@ -440,29 +468,30 @@ def review(library: Library, changed_since: str | None) -> int:
     for module, rule, covered in rule_coverage(library):
         if changed is not None and (module, _rule_key(*rule)) not in changed:
             continue
-        number += 1
-        c = _classification(library.rules[module], rule)
-        algorithm, operation, bits = cells(c, library.registry)
-        facts = ", ".join(
-            f"{k}: {_value(v, '{reason} (argument {argument})')}"
-            for k, v in other_facts(c.as_found())
-        )
-        examples = "" if rule[0] == "symbol" else _examples(covered)
-        note = library.notes.get((module, _rule_key(*rule)), "")
-        row = [str(number), f"`{module}`", _rule_text(rule), algorithm]
-        row += [operation, bits, facts, str(len(covered)), examples, note]
-        print(_row(row))
+        # One row per classification of the rule.
+        for c in _classifications(library.rules[module], rule):
+            number += 1
+            algorithm, operation, bits = cells(c, library.registry)
+            facts = ", ".join(
+                f"{k}: {_value(v, '{reason} (argument {argument})')}"
+                for k, v in other_facts(c.as_found())
+            )
+            examples = "" if rule[0] == "symbol" else _examples(covered)
+            note = library.notes.get((module, _rule_key(*rule)), "")
+            row = [str(number), f"`{module}`", _rule_text(rule), algorithm]
+            row += [operation, bits, facts, str(len(covered)), examples, note]
+            print(_row(row))
     return 0
 
 
-def _classification(rules: Rules, rule: tuple[str, str]) -> Classification:
+def _classifications(rules: Rules, rule: tuple[str, str]) -> tuple[Classification, ...]:
     kind, name = rule
     if kind == "symbol":
         return rules.symbols[name]
     if kind == "prefix":
-        return rules.prefixes[name]
+        return (rules.prefixes[name],)
     assert rules.default is not None
-    return rules.default
+    return (rules.default,)
 
 
 def _attention(
@@ -470,10 +499,10 @@ def _attention(
     module: str,
     symbol: str,
     rule: tuple[str, str] | None,
-    c: Classification | None,
+    c: tuple[Classification, ...],
     why: str,
 ) -> list[str]:
-    algorithm = cells(c, library.registry)[0]
+    algorithm = ", ".join(cells(one, library.registry)[0] for one in c or (None,))
     return [f"`{module}`", f"`{symbol}`", _rule_text(rule), algorithm, why]
 
 

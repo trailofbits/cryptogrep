@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import click
 import pytest
 
 from cryptogrep.cache import Cache
@@ -13,6 +14,7 @@ from cryptogrep.classification import Classification, Columns
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import FileScan, LocalOrigin, SourceFile
 from cryptogrep.remote import GitOrigin, Host
+from cryptogrep.report import algorithm_report
 from cryptogrep.scanner import (
     NotFileOrDirectoryError,
     Scanner,
@@ -533,3 +535,19 @@ def test_scan_does_not_cache_files_with_another_origin(
         monkeypatch.setattr(plugin, "scan_file", record)
         scanner.scan([tmp_path / "local", remote], cache)
     assert parsed == [checkout / "b.go"]
+
+
+def test_a_site_gives_one_finding_per_classification(tmp_path: Path) -> None:
+    source = write(tmp_path / "main.go", GO_SOURCE)
+    suite = [{"algorithm": "RSA"}, {"algorithm": "RC4"}, {"algorithm": "SHA-1"}]
+    catalog = go_catalog(md5={"symbols": {"Sum": suite}})
+    findings = Scanner([load_plugin("go")], {"go": catalog}).scan([source]).findings
+    assert [(f.text, f.columns.algorithm) for f in findings] == [
+        ("md5.Sum", "RSA"),
+        ("md5.Sum", "RC4"),
+        ("md5.Sum", "SHA-1"),
+    ]
+    report = click.unstyle(algorithm_report(findings))
+    for algorithm in ("RSA", "RC4", "SHA-1"):
+        assert f"  {algorithm} (Matches by location)" in report
+    assert report.count("| main.go#L3-L3 ") == 3

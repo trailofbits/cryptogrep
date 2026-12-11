@@ -307,12 +307,14 @@ class Rules:
     The classification rules of one module of a library. A symbol's
     classification is its exact entry, else the entry of the longest prefix
     it starts with, else the default. The most specific entry replaces the
-    others; entries are not merged.
+    others; entries are not merged. An exact entry may give several
+    classifications: each use of the symbol is a use of each of them (a TLS
+    cipher suite uses its key exchange, cipher and hash).
     """
 
     default: Classification | None
     prefixes: dict[str, Classification]
-    symbols: dict[str, Classification]
+    symbols: dict[str, tuple[Classification, ...]]
 
     @staticmethod
     def from_data(entry: Mapping[str, Any]) -> Rules:
@@ -325,20 +327,21 @@ class Rules:
                 for prefix, data in entry.get("prefixes", {}).items()
             },
             symbols={
-                symbol: Classification.from_data(data)
+                symbol: tuple(map(Classification.from_data, _several(data)))
                 for symbol, data in entry.get("symbols", {}).items()
             },
         )
 
-    def resolve(self, symbol: str) -> Classification | None:
+    def resolve(self, symbol: str) -> tuple[Classification, ...]:
+        """The classifications of `symbol`, none if no rule classifies it."""
         match self.rule_of(symbol):
             case ("symbol", name):
                 return self.symbols[name]
             case ("prefix", prefix):
-                return self.prefixes[prefix]
-            case ("default", _):
-                return self.default
-        return None
+                return (self.prefixes[prefix],)
+            case ("default", _) if self.default is not None:
+                return (self.default,)
+        return ()
 
     def rule_of(self, symbol: str) -> tuple[str, str] | None:
         """
@@ -353,6 +356,11 @@ class Rules:
         if self.default is not None:
             return ("default", "")
         return None
+
+
+def _several(data: Mapping[str, Any] | list[Mapping[str, Any]]) -> list[Any]:
+    """The classifications of an exact entry: one object, or a list of them."""
+    return data if isinstance(data, list) else [data]
 
 
 def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
@@ -401,9 +409,13 @@ def check_rules(
     rules: list[tuple[str, Mapping[str, Any]]] = []
     if "default" in entry:
         rules.append((f"{where}.default", entry["default"]))
-    for kind in ("prefixes", "symbols"):
-        for name, data in entry.get(kind, {}).items():
-            rules.append((f"{where}.{kind}.{name}", data))
+    for name, data in entry.get("prefixes", {}).items():
+        rules.append((f"{where}.prefixes.{name}", data))
+    for name, data in entry.get("symbols", {}).items():
+        if isinstance(data, list):
+            rules += [(f"{where}.symbols.{name}.{i}", d) for i, d in enumerate(data)]
+        else:
+            rules.append((f"{where}.symbols.{name}", data))
     for path, data in rules:
         _check_facts(data, registry, f"{source}: {path}")
 

@@ -280,3 +280,23 @@ def test_classification_file_errors_name_the_file(tmp_path: Path) -> None:
     with pytest.raises(CatalogError) as e:
         loaded.add_classification_file(path)
     assert str(e.value) == f"'{path}': missing 'version'"
+
+
+def test_a_symbol_with_several_classifications_has_one_hit_each() -> None:
+    result = Catalog()
+    result.add_symbols(CATALOG, "'crypto.json'")
+    suite = [{"algorithm": "RSA"}, {"algorithm": "RC4"}, {"algorithm": "SHA-1"}]
+    modules = {"crypto/sha512": {"symbols": {"Sum512": suite}}}
+    result.add_classification(
+        {"library": "crypto", "version": 3, "modules": modules}, "'c.json'"
+    )
+    hits = result.lookup(symbol("Sum512", "crypto/sha512"))
+    assert [h.columns.algorithm for h in hits] == ["RSA", "RC4", "SHA-1"]
+    assert {(h.module, h.symbol) for h in hits} == {("crypto/sha512", "Sum512")}
+    ignoring = Catalog(ignore_algorithms=re.compile("RC4"))
+    ignoring.add_symbols(CATALOG, "'crypto.json'")
+    ignoring.add_classification(
+        {"library": "crypto", "version": 3, "modules": modules}, "'c.json'"
+    )
+    hits = ignoring.lookup(symbol("Sum512", "crypto/sha512"))
+    assert [h.columns.algorithm for h in hits] == ["RSA", "SHA-1"]

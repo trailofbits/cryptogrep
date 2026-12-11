@@ -524,12 +524,21 @@ RULES = {
 
 def test_resolution_order() -> None:
     rules = Rules.from_data(RULES)
-    assert rules.resolve("NewCBCEncrypter") == Classification.from_data(S)
-    assert rules.resolve("NewCBCDecrypter") == Classification.from_data(Q)
-    assert rules.resolve("NewCTR") == Classification.from_data(P)
-    assert rules.resolve("Other") == Classification.from_data(D)
+    assert rules.resolve("NewCBCEncrypter") == (Classification.from_data(S),)
+    assert rules.resolve("NewCBCDecrypter") == (Classification.from_data(Q),)
+    assert rules.resolve("NewCTR") == (Classification.from_data(P),)
+    assert rules.resolve("Other") == (Classification.from_data(D),)
     without_default = Rules.from_data({"prefixes": {"New": P}})
-    assert without_default.resolve("Other") is None
+    assert without_default.resolve("Other") == ()
+
+
+def test_a_symbol_may_have_several_classifications() -> None:
+    rules = Rules.from_data({"default": D, "symbols": {"Suite": [P, S]}})
+    assert rules.resolve("Suite") == (
+        Classification.from_data(P),
+        Classification.from_data(S),
+    )
+    assert rules.rule_of("Suite") == ("symbol", "Suite")
 
 
 def test_rule_of() -> None:
@@ -579,6 +588,13 @@ def test_a_certificate_may_name_its_algorithm() -> None:
     assert columns(classification, registry) == Columns("certificate", "", "")
     facts = classification.to_dict(registry)
     assert facts["algorithm"] == facts["quantum_safe"] == unknown("runtime-value")
+
+
+def test_check_checks_each_of_several_classifications() -> None:
+    entry = {"symbols": {"NewGCM": [D, {"algorithm": "Foo"}]}}
+    assert check(entry) == (
+        "'f.json': modules.m.symbols.NewGCM.1.algorithm: unknown algorithm 'Foo'"
+    )
 
 
 def test_check_undeclared_symbol() -> None:

@@ -38,9 +38,7 @@ def test_completeness(language: str, library: str) -> None:
     for module, entry in symbols["modules"].items():
         rules = Rules.from_data(classification["modules"].get(module, {}))
         unclassified += [
-            f"{module}.{name}"
-            for name in entry["symbols"]
-            if rules.resolve(name) is None
+            f"{module}.{name}" for name in entry["symbols"] if not rules.resolve(name)
         ]
     assert unclassified == []
 

@@ -388,3 +388,23 @@ def test_check_flags_a_prefix_covering_members_and_other_symbols(
         "lint: m.Hash: prefix covers members of 'Hash' and other symbols; "
         "use 'Hash.' for its members\n"
     )
+
+
+def test_snapshot_and_review_list_each_of_several_classifications(
+    catalogs: Path,
+) -> None:
+    several = json.loads(json.dumps(CLASSIFICATION))
+    several["modules"]["x/cipher"]["symbols"]["NewDES"] = [
+        {"algorithm": "DES"},
+        {"algorithm": "SHA-1", "note": "the suite's hash"},
+    ]
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(several))
+    result = run("snapshot", "go", "x", "--catalogs", catalogs)
+    assert (
+        "x/cipher\tNewDES\tDES\t\t56\t\tsymbol\nx/cipher\tNewDES\tSHA-1\t\t\t\tsymbol\n"
+    ) in result.stdout
+    review = run("review", "go", "x", "--catalogs", catalogs).stdout
+    assert "| symbol `NewDES` | DES |" in review
+    assert "| symbol `NewDES` | SHA-1 |" in review
+    check = run("check", "go", "x", "--catalogs", catalogs)
+    assert check.stdout == "unclassified: x/hash.SHA256Sum\n"

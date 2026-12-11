@@ -17,9 +17,9 @@ of known cryptographic libraries. It comes with catalogs for:
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
-strength in bits. Go's `crypto` is classified completely. The other libraries
-are classified only for a few symbols so far; their other uses are reported
-as `unclassified`.
+strength in bits. Go's `crypto` and Tink are classified completely. The other
+libraries are classified only for a few symbols so far; their other uses are
+reported as `unclassified`.
 
 Matching is exact: a call is reported only if its name, resolved through the
 file's imports, is listed in a catalog. In C and C++, local includes
@@ -102,6 +102,38 @@ Other options:
 Symlinked directories are not followed. If a file or directory cannot be
 read, cryptogrep logs a warning, scans everything else, and exits with
 status 1.
+
+### Unknown values
+
+A call often does not fix everything about the cryptography it uses. A fact
+that applies to a finding but cannot be read from the call is *unknown*, for
+one of eight reasons:
+
+| Reason | Example |
+|---|---|
+| `selected-by-argument` | `cipher.NewGCM(block)` uses whatever block cipher `block` is. |
+| `selected-by-receiver` | A method such as `gcm.Seal` uses the algorithm that `gcm` was created with. |
+| `set-elsewhere` | `ecdsa.Sign` uses a key whose curve was chosen when the key was made, and a Tink keyset holds keys whose algorithms were chosen when the keyset was made. |
+| `runtime-value` | `aes.NewCipher(key)` is AES-128, AES-192 or AES-256 depending on the length of `key`. |
+| `selected-by-type-argument` | A generic function or template uses the algorithm given as a type argument. |
+| `library-default` | The library chooses a default, such as a mode or padding, when the caller does not name one. |
+| `negotiated` | The TLS version of a `crypto/tls` connection is agreed in the handshake. |
+| `not-captured-yet` | cryptogrep does not read argument values yet, so a fact selected by an argument is reported as `not-captured-yet`, with the argument's position. |
+
+Reports show an unknown value as an empty cell, just like a fact that does
+not apply: `cipher.NewGCM` reads `aead` with empty Operation and Bits cells,
+and `aes.NewCipher(key)` reads `AES` with an empty Bits cell. `scan` keeps
+the two apart: it leaves out facts that do not apply and gives an unknown
+fact with its reason (see [JSON output](#json-output)), and the Undecided
+tables of `report policy` show the unknown facts with their reasons.
+
+Policies flag findings only on evidence: a primitive is assumed to be used
+securely unless cryptogrep knows otherwise. A key length, curve, group,
+mode, padding or hash that is unknown never makes a rule hold, so
+`aes.NewCipher(key)` passes a rule against keys below 112 bits of security
+and `ecdsa.Sign` passes `policies/ecc-128.json`. An unknown algorithm leaves
+the rules that ask about it undecided, so `cipher.NewGCM`'s status under
+`policies/legacy.json` is unknown (see [Policies](#policies)).
 
 ### Policies
 
@@ -225,8 +257,9 @@ Reports highlight flagged findings in red with 💥: the rows of `report
 libraries`, the titles of `report hotspots`, and the titles and rows of
 `report algorithm` and `report operation`. `report policy` shows one table
 per violated rule, titled by the policy and rule, and one table per policy
-of the findings it cannot decide, with the facts it could not decide (`family: set-elsewhere`). `scan` adds
-each finding's results to the JSON (see [JSON output](#json-output)).
+of the findings it cannot decide, with the facts it could not decide
+(`family: set-elsewhere`). `scan` adds each finding's results to the JSON
+(see [JSON output](#json-output)).
 
 - `--only violations` or `--only unknown` (repeatable) keeps only the
   findings with that status under some policy. `report policy` then shows
@@ -266,30 +299,30 @@ catalog symbol in `module` of `library`. `classification` holds the facts
 from the classification file and those derived from cryptogrep's algorithm
 registry (`family`, `security_bits`, `basis`, `quantum_safe`). Facts that do
 not apply are left out. A fact that applies but is not known is
-`{"unknown": "<reason>"}`, where the reason is `selected-by-argument`,
-`selected-by-receiver`, `set-elsewhere`, `runtime-value`,
-`selected-by-type-argument`, `library-default`, `negotiated` or
-`not-captured-yet`. cryptogrep does not read argument values yet, so a fact
-chosen by an argument is reported as `not-captured-yet`, with the argument's
-position. `classification` is `{}` for a call that is not a cryptographic
-asset, and left out for an unclassified one.
+`{"unknown": "<reason>"}`, with one of the reasons under [Unknown
+values](#unknown-values). For `not-captured-yet` and
+`selected-by-type-argument` it also has `"argument"`, the 1-based position of
+the argument or type argument that selects the fact. `classification` is `{}`
+for a call that is not a cryptographic asset, and left out for an
+unclassified one.
 
 With `--policy`, each finding also has `policies`, one result per policy in
-the order given:
+the order given. For the finding above, with `--policy
+policies/ecc-128.json --policy policies/quantum-vulnerable.json`:
 
 ```json
 "policies": [
+    {"policy": "ecc-128", "status": "ok"},
     {
-        "policy": "legacy",
+        "policy": "quantum-vulnerable",
         "status": "unknown",
         "rules": [
             {
-                "id": "LOW-STRENGTH",
-                "unknown": {"security_bits": {"unknown": "not-captured-yet", "argument": 1}}
+                "id": "QUANTUM-VULNERABLE",
+                "unknown": {"quantum_safe": {"unknown": "not-captured-yet", "argument": 1}}
             }
         ]
-    },
-    {"policy": "quantum-vulnerable", "status": "ok"}
+    }
 ]
 ```
 
@@ -463,9 +496,10 @@ registry in `src/cryptogrep/data/algorithms.json`), `operation`, `mode`,
 `primitive`, `algorithm` and `operation` can be a list of two or more
 values. Leave out facts that do not apply; give a fact that applies but is
 not fixed by the symbol as unknown with one of the reasons listed under
-[JSON output](#json-output) except `not-captured-yet`, adding `"argument"`
-(1-based) for `selected-by-argument` and `selected-by-type-argument`. `{}`
-means the symbol is not a cryptographic asset. The JSON Schemas in
+[Unknown values](#unknown-values) except `not-captured-yet`, adding
+`"argument"` (1-based) for `selected-by-argument` and
+`selected-by-type-argument`. `{}` means the symbol is not a cryptographic
+asset. The JSON Schemas in
 `src/cryptogrep/data/` describe both files, and cryptogrep rejects files
 that do not follow them or that name unknown algorithms, curves, groups,
 modules or symbols.

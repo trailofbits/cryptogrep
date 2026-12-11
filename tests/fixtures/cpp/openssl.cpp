@@ -1,0 +1,22 @@
+#include <memory>
+#include <openssl/evp.h>
+#include <openssl/rand.h>
+
+namespace app {
+using Ctx = std::unique_ptr<EVP_CIPHER_CTX, decltype(&EVP_CIPHER_CTX_free)>;  // expect: | |, | |
+
+class Sealer {
+  Ctx ctx_{EVP_CIPHER_CTX_new(), EVP_CIPHER_CTX_free};  // expect: | |, | |
+
+ public:
+  void seal(const unsigned char *k, const unsigned char *iv);
+};
+
+void Sealer::seal(const unsigned char *k, const unsigned char *iv) {
+  EVP_EncryptInit_ex(ctx_.get(), EVP_aes_128_gcm(), nullptr, k, iv);  // expect: | encrypt |, AES-128-GCM | | 128
+  auto md = EVP_get_digestbyname("SHA256");  // expect: hash | |
+  auto fill = [](unsigned char *b, int n) { return RAND_bytes(b, n); };  // expect: rng | generate-random |
+  (void)md;
+  (void)fill;
+}
+}  // namespace app

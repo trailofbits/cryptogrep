@@ -158,6 +158,486 @@
                 }
             }
         },
+        "openssl/asn1.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "generic ASN.1 encoding, printing and parsing helpers; not a cryptographic asset"
+            },
+            "prefixes": {
+                "ASN1_BIT_STRING_": {
+                    "note": "ASN.1 BIT STRING values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_BMPSTRING_": {
+                    "note": "ASN.1 BMPString values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_ENUMERATED_": {
+                    "note": "ASN.1 ENUMERATED values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_GENERALIZEDTIME_": {
+                    "note": "ASN.1 GeneralizedTime values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_GENERALSTRING_": {
+                    "note": "ASN.1 GeneralString values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_IA5STRING_": {
+                    "note": "ASN.1 IA5String values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_INTEGER_": {
+                    "note": "ASN.1 INTEGER values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_ITEM_": {
+                    "note": "ASN.1 item table types, lookup and reference macros"
+                },
+                "ASN1_NULL_": {
+                    "note": "ASN.1 NULL values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_OBJECT_": {
+                    "note": "ASN.1 OBJECT IDENTIFIER values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_OCTET_STRING_": {
+                    "note": "ASN.1 OCTET STRING values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_PCTX_": {
+                    "note": "ASN.1 print context and its flags"
+                },
+                "ASN1_PRINTABLESTRING_": {
+                    "note": "ASN.1 PrintableString values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_PRINTABLE_": {
+                    "note": "ASN.1 PRINTABLE string choice values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_SCTX_": {
+                    "note": "ASN.1 scan context"
+                },
+                "ASN1_STRING_": {
+                    "note": "ASN.1 string values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_T61STRING_": {
+                    "note": "ASN.1 T61String values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_TIME_": {
+                    "note": "ASN.1 Time values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_TYPE_": {
+                    "note": "ASN.1 ANY value values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_UNIVERSALSTRING_": {
+                    "note": "ASN.1 UniversalString values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_UTCTIME_": {
+                    "note": "ASN.1 UTCTime values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_UTF8STRING_": {
+                    "note": "ASN.1 UTF8String values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_VISIBLESTRING_": {
+                    "note": "ASN.1 VisibleString values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "ASN1_d2i_": {
+                    "note": "generic DER decoding of any ASN.1 type from a BIO or FILE; the decoder argument selects the type"
+                },
+                "ASN1_i2d_": {
+                    "note": "generic DER encoding of any ASN.1 type to a BIO or FILE; the encoder argument selects the type"
+                },
+                "CHECKED_": {
+                    "note": "type-checking cast macros for the generic ASN.1 functions"
+                },
+                "DECLARE_": {
+                    "note": "macros that declare the library's functions and types"
+                },
+                "DIRECTORYSTRING_": {
+                    "note": "X.509 DirectoryString (an ASN.1 string choice) values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "DISPLAYTEXT_": {
+                    "note": "X.509 DisplayText (an ASN.1 string choice) values: creation, accessors, comparison, printing and item table; not a cryptographic asset"
+                },
+                "TYPEDEF_": {
+                    "note": "macros that declare d2i/i2d function pointer types"
+                },
+                "d2i_ASN1_": {
+                    "note": "DER decoding of a generic ASN.1 value (string, integer, time, ...); not a cryptographic asset"
+                },
+                "i2d_ASN1_": {
+                    "note": "DER encoding of a generic ASN.1 value (string, integer, time, ...); not a cryptographic asset"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "ASN1_ANY_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ASN1_ENCODING": {
+                    "note": "type: cached DER encoding of an ASN.1 structure"
+                },
+                "ASN1_SEQUENCE_ANY": {
+                    "note": "type: stack of ASN.1 ANY values"
+                },
+                "ASN1_SEQUENCE_ANY_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ASN1_SET_ANY_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ASN1_STRING_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "ASN1_TEMPLATE": {
+                    "note": "type: ASN.1 template (field description)"
+                },
+                "ASN1_TLC": {
+                    "note": "type: ASN.1 decoder tag cache"
+                },
+                "ASN1_VALUE": {
+                    "note": "type: opaque ASN.1 value"
+                },
+                "ASN1_dup_of": {
+                    "note": "type-checked ASN1_dup: copies any ASN.1 value by encoding and decoding it"
+                },
+                "ASN1_dup_of_const": {
+                    "note": "type-checked ASN1_dup: copies any ASN.1 value by encoding and decoding it"
+                },
+                "ASN1_item_sign_ex": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "operation": "sign",
+                    "note": "the signature algorithm follows the key (argument 7); md is NULL for algorithms without a separate digest"
+                },
+                "ASN1_item_verify_ex": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "hash": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "the signature algorithm and digest come from the AlgorithmIdentifier argument (2), usually read from the signed data"
+                },
+                "BIT_STRING_BITNAME": {
+                    "note": "type: name table entry for BIT STRING bits"
+                },
+                "D2I_OF": {
+                    "note": "macro: DER decoder function pointer type"
+                },
+                "I2D_OF": {
+                    "note": "macro: DER encoder function pointer type"
+                },
+                "I2D_OF_const": {
+                    "note": "macro: DER encoder function pointer type"
+                },
+                "M_ASN1_free_of": {
+                    "note": "frees any ASN.1 value by its item table"
+                },
+                "M_ASN1_new_of": {
+                    "note": "allocates any ASN.1 value by its item table"
+                },
+                "OSSL_i2d_of_void_ctx": {
+                    "note": "type: generic DER encoder callback with a context"
+                },
+                "SMIME_read_ASN1": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "parse",
+                    "note": "S/MIME, for CMS and PKCS #7"
+                },
+                "SMIME_read_ASN1_ex": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "parse",
+                    "note": "S/MIME, for CMS and PKCS #7"
+                },
+                "SMIME_write_ASN1": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "serialize",
+                    "note": "S/MIME, for CMS and PKCS #7"
+                },
+                "SMIME_write_ASN1_ex": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "serialize",
+                    "note": "S/MIME, for CMS and PKCS #7"
+                },
+                "d2i_DIRECTORYSTRING": {
+                    "note": "DER decoding of an X.509 string choice; not a cryptographic asset"
+                },
+                "d2i_DISPLAYTEXT": {
+                    "note": "DER decoding of an X.509 string choice; not a cryptographic asset"
+                },
+                "d2i_of_void": {
+                    "note": "type: generic DER decoder function pointer"
+                },
+                "i2d_DIRECTORYSTRING": {
+                    "note": "DER encoding of an X.509 string choice; not a cryptographic asset"
+                },
+                "i2d_DISPLAYTEXT": {
+                    "note": "DER encoding of an X.509 string choice; not a cryptographic asset"
+                },
+                "i2d_of_void": {
+                    "note": "type: generic DER encoder function pointer"
+                }
+            }
+        },
+        "openssl/asn1t.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "ADB_ENTRY": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_ADB": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_AUX": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_CHOICE": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_EMBED": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_EXP": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_EX_": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_IMP": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_ITEM_": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_NDEF_": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_OPT": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_SEQUENCE": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_SET_OF": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_SIMPLE": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_TEMPLATE_": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                },
+                "ASN1_aux_": {
+                    "note": "types: ASN.1 structure callbacks"
+                },
+                "ASN1_ex_": {
+                    "note": "types: callbacks of custom ASN.1 types (new, free, d2i, i2d, print)"
+                },
+                "ASN1_item_ex_": {
+                    "note": "low-level ASN.1 item allocation, freeing and DER encoding/decoding"
+                },
+                "ASN1_primitive_": {
+                    "note": "types: callbacks of custom ASN.1 primitive types"
+                },
+                "IMPLEMENT_": {
+                    "note": "macros that implement the library's functions"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "static_ASN1_": {
+                    "note": "macros and types that define ASN.1 templates (structure descriptions for the encoder); not a cryptographic asset"
+                }
+            },
+            "symbols": {
+                "ASN1_BOOLEAN_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ASN1_EXTERN_FUNCS": {
+                    "note": "type: function table of a custom ASN.1 type"
+                },
+                "ASN1_FBOOLEAN_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ASN1_PRIMITIVE_FUNCS": {
+                    "note": "type: function table of a custom ASN.1 type"
+                },
+                "ASN1_PRINT_ARG": {
+                    "note": "type: argument of the ASN.1 print callback"
+                },
+                "ASN1_STREAM_ARG": {
+                    "note": "type: argument of the ASN.1 streaming callback"
+                },
+                "ASN1_TBOOLEAN_it": {
+                    "note": "ASN.1 item table"
+                },
+                "BIGNUM_it": {
+                    "note": "ASN.1 item table for BIGNUM INTEGER fields"
+                },
+                "CBIGNUM_it": {
+                    "note": "ASN.1 item table for BIGNUM INTEGER fields that are cleared when freed"
+                },
+                "INT32_it": {
+                    "note": "ASN.1 item table"
+                },
+                "INT64_it": {
+                    "note": "ASN.1 item table"
+                },
+                "LONG_it": {
+                    "note": "ASN.1 item table"
+                },
+                "UINT32_it": {
+                    "note": "ASN.1 item table"
+                },
+                "UINT64_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ZINT32_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ZINT64_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ZLONG_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ZUINT32_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ZUINT64_it": {
+                    "note": "ASN.1 item table"
+                }
+            }
+        },
+        "openssl/async.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "ASYNC_": {
+                    "note": "asynchronous jobs"
+                }
+            }
+        },
+        "openssl/bio.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "BIO_": {
+                    "note": "the BIO I/O abstraction"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "BIO_do_handshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "drives the BIO's state machine; on an SSL BIO it performs the TLS handshake (same ctrl as BIO_do_connect)"
+                },
+                "BIO_get_ktls_recv": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "whether kernel TLS is used for receiving"
+                },
+                "BIO_get_ktls_send": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "whether kernel TLS is used for sending"
+                },
+                "BIO_get_num_renegotiates": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "number of renegotiations on an SSL BIO"
+                },
+                "BIO_get_ssl": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "returns the SSL object of an SSL BIO"
+                },
+                "BIO_set_ssl": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "attaches an SSL object to an SSL BIO"
+                },
+                "BIO_set_ssl_mode": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "selects client or server mode of an SSL BIO"
+                },
+                "BIO_set_ssl_renegotiate_bytes": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "renegotiates after this many bytes on an SSL BIO"
+                },
+                "BIO_set_ssl_renegotiate_timeout": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "renegotiates after this many seconds on an SSL BIO"
+                },
+                "asn1_ps_func": {
+                    "note": "callback type for the ASN.1 BIO's prefix and suffix"
+                },
+                "bio_info_cb": {
+                    "note": "BIO information callback type"
+                },
+                "ossl_bio__attr__": {
+                    "note": "compiler attribute macro"
+                }
+            }
+        },
         "openssl/blowfish.h": {
             "version": "3.6.5",
             "symbols": {
@@ -550,6 +1030,27 @@
                     "group": "modp8192",
                     "note": "alias of BN_get_rfc3526_prime_8192"
                 }
+            }
+        },
+        "openssl/buffer.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "BUF_": {
+                    "note": "growable memory buffers and string helpers"
+                }
+            },
+            "symbols": {
+                "BUF_MEM_grow_clean": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the old memory when growing"
+                }
+            }
+        },
+        "openssl/byteorder.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "byte-order conversion"
             }
         },
         "openssl/camellia.h": {
@@ -1812,6 +2313,75 @@
                 }
             }
         },
+        "openssl/comp.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "COMP_": {
+                    "note": "compression"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "SSL_COMP": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS record compression method"
+                }
+            }
+        },
+        "openssl/conf.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "CONF_": {
+                    "note": "configuration files"
+                },
+                "NCONF_": {
+                    "note": "configuration files"
+                },
+                "lh_": {
+                    "note": "type-safe hash-table helpers generated by macros"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "OPENSSL_config": {
+                    "note": "loads the default configuration file"
+                },
+                "OPENSSL_load_builtin_modules": {
+                    "note": "registers the built-in configuration modules"
+                },
+                "OPENSSL_no_config": {
+                    "note": "disables loading the configuration file"
+                },
+                "conf_finish_func": {
+                    "note": "configuration module clean-up callback type"
+                },
+                "conf_init_func": {
+                    "note": "configuration module initialisation callback type"
+                }
+            }
+        },
+        "openssl/conf_api.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "_CONF_": {
+                    "note": "configuration files"
+                }
+            }
+        },
         "openssl/core.h": {
             "version": "3.6.5",
             "symbols": {
@@ -2338,6 +2908,126 @@
                     "asset_type": "certificate",
                     "operation": "serialize",
                     "note": "CMP and CRMF certificate management (RFC 9810, RFC 4211); a CRMF SinglePubInfo"
+                }
+            }
+        },
+        "openssl/crypto.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "CRYPTO_": {
+                    "note": "memory, threads, ex_data and initialisation"
+                },
+                "CRYPTO_secure_": {
+                    "note": "the secure heap, for keeping secrets out of swap"
+                },
+                "OPENSSL_": {
+                    "note": "memory, strings, time, initialisation and version information"
+                },
+                "OPENSSL_secure_": {
+                    "note": "the secure heap, for keeping secrets out of swap"
+                },
+                "OSSL_": {
+                    "note": "library contexts and sleeping"
+                },
+                "OpenSSL": {
+                    "note": "version information and aborting"
+                },
+                "SSLeay": {
+                    "note": "version information"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "CRYPTO_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "CRYPTO_clear_realloc": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the old memory when reallocating"
+                },
+                "CRYPTO_clear_realloc_array": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the old memory when reallocating"
+                },
+                "CRYPTO_memcmp": {
+                    "asset_type": "utility",
+                    "operation": "compare",
+                    "note": "constant-time comparison"
+                },
+                "CRYPTO_secure_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "CRYPTO_secure_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears secure-heap memory before freeing it"
+                },
+                "OPENSSL_cleanse": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears memory"
+                },
+                "OPENSSL_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "OPENSSL_clear_realloc": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the old memory when reallocating"
+                },
+                "OPENSSL_clear_realloc_array": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the old memory when reallocating"
+                },
+                "OPENSSL_secure_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "OPENSSL_secure_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears secure-heap memory before freeing it"
+                },
+                "SSLeay": {
+                    "note": "alias of OpenSSL_version_num; version information and aborting"
+                },
+                "SSLeay_version": {
+                    "note": "alias of OpenSSL_version; version information and aborting"
+                }
+            }
+        },
+        "openssl/cryptoerr_legacy.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "error strings"
+            },
+            "symbols": {
+                "ERR_load_DH_strings": {
+                    "note": "loads the error strings of the DH library; not a cryptographic asset"
+                },
+                "ERR_load_DSA_strings": {
+                    "note": "loads the error strings of the DSA library; not a cryptographic asset"
+                },
+                "ERR_load_EC_strings": {
+                    "note": "loads the error strings of the EC library; not a cryptographic asset"
+                },
+                "ERR_load_RSA_strings": {
+                    "note": "loads the error strings of the RSA library; not a cryptographic asset"
                 }
             }
         },
@@ -3582,6 +4272,37 @@
                 }
             }
         },
+        "openssl/e_os2.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "ossl_intmax_t": {
+                    "note": "integer type"
+                },
+                "ossl_uintmax_t": {
+                    "note": "integer type"
+                }
+            }
+        },
+        "openssl/ebcdic.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "EBCDIC conversion"
+            },
+            "symbols": {
+                "_openssl_ascii2ebcdic": {
+                    "note": "EBCDIC conversion"
+                },
+                "_openssl_ebcdic2ascii": {
+                    "note": "EBCDIC conversion"
+                },
+                "ascii2ebcdic": {
+                    "note": "alias of _openssl_ascii2ebcdic; EBCDIC conversion"
+                },
+                "ebcdic2ascii": {
+                    "note": "alias of _openssl_ebcdic2ascii; EBCDIC conversion"
+                }
+            }
+        },
         "openssl/ec.h": {
             "version": "3.6.5",
             "default": {
@@ -4674,6 +5395,151 @@
                 },
                 "dynamic_v_check_fn": {
                     "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                }
+            }
+        },
+        "openssl/err.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "ERR_": {
+                    "note": "the error queue"
+                },
+                "OSSL_ERR_": {
+                    "note": "the error queue"
+                },
+                "lh_": {
+                    "note": "type-safe hash-table helpers generated by macros"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "ASN1err": {
+                    "note": "raises an error in the error queue"
+                },
+                "ASYNCerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "BIOerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "BNerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "BUFerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CMPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CMSerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "COMPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CONFerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CRMFerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CRYPTOerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "CTerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "DHerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "DSAerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "DSOerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "ECDHerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "ECDSAerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "ECerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "ENGINEerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "ESSerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "EVPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "FIPSerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "HMACerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "HTTPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "KDFerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "OBJerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "OCSPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "OSSL_STOREerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "PEMerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "PKCS12err": {
+                    "note": "raises an error in the error queue"
+                },
+                "PKCS7err": {
+                    "note": "raises an error in the error queue"
+                },
+                "PROPerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "PROVerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "RANDerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "RSAerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "SM2err": {
+                    "note": "raises an error in the error queue"
+                },
+                "SSLerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "SYSerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "TSerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "UIerr": {
+                    "note": "raises an error in the error queue"
+                },
+                "X509V3err": {
+                    "note": "raises an error in the error queue"
+                },
+                "X509err": {
+                    "note": "raises an error in the error queue"
                 }
             }
         },
@@ -9424,6 +10290,19 @@
                 }
             }
         },
+        "openssl/http.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "OSSL_HTTP_": {
+                    "note": "an HTTP client"
+                }
+            },
+            "symbols": {
+                "OSSL_parse_url": {
+                    "note": "parses a URL"
+                }
+            }
+        },
         "openssl/idea.h": {
             "version": "3.6.5",
             "symbols": {
@@ -9710,6 +10589,117 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     }
+                }
+            }
+        },
+        "openssl/lhash.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "DECLARE_": {
+                    "note": "macros that declare the library's functions and types"
+                },
+                "DEFINE_": {
+                    "note": "macros that define the library's type-safe helpers and types"
+                },
+                "IMPLEMENT_": {
+                    "note": "macros that implement the library's functions"
+                },
+                "LHASH_": {
+                    "note": "hash-table helper macros and types"
+                },
+                "LHASH_OF": {
+                    "note": "type-safe hash-table helpers generated by macros"
+                },
+                "OPENSSL_LH_": {
+                    "note": "hash tables"
+                },
+                "lh_": {
+                    "note": "type-safe hash-table helpers generated by macros"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "LHASH_NODE": {
+                    "note": "alias of OPENSSL_LH_NODE; hash tables"
+                },
+                "OPENSSL_LHASH": {
+                    "note": "hash-table type"
+                },
+                "OPENSSL_LH_HASHFUNC": {
+                    "note": "hash-table hash callback type (a non-cryptographic hash)"
+                },
+                "OPENSSL_LH_HASHFUNCTHUNK": {
+                    "note": "hash-table hash callback type (a non-cryptographic hash)"
+                },
+                "OPENSSL_LH_strhash": {
+                    "note": "UNSURE: OpenSSL's non-cryptographic string hash for hash tables; could be primitive non-cryptographic-hash, but no registry ID exists for its algorithm"
+                },
+                "_LHASH": {
+                    "note": "alias of OPENSSL_LHASH; hash-table type"
+                },
+                "int_implement_lhash_doall": {
+                    "note": "macro that implements hash-table helpers"
+                },
+                "lh_delete": {
+                    "note": "alias of OPENSSL_LH_delete; hash tables"
+                },
+                "lh_doall": {
+                    "note": "alias of OPENSSL_LH_doall; hash tables"
+                },
+                "lh_doall_arg": {
+                    "note": "alias of OPENSSL_LH_doall_arg; hash tables"
+                },
+                "lh_error": {
+                    "note": "alias of OPENSSL_LH_error; hash tables"
+                },
+                "lh_free": {
+                    "note": "alias of OPENSSL_LH_free; hash tables"
+                },
+                "lh_insert": {
+                    "note": "alias of OPENSSL_LH_insert; hash tables"
+                },
+                "lh_new": {
+                    "note": "alias of OPENSSL_LH_new; hash tables"
+                },
+                "lh_node_stats": {
+                    "note": "alias of OPENSSL_LH_node_stats; hash tables"
+                },
+                "lh_node_stats_bio": {
+                    "note": "alias of OPENSSL_LH_node_stats_bio; hash tables"
+                },
+                "lh_node_usage_stats": {
+                    "note": "alias of OPENSSL_LH_node_usage_stats; hash tables"
+                },
+                "lh_node_usage_stats_bio": {
+                    "note": "alias of OPENSSL_LH_node_usage_stats_bio; hash tables"
+                },
+                "lh_num_items": {
+                    "note": "alias of OPENSSL_LH_num_items; hash tables"
+                },
+                "lh_retrieve": {
+                    "note": "alias of OPENSSL_LH_retrieve; hash tables"
+                },
+                "lh_stats": {
+                    "note": "alias of OPENSSL_LH_stats; hash tables"
+                },
+                "lh_stats_bio": {
+                    "note": "alias of OPENSSL_LH_stats_bio; hash tables"
+                },
+                "lh_strhash": {
+                    "note": "alias of OPENSSL_LH_strhash; UNSURE: OpenSSL's non-cryptographic string hash for hash tables; could be primitive non-cryptographic-hash, but no registry ID exists for its algorithm"
+                }
+            }
+        },
+        "openssl/macros.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "OPENSSL_MSTR": {
+                    "note": "stringification macros"
+                },
+                "OSSL_DEPRECATED": {
+                    "note": "deprecation attribute macros"
                 }
             }
         },
@@ -10336,6 +11326,25 @@
                     },
                     "mode": "ocb",
                     "note": "callback"
+                }
+            }
+        },
+        "openssl/objects.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "DECLARE_": {
+                    "note": "macros that declare the library's functions and types"
+                },
+                "IMPLEMENT_": {
+                    "note": "macros that implement the library's functions"
+                },
+                "OBJ_": {
+                    "note": "the object identifier table"
+                }
+            },
+            "symbols": {
+                "_DECLARE_OBJ_BSEARCH_CMP_FN": {
+                    "note": "macro that declares a binary-search comparison function"
                 }
             }
         },
@@ -10989,6 +11998,14 @@
                     "protocol": "ocsp",
                     "operation": "serialize",
                     "note": "an OCSP SingleResponse"
+                }
+            }
+        },
+        "openssl/opensslv.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "OPENSSL_VERSION_PREREQ": {
+                    "note": "compile-time version check"
                 }
             }
         },
@@ -14590,6 +15607,37 @@
                     "note": "PSS parameters (hash, MGF and salt length)",
                     "material_format": "der",
                     "operation": "serialize"
+                }
+            }
+        },
+        "openssl/safestack.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "DEFINE_": {
+                    "note": "macros that define the library's type-safe helpers and types"
+                },
+                "SKM_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "STACK_OF": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "OPENSSL_BLOCK": {
+                    "note": "generic pointer type for stacks"
+                },
+                "OPENSSL_CSTRING": {
+                    "note": "string type for stacks"
+                },
+                "OPENSSL_STRING": {
+                    "note": "string type for stacks"
                 }
             }
         },
@@ -18741,6 +19789,91 @@
                 "note": "error strings"
             }
         },
+        "openssl/stack.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "OPENSSL_sk_": {
+                    "note": "stacks"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "OPENSSL_STACK": {
+                    "note": "stack type"
+                },
+                "_STACK": {
+                    "note": "alias of OPENSSL_STACK; stack type"
+                },
+                "sk_deep_copy": {
+                    "note": "alias of OPENSSL_sk_deep_copy; stacks"
+                },
+                "sk_delete": {
+                    "note": "alias of OPENSSL_sk_delete; stacks"
+                },
+                "sk_delete_ptr": {
+                    "note": "alias of OPENSSL_sk_delete_ptr; stacks"
+                },
+                "sk_dup": {
+                    "note": "alias of OPENSSL_sk_dup; stacks"
+                },
+                "sk_find": {
+                    "note": "alias of OPENSSL_sk_find; stacks"
+                },
+                "sk_find_ex": {
+                    "note": "alias of OPENSSL_sk_find_ex; stacks"
+                },
+                "sk_free": {
+                    "note": "alias of OPENSSL_sk_free; stacks"
+                },
+                "sk_insert": {
+                    "note": "alias of OPENSSL_sk_insert; stacks"
+                },
+                "sk_is_sorted": {
+                    "note": "alias of OPENSSL_sk_is_sorted; stacks"
+                },
+                "sk_new": {
+                    "note": "alias of OPENSSL_sk_new; stacks"
+                },
+                "sk_new_null": {
+                    "note": "alias of OPENSSL_sk_new_null; stacks"
+                },
+                "sk_num": {
+                    "note": "alias of OPENSSL_sk_num; stacks"
+                },
+                "sk_pop": {
+                    "note": "alias of OPENSSL_sk_pop; stacks"
+                },
+                "sk_pop_free": {
+                    "note": "alias of OPENSSL_sk_pop_free; stacks"
+                },
+                "sk_push": {
+                    "note": "alias of OPENSSL_sk_push; stacks"
+                },
+                "sk_set": {
+                    "note": "alias of OPENSSL_sk_set; stacks"
+                },
+                "sk_set_cmp_func": {
+                    "note": "alias of OPENSSL_sk_set_cmp_func; stacks"
+                },
+                "sk_shift": {
+                    "note": "alias of OPENSSL_sk_shift; stacks"
+                },
+                "sk_sort": {
+                    "note": "alias of OPENSSL_sk_sort; stacks"
+                },
+                "sk_unshift": {
+                    "note": "alias of OPENSSL_sk_unshift; stacks"
+                },
+                "sk_value": {
+                    "note": "alias of OPENSSL_sk_value; stacks"
+                },
+                "sk_zero": {
+                    "note": "alias of OPENSSL_sk_zero; stacks"
+                }
+            }
+        },
         "openssl/store.h": {
             "version": "3.6.5",
             "default": {
@@ -19539,6 +20672,22 @@
                 }
             }
         },
+        "openssl/txt_db.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "TXT_DB": {
+                    "note": "a text database (used by the CA app)"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
+                }
+            },
+            "symbols": {
+                "OPENSSL_PSTRING": {
+                    "note": "string-array type of the text database"
+                }
+            }
+        },
         "openssl/types.h": {
             "version": "3.6.5",
             "prefixes": {
@@ -20026,6 +21175,20 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "password",
                     "note": "UNSURE: callback that supplies the passphrase of an encrypted PEM key; could also be {}"
+                }
+            }
+        },
+        "openssl/ui.h": {
+            "version": "3.6.5",
+            "prefixes": {
+                "UI_": {
+                    "note": "user interaction, such as password prompts"
+                },
+                "ossl_check_": {
+                    "note": "type-safe stack helpers generated by macros"
+                },
+                "sk_": {
+                    "note": "type-safe stack helpers generated by macros"
                 }
             }
         },

@@ -13,7 +13,12 @@ from cryptogrep.scanner import BUILTIN_CATALOGS
 from cryptogrep.validate import validate
 
 # The libraries whose classification covers every symbol of their catalog.
-COMPLETE = {("go", "crypto"), ("go", "tink"), ("go", "x-crypto")}
+COMPLETE = {
+    ("cpp", "openssl"),
+    ("go", "crypto"),
+    ("go", "tink"),
+    ("go", "x-crypto"),
+}
 
 
 def catalog_files() -> list[tuple[str, Path]]:

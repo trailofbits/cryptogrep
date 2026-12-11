@@ -1,6 +1,7 @@
 """
-End to end: scans tests/fixtures/go/policies.go with the three policy files
-in policies/ and pins each finding's status under each policy. Findings are
+End to end: scans tests/fixtures/go/policies.go and its C counterpart
+tests/fixtures/cpp/policies.c with the three policy files in policies/ and
+pins each finding's status under each policy. Findings are
 flagged only on evidence: an unknown parameter (a key length, curve or hash
 chosen at run time or elsewhere) never makes a rule hold or stay undecided,
 while an unknown algorithm does leave a rule undecided.
@@ -17,6 +18,7 @@ from cryptogrep.cli import main
 
 ROOT = Path(__file__).parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "go" / "policies.go"
+C_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "policies.c"
 POLICIES = [
     ROOT / "policies" / f"{name}.json"
     for name in ("legacy", "ecc-128", "quantum-vulnerable")
@@ -79,10 +81,28 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
 
 
-def scan(*arguments: str) -> tuple[int, list[dict[str, Any]], str]:
+# The same for the C fixture.
+C_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    (8, "RSA"): (OK, OK, QV),
+    (8, "BIGNUM"): (OK, OK, OK),
+    (9, "MD5"): ("BROKEN-HASH", OK, OK),
+    (10, "EVP_des_ede3_cbc"): ("TDEA", OK, OK),
+    # The modulus length is an argument, not captured: no LOW-STRENGTH.
+    (11, "RSA_generate_key_ex"): (OK, OK, QV),
+    (12, "EVP_aes_128_ecb"): (OK, OK, OK),
+    (13, "SSLv3_method"): ("OLD-TLS", OK, OK),
+    # The curve is an argument, not captured: no ECC-128.
+    (14, "EC_GROUP_new_by_curve_name"): (OK, OK, OK),
+    (15, "EVP_sha256"): (OK, OK, OK),
+}
+
+
+def scan(
+    *arguments: str, fixture: Path = FIXTURE
+) -> tuple[int, list[dict[str, Any]], str]:
     policies = [option for path in POLICIES for option in ("--policy", str(path))]
     result = CliRunner().invoke(
-        main, ["scan", "--no-cache", *policies, *arguments, str(FIXTURE)]
+        main, ["scan", "--no-cache", *policies, *arguments, str(fixture)]
     )
     return result.exit_code, json.loads(result.stdout), result.stderr
 
@@ -168,3 +188,27 @@ def test_fail_on_counts_each_finding_once() -> None:
     assert stderr.endswith(
         "20 findings violate policies\n2 findings have an unknown policy status\n"
     )
+
+
+def test_status_of_every_c_finding_under_each_policy() -> None:
+    code, findings, _ = scan(fixture=C_FIXTURE)
+    assert code == 0
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == C_STATUSES
+
+
+def test_c_fail_on_counts() -> None:
+    code, _, stderr = scan(
+        "--fail-on", "violations", "--fail-on", "unknown", fixture=C_FIXTURE
+    )
+    assert code == 3
+    assert stderr.endswith("5 findings violate policies\n")
+
+
+def test_c_only_violations() -> None:
+    _, findings, _ = scan("--only", "violations", fixture=C_FIXTURE)
+    assert [key(f) for f in findings] == [
+        k
+        for k, statuses in C_STATUSES.items()
+        if any(s not in (OK, UNKNOWN) for s in statuses)
+    ]

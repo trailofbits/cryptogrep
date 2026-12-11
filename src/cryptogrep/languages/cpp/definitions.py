@@ -15,6 +15,7 @@ from .names import (
     inner,
     qualified_name,
     returns_directly,
+    template_argument,
 )
 
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
@@ -281,19 +282,3 @@ class Definitions:
         target = self.text(value).strip()
         if IDENTIFIER.fullmatch(target):
             self.add(self.text(name), alias_of=target)
-
-
-def template_argument(node: tree_sitter.Node) -> tree_sitter.Node | None:
-    """The type of the first template argument of a (qualified) template type."""
-    while node.type == "qualified_identifier":
-        name = node.child_by_field_name("name")
-        if name is None:
-            return None
-        node = name
-    arguments = node.child_by_field_name("arguments")
-    if node.type != "template_type" or arguments is None:
-        return None
-    for argument in arguments.named_children:
-        if argument.type == "type_descriptor":
-            return argument.child_by_field_name("type")
-    return None

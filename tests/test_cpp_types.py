@@ -354,3 +354,202 @@ def test_inherited_static_member(tmp_path: Path) -> None:
 def test_local_class_shadows_a_using_directive(tmp_path: Path) -> None:
     text = "using namespace CryptoPP;\nstruct SHA256 {};\nvoid f() { SHA256 h; }\n"
     assert cpp_targets(tmp_path, text) == []
+
+
+TYPED = catalog_of(
+    [
+        "Botan::Buffered_Computation",
+        "Botan::Buffered_Computation::update",
+        "Botan::HashFunction",
+        "Botan::HashFunction::create",
+        "Botan::HashFunction::final",
+        "Botan::HashFunction::reset",
+        "Botan::AES_128",
+        "Botan::AES_128::clear",
+        "Botan::Config",
+        "Botan::Config::cipher",
+        "CryptoPP::StringSource",
+        "CryptoPP::HexEncoder",
+        "CryptoPP::HashFilter",
+    ],
+    types={
+        "Botan::Buffered_Computation": [],
+        "Botan::HashFunction": [ref("Botan::Buffered_Computation")],
+        "Botan::AES_128": [],
+        "Botan::Config": [],
+        "CryptoPP::StringSource": [],
+        "CryptoPP::HexEncoder": [],
+        "CryptoPP::HashFilter": [],
+    },
+    returns={"Botan::HashFunction::create": [ref("Botan::HashFunction")]},
+    fields={"Botan::Config::cipher": ref("Botan::AES_128")},
+)
+
+
+def typed(tmp_path: Path, text: str) -> list[tuple[str, str]]:
+    return sites(tmp_path, text, TYPED, "cpp")
+
+
+def test_auto_from_catalog_returns_and_inherited_methods(tmp_path: Path) -> None:
+    text = (
+        'void f() { auto h = Botan::HashFunction::create("SHA-256"); '
+        "h->update(b, n); h->final(); }\n"
+    )
+    assert typed(tmp_path, text) == [
+        ("Botan::HashFunction::create", "Botan::HashFunction::create"),
+        ("h->update", "Botan::Buffered_Computation::update"),
+        ("h->final", "Botan::HashFunction::final"),
+    ]
+
+
+def test_declarations_references_and_pointers(tmp_path: Path) -> None:
+    text = (
+        "void f(Botan::HashFunction& a, const Botan::HashFunction* b) "
+        "{ a.update(x, 1); b->update(x, 1); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::HashFunction",
+        "Botan::Buffered_Computation::update",
+        "Botan::Buffered_Computation::update",
+    ]
+
+
+def test_smart_pointers(tmp_path: Path) -> None:
+    text = (
+        "void f() { std::unique_ptr<Botan::HashFunction> p = "
+        'Botan::HashFunction::create("x"); p->update(x, 1); p.get()->final(); '
+        "(*p).final(); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::HashFunction::create",
+        "Botan::Buffered_Computation::update",
+        "Botan::HashFunction::final",
+        "Botan::HashFunction::final",
+    ]
+
+
+def test_smart_pointer_dot_calls_are_not_pointee_calls(tmp_path: Path) -> None:
+    text = "void f() { std::unique_ptr<Botan::HashFunction> p; p.reset(); }\n"
+    assert [t for _, t in typed(tmp_path, text)] == ["Botan::HashFunction"]
+
+
+def test_make_unique(tmp_path: Path) -> None:
+    text = "void f() { auto p = std::make_unique<Botan::AES_128>(); p->clear(); }\n"
+    assert typed(tmp_path, text) == [
+        ("Botan::AES_128", "Botan::AES_128"),
+        ("p->clear", "Botan::AES_128::clear"),
+    ]
+
+
+def test_constructions_and_fields(tmp_path: Path) -> None:
+    text = (
+        "void f(Botan::Config c) { Botan::AES_128 a(c.cipher); a.clear(); "
+        "Botan::AES_128{}.clear(); (new Botan::AES_128())->clear(); "
+        "c.cipher.clear(); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::Config",
+        "Botan::AES_128",
+        "Botan::Config::cipher",
+        "Botan::AES_128::clear",
+        "Botan::AES_128",
+        "Botan::AES_128::clear",
+        "Botan::AES_128",
+        "Botan::AES_128::clear",
+        "Botan::Config::cipher",
+        "Botan::AES_128::clear",
+    ]
+
+
+def test_class_members_and_this(tmp_path: Path) -> None:
+    text = (
+        "class S { std::unique_ptr<Botan::HashFunction> h_; "
+        "void run() { h_->final(); this->h_->final(); } };\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::HashFunction::final",
+        "Botan::HashFunction::final",
+    ]
+
+
+def test_members_are_visible_in_methods_defined_before_them(tmp_path: Path) -> None:
+    text = (
+        "class S { void run() { h_->final(); } "
+        "std::unique_ptr<Botan::HashFunction> h_; };\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction::final",
+        "Botan::HashFunction",
+    ]
+
+
+def test_out_of_class_methods(tmp_path: Path) -> None:
+    text = (
+        "class S { Botan::HashFunction *h_; void run(); };\n"
+        "void S::run() { h_->update(x, 1); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::Buffered_Computation::update",
+    ]
+
+
+def test_local_methods_and_their_results(tmp_path: Path) -> None:
+    text = (
+        "class S { public: Botan::AES_128 make(); };\n"
+        "void f(S s) { s.make().clear(); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::AES_128",
+        "Botan::AES_128::clear",
+    ]
+
+
+def test_local_subclass_inherits_catalog_methods(tmp_path: Path) -> None:
+    text = (
+        "class Mine : public Botan::HashFunction {};\n"
+        "void f(Mine& m) { m.update(x, 1); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::Buffered_Computation::update",
+    ]
+
+
+def test_unknown_receivers_are_not_reported(tmp_path: Path) -> None:
+    text = "void f(Thing *t) { t->update(x, 1); }\n"
+    assert typed(tmp_path, text) == []
+
+
+def test_most_vexing_parse_constructs(tmp_path: Path) -> None:
+    text = (
+        "void f(std::string plain) { std::string out; "
+        "CryptoPP::StringSource ss(plain, true, new CryptoPP::HashFilter(h, "
+        "new CryptoPP::HexEncoder())); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "CryptoPP::StringSource",
+        "CryptoPP::HashFilter",
+        "CryptoPP::HexEncoder",
+    ]
+
+
+def test_local_function_declarations_stay_declarations(tmp_path: Path) -> None:
+    text = "void f() { int g(int, char); g(1, 'c'); }\n"
+    assert typed(tmp_path, text) == []
+
+
+def test_lambdas_see_the_enclosing_scope(tmp_path: Path) -> None:
+    text = (
+        'void f() { auto h = Botan::HashFunction::create("x"); '
+        "auto l = [&](Botan::AES_128 &k) { h->final(); k.clear(); }; }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction::create",
+        "Botan::AES_128",
+        "Botan::HashFunction::final",
+        "Botan::AES_128::clear",
+    ]

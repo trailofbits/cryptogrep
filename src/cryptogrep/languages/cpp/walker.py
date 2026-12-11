@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import bisect
 import re
+from dataclasses import dataclass
 
 import tree_sitter
 
@@ -20,7 +21,16 @@ from ...scopes import (
     find_member,
 )
 from ...treesitter import Grammar, node_text
-from .names import declared_name, function_name, inner, qualified_name
+from .names import (
+    POINTER_FACTORIES,
+    SMART_POINTERS,
+    declared_name,
+    function_name,
+    inner,
+    qualified_name,
+    returns_directly,
+    template_argument,
+)
 
 # Nodes that open a block scope.
 SCOPES = frozenset(
@@ -64,6 +74,23 @@ SKIPPED = frozenset(
 )
 
 
+@dataclass(eq=False)
+class Pointer(LocalType):
+    """
+    A smart pointer: `->` and `*` reach the pointee, `.get()` and
+    `.release()` return it; its other members are unknown.
+    """
+
+    pointee: Type | None = None
+
+
+# Casts whose result has the type of their template argument.
+CASTS = frozenset({"static_cast", "dynamic_cast", "reinterpret_cast", "const_cast"})
+# Parameter "types" that show a declaration is a construction misparsed as
+# a function declaration: `T x(a, true, new U())`.
+NOT_TYPES = frozenset({"new", "true", "false", "nullptr", "this", "NULL"})
+
+
 class Walker:
     """
     Walks one C or C++ file in source order and records a usage site for
@@ -73,6 +100,12 @@ class Walker:
     not (`sk_X509_pop_free(chain, X509_free)` reports both). Function
     declarations at file scope do not shadow catalog names: in C, a
     function with a library function's name is that function.
+
+    The walker tracks the types of values, so that method calls, fields and
+    constructions on values of catalog types are sites: from declarations,
+    `auto`, catalog result types, `new`, smart pointers, `this` and the
+    members of classes declared in the file. A method of a value whose
+    type is unknown is not reported.
     """
 
     def __init__(
@@ -305,17 +338,30 @@ class Walker:
                     for child in rest:
                         self.walk(child, Scope(scope))
 
-    def function(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def function(
+        self, node: tree_sitter.Node, scope: Scope, owner: LocalType | None = None
+    ) -> None:
+        """
+        A function definition; `owner` is the class whose body defines it.
+        The body of a method, also one defined outside its class
+        (`void S::run() {...}`), sees the class's members and `this`.
+        """
         declarator = node.child_by_field_name("declarator")
-        body_scope = Scope(scope)
         result = node.child_by_field_name("type")
         if result is not None:
             self.reference(result, scope)
         self.declarator_types(declarator, scope)
-        self.parameters(declarator, body_scope)
         name = function_name(declarator)
-        if name is not None and name.type == "identifier":
-            self.declare_function(self.text(name), scope)
+        if owner is None and name is not None and name.type == "qualified_identifier":
+            qualifier = name.child_by_field_name("scope")
+            binding = qualifier and scope.lookup(self.text(qualifier))
+            if isinstance(binding, LocalType):
+                owner = binding
+        body_scope = Scope(scope if owner is None else self.member_scope(owner, scope))
+        self.parameters(declarator, body_scope)
+        if name is not None and name.type == "identifier" and owner is None:
+            results = self.results(result, declarator, scope)
+            self.declare_function(self.text(name), scope, results)
         for child in node.named_children:
             if child.type == "declaration":
                 # K&R parameter declarations.
@@ -336,14 +382,27 @@ class Walker:
             for statement in body.named_children:
                 self.walk(statement, body_scope)
 
-    def declare_function(self, name: str, scope: Scope) -> None:
+    def declare_function(
+        self, name: str, scope: Scope, results: tuple[Type | None, ...] = ()
+    ) -> None:
         """
         A function declared at file scope: it does not shadow a catalog name
         (it is that function); a function the catalog does not declare is a
         local function.
         """
         if scope.parent is None and not self.declared(name):
-            scope.bind(name, LocalFunction(()))
+            scope.bind(name, LocalFunction(results))
+
+    def results(
+        self,
+        type_node: tree_sitter.Node | None,
+        declarator: tree_sitter.Node | None,
+        scope: Scope,
+    ) -> tuple[Type | None, ...]:
+        """The result types of a function declared with these nodes."""
+        if not returns_directly(declarator):
+            return ()
+        return (self.type_of(type_node, scope),)
 
     def parameters(self, declarator: tree_sitter.Node | None, scope: Scope) -> None:
         """Binds the parameters of the function `declarator` declares."""
@@ -371,14 +430,24 @@ class Walker:
         type_node = node.child_by_field_name("type")
         if type_node is not None:
             self.reference(type_node, scope)
+        declared = self.type_of(type_node, scope)
         for declarator in node.children_by_field_name("declarator"):
+            if (arguments := self.construction(declarator, scope)) is not None:
+                walker, root = self.reparse(arguments.start_byte, arguments.end_byte)
+                for child in root.named_children:
+                    walker.walk(child, scope)
+                name = declared_name(declarator)
+                if name is not None:
+                    scope.bind(self.text(name), Value(declared))
+                continue
             self.declarator_types(declarator, scope)
             if (name := function_name(declarator)) is not None:
                 # A function declaration, at file scope or in a block.
+                results = self.results(type_node, declarator, scope)
                 if scope.parent is None:
-                    self.declare_function(self.text(name), scope)
+                    self.declare_function(self.text(name), scope, results)
                 else:
-                    scope.bind(self.text(name), LocalFunction(()))
+                    scope.bind(self.text(name), LocalFunction(results))
                 continue
             # A declaration in a condition, `if (auto x = f())`, has a value.
             value = node.child_by_field_name("value")
@@ -386,11 +455,46 @@ class Walker:
             if declarator.type == "init_declarator":
                 value = declarator.child_by_field_name("value")
                 target = declarator.child_by_field_name("declarator")
-            if value is not None:
-                self.evaluate(value, scope)
+            value_type = self.evaluate(value, scope) if value is not None else None
             name = declared_name(target)
             if name is not None:
-                scope.bind(self.text(name), Value(self.type_of(type_node, scope)))
+                auto = (
+                    type_node is not None
+                    and type_node.type == "placeholder_type_specifier"
+                )
+                scope.bind(self.text(name), Value(value_type if auto else declared))
+
+    def construction(
+        self, declarator: tree_sitter.Node, scope: Scope
+    ) -> tree_sitter.Node | None:
+        """
+        The arguments of a construction that tree-sitter parsed as a
+        function declaration (the most vexing parse), e.g.
+        `StringSource ss(plain, true, new HashFilter(h))`: a parameter list
+        holding `new`, a literal, `this` or a name bound to a value.
+        """
+        current = inner(declarator)
+        if current is None or current.type != "function_declarator":
+            return None
+        name = current.child_by_field_name("declarator")
+        parameters = current.child_by_field_name("parameters")
+        if name is None or name.type != "identifier" or parameters is None:
+            return None
+        for parameter in parameters.named_children:
+            if parameter.type in ("comment", "variadic_parameter"):
+                continue
+            if parameter.type != "parameter_declaration":
+                return parameters
+            type_node = parameter.child_by_field_name("type")
+            if type_node is None:
+                continue
+            if self.text(type_node) in NOT_TYPES or type_node.type.endswith("literal"):
+                return parameters
+            if type_node.type == "type_identifier" and isinstance(
+                scope.lookup(self.text(type_node)), Value
+            ):
+                return parameters
+        return None
 
     def type_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
@@ -449,17 +553,11 @@ class Walker:
         kind = node.type
         if kind in SKIPPED:
             return None
-        if kind == "identifier":
-            symbol = self.resolve(node, scope)
-            if symbol is not None:
-                self.record(symbol, node)
-            return None
-        if kind in ("qualified_identifier", "template_function"):
-            symbol = self.resolve(node, scope)
-            if symbol is not None:
-                self.record(symbol, node)
-            self.template_arguments(node, scope)
-            return None
+        if kind in ("identifier", "qualified_identifier", "template_function"):
+            return self.name(node, scope)[1]
+        if kind == "this":
+            binding = scope.lookup("this")
+            return binding.type if isinstance(binding, Value) else None
         if kind in TYPE_NODES:
             self.reference(node, scope)
             return self.type_of(node, scope)
@@ -467,11 +565,32 @@ class Walker:
             for operand in operands(node):
                 self.evaluate(operand, scope)
             return None
+        if kind == "call_expression":
+            return self.call(node, scope)
         if kind == "field_expression":
-            argument = node.child_by_field_name("argument")
-            if argument is not None:
-                self.evaluate(argument, scope)
-            return None
+            target = self.member(node, scope)
+            if isinstance(target, Symbol):
+                if self.catalog.declares(target):
+                    self.record(target, node)
+                return self.catalog.field_type(target)
+            return target.type if isinstance(target, Value) else None
+        if kind in ("parenthesized_expression", "pointer_expression"):
+            argument = node.child_by_field_name("argument") or node.named_children[0]
+            found = self.evaluate(argument, scope)
+            star = kind == "pointer_expression" and node.children[0].type == "*"
+            if star and isinstance(found, Pointer):
+                return found.pointee
+            return found
+        if kind == "new_expression":
+            type_node = node.child_by_field_name("type")
+            for child in node.named_children:
+                self.evaluate(child, scope)
+            return self.type_of(type_node, scope)
+        if kind in ("cast_expression", "compound_literal_expression"):
+            type_node = node.child_by_field_name("type")
+            for child in node.named_children:
+                self.evaluate(child, scope)
+            return self.type_of(type_node, scope)
         if kind == "initializer_pair":
             value = node.child_by_field_name("value")
             if value is not None:
@@ -495,6 +614,141 @@ class Walker:
                 self.walk(child, scope)
             else:
                 self.evaluate(child, scope)
+        return None
+
+    def name(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> tuple[Symbol | LocalFunction | LocalType | None, Type | None]:
+        """
+        A name in an expression: records it if it names a catalog symbol, and
+        returns what it names and the type of its value.
+        """
+        symbol = self.resolve(node, scope)
+        self.template_arguments(node, scope)
+        if symbol is not None:
+            self.record(symbol, node)
+            return symbol, self.catalog.field_type(symbol)
+        if node.type == "identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, Value):
+                return None, binding.type
+            if isinstance(binding, (LocalFunction, LocalType)):
+                return binding, None
+        return None, None
+
+    def call(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """A call; returns the type of its result, if known."""
+        function = node.child_by_field_name("function")
+        arguments = node.child_by_field_name("arguments")
+        result: Type | None = None
+        if function is None:
+            pass
+        elif function.type == "field_expression":
+            result = self.method_call(function, scope)
+        elif function.type in (
+            "identifier",
+            "qualified_identifier",
+            "template_function",
+        ):
+            target, _ = self.name(function, scope)
+            result = self.call_result(function, target, scope)
+        else:
+            callee = self.evaluate(function, scope)
+            if isinstance(callee, LocalType) and function.type in TYPE_NODES:
+                result = callee  # a construction, `Thing(...)`
+        if arguments is not None:
+            self.evaluate(arguments, scope)
+        return result
+
+    def call_result(
+        self,
+        function: tree_sitter.Node,
+        target: Symbol | LocalFunction | LocalType | None,
+        scope: Scope,
+    ) -> Type | None:
+        """The type of `function(...)`, where `function` names `target`."""
+        if isinstance(target, Symbol):
+            if self.catalog.is_type(target):
+                return target  # a construction, `Botan::AES_128(...)`
+            returns = self.catalog.returns(target)
+            return returns[0] if returns else None
+        if isinstance(target, LocalFunction):
+            return target.returns[0] if target.returns else None
+        if isinstance(target, LocalType):
+            return target
+        name = qualified_name(self.data, function)
+        argument = template_argument(function)
+        if argument is not None:
+            if name in POINTER_FACTORIES or f"std::{name}" in POINTER_FACTORIES:
+                return Pointer(name, pointee=self.type_of(argument, scope))
+            if name in CASTS:
+                return self.type_of(argument, scope)
+        return None
+
+    def method_call(self, function: tree_sitter.Node, scope: Scope) -> Type | None:
+        """`x.m(...)` or `x->m(...)`: records a catalog method."""
+        field = function.child_by_field_name("field")
+        argument = function.child_by_field_name("argument")
+        if field is None or argument is None:
+            return None
+        if self.arrow(function) is False:
+            receiver = self.evaluate(argument, scope)
+            if isinstance(receiver, Pointer):
+                # Members of the smart pointer itself.
+                if self.text(field) in ("get", "release"):
+                    return receiver.pointee
+                return None
+            target = self.member_of(receiver, self.text(field))
+        else:
+            target = self.member(function, scope)
+        if isinstance(target, Symbol):
+            self.record(target, function)
+            returns = self.catalog.returns(target)
+            return returns[0] if returns else None
+        if isinstance(target, LocalFunction):
+            return target.returns[0] if target.returns else None
+        return None
+
+    def arrow(self, node: tree_sitter.Node) -> bool:
+        """Whether a field expression uses `->`."""
+        operator = node.child_by_field_name("operator")
+        return operator is not None and operator.type == "->"
+
+    def member(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> Symbol | Value | LocalFunction | None:
+        """The member a field expression `x.f` or `x->f` names."""
+        field = node.child_by_field_name("field")
+        argument = node.child_by_field_name("argument")
+        if field is None or argument is None:
+            return None
+        receiver = self.evaluate(argument, scope)
+        if isinstance(receiver, Pointer):
+            if not self.arrow(node):
+                return None  # a member of the smart pointer itself
+            receiver = receiver.pointee
+        return self.member_of(receiver, self.text(field))
+
+    def member_of(
+        self, owner: Type | None, name: str, seen: frozenset[int] = frozenset()
+    ) -> Symbol | Value | LocalFunction | None:
+        """
+        The member `name` of a value of type `owner`: a catalog member
+        (also inherited), or a field or method of a class declared in the
+        file, or of its bases.
+        """
+        if isinstance(owner, Symbol):
+            return find_member(self.catalog, owner, name, "::")
+        if owner is None or isinstance(owner, Pointer) or id(owner) in seen:
+            return None
+        if name in owner.fields:
+            return Value(owner.fields[name])
+        if name in owner.methods:
+            return owner.methods[name]
+        for base in owner.embedded:
+            found = self.member_of(base, name, seen | {id(owner)})
+            if found is not None:
+                return found
         return None
 
     # Types.
@@ -534,33 +788,80 @@ class Walker:
                 self.reference(child, scope)
 
     def specifier(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """A struct, union, class or enum: its bases and members' types."""
+        """
+        A struct, union, class or enum: its bases and members' types. In
+        C++, a class with a body is a local type: its fields and methods are
+        collected first, since a class is complete inside its methods' bodies,
+        and then its members are walked in order.
+        """
         name = node.child_by_field_name("name")
         body = node.child_by_field_name("body")
-        if self.grammar == "cpp" and name is not None and body is not None:
-            # In C++, a class name is a type name.
-            scope.bind(qualified_name(self.data, name), LocalType(self.text(name)))
+        bases: list[Type] = []
         for child in node.named_children:
             if child.type == "base_class_clause":
                 for base in child.named_children:
                     if base.type != "access_specifier":
                         self.reference(base, scope)
+                        if (base_type := self.type_of(base, scope)) is not None:
+                            bases.append(base_type)
         if body is None:
             return
+        owner: LocalType | None = None
+        if self.grammar == "cpp" and name is not None:
+            # In C++, a class name is a type name.
+            owner = LocalType(self.text(name), embedded=bases)
+            scope.bind(qualified_name(self.data, name), owner)
+            if node.type != "enum_specifier":
+                self.collect_members(owner, body, scope)
+        body_scope = scope
+        if owner is not None and node.type != "enum_specifier":
+            body_scope = self.member_scope(owner, scope)
         for member in body.named_children:
             if member.type == "enumerator":
                 self.evaluate(member, scope)
             elif member.type == "field_declaration":
                 type_node = member.child_by_field_name("type")
                 if type_node is not None:
-                    self.reference(type_node, scope)
+                    self.reference(type_node, body_scope)
                 for declarator in member.children_by_field_name("declarator"):
-                    self.declarator_types(declarator, scope)
+                    self.declarator_types(declarator, body_scope)
                 default = member.child_by_field_name("default_value")
                 if default is not None:
-                    self.evaluate(default, scope)
+                    self.evaluate(default, body_scope)
+            elif member.type == "function_definition":
+                self.function(member, scope, owner)
             elif member.type not in ("access_specifier", "field_identifier"):
-                self.walk(member, scope)
+                self.walk(member, body_scope)
+
+    def collect_members(
+        self, owner: LocalType, body: tree_sitter.Node, scope: Scope
+    ) -> None:
+        """Records the fields and methods a class body declares."""
+        for member in body.named_children:
+            type_node = member.child_by_field_name("type")
+            if member.type == "field_declaration":
+                declarators = member.children_by_field_name("declarator")
+            elif member.type == "function_definition":
+                declarators = member.children_by_field_name("declarator")
+            else:
+                continue
+            for declarator in declarators:
+                name = function_name(declarator)
+                if name is not None:
+                    results = self.results(type_node, declarator, scope)
+                    owner.methods[self.text(name)] = LocalFunction(results)
+                elif (name := declared_name(declarator)) is not None:
+                    owner.fields[self.text(name)] = self.type_of(type_node, scope)
+
+    def member_scope(self, owner: LocalType, parent: Scope) -> Scope:
+        """A scope with the members of the class `owner` and `this`."""
+        scope = Scope(parent)
+        for name, field_type in owner.fields.items():
+            scope.bind(name, Value(field_type))
+        for name, method in owner.methods.items():
+            scope.bind(name, method)
+        scope.bind("this", Value(owner))
+        return scope
 
     def type_of(self, node: tree_sitter.Node | None, scope: Scope) -> Type | None:
         """The type a type expression denotes, without recording sites."""
@@ -573,6 +874,12 @@ class Walker:
                 binding = scope.lookup(self.text(node))
                 if isinstance(binding, LocalType):
                     return binding
+            name = qualified_name(self.data, node)
+            argument = template_argument(node)
+            if argument is not None and (
+                name in SMART_POINTERS or f"std::{name}" in SMART_POINTERS
+            ):
+                return Pointer(name, pointee=self.type_of(argument, scope))
             return self.resolve(node, scope)
         return None
 

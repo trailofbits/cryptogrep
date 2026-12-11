@@ -36,6 +36,8 @@ DECLARATORS = frozenset(
 # Class templates whose values `->` and `*` reach a value of their first
 # template argument, so a function that returns one returns that type.
 SMART_POINTERS = frozenset({"std::unique_ptr", "std::shared_ptr"})
+# Function templates that return a smart pointer to their first argument.
+POINTER_FACTORIES = frozenset({"std::make_unique", "std::make_shared"})
 NAMES = frozenset(
     {
         "identifier",
@@ -144,3 +146,22 @@ def returns_directly(declarator: tree_sitter.Node | None) -> bool:
         return False
     name = inner(current.child_by_field_name("declarator"))
     return name is not None and name.type in NAMES
+
+
+def template_argument(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    """
+    The type of the first template argument of a (qualified) template name:
+    `T` in `std::unique_ptr<T, D>`.
+    """
+    while node.type == "qualified_identifier":
+        name = node.child_by_field_name("name")
+        if name is None:
+            return None
+        node = name
+    arguments = node.child_by_field_name("arguments")
+    if node.type not in ("template_type", "template_function") or arguments is None:
+        return None
+    for argument in arguments.named_children:
+        if argument.type == "type_descriptor":
+            return argument.child_by_field_name("type")
+    return None

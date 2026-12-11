@@ -718,3 +718,21 @@ def test_build_copies_cpp_base_members_onto_subtypes(tmp_path: Path) -> None:
         "Botan::HashFunction::final",
         "Botan::HashFunction::update",
     ]
+
+
+def test_a_built_cpp_catalog_types_method_calls(tmp_path: Path) -> None:
+    write_botan(tmp_path / "botan")
+    result = build_catalog(load_plugin("cpp"), tmp_path / "botan", "Botan", "3")
+    write(tmp_path / "catalogs" / "cpp" / "botan.json", result.catalog)
+    source = write(
+        tmp_path / "app" / "main.cpp",
+        "#include <botan/hash.h>\n"
+        'void f() { auto h = Botan::HashFunction::create("SHA-256"); '
+        "h->update(nullptr, 0); }\n",
+    )
+    scanner = create_scanner(["cpp"], [tmp_path / "catalogs"])
+    found = scanner.scan([source]).findings
+    assert [f.symbol for f in found] == [
+        "Botan::HashFunction::create",
+        "Botan::HashFunction::update",
+    ]

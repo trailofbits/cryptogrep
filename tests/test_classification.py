@@ -361,6 +361,9 @@ def test_to_dict() -> None:
     assert found({}).to_dict(registry) == {}
 
 
+BOTH = frozenset({False, True})
+
+
 @pytest.mark.parametrize(
     ("data", "expected"),
     [
@@ -373,15 +376,56 @@ def test_to_dict() -> None:
         ({"primitive": "key-agreement", "algorithm": "GOST"}, False),
         ({"primitive": ["hash", "mac"], "algorithm": "GOST"}, True),
         ({"primitive": ["block-cipher", "mac"], "algorithm": "GOST"}, True),
-        ({"primitive": ["hash", "signature"], "algorithm": "GOST"}, False),
-        ({"algorithm": "GOST"}, False),
+        # Without a single primitive, the variants disagree.
+        ({"primitive": ["hash", "signature"], "algorithm": "GOST"}, BOTH),
+        ({"algorithm": "GOST"}, BOTH),
         ({"primitive": "aead", "algorithm": "NaCl-box"}, False),
         ({"primitive": "hash", "algorithm": "GOSTR3411-94"}, True),
         ({"primitive": "aead", "algorithm": "AES"}, True),
     ],
 )
-def test_quantum_safe(data: dict[str, Any], expected: bool) -> None:
-    assert found(data).quantum_safe(default_registry()) is expected
+def test_quantum_safe(data: dict[str, Any], expected: bool | frozenset[bool]) -> None:
+    assert found(data).quantum_safe(default_registry()) == expected
+
+
+def test_family_quantum_safety_is_a_set_when_variants_disagree() -> None:
+    registry = default_registry()
+    for data in (
+        {"algorithm": "GOST"},
+        {"algorithm": "GOST", "primitive": ["hash", "signature"]},
+    ):
+        assert found(data).to_dict(registry)["quantum_safe"] == [False, True]
+
+
+def test_family_basis_follows_the_primitive() -> None:
+    registry = default_registry()
+    hash = found({"algorithm": "GOST", "primitive": "hash"})
+    sign = found({"algorithm": "GOST", "primitive": "signature"})
+    assert hash.basis(registry) == "symmetric"
+    assert sign.basis(registry) == "elliptic-curve"
+    # Variants that disagree leave the family's basis.
+    assert found({"algorithm": "GOST"}).basis(registry) == frozenset(
+        {"elliptic-curve", "symmetric"}
+    )
+
+
+@pytest.mark.parametrize("parameter", [{"curve": "P-256"}, {"group": "dh2048_256"}])
+def test_domain_parameters_are_not_quantum_safe(parameter: dict[str, str]) -> None:
+    data = {
+        "asset_type": "related-crypto-material",
+        "related_material": "domain-parameters",
+        **parameter,
+    }
+    assert found(data).to_dict(default_registry())["quantum_safe"] is False
+
+
+def test_key_without_curve_has_no_quantum_safety() -> None:
+    data = {
+        "asset_type": "related-crypto-material",
+        "related_material": "private-key",
+        "curve": unknown("set-elsewhere"),
+    }
+    assert "quantum_safe" not in found(data).to_dict(default_registry())
 
 
 @pytest.mark.parametrize(
@@ -404,8 +448,9 @@ def test_related_material_with_an_unknown_algorithm_takes_facts_from_parameters(
     facts = found(data).to_dict(default_registry())
     assert facts["security_bits"] == bits
     assert facts["basis"] == basis
-    # As for the same key without an algorithm, which has no quantum_safe.
-    assert facts["family"] == facts["quantum_safe"] == {"unknown": "set-elsewhere"}
+    # Every algorithm on a classical curve or group is quantum-vulnerable.
+    assert facts["family"] == {"unknown": "set-elsewhere"}
+    assert facts["quantum_safe"] is False
 
 
 def test_to_dict_round_trips_the_facts() -> None:

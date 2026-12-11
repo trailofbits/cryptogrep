@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import Any, TypeAlias, TypeVar
 
 from . import vocabulary
-from .registry import Registry
+from .registry import Algorithm, Registry
 
 UNCLASSIFIED = "unclassified"
 NOT_AN_ASSET = "library"
@@ -134,34 +134,64 @@ class Classification:
             if isinstance(self.group, str):
                 return "finite-field"
             return None
-        return _over_algorithms(
-            self.algorithm, lambda a: _single(registry.algorithm(a).basis)
-        )
+        return _over_algorithms(self.algorithm, lambda a: self._basis_of(registry, a))
+
+    def _basis_of(self, registry: Registry, id: str) -> str | frozenset[str]:
+        """
+        A family used with one primitive has the basis of its variants with
+        that primitive, when they agree: hashing with the GOST family is
+        symmetric, although its signatures are on elliptic curves.
+        """
+        bases = self._of_variants(registry, id, lambda a: _single(a.basis))
+        if isinstance(self.primitive, str) and len(bases) == 1:
+            return bases.pop()
+        return _single(registry.algorithm(id).basis)
 
     def quantum_safe(self, registry: Registry) -> Derived[bool]:
+        if self.algorithm is None or self._by_parameter():
+            # A classical curve or group without a post-quantum basis.
+            if isinstance(self.curve, str) or isinstance(self.group, str):
+                return False
+            return None
         return _over_algorithms(
             self.algorithm, lambda a: self._quantum_safe_of(registry, a)
         )
 
-    def _quantum_safe_of(self, registry: Registry, id: str) -> bool:
+    def _quantum_safe_of(self, registry: Registry, id: str) -> bool | frozenset[bool]:
         """
         A family used with some of its primitives is as quantum-safe as its
-        variants with those primitives, when they agree: hashing with the
-        GOST family is quantum-safe, although its signatures are not.
+        variants with those primitives: hashing with the GOST family is
+        quantum-safe, although its signatures are not. When they disagree,
+        it is one of their values.
         """
-        algorithm = registry.algorithm(id)
-        if algorithm.is_family and not isinstance(self.primitive, Unknown | None):
-            primitives = (
-                {self.primitive} if isinstance(self.primitive, str) else self.primitive
-            )
-            values = {
-                a.quantum_safe
-                for a in registry.members(id)
-                if not a.is_family and not primitives.isdisjoint(a.primitives)
-            }
-            if len(values) == 1:
-                return values.pop()
-        return algorithm.quantum_safe
+        values = self._of_variants(registry, id, lambda a: a.quantum_safe)
+        if not values:
+            return registry.algorithm(id).quantum_safe
+        return _single(frozenset(values))
+
+    def _of_variants(
+        self, registry: Registry, id: str, fact: Callable[[Algorithm], T]
+    ) -> set[T]:
+        """
+        The values of `fact` for the variants of family `id` that have one of
+        the classification's primitives, or every variant when the primitive
+        is not known. Empty if `id` is not a family or has no such variants.
+        """
+        if not registry.algorithm(id).is_family:
+            return set()
+        primitives = (
+            None
+            if isinstance(self.primitive, Unknown | None)
+            else {self.primitive}
+            if isinstance(self.primitive, str)
+            else self.primitive
+        )
+        return {
+            fact(a)
+            for a in registry.members(id)
+            if not a.is_family
+            and (primitives is None or not primitives.isdisjoint(a.primitives))
+        }
 
     def security_bits(self, registry: Registry) -> Derived[int]:
         """

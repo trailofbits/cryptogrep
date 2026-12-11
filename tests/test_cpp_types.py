@@ -246,3 +246,30 @@ def test_local_and_builtin_types_are_not_reported(tmp_path: Path) -> None:
 def test_typedefs_of_catalog_types_are_references(tmp_path: Path) -> None:
     text = "typedef CTX MyCtx;\nMyCtx *c;\n"
     assert targets(tmp_path, text) == ["CTX", "CTX"]
+
+
+def test_calls_in_macro_bodies_are_reported_where_they_are_written(
+    tmp_path: Path,
+) -> None:
+    text = (
+        "#define HASH(x) lib_hash(x)\n"
+        "#define STEP(d) do { \\\n    lib_free(d); \\\n  } while (0)\n"
+        "#define MAKE lib_new()\n"
+    )
+    found = scan(tmp_path, text)
+    assert [
+        (s.text, s.location.start_line, s.location.start_column) for s in found
+    ] == [("lib_hash", 2, 17), ("lib_free", 4, 5), ("lib_new", 6, 14)]
+
+
+def test_macro_parameters_and_uses_are_not_expanded(tmp_path: Path) -> None:
+    text = (
+        "#define lib_hash my_hash\n#define USE(lib_free) lib_free(1)\n"
+        + in_function("lib_hash();")
+    )
+    assert sites(tmp_path, text) == [("lib_hash", "lib_hash")]
+
+
+def test_macro_bodies_in_cpp_files(tmp_path: Path) -> None:
+    text = "#define NEW_KEY() new Botan::AES_128()\n"
+    assert targets(tmp_path, text, suffix="cpp") == ["Botan::AES_128"]

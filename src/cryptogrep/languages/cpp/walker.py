@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import bisect
+import re
+
 import tree_sitter
 
 from ...catalog import Catalog
 from ...model import Location, SourceFile, Symbol, UsageSite
 from ...plugin import Parsed
 from ...scopes import LocalFunction, LocalType, Scope, Type, Value
-from ...treesitter import node_text
+from ...treesitter import Grammar, node_text
 from .names import declared_name, function_name, inner, qualified_name
 
 # Nodes that open a block scope.
@@ -39,8 +42,6 @@ SKIPPED = frozenset(
     {
         "preproc_include",
         "preproc_call",
-        "preproc_def",
-        "preproc_function_def",
         "comment",
         "string_literal",
         "raw_string_literal",
@@ -72,13 +73,21 @@ class Walker:
         parsed: Parsed,
         catalog: Catalog,
         modules: frozenset[str],
+        parser: Grammar,
     ) -> None:
         self.file = file
         self.data = parsed.data
         self.grammar = parsed.grammar
+        self.parser = parser
         self.catalog = catalog
         self.modules = modules
         self.sites: list[UsageSite] = []
+        # The file's contents, and where `data` starts in them: a walker
+        # over a part of the file that was parsed again (`reparse`) records
+        # sites at their places in the file.
+        self.file_data = parsed.data
+        self.offset = (0, 0)
+        self._newlines: list[int] | None = None
         # Whether the catalog declares a name under `modules`, by name.
         self._declared: dict[str, bool] = {}
 
@@ -86,7 +95,39 @@ class Walker:
         return node_text(self.data, node)
 
     def translation_unit(self, root: tree_sitter.Node) -> None:
-        self.walk(root, Scope())
+        self.file_scope = Scope()
+        self.walk(root, self.file_scope)
+
+    def reparse(self, start: int, end: int) -> tuple[Walker, tree_sitter.Node]:
+        """
+        Parses `data[start:end]` on its own, as a statement, and returns a
+        walker over it that records sites with this walker, at their places
+        in the file, and the syntax tree.
+        """
+        line_start = self.data.rfind(b"\n", 0, start) + 1
+        column = start - line_start
+        buffer = b" " * column + self.data[start:end] + b";"
+        tree = self.parser.parse(buffer)
+        walker = Walker(
+            self.file,
+            Parsed(buffer, tree, self.grammar),
+            self.catalog,
+            self.modules,
+            self.parser,
+        )
+        walker.sites = self.sites
+        walker._declared = self._declared
+        walker.file_scope = self.file_scope
+        walker.file_data = self.file_data
+        shift, rows = self.offset
+        walker.offset = (shift + line_start, rows + self.row(start))
+        return walker, tree.root_node
+
+    def row(self, offset: int) -> int:
+        """The line of a byte offset in `data`, counting from 0."""
+        if self._newlines is None:
+            self._newlines = [m.start() for m in re.finditer(b"\n", self.data)]
+        return bisect.bisect_left(self._newlines, offset)
 
     # Statements and declarations.
 
@@ -101,6 +142,8 @@ class Walker:
             self.declaration(node, scope)
         elif kind == "type_definition":
             self.type_definition(node, scope)
+        elif kind in ("preproc_def", "preproc_function_def"):
+            self.macro(node)
         elif kind == "if_statement":
             self.if_statement(node, scope)
         elif kind in PREPROCESSOR_TESTS:
@@ -130,6 +173,24 @@ class Walker:
                 self.walk(child, scope)
         else:
             self.evaluate(node, scope)
+
+    def macro(self, node: tree_sitter.Node) -> None:
+        """
+        The body of a `#define`, parsed as code: the calls and other
+        references in it are uses, reported where they are written. Its
+        parameters are local names; uses of macros are not expanded.
+        """
+        value = node.child_by_field_name("value")
+        if value is None:
+            return
+        scope = Scope(self.file_scope)
+        parameters = node.child_by_field_name("parameters")
+        for parameter in parameters.named_children if parameters else []:
+            if parameter.type == "identifier":
+                scope.bind(self.text(parameter), Value(None))
+        walker, root = self.reparse(value.start_byte, value.end_byte)
+        for child in root.named_children:
+            walker.walk(child, scope)
 
     def if_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
         """An `if` and its `else if` chain, which can be thousands long."""
@@ -470,7 +531,9 @@ class Walker:
             UsageSite(
                 target=symbol,
                 text=self.text(node),
-                location=Location.from_node(self.file, self.data, node),
+                location=Location.from_node(
+                    self.file, self.file_data, node, self.offset
+                ),
             )
         )
 
@@ -509,6 +572,8 @@ STATEMENTS = (
             "expression_statement",
             "labeled_statement",
             "goto_statement",
+            "preproc_def",
+            "preproc_function_def",
             *PREPROCESSOR_TESTS,
         }
     )

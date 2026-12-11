@@ -67,14 +67,25 @@ class Location:
     end_column: int
 
     @staticmethod
-    def from_node(file: SourceFile, data: bytes, node: tree_sitter.Node) -> Location:
-        """Returns the location of `node` in `data`, the bytes it was parsed from."""
+    def from_node(
+        file: SourceFile,
+        data: bytes,
+        node: tree_sitter.Node,
+        offset: tuple[int, int] = (0, 0),
+    ) -> Location:
+        """
+        Returns the location of `node` in `data`, the bytes it was parsed
+        from. A node of a tree parsed from a part of `data` instead, which
+        starts `offset[0]` bytes and `offset[1]` lines further into `data`
+        than the part does, has the same columns.
+        """
+        shift, rows = offset
         return Location(
             file=file,
-            start_line=node.start_point[0] + 1,
-            start_column=_column(data, node.start_byte, node.start_point[1]),
-            end_line=node.end_point[0] + 1,
-            end_column=_column(data, node.end_byte, node.end_point[1]),
+            start_line=node.start_point[0] + rows + 1,
+            start_column=_column(data, node.start_byte + shift, node.start_point[1]),
+            end_line=node.end_point[0] + rows + 1,
+            end_column=_column(data, node.end_byte + shift, node.end_point[1]),
         )
 
     @property

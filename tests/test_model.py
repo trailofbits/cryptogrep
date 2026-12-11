@@ -12,6 +12,7 @@ from cryptogrep.model import (
     TypeRef,
 )
 from cryptogrep.registry import default_registry
+from cryptogrep.treesitter import Grammar
 
 
 def local(path: str) -> SourceFile:
@@ -122,3 +123,14 @@ def test_definitions_carry_type_facts() -> None:
         "crypto/aes", "NewCipher", returns=(TypeRef("crypto/cipher", "Block"), None)
     )
     assert typed.returns[0] == TypeRef("crypto/cipher", "Block")
+
+
+def test_location_of_a_node_parsed_from_part_of_the_data() -> None:
+    data = "int x;\n/* é */ int y;\n".encode()
+    start = data.index(b"int y")
+    column = start - data.index(b"/*")
+    part = b" " * column + data[start:]
+    node = Grammar("c").parse(part).root_node.named_children[0]
+    file = SourceFile(Path("/src/a.c"), LocalOrigin())
+    location = Location.from_node(file, data, node, (start - column, 1))
+    assert (location.start_line, location.start_column) == (2, 9)

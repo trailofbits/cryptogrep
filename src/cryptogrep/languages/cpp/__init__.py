@@ -58,7 +58,8 @@ class Plugin(LanguagePlugin):
         sites: list[UsageSite] = []
         # No catalog symbol can match without an include.
         if modules:
-            walker = Walker(file, parsed, catalog, modules)
+            parser = self.grammars[parsed.grammar]
+            walker = Walker(file, parsed, catalog, modules, parser)
             walker.translation_unit(parsed.tree.root_node)
             sites = walker.sites
         return FileScan(sites, {file.path: digest, **headers})

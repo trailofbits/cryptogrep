@@ -77,6 +77,15 @@ def test_locals_shadow_catalog_names_but_file_functions_do_not(
     assert sites(tmp_path, text) == [("lib_hash", "lib_hash")]
 
 
+def test_block_scope_function_declarations_do_not_shadow_catalog_names(
+    tmp_path: Path,
+) -> None:
+    # A function declared in a block is the external function of that name.
+    text = in_function("int lib_hash(void); lib_hash(); { void lib_free(); }")
+    assert sites(tmp_path, text) == [("lib_hash", "lib_hash")]
+    assert sites(tmp_path, text, suffix="cpp") == [("lib_hash", "lib_hash")]
+
+
 def test_preprocessor_conditions_are_not_uses(tmp_path: Path) -> None:
     text = (
         "#ifdef LIB_MACRO\n#endif\n#ifndef lib_new\n#endif\n"
@@ -405,6 +414,17 @@ def test_global_qualifier(tmp_path: Path) -> None:
 def test_inherited_static_member(tmp_path: Path) -> None:
     text = 'void f() { Botan::SHA_256::create("x"); }\n'
     assert cpp_targets(tmp_path, text) == ["Botan::HashFunction::create"]
+
+
+def test_function_declarations_in_a_namespace_are_its_catalog_names(
+    tmp_path: Path,
+) -> None:
+    text = (
+        "namespace Botan { HashFunction *create(); AES_128 *make(); "
+        "void f() { create(); make(); } }\n"
+    )
+    catalog = catalog_of(["Botan::create"])
+    assert cpp_targets(tmp_path, text, catalog) == ["Botan::create"]
 
 
 def test_local_class_shadows_a_using_directive(tmp_path: Path) -> None:

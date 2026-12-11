@@ -148,8 +148,8 @@ class Walker:
     is not bound in a block, parameter or class scope and whose name the
     catalog declares under the file's included headers is a site, called or
     not (`sk_X509_pop_free(chain, X509_free)` reports both). Function
-    declarations at file scope do not shadow catalog names: in C, a
-    function with a library function's name is that function.
+    declarations do not shadow catalog names: in C, a function with a
+    library function's name is that function.
 
     The walker tracks the types of values, so that method calls, fields and
     constructions on values of catalog types are sites: from declarations,
@@ -517,11 +517,11 @@ class Walker:
         self, name: str, scope: Scope, results: tuple[Type | None, ...] = ()
     ) -> None:
         """
-        A function declared at file scope: it does not shadow a catalog name
-        (it is that function); a function the catalog does not declare is a
-        local function.
+        A function declared in a namespace or a block: it does not shadow a
+        catalog name (it is that function); a function the catalog does not
+        declare is a local function.
         """
-        if scope.parent is None and not self.declared(name):
+        if not any(self.declared(full) for full in self.candidates(name, scope)):
             scope.bind(name, LocalFunction(results))
 
     def results(
@@ -596,10 +596,7 @@ class Walker:
             if (name := function_name(declarator)) is not None:
                 # A function declaration, at file scope or in a block.
                 results = self.results(type_node, declarator, scope)
-                if scope.parent is None:
-                    self.declare_function(self.text(name), scope, results)
-                else:
-                    scope.bind(self.text(name), LocalFunction(results))
+                self.declare_function(self.text(name), scope, results)
                 continue
             # A declaration in a condition, `if (auto x = f())`, has a value.
             value = node.child_by_field_name("value")

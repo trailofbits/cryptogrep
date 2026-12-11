@@ -382,9 +382,17 @@ class _Walker:
         `func(cipher.Block) cipher.Stream`, and walks the expressions in it,
         such as an array length `[sha256.Size]byte`.
         """
-        if node.type in ("qualified_type", "type_identifier"):
+        if node.type == "qualified_type":
             if isinstance(target := self.type_of(node, scope), Symbol):
                 self.record(target, node)
+            return
+        if node.type == "type_identifier":
+            # A local type declared from a catalog type is bound to it, so
+            # that members resolve, but its name does not name the symbol.
+            if scope.lookup(self.text(node)) is None and (
+                symbol := self.dot_imported(node)
+            ):
+                self.record(symbol, node)
             return
         length = _field(node, "length") if node.type == "array_type" else None
         if length is not None:
@@ -585,7 +593,16 @@ class _Walker:
         callee = None
         if type_node is not None and type_node.type == "generic_type":
             callee = self.type_of(type_node, scope)
-            if isinstance(callee, Symbol):
+            name = _field(type_node, "type")
+            if (
+                isinstance(callee, Symbol)
+                and name is not None
+                and not (
+                    name.type == "type_identifier"
+                    and scope.lookup(self.text(name)) is not None
+                )
+            ):
+                # Not a local type declared from a catalog type.
                 self.record(callee, type_node)
             if arguments := _field(type_node, "type_arguments"):
                 self.reference(arguments, scope)

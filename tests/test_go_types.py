@@ -446,3 +446,51 @@ def test_type_references_with_dot_imports(tmp_path: Path) -> None:
         ("Block", "Block"),
         ("Stream", "Stream"),
     ]
+
+
+def test_local_types_declared_from_catalog_types_are_not_reported(
+    tmp_path: Path,
+) -> None:
+    body = "type K *rsa.PublicKey\ntype A = hash.Hash\nfunc f(k K, a A) {}\n"
+    assert sites(tmp_path, body) == [
+        ("rsa.PublicKey", "PublicKey"),
+        ("hash.Hash", "Hash"),
+    ]
+
+
+def test_uses_of_local_types_declared_from_catalog_types(tmp_path: Path) -> None:
+    # As in go-ethereum's `type Secp256k1 ecdsa.PublicKey` and smallstep's
+    # `type sshTestModifier ssh.Certificate`: uses of the local name are not
+    # reported, but members still resolve through it.
+    body = (
+        "type Pub rsa.PublicKey\n"
+        "type Cfg = tls.Config\n"
+        "func (v Pub) m() {}\n"
+        "func f(p *Pub, c Cfg) []Pub {\n"
+        "  _ = (*Pub)(p)\n"
+        "  var q Pub\n"
+        "  _ = map[string]Cfg{}\n"
+        "  _ = q.N\n"
+        "  c.InsecureSkipVerify = true\n"
+        "  return nil\n"
+        "}\n"
+    )
+    assert sites(tmp_path, body) == [
+        ("rsa.PublicKey", "PublicKey"),
+        ("tls.Config", "Config"),
+        ("q.N", "PublicKey.N"),
+        ("c.InsecureSkipVerify", "Config.InsecureSkipVerify"),
+    ]
+
+
+def test_instantiated_local_types_declared_from_catalog_types(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text(
+        'package main\nimport "crypto/cipher"\n'
+        "type B[T any] cipher.Block\n"
+        "func f(x any) {\n  _ = B[int](x)\n}\n"
+    )
+    catalog = Catalog()
+    catalog.add_symbols(TYPED, "test")
+    result = load_plugin("go").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    assert [s.text for s in result.sites] == ["cipher.Block"]

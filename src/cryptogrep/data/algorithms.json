@@ -742,29 +742,20 @@
                 "signature"
             ],
             "quantum_safe": true,
-            "aliases": [
-                "FN-DSA"
-            ],
             "basis": "lattice",
             "variants": {
                 "Falcon-512": {
                     "security_bits": 128,
                     "nist_quantum_level": 1,
-                    "aliases": [
-                        "FN-DSA-512"
-                    ],
-                    "source": "Falcon specification v1.2 (2020), Section 2.5"
+                    "source": "Falcon specification v1.2 (2020), Section 3.13, Table 3.3 (NIST level 1); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 1: as hard as AES-128 key search)"
                 },
                 "Falcon-1024": {
                     "security_bits": 256,
                     "nist_quantum_level": 5,
-                    "aliases": [
-                        "FN-DSA-1024"
-                    ],
-                    "source": "Falcon specification v1.2 (2020), Section 2.5"
+                    "source": "Falcon specification v1.2 (2020), Section 3.13, Table 3.3 (NIST level 5); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 5: as hard as AES-256 key search)"
                 }
             },
-            "source": "Falcon specification v1.2 (2020)"
+            "source": "Falcon specification v1.2 (2020); FIPS 206 (FN-DSA) is pending and not assumed to be compatible with it"
         },
         "XMSS": {
             "primitives": [
@@ -1828,15 +1819,18 @@
             "variants": {
                 "Kyber512": {
                     "security_bits": 128,
-                    "nist_quantum_level": 1
+                    "nist_quantum_level": 1,
+                    "source": "CRYSTALS-Kyber specification v3.02 (2021), Section 4.4, Table 4 (NIST level 1); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 1: as hard as AES-128 key search)"
                 },
                 "Kyber768": {
                     "security_bits": 192,
-                    "nist_quantum_level": 3
+                    "nist_quantum_level": 3,
+                    "source": "CRYSTALS-Kyber specification v3.02 (2021), Section 4.4, Table 4 (NIST level 3); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 3: as hard as AES-192 key search)"
                 },
                 "Kyber1024": {
                     "security_bits": 256,
-                    "nist_quantum_level": 5
+                    "nist_quantum_level": 5,
+                    "source": "CRYSTALS-Kyber specification v3.02 (2021), Section 4.4, Table 4 (NIST level 5); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 5: as hard as AES-256 key search)"
                 }
             }
         },
@@ -1851,15 +1845,18 @@
             "variants": {
                 "Dilithium2": {
                     "security_bits": 128,
-                    "nist_quantum_level": 2
+                    "nist_quantum_level": 2,
+                    "source": "CRYSTALS-Dilithium specification, round 3 (2021-02-08), Table 2 (NIST level 2); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 2: as hard as SHA-256 collision search)"
                 },
                 "Dilithium3": {
                     "security_bits": 192,
-                    "nist_quantum_level": 3
+                    "nist_quantum_level": 3,
+                    "source": "CRYSTALS-Dilithium specification, round 3 (2021-02-08), Table 2 (NIST level 3); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 3: as hard as AES-192 key search)"
                 },
                 "Dilithium5": {
                     "security_bits": 256,
-                    "nist_quantum_level": 5
+                    "nist_quantum_level": 5,
+                    "source": "CRYSTALS-Dilithium specification, round 3 (2021-02-08), Table 2 (NIST level 5); NIST PQC Call for Proposals (2016), Section 4.A.5 (level 5: as hard as AES-256 key search)"
                 }
             }
         },

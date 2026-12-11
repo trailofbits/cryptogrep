@@ -465,7 +465,9 @@ def test_names_include_aliases() -> None:
     # Round-3 Kyber and Dilithium are not ML-KEM and ML-DSA.
     assert names["kyber"] == "Kyber"
     assert names["dilithium"] == "Dilithium"
-    assert names[normalise("FN-DSA-512")] == "Falcon-512"
+    # FIPS 206 FN-DSA is not round-3 Falcon either.
+    assert normalise("FN-DSA") not in names
+    assert normalise("FN-DSA-512") not in names
     assert names[normalise("A128CBC-HS256")] == "AES-128-CBC-HMAC-SHA-256"
 
 
@@ -639,6 +641,15 @@ def test_family_strengths() -> None:
             if a.is_family and a.strength == strength
         }
         assert families == ids, strength
+
+
+def test_pre_standard_post_quantum_sources() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())["families"]
+    tables = {"Kyber": "Table 4", "Dilithium": "Table 2", "Falcon": "Table 3.3"}
+    for family, table in tables.items():
+        for id, variant in data[family]["variants"].items():
+            assert table in variant["source"], id
+            assert "Section 4.A.5" in variant["source"], id
 
 
 def test_binary_curve_sources() -> None:

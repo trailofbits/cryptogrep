@@ -44,6 +44,7 @@ def uri_path(uri: str) -> str:
         ["report", "hotspots"],
         ["report", "algorithm"],
         ["report", "operation"],
+        ["report", "policy"],
         ["build"],
     ],
 )
@@ -489,6 +490,12 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
             "(default is '*').",
         ),
         (
+            ["report", "policy"],
+            "Report the findings that violate each policy rule, and those whose "
+            "status is unknown. Scans PATHS (files, directories or remote Git "
+            "repositories, default '.').",
+        ),
+        (
             ["scan"],
             "--ignore-algorithms REGEX Ignore findings whose algorithm matches this "
             "pattern.",
@@ -502,7 +509,7 @@ def test_report_help(command: list[str], text: str) -> None:
 
 
 def test_report_help_lists_the_reports() -> None:
-    result = CliRunner().invoke(main, ["report", "--help"])
+    result = CliRunner().invoke(main, ["report", "--help"], terminal_width=200)
     assert result.exit_code == 0, result.output
     commands = result.output.split("Commands:\n", 1)[1]
     assert [" ".join(line.split()) for line in commands.splitlines()] == [
@@ -510,6 +517,8 @@ def test_report_help_lists_the_reports() -> None:
         "hotspots Report files containing cryptographic use.",
         "libraries Report cryptographic use, ordered by library.",
         "operation Report cryptographic use, ordered by operation.",
+        "policy Report the findings that violate each policy rule, and those "
+        "whose status is unknown.",
     ]
 
 
@@ -967,6 +976,7 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         ["report", "hotspots"],
         ["report", "algorithm"],
         ["report", "operation"],
+        ["report", "policy"],
     ],
 )
 def test_help_mentions_remote_repositories(command: list[str]) -> None:
@@ -1272,3 +1282,43 @@ def test_report_operation_with_legacy_flags_the_md5_row() -> None:
     flagged = [line for line in result.stdout.splitlines() if line.endswith("💥")]
     assert len(flagged) == 2  # the title and the MD5 row
     assert "MD5" in flagged[1]
+
+
+def test_report_policy_needs_policy() -> None:
+    result = CliRunner().invoke(main, ["report", "policy", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith("Error: report policy needs --policy\n")
+
+
+def test_report_policy_on_fixtures() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "policy", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stdout.startswith(
+        "\n  legacy BROKEN-HASH (Policy violations) 💥\n"
+        "  Broken hash function, never approved by NIST.\n"
+    )
+    assert "| go/stdlib.go#L23-L23      | MD5 " in result.stdout
+    assert "\n  legacy (Undecided)\n" in result.stdout
+    assert "security_bits: runtime-value" in result.stdout
+
+
+def test_report_policy_only_violations() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "report",
+            "policy",
+            "--no-cache",
+            "--policy",
+            str(LEGACY),
+            "--only",
+            "violations",
+            str(FIXTURES),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "Undecided" not in result.stdout
+    assert "BROKEN-HASH" in result.stdout

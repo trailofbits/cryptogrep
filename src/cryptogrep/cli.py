@@ -507,6 +507,26 @@ def operation(options: ScanOptions, operation: str) -> None:
     run.exit()
 
 
+@report.command(
+    "policy",
+    short_help="Report the findings that violate each policy rule, and those "
+    "whose status is unknown.",
+)
+@scan_options
+def policy(options: ScanOptions) -> None:
+    """
+    Report the findings that violate each policy rule, and those whose
+    status is unknown. Scans PATHS (files, directories or remote Git
+    repositories, default '.').
+    """
+    if not options.policies:
+        raise click.UsageError("report policy needs --policy")
+    run = options.run()
+    assert run.checker is not None
+    click.echo(reports.policy_report(run.findings, run.checker.results))
+    run.exit()
+
+
 @main.command()
 @click.option(
     "--language",

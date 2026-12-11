@@ -1,3 +1,5 @@
+from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -5,12 +7,23 @@ import click
 
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
+from cryptogrep.policy import (
+    Checker,
+    Condition,
+    Conditions,
+    Number,
+    Policy,
+    PolicyResult,
+    Rule,
+    Text,
+)
 from cryptogrep.registry import default_registry
 from cryptogrep.report import (
     algorithm_report,
     hotspots_report,
     libraries_report,
     operation_report,
+    policy_report,
 )
 
 MD5 = {"algorithm": "MD5", "operation": "hash"}
@@ -279,3 +292,182 @@ def test_libraries_row_flagged_when_any_finding_is() -> None:
     report = libraries_report(findings, lambda f: f.location.start_line == 4)
     assert report.count("💥") == 1
     assert "| \x1b[31m    2\x1b[0m | 💥\n" in report
+
+
+def rule(
+    id: str, message: str, when: dict[str, Any], flag_unknown: bool = False
+) -> Rule:
+    items: list[tuple[str, Condition]] = []
+    for name, value in when.items():
+        if name == "security_bits":
+            items.append((name, Number(lt=value)))
+        else:
+            items.append((name, Text(frozenset({value}))))
+    return Rule(id, message, Conditions(tuple(items)), flag_unknown)
+
+
+ALPHA = Policy(
+    "alpha",
+    (
+        rule("A1", "No MD5.", {"family": "MD5"}),
+        rule("A2", "Really no MD5.", {"algorithm": "MD5"}),
+        rule("A3", "No DES.", {"family": "DES"}),
+    ),
+)
+BETA = Policy(
+    "beta",
+    (
+        rule("B1", "Too weak.", {"security_bits": 128}),
+        rule("B2", "No curves.", {"basis": "elliptic-curve"}),
+    ),
+)
+EITHER = {
+    "algorithm": ["ECDSA", "RSA"],
+    "operation": "sign",
+    "curve": {"unknown": "set-elsewhere"},
+    "key_bits": {"unknown": "set-elsewhere"},
+}
+POLICY_FINDINGS = [
+    finding("c.go", 2, AES),
+    finding("a.go", 3, MD5),
+    finding("b.go", 1, {"algorithm": "DES", "operation": "encrypt"}),
+    finding("d.go", 5, EITHER),
+    finding("e.go", 9, None),
+]
+
+
+def policy_results(*policies: Policy) -> Callable[[Finding], tuple[PolicyResult, ...]]:
+    return Checker(policies, default_registry()).results
+
+
+def test_policy_report() -> None:
+    report = click.unstyle(policy_report(POLICY_FINDINGS, policy_results(ALPHA, BETA)))
+    assert report == POLICY_REPORT
+
+
+def test_policy_report_colors() -> None:
+    report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, BETA))
+    assert report.startswith(
+        "\x1b[31m\n  alpha A1\x1b[0m (Policy violations) 💥\n  No MD5.\n+"
+    )
+    assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
+    # Rows are never colored; the title carries the flag.
+    assert "\x1b[31m|" not in report and "| \x1b[31m" not in report
+    flagging = Policy("beta", tuple(replace(r, flag_unknown=True) for r in BETA.rules))
+    report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, flagging))
+    assert "\x1b[31m\n  beta\x1b[0m (Undecided) 💥\n+" in report
+    assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
+
+
+def test_policy_report_empty() -> None:
+    assert policy_report([], policy_results(ALPHA)) == ""
+    ok = [finding("a.go", 1, {"algorithm": "SHA-256"})]
+    assert policy_report(ok, policy_results(ALPHA)) == ""
+
+
+POLICY_REPORT = (
+    "\n"
+    + "  alpha A1 (Policy violations) 💥\n"
+    + "  No MD5.\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| a.go#L3-L3                | MD5                            | hash   "
+    + "         |         |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "\n"
+    + "  alpha A2 (Policy violations) 💥\n"
+    + "  Really no MD5.\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| a.go#L3-L3                | MD5                            | hash   "
+    + "         |         |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "\n"
+    + "  alpha A3 (Policy violations) 💥\n"
+    + "  No DES.\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| b.go#L1-L1                | DES                            | encrypt"
+    + "         |      56 |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "\n"
+    + "  beta B1 (Policy violations) 💥\n"
+    + "  Too weak.\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "| b.go#L1-L1                | DES                            | encrypt"
+    + "         |      56 |\n"
+    + "+"
+    + "-" * 88
+    + "+\n"
+    + "\n"
+    + "  alpha (Undecided)\n"
+    + "+"
+    + "-" * 167
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits | Unknown                                          "
+    + "                            |\n"
+    + "+"
+    + "-" * 167
+    + "+\n"
+    + "| e.go#L9-L9                | unclassified                   |        "
+    + "         |         | family: unclassified, algorithm: unclassified    "
+    + "                            |\n"
+    + "+"
+    + "-" * 167
+    + "+\n"
+    + "\n"
+    + "  beta (Undecided)\n"
+    + "+"
+    + "-" * 167
+    + "+\n"
+    + "| Location                  | Algorithm                      | Operati"
+    + "on       |    Bits | Unknown                                          "
+    + "                            |\n"
+    + "+"
+    + "-" * 167
+    + "+\n"
+    + "| c.go#L2-L2                | AES                            |        "
+    + "         | unknown | security_bits: runtime-value                     "
+    + "                            |\n"
+    + "| d.go#L5-L5                | ECDSA or RSA                   | sign   "
+    + "         | unknown | security_bits: set-elsewhere, basis: elliptic-cur"
+    + "ve or integer-factorization |\n"
+    + "| e.go#L9-L9                | unclassified                   |        "
+    + "         |         | security_bits: unclassified, basis: unclassified "
+    + "                            |\n"
+    + "+"
+    + "-" * 167
+    + "+"
+)

@@ -13,6 +13,7 @@ import click
 from . import vocabulary
 from .classification import UNKNOWN, Unknown
 from .model import Finding
+from .policy import Fact, PolicyResult, Status
 
 HOTSPOT_LIMIT = 10
 
@@ -36,6 +37,8 @@ class Table:
     right_aligned: set[int] = field(default_factory=set)
     # Each row is (cells, flagged).
     rows: list[tuple[list[str], bool]] = field(default_factory=list)
+    # A line shown under the title.
+    note: str | None = None
 
 
 def render(tables: Sequence[Table], min_widths: Sequence[int]) -> str:
@@ -65,7 +68,10 @@ def _render_table(table: Table, widths: list[int]) -> str:
 
     title = click.style(f"\n  {table.name}", fg="red" if table.flagged else "blue")
     title += f" ({table.kind})" + (" 💥" if table.flagged else "")
-    lines = [title, border, row(table.headers, "yellow"), border]
+    lines = [title]
+    if table.note is not None:
+        lines.append(f"  {table.note}")
+    lines += [border, row(table.headers, "yellow"), border]
     for cells, flagged in table.rows:
         lines.append(row(cells, "red") + " 💥" if flagged else row(cells, None))
     lines.append(border)
@@ -198,16 +204,108 @@ def _matches_by_location(
             headers,
             {len(headers) - 1},
         )
-        by_location = sorted(
-            matches,
-            key=lambda f: (
-                f.location.path,
-                f.location.start_line,
-                f.location.start_column,
-            ),
-        )
-        for finding in by_location:
-            location = f"{finding.relative_path}#{finding.location.fragment}"
-            table.rows.append(([location, *cells(finding)], flagged(finding)))
+        for finding in _by_location(matches):
+            table.rows.append(([_location(finding), *cells(finding)], flagged(finding)))
         tables.append(table)
     return render(tables, [25, 15, 7])
+
+
+def _by_location(findings: Sequence[Finding]) -> list[Finding]:
+    return sorted(
+        findings,
+        key=lambda f: (f.location.path, f.location.start_line, f.location.start_column),
+    )
+
+
+def _location(finding: Finding) -> str:
+    return f"{finding.relative_path}#{finding.location.fragment}"
+
+
+def policy_report(
+    findings: Sequence[Finding],
+    results: Callable[[Finding], tuple[PolicyResult, ...]],
+) -> str:
+    """
+    The findings that violate each rule, one table per (policy, rule) in
+    policy and rule order, then the findings each policy cannot decide, with
+    the facts it could not decide. A violation title is flagged; an
+    undecided title only when one of its findings is flagged.
+    """
+    violations: dict[tuple[int, int], list[Finding]] = defaultdict(list)
+    undecided: dict[int, list[tuple[Finding, PolicyResult]]] = defaultdict(list)
+    policies: list[PolicyResult] = []
+    for finding in findings:
+        finding_results = results(finding)
+        policies = policies or list(finding_results)
+        for index, result in enumerate(finding_results):
+            if result.status is Status.VIOLATION:
+                rules = list(result.policy.rules)
+                for rule_result in result.rules:
+                    violations[(index, rules.index(rule_result.rule))].append(finding)
+            elif result.status is Status.UNKNOWN:
+                undecided[index].append((finding, result))
+    columns = ["Location", "Algorithm", "Operation", "Bits"]
+    violation_tables = []
+    for index, rule_index in sorted(violations):
+        rule = policies[index].policy.rules[rule_index]
+        table = Table(
+            f"{policies[index].policy.name} {rule.id}",
+            "Policy violations",
+            True,
+            columns,
+            {3},
+            note=rule.message,
+        )
+        for finding in _by_location(violations[(index, rule_index)]):
+            table.rows.append((_policy_cells(finding), False))
+        violation_tables.append(table)
+    undecided_tables = []
+    for index in sorted(undecided):
+        entries = undecided[index]
+        table = Table(
+            policies[index].policy.name,
+            "Undecided",
+            any(result.flagged for _, result in entries),
+            [*columns, "Unknown"],
+            {3},
+        )
+        unknown = {id(finding): result for finding, result in entries}
+        for finding in _by_location([finding for finding, _ in entries]):
+            cells = [*_policy_cells(finding), _unknown_cell(unknown[id(finding)])]
+            table.rows.append((cells, False))
+        undecided_tables.append(table)
+    groups = [
+        render(violation_tables, [25, 30, 15, 7]) if violation_tables else "",
+        render(undecided_tables, [25, 30, 15, 7, 25]) if undecided_tables else "",
+    ]
+    return "\n".join(group for group in groups if group)
+
+
+def _policy_cells(finding: Finding) -> list[str]:
+    columns = finding.columns
+    return [_location(finding), columns.algorithm, columns.operation, columns.bits]
+
+
+def _unknown_cell(result: PolicyResult) -> str:
+    """The facts the policy's undecided rules could not decide, each once."""
+    facts: dict[str, Fact] = {}
+    for rule_result in result.rules:
+        for name, value in rule_result.unknown.items():
+            facts.setdefault(name, value)
+    return ", ".join(f"{name}: {_undecided(value)}" for name, value in facts.items())
+
+
+def _undecided(value: Fact) -> str:
+    if isinstance(value, Unknown):
+        return value.reason
+    if isinstance(value, frozenset):
+        known = sorted(
+            (v for v in value if v is not None), key=lambda v: (isinstance(v, str), v)
+        )
+        return " or ".join(_text(v) for v in known)
+    return _text(value)
+
+
+def _text(value: object) -> str:
+    """A value as JSON writes it: booleans lowercase."""
+    return str(value).lower() if isinstance(value, bool) else str(value)

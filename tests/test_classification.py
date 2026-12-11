@@ -69,6 +69,16 @@ def found(data: dict[str, Any]) -> Classification:
             ("ECDSA", "sign", "unknown"),
         ),
         ({"algorithm": "FFDH", "group": "ffdhe2048"}, ("FFDH-ffdhe2048", "", "112")),
+        # HPKE's strength is its DHKEM's curve (RFC 9180, Section 7.1).
+        (
+            {"algorithm": "HPKE", "curve": "P-256", "hash": "SHA-256"},
+            ("HPKE-P-256-SHA-256", "", "128"),
+        ),
+        (
+            {"algorithm": "HPKE", "curve": "Curve25519", "hash": "SHA-256"},
+            ("HPKE-Curve25519-SHA-256", "", "128"),
+        ),
+        ({"algorithm": "HPKE", "hash": "SHA-256"}, ("HPKE-SHA-256", "", "unknown")),
         ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "", "")),
         ({"algorithm": "3DES", "key_bits": 112}, ("3DES-112", "", "80")),
         ({"algorithm": "DES"}, ("DES", "", "56")),

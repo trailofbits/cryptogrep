@@ -600,8 +600,8 @@ FAMILY_STRENGTHS = {
         "RSAES-PKCS1", "RSASSA-PKCS1", "RSASSA-PSS", "SRP",
     },
     "curve": {
-        "BLS", "DHKEM", "EC", "ECDH", "ECDSA", "ECIES", "EdDSA", "NaCl-box",
-        "SM2", "SM9", "Schnorr",
+        "BLS", "DHKEM", "EC", "ECDH", "ECDSA", "ECIES", "EdDSA", "HPKE",
+        "NaCl-box", "SM2", "SM9", "Schnorr",
     },
     "symmetric": {
         "AES", "ARIA", "Blowfish", "CAMELLIA", "CAST5", "CAST6", "ChaCha",
@@ -627,6 +627,7 @@ STRENGTH_FACTS = {
     "ECDSA": ("curve", None, None, None),
     "ECDSA-deterministic": ("curve", None, None, None),
     "ECIES": ("curve", None, None, None),
+    "HPKE": ("curve", None, None, None),
     "FFMQV": ("modulus", None, None, None),
     "ECMQV": ("curve", None, None, None),
     "ElGamal": ("modulus", None, None, None),

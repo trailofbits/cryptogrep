@@ -99,6 +99,7 @@
                 "public-key-encryption"
             ],
             "quantum_safe": false,
+            "strength": "curve",
             "basis": "elliptic-curve",
             "source": "RFC 9180"
         },

@@ -148,6 +148,7 @@ class Run:
     unreadable: list[Path]
     checker: Checker | None  # None without --policy
     failing: dict[Status, int]  # findings per --fail-on status, over the whole scan
+    shown: frozenset[Status]  # the --only statuses, else every status but ok
 
     def flagged(self, finding: Finding) -> bool:
         return self.checker is not None and self.checker.flagged(finding)
@@ -221,7 +222,7 @@ class ScanOptions:
             raise click.ClickException(str(e)) from e
         result = self.scan()
         if not policies:
-            return Run(result.findings, result.unreadable, None, {})
+            return Run(result.findings, result.unreadable, None, {}, frozenset())
         checker = Checker(policies, registry)
         failing = {
             STATUSES[name]: sum(
@@ -230,10 +231,10 @@ class ScanOptions:
             for name in self.fail_on
         }
         findings = result.findings
+        shown = frozenset(STATUSES[name] for name in self.only or STATUSES)
         if self.only:
-            statuses = {STATUSES[name] for name in self.only}
-            findings = [f for f in findings if checker.keeps(f, statuses)]
-        return Run(findings, result.unreadable, checker, failing)
+            findings = [f for f in findings if checker.keeps(f, shown)]
+        return Run(findings, result.unreadable, checker, failing, shown)
 
     def scan(self) -> ScanResult:
         """
@@ -523,7 +524,7 @@ def policy(options: ScanOptions) -> None:
         raise click.UsageError("report policy needs --policy")
     run = options.run()
     assert run.checker is not None
-    click.echo(reports.policy_report(run.findings, run.checker.results))
+    click.echo(reports.policy_report(run.findings, run.checker.results, run.shown))
     run.exit()
 
 

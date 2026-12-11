@@ -229,7 +229,8 @@ of the findings it cannot decide, with the facts it could not decide (`family: s
 each finding's results to the JSON (see [JSON output](#json-output)).
 
 - `--only violations` or `--only unknown` (repeatable) keeps only the
-  findings with that status under some policy.
+  findings with that status under some policy. `report policy` then shows
+  only the violation tables or only the Undecided tables.
 - `--fail-on violations` or `--fail-on unknown` (repeatable) makes
   cryptogrep exit with status 3 when some finding has that status, counting
   every finding of the scan, also those `--only` leaves out. It prints how

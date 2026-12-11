@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from collections.abc import Callable, Hashable, Sequence
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
 from typing import TypeVar
@@ -226,12 +227,14 @@ def _location(finding: Finding) -> str:
 def policy_report(
     findings: Sequence[Finding],
     results: Callable[[Finding], tuple[PolicyResult, ...]],
+    statuses: AbstractSet[Status] = frozenset({Status.VIOLATION, Status.UNKNOWN}),
 ) -> str:
     """
     The findings that violate each rule, one table per (policy, rule) in
     policy and rule order, then the findings each policy cannot decide, with
-    the facts it could not decide. A violation title is flagged; an
-    undecided title only when one of its findings is flagged.
+    the facts it could not decide; only the groups of `statuses`. A
+    violation title is flagged; an undecided title only when one of its
+    findings is flagged.
     """
     violations: dict[tuple[int, int], list[Finding]] = defaultdict(list)
     undecided: dict[int, list[tuple[Finding, PolicyResult]]] = defaultdict(list)
@@ -240,6 +243,8 @@ def policy_report(
         finding_results = results(finding)
         policies = policies or list(finding_results)
         for index, result in enumerate(finding_results):
+            if result.status not in statuses:
+                continue
             if result.status is Status.VIOLATION:
                 rules = list(result.policy.rules)
                 for rule_result in result.rules:

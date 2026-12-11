@@ -15,6 +15,7 @@ from cryptogrep.policy import (
     Policy,
     PolicyResult,
     Rule,
+    Status,
     Text,
 )
 from cryptogrep.registry import default_registry
@@ -383,6 +384,18 @@ def test_policy_report_colors() -> None:
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, flagging))
     assert "\x1b[31m\n  beta\x1b[0m (Undecided) 💥\n+" in report
     assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
+
+
+def test_policy_report_shows_only_the_given_statuses() -> None:
+    results = policy_results(ALPHA, BETA)
+    violations = click.unstyle(
+        policy_report(POLICY_FINDINGS, results, {Status.VIOLATION})
+    )
+    assert "Undecided" not in violations
+    assert violations == POLICY_REPORT[: POLICY_REPORT.index("\n\n  alpha (Undecided)")]
+    unknown = click.unstyle(policy_report(POLICY_FINDINGS, results, {Status.UNKNOWN}))
+    assert "Policy violations" not in unknown
+    assert unknown == POLICY_REPORT[POLICY_REPORT.index("\n  alpha (Undecided)") :]
 
 
 def test_policy_report_empty() -> None:

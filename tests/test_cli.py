@@ -1305,6 +1305,23 @@ def test_report_policy_on_fixtures() -> None:
     assert "go/stdlib.go#L14-L14" not in result.stdout
 
 
+def test_report_policy_only_violations_with_several_policies() -> None:
+    args = ["report", "policy", "--no-cache", "--policy", str(LEGACY)]
+    args += ["--policy", str(QUANTUM), str(FIXTURES)]
+    default = CliRunner().invoke(main, args)
+    assert default.exit_code == 0, default.output
+    assert "\n  quantum-vulnerable (Undecided)\n" in default.stdout
+    assert "(Policy violations)" in default.stdout
+    only = CliRunner().invoke(main, [*args[:-1], "--only", "violations", args[-1]])
+    assert only.exit_code == 0, only.output
+    assert "Undecided" not in only.stdout
+    assert "legacy BROKEN-HASH (Policy violations)" in only.stdout
+    unknown = CliRunner().invoke(main, [*args[:-1], "--only", "unknown", args[-1]])
+    assert unknown.exit_code == 0, unknown.output
+    assert "(Undecided)" in unknown.stdout
+    assert "Policy violations" not in unknown.stdout
+
+
 def test_report_policy_only_violations() -> None:
     result = CliRunner().invoke(
         main,

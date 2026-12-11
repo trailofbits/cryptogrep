@@ -4,6 +4,7 @@ import hashlib
 import inspect
 import tomllib
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from importlib.metadata import version
 from pathlib import Path
 from typing import NamedTuple
@@ -12,7 +13,7 @@ import tree_sitter
 
 from . import __version__
 from .catalog import Catalog
-from .model import Definition, FileScan, SourceFile
+from .model import Definition, FileScan, SourceFile, TypeRef
 from .treesitter import Grammar
 
 # The core modules whose code shapes usage sites or the way the cache stores
@@ -124,12 +125,27 @@ class LanguagePlugin(ABC):
         scanner keys its cache on `catalog.fingerprint`.
         """
 
-    def definitions(self, path: Path, root: Path) -> list[Definition]:
+    def definitions(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
         """
-        Returns the exported functions defined in the file at `path`, which is
-        part of a library rooted at `root`. Used to build catalogs.
+        Returns what the file at `path`, which is part of a library rooted at
+        `root`, exports. Used to build catalogs. `grammar` overrides the
+        grammar `grammar_of` chooses.
         """
         raise NotImplementedError(f"{self.name} does not support building catalogs")
+
+    def resolve_type(
+        self, name: str, owner: str, types: Mapping[str, str]
+    ) -> TypeRef | None:
+        """
+        Resolves a type that a definition named `owner` refers to by `name`
+        alone (with an empty module), given the module of each of the
+        library's types by name. Returns None if `name` is not one of them.
+        Plugins of languages that refer to types by name, not by module,
+        implement this.
+        """
+        return None
 
     def module_files(self, root: Path, module: str) -> list[Path]:
         """

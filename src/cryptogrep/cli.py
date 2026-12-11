@@ -576,6 +576,12 @@ def policy(options: ScanOptions) -> None:
     metavar="PATTERN",
     help="Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'.",
 )
+@click.option(
+    "--grammar",
+    metavar="NAME",
+    help="Parse every file of the library with this grammar of the language "
+    "(e.g. 'c' for C headers) instead of choosing one by file extension.",
+)
 @EXCLUDE
 def build(
     language: str,
@@ -585,15 +591,23 @@ def build(
     library_prefix: str,
     type_roots: tuple[Path, ...],
     fields: tuple[str, ...],
+    grammar: str | None,
     excludes: tuple[str, ...],
 ) -> None:
     """
     Build a catalog from a library's source code and print it. PATH is the
     library's root directory or a single file (default '.').
     """
+    plugin = load_plugin(language)
+    if grammar is not None and grammar not in plugin.grammars:
+        *rest, last = plugin.grammars
+        names = f"{', '.join(rest)} or {last}" if rest else last
+        raise click.UsageError(
+            f"'{grammar}' is not a grammar of {language} (use {names})"
+        )
     try:
         result = build_catalog(
-            load_plugin(language),
+            plugin,
             path,
             library_name,
             library_version,
@@ -601,6 +615,7 @@ def build(
             excludes,
             type_roots,
             fields,
+            grammar,
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

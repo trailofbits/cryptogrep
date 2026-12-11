@@ -1,0 +1,113 @@
+"""Names in C and C++ syntax trees."""
+
+from __future__ import annotations
+
+import tree_sitter
+
+from ...treesitter import node_text
+
+# Declarators that wrap the declared name without changing what kind of
+# entity it is: `*p`, `(p)`, `p __attribute__((x))`, `&p`.
+WRAPPERS = frozenset(
+    {
+        "pointer_declarator",
+        "parenthesized_declarator",
+        "attributed_declarator",
+        "reference_declarator",
+    }
+)
+NAMES = frozenset(
+    {
+        "identifier",
+        "type_identifier",
+        "field_identifier",
+        "qualified_identifier",
+        "operator_name",
+        "destructor_name",
+    }
+)
+
+
+def qualified_name(data: bytes, node: tree_sitter.Node) -> str:
+    """
+    Returns the name in a `qualified_identifier` without template arguments,
+    whitespace or a leading global qualifier: `::ns :: f<T>` -> `ns::f`.
+    """
+    parts: list[str] = []
+    current: tree_sitter.Node | None = node
+    while current is not None and current.type == "qualified_identifier":
+        scope = current.child_by_field_name("scope")
+        if scope is not None:
+            parts.append(_name(data, scope))
+        current = current.child_by_field_name("name")
+    if current is not None:
+        parts.append(_name(data, current))
+    return "::".join(parts)
+
+
+def _name(data: bytes, node: tree_sitter.Node) -> str:
+    """Returns one component of a qualified name."""
+    if node.type in ("template_type", "template_function"):
+        name = node.child_by_field_name("name")
+        return _name(data, name) if name is not None else node_text(data, node)
+    if node.type == "dependent_name":
+        # `template make<int>` in `ns::template make<int>`.
+        return _name(data, node.named_children[0])
+    if node.type == "operator_name":
+        # `operator <<` -> `operator<<`, but `operator new` keeps its space.
+        _, *rest = (node_text(data, child) for child in node.children)
+        symbol = "".join(rest)
+        return "operator" + (" " if symbol[:1].isalnum() else "") + symbol
+    return "".join(node_text(data, node).split())
+
+
+def inner(declarator: tree_sitter.Node | None) -> tree_sitter.Node | None:
+    """
+    Returns `declarator` without the wrappers around its name or function
+    declarator: `*(f)` -> `f`, `*g(void)` -> `g(void)`.
+    """
+    while declarator is not None and declarator.type in WRAPPERS:
+        declarator = declarator.child_by_field_name("declarator") or next(
+            (c for c in declarator.named_children if c.type not in ("attribute",)),
+            None,
+        )
+    return declarator
+
+
+def declared_name(declarator: tree_sitter.Node | None) -> tree_sitter.Node | None:
+    """
+    Returns the name a declarator declares, however deeply it is nested:
+    `get_closer` in `(*get_closer(const M *m))(U *)`.
+    """
+    while declarator is not None and declarator.type not in NAMES:
+        declarator = declarator.child_by_field_name("declarator")
+    return declarator
+
+
+def function_name(declarator: tree_sitter.Node | None) -> tree_sitter.Node | None:
+    """
+    Returns the name declared by `declarator` if it declares a function:
+    its name is the declarator of a function declarator, e.g. `f` in
+    `*f(void)` and in `(*f(int))(char)`, but not in `(*f)(void)`.
+    """
+    parent: tree_sitter.Node | None = None
+    current = inner(declarator)
+    while current is not None and current.type not in NAMES:
+        parent = current
+        current = inner(current.child_by_field_name("declarator"))
+    if parent is not None and parent.type == "function_declarator":
+        return current
+    return None
+
+
+def returns_directly(declarator: tree_sitter.Node | None) -> bool:
+    """
+    Whether a function declared by `declarator` returns its declaration's
+    type (or a pointer or reference to it): `*f(void)`, but not
+    `(*f(int))(char)`, which returns a function pointer.
+    """
+    current = inner(declarator)
+    if current is None or current.type != "function_declarator":
+        return False
+    name = inner(current.child_by_field_name("declarator"))
+    return name is not None and name.type in NAMES

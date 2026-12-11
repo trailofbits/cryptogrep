@@ -61,6 +61,7 @@ def build_catalog(
     excludes: Sequence[str] = (),
     type_roots: Sequence[Path] = (),
     fields: Sequence[str] = (),
+    grammar: str | None = None,
 ) -> BuildResult:
     """
     Builds a catalog of the symbols of the library source under `root`, with
@@ -80,6 +81,12 @@ def build_catalog(
     matches one of the `fields` patterns; the others keep their type, so
     that plugins can follow them, but are not reported. A pattern that
     matches no field is logged as a warning.
+
+    `grammar` parses every file with that grammar of the plugin instead of
+    the one its extension selects. An alias (an object-like macro defined as
+    another name) is listed only if the library lists the name it stands
+    for. References a plugin writes without a module (C and C++ name types,
+    not files) are resolved by the plugin against the library's types.
     """
     unreadable: list[Path] = []
 
@@ -90,7 +97,7 @@ def build_catalog(
     def definitions(path: Path, definitions_root: Path) -> list[Definition]:
         logger.info(f"parsing '{path}'")
         try:
-            return plugin.definitions(path, definitions_root)
+            return plugin.definitions(path, definitions_root, grammar)
         except OSError as e:
             on_error(path, e)
             return []
@@ -103,6 +110,7 @@ def build_catalog(
         for library_root, path, _ in scanner.walk([root], on_error)
         for definition in definitions(path, library_root)
     ]
+    found = _resolve_names(plugin, _keep_aliases(found))
     own = {definition.module for definition in found}
 
     def qualify(ref: TypeRef) -> TypeRef:
@@ -177,6 +185,54 @@ def build_catalog(
     for pattern in unmatched:
         logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
+
+
+def _keep_aliases(definitions: list[Definition]) -> list[Definition]:
+    """
+    Drops the aliases whose name does not stand for one of the library's
+    other symbols, directly or through other aliases.
+    """
+    names = {d.name for d in definitions if not d.is_field and d.alias_of is None}
+    aliases = [d for d in definitions if d.alias_of is not None]
+    changed = True
+    while changed:
+        changed = False
+        for alias in aliases:
+            if alias.name not in names and alias.alias_of in names:
+                names.add(alias.name)
+                changed = True
+    return [d for d in definitions if d.alias_of is None or d.name in names]
+
+
+def _resolve_names(
+    plugin: LanguagePlugin, definitions: list[Definition]
+) -> list[Definition]:
+    """
+    Resolves the type references written without a module with the
+    plugin's `resolve_type`, against the library's types; references that
+    do not resolve become None (a base that does not resolve is dropped).
+    Where two modules declare a type of the same name, the first module in
+    sorted order wins.
+    """
+    types: dict[str, str] = {}
+    for d in sorted(definitions, key=lambda d: d.module):
+        if d.is_type:
+            types.setdefault(d.name, d.module)
+
+    def resolve(ref: TypeRef | None, owner: str) -> TypeRef | None:
+        if ref is None or ref.module:
+            return ref
+        return plugin.resolve_type(ref.name, owner, types)
+
+    return [
+        dataclasses.replace(
+            d,
+            bases=tuple(b for b in (resolve(b, d.name) for b in d.bases) if b),
+            returns=tuple(resolve(r, d.name) for r in d.returns),
+            value_type=resolve(d.value_type, d.name),
+        )
+        for d in definitions
+    ]
 
 
 class _TypeSources:

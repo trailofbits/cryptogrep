@@ -1,53 +1,30 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import NamedTuple
 
-import tree_sitter
 from loguru import logger
 
 from ...catalog import Catalog
-from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
+from ...model import (
+    Definition,
+    FileScan,
+    Location,
+    SourceFile,
+    Symbol,
+    TypeRef,
+    UsageSite,
+)
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
+from .definitions import Definitions
+from .names import qualified_name
 
 
 class Include(NamedTuple):
     name: str
     system: bool
-
-
-def qualified_name(data: bytes, node: tree_sitter.Node) -> str:
-    """
-    Returns the name in a `qualified_identifier` without template arguments,
-    whitespace or a leading global qualifier: `::ns :: f<T>` -> `ns::f`.
-    """
-    parts: list[str] = []
-    current: tree_sitter.Node | None = node
-    while current is not None and current.type == "qualified_identifier":
-        scope = current.child_by_field_name("scope")
-        if scope is not None:
-            parts.append(_name(data, scope))
-        current = current.child_by_field_name("name")
-    if current is not None:
-        parts.append(_name(data, current))
-    return "::".join(parts)
-
-
-def _name(data: bytes, node: tree_sitter.Node) -> str:
-    """Returns one component of a qualified name."""
-    if node.type in ("template_type", "template_function"):
-        name = node.child_by_field_name("name")
-        return _name(data, name) if name is not None else node_text(data, node)
-    if node.type == "dependent_name":
-        # `template make<int>` in `ns::template make<int>`.
-        return _name(data, node.named_children[0])
-    if node.type == "operator_name":
-        # `operator <<` -> `operator<<`, but `operator new` keeps its space.
-        _, *rest = (node_text(data, child) for child in node.children)
-        symbol = "".join(rest)
-        return "operator" + (" " if symbol[:1].isalnum() else "") + symbol
-    return "".join(node_text(data, node).split())
 
 
 def header_module(path: Path, root: Path) -> str:
@@ -99,18 +76,20 @@ class Plugin(LanguagePlugin):
             )
         return FileScan(sites, {file.path: digest, **headers})
 
-    def definitions(self, path: Path, root: Path) -> list[Definition]:
-        """Functions declared or defined in header files."""
+    def definitions(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
+        """What header files declare (see `Definitions`)."""
         if not path.suffix.lower().startswith(".h"):
             return []
-        data, tree, grammar = self.parse(path)
+        data, tree, _ = self.parse(path, grammar)
         module = header_module(path, root)
-        return [
-            Definition(module, name)
-            for capture in matches(self.queries[grammar], tree.root_node)
-            if "def.name" in capture
-            for name in [node_text(data, capture["def.name"][0])]
-        ]
+        return Definitions(data, module).translation_unit(tree.root_node)
+
+    def resolve_type(
+        self, name: str, owner: str, types: Mapping[str, str]
+    ) -> TypeRef | None:
+        return TypeRef(types[name], name) if name in types else None
 
     def module_files(self, root: Path, module: str) -> list[Path]:
         """The header `module` (e.g. `openssl/evp.h`) under `root`, if it exists."""

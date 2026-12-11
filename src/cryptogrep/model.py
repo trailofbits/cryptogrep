@@ -190,6 +190,10 @@ class Definition:
     # Y's fields and the members Y inherits, and Y's own methods only if Y
     # is an interface. Building a catalog resolves this into bases.
     defined_from: TypeRef | None = None
+    # An object-like macro defined as another name, e.g. `EVP_MD_size` in
+    # `#define EVP_MD_size EVP_MD_get_size`: listed only if the library
+    # lists that name.
+    alias_of: str | None = None
 
 
 @dataclass(frozen=True)

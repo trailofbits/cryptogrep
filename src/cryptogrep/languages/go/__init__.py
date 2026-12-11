@@ -94,7 +94,9 @@ class Plugin(LanguagePlugin):
         walker.source_file(tree.root_node, scope)
         return FileScan(walker.sites, {file.path: self.digest(data)})
 
-    def definitions(self, path: Path, root: Path) -> list[Definition]:
+    def definitions(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
         """
         Exported functions, types, methods, fields, variables and constants
         outside tests and commands. The module is the directory relative to
@@ -102,7 +104,7 @@ class Plugin(LanguagePlugin):
         """
         if path.name.endswith("_test.go"):
             return []
-        data, tree, _ = self.parse(path)
+        data, tree, _ = self.parse(path, grammar)
         captures = matches(self.queries["go"], tree.root_node)
         package = next(
             (node_text(data, c["package"][0]) for c in captures if "package" in c), ""

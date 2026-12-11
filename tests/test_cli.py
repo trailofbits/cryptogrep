@@ -568,6 +568,42 @@ def test_build(tmp_path: Path) -> None:
     assert result.stdout.startswith('{\n    "library": "lib",\n')
 
 
+def test_build_with_a_grammar(tmp_path: Path) -> None:
+    header = tmp_path / "include" / "lib" / "a.h"
+    header.parent.mkdir(parents=True)
+    header.write_text("int f(T *t, int (*init)(C *c));\n")
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "1"),
+            *("--grammar", "c", str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["modules"]["lib/a.h"]["symbols"] == ["f"]
+
+
+def test_build_rejects_an_unknown_grammar(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "1"),
+            *("--grammar", "rust", str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 2
+    assert "Error: 'rust' is not a grammar of cpp (use cpp or c)" in result.stderr
+
+
+def test_grammar_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "Parse every file of the library with this grammar of the language "
+        "(e.g. 'c' for C headers) instead of choosing one by file extension."
+        in result.output
+    )
+
+
 def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
     (isolated / "aead.go").write_text("package aead\nfunc Seal() {}\n")
     result = CliRunner().invoke(

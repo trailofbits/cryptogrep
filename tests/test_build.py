@@ -163,10 +163,12 @@ def test_build_lists_unreadable_files(
     plugin = load_plugin("cpp")
     definitions = plugin.definitions
 
-    def failing_definitions(path: Path, root: Path) -> list[Definition]:
+    def failing_definitions(
+        path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
         if path == bad:
             raise PermissionError(13, "Permission denied", str(path))
-        return definitions(path, root)
+        return definitions(path, root, grammar)
 
     monkeypatch.setattr(plugin, "definitions", failing_definitions)
     result = build_catalog(plugin, tmp_path, "lib", "1.0")
@@ -566,10 +568,10 @@ def test_build_warns_about_unreadable_type_source_files(
     plugin = load_plugin("go")
     definitions = plugin.definitions
 
-    def failing(path: Path, root: Path) -> list[Definition]:
+    def failing(path: Path, root: Path, grammar: str | None = None) -> list[Definition]:
         if path == unreadable:
             raise PermissionError(13, "Permission denied", str(path))
-        return definitions(path, root)
+        return definitions(path, root, grammar)
 
     monkeypatch.setattr(plugin, "definitions", failing)
     result = build_catalog(
@@ -579,3 +581,40 @@ def test_build_warns_about_unreadable_type_source_files(
     # The base stays, since its members could not be read.
     module = json.loads(result.catalog)["modules"][""]
     assert module["types"] == {"Hash": [{"module": "io", "name": "Writer"}]}
+
+
+def test_build_lists_an_alias_only_if_its_target_is_a_symbol(tmp_path: Path) -> None:
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "int new_name(void);\n#define old_name new_name\n#define chained old_name\n"
+        "#define other missing\n",
+    )
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0", grammar="c")
+    assert json.loads(result.catalog)["modules"]["lib/a.h"]["symbols"] == [
+        "chained",
+        "new_name",
+        "old_name",
+    ]
+
+
+def test_build_resolves_c_type_references_by_name(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "types.h", "typedef struct ctx_st CTX;\n")
+    write(
+        tmp_path / "include" / "lib" / "a.h",
+        "CTX *ctx_new(void);\nunknown_t *u(void);\n",
+    )
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0", grammar="c")
+    modules = json.loads(result.catalog)["modules"]
+    assert modules["lib/a.h"]["returns"] == {
+        "ctx_new": [{"module": "lib/types.h", "name": "CTX"}]
+    }
+    assert modules["lib/types.h"]["types"] == {"CTX": []}
+
+
+def test_build_uses_the_given_grammar(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "a.h", "int f(T *t, int (*init)(C *c));\n")
+    plugin = load_plugin("cpp")
+    for grammar, symbols in ((None, []), ("c", ["f"])):
+        result = build_catalog(plugin, tmp_path, "lib", "1.0", grammar=grammar)
+        modules = json.loads(result.catalog)["modules"]
+        assert modules.get("lib/a.h", {"symbols": []})["symbols"] == symbols

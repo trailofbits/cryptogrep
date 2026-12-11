@@ -15,7 +15,3 @@
 ; Qualified calls, e.g. `Botan::HashFunction::create(...)` or `::EVP_x(...)`.
 (call_expression
   function: (qualified_identifier) @call.qualified @call.callee)
-
-; Function declarations and definitions, for building catalogs.
-(function_declarator
-  declarator: (identifier) @def.name)

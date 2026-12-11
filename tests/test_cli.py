@@ -19,6 +19,9 @@ from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
+# The fixtures without go/policies.go, whose many policy results
+# test_acceptance_policies.py pins.
+OTHER_FIXTURES = ("--exclude", "policies.go", str(FIXTURES))
 
 
 @pytest.fixture(autouse=True)
@@ -1099,7 +1102,7 @@ def test_scan_puts_policies_after_symbol_when_unclassified(tmp_path: Path) -> No
 
 def test_only_violations() -> None:
     code, findings, _ = scan_json(
-        "--policy", str(LEGACY), "--only", "violations", str(FIXTURES)
+        "--policy", str(LEGACY), "--only", "violations", *OTHER_FIXTURES
     )
     assert code == 0
     assert [f["symbol"] for f in findings] == ["Sum"]
@@ -1120,7 +1123,7 @@ def test_only_unknown_and_violations() -> None:
 
 def test_fail_on_violations_exits_3() -> None:
     code, findings, stderr = scan_json(
-        "--policy", str(LEGACY), "--fail-on", "violations", str(FIXTURES)
+        "--policy", str(LEGACY), "--fail-on", "violations", *OTHER_FIXTURES
     )
     assert code == 3
     assert len(findings) > 1
@@ -1135,7 +1138,7 @@ def test_fail_on_counts_findings_that_only_hides() -> None:
         "unknown",
         "--fail-on",
         "violations",
-        str(FIXTURES),
+        *OTHER_FIXTURES,
     )
     assert code == 3
     assert all(f["symbol"] != "Sum" for f in findings)
@@ -1208,7 +1211,7 @@ def test_scan_with_two_policies_lists_both() -> None:
         str(QUANTUM),
         "--only",
         "violations",
-        str(FIXTURES),
+        *OTHER_FIXTURES,
     )
     assert findings
     for finding in findings:
@@ -1233,7 +1236,7 @@ def test_reports_take_the_policy_options(command: list[str]) -> None:
             str(LEGACY),
             "--fail-on",
             "violations",
-            str(FIXTURES),
+            *OTHER_FIXTURES,
         ],
     )
     assert result.exit_code == 3
@@ -1243,7 +1246,7 @@ def test_reports_take_the_policy_options(command: list[str]) -> None:
 def test_report_libraries_with_legacy_flags_only_md5() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "libraries", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+        ["report", "libraries", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
         color=True,
     )
     assert result.exit_code == 0, result.output
@@ -1260,7 +1263,7 @@ def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
     def report(*options: str) -> str:
         result = CliRunner().invoke(
             main,
-            ["report", *command, "--no-cache", *options, str(FIXTURES)],
+            ["report", *command, "--no-cache", *options, *OTHER_FIXTURES],
             color=True,
         )
         assert result.exit_code == 0, result.output
@@ -1275,7 +1278,7 @@ def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
 def test_report_operation_with_legacy_flags_the_md5_row() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "operation", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+        ["report", "operation", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
         color=True,
     )
     assert "\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n" in result.stdout
@@ -1293,7 +1296,7 @@ def test_report_policy_needs_policy() -> None:
 def test_report_policy_on_fixtures() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "policy", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+        ["report", "policy", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
     )
     assert result.exit_code == 0, result.output
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
@@ -1307,7 +1310,7 @@ def test_report_policy_on_fixtures() -> None:
 
 def test_report_policy_only_violations_with_several_policies() -> None:
     args = ["report", "policy", "--no-cache", "--policy", str(LEGACY)]
-    args += ["--policy", str(QUANTUM), str(FIXTURES)]
+    args += ["--policy", str(QUANTUM), *OTHER_FIXTURES]
     default = CliRunner().invoke(main, args)
     assert default.exit_code == 0, default.output
     assert "\n  quantum-vulnerable (Undecided)\n" in default.stdout
@@ -1333,7 +1336,7 @@ def test_report_policy_only_violations() -> None:
             str(LEGACY),
             "--only",
             "violations",
-            str(FIXTURES),
+            *OTHER_FIXTURES,
         ],
     )
     assert result.exit_code == 0, result.output

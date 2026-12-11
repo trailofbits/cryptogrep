@@ -4,27 +4,18 @@
 # Set GO_SRC to the 'src' directory of an unpacked go1.27.5 source release to
 # use it instead of downloading one.
 set -eu
-GO=go1.27.5
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-if [ -n "${GO_SRC:-}" ]; then
-    src=$GO_SRC
-else
-    curl -sSfL "https://go.dev/dl/$GO.src.tar.gz" | tar -xz -C "$tmp" go/VERSION go/src
-    src=$tmp/go/src
-fi
-if [ "$(head -n 1 "$src/../VERSION")" != "$GO" ]; then
-    echo "'$src' is not the source of $GO" >&2
-    exit 1
-fi
+. scripts/catalogs/common.sh
+go_source
 mkdir "$tmp/lib"
-cp -R "$src/crypto" "$src/hash" "$tmp/lib/"
+cp -R "$gosrc/crypto" "$gosrc/hash" "$tmp/lib/"
 # Checksums, not cryptography.
 rm -rf "$tmp/lib/hash/adler32" "$tmp/lib/hash/crc32" "$tmp/lib/hash/crc64" \
     "$tmp/lib/hash/fnv" "$tmp/lib/hash/maphash"
 uv run cryptogrep build -l go -n crypto --library-version "$GO" \
     --exclude mlkemtest/ \
-    --types-from "$src" \
+    --types-from "$gosrc" \
     --field 'crypto/tls.Config.InsecureSkipVerify' \
     --field 'crypto/tls.Config.MinVersion' \
     --field 'crypto/tls.Config.MaxVersion' \

@@ -1,0 +1,48 @@
+# Shared steps of the Go catalog builds. Source it from a build script after
+# `set -eu`, `tmp=$(mktemp -d)` and `trap 'rm -rf "$tmp"' EXIT`.
+GO=go1.27.5
+
+# Sets gosrc to the 'src' directory of the Go source release, downloading it
+# unless GO_SRC names an unpacked copy.
+go_source() {
+    if [ -n "${GO_SRC:-}" ]; then
+        gosrc=$GO_SRC
+    else
+        curl -sSfL "https://go.dev/dl/$GO.src.tar.gz" | tar -xz -C "$tmp" go/VERSION go/src
+        gosrc=$tmp/go/src
+    fi
+    if [ "$(head -n 1 "$gosrc/../VERSION")" != "$GO" ]; then
+        echo "'$gosrc' is not the source of $GO" >&2
+        exit 1
+    fi
+}
+
+# Sets types to a directory with the Go packages that no shipped catalog
+# describes: everything but crypto/ and hash/. Library types that embed or
+# alias a standard library crypto type then keep it as a base, which the
+# crypto catalog resolves, instead of copies of its members.
+go_types() {
+    go_source
+    types=$tmp/types
+    mkdir "$types"
+    for entry in "$gosrc"/*; do
+        case ${entry##*/} in
+            crypto | hash) ;;
+            *) ln -s "$entry" "$types/" ;;
+        esac
+    done
+}
+
+# checkout URL TAG DIR: a shallow clone of URL at TAG in $src/DIR, unless SRC
+# names a directory that already holds DIR at that tag.
+checkout() {
+    src=${SRC:-$tmp/src}
+    if [ -z "${SRC:-}" ]; then
+        mkdir -p "$src"
+        git clone -q --depth 1 --branch "$2" "$1" "$src/$3"
+    fi
+    if [ "$(git -C "$src/$3" describe --tags --exact-match)" != "$2" ]; then
+        echo "'$src/$3' is not at $2" >&2
+        exit 1
+    fi
+}

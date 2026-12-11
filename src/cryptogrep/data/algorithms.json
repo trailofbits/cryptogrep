@@ -736,6 +736,68 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 205",
+            "variants": {
+                "SLH-DSA-SHA2-128s": {
+                    "security_bits": 128,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 1); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 1
+                },
+                "SLH-DSA-SHA2-128f": {
+                    "security_bits": 128,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 1); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 1
+                },
+                "SLH-DSA-SHA2-192s": {
+                    "security_bits": 192,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 3); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 3
+                },
+                "SLH-DSA-SHA2-192f": {
+                    "security_bits": 192,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 3); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 3
+                },
+                "SLH-DSA-SHA2-256s": {
+                    "security_bits": 256,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 5); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 5
+                },
+                "SLH-DSA-SHA2-256f": {
+                    "security_bits": 256,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 5); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 5
+                },
+                "SLH-DSA-SHAKE-128s": {
+                    "security_bits": 128,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 1); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 1
+                },
+                "SLH-DSA-SHAKE-128f": {
+                    "security_bits": 128,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 1); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 1
+                },
+                "SLH-DSA-SHAKE-192s": {
+                    "security_bits": 192,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 3); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 3
+                },
+                "SLH-DSA-SHAKE-192f": {
+                    "security_bits": 192,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 3); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 3
+                },
+                "SLH-DSA-SHAKE-256s": {
+                    "security_bits": 256,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 5); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 5
+                },
+                "SLH-DSA-SHAKE-256f": {
+                    "security_bits": 256,
+                    "source": "FIPS 205, Section 11, Table 2 (security category 5); NIST IR 8547 (final, 2026), Table 3",
+                    "nist_quantum_level": 5
+                }
+            },
             "basis": "hash-based"
         },
         "Falcon": {

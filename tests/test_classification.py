@@ -511,6 +511,7 @@ def test_related_material_with_an_unknown_algorithm_takes_facts_from_parameters(
             },
             {"unknown": "runtime-value"},
         ),
+        ({"algorithm": "SLH-DSA"}, {"unknown": "runtime-value"}),
         ({"algorithm": "ML-DSA-65"}, 192),
         # Hashes have no strength, whichever variant it is.
         ({"algorithm": "SHA-2"}, None),

@@ -82,9 +82,10 @@ class Plugin(LanguagePlugin):
         """What header files declare (see `Definitions`)."""
         if not path.suffix.lower().startswith(".h"):
             return []
-        data, tree, _ = self.parse(path, grammar)
+        data, tree, grammar = self.parse(path, grammar)
         module = header_module(path, root)
-        return Definitions(data, module).translation_unit(tree.root_node)
+        definitions = Definitions(data, module, cpp=grammar == "cpp")
+        return definitions.translation_unit(tree.root_node)
 
     def reexports(
         self, path: Path, root: Path, grammar: str | None = None
@@ -114,7 +115,23 @@ class Plugin(LanguagePlugin):
     def resolve_type(
         self, name: str, owner: str, types: Mapping[str, str]
     ) -> TypeRef | None:
-        return TypeRef(types[name], name) if name in types else None
+        """
+        C++ lookup of a type named in `owner`'s declaration: for owner
+        `A::B::f`, `A::B::name`, then `A::name`, then `name` (a leading `::`
+        names only the global namespace).
+        """
+        if name.startswith("::"):
+            candidates = [name[2:]]
+        else:
+            scopes = owner.split("::")[:-1]
+            candidates = [
+                "::".join([*scopes[:length], name])
+                for length in range(len(scopes), -1, -1)
+            ]
+        for candidate in candidates:
+            if candidate in types:
+                return TypeRef(types[candidate], candidate)
+        return None
 
     def module_files(self, root: Path, module: str) -> list[Path]:
         """The header `module` (e.g. `openssl/evp.h`) under `root`, if it exists."""

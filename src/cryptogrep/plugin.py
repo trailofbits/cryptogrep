@@ -47,7 +47,8 @@ class LanguagePlugin(ABC):
       - `language.toml` with `name` (the package name), `[grammars]`, which
         maps each tree-sitter-language-pack grammar the plugin uses to the
         file extensions it parses (the first grammar also parses files
-        with other extensions), and optionally `library_excludes`, exclude
+        with other extensions), optionally `separator` (between a type and
+        its members in catalog names, `.` by default) and `library_excludes`, exclude
         patterns for paths in a library's source that are not part of its
         API (used to build catalogs)
       - `queries/<grammar>.scm` with the tree-sitter queries the plugin
@@ -65,6 +66,7 @@ class LanguagePlugin(ABC):
                 f"match the plugin package name {directory.name!r}"
             )
         self.name: str = config["name"]
+        self.separator: str = config.get("separator", ".")
         self.grammars: dict[str, Grammar] = {}
         self.queries: dict[str, tree_sitter.Query] = {}
         self._by_extension: dict[str, str] = {}

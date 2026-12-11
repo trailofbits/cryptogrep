@@ -103,3 +103,126 @@ def test_only_headers_have_definitions(tmp_path: Path) -> None:
     source = tmp_path / "a.c"
     source.write_text("int f(void) { return 0; }\n")
     assert load_plugin("cpp").definitions(source, tmp_path) == []
+
+
+def cpp(tmp_path: Path, text: str) -> list[Definition]:
+    return definitions(tmp_path, text, "cpp")
+
+
+def test_qualified_names_from_namespaces(tmp_path: Path) -> None:
+    found = cpp(
+        tmp_path,
+        "namespace A { namespace B { int f(); } }\n"
+        "namespace A::C { inline namespace v1 { int g(); } }\n"
+        "namespace { int hidden(); }\n"
+        "int top();\n",
+    )
+    assert names(found) == ["A::B::f", "A::C::g", "top"]
+
+
+HASH = """\
+namespace Botan {
+class HashFunction : public Buffered_Computation, private Hidden {
+  public:
+    static std::unique_ptr<HashFunction> create(std::string_view name);
+    virtual void update(const uint8_t in[], size_t len) = 0;
+    size_t size() const { return 0; }
+    HashFunction();
+    ~HashFunction();
+    bool operator==(const HashFunction &other) const;
+    Buffered_Computation *base;
+    class Inner {};
+  private:
+    int secret_;
+};
+}
+"""
+
+
+def test_classes_with_public_members_and_bases(tmp_path: Path) -> None:
+    assert cpp(tmp_path, HASH) == [
+        Definition(
+            MODULE,
+            "Botan::HashFunction",
+            is_type=True,
+            bases=(TypeRef("", "Buffered_Computation"),),
+        ),
+        Definition(
+            MODULE,
+            "Botan::HashFunction::create",
+            returns=(TypeRef("", "HashFunction"),),
+        ),
+        Definition(MODULE, "Botan::HashFunction::update"),
+        Definition(MODULE, "Botan::HashFunction::size"),
+        Definition(
+            MODULE,
+            "Botan::HashFunction::base",
+            is_field=True,
+            value_type=TypeRef("", "Buffered_Computation"),
+        ),
+        Definition(MODULE, "Botan::HashFunction::Inner", is_type=True),
+    ]
+
+
+def test_access_specifiers(tmp_path: Path) -> None:
+    found = cpp(
+        tmp_path,
+        "class C { int hidden(); public: int shown(); protected: int p(); };\n"
+        "struct S { int shown(); private: int hidden(); };\n"
+        "class D : Base {};\nstruct E : Base {};\n",
+    )
+    assert found == [
+        Definition(MODULE, "C", is_type=True),
+        Definition(MODULE, "C::shown"),
+        Definition(MODULE, "S", is_type=True),
+        Definition(MODULE, "S::shown"),
+        Definition(MODULE, "D", is_type=True),
+        Definition(MODULE, "E", is_type=True, bases=(TypeRef("", "Base"),)),
+    ]
+
+
+def test_aliases_and_enums(tmp_path: Path) -> None:
+    found = cpp(
+        tmp_path,
+        "namespace N {\nusing H = ::Botan::HashFunction;\ntypedef Other T;\n"
+        "enum class E { a };\nenum F { b };\n"
+        "class C { public: using Ptr = Other; };\n}\n",
+    )
+    assert found == [
+        Definition(
+            MODULE, "N::H", is_type=True, bases=(TypeRef("", "::Botan::HashFunction"),)
+        ),
+        Definition(MODULE, "N::T", is_type=True, bases=(TypeRef("", "Other"),)),
+        Definition(MODULE, "N::E", is_type=True),
+        Definition(MODULE, "N::F", is_type=True),
+        Definition(MODULE, "N::C", is_type=True),
+        Definition(MODULE, "N::C::Ptr", is_type=True, bases=(TypeRef("", "Other"),)),
+    ]
+
+
+def test_template_classes_are_types(tmp_path: Path) -> None:
+    found = cpp(
+        tmp_path,
+        "template <typename T> class GCM : public Mode<T> { public: void x(); };\n"
+        "template <typename T> T *make();\n",
+    )
+    assert found == [
+        Definition(MODULE, "GCM", is_type=True, bases=(TypeRef("", "Mode"),)),
+        Definition(MODULE, "GCM::x"),
+        Definition(MODULE, "make", returns=(TypeRef("", "T"),)),
+    ]
+
+
+def test_out_of_class_definitions_in_headers(tmp_path: Path) -> None:
+    found = cpp(tmp_path, "namespace N { inline int C::get() { return 0; } }\n")
+    assert names(found) == ["N::C::get"]
+
+
+def test_cpp_types_are_resolved_in_enclosing_scopes() -> None:
+    plugin = load_plugin("cpp")
+    types = {"A::B::X": "a.h", "A::X": "b.h", "X": "c.h", "A::Y": "d.h"}
+    assert plugin.resolve_type("X", "A::B::f", types) == TypeRef("a.h", "A::B::X")
+    assert plugin.resolve_type("Y", "A::B::f", types) == TypeRef("d.h", "A::Y")
+    assert plugin.resolve_type("::X", "A::B::f", types) == TypeRef("c.h", "X")
+    assert plugin.resolve_type("B::X", "A::f", types) == TypeRef("a.h", "A::B::X")
+    assert plugin.resolve_type("Z", "A::f", types) is None

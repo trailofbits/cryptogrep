@@ -670,3 +670,51 @@ def test_a_type_is_found_through_the_header_that_includes_it(tmp_path: Path) -> 
     scanner = create_scanner(["cpp"], [tmp_path / "catalogs"])
     [finding] = scanner.scan([source]).findings
     assert (finding.module, finding.symbol) == ("lib/core.h", "core")
+
+
+def write_botan(root: Path) -> None:
+    include = root / "include" / "botan"
+    write(
+        include / "buf_comp.h",
+        "namespace Botan {\nclass Buffered_Computation {\n  public:\n"
+        "    void update(const uint8_t in[], size_t length);\n};\n}\n",
+    )
+    write(
+        include / "hash.h",
+        "#include <botan/buf_comp.h>\nnamespace Botan {\n"
+        "class HashFunction : public Buffered_Computation {\n  public:\n"
+        "    static std::unique_ptr<HashFunction> create(std::string_view name);\n"
+        "    virtual void final(uint8_t out[]);\n};\n}\n",
+    )
+
+
+def test_build_resolves_cpp_references_in_enclosing_namespaces(
+    tmp_path: Path,
+) -> None:
+    write_botan(tmp_path)
+    modules = json.loads(
+        build_catalog(load_plugin("cpp"), tmp_path, "Botan", "3").catalog
+    )["modules"]
+    assert modules["botan/hash.h"]["types"] == {
+        "Botan::HashFunction": [
+            {"module": "botan/buf_comp.h", "name": "Botan::Buffered_Computation"}
+        ]
+    }
+    assert modules["botan/hash.h"]["returns"] == {
+        "Botan::HashFunction::create": [
+            {"module": "botan/hash.h", "name": "Botan::HashFunction"}
+        ]
+    }
+
+
+def test_build_copies_cpp_base_members_onto_subtypes(tmp_path: Path) -> None:
+    write_botan(tmp_path)
+    modules = json.loads(
+        build_catalog(load_plugin("cpp"), tmp_path, "Botan", "3").catalog
+    )["modules"]
+    assert modules["botan/hash.h"]["symbols"] == [
+        "Botan::HashFunction",
+        "Botan::HashFunction::create",
+        "Botan::HashFunction::final",
+        "Botan::HashFunction::update",
+    ]

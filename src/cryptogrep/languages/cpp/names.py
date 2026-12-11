@@ -16,6 +16,9 @@ WRAPPERS = frozenset(
         "reference_declarator",
     }
 )
+# Class templates whose values `->` and `*` reach a value of their first
+# template argument, so a function that returns one returns that type.
+SMART_POINTERS = frozenset({"std::unique_ptr", "std::shared_ptr"})
 NAMES = frozenset(
     {
         "identifier",

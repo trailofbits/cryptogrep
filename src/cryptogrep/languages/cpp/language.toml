@@ -1,4 +1,6 @@
 name = "cpp"
+# Between a class and its members in catalog names: `Botan::HashFunction::create`.
+separator = "::"
 
 # Grammar -> the file extensions it parses. C files use the C grammar: the
 # C++ grammar drops calls in C code that uses `new` or `class` as names.

@@ -281,6 +281,7 @@ class _TypeSources:
         read: Callable[[Path, Path], list[Definition]],
     ) -> None:
         self._plugin = plugin
+        self.separator = plugin.separator
         self.roots = roots
         self._read = read
         self._modules: dict[str, list[Definition]] = {}
@@ -323,7 +324,11 @@ class _TypeSources:
         definitions = self.module(ref.module)
         for definition in definitions:
             if definition.is_type and definition.name == ref.name:
-                members = [d for d in definitions if d.name.startswith(f"{ref.name}.")]
+                members = [
+                    d
+                    for d in definitions
+                    if d.name.startswith(f"{ref.name}{self.separator}")
+                ]
                 return definition, members
         return None
 
@@ -374,7 +379,7 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
         if d.is_type:
             library_types[TypeRef(d.module, d.name)] = (d, [])
     for d in definitions:
-        owner, _, rest = d.name.partition(".")
+        owner, _, rest = d.name.rpartition(sources.separator)
         if rest and (found := library_types.get(TypeRef(d.module, owner))):
             found[1].append(d)
     result: list[Definition] = []

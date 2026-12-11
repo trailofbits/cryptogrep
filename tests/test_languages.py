@@ -187,3 +187,8 @@ def test_an_extension_in_two_grammars_is_rejected(
             module.Plugin()
     finally:
         monkeypatch.delitem(sys.modules, "twice", raising=False)
+
+
+def test_member_separators() -> None:
+    assert load_plugin("go").separator == "."
+    assert load_plugin("cpp").separator == "::"

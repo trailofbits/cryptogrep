@@ -494,6 +494,34 @@ def test_related_material_with_an_unknown_algorithm_takes_facts_from_parameters(
     assert facts["quantum_safe"] is False
 
 
+@pytest.mark.parametrize(
+    ("data", "bits"),
+    [
+        # A family whose parameter sets have different strengths.
+        ({"algorithm": "ML-DSA"}, {"unknown": "runtime-value"}),
+        (
+            {"algorithm": "ML-KEM", "operation": "encapsulate"},
+            {"unknown": "runtime-value"},
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "algorithm": "ML-DSA",
+            },
+            {"unknown": "runtime-value"},
+        ),
+        ({"algorithm": "ML-DSA-65"}, 192),
+        # Hashes have no strength, whichever variant it is.
+        ({"algorithm": "SHA-2"}, None),
+    ],
+)
+def test_a_family_of_parameter_sets_has_unknown_bits(
+    data: dict[str, Any], bits: object
+) -> None:
+    assert found(data).to_dict(default_registry()).get("security_bits") == bits
+
+
 def test_to_dict_round_trips_the_facts() -> None:
     registry = default_registry()
     data = {

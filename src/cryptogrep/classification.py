@@ -221,9 +221,10 @@ class Classification:
         length, curve or group; for keys, domain parameters and other related
         material, the same when they name their algorithm, else from their
         curve or group. Unknown when a parameter it needs is unknown or not
-        given (a catalog that does not state a key length means it is chosen
-        at run time). None when nothing here has a strength (hashes, MACs,
-        keys without an algorithm, curve or group).
+        given (a catalog that does not state a key length, or the parameter
+        set of a family such as ML-DSA, means it is chosen at run time).
+        None when nothing here has a strength (hashes, MACs, keys without an
+        algorithm, curve or group).
         """
         if self.algorithm is None or self._by_parameter():
             if self.asset_type != "related-crypto-material":
@@ -256,6 +257,13 @@ class Classification:
         if algorithm.security_bits is not None:
             return algorithm.security_bits
         if algorithm.strength is None:
+            # A family of parameter sets, such as ML-DSA, has its variant's
+            # strength; without one, the variant is chosen at run time.
+            strengths = self._of_variants(registry, id, lambda a: a.security_bits)
+            if len(strengths) == 1 and None not in strengths:
+                return strengths.pop()
+            if strengths - {None}:
+                return Unknown("runtime-value")
             return None
         key_bits = self.key_bits if isinstance(self.key_bits, int) else None
         curve = self.curve if isinstance(self.curve, str) else None

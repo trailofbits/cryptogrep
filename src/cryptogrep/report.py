@@ -39,8 +39,6 @@ class Table:
     right_aligned: set[int] = field(default_factory=set)
     # Each row is (cells, flagged).
     rows: list[tuple[list[str], bool]] = field(default_factory=list)
-    # A line shown under the title.
-    note: str | None = None
 
 
 def render(tables: Sequence[Table], min_widths: Sequence[int]) -> str:
@@ -70,10 +68,7 @@ def _render_table(table: Table, widths: list[int]) -> str:
 
     title = click.style(f"\n  {table.name}", fg="red" if table.flagged else "blue")
     title += f" ({table.kind})" + (" 💥" if table.flagged else "")
-    lines = [title]
-    if table.note is not None:
-        lines.append(f"  {table.note}")
-    lines += [border, row(table.headers, "yellow"), border]
+    lines = [title, border, row(table.headers, "yellow"), border]
     for cells, flagged in table.rows:
         lines.append(row(cells, "red") + " 💥" if flagged else row(cells, None))
     lines.append(border)
@@ -261,7 +256,6 @@ def policy_report(
             True,
             columns,
             {3},
-            note=rule.message,
         )
         for finding in _by_location(violations[(index, rule_index)]):
             table.rows.append((_policy_cells(finding), False))

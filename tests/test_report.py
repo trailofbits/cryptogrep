@@ -375,9 +375,7 @@ def test_policy_report() -> None:
 
 def test_policy_report_colors() -> None:
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, BETA))
-    assert report.startswith(
-        "\x1b[31m\n  alpha A1\x1b[0m (Policy violations) 💥\n  No MD5.\n+"
-    )
+    assert report.startswith("\x1b[31m\n  alpha A1\x1b[0m (Policy violations) 💥\n+")
     assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
     # Rows are never colored; the title carries the flag.
     assert "\x1b[31m|" not in report and "| \x1b[31m" not in report
@@ -396,7 +394,6 @@ def test_policy_report_empty() -> None:
 POLICY_REPORT = (
     "\n"
     + "  alpha A1 (Policy violations) 💥\n"
-    + "  No MD5.\n"
     + "+"
     + "-" * 88
     + "+\n"
@@ -412,7 +409,6 @@ POLICY_REPORT = (
     + "+\n"
     + "\n"
     + "  alpha A2 (Policy violations) 💥\n"
-    + "  Really no MD5.\n"
     + "+"
     + "-" * 88
     + "+\n"
@@ -428,7 +424,6 @@ POLICY_REPORT = (
     + "+\n"
     + "\n"
     + "  alpha A3 (Policy violations) 💥\n"
-    + "  No DES.\n"
     + "+"
     + "-" * 88
     + "+\n"
@@ -444,7 +439,6 @@ POLICY_REPORT = (
     + "+\n"
     + "\n"
     + "  beta B1 (Policy violations) 💥\n"
-    + "  Too weak.\n"
     + "+"
     + "-" * 88
     + "+\n"

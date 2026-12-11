@@ -212,9 +212,8 @@ findings that are unknown under it like violations.
 Reports highlight flagged findings in red with 💥: the rows of `report
 libraries`, the titles of `report hotspots`, and the titles and rows of
 `report algorithm` and `report operation`. `report policy` shows one table
-per violated rule, titled by the policy and rule with the rule's message
-underneath, and one table per policy of the findings it cannot decide, with
-the facts it could not decide (`security_bits: runtime-value`). `scan` adds
+per violated rule, titled by the policy and rule, and one table per policy
+of the findings it cannot decide, with the facts it could not decide (`security_bits: runtime-value`). `scan` adds
 each finding's results to the JSON (see [JSON output](#json-output)).
 
 - `--only violations` or `--only unknown` (repeatable) keeps only the

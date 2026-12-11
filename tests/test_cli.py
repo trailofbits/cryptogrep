@@ -1296,10 +1296,8 @@ def test_report_policy_on_fixtures() -> None:
         ["report", "policy", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
     )
     assert result.exit_code == 0, result.output
-    assert result.stdout.startswith(
-        "\n  legacy BROKEN-HASH (Policy violations) 💥\n"
-        "  Broken hash function, never approved by NIST.\n"
-    )
+    assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
+    assert "never approved by NIST" not in result.stdout
     assert "| go/stdlib.go#L23-L23      | MD5 " in result.stdout
     assert "\n  legacy (Undecided)\n" in result.stdout
     assert "security_bits: runtime-value" in result.stdout

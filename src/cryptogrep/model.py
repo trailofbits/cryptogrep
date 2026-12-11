@@ -184,6 +184,12 @@ class Definition:
     value_type: TypeRef | None = None
     # Set for fields of struct types, which catalogs list only when asked to.
     is_field: bool = False
+    # Set for interface types, whose methods a type defined from them keeps.
+    is_interface: bool = False
+    # The type a type is defined from, e.g. `Y` in Go's `type X Y`. X has
+    # Y's fields and the members Y inherits, and Y's own methods only if Y
+    # is an interface. Building a catalog resolves this into bases.
+    defined_from: TypeRef | None = None
 
 
 @dataclass(frozen=True)

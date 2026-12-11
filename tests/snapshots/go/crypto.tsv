@@ -764,7 +764,6 @@ crypto/x509	IncompatibleUsage	library				symbol
 crypto/x509	IncorrectPasswordError	library				symbol
 crypto/x509	InsecureAlgorithmError	library				symbol
 crypto/x509	InsecureAlgorithmError.Error	library				symbol
-crypto/x509	InsecureAlgorithmError.String	library				symbol
 crypto/x509	InvalidReason	library				symbol
 crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
 crypto/x509	KeyUsage	library				symbol

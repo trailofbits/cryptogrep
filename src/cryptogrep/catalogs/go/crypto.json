@@ -2793,7 +2793,6 @@
                 "IncorrectPasswordError",
                 "InsecureAlgorithmError",
                 "InsecureAlgorithmError.Error",
-                "InsecureAlgorithmError.String",
                 "InvalidReason",
                 "IsEncryptedPEMBlock",
                 "KeyUsage",
@@ -2901,12 +2900,7 @@
                 "ConstraintViolationError": [],
                 "ExtKeyUsage": [],
                 "HostnameError": [],
-                "InsecureAlgorithmError": [
-                    {
-                        "module": "crypto/x509",
-                        "name": "SignatureAlgorithm"
-                    }
-                ],
+                "InsecureAlgorithmError": [],
                 "InvalidReason": [],
                 "KeyUsage": [],
                 "OID": [],

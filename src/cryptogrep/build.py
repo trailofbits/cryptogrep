@@ -118,10 +118,23 @@ def build_catalog(
             bases=tuple(map(qualify, d.bases)),
             returns=tuple(r and qualify(r) for r in d.returns),
             value_type=d.value_type and qualify(d.value_type),
+            defined_from=d.defined_from and qualify(d.defined_from),
         )
         for d in found
     ]
     sources = _TypeSources(plugin, type_roots, definitions)
+    library_types = {
+        TypeRef(d.module, d.name): d for d in library_definitions if d.is_type
+    }
+    library_modules = {d.module for d in library_definitions}
+
+    def lookup(ref: TypeRef) -> Definition | None:
+        if ref.module in library_modules:
+            return library_types.get(ref)
+        source = sources.type(ref) if sources.roots else None
+        return source and source[0]
+
+    library_definitions = [_resolve_defined(d, lookup) for d in library_definitions]
     library_definitions = _inherit(library_definitions, sources)
     declared = {TypeRef(d.module, d.name) for d in library_definitions if d.is_type}
     modules_built = {d.module for d in library_definitions}
@@ -195,9 +208,17 @@ class _TypeSources:
                     return None
                 return ref
 
+            own = {d.name: d for d in found if d.is_type}
+
+            def lookup(ref: TypeRef) -> Definition | None:
+                if ref.module == module:
+                    return own.get(ref.name)
+                source = self.type(ref)
+                return source and source[0]
+
             self._modules[module] = [
                 dataclasses.replace(
-                    d,
+                    _resolve_defined(d, lookup),
                     returns=tuple(map(known, d.returns)),
                     value_type=known(d.value_type),
                 )
@@ -215,10 +236,40 @@ class _TypeSources:
         return None
 
 
+def _resolve_defined(
+    definition: Definition,
+    lookup: Callable[[TypeRef], Definition | None],
+    seen: frozenset[TypeRef] = frozenset(),
+) -> Definition:
+    """
+    Resolves the type that `definition` is defined from into its bases: that
+    type if it is an interface, and otherwise the bases it has, or none if
+    it is unknown. `defined_from` is left naming the type whose fields
+    `definition` has, the first one along the chain that is not defined from
+    another.
+    """
+    ref = definition.defined_from
+    if ref is None:
+        return definition
+    seen = seen | {TypeRef(definition.module, definition.name)}
+    source = lookup(ref) if ref not in seen else None
+    if source is None:
+        return dataclasses.replace(definition, defined_from=None)
+    source = _resolve_defined(source, lookup, seen)
+    if source.is_interface:
+        return dataclasses.replace(
+            definition, bases=(ref,), is_interface=True, defined_from=None
+        )
+    return dataclasses.replace(
+        definition, bases=source.bases, defined_from=source.defined_from or ref
+    )
+
+
 def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Definition]:
     """
     Copies the members that types inherit onto the types, nearest base
-    first, unless a type has a member of that name already: from the
+    first, unless a type has a member of that name already: the fields of
+    the type a type is defined from, and the members of bases from the
     library's own types, whose bases stay, and from type sources, whose
     bases are dropped. Copies let a classification say what an inherited
     member does on each type, e.g. that `hash.Hash32.Write` feeds a
@@ -235,10 +286,28 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
         if rest and (found := library_types.get(TypeRef(d.module, owner))):
             found[1].append(d)
     result: list[Definition] = []
+
+    def find(ref: TypeRef) -> tuple[Definition, list[Definition]] | None:
+        if ref.module in modules:
+            return library_types.get(ref)
+        return sources.type(ref) if sources.roots else None
+
+    def copy(into: Definition, owner: TypeRef, members: list[Definition]) -> None:
+        for member in members:
+            name = f"{into.name}{member.name[len(owner.name) :]}"
+            if (into.module, name) not in names:
+                names.add((into.module, name))
+                result.append(
+                    dataclasses.replace(member, module=into.module, name=name)
+                )
+
     for d in definitions:
         if not d.is_type:
             result.append(d)
             continue
+        if d.defined_from and (source := find(d.defined_from)):
+            fields = [member for member in source[1] if member.is_field]
+            copy(d, d.defined_from, fields)
         kept: list[TypeRef] = []
         queue = deque(d.bases)
         seen: set[TypeRef] = {TypeRef(d.module, d.name)}
@@ -247,24 +316,13 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
             if base in seen:
                 continue
             seen.add(base)
-            if base.module in modules:
-                source = library_types.get(base)
-                if base in d.bases:
-                    kept.append(base)
-            else:
-                source = sources.type(base) if sources.roots else None
-                if source is None and base in d.bases:
-                    kept.append(base)
+            source = find(base)
+            if base in d.bases and (base.module in modules or source is None):
+                kept.append(base)
             if source is None:
                 continue
             source_type, members = source
-            for member in members:
-                name = f"{d.name}{member.name[len(base.name) :]}"
-                if (d.module, name) not in names:
-                    names.add((d.module, name))
-                    result.append(
-                        dataclasses.replace(member, module=d.module, name=name)
-                    )
+            copy(d, base, members)
             queue.extend(source_type.bases)
         result.append(dataclasses.replace(d, bases=tuple(kept)))
     return result

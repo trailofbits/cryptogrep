@@ -658,12 +658,22 @@ class _Definitions:
         returns: tuple[TypeRef | None, ...] = (),
         value_type: TypeRef | None = None,
         is_field: bool = False,
+        is_interface: bool = False,
+        defined_from: TypeRef | None = None,
     ) -> None:
         """Adds `name` if it is exported, i.e. each of its parts is capitalised."""
         if all(part[:1].isupper() for part in name.split(SEPARATOR)):
             self.found.append(
                 Definition(
-                    self.module, name, is_type, bases, returns, value_type, is_field
+                    self.module,
+                    name,
+                    is_type,
+                    bases,
+                    returns,
+                    value_type,
+                    is_field,
+                    is_interface,
+                    defined_from,
                 )
             )
 
@@ -751,9 +761,24 @@ class _Definitions:
                         value_type=self.ref(type_node),
                         is_field=True,
                     )
-        elif base := self.ref(body):
-            bases.append(base)
-        self.add(name, is_type=True, bases=tuple(bases))
+        elif spec.type == "type_alias":
+            if base := self.ref(body):
+                bases.append(base)
+        else:
+            # `type X Y`: which of Y's members X has depends on what Y is,
+            # which only the whole library tells. A defined pointer type
+            # has no methods.
+            if body.type != "pointer_type":
+                self.add(name, is_type=True, defined_from=self.ref(body))
+            else:
+                self.add(name, is_type=True)
+            return
+        self.add(
+            name,
+            is_type=True,
+            bases=tuple(bases),
+            is_interface=body.type == "interface_type",
+        )
 
     def values(self, node: tree_sitter.Node) -> None:
         specs = node.named_children

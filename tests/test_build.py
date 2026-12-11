@@ -280,7 +280,11 @@ def test_go_definitions_with_type_facts(tmp_path: Path) -> None:
         ),
         Definition("aead", "Primitive.Rotate", returns=(key, TypeRef("aead", "error"))),
         Definition(
-            "aead", "Primitive", is_type=True, bases=(TypeRef("crypto/cipher", "AEAD"),)
+            "aead",
+            "Primitive",
+            is_type=True,
+            bases=(TypeRef("crypto/cipher", "AEAD"),),
+            is_interface=True,
         ),
         Definition("aead", "Default", value_type=key),
         Definition("aead", "Key.Clone", returns=(key,)),
@@ -292,13 +296,17 @@ def test_go_definitions_of_values(tmp_path: Path) -> None:
         tmp_path / "tls" / "tls.go",
         "package tls\n"
         "type Version uint16\n"
+        "type Alias = Version\n"
         "const (\n  VersionTLS10 Version = iota\n  VersionTLS11\n  hidden\n)\n"
         "const Max, Min = 2, 1\n"
         "var Reader, err = open()\n",
     )
     version = TypeRef("tls", "Version")
     assert load_plugin("go").definitions(path, tmp_path) == [
-        Definition("tls", "Version", is_type=True, bases=(TypeRef("tls", "uint16"),)),
+        Definition(
+            "tls", "Version", is_type=True, defined_from=TypeRef("tls", "uint16")
+        ),
+        Definition("tls", "Alias", is_type=True, bases=(version,)),
         Definition("tls", "VersionTLS10", value_type=version),
         Definition("tls", "VersionTLS11", value_type=version),
         Definition("tls", "Max"),
@@ -481,6 +489,70 @@ def test_build_copies_members_of_library_bases(tmp_path: Path) -> None:
         ]
         assert box["returns"]["Outer.Seal"] == [{"module": "hash", "name": "Hash32"}]
         assert box["fields"] == {"Outer.Inner": {"module": "box", "name": "Inner"}}
+
+
+def test_build_gives_a_defined_type_the_members_go_gives_it(tmp_path: Path) -> None:
+    write(
+        tmp_path / "std" / "hash" / "hash.go",
+        "package hash\ntype Hash interface {\n  Sum(b []byte) []byte\n}\n"
+        "type Named Hash\n",
+    )
+    write(
+        tmp_path / "lib" / "box" / "box.go",
+        'package box\nimport "hash"\n'
+        "type Alg int\n"
+        'func (a Alg) String() string { return "" }\n'
+        "type Insecure Alg\n"
+        "type Inner struct {\n  Key []byte\n}\n"
+        "func (i Inner) Seal() {}\n"
+        "type Base struct {\n  Inner\n  Raw []byte\n}\n"
+        "func (b Base) Open() {}\n"
+        "type Derived Base\n"
+        "type Again Derived\n"
+        "type AEAD interface {\n  Seal()\n}\n"
+        "type Primitive AEAD\n"
+        "type Digest hash.Named\n"
+        "type Pointer *Base\n",
+    )
+    for type_roots in ([tmp_path / "std"], []):
+        result = build_catalog(
+            load_plugin("go"),
+            tmp_path / "lib",
+            "box",
+            "v1",
+            type_roots=type_roots,
+            fields=["box.*"],
+        )
+        box = json.loads(result.catalog)["modules"]["box"]
+        # Only an interface gives a type defined from it its methods; a
+        # struct gives it its fields and the members it promotes. A type
+        # source's interface is not kept as a base, but its members are
+        # copied; an unknown type gives nothing, and so does a pointer.
+        inner = [{"module": "box", "name": "Inner"}]
+        assert box["types"] == {
+            "AEAD": [],
+            "Again": inner,
+            "Alg": [],
+            "Base": inner,
+            "Derived": inner,
+            "Digest": [],
+            "Inner": [],
+            "Insecure": [],
+            "Pointer": [],
+            "Primitive": [{"module": "box", "name": "AEAD"}],
+        }
+        digest = ["Digest.Sum"] if type_roots else []
+        assert box["symbols"] == sorted(
+            [
+                *("AEAD", "AEAD.Seal", "Alg", "Alg.String", "Insecure"),
+                *("Inner", "Inner.Key", "Inner.Seal"),
+                *("Base", "Base.Inner", "Base.Key", "Base.Open", "Base.Raw"),
+                *("Base.Seal", "Derived", "Derived.Inner", "Derived.Key"),
+                *("Derived.Raw", "Derived.Seal", "Again", "Again.Inner"),
+                *("Again.Key", "Again.Raw", "Again.Seal"),
+                *("Primitive", "Primitive.Seal", "Digest", *digest, "Pointer"),
+            ]
+        )
 
 
 def test_build_warns_about_unreadable_type_source_files(

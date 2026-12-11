@@ -3895,7 +3895,6 @@
                 "InsecureAlgorithmError.Error": {
                     "note": "an error value or type"
                 },
-                "InsecureAlgorithmError.String": {},
                 "KeyUsageCRLSign": {
                     "note": "certificate key usage bits"
                 },

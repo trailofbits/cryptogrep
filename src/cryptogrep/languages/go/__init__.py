@@ -351,6 +351,21 @@ class _Walker:
                     self.record(symbol, node)
                     return (self.catalog.field_type(symbol),)
             return (binding.type,) if isinstance(binding, Value) else ()
+        if kind == "binary_expression":
+            # Generated code chains thousands of operands (`"" + "..." + ...`),
+            # deeper than recursion allows, so walk the left operands in a
+            # loop. As before, a binary expression's value has no known type.
+            operands: list[tree_sitter.Node] = []
+            left: tree_sitter.Node | None = node
+            while left is not None and left.type == "binary_expression":
+                if right := _field(left, "right"):
+                    operands.append(right)
+                left = _field(left, "left")
+            if left is not None:
+                self.evaluate(left, scope)
+            for operand in reversed(operands):
+                self.evaluate(operand, scope)
+            return ()
         if kind == "call_expression":
             return self.call(node, scope)
         if kind == "selector_expression":

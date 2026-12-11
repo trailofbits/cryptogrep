@@ -169,3 +169,15 @@ def test_columns_count_each_invalid_byte_as_one_character(tmp_path: Path) -> Non
     file = local(source)
     [site] = load_plugin("go").scan_file(file, Catalog()).sites
     assert site.location == Location(file, 3, 25, 3, 32)
+
+
+def test_long_operator_chains(tmp_path: Path) -> None:
+    # Generated code chains thousands of operands, e.g. `"" + "..." + ...`.
+    source = tmp_path / "main.go"
+    chain = " + ".join(['"x"'] * 5000)
+    source.write_text(
+        f'package main\nimport "crypto/md5"\nconst s = {chain}\n'
+        "func main() { md5.Sum(nil) }\n"
+    )
+    sites = load_plugin("go").scan_file(local(source), Catalog()).sites
+    assert [s.text for s in sites] == ["md5.Sum"]

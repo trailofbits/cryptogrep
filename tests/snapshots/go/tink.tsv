@@ -271,7 +271,12 @@ github.com/tink-crypto/tink-go/v2/core/registry	NewKeyData	key	generate-key		alg
 github.com/tink-crypto/tink-go/v2/core/registry	Primitive				primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	PrimitiveFromKeyData				primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.DoesSupport	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.NewKey	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.NewKeyData	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.Primitive	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.PublicKeyData	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.TypeURL	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	RegisterKMSClient	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	RegisterKeyManager	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	UnregisterKeyManager	library				default

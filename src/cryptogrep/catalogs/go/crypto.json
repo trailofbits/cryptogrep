@@ -30,6 +30,8 @@
                 "MD5SHA1",
                 "MLDSAMu",
                 "MessageSigner",
+                "MessageSigner.Public",
+                "MessageSigner.Sign",
                 "MessageSigner.SignMessage",
                 "PrivateKey",
                 "PublicKey",
@@ -93,6 +95,12 @@
                     {
                         "module": "hash",
                         "name": "Hash"
+                    }
+                ],
+                "MessageSigner.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
                     }
                 ],
                 "Signer.Public": [
@@ -448,17 +456,49 @@
                     "module": "math/big",
                     "name": "Int"
                 },
+                "PrivateKey.G": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.P": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Parameters": {
+                    "module": "crypto/dsa",
+                    "name": "Parameters"
+                },
                 "PrivateKey.PublicKey": {
                     "module": "crypto/dsa",
                     "name": "PublicKey"
                 },
+                "PrivateKey.Q": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
                 "PrivateKey.X": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.G": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.P": {
                     "module": "math/big",
                     "name": "Int"
                 },
                 "PublicKey.Parameters": {
                     "module": "crypto/dsa",
                     "name": "Parameters"
+                },
+                "PublicKey.Q": {
+                    "module": "math/big",
+                    "name": "Int"
                 },
                 "PublicKey.Y": {
                     "module": "math/big",
@@ -590,16 +630,28 @@
                 "ParseRawPrivateKey",
                 "ParseUncompressedPublicKey",
                 "PrivateKey",
+                "PrivateKey.Add",
                 "PrivateKey.Bytes",
                 "PrivateKey.D",
+                "PrivateKey.Double",
                 "PrivateKey.ECDH",
                 "PrivateKey.Equal",
+                "PrivateKey.IsOnCurve",
+                "PrivateKey.Params",
                 "PrivateKey.Public",
+                "PrivateKey.ScalarBaseMult",
+                "PrivateKey.ScalarMult",
                 "PrivateKey.Sign",
                 "PublicKey",
+                "PublicKey.Add",
                 "PublicKey.Bytes",
+                "PublicKey.Double",
                 "PublicKey.ECDH",
                 "PublicKey.Equal",
+                "PublicKey.IsOnCurve",
+                "PublicKey.Params",
+                "PublicKey.ScalarBaseMult",
+                "PublicKey.ScalarMult",
                 "Sign",
                 "SignASN1",
                 "Verify",
@@ -641,6 +693,26 @@
                     },
                     null
                 ],
+                "PrivateKey.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PrivateKey.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
                 "PrivateKey.ECDH": [
                     {
                         "module": "crypto/ecdh",
@@ -648,10 +720,56 @@
                     },
                     null
                 ],
+                "PrivateKey.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
                 "PrivateKey.Public": [
                     {
                         "module": "crypto",
                         "name": "PublicKey"
+                    }
+                ],
+                "PrivateKey.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PrivateKey.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
                     }
                 ],
                 "PublicKey.ECDH": [
@@ -660,6 +778,32 @@
                         "name": "PublicKey"
                     },
                     null
+                ],
+                "PublicKey.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
+                "PublicKey.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
                 ],
                 "Sign": [
                     {
@@ -674,6 +818,10 @@
                 ]
             },
             "fields": {
+                "PrivateKey.Curve": {
+                    "module": "crypto/elliptic",
+                    "name": "Curve"
+                },
                 "PrivateKey.D": {
                     "module": "math/big",
                     "name": "Int"
@@ -681,6 +829,14 @@
                 "PrivateKey.PublicKey": {
                     "module": "crypto/ecdsa",
                     "name": "PublicKey"
+                },
+                "PrivateKey.X": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
                 },
                 "PublicKey.Curve": {
                     "module": "crypto/elliptic",
@@ -1606,6 +1762,7 @@
                 "PrivateKey.Primes",
                 "PrivateKey.Public",
                 "PrivateKey.Sign",
+                "PrivateKey.Size",
                 "PrivateKey.Validate",
                 "PublicKey",
                 "PublicKey.E",
@@ -1697,6 +1854,10 @@
                     "name": "Int"
                 },
                 "PrivateKey.D": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.N": {
                     "module": "math/big",
                     "name": "Int"
                 },
@@ -2632,6 +2793,7 @@
                 "IncorrectPasswordError",
                 "InsecureAlgorithmError",
                 "InsecureAlgorithmError.Error",
+                "InsecureAlgorithmError.String",
                 "InvalidReason",
                 "IsEncryptedPEMBlock",
                 "KeyUsage",
@@ -3347,7 +3509,12 @@
             "version": "go1.27.5",
             "symbols": [
                 "Cloner",
+                "Cloner.BlockSize",
                 "Cloner.Clone",
+                "Cloner.Reset",
+                "Cloner.Size",
+                "Cloner.Sum",
+                "Cloner.Write",
                 "Hash",
                 "Hash.BlockSize",
                 "Hash.Reset",
@@ -3355,9 +3522,19 @@
                 "Hash.Sum",
                 "Hash.Write",
                 "Hash32",
+                "Hash32.BlockSize",
+                "Hash32.Reset",
+                "Hash32.Size",
+                "Hash32.Sum",
                 "Hash32.Sum32",
+                "Hash32.Write",
                 "Hash64",
+                "Hash64.BlockSize",
+                "Hash64.Reset",
+                "Hash64.Size",
+                "Hash64.Sum",
                 "Hash64.Sum64",
+                "Hash64.Write",
                 "XOF",
                 "XOF.BlockSize",
                 "XOF.Read",

@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"crypto/tls"
 	"hash"
+	"hash/crc32"
 )
 
 type sealer struct {
@@ -33,6 +34,12 @@ func digest(data []byte) []byte {
 	h := crypto.SHA256.New()  // expect: SHA-256 | |, hash | hash |
 	h.Write(data)  // expect: hash | hash |
 	return h.Sum(nil)  // expect: hash | hash |
+}
+
+func checksum(data []byte) uint32 {
+	var h hash.Hash32 = crc32.NewIEEE()
+	h.Write(data)  // expect: non-cryptographic-hash | hash |
+	return h.Sum32()  // expect: non-cryptographic-hash | hash |
 }
 
 func shadowed(sha256 cipher.Block, data []byte) {

@@ -71,9 +71,11 @@ def build_catalog(
     `library_excludes` or `excludes` are skipped. Files that cannot be read
     are logged, skipped and listed in the result.
 
-    Members that the library's types inherit from types defined under
-    `type_roots` (e.g. `io.Writer.Write`, inherited by `hash.Hash`) are
-    copied onto those types, since no catalog describes the type sources.
+    Members that the library's types inherit are copied onto them: from
+    the library's own types (e.g. `hash.Hash.Sum`, inherited by
+    `hash.Hash32`), so that each copy can be classified on its own, and
+    from types defined under `type_roots` (e.g. `io.Writer.Write`, inherited
+    by `hash.Hash`), since no catalog describes the type sources.
     Fields of struct types are listed as symbols only if `<module>.<name>`
     matches one of the `fields` patterns; the others keep their type, so
     that plugins can follow them, but are not reported. A pattern that
@@ -215,13 +217,23 @@ class _TypeSources:
 
 def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Definition]:
     """
-    Copies the members that types inherit from type sources onto the types,
-    and drops those bases.
+    Copies the members that types inherit onto the types, nearest base
+    first, unless a type has a member of that name already: from the
+    library's own types, whose bases stay, and from type sources, whose
+    bases are dropped. Copies let a classification say what an inherited
+    member does on each type, e.g. that `hash.Hash32.Write` feeds a
+    checksum rather than a cryptographic hash.
     """
-    if not sources.roots:
-        return definitions
     names = {(d.module, d.name) for d in definitions}
     modules = {d.module for d in definitions}
+    library_types: dict[TypeRef, tuple[Definition, list[Definition]]] = {}
+    for d in definitions:
+        if d.is_type:
+            library_types[TypeRef(d.module, d.name)] = (d, [])
+    for d in definitions:
+        owner, _, rest = d.name.partition(".")
+        if rest and (found := library_types.get(TypeRef(d.module, owner))):
+            found[1].append(d)
     result: list[Definition] = []
     for d in definitions:
         if not d.is_type:
@@ -229,16 +241,21 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
             continue
         kept: list[TypeRef] = []
         queue = deque(d.bases)
-        seen: set[TypeRef] = set()
+        seen: set[TypeRef] = {TypeRef(d.module, d.name)}
         while queue:
             base = queue.popleft()
             if base in seen:
                 continue
             seen.add(base)
-            source = None if base.module in modules else sources.type(base)
-            if source is None:
+            if base.module in modules:
+                source = library_types.get(base)
                 if base in d.bases:
                     kept.append(base)
+            else:
+                source = sources.type(base) if sources.roots else None
+                if source is None and base in d.bases:
+                    kept.append(base)
+            if source is None:
                 continue
             source_type, members = source
             for member in members:

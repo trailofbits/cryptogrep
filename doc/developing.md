@@ -115,7 +115,10 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    the standard library's `src` directory with `--types-from`, so that
    members the library's types inherit from it (such as `io.Writer.Write`)
    are copied onto them, and select the security-relevant struct fields
-   with `--field`. Record the command in `scripts/catalogs/` (see
+   with `--field`. Members inherited from the library's own types are
+   copied too, so that the classification can say what each does on each
+   type (`hash.Hash32.Write` feeds a checksum, `hash.Hash.Write` a
+   cryptographic hash). Record the command in `scripts/catalogs/` (see
    `go-crypto.sh` and `go-tink.sh`), so that the catalog can be rebuilt.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`

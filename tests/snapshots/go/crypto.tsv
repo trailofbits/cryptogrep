@@ -23,6 +23,8 @@ crypto	MD5	MD5				symbol
 crypto	MD5SHA1	MD5-SHA1				symbol
 crypto	MLDSAMu	ML-DSA				symbol
 crypto	MessageSigner	signature			primitive=signature;algorithm=selected-by-receiver	symbol
+crypto	MessageSigner.Public	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+crypto	MessageSigner.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	MessageSigner.SignMessage	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	PrivateKey	private key			algorithm=runtime-value;related_material=private-key	symbol
 crypto	PublicKey	public key			algorithm=runtime-value;related_material=public-key	symbol
@@ -124,16 +126,28 @@ crypto/ecdsa	GenerateKey	ECDSA	generate-key		curve=selected-by-argument:1	symbol
 crypto/ecdsa	ParseRawPrivateKey	private key (ECDSA)	parse		curve=selected-by-argument:1;related_material=private-key;material_format=raw	symbol
 crypto/ecdsa	ParseUncompressedPublicKey	public key (ECDSA)	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
 crypto/ecdsa	PrivateKey	private key (ECDSA)			curve=set-elsewhere;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PrivateKey.Bytes	private key (ECDSA)	serialize		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
 crypto/ecdsa	PrivateKey.D	private key (ECDSA)	inspect		curve=set-elsewhere;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PrivateKey.ECDH	private key (ECDH)	parse		curve=set-elsewhere;related_material=private-key	symbol
 crypto/ecdsa	PrivateKey.Equal	private key (ECDSA)	compare		curve=set-elsewhere;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PrivateKey.Public	public key (ECDSA)	inspect		curve=set-elsewhere;related_material=public-key	symbol
+crypto/ecdsa	PrivateKey.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PrivateKey.Sign	ECDSA	sign		curve=set-elsewhere;hash=selected-by-argument:3	symbol
 crypto/ecdsa	PublicKey	public key (ECDSA)			curve=set-elsewhere;related_material=public-key	symbol
+crypto/ecdsa	PublicKey.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PublicKey.Bytes	public key (ECDSA)	serialize		curve=set-elsewhere;related_material=public-key;material_format=sec1	symbol
+crypto/ecdsa	PublicKey.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	PublicKey.ECDH	public key (ECDH)	parse		curve=set-elsewhere;related_material=public-key	symbol
 crypto/ecdsa	PublicKey.Equal	public key (ECDSA)	compare		curve=set-elsewhere;related_material=public-key	symbol
+crypto/ecdsa	PublicKey.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 crypto/ecdsa	Sign	ECDSA	sign		curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
 crypto/ecdsa	SignASN1	ECDSA	sign		curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
 crypto/ecdsa	Verify	ECDSA	verify		curve=set-elsewhere;hash=set-elsewhere	prefix:Verify
@@ -346,6 +360,7 @@ crypto/rsa	PrivateKey.Precompute	private key (RSA)			key_bits=set-elsewhere;rela
 crypto/rsa	PrivateKey.Primes	private key (RSA)	inspect		key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Public	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
 crypto/rsa	PrivateKey.Sign	RSASSA-PKCS1 or RSASSA-PSS	sign		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+crypto/rsa	PrivateKey.Size	private key (RSA)	inspect		key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Validate	private key (RSA)	validate		key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PublicKey	public key (RSA)			key_bits=set-elsewhere;related_material=public-key	symbol
 crypto/rsa	PublicKey.E	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
@@ -749,6 +764,7 @@ crypto/x509	IncompatibleUsage	library				symbol
 crypto/x509	IncorrectPasswordError	library				symbol
 crypto/x509	InsecureAlgorithmError	library				symbol
 crypto/x509	InsecureAlgorithmError.Error	library				symbol
+crypto/x509	InsecureAlgorithmError.String	library				symbol
 crypto/x509	InvalidReason	library				symbol
 crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
 crypto/x509	KeyUsage	library				symbol
@@ -863,7 +879,12 @@ crypto/x509/pkix	RelativeDistinguishedNameSET	library				default
 crypto/x509/pkix	RevokedCertificate	library				default
 crypto/x509/pkix	TBSCertificateList	library				default
 hash	Cloner	hash			primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.BlockSize	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Cloner.Clone	hash			primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Reset	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Size	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Sum	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Write	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash.BlockSize	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash.Reset	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
@@ -871,9 +892,19 @@ hash	Hash.Size	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbo
 hash	Hash.Sum	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash.Write	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash32	non-cryptographic-hash			primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash32.BlockSize	non-cryptographic-hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash32.Reset	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash32.Size	non-cryptographic-hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash32.Sum	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash32.Sum32	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash32.Write	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash64	non-cryptographic-hash			primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash64.BlockSize	non-cryptographic-hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash64.Reset	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash64.Size	non-cryptographic-hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash64.Sum	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash64.Sum64	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
+hash	Hash64.Write	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	XOF	xof			primitive=xof;algorithm=selected-by-receiver	symbol
 hash	XOF.BlockSize	xof	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
 hash	XOF.Read	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol

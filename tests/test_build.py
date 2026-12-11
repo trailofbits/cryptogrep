@@ -433,6 +433,56 @@ def test_build_copies_members_inherited_from_type_sources(tmp_path: Path) -> Non
     assert "returns" not in module
 
 
+def test_build_copies_members_of_library_bases(tmp_path: Path) -> None:
+    write(
+        tmp_path / "std" / "io" / "io.go",
+        "package io\ntype Writer interface {\n  Write(p []byte) (int, error)\n}\n",
+    )
+    write(
+        tmp_path / "lib" / "hash" / "hash.go",
+        'package hash\nimport "io"\n'
+        "type Hash interface {\n  io.Writer\n  Sum(b []byte) []byte\n}\n"
+        "type Hash32 interface {\n  Hash\n  Sum32() uint32\n}\n",
+    )
+    write(
+        tmp_path / "lib" / "box" / "box.go",
+        'package box\nimport "hash"\n'
+        "type Inner struct {\n  Key []byte\n}\n"
+        "func (i *Inner) Seal() hash.Hash32 { return nil }\n"
+        "type Outer struct {\n  Inner\n  Key string\n}\n",
+    )
+    for type_roots in ([tmp_path / "std"], []):
+        result = build_catalog(
+            load_plugin("go"),
+            tmp_path / "lib",
+            "crypto",
+            "go1",
+            type_roots=type_roots,
+            fields=["box.*"],
+        )
+        modules = json.loads(result.catalog)["modules"]
+        write_members = ["Hash.Write", "Hash32.Write"] if type_roots else []
+        assert modules["hash"]["symbols"] == sorted(
+            ["Hash", "Hash.Sum", "Hash32", "Hash32.Sum", "Hash32.Sum32"] + write_members
+        )
+        assert modules["hash"]["types"]["Hash32"] == [
+            {"module": "hash", "name": "Hash"}
+        ]
+        # Outer's own field `Key` hides the promoted one.
+        box = modules["box"]
+        assert box["symbols"] == [
+            "Inner",
+            "Inner.Key",
+            "Inner.Seal",
+            "Outer",
+            "Outer.Inner",
+            "Outer.Key",
+            "Outer.Seal",
+        ]
+        assert box["returns"]["Outer.Seal"] == [{"module": "hash", "name": "Hash32"}]
+        assert box["fields"] == {"Outer.Inner": {"module": "box", "name": "Inner"}}
+
+
 def test_build_warns_about_unreadable_type_source_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

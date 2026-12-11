@@ -1168,7 +1168,12 @@
                 "Primitive",
                 "PrimitiveFromKeyData",
                 "PrivateKeyManager",
+                "PrivateKeyManager.DoesSupport",
+                "PrivateKeyManager.NewKey",
+                "PrivateKeyManager.NewKeyData",
+                "PrivateKeyManager.Primitive",
                 "PrivateKeyManager.PublicKeyData",
+                "PrivateKeyManager.TypeURL",
                 "RegisterKMSClient",
                 "RegisterKeyManager",
                 "UnregisterKeyManager"
@@ -1227,6 +1232,20 @@
                     null
                 ],
                 "NewKeyData": [
+                    {
+                        "module": "github.com/tink-crypto/tink-go/v2/proto/tink_go_proto",
+                        "name": "KeyData"
+                    },
+                    null
+                ],
+                "PrivateKeyManager.NewKey": [
+                    {
+                        "module": "google.golang.org/protobuf/proto",
+                        "name": "Message"
+                    },
+                    null
+                ],
+                "PrivateKeyManager.NewKeyData": [
                     {
                         "module": "github.com/tink-crypto/tink-go/v2/proto/tink_go_proto",
                         "name": "KeyData"

@@ -214,6 +214,21 @@
                     },
                     "operation": "sign"
                 },
+                "MessageSigner.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "MessageSigner.Sign": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "sign"
+                },
                 "Signer": {
                     "primitive": "signature",
                     "algorithm": {
@@ -775,6 +790,54 @@
                     },
                     "operation": "sign"
                 },
+                "PrivateKey.Add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PrivateKey.Double": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PrivateKey.IsOnCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "PrivateKey.Params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.ScalarBaseMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PrivateKey.ScalarMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
                 "PublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
@@ -811,6 +874,54 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "compare"
+                },
+                "PublicKey.Add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PublicKey.Double": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PublicKey.IsOnCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "PublicKey.Params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey.ScalarBaseMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "PublicKey.ScalarMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
                 }
             }
         },
@@ -1435,6 +1546,15 @@
                     }
                 },
                 "PrivateKey.D": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.Size": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": "RSA",
@@ -3775,6 +3895,7 @@
                 "InsecureAlgorithmError.Error": {
                     "note": "an error value or type"
                 },
+                "InsecureAlgorithmError.String": {},
                 "KeyUsageCRLSign": {
                     "note": "certificate key usage bits"
                 },
@@ -5105,6 +5226,41 @@
                     },
                     "note": "copies the hash state"
                 },
+                "Cloner.BlockSize": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Cloner.Reset": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Cloner.Size": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Cloner.Sum": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Cloner.Write": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
                 "Hash32": {
                     "primitive": "non-cryptographic-hash",
                     "algorithm": {
@@ -5119,6 +5275,41 @@
                     },
                     "operation": "hash"
                 },
+                "Hash32.BlockSize": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash32.Reset": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash32.Size": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash32.Sum": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash32.Write": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
                 "Hash64": {
                     "primitive": "non-cryptographic-hash",
                     "algorithm": {
@@ -5127,6 +5318,41 @@
                     "note": "a 64-bit checksum such as CRC-64 or FNV"
                 },
                 "Hash64.Sum64": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash64.BlockSize": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash64.Reset": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash64.Size": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash64.Sum": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash64.Write": {
                     "primitive": "non-cryptographic-hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"

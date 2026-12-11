@@ -136,6 +136,10 @@ ESCAPES = {
     '"': 34,
     "?": 63,
 }
+# A feature test in a macro body, with line continuations.
+FEATURE_TEST = re.compile(
+    rb"\bdefined(?:\s|\\\n)*(?:\((?:\s|\\\n)*\w+(?:\s|\\\n)*\)|\w+)"
+)
 # Parameter "types" that show a declaration is a construction misparsed as
 # a function declaration: `T x(a, true, new U())`.
 NOT_TYPES = frozenset({"new", "true", "false", "nullptr", "this", "NULL"})
@@ -230,15 +234,20 @@ class Walker:
         end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
         return frozenset(name for _, name in self.assigned[start:end])
 
-    def reparse(self, start: int, end: int) -> tuple[Walker, tree_sitter.Node]:
+    def reparse(
+        self, start: int, end: int, code: bytes | None = None
+    ) -> tuple[Walker, tree_sitter.Node]:
         """
-        Parses `data[start:end]` on its own, as a statement, and returns a
-        walker over it that records sites with this walker, at their places
-        in the file, and the syntax tree.
+        Parses `data[start:end]`, or `code` of the same length in its
+        place, on its own, as a statement, and returns a walker over it
+        that records sites with this walker, at their places in the file,
+        and the syntax tree.
         """
         line_start = self.data.rfind(b"\n", 0, start) + 1
         column = start - line_start
-        buffer = b" " * column + self.data[start:end] + b";"
+        if code is None:
+            code = self.data[start:end]
+        buffer = b" " * column + code + b";"
         tree = self.parser.parse(buffer)
         walker = Walker(
             self.file,
@@ -404,8 +413,9 @@ class Walker:
     def macro(self, node: tree_sitter.Node) -> None:
         """
         The body of a `#define`, parsed as code: the calls and other
-        references in it are uses, reported where they are written. Its
-        parameters are local names; uses of macros are not expanded.
+        references in it are uses, reported where they are written, except
+        in `defined` feature tests. Its parameters are local names; uses of
+        macros are not expanded.
         """
         value = node.child_by_field_name("value")
         if value is None:
@@ -415,7 +425,9 @@ class Walker:
         for parameter in parameters.named_children if parameters else []:
             if parameter.type == "identifier":
                 scope.bind(self.text(parameter), Value(None))
-        walker, root = self.reparse(value.start_byte, value.end_byte)
+        # Feature tests, `defined(X)` and `defined X`, are not uses.
+        code = FEATURE_TEST.sub(_blank, self.data[value.start_byte : value.end_byte])
+        walker, root = self.reparse(value.start_byte, value.end_byte, code)
         for child in root.named_children:
             walker.walk(child, scope)
         # An object-like macro defined once as a value is a constant.
@@ -1418,6 +1430,14 @@ def branches(node: tree_sitter.Node) -> list[tree_sitter.Node]:
         if (child := node.child_by_field_name(field)) is not None
     }
     return [child for child in node.named_children if child not in tests]
+
+
+def _blank(match: re.Match[bytes]) -> bytes:
+    """
+    Replaces a match with a name that names nothing, `_` and spaces,
+    keeping its newlines, so that what follows stays in place.
+    """
+    return b"_" + re.sub(rb"[^\n]", b" ", match.group()[1:])
 
 
 def _key(node: tree_sitter.Node) -> NodeKey:

@@ -90,8 +90,13 @@ def test_preprocessor_conditions_are_not_uses(tmp_path: Path) -> None:
     text = (
         "#ifdef LIB_MACRO\n#endif\n#ifndef lib_new\n#endif\n"
         "#if defined(lib_hash) && LIB_MACRO(1)\n#elif lib_free\n#endif\n"
+        # Feature tests wrapped in a macro.
+        "#define HAVE_HASH (defined(lib_hash) && defined \\\n"
+        "    lib_free && defined ( lib_new ))\n"
+        "#define USE lib_new()\n"
     )
-    assert sites(tmp_path, text) == []
+    assert sites(tmp_path, text) == [("lib_new", "lib_new")]
+    assert scan(tmp_path, text)[0].location.start_line == 11
 
 
 def test_code_in_preprocessor_branches_is_walked(tmp_path: Path) -> None:

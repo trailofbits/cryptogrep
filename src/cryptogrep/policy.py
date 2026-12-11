@@ -8,13 +8,18 @@ fact that does not apply matches no value.
 
 from __future__ import annotations
 
+import enum
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 from . import vocabulary
+from .classification import Classification, Unknown
 from .registry import Registry
+
+if TYPE_CHECKING:
+    from .model import Finding
 from .validate import ValidationError, read_json, validate
 
 # The facts conditions on numbers and booleans name; every other fact but
@@ -258,3 +263,166 @@ def _text_error(fact: str, value: str, registry: Registry) -> str | None:
         if value not in VERSIONS:
             return f"'{value}' is not a protocol version"
     return None
+
+
+class Truth(enum.IntEnum):
+    FALSE = 0
+    UNKNOWN = 1
+    TRUE = 2
+
+
+# A fact as evaluated: a value, a set of possible values (members may be
+# None where one algorithm of a set does not fix the fact), an Unknown, or
+# None (absent).
+Fact: TypeAlias = str | int | bool | frozenset[str | int | bool | None] | Unknown | None
+
+UNCLASSIFIED = Unknown("unclassified")
+CLASSIFICATION_FACTS = (
+    "asset_type",
+    "primitive",
+    "algorithm",
+    "family",
+    "operation",
+    "mode",
+    "padding",
+    "key_bits",
+    "curve",
+    "group",
+    "hash",
+    "security_bits",
+    "basis",
+    "quantum_safe",
+    "protocol",
+    "version",
+    "related_material",
+    "material_format",
+)
+FIXED = ("mode", "padding", "key_bits", "curve", "hash")  # an algorithm can fix these
+
+
+def facts(finding: Finding, registry: Registry) -> dict[str, Fact]:
+    """
+    Every fact a condition can name. The classification's own facts come as
+    found; `mode`, `padding`, `key_bits`, `curve` and `hash` that it leaves
+    out come from what its algorithm fixes in the registry; `family`,
+    `basis`, `security_bits` and `quantum_safe` are derived through the
+    registry. An unclassified finding knows only its library, module and
+    symbol.
+    """
+    found: dict[str, Fact] = {
+        "library": finding.library,
+        "module": finding.module,
+        "symbol": finding.symbol,
+    }
+    c = finding.classification
+    for name in CLASSIFICATION_FACTS:
+        found[name] = UNCLASSIFIED if c is None else _fact(c, name, registry)
+    return found
+
+
+def _fact(c: Classification, name: str, registry: Registry) -> Fact:
+    match name:
+        case "family":
+            return c.family(registry)
+        case "basis":
+            return c.basis(registry)
+        case "security_bits":
+            return c.security_bits(registry)
+        case "quantum_safe":
+            return c.quantum_safe(registry)
+    value = getattr(c, name)
+    if value is None and name in FIXED:
+        return _fixed(c, name, registry)
+    return value
+
+
+def _fixed(c: Classification, name: str, registry: Registry) -> Fact:
+    """The value of `name` that the classification's algorithm or algorithms fix."""
+    if isinstance(c.algorithm, str):
+        return getattr(registry.algorithm(c.algorithm), name)
+    if isinstance(c.algorithm, frozenset):
+        values = frozenset(getattr(registry.algorithm(a), name) for a in c.algorithm)
+        return next(iter(values)) if len(values) == 1 else values
+    return None
+
+
+class Status(enum.Enum):
+    VIOLATION = "violation"
+    UNKNOWN = "unknown"
+    OK = "ok"
+
+
+@dataclass(frozen=True)
+class RuleResult:
+    rule: Rule
+    unknown: Mapping[str, Fact]  # the undecided facts; empty for a violated rule
+
+
+@dataclass(frozen=True)
+class PolicyResult:
+    policy: Policy
+    status: Status
+    rules: tuple[RuleResult, ...]
+
+    @property
+    def flagged(self) -> bool:
+        return self.status is Status.VIOLATION or (
+            self.status is Status.UNKNOWN
+            and any(r.rule.flag_unknown for r in self.rules)
+        )
+
+
+def evaluate(policy: Policy, facts: Mapping[str, Fact]) -> PolicyResult:
+    """
+    The policy's status for a finding with these facts: `violation` with the
+    rules that hold, else `unknown` with the undecided rules, else `ok`.
+    """
+    violated: list[RuleResult] = []
+    undecided: list[RuleResult] = []
+    for rule in policy.rules:
+        truth, unknown = _conditions_truth(rule.when, facts)
+        if truth is Truth.TRUE:
+            violated.append(RuleResult(rule, {}))
+        elif truth is Truth.UNKNOWN:
+            undecided.append(RuleResult(rule, unknown))
+    if violated:
+        return PolicyResult(policy, Status.VIOLATION, tuple(violated))
+    if undecided:
+        return PolicyResult(policy, Status.UNKNOWN, tuple(undecided))
+    return PolicyResult(policy, Status.OK, ())
+
+
+def _leaf(condition: Leaf, value: Fact) -> Truth:
+    if isinstance(value, Unknown):
+        return Truth.UNKNOWN
+    if isinstance(value, frozenset):
+        truths = {_leaf(condition, member) for member in value}
+        return truths.pop() if len(truths) == 1 else Truth.UNKNOWN
+    if value is None:
+        return Truth(2 * condition.absent())
+    return Truth(2 * condition.test(value))
+
+
+def _conditions_truth(
+    conditions: Conditions, facts: Mapping[str, Fact]
+) -> tuple[Truth, dict[str, Fact]]:
+    """The AND of the conditions, and the facts left undecided when it is UNKNOWN."""
+    truths: list[Truth] = []
+    unknown: dict[str, Fact] = {}
+    for name, condition in conditions.items:
+        if isinstance(condition, AnyOf):
+            outcomes = [_conditions_truth(b, facts) for b in condition.branches]
+            truth = max(t for t, _ in outcomes)
+            if truth is Truth.UNKNOWN:
+                for t, left in outcomes:
+                    if t is Truth.UNKNOWN:
+                        unknown.update(left)
+        else:
+            truth = _leaf(condition, facts[name])
+            if truth is Truth.UNKNOWN:
+                unknown[name] = facts[name]
+        if truth is Truth.FALSE:
+            return Truth.FALSE, {}
+        truths.append(truth)
+    truth = min(truths, default=Truth.TRUE)
+    return truth, unknown if truth is Truth.UNKNOWN else {}

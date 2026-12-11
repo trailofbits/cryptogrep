@@ -256,9 +256,14 @@ class _Walker:
         return tuple(results)
 
     def function(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        A function, method or function literal: binds its receiver,
+        parameters and named results, then walks its body.
+        """
         inner = Scope(scope)
-        for parameters in ("receiver", "parameters"):
-            if parameter_list := _field(node, parameters):
+        for parameters in ("receiver", "parameters", "result"):
+            parameter_list = _field(node, parameters)
+            if parameter_list and parameter_list.type == "parameter_list":
                 self.parameters(parameter_list, inner)
         if body := _field(node, "body"):
             self.evaluate(body, inner)
@@ -338,11 +343,18 @@ class _Walker:
             self.type_switch(node, scope)
             return ()
         if kind == "func_literal":
-            inner = Scope(scope)
-            if parameters := _field(node, "parameters"):
-                self.parameters(parameters, inner)
-            if body := _field(node, "body"):
-                self.evaluate(body, inner)
+            self.function(node, scope)
+            return ()
+        if kind == "receive_statement":
+            # `case v := <-ch:` in a select. Channel element types are not
+            # tracked; binding the names still shadows.
+            if right := _field(node, "right"):
+                self.evaluate(right, scope)
+            left = _field(node, "left")
+            if any(child.type == ":=" for child in node.children):
+                self.assign(left, None, None, scope)
+            elif left:
+                self.evaluate(left, scope)
             return ()
         if kind in SCOPES:
             scope = Scope(scope)

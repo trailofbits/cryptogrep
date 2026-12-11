@@ -219,9 +219,17 @@ def test_locals_shadow_packages(tmp_path: Path) -> None:
         "func f(sha256 cipher.Block) {\n"
         "  sha256.New()\n"
         "  for _, aes := range list {\n    aes.NewCipher(nil)\n  }\n"
+        "  select {\n  case aes := <-ch:\n    aes.NewCipher(nil)\n  }\n"
         "}\n"
+        "func g() (sha256 cipher.Block) {\n  sha256.New()\n  return\n}\n"
+        "var h = func() (aes cipher.Block) {\n  aes.NewCipher(nil)\n  return\n}\n"
     )
     assert sites(tmp_path, body) == []
+
+
+def test_named_results_are_typed(tmp_path: Path) -> None:
+    body = "func f() (h hash.Hash, err error) {\n  h.Write(nil)\n  return\n}\n"
+    assert sites(tmp_path, body) == [("h.Write", "Hash.Write")]
 
 
 def test_dot_imported_values(tmp_path: Path) -> None:

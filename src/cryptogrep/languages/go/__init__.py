@@ -670,6 +670,9 @@ class _Walker:
                     callee = symbol
             else:
                 self.evaluate(operand, scope)
+            # `f[hash.Hash](x)`.
+            if type_arguments := _field(link, "type_arguments"):
+                self.reference(type_arguments, scope)
             if arguments := _field(link, "arguments"):
                 self.evaluate(arguments, scope)
             referent = None

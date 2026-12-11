@@ -38,3 +38,20 @@ func expressions(x any) {
 	_ = (*rsa.PublicKey)(nil)  // expect: public key (RSA) | |
 	_ = [sha256.Size]byte{}  // expect: SHA-256 | inspect |
 }
+
+type box[T any] struct{ t T }
+
+func use[T any]() {}
+
+func channels(in <-chan cipher.AEAD, out chan<- *rsa.PrivateKey) {  // expect: aead | |, private key (RSA) | |
+	_ = make(chan cipher.Block)  // expect: block-cipher | |
+}
+
+var callback func(cipher.Block) hash.Hash  // expect: block-cipher | |, hash | |
+
+func generics() {
+	_ = pool[cipher.Block]{}  // expect: block-cipher | |
+	var _ box[*rsa.PublicKey]  // expect: public key (RSA) | |
+	use[hash.Hash]()  // expect: hash | |
+	_ = box[map[string]cipher.AEAD]{}  // expect: aead | |
+}

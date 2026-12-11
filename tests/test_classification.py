@@ -235,7 +235,25 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": unknown("set-elsewhere"),
                 "curve": "P-256",
             },
-            ("private key (P-256)", "", "unknown"),
+            ("private key (P-256)", "", "128"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "public-key",
+                "algorithm": unknown("set-elsewhere"),
+                "group": "ffdhe2048",
+            },
+            ("public key (ffdhe2048)", "", "112"),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "private-key",
+                "algorithm": unknown("set-elsewhere"),
+                "curve": unknown("selected-by-argument", 1),
+            },
+            ("private key", "", "unknown"),
         ),
         (
             {
@@ -351,6 +369,31 @@ def test_to_dict() -> None:
 )
 def test_quantum_safe(data: dict[str, Any], expected: bool) -> None:
     assert found(data).quantum_safe(default_registry()) is expected
+
+
+@pytest.mark.parametrize(
+    ("parameter", "bits", "basis"),
+    [
+        ({"curve": "P-256"}, 128, "elliptic-curve"),
+        ({"curve": "BLS12-381"}, 112, "pairing"),
+        ({"group": "ffdhe3072"}, 128, "finite-field"),
+    ],
+)
+def test_related_material_with_an_unknown_algorithm_takes_facts_from_parameters(
+    parameter: dict[str, str], bits: int, basis: str
+) -> None:
+    data = {
+        "asset_type": "related-crypto-material",
+        "related_material": "private-key",
+        "algorithm": unknown("set-elsewhere"),
+        **parameter,
+    }
+    facts = found(data).to_dict(default_registry())
+    assert facts["security_bits"] == bits
+    assert facts["basis"] == basis
+    # An unknown algorithm may combine the curve or group with a
+    # post-quantum one, as X-Wing does.
+    assert facts["family"] == facts["quantum_safe"] == {"unknown": "set-elsewhere"}
 
 
 def test_to_dict_round_trips_the_facts() -> None:

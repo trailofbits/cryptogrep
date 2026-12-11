@@ -112,15 +112,21 @@ class Catalog:
         self._ignore_algorithms = ignore_algorithms
         self._libraries: set[str] = set()
         self._symbols: dict[ModuleKey, set[str]] = defaultdict(set)
-        self._index: dict[tuple[str, str], dict[ModuleKey, None]] = defaultdict(dict)
+        # The library modules each path names, in the order they were added.
+        # Names are looked up per module rather than indexed per path,
+        # since a C header's module has many paths (the headers that
+        # include it).
+        self._keys: dict[str, dict[ModuleKey, None]] = defaultdict(dict)
         self._rules: dict[ModuleKey, Rules] = {}
         # Which file classified each (module, rule), to reject a second one.
         self._owners: dict[tuple[ModuleKey, str], str] = {}
         self._hits: dict[tuple[ModuleKey, str], list[Hit]] = {}
-        # Type information, by (module path, name). A type reference names a
+        # Type information, by (module, name). A type reference names a
         # module, not a library (Tink's types refer to `crypto/cipher`), so
-        # the paths of a module are those every library gives it.
+        # the paths of a module are those every library gives it, and the
+        # modules of a path those of every library.
         self._module_paths: dict[str, set[str]] = defaultdict(set)
+        self._path_modules: dict[str, dict[str, None]] = defaultdict(dict)
         self._bases: dict[tuple[str, str], list[TypeRef]] = {}
         self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}
         self._fields: dict[tuple[str, str], TypeRef] = {}
@@ -174,16 +180,16 @@ class Catalog:
             paths = entry.get("paths", [module])
             self._module_paths[module].update(paths)
             for path in paths:
-                for name in entry["symbols"]:
-                    self._index[(path, name)][key] = None
-                for name, bases in entry.get("types", {}).items():
-                    self._bases[(path, name)] = [_ref(b) for b in bases]
-                for name, results in entry.get("returns", {}).items():
-                    self._returns[(path, name)] = [
-                        None if r is None else _ref(r) for r in results
-                    ]
-                for name, field_type in entry.get("fields", {}).items():
-                    self._fields[(path, name)] = _ref(field_type)
+                self._keys[path][key] = None
+                self._path_modules[path][module] = None
+            for name, bases in entry.get("types", {}).items():
+                self._bases[(module, name)] = [_ref(b) for b in bases]
+            for name, results in entry.get("returns", {}).items():
+                self._returns[(module, name)] = [
+                    None if r is None else _ref(r) for r in results
+                ]
+            for name, field_type in entry.get("fields", {}).items():
+                self._fields[(module, name)] = _ref(field_type)
         self._libraries.add(library)
         self._hits.clear()
         self._fingerprint_data.append((library, data["modules"]))
@@ -254,7 +260,11 @@ class Catalog:
 
     def declares(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol.name` under one of its modules."""
-        return any((path, symbol.name) in self._index for path in symbol.modules)
+        return any(
+            symbol.name in self._symbols[key]
+            for path in symbol.modules
+            for key in self._keys.get(path, ())
+        )
 
     def is_type(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol` as a type."""
@@ -279,8 +289,9 @@ class Catalog:
 
     def _first(self, table: Mapping[tuple[str, str], V], symbol: Symbol) -> V | None:
         for path in sorted(symbol.modules):
-            if (path, symbol.name) in table:
-                return table[(path, symbol.name)]
+            for module in self._path_modules.get(path, ()):
+                if (module, symbol.name) in table:
+                    return table[(module, symbol.name)]
         return None
 
     def _symbol(self, ref: TypeRef) -> Symbol:
@@ -297,7 +308,9 @@ class Catalog:
         """
         keys: dict[ModuleKey, None] = {}
         for module_path in sorted(symbol.modules):
-            keys.update(self._index.get((module_path, symbol.name), {}))
+            for key in self._keys.get(module_path, ()):
+                if symbol.name in self._symbols[key]:
+                    keys[key] = None
         hits = [hit for key in keys for hit in self._hits_of(key, symbol.name)]
         ignore = self._ignore_algorithms
         return [h for h in hits if not (ignore and ignore.search(h.columns.algorithm))]

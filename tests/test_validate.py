@@ -32,6 +32,24 @@ def test_valid_documents_pass() -> None:
         },
         SOURCE,
     )
+    block = {"module": "crypto/cipher", "name": "Block"}
+    validate(
+        "catalog",
+        {
+            "library": "x",
+            "version": 3,
+            "modules": {
+                "m": {
+                    "version": "1.0",
+                    "symbols": ["New", "Key"],
+                    "types": {"Key": [block]},
+                    "returns": {"New": [block, None]},
+                    "fields": {"Key.Block": block},
+                }
+            },
+        },
+        SOURCE,
+    )
     validate(
         "classification",
         classification(algorithm="AES", key_bits={"unknown": "runtime-value"}),

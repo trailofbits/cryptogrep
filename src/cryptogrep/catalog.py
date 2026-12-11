@@ -123,6 +123,8 @@ class Catalog:
         assert isinstance(data, dict)
         library = data["library"]
         for module, entry in data["modules"].items():
+            _check_types(entry, source, module)
+        for module, entry in data["modules"].items():
             key = (library, module)
             self._symbols[key].update(entry["symbols"])
             for path in entry.get("paths", [module]):
@@ -208,6 +210,22 @@ def _validate(schema_name: str, data: object, source: str) -> None:
         validate(schema_name, data, source)
     except ValidationError as e:
         raise CatalogError(str(e)) from e
+
+
+def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
+    """
+    Checks that the types and the functions with result types are symbols of
+    the module. Fields need not be: a field that is not a symbol has a type,
+    for following chains such as `cert.PublicKey.N`, but is not reported.
+    """
+    symbols = set(entry["symbols"])
+    for table in ("types", "returns"):
+        for name in entry.get(table, {}):
+            if name not in symbols:
+                raise CatalogError(
+                    f"{source}: modules.{module}.{table}.{name}: "
+                    "not a symbol of this module"
+                )
 
 
 def _rule_names(entry: Mapping[str, Any]) -> list[str]:

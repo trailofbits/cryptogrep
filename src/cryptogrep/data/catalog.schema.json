@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "cryptogrep catalog: the symbols of a library",
-    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under.",
+    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants.",
     "type": "object",
     "required": [
         "library",
@@ -74,8 +74,83 @@
                         "minLength": 1
                     },
                     "x-error": "must be a non-empty list of distinct strings"
+                },
+                "types": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                            "$ref": "#/$defs/type"
+                        },
+                        "x-error": "must be a list of distinct base types"
+                    },
+                    "x-error": "must be a non-empty object of types and their base types"
+                },
+                "returns": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "minItems": 1,
+                        "contains": {
+                            "$ref": "#/$defs/type",
+                            "x-error": "must be a list of result types, null where unknown, with at least one type"
+                        },
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/type"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "x-error": "must be a list of result types, null where unknown, with at least one type"
+                    },
+                    "x-error": "must be a non-empty object of functions and their result types"
+                },
+                "fields": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "$ref": "#/$defs/type"
+                    },
+                    "x-error": "must be a non-empty object of fields and their types"
                 }
             }
+        },
+        "type": {
+            "type": "object",
+            "required": [
+                "module",
+                "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "module": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                }
+            },
+            "x-error": "must be a type: {\"module\": \"<module>\", \"name\": \"<name>\"}"
         }
     },
     "x-error": "must be a JSON object"

@@ -159,11 +159,31 @@ class UsageSite:
 
 
 @dataclass(frozen=True)
-class Definition:
-    """A function exported by a library, used to build catalogs."""
+class TypeRef:
+    """A type in a catalog: the key of the module that declares it, and its name."""
 
     module: str
     name: str
+
+
+@dataclass(frozen=True)
+class Definition:
+    """
+    Something a library exports, used to build catalogs: a function, a type,
+    a method or field of a type (`Block.Encrypt`), or a variable or constant.
+    """
+
+    module: str
+    name: str
+    # Set for types, with their base types (e.g. embedded interfaces).
+    is_type: bool = False
+    bases: tuple[TypeRef, ...] = ()
+    # Result types of a function or method by position, None where unknown.
+    returns: tuple[TypeRef | None, ...] = ()
+    # The type of a field, variable or constant.
+    value_type: TypeRef | None = None
+    # Set for fields of struct types, which catalogs list only when asked to.
+    is_field: bool = False
 
 
 @dataclass(frozen=True)

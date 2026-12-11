@@ -3,7 +3,14 @@ from pathlib import Path
 import pytest
 
 from cryptogrep.classification import Classification, columns
-from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
+from cryptogrep.model import (
+    Definition,
+    Finding,
+    LocalOrigin,
+    Location,
+    SourceFile,
+    TypeRef,
+)
 from cryptogrep.registry import default_registry
 
 
@@ -105,3 +112,13 @@ def test_unclassified_finding_to_dict_has_no_classification() -> None:
 def test_library_finding_to_dict_has_an_empty_classification() -> None:
     data = finding(Classification.from_data({})).to_dict(default_registry())
     assert data["classification"] == {}
+
+
+def test_definitions_carry_type_facts() -> None:
+    definition = Definition("crypto/aes", "NewCipher")
+    assert (definition.is_type, definition.bases, definition.returns) == (False, (), ())
+    assert (definition.value_type, definition.is_field) == (None, False)
+    typed = Definition(
+        "crypto/aes", "NewCipher", returns=(TypeRef("crypto/cipher", "Block"), None)
+    )
+    assert typed.returns[0] == TypeRef("crypto/cipher", "Block")

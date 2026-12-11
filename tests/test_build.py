@@ -9,7 +9,7 @@ import pytest
 from cryptogrep.build import build_catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
-from cryptogrep.model import Definition
+from cryptogrep.model import Definition, TypeRef
 from cryptogrep.scanner import create_scanner
 
 
@@ -253,3 +253,68 @@ def test_a_built_catalog_finds_uses_of_the_library(tmp_path: Path) -> None:
     )
     assert finding.classification is None
     assert finding.columns.algorithm == "unclassified"
+
+
+def test_go_definitions_with_type_facts(tmp_path: Path) -> None:
+    path = write(
+        tmp_path / "aead" / "aead.go",
+        "package aead\n"
+        'import "crypto/cipher"\n'
+        "type Key struct {\n  Cipher cipher.Block\n  inner\n  *Base\n}\n"
+        "type Primitive interface {\n  cipher.AEAD\n  Rotate() (*Key, error)\n}\n"
+        "var Default = &Key{}\n"
+        "func (k *Key) Clone() Key { return *k }\n",
+    )
+    block = TypeRef("crypto/cipher", "Block")
+    key = TypeRef("aead", "Key")
+    assert load_plugin("go").definitions(path, tmp_path) == [
+        Definition("aead", "Key.Cipher", value_type=block, is_field=True),
+        Definition(
+            "aead", "Key.Base", value_type=TypeRef("aead", "Base"), is_field=True
+        ),
+        Definition(
+            "aead",
+            "Key",
+            is_type=True,
+            bases=(TypeRef("aead", "inner"), TypeRef("aead", "Base")),
+        ),
+        Definition("aead", "Primitive.Rotate", returns=(key, TypeRef("aead", "error"))),
+        Definition(
+            "aead", "Primitive", is_type=True, bases=(TypeRef("crypto/cipher", "AEAD"),)
+        ),
+        Definition("aead", "Default", value_type=key),
+        Definition("aead", "Key.Clone", returns=(key,)),
+    ]
+
+
+def test_go_definitions_of_values(tmp_path: Path) -> None:
+    path = write(
+        tmp_path / "tls" / "tls.go",
+        "package tls\n"
+        "type Version uint16\n"
+        "const (\n  VersionTLS10 Version = iota\n  VersionTLS11\n  hidden\n)\n"
+        "const Max, Min = 2, 1\n"
+        "var Reader, err = open()\n",
+    )
+    version = TypeRef("tls", "Version")
+    assert load_plugin("go").definitions(path, tmp_path) == [
+        Definition("tls", "Version", is_type=True, bases=(TypeRef("tls", "uint16"),)),
+        Definition("tls", "VersionTLS10", value_type=version),
+        Definition("tls", "VersionTLS11", value_type=version),
+        Definition("tls", "Max"),
+        Definition("tls", "Min"),
+        Definition("tls", "Reader"),
+    ]
+
+
+def test_go_definitions_skip_commands(tmp_path: Path) -> None:
+    path = write(tmp_path / "cmd" / "tool.go", "package main\nfunc Tool() {}\n")
+    assert load_plugin("go").definitions(path, tmp_path) == []
+
+
+def test_go_module_files(tmp_path: Path) -> None:
+    io_file = write(tmp_path / "io" / "io.go", "package io\n")
+    write(tmp_path / "io" / "io_test.go", "package io\n")
+    write(tmp_path / "io" / "fs" / "fs.go", "package fs\n")
+    assert load_plugin("go").module_files(tmp_path, "io") == [io_file]
+    assert load_plugin("go").module_files(tmp_path, "missing") == []

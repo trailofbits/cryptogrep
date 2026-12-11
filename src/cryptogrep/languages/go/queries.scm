@@ -3,6 +3,6 @@
   name: (_)? @import.alias
   path: (_) @import.path)
 
-; Definitions, for building catalogs.
-(function_declaration
-  name: (identifier) @def.name)
+; The package name, for building catalogs.
+(package_clause
+  (package_identifier) @package)

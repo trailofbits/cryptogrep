@@ -13,6 +13,7 @@ from ...model import (
     Location,
     SourceFile,
     Symbol,
+    TypeRef,
     UsageSite,
 )
 from ...plugin import LanguagePlugin
@@ -77,17 +78,34 @@ class Plugin(LanguagePlugin):
 
     def definitions(self, path: Path, root: Path) -> list[Definition]:
         """
-        Exported functions outside tests. The module is the directory relative
-        to `root` (the library's module path is added by `build`).
+        Exported functions, types, methods, fields, variables and constants
+        outside tests and commands. The module is the directory relative to
+        `root` (the library's module path is added by `build`).
         """
         if path.name.endswith("_test.go"):
             return []
         data, tree = self.parse(path)
         captures = matches(self.query, tree.root_node)
+        package = next(
+            (node_text(data, c["package"][0]) for c in captures if "package" in c), ""
+        )
+        if package == "main":
+            return []
         relative = path.parent.relative_to(root).as_posix()
         module = "" if relative == "." else relative
-        names = [node_text(data, c["def.name"][0]) for c in captures if "def.name" in c]
-        return [Definition(module, name) for name in names if name[0].isupper()]
+        packages, _ = self._imports(data, captures)
+        return _Definitions(data, module, package, packages).source_file(tree.root_node)
+
+    def module_files(self, root: Path, module: str) -> list[Path]:
+        """The Go files of the package with import path `module` under `root`."""
+        directory = root / module
+        if not directory.is_dir():
+            return []
+        return sorted(
+            path
+            for path in directory.glob("*.go")
+            if not path.name.endswith("_test.go") and path.is_file()
+        )
 
     def _imports(
         self, data: bytes, captures: list[Captures]
@@ -563,3 +581,153 @@ class _Walker:
                 location=Location.from_node(self.file, self.data, node),
             )
         )
+
+
+class _Definitions:
+    """Collects the exported declarations of one library file."""
+
+    def __init__(
+        self, data: bytes, module: str, package: str, packages: dict[str, set[str]]
+    ) -> None:
+        self.data = data
+        self.module = module
+        self.package = package
+        # Library source imports each package under one path.
+        self.imports = {name: min(paths) for name, paths in packages.items()}
+        self.found: list[Definition] = []
+
+    def text(self, node: tree_sitter.Node) -> str:
+        return node_text(self.data, node)
+
+    def add(
+        self,
+        name: str,
+        is_type: bool = False,
+        bases: tuple[TypeRef, ...] = (),
+        returns: tuple[TypeRef | None, ...] = (),
+        value_type: TypeRef | None = None,
+        is_field: bool = False,
+    ) -> None:
+        """Adds `name` if it is exported, i.e. each of its parts is capitalised."""
+        if all(part[:1].isupper() for part in name.split(SEPARATOR)):
+            self.found.append(
+                Definition(
+                    self.module, name, is_type, bases, returns, value_type, is_field
+                )
+            )
+
+    def ref(self, node: tree_sitter.Node | None) -> TypeRef | None:
+        """The type a type expression refers to: in an imported package, or this one."""
+        if node is None:
+            return None
+        node = _unwrap_type(node)
+        if node.type == "qualified_type":
+            package = _field(node, "package")
+            name = _field(node, "name")
+            if package and name and self.text(package) in self.imports:
+                return TypeRef(self.imports[self.text(package)], self.text(name))
+        elif node.type == "type_identifier":
+            return TypeRef(self.module, self.text(node))
+        return None
+
+    def results(self, node: tree_sitter.Node | None) -> tuple[TypeRef | None, ...]:
+        if node is None:
+            return ()
+        if node.type != "parameter_list":
+            return (self.ref(node),)
+        results: list[TypeRef | None] = []
+        for declaration in node.named_children:
+            result = self.ref(_field(declaration, "type"))
+            results += [result] * max(1, len(_fields(declaration, "name")))
+        return tuple(results)
+
+    def source_file(self, root: tree_sitter.Node) -> list[Definition]:
+        for node in root.named_children:
+            name = _field(node, "name")
+            if node.type == "function_declaration" and name:
+                self.add(self.text(name), returns=self.results(_field(node, "result")))
+            elif node.type == "method_declaration" and name:
+                self.method(node, self.text(name))
+            elif node.type == "type_declaration":
+                for spec in node.named_children:
+                    self.type_spec(spec)
+            elif node.type in ("var_declaration", "const_declaration"):
+                self.values(node)
+        return self.found
+
+    def method(self, node: tree_sitter.Node, name: str) -> None:
+        receiver = _field(node, "receiver")
+        declarations = receiver.named_children if receiver else []
+        type_node = _field(declarations[0], "type") if declarations else None
+        if type_node is not None:
+            owner = self.text(_unwrap_type(type_node))
+            returns = self.results(_field(node, "result"))
+            self.add(f"{owner}{SEPARATOR}{name}", returns=returns)
+
+    def type_spec(self, spec: tree_sitter.Node) -> None:
+        name_node = _field(spec, "name")
+        body = _field(spec, "type")
+        if name_node is None or body is None:
+            return
+        name = self.text(name_node)
+        bases: list[TypeRef] = []
+        if body.type == "interface_type":
+            for element in body.named_children:
+                if element.type == "type_elem" and (
+                    base := self.ref(element.named_children[0])
+                ):
+                    bases.append(base)
+                elif element.type == "method_elem" and (
+                    method := _field(element, "name")
+                ):
+                    returns = self.results(_field(element, "result"))
+                    self.add(f"{name}{SEPARATOR}{self.text(method)}", returns=returns)
+        elif body.type == "struct_type":
+            for declaration in body.named_children[0].named_children:
+                type_node = _field(declaration, "type")
+                if declaration.type != "field_declaration" or type_node is None:
+                    continue
+                names = [self.text(n) for n in _fields(declaration, "name")]
+                if not names:
+                    # An embedded field: its members are promoted, and it is
+                    # named after its type.
+                    if base := self.ref(type_node):
+                        bases.append(base)
+                    names = [self.text(_unwrap_type(type_node)).rsplit(".", 1)[-1]]
+                for field_name in names:
+                    self.add(
+                        f"{name}{SEPARATOR}{field_name}",
+                        value_type=self.ref(type_node),
+                        is_field=True,
+                    )
+        elif base := self.ref(body):
+            bases.append(base)
+        self.add(name, is_type=True, bases=tuple(bases))
+
+    def values(self, node: tree_sitter.Node) -> None:
+        specs = node.named_children
+        if specs and specs[0].type in ("var_spec_list", "const_spec_list"):
+            specs = specs[0].named_children
+        previous: tree_sitter.Node | None = None
+        for spec in specs:
+            type_node = _field(spec, "type")
+            if node.type == "const_declaration" and type_node is None:
+                if _field(spec, "value") is None:
+                    type_node = previous
+            previous = type_node
+            names = [n for n in spec.named_children if n.type == "identifier"]
+            value = _field(spec, "value")
+            values = value.named_children if value else []
+            for index, name in enumerate(names):
+                value_type = self.ref(type_node)
+                if type_node is None and len(values) == len(names):
+                    value_type = self.literal_type(values[index])
+                self.add(self.text(name), value_type=value_type)
+
+    def literal_type(self, node: tree_sitter.Node) -> TypeRef | None:
+        """The type of a value written `T{...}` or `&T{...}`, e.g. `var X = T{}`."""
+        if node.type == "unary_expression" and node.children[0].type == "&":
+            node = node.named_children[0]
+        if node.type == "composite_literal":
+            return self.ref(_field(node, "type"))
+        return None

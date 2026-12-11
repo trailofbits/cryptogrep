@@ -42,7 +42,7 @@
             "enum": ["elliptic-curve", "finite-field", "integer-factorization", "pairing", "lattice", "hash-based", "code-based", "isogeny", "symmetric"]
         },
         "bases": {
-            "description": "One basis, or several when the variants differ or the algorithm combines several.",
+            "description": "One basis, or several. Several mean one of them when the variants differ (MQV and J-PAKE run over finite fields or elliptic curves, and the GOST family has symmetric and elliptic-curve algorithms), and all of them combined when the algorithm combines several (the hybrids X-Wing, ECDH-MLKEM and Composite-ML-DSA).",
             "oneOf": [
                 {"$ref": "#/$defs/basis"},
                 {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/basis"}}

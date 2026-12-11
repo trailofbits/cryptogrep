@@ -64,9 +64,12 @@ class Algorithm:
     filled in. `family` is the ID of the family, which is `id` itself for a
     family. `primitives` has several elements when the algorithm can be used
     in several ways (the AES family encrypts, wraps keys and computes MACs).
-    `basis` has several elements when the family's variants differ (MQV over
-    finite fields or elliptic curves) or the algorithm combines several
-    (X-Wing). `nist_quantum_level` is the NIST post-quantum security category
+    `basis` has several elements in two cases with different meanings: when
+    the family's variants differ, it means one of them (MQV runs over finite
+    fields or elliptic curves, J-PAKE too, and the GOST family has symmetric
+    and elliptic-curve algorithms); when the algorithm combines several, it
+    means all of them together (the hybrids X-Wing, ECDH-MLKEM and
+    Composite-ML-DSA). `nist_quantum_level` is the NIST post-quantum security category
     (0 for quantum-vulnerable algorithms), or None if it is not known.
     """
 

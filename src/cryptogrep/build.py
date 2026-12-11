@@ -76,7 +76,8 @@ def build_catalog(
     copied onto those types, since no catalog describes the type sources.
     Fields of struct types are listed as symbols only if `<module>.<name>`
     matches one of the `fields` patterns; the others keep their type, so
-    that plugins can follow them, but are not reported.
+    that plugins can follow them, but are not reported. A pattern that
+    matches no field is logged as a warning.
     """
     unreadable: list[Path] = []
 
@@ -132,16 +133,23 @@ def build_catalog(
 
     commit = library_commit(root)
     modules: dict[str, ModuleEntry] = {}
+    unmatched = dict.fromkeys(fields)
     for d in library_definitions:
         entry = modules.get(d.module)
         if entry is None:
             entry = modules[d.module] = ModuleEntry(version=version, symbols=[])
             if commit is not None:
                 entry["commit"] = commit
-        if not d.is_field or any(
-            fnmatch.fnmatchcase(f"{d.module}.{d.name}", pattern) for pattern in fields
-        ):
+        if not d.is_field:
             entry["symbols"].append(d.name)
+        elif matching := [
+            pattern
+            for pattern in fields
+            if fnmatch.fnmatchcase(f"{d.module}.{d.name}", pattern)
+        ]:
+            entry["symbols"].append(d.name)
+            for pattern in matching:
+                unmatched.pop(pattern, None)
         if d.is_type:
             entry.setdefault("types", {})[d.name] = [
                 base for base in d.bases if known(base)
@@ -151,6 +159,8 @@ def build_catalog(
             entry.setdefault("returns", {})[d.name] = returns
         if value_type := known(d.value_type):
             entry.setdefault("fields", {})[d.name] = value_type
+    for pattern in unmatched:
+        logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
 
 

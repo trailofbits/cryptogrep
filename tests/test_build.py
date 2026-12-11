@@ -320,6 +320,19 @@ def test_go_module_files(tmp_path: Path) -> None:
     assert load_plugin("go").module_files(tmp_path, "missing") == []
 
 
+def test_build_warns_about_field_patterns_that_match_nothing(
+    tmp_path: Path, log_sink: io.StringIO
+) -> None:
+    write(tmp_path / "a" / "a.go", "package a\ntype Key struct {\n  Raw []byte\n}\n")
+    patterns = ["a.Key.R*", "a.Key.X*", "a.Key"]
+    build_catalog(load_plugin("go"), tmp_path, "a", "v1", fields=patterns)
+    warnings = [line for line in log_sink.getvalue().splitlines() if "WARNING" in line]
+    assert [line.split(" - ", 1)[1] for line in warnings] == [
+        "no field matches 'a.Key.X*'",
+        "no field matches 'a.Key'",
+    ]
+
+
 def test_build_go_catalog_with_types(tmp_path: Path) -> None:
     write(
         tmp_path / "aead" / "aead.go",

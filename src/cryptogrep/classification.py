@@ -173,16 +173,7 @@ class Classification:
         at run time). None when nothing here has a strength (hashes, MACs,
         keys without an algorithm, curve or group).
         """
-        if self._by_parameter():
-            if isinstance(self.curve, str):
-                return registry.curve(self.curve).security_bits
-            if isinstance(self.group, str):
-                return registry.group(self.group).security_bits
-        if isinstance(self.algorithm, Unknown):
-            if isinstance(self.primitive, str) and not _keyed(registry, self.primitive):
-                return None
-            return self.algorithm
-        if self.algorithm is None:
+        if self.algorithm is None or self._by_parameter():
             if self.asset_type != "related-crypto-material":
                 return None
             if isinstance(self.curve, str):
@@ -190,6 +181,10 @@ class Classification:
             if isinstance(self.group, str):
                 return registry.group(self.group).security_bits
             return self.curve if self.curve is not None else self.group
+        if isinstance(self.algorithm, Unknown):
+            if isinstance(self.primitive, str) and not _keyed(registry, self.primitive):
+                return None
+            return self.algorithm
         return _over_algorithms(self.algorithm, lambda a: self._bits_of(registry, a))
 
     def _by_parameter(self) -> bool:

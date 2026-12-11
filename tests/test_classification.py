@@ -404,8 +404,7 @@ def test_related_material_with_an_unknown_algorithm_takes_facts_from_parameters(
     facts = found(data).to_dict(default_registry())
     assert facts["security_bits"] == bits
     assert facts["basis"] == basis
-    # An unknown algorithm may combine the curve or group with a
-    # post-quantum one, as X-Wing does.
+    # As for the same key without an algorithm, which has no quantum_safe.
     assert facts["family"] == facts["quantum_safe"] == {"unknown": "set-elsewhere"}
 
 

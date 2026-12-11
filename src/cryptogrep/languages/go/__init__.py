@@ -147,6 +147,15 @@ def _unwrap_type(node: tree_sitter.Node) -> tree_sitter.Node:
             return node
 
 
+def _element_type(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    """The element type of a slice, array or map type, e.g. `[]tls.Certificate`."""
+    if node.type in ("slice_type", "array_type", "implicit_length_array_type"):
+        return _field(node, "element")
+    if node.type == "map_type":
+        return _field(node, "value")
+    return None
+
+
 class _Walker:
     """
     Walks one file in source order, tracking the types of local names, and
@@ -176,9 +185,9 @@ class _Walker:
         # order: declare types, then functions, then evaluate variables, and
         # only then walk function bodies.
         declarations = root.named_children
-        for node in declarations:
-            if node.type == "type_declaration":
-                self.declare_types(node, scope)
+        self.declare_types(
+            [node for node in declarations if node.type == "type_declaration"], scope
+        )
         for node in declarations:
             if node.type in ("function_declaration", "method_declaration"):
                 self.declare_function(node, scope)
@@ -189,9 +198,12 @@ class _Walker:
             if node.type in ("function_declaration", "method_declaration"):
                 self.function(node, scope)
 
-    def declare_types(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def declare_types(self, nodes: list[tree_sitter.Node], scope: Scope) -> None:
         specs = [
-            n for n in node.named_children if n.type in ("type_spec", "type_alias")
+            spec
+            for node in nodes
+            for spec in node.named_children
+            if spec.type in ("type_spec", "type_alias")
         ]
         # Bind every name first, so that fields can refer to later types.
         for spec in specs:
@@ -210,15 +222,16 @@ class _Walker:
                 continue
             local = scope.lookup(self.text(name))
             assert isinstance(local, LocalType)
+            inner = self.type_parameters(spec, scope)
             for declaration in body.named_children[0].named_children:
                 type_node = _field(declaration, "type")
                 if declaration.type != "field_declaration" or type_node is None:
                     continue
-                field_type = self.type_of(type_node, scope)
+                field_type = self.type_of(type_node, inner)
                 names = _fields(declaration, "name")
                 if not names:
                     # An embedded field, named after its type.
-                    if isinstance(field_type, Symbol):
+                    if field_type is not None:
                         local.embedded.append(field_type)
                     names = [_unwrap_type(type_node)]
                     if names[0].type == "qualified_type" and (
@@ -232,7 +245,8 @@ class _Walker:
         name = _field(node, "name")
         if name is None:
             return
-        function = LocalFunction(self.results(_field(node, "result"), scope))
+        inner = self.type_parameters(node, scope)
+        function = LocalFunction(self.results(_field(node, "result"), inner))
         if node.type == "function_declaration":
             scope.bind(self.text(name), function)
             return
@@ -260,13 +274,43 @@ class _Walker:
         A function, method or function literal: binds its receiver,
         parameters and named results, then walks its body.
         """
-        inner = Scope(scope)
+        inner = self.type_parameters(node, scope)
         for parameters in ("receiver", "parameters", "result"):
             parameter_list = _field(node, parameters)
             if parameter_list and parameter_list.type == "parameter_list":
                 self.parameters(parameter_list, inner)
         if body := _field(node, "body"):
             self.evaluate(body, inner)
+
+    def type_parameters(self, node: tree_sitter.Node, scope: Scope) -> Scope:
+        """
+        A scope inside `scope` that binds the type parameters of a generic
+        function, method or type declaration `node`. Their members are
+        unknown.
+        """
+        inner = Scope(scope)
+        names: list[tree_sitter.Node] = []
+        if parameter_list := _field(node, "type_parameters"):
+            for declaration in parameter_list.named_children:
+                names += _fields(declaration, "name")
+        # A method names its receiver's type parameters: `func (b *box[T]) m()`.
+        receiver = _field(node, "receiver")
+        declarations = receiver.named_children if receiver else []
+        type_node = _field(declarations[0], "type") if declarations else None
+        while type_node is not None and type_node.type in (
+            "pointer_type",
+            "parenthesized_type",
+        ):
+            type_node = type_node.named_children[0]
+        if type_node is not None and type_node.type == "generic_type":
+            if arguments := _field(type_node, "type_arguments"):
+                for element in arguments.named_children:
+                    names += [
+                        n for n in element.named_children if n.type == "type_identifier"
+                    ]
+        for name in names:
+            inner.bind(self.text(name), LocalType(self.text(name)))
+        return inner
 
     def parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
         for declaration in node.named_children:
@@ -332,6 +376,9 @@ class _Walker:
             return ()
         if kind in ("var_declaration", "const_declaration"):
             self.declarations(node, scope)
+            return ()
+        if kind == "type_declaration":
+            self.declare_types([node], scope)
             return ()
         if kind == "range_clause":
             if right := _field(node, "right"):
@@ -503,21 +550,21 @@ class _Walker:
         The member `name` of a value of type `owner`, and its type. Records a
         site at `node` if a catalog lists the member.
         """
-        if isinstance(owner, LocalType):
-            if name in owner.methods:
-                return owner.methods[name], None
-            if name in owner.fields:
-                return None, owner.fields[name]
-            members = [
-                member
-                for embedded in owner.embedded
-                if (member := find_member(self.catalog, embedded, name, SEPARATOR))
-            ]
-            found = members[0] if members else None
-        elif isinstance(owner, Symbol):
-            found = find_member(self.catalog, owner, name, SEPARATOR)
-        else:
-            found = None
+        # Search `owner` and the types it embeds breadth-first, as Go does.
+        found: Symbol | None = None
+        queue: list[Type] = [owner] if owner is not None else []
+        seen: set[LocalType] = set()
+        while queue and found is None:
+            current = queue.pop(0)
+            if isinstance(current, Symbol):
+                found = find_member(self.catalog, current, name, SEPARATOR)
+            elif current not in seen:
+                seen.add(current)
+                if name in current.methods:
+                    return current.methods[name], None
+                if name in current.fields:
+                    return None, current.fields[name]
+                queue.extend(current.embedded)
         if found is None:
             return None, None
         if self.catalog.declares(found):
@@ -528,36 +575,28 @@ class _Walker:
         """`T{...}` and `&T{...}`: records the keyed fields of `T` it sets."""
         type_node = _field(node, "type")
         literal_type = self.type_of(type_node, scope) if type_node else None
-        element = self.element_type(type_node, scope) if type_node else None
+        element = _element_type(type_node) if type_node else None
         if body := _field(node, "body"):
             self.literal_value(body, literal_type, element, scope)
         return (literal_type,)
-
-    def element_type(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
-        """The element type of a slice, array or map type, e.g. `[]tls.Certificate`."""
-        if node.type in ("slice_type", "array_type", "implicit_length_array_type"):
-            element = _field(node, "element")
-        elif node.type == "map_type":
-            element = _field(node, "value")
-        else:
-            return None
-        return self.type_of(element, scope) if element else None
 
     def literal_value(
         self,
         node: tree_sitter.Node,
         owner: Type | None,
-        element: Type | None,
+        element: tree_sitter.Node | None,
         scope: Scope,
     ) -> None:
         """
         The body of a composite literal of type `owner`. Keys of a struct
         literal are its fields; elements whose type is elided (`{...}` in a
-        slice literal) have type `element`.
+        slice literal) have the type that the type expression `element`
+        denotes.
         """
         for child in node.named_children:
             value: tree_sitter.Node | None = child
-            value_type = element
+            value_type = self.type_of(element, scope) if element else None
+            value_element = _element_type(element) if element else None
             if child.type == "keyed_element":
                 key = _field(child, "key")
                 value = _field(child, "value")
@@ -571,7 +610,7 @@ class _Walker:
                 continue
             inner = value.named_children[0] if value.named_children else None
             if inner is not None and inner.type == "literal_value":
-                self.literal_value(inner, value_type, None, scope)
+                self.literal_value(inner, value_type, value_element, scope)
             else:
                 self.evaluate(value, scope)
 

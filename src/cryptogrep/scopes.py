@@ -29,14 +29,15 @@ class LocalFunction:
 @dataclass(eq=False)
 class LocalType:
     """
-    A type declared in the scanned file. `fields` and `methods` are its own
-    members; `embedded` lists catalog types whose members it promotes.
+    A type declared in the scanned file, or a type parameter (which has no
+    known members). `fields` and `methods` are its own members; `embedded`
+    lists the types whose members it promotes.
     """
 
     name: str
     fields: dict[str, Type | None] = field(default_factory=dict)
     methods: dict[str, LocalFunction] = field(default_factory=dict)
-    embedded: list[Symbol] = field(default_factory=list)
+    embedded: list[Type] = field(default_factory=list)
 
 
 # The type of a value: a catalog type, a type declared in the scanned file,

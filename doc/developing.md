@@ -180,6 +180,12 @@ plugin shows include resolution and file dependencies.
   (`LOW-STRENGTH`, `ECC-128`) cannot flag these even when they are short,
   e.g. an HMAC key below 112 bits (SP 800-131A Rev. 2, Table 9).
 - The Go plugin does not track element types of slices, maps and channels
-  (except in composite literals), generic type parameters, method
-  expressions such as `(*T).M`, or values declared in another file of the
-  package. Uses through them are missed, never misreported.
+  (except in composite literals), the members of generic type parameters,
+  method expressions such as `(*T).M`, or values and types declared in
+  another file of the package. Uses through them are missed, never
+  misreported.
+- With a dot import, the Go plugin takes every unbound capitalised
+  identifier to name a symbol of the dot-imported packages, including
+  functions and types declared in another file of the package. Exact
+  matching keeps this from misreporting, since a package cannot declare a
+  name that a dot import already brings into a file.

@@ -163,6 +163,48 @@ def test_struct_fields_local_functions_and_embedding(tmp_path: Path) -> None:
     ]
 
 
+def test_embedding_through_local_types(tmp_path: Path) -> None:
+    body = (
+        "type outer struct {\n  inner\n}\n"
+        "type inner struct {\n  cipher.AEAD\n}\n"
+        "type loop struct {\n  *loop\n}\n"
+        "func f(o outer, l loop) {\n"
+        "  o.Seal(nil, nil, nil, nil)\n"
+        "  o.inner.Open(nil, nil, nil, nil)\n"
+        "  l.Seal(nil, nil, nil, nil)\n"
+        "}\n"
+    )
+    assert sites(tmp_path, body) == [
+        ("o.Seal", "AEAD.Seal"),
+        ("o.inner.Open", "AEAD.Open"),
+    ]
+
+
+def test_types_declared_in_functions(tmp_path: Path) -> None:
+    body = (
+        "func f() {\n"
+        "  type box struct {\n    a cipher.AEAD\n  }\n"
+        "  var b box\n"
+        "  b.a.Seal(nil, nil, nil, nil)\n"
+        "}\n"
+        "func g(b box) {\n  b.a.Seal(nil, nil, nil, nil)\n}\n"
+    )
+    assert sites(tmp_path, body) == [("b.a.Seal", "AEAD.Seal")]
+
+
+def test_nested_elided_literals(tmp_path: Path) -> None:
+    body = (
+        "func f(k any) {\n"
+        "  _ = [][]tls.Certificate{{{PrivateKey: k}}}\n"
+        '  _ = map[string][]*tls.Certificate{"a": {{PrivateKey: k}}}\n'
+        "}\n"
+    )
+    assert sites(tmp_path, body) == [
+        ("PrivateKey", "Certificate.PrivateKey"),
+        ("PrivateKey", "Certificate.PrivateKey"),
+    ]
+
+
 def test_struct_literal_fields_and_field_writes(tmp_path: Path) -> None:
     body = (
         "func f(k any) *tls.Config {\n"
@@ -242,3 +284,19 @@ def test_dot_imported_values(tmp_path: Path) -> None:
     catalog.add_symbols(TYPED, "test")
     result = load_plugin("go").scan_file(SourceFile(source, LocalOrigin()), catalog)
     assert [s.text for s in result.sites] == ["hmac.New", "New"]
+
+
+def test_type_parameters_shadow_dot_imports(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text(
+        'package main\nimport . "crypto/cipher"\n'
+        "type box[Block any] struct {\n  b Block\n}\n"
+        "func f[Block any](b Block) Block {\n  b.Encrypt(nil, nil)\n  return b\n}\n"
+        "func (x *box[Block]) m(b Block) {\n  b.Encrypt(nil, nil)\n}\n"
+        "func (x *box[T]) n() {\n  x.b.Encrypt(nil, nil)\n}\n"
+        "func g(b Block) {\n  f[Block](b).Encrypt(nil, nil)\n  b.Encrypt(nil, nil)\n}\n"
+    )
+    catalog = Catalog()
+    catalog.add_symbols(TYPED, "test")
+    result = load_plugin("go").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    assert [s.text for s in result.sites] == ["b.Encrypt"]

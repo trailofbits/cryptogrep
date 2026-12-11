@@ -7,6 +7,7 @@ from collections.abc import Callable, Hashable, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
 from fnmatch import fnmatchcase
+from pathlib import Path
 from typing import TypeVar
 
 import click
@@ -214,10 +215,12 @@ def _matches_by_location(
 
 
 def _by_location(findings: Sequence[Finding]) -> list[Finding]:
-    return sorted(
-        findings,
-        key=lambda f: (f.location.path, f.location.start_line, f.location.start_column),
-    )
+    return sorted(findings, key=_location_key)
+
+
+def _location_key(finding: Finding) -> tuple[Path, int, int]:
+    location = finding.location
+    return (location.path, location.start_line, location.start_column)
 
 
 def _location(finding: Finding) -> str:
@@ -275,14 +278,7 @@ def policy_report(
             [*columns, "Unknown"],
             {3},
         )
-        for finding, result in sorted(
-            entries,
-            key=lambda pair: (
-                pair[0].location.path,
-                pair[0].location.start_line,
-                pair[0].location.start_column,
-            ),
-        ):
+        for finding, result in sorted(entries, key=lambda pair: _location_key(pair[0])):
             cells = [*_policy_cells(finding), _unknown_cell(result)]
             table.rows.append((cells, False))
         undecided_tables.append(table)

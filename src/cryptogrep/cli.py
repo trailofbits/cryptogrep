@@ -10,6 +10,7 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from types import FrameType
+from typing import Any
 
 import click
 from click.shell_completion import CompletionItem
@@ -22,7 +23,9 @@ from .build import build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
-from .registry import default_registry
+from .model import Finding
+from .policy import Checker, PolicyError, Status, load_policies
+from .registry import Registry, default_registry
 from .remote import (
     CloneError,
     GitNotFoundError,
@@ -41,6 +44,9 @@ from .scanner import (
     UnknownFileTypeError,
     create_scanner,
 )
+
+STATUS_CHOICE = click.Choice(["violations", "unknown"])
+STATUSES = {"violations": Status.VIOLATION, "unknown": Status.UNKNOWN}
 
 HELP_COLORS = {"help_headers_color": "yellow", "help_options_color": "blue"}
 LANGUAGE = click.Choice(available_languages())
@@ -135,6 +141,56 @@ class PathOrRemote(click.ParamType):
 
 
 @dataclass(frozen=True)
+class Run:
+    """The findings of a scan, with their policy results."""
+
+    findings: list[Finding]  # after --only
+    unreadable: list[Path]
+    checker: Checker | None  # None without --policy
+    failing: dict[Status, int]  # findings per --fail-on status, over the whole scan
+
+    def flagged(self, finding: Finding) -> bool:
+        return self.checker is not None and self.checker.flagged(finding)
+
+    def to_dict(self, finding: Finding, registry: Registry) -> dict[str, Any]:
+        """`finding.to_dict(registry)`, plus `policies` with --policy."""
+        data = finding.to_dict(registry)
+        if self.checker is not None:
+            data["policies"] = [r.to_dict() for r in self.checker.results(finding)]
+        return data
+
+    def exit(self) -> None:
+        """
+        Prints the summary of unreadable paths, then one line per --fail-on
+        status that some finding has (violations first). Exits with status
+        3 if a --fail-on status matched, else 1 if paths were unreadable.
+        """
+        unreadable = summarise_unreadable(self.unreadable)
+        violations = self.failing.get(Status.VIOLATION, 0)
+        unknown = self.failing.get(Status.UNKNOWN, 0)
+        if violations:
+            click.echo(
+                f"{_findings(violations)} "
+                f"{'violates' if violations == 1 else 'violate'} policies",
+                err=True,
+            )
+        if unknown:
+            click.echo(
+                f"{_findings(unknown)} {'has' if unknown == 1 else 'have'} "
+                "an unknown policy status",
+                err=True,
+            )
+        if violations or unknown:
+            click.get_current_context().exit(3)
+        if unreadable:
+            click.get_current_context().exit(1)
+
+
+def _findings(count: int) -> str:
+    return f"{count} finding{'s' if count != 1 else ''}"
+
+
+@dataclass(frozen=True)
 class ScanOptions:
     """The options shared by `scan` and the `report` commands."""
 
@@ -143,8 +199,41 @@ class ScanOptions:
     catalog_dirs: tuple[Path, ...]
     excludes: tuple[str, ...]
     ignore_algorithms: str | None
+    policies: tuple[Path, ...]
+    only: tuple[str, ...]
+    fail_on: tuple[str, ...]
     cache_path: Path
     no_cache: bool
+
+    def run(self) -> Run:
+        """
+        Loads the policies, scans, and keeps the findings that pass --only.
+        Policy errors are reported before any file is read.
+        """
+        if self.only and not self.policies:
+            raise click.UsageError("--only needs --policy")
+        if self.fail_on and not self.policies:
+            raise click.UsageError("--fail-on needs --policy")
+        registry = default_registry()
+        try:
+            policies = load_policies(self.policies, registry)
+        except PolicyError as e:
+            raise click.ClickException(str(e)) from e
+        result = self.scan()
+        if not policies:
+            return Run(result.findings, result.unreadable, None, {})
+        checker = Checker(policies, registry)
+        failing = {
+            STATUSES[name]: sum(
+                checker.keeps(f, {STATUSES[name]}) for f in result.findings
+            )
+            for name in self.fail_on
+        }
+        findings = result.findings
+        if self.only:
+            statuses = {STATUSES[name] for name in self.only}
+            findings = [f for f in findings if checker.keeps(f, statuses)]
+        return Run(findings, result.unreadable, checker, failing)
 
     def scan(self) -> ScanResult:
         """
@@ -238,6 +327,26 @@ SCAN_OPTIONS = [
     EXCLUDE,
     IGNORE_ALGORITHMS,
     click.option(
+        "--policy",
+        "policies",
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        metavar="PATH",
+        multiple=True,
+        help="Check findings against the policy in this file.",
+    ),
+    click.option(
+        "--only",
+        type=STATUS_CHOICE,
+        multiple=True,
+        help="Only report findings with this policy status.",
+    ),
+    click.option(
+        "--fail-on",
+        type=STATUS_CHOICE,
+        multiple=True,
+        help="Exit with status 3 if a finding has this policy status.",
+    ),
+    click.option(
         "--cache-path",
         "-c",
         type=click.Path(dir_okay=False, path_type=Path),
@@ -266,6 +375,9 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
         catalog_dirs: tuple[Path, ...],
         excludes: tuple[str, ...],
         ignore_algorithms: str | None,
+        policies: tuple[Path, ...],
+        only: tuple[str, ...],
+        fail_on: tuple[str, ...],
         cache_path: Path,
         no_cache: bool,
         # The command's own options. Every one of them is a `str` today; a
@@ -279,6 +391,9 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
             catalog_dirs,
             excludes,
             ignore_algorithms,
+            policies,
+            only,
+            fail_on,
             cache_path,
             no_cache,
         )
@@ -290,8 +405,8 @@ def scan_options(command: Callable[..., None]) -> Callable[..., None]:
     return decorated
 
 
-def exit_if_unreadable(unreadable: list[Path]) -> None:
-    """Summarises paths that could not be read and exits with status 1."""
+def summarise_unreadable(unreadable: list[Path]) -> bool:
+    """Summarises paths that could not be read; returns whether there were any."""
     if unreadable:
         count = len(unreadable)
         click.echo(
@@ -299,7 +414,7 @@ def exit_if_unreadable(unreadable: list[Path]) -> None:
             "(see warnings above)",
             err=True,
         )
-        click.get_current_context().exit(1)
+    return bool(unreadable)
 
 
 @click.group(cls=HelpColorsGroup, **HELP_COLORS)
@@ -318,11 +433,11 @@ def scan(options: ScanOptions) -> None:
     Scan PATHS (files, directories or remote Git repositories, default '.')
     and print findings as JSON. Symlinked directories are not followed.
     """
-    result = options.scan()
+    run = options.run()
     registry = default_registry()
-    findings = [finding.to_dict(registry) for finding in result.findings]
+    findings = [run.to_dict(finding, registry) for finding in run.findings]
     click.echo(json.dumps(findings, indent=4))
-    exit_if_unreadable(result.unreadable)
+    run.exit()
 
 
 @main.group(cls=HelpColorsGroup, **HELP_COLORS)
@@ -337,9 +452,9 @@ def libraries(options: ScanOptions) -> None:
     Report cryptographic use, ordered by library. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
-    result = options.scan()
-    click.echo(reports.libraries_report(result.findings))
-    exit_if_unreadable(result.unreadable)
+    run = options.run()
+    click.echo(reports.libraries_report(run.findings))
+    run.exit()
 
 
 @report.command("hotspots")
@@ -349,9 +464,9 @@ def hotspots(options: ScanOptions) -> None:
     Report files containing cryptographic use. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
-    result = options.scan()
-    click.echo(reports.hotspots_report(result.findings))
-    exit_if_unreadable(result.unreadable)
+    run = options.run()
+    click.echo(reports.hotspots_report(run.findings))
+    run.exit()
 
 
 @report.command("algorithm")
@@ -368,9 +483,9 @@ def algorithm(options: ScanOptions, algorithm: str) -> None:
     Report cryptographic use, ordered by algorithm. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
-    result = options.scan()
-    click.echo(reports.algorithm_report(result.findings, algorithm))
-    exit_if_unreadable(result.unreadable)
+    run = options.run()
+    click.echo(reports.algorithm_report(run.findings, algorithm))
+    run.exit()
 
 
 @report.command("operation")
@@ -387,9 +502,9 @@ def operation(options: ScanOptions, operation: str) -> None:
     Report cryptographic use, ordered by operation. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
-    result = options.scan()
-    click.echo(reports.operation_report(result.findings, operation))
-    exit_if_unreadable(result.unreadable)
+    run = options.run()
+    click.echo(reports.operation_report(run.findings, operation))
+    run.exit()
 
 
 @main.command()
@@ -449,4 +564,5 @@ def build(
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e
     click.echo(result.catalog, nl=False)
-    exit_if_unreadable(result.unreadable)
+    if summarise_unreadable(result.unreadable):
+        click.get_current_context().exit(1)

@@ -9,6 +9,7 @@ import tempfile
 import time
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from click.testing import CliRunner
@@ -976,3 +977,254 @@ def test_help_mentions_remote_repositories(command: list[str]) -> None:
         "PATHS (files, directories or remote Git repositories, default '.')"
         in help_text
     )
+
+
+POLICIES = Path(__file__).parents[1] / "policies"
+LEGACY = POLICIES / "legacy.json"
+QUANTUM = POLICIES / "quantum-vulnerable.json"
+POLICY_HELP = {
+    "--policy PATH": "Check findings against the policy in this file.",
+    "--only [violations|unknown]": "Only report findings with this policy status.",
+    "--fail-on [violations|unknown]": (
+        "Exit with status 3 if a finding has this policy status."
+    ),
+}
+
+
+@pytest.mark.parametrize("command", [["scan"], ["report", "libraries"]])
+def test_help_lists_the_policy_options(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"], terminal_width=200)
+    assert result.exit_code == 0, result.output
+    for option, text in POLICY_HELP.items():
+        assert any(
+            line.split() == [*option.split(), *text.split()]
+            for line in result.output.splitlines()
+        ), option
+
+
+def test_policy_missing_file() -> None:
+    result = CliRunner().invoke(main, ["scan", "--policy", "nope.json", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(
+        "Error: Invalid value for '--policy': File 'nope.json' does not exist.\n"
+    )
+
+
+def test_policy_that_is_a_directory(tmp_path: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "--policy", str(tmp_path), str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(
+        f"Error: Invalid value for '--policy': File '{tmp_path}' is a directory.\n"
+    )
+
+
+def test_policy_error_exits_1(isolated: Path, tmp_path: Path) -> None:
+    bad = tmp_path / "bad.json"
+    bad.write_text('{"name": "x", "description": "D"}')
+    project = tmp_path / "project"
+    project.mkdir()
+    shutil.copy(FIXTURE, project)
+    result = CliRunner().invoke(main, ["scan", "--policy", str(bad), str(project)])
+    assert result.exit_code == 1
+    assert result.output.endswith(f"Error: '{bad}': missing 'rules'\n")
+    assert list(isolated.iterdir()) == []
+
+
+@pytest.mark.parametrize("option", ["--only", "--fail-on"])
+def test_status_options_need_policy(option: str) -> None:
+    result = CliRunner().invoke(main, ["scan", option, "violations", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(f"Error: {option} needs --policy\n")
+
+
+def scan_json(*arguments: str) -> tuple[int, list[dict[str, Any]], str]:
+    result = CliRunner().invoke(main, ["scan", "--no-cache", *arguments])
+    return result.exit_code, json.loads(result.stdout), result.stderr
+
+
+def test_scan_with_policy_adds_policies_to_json() -> None:
+    code, findings, _ = scan_json("--policy", str(LEGACY), str(FIXTURE))
+    assert code == 0
+    assert all(len(f["policies"]) == 1 for f in findings)
+    [md5] = [f for f in findings if f["symbol"] == "Sum"]
+    assert md5["policies"] == [
+        {
+            "policy": "legacy",
+            "status": "violation",
+            "rules": [
+                {
+                    "id": "BROKEN-HASH",
+                    "message": "Broken hash function, never approved by NIST.",
+                }
+            ],
+        }
+    ]
+    assert list(md5)[-2:] == ["classification", "policies"]
+
+
+def test_scan_without_policy_is_unchanged() -> None:
+    code, findings, _ = scan_json(str(FIXTURES))
+    assert code == 0
+    assert all("policies" not in f for f in findings)
+
+
+def test_scan_puts_policies_after_symbol_when_unclassified(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "x.json").write_text(
+        json.dumps(
+            {
+                "library": "x",
+                "version": 3,
+                "modules": {"crypto/md5": {"version": "1", "symbols": ["Sum"]}},
+            }
+        )
+    )
+    arguments = ["--catalog", str(tmp_path / "catalogs"), "--policy", str(LEGACY)]
+    _, findings, _ = scan_json(*arguments, str(FIXTURE))
+    [unclassified] = [f for f in findings if f["library"] == "x"]
+    assert list(unclassified)[-2:] == ["symbol", "policies"]
+    assert unclassified["policies"][0]["status"] == "unknown"
+
+
+def test_only_violations() -> None:
+    code, findings, _ = scan_json(
+        "--policy", str(LEGACY), "--only", "violations", str(FIXTURES)
+    )
+    assert code == 0
+    assert [f["symbol"] for f in findings] == ["Sum"]
+
+
+def test_only_unknown_and_violations() -> None:
+    policy = ["--policy", str(LEGACY)]
+    _, unknown, _ = scan_json(*policy, "--only", "unknown", str(FIXTURE))
+    _, both, _ = scan_json(
+        *policy, "--only", "unknown", "--only", "violations", str(FIXTURE)
+    )
+    _, everything, _ = scan_json(*policy, str(FIXTURE))
+    symbols = {f["symbol"] for f in unknown}
+    assert "NewGCM" in symbols and "Sum" not in symbols
+    assert {f["symbol"] for f in both} == symbols | {"Sum"}
+    assert len(both) < len(everything)
+
+
+def test_fail_on_violations_exits_3() -> None:
+    code, findings, stderr = scan_json(
+        "--policy", str(LEGACY), "--fail-on", "violations", str(FIXTURES)
+    )
+    assert code == 3
+    assert len(findings) > 1
+    assert stderr.endswith("1 finding violates policies\n")
+
+
+def test_fail_on_counts_findings_that_only_hides() -> None:
+    code, findings, stderr = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--only",
+        "unknown",
+        "--fail-on",
+        "violations",
+        str(FIXTURES),
+    )
+    assert code == 3
+    assert all(f["symbol"] != "Sum" for f in findings)
+    assert stderr.endswith("1 finding violates policies\n")
+
+
+def test_fail_on_unknown_summary() -> None:
+    code, _, stderr = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--fail-on",
+        "unknown",
+        "--fail-on",
+        "violations",
+        str(FIXTURE),
+    )
+    assert code == 3
+    assert stderr.endswith(
+        "1 finding violates policies\n2 findings have an unknown policy status\n"
+    )
+
+
+def test_fail_on_and_unreadable_paths(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        code, _, stderr = scan_json(
+            "--policy", str(LEGACY), "--fail-on", "violations", str(tmp_path)
+        )
+    finally:
+        locked.chmod(0o755)
+    assert code == 3
+    assert stderr.endswith(
+        "could not read 1 path (see warnings above)\n1 finding violates policies\n"
+    )
+
+
+def test_fail_on_without_matches_exits_0() -> None:
+    code, _, stderr = scan_json(
+        "--policy",
+        str(POLICIES / "ecc-128.json"),
+        "--fail-on",
+        "violations",
+        str(FIXTURE),
+    )
+    assert code == 0
+    assert "polic" not in stderr
+
+
+def test_two_policies_with_the_same_name_fail() -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "--policy", str(LEGACY), "--policy", str(LEGACY), str(FIXTURE)]
+    )
+    assert result.exit_code == 1
+    assert result.output.endswith(
+        f"Error: '{LEGACY}': name: another policy is also named 'legacy'\n"
+    )
+
+
+def test_scan_with_two_policies_lists_both() -> None:
+    _, findings, _ = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--policy",
+        str(QUANTUM),
+        "--only",
+        "violations",
+        str(FIXTURES),
+    )
+    assert findings
+    for finding in findings:
+        assert [p["policy"] for p in finding["policies"]] == [
+            "legacy",
+            "quantum-vulnerable",
+        ]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+)
+def test_reports_take_the_policy_options(command: list[str]) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "report",
+            *command,
+            "--no-cache",
+            "--policy",
+            str(LEGACY),
+            "--fail-on",
+            "violations",
+            str(FIXTURES),
+        ],
+    )
+    assert result.exit_code == 3
+    assert result.stderr.endswith("1 finding violates policies\n")

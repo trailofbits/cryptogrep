@@ -33,6 +33,17 @@
             "additionalProperties": {
                 "$ref": "#/$defs/module"
             }
+        },
+        "tables": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/value_table"
+            },
+            "x-error": "must be a non-empty object of value tables"
         }
     },
     "$defs": {
@@ -507,8 +518,230 @@
                     "type": "string",
                     "minLength": 1,
                     "x-error": "must be a non-empty string"
+                },
+                "arguments": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "pattern": "^[1-9][0-9]*$"
+                    },
+                    "additionalProperties": {
+                        "$ref": "#/$defs/argument_rule"
+                    },
+                    "x-error": "must be an object of argument rules by position (1, 2, …)"
                 }
             }
+        },
+        "value_table": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "case": {
+                    "$ref": "#/$defs/case"
+                },
+                "split": {
+                    "$ref": "#/$defs/split"
+                },
+                "integer": {
+                    "$ref": "#/$defs/integer_rule"
+                },
+                "strings": {
+                    "$ref": "#/$defs/values"
+                },
+                "integers": {
+                    "$ref": "#/$defs/integers"
+                },
+                "constants": {
+                    "$ref": "#/$defs/values"
+                }
+            },
+            "anyOf": [
+                {
+                    "required": [
+                        "strings"
+                    ]
+                },
+                {
+                    "required": [
+                        "integers"
+                    ]
+                },
+                {
+                    "required": [
+                        "constants"
+                    ]
+                },
+                {
+                    "required": [
+                        "integer"
+                    ]
+                }
+            ],
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'integers', 'constants', 'integer', 'case' or 'split'"
+        },
+        "argument_rule": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "table": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "case": {
+                    "$ref": "#/$defs/case"
+                },
+                "split": {
+                    "$ref": "#/$defs/split"
+                },
+                "integer": {
+                    "$ref": "#/$defs/integer_rule"
+                },
+                "strings": {
+                    "$ref": "#/$defs/values"
+                },
+                "integers": {
+                    "$ref": "#/$defs/integers"
+                },
+                "constants": {
+                    "$ref": "#/$defs/values"
+                }
+            },
+            "if": {
+                "required": [
+                    "table"
+                ]
+            },
+            "then": {
+                "maxProperties": 1
+            },
+            "else": {
+                "anyOf": [
+                    {
+                        "required": [
+                            "strings"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "integers"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "constants"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "integer"
+                        ]
+                    }
+                ]
+            },
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'integers', 'constants', 'integer', 'case' or 'split'"
+        },
+        "values": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+                "if": {
+                    "type": "array"
+                },
+                "then": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/classification"
+                    }
+                },
+                "else": {
+                    "$ref": "#/$defs/classification"
+                }
+            },
+            "x-error": "must be a non-empty object of facts or lists of classifications"
+        },
+        "split": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "required": [
+                        "separator",
+                        "join"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "separator": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "join": {
+                            "const": "list"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "separator",
+                        "join"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "separator": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "join": {
+                            "const": "merge"
+                        }
+                    }
+                }
+            ],
+            "x-error": "must be {\"separator\": \"<text>\", \"join\": \"list\"} or {\"separator\": \"<text>\", \"join\": \"merge\"}"
+        },
+        "integer_rule": {
+            "anyOf": [
+                {
+                    "const": "key_bits"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "fact",
+                        "unit"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "fact": {
+                            "const": "key_bits"
+                        },
+                        "unit": {
+                            "enum": [
+                                "bits",
+                                "bytes"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "x-error": "must be \"key_bits\" or {\"fact\": \"key_bits\", \"unit\": \"bits\"} or {\"fact\": \"key_bits\", \"unit\": \"bytes\"}"
+        },
+        "integers": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/values"
+                },
+                {
+                    "propertyNames": {
+                        "pattern": "^-?(0|[1-9][0-9]*)$",
+                        "x-error": "must be a decimal integer"
+                    }
+                }
+            ]
+        },
+        "case": {
+            "const": "insensitive",
+            "x-error": "must be \"insensitive\""
         }
     },
     "x-error": "must be a JSON object"

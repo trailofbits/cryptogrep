@@ -47,6 +47,13 @@ def test_every_classification_file_loads() -> None:
         Catalog().add_dirs([directory], prevalidated=[directory])
 
 
+def test_every_classification_file_passes_the_full_checks() -> None:
+    # The scanner skips the schema and the checks of argument values merged
+    # with their classifications for the built-in catalogs; this runs both.
+    for language in available_languages():
+        Catalog().add_dirs([BUILTIN_CATALOGS / language])
+
+
 @pytest.mark.parametrize(("language", "library"), sorted(COMPLETE))
 def test_completeness(language: str, library: str) -> None:
     symbols = json.loads((BUILTIN_CATALOGS / language / f"{library}.json").read_text())

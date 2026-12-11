@@ -288,3 +288,114 @@ def test_a_symbol_may_have_a_list_of_two_or_more_classifications() -> None:
     assert message("classification", symbols([rsa, rc4], "prefixes")) == (
         "'f.json': modules.m.prefixes.S: must be an object of facts"
     )
+
+
+def with_arguments(arguments: object, **tables: object) -> dict[str, Any]:
+    rule = {
+        "algorithm": {"unknown": "selected-by-argument", "argument": 1},
+        "arguments": arguments,
+    }
+    data: dict[str, Any] = {
+        "library": "x",
+        "version": 3,
+        "modules": {"m": {"symbols": {"S": rule}}},
+    }
+    if tables:
+        data["tables"] = tables
+    return data
+
+
+VALID_RULES: list[object] = [
+    {"table": "t"},
+    {"strings": {"aes": {"algorithm": "AES"}}},
+    {"strings": {"aes": [{"algorithm": "AES"}, {"algorithm": "RSA"}]}},
+    {"strings": {"aes": [{"algorithm": "AES"}]}},
+    {"case": "insensitive", "strings": {"aes": {}}},
+    {"split": {"separator": ":", "join": "list"}, "strings": {"aes": {}}},
+    {"split": {"separator": "/", "join": "merge"}, "strings": {"aes": {}}},
+    {"integers": {"1024": {"algorithm": "AES"}, "-1": {}}},
+    {"integer": "key_bits"},
+    {"integer": {"fact": "key_bits", "unit": "bytes"}},
+    {"integer": {"fact": "key_bits", "unit": "bits"}},
+    {"constants": {"AES_ENCRYPT": {"operation": "encrypt"}}},
+]
+
+
+@pytest.mark.parametrize("rule", VALID_RULES)
+def test_argument_rules(rule: object) -> None:
+    validate(
+        "classification",
+        with_arguments({"1": rule}, t={"strings": {"aes": {"algorithm": "AES"}}}),
+        SOURCE,
+    )
+
+
+ARGUMENTS = "'f.json': modules.m.symbols.S.arguments"
+RULE_ERROR = (
+    "must be {\"table\": \"<name>\"} or an object with 'strings', 'integers', "
+    "'constants', 'integer', 'case' or 'split'"
+)
+
+
+@pytest.mark.parametrize(
+    ("arguments", "expected"),
+    [
+        ([], f"{ARGUMENTS}: must be an object of argument rules by position (1, 2, …)"),
+        ({}, f"{ARGUMENTS}: must be an object of argument rules by position (1, 2, …)"),
+        (
+            {"0": {"integer": "key_bits"}},
+            f"{ARGUMENTS}: must be an object of argument rules by position (1, 2, …)",
+        ),
+        ({"1": {}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
+        ({"1": {"case": "insensitive"}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
+        ({"1": {"table": "t", "integer": "key_bits"}}, f"{ARGUMENTS}.1: {RULE_ERROR}"),
+        ({"1": {"colour": {}}}, f"{ARGUMENTS}.1: unknown key 'colour'"),
+        (
+            {"1": {"case": "sensitive", "strings": {"a": {}}}},
+            f'{ARGUMENTS}.1.case: must be "insensitive"',
+        ),
+        (
+            {"1": {"split": {"separator": ":"}, "strings": {"a": {}}}},
+            f"{ARGUMENTS}.1.split: must be "
+            '{"separator": "<text>", "join": "list"} or '
+            '{"separator": "<text>", "join": "merge"}',
+        ),
+        (
+            {"1": {"integer": "curve"}},
+            f'{ARGUMENTS}.1.integer: must be "key_bits" or '
+            '{"fact": "key_bits", "unit": "bits"} or '
+            '{"fact": "key_bits", "unit": "bytes"}',
+        ),
+        (
+            {"1": {"strings": {}}},
+            f"{ARGUMENTS}.1.strings: must be a non-empty object of facts or lists "
+            "of classifications",
+        ),
+        (
+            {"1": {"strings": {"a": []}}},
+            f"{ARGUMENTS}.1.strings.a: must be a non-empty object of facts or lists "
+            "of classifications",
+        ),
+        (
+            {"1": {"integers": {"ten": {}}}},
+            f"{ARGUMENTS}.1.integers: must be a decimal integer",
+        ),
+        (
+            {"1": {"strings": {"a": {"algorithm": 1}}}},
+            f"{ARGUMENTS}.1.strings.a.algorithm: must be a registry algorithm, "
+            "a list of two or more, or an unknown",
+        ),
+    ],
+)
+def test_argument_rule_messages(arguments: object, expected: str) -> None:
+    assert message("classification", with_arguments(arguments)) == expected
+
+
+def test_tables_messages() -> None:
+    data = with_arguments({"1": {"table": "t"}})
+    data["tables"] = {}
+    assert message("classification", data) == (
+        "'f.json': tables: must be a non-empty object of value tables"
+    )
+    data["tables"] = {"t": {"case": "insensitive"}}
+    assert message("classification", data) == f"'f.json': tables.t: {RULE_ERROR}"

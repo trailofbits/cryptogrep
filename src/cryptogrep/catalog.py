@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import re
@@ -10,10 +11,12 @@ from pathlib import Path
 from typing import Any, NotRequired, TypedDict, TypeVar
 
 from .classification import (
+    ArgumentRules,
     CatalogError,
     Classification,
     Columns,
     Rules,
+    ValueTable,
     check_rules,
     columns,
 )
@@ -62,6 +65,8 @@ class Hit:
     symbol: str
     classification: Classification | None
     columns: Columns
+    # How the classification's facts follow from argument values.
+    arguments: ArgumentRules = dataclasses.field(default_factory=dict)
 
 
 # The module of a library: (library, module).
@@ -211,6 +216,13 @@ class Catalog:
         if library not in self._libraries:
             raise CatalogError(f"{source}: no catalog for library '{library}'")
         modules: dict[str, Any] = data["modules"]
+        tables_data: dict[str, Any] = data.get("tables", {})
+        library_symbols = frozenset(
+            name
+            for (owner, _), names in self._symbols.items()
+            if owner == library
+            for name in names
+        )
         for module, entry in modules.items():
             key = (library, module)
             if key not in self._symbols:
@@ -219,7 +231,15 @@ class Catalog:
                     f"for library '{library}'"
                 )
             check_rules(
-                entry, frozenset(self._symbols[key]), self._registry, source, module
+                entry,
+                frozenset(self._symbols[key]),
+                self._registry,
+                source,
+                module,
+                tables_data,
+                library,
+                library_symbols,
+                merged=check_schema,
             )
             for rule in _rule_names(entry):
                 other = self._owners.get((key, rule))
@@ -227,11 +247,15 @@ class Catalog:
                     raise CatalogError(
                         f"{source}: modules.{module}.{rule}: also classified in {other}"
                     )
+        tables = {
+            name: ValueTable.from_data(table) for name, table in tables_data.items()
+        }
         for module, entry in modules.items():
             key = (library, module)
             for rule in _rule_names(entry):
                 self._owners[(key, rule)] = source
-            self._rules[key] = _merge(self._rules.get(key), Rules.from_data(entry))
+            rules = Rules.from_data(entry, tables)
+            self._rules[key] = _merge(self._rules.get(key), rules)
         self._hits.clear()
 
     @property
@@ -320,6 +344,7 @@ class Catalog:
         if hits is None:
             rules = self._rules.get(key)
             found = [c.as_found() for c in rules.resolve(name)] if rules else []
+            arguments = rules.arguments_of(name) if rules else ()
             hits = [
                 Hit(
                     library=key[0],
@@ -327,9 +352,10 @@ class Catalog:
                     symbol=name,
                     classification=classification,
                     columns=columns(classification, self._registry),
+                    arguments=rule,
                 )
-                for classification in found or [None]
-            ]
+                for classification, rule in zip(found, arguments, strict=True)
+            ] or [Hit(key[0], key[1], name, None, columns(None, self._registry))]
             self._hits[(key, name)] = hits
         return hits
 
@@ -384,6 +410,7 @@ def _merge(rules: Rules | None, more: Rules) -> Rules:
         default=more.default if more.default is not None else rules.default,
         prefixes=rules.prefixes | more.prefixes,
         symbols=rules.symbols | more.symbols,
+        arguments=rules.arguments | more.arguments,
     )
 
 

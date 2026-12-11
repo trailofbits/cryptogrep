@@ -310,6 +310,99 @@ class Classification:
 
 
 @dataclass(frozen=True)
+class Facts:
+    """Facts that an argument value gives, by `Classification` field name."""
+
+    facts: tuple[tuple[str, object], ...]
+
+    @staticmethod
+    def from_data(data: Mapping[str, Any]) -> Facts:
+        return Facts(
+            tuple(
+                (name, _fact(value)) for name, value in data.items() if name != "note"
+            )
+        )
+
+
+# What an argument value means: facts that fill those the argument selects,
+# or classifications that replace the site's (each one a use).
+Outcome = Facts | tuple[Classification, ...]
+
+
+@dataclass(frozen=True)
+class ValueTable:
+    """
+    How an argument's value selects facts: string literals, integer
+    literals and constants of the library mapped to outcomes, or integer
+    literals read as key lengths (`key_bits_unit` bits per unit). With
+    `case_insensitive`, strings are compared after `str.casefold()`; with
+    `separator`, a string is a list of names, each looked up, which are each
+    a use (`merge` false) or together one (`merge` true).
+    """
+
+    strings: Mapping[str, Outcome]
+    integers: Mapping[int, Outcome]
+    constants: Mapping[str, Outcome]
+    key_bits_unit: int | None = None
+    case_insensitive: bool = False
+    separator: str | None = None
+    merge: bool = False
+
+    @staticmethod
+    def from_data(data: Mapping[str, Any]) -> ValueTable:
+        """Builds a table from a schema-valid value table."""
+        insensitive = data.get("case") == "insensitive"
+        integer = data.get("integer")
+        unit = None
+        if integer is not None:
+            unit = 8 if isinstance(integer, dict) and integer["unit"] == "bytes" else 1
+        split = data.get("split")
+        return ValueTable(
+            strings={
+                key.casefold() if insensitive else key: _outcome(value)
+                for key, value in data.get("strings", {}).items()
+            },
+            integers={
+                int(key): _outcome(value)
+                for key, value in data.get("integers", {}).items()
+            },
+            constants={
+                key: _outcome(value) for key, value in data.get("constants", {}).items()
+            },
+            key_bits_unit=unit,
+            case_insensitive=insensitive,
+            separator=None if split is None else split["separator"],
+            merge=split is not None and split["join"] == "merge",
+        )
+
+    def string(self, text: str) -> Outcome | None:
+        """The outcome of one name, not split."""
+        return self.strings.get(text.casefold() if self.case_insensitive else text)
+
+
+# The argument rules of a classification, by 1-based position.
+ArgumentRules = Mapping[int, ValueTable]
+
+
+def _outcome(data: Mapping[str, Any] | list[Mapping[str, Any]]) -> Outcome:
+    if isinstance(data, list):
+        return tuple(map(Classification.from_data, data))
+    return Facts.from_data(data)
+
+
+def argument_rules(
+    data: Mapping[str, Any], tables: Mapping[str, ValueTable]
+) -> ArgumentRules:
+    """The argument rules of schema-valid classification data."""
+    return {
+        int(position): tables[rule["table"]]
+        if "table" in rule
+        else ValueTable.from_data(rule)
+        for position, rule in data.get("arguments", {}).items()
+    }
+
+
+@dataclass(frozen=True)
 class Rules:
     """
     The classification rules of one module of a library. A symbol's
@@ -317,17 +410,32 @@ class Rules:
     it starts with, else the default. The most specific entry replaces the
     others; entries are not merged. An exact entry may give several
     classifications: each use of the symbol is a use of each of them (a TLS
-    cipher suite uses its key exchange, cipher and hash).
+    cipher suite uses its key exchange, cipher and hash). Each
+    classification may come with argument rules (`arguments`, by the rule
+    as `rule_of` names it).
     """
 
     default: Classification | None
     prefixes: dict[str, Classification]
     symbols: dict[str, tuple[Classification, ...]]
+    arguments: dict[tuple[str, str], tuple[ArgumentRules, ...]] = dataclasses.field(
+        default_factory=dict
+    )
 
     @staticmethod
-    def from_data(entry: Mapping[str, Any]) -> Rules:
-        """Builds the rules from a schema-valid module entry."""
+    def from_data(
+        entry: Mapping[str, Any], tables: Mapping[str, ValueTable] | None = None
+    ) -> Rules:
+        """
+        Builds the rules from a schema-valid module entry, whose argument
+        rules may name the `tables` of its file.
+        """
+        tables = tables or {}
         default = entry.get("default")
+        arguments: dict[tuple[str, str], tuple[ArgumentRules, ...]] = {}
+        for key, several in _entry_rules(entry):
+            if any("arguments" in data for data in several):
+                arguments[key] = tuple(argument_rules(d, tables) for d in several)
         return Rules(
             default=None if default is None else Classification.from_data(default),
             prefixes={
@@ -338,7 +446,16 @@ class Rules:
                 symbol: tuple(map(Classification.from_data, _several(data)))
                 for symbol, data in entry.get("symbols", {}).items()
             },
+            arguments=arguments,
         )
+
+    def arguments_of(self, symbol: str) -> tuple[ArgumentRules, ...]:
+        """The argument rules of each of `symbol`'s classifications, in order."""
+        rule = self.rule_of(symbol)
+        count = len(self.resolve(symbol))
+        if rule is None or rule not in self.arguments:
+            return ({},) * count
+        return self.arguments[rule]
 
     def resolve(self, symbol: str) -> tuple[Classification, ...]:
         """The classifications of `symbol`, none if no rule classifies it."""
@@ -371,6 +488,18 @@ def _several(data: Mapping[str, Any] | list[Mapping[str, Any]]) -> list[Any]:
     return data if isinstance(data, list) else [data]
 
 
+def _entry_rules(
+    entry: Mapping[str, Any],
+) -> Iterator[tuple[tuple[str, str], list[Mapping[str, Any]]]]:
+    """The rules of a module entry as `rule_of` names them, with their data."""
+    if "default" in entry:
+        yield ("default", ""), [entry["default"]]
+    for prefix, data in entry.get("prefixes", {}).items():
+        yield ("prefix", prefix), [data]
+    for symbol, data in entry.get("symbols", {}).items():
+        yield ("symbol", symbol), _several(data)
+
+
 def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
     matching = [prefix for prefix in prefixes if symbol.startswith(prefix)]
     return max(matching, key=len, default=None)
@@ -397,12 +526,18 @@ def check_rules(
     registry: Registry,
     source: str,
     module: str,
+    tables: Mapping[str, Any] | None = None,
+    library: str = "",
+    library_symbols: frozenset[str] = frozenset(),
+    merged: bool = True,
 ) -> None:
     """
     Checks a schema-valid module entry of a classification file against the
     symbols that the library's catalogs declare for the module and against
-    the registry. Raises `CatalogError` with a message that starts with
-    `source`.
+    the registry, and its argument rules against the file's `tables` and
+    the symbols of `library`. With `merged`, every argument value is also
+    checked merged with each classification that uses it. Raises
+    `CatalogError` with a message that starts with `source`.
     """
     where = f"modules.{module}"
     for symbol in entry.get("symbols", {}):
@@ -427,6 +562,120 @@ def check_rules(
             rules.append((f"{where}.symbols.{name}", data))
     for path, data in rules:
         _check_facts(data, registry, f"{source}: {path}")
+        if "arguments" in data:
+            arguments = _Arguments(
+                tables or {}, library, library_symbols, registry, source, merged
+            )
+            arguments.check(path, data)
+
+
+@dataclass(frozen=True)
+class _Arguments:
+    """Checks the argument rules of the classifications of one file."""
+
+    tables: Mapping[str, Any]
+    library: str
+    library_symbols: frozenset[str]
+    registry: Registry
+    source: str
+    merged: bool
+
+    def check(self, rule: str, data: Mapping[str, Any]) -> None:
+        """Checks the argument rules of the classification `data` at `rule`."""
+        source = self.source
+        for key, argument in data["arguments"].items():
+            position = int(key)
+            where = f"{rule}.arguments.{key}"
+            selected = {
+                name
+                for name, value in data.items()
+                if isinstance(value, dict)
+                and value.get("unknown") == "selected-by-argument"
+                and value.get("argument") == position
+            }
+            if not selected:
+                raise CatalogError(
+                    f"{source}: {where}: argument {position} selects no fact "
+                    "of this classification"
+                )
+            table, path = argument, where
+            if "table" in argument:
+                name = argument["table"]
+                if name not in self.tables:
+                    raise CatalogError(
+                        f"{source}: {where}.table: no table '{name}' in this file"
+                    )
+                table, path = self.tables[name], f"tables.{name}"
+            integer = table.get("integer")
+            if integer is not None:
+                fact = integer if isinstance(integer, str) else integer["fact"]
+                if fact != "key_bits":
+                    raise CatalogError(
+                        f"{source}: {path}.integer: '{fact}' cannot be read "
+                        "from an integer"
+                    )
+                if fact not in selected:
+                    raise CatalogError(
+                        f"{source}: {path}.integer: '{fact}' is not selected by "
+                        f"argument {position} of {rule}"
+                    )
+            for kind in ("strings", "integers", "constants"):
+                for name, value in table.get(kind, {}).items():
+                    if kind == "constants" and name not in self.library_symbols:
+                        raise CatalogError(
+                            f"{source}: {path}.constants.{name}: not a symbol "
+                            f"of library '{self.library}'"
+                        )
+                    self.check_value(
+                        f"{path}.{kind}.{name}", value, rule, data, position, selected
+                    )
+
+    def check_value(
+        self,
+        path: str,
+        value: Mapping[str, Any] | list[Any],
+        rule: str,
+        data: Mapping[str, Any],
+        position: int,
+        selected: set[str],
+    ) -> None:
+        """
+        Checks a value of argument `position` of the classification `data`
+        at `rule`, which selects the facts `selected`.
+        """
+        source = self.source
+        if isinstance(value, list):
+            if self.merged:
+                for index, classification in enumerate(value):
+                    _check_facts(
+                        classification, self.registry, f"{source}: {path}.{index}"
+                    )
+            return
+        for fact, given in value.items():
+            if fact == "note" or fact in selected:
+                continue
+            if fact in ("primitive", "algorithm", "operation") and isinstance(
+                data.get(fact), list
+            ):
+                outside = set(_values(given)) - set(data[fact])
+                if outside:
+                    raise CatalogError(
+                        f"{source}: {path}.{fact}: '{min(outside)}' is not one of "
+                        f"the values of {rule}"
+                    )
+                continue
+            raise CatalogError(
+                f"{source}: {path}: '{fact}' is not selected by argument "
+                f"{position} of {rule}"
+            )
+        if self.merged:
+            facts = {
+                name: fact
+                for name, fact in data.items()
+                if name not in selected and name not in ("arguments", "note")
+            }
+            facts |= {name: fact for name, fact in value.items() if name != "note"}
+            _check_facts(facts, self.registry, f"{source}: {path}")
 
 
 def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> None:

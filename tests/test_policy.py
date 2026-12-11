@@ -796,22 +796,19 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("crypto/tls", "LoadX509KeyPair"),
         ]
     ],
+    # PEM encryption is a use of its block cipher, not of the key inside.
     *[
         (
             f"47 ({symbol})",
             ("crypto/x509", symbol),
-            ("unknown", unknown_by_name(Unknown("not-captured-yet", argument))),
+            ("unknown", unknown_by_name(cipher)),
             OK,
-            (
-                "unknown",
-                {
-                    "QUANTUM-VULNERABLE": {
-                        "quantum_safe": Unknown("not-captured-yet", argument)
-                    }
-                },
-            ),
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": cipher}}),
         )
-        for symbol, argument in [("EncryptPEMBlock", 5), ("DecryptPEMBlock", 1)]
+        for symbol, cipher in [
+            ("EncryptPEMBlock", Unknown("not-captured-yet", 5)),
+            ("DecryptPEMBlock", RUNTIME),
+        ]
     ],
     # Tink keysets: the algorithm is that of the keys in the keyset.
     *[
@@ -913,6 +910,20 @@ def test_worked_examples(
             assert order(result) == [
                 (rule, list(undecided)) for rule, undecided in expected[1].items()
             ]
+
+
+@pytest.mark.parametrize(
+    ("symbol", "operation"),
+    [("EncryptPEMBlock", "encrypt"), ("DecryptPEMBlock", "decrypt")],
+)
+def test_pem_encryption_is_a_use_of_a_block_cipher(symbol: str, operation: str) -> None:
+    # Row 47: the cipher is not the algorithm of the key in the block.
+    classification = go_finding("crypto/x509", symbol).classification
+    assert classification is not None
+    assert classification.asset_type == "algorithm"
+    assert classification.primitive == "block-cipher"
+    assert classification.operation == operation
+    assert classification.related_material is None
 
 
 def test_x25519_matches_its_registry_curve(tmp_path: Path) -> None:

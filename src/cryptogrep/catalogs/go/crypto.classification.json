@@ -625,24 +625,25 @@
                     "material_format": "der"
                 },
                 "DecryptPEMBlock": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "private-key",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
                     "algorithm": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
+                        "unknown": "runtime-value"
                     },
                     "operation": "decrypt",
-                    "material_format": "pem"
+                    "material_format": "pem",
+                    "note": "RFC 1423 PEM encryption; the block's DEK-Info header names the cipher"
                 },
                 "EncryptPEMBlock": {
-                    "asset_type": "related-crypto-material",
-                    "related_material": "private-key",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 5
                     },
                     "operation": "encrypt",
-                    "material_format": "pem"
+                    "material_format": "pem",
+                    "note": "RFC 1423 PEM encryption with the cipher in argument 5"
                 },
                 "IsEncryptedPEMBlock": {
                     "asset_type": "related-crypto-material",

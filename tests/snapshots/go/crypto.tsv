@@ -126,8 +126,8 @@ crypto/tls	X509KeyPair	key pair	parse		algorithm=runtime-value;related_material=
 crypto/x509	CreateCertificate	certificate	serialize		algorithm=runtime-value	symbol
 crypto/x509	CreateCertificateRequest	certificate signing request	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 crypto/x509	CreateRevocationList	certificate revocation list	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=der	symbol
-crypto/x509	DecryptPEMBlock	private key	decrypt		algorithm=selected-by-argument:1;related_material=private-key;material_format=pem	symbol
-crypto/x509	EncryptPEMBlock	private key	encrypt		algorithm=selected-by-argument:5;related_material=private-key;material_format=pem	symbol
+crypto/x509	DecryptPEMBlock	block-cipher	decrypt		primitive=block-cipher;algorithm=runtime-value;mode=cbc;material_format=pem	symbol
+crypto/x509	EncryptPEMBlock	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:5;mode=cbc;material_format=pem	symbol
 crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
 crypto/x509	MarshalECPrivateKey	private key (EC)	serialize		related_material=private-key;material_format=sec1	symbol
 crypto/x509	MarshalPKCS1PrivateKey	private key (RSA)	serialize		related_material=private-key;material_format=pkcs1	symbol

@@ -100,6 +100,8 @@ def test_readme_example_policy_loads(tmp_path: Path) -> None:
         "AES-256",
         "SHA-384",
     ]
+    # flag_unknown would reach no parameter, so the example leaves it out.
+    assert not any(rule.flag_unknown for rule in policy.rules)
     aead_aes_128: dict[str, Fact] = {
         "basis": "symmetric",
         "primitive": "aead",
@@ -352,7 +354,20 @@ def test_kleene_and_or(tmp_path: Path) -> None:
     assert truth(either, {"family": no, "operation": maybe}) is U  # FALSE or UNKNOWN
 
 
-@pytest.mark.parametrize("name", policy_module.PARAMETERS)
+# The parameters of the user's decision "flag only on evidence", written out
+# so that dropping one from `PARAMETERS` fails a test.
+PARAMETER_NAMES = (
+    "key_bits",
+    "security_bits",
+    "curve",
+    "group",
+    "mode",
+    "padding",
+    "hash",
+)
+
+
+@pytest.mark.parametrize("name", PARAMETER_NAMES)
 def test_a_parameter_matches_only_when_known(name: str, tmp_path: Path) -> None:
     # Flag only on evidence: a condition on an unknown parameter, or on one
     # of several possible values, is false, also under `not`.
@@ -373,6 +388,18 @@ def test_a_parameter_matches_only_when_known(name: str, tmp_path: Path) -> None:
     conditions = custom({name: value[name]}, tmp_path).rules[0].when
     assert _conditions_truth(conditions, {name: value[name]})[0] is T
     assert _conditions_truth(conditions, {name: frozenset({value[name]})})[0] is T
+
+
+def test_a_parameter_with_only_some_values_matching_is_false(
+    tmp_path: Path,
+) -> None:
+    # A set of possible values is no evidence unless every value matches.
+    policy = custom({"key_bits": {"lt": 2048}}, tmp_path)
+    fact: dict[str, Fact] = {"key_bits": frozenset({1024, 2048})}
+    assert evaluate(policy, fact).status is Status.OK
+    assert evaluate(policy, {"key_bits": frozenset({512, 1024})}).status is (
+        Status.VIOLATION
+    )
 
 
 POSITIVE = Text(frozenset({"a"}))
@@ -763,6 +790,14 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         OK,
         QV,
     ),
+    # BROKEN-HASH covers a broken hash in a MAC or KDF too.
+    (
+        "42 (HMAC-MD5)",
+        {"algorithm": "HMAC", "hash": "MD5", "operation": "authenticate"},
+        (VIOLATION, ["BROKEN-HASH"]),
+        OK,
+        OK,
+    ),
     # One of several hashes is no evidence.
     (
         43,
@@ -770,6 +805,20 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             "algorithm": "RSASSA-PSS",
             "key_bits": 2048,
             "hash": {"unknown": "selected-by-argument", "argument": 1},
+            "operation": "sign",
+        },
+        OK,
+        OK,
+        QV,
+    ),
+    # Only one of the possible hashes is SHA-1: no evidence of a SHA-1
+    # signature.
+    (
+        "43 (several hashes)",
+        {
+            "algorithm": "RSASSA-PKCS1",
+            "key_bits": 2048,
+            "hash": ["SHA-1", "SHA-256"],
             "operation": "sign",
         },
         OK,

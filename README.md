@@ -147,9 +147,9 @@ three:
   186-5 disallow or keep only for legacy use (less than 112 bits of security,
   Triple DES, SKIPJACK, DSA, RSA signatures with ANSI X9.31 padding, SHA-1
   signatures, RSA with PKCS #1 v1.5 encryption), broken algorithms NIST
-  never approved (MD2, MD4, MD5, also as a signature's hash, DES, RC2, RC4,
-  A5/1, A5/2, CMEA), 64-bit block ciphers (Sweet32), and TLS 1.1 and
-  earlier.
+  never approved (MD2, MD4 and MD5, also as the hash of a signature, MAC or
+  KDF; DES, RC2, RC4, A5/1, A5/2, CMEA), 64-bit block ciphers (Sweet32), and
+  TLS 1.1 and earlier.
 - `policies/ecc-128.json` (`ecc-128`): elliptic-curve and pairing-based
   cryptography with at most 128 bits of security (NIST SP 800-186, SP 800-57).
 - `policies/quantum-vulnerable.json` (`quantum-vulnerable`): public-key
@@ -178,7 +178,6 @@ and a list of `rules`. Each rule has an `id`, a `message`, an optional
         {
             "id": "RSA-3072",
             "message": "RSA keys must be at least 3072 bits.",
-            "flag_unknown": true,
             "when": {"basis": "integer-factorization", "key_bits": {"lt": 3072}}
         },
         {
@@ -242,7 +241,9 @@ Findings are flagged only on evidence: a condition on a parameter
 is false where the table says unknown, so it holds only when the value is
 known to match. `aes.NewCipher(key)`, whose key length is chosen at run
 time, does not have less than 112 bits of security; a key that is too
-small is flagged when its length is known. An unknown algorithm, family,
+small is flagged when its length is known. A parameter with several
+possible values is false unless all of them match: an RSA signature whose
+hash is SHA-1 or SHA-256 is not a SHA-1 signature. An unknown algorithm, family,
 primitive, basis or `quantum_safe` stays unknown.
 
 A rule holds if all its conditions are true, does not hold if one is

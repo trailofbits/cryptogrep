@@ -79,7 +79,10 @@ def test_object_like_macros_naming_a_name_are_aliases(tmp_path: Path) -> None:
         "#define old_name new_name\n#define LIMIT 64\n#define GUARD_H\n"
         "#define X (1 << 2)\n",
     )
-    assert found == [Definition(MODULE, "old_name", alias_of="new_name")]
+    assert found == [
+        Definition(MODULE, "old_name", alias_of="new_name"),
+        Definition(MODULE, "LIMIT", is_constant=True),
+    ]
 
 
 def test_struct_fields_are_fields(tmp_path: Path) -> None:
@@ -226,3 +229,26 @@ def test_cpp_types_are_resolved_in_enclosing_scopes() -> None:
     assert plugin.resolve_type("::X", "A::B::f", types) == TypeRef("c.h", "X")
     assert plugin.resolve_type("B::X", "A::f", types) == TypeRef("a.h", "A::B::X")
     assert plugin.resolve_type("Z", "A::f", types) is None
+
+
+def test_object_like_macros_with_constant_values_are_constants(
+    tmp_path: Path,
+) -> None:
+    found = definitions(
+        tmp_path,
+        "#define NID_sha256 672\n"
+        "#define TLS1_VERSION 0x0301\n"
+        '#define SN_sha256 "SHA256"\n'
+        "#define NEGATIVE (-1)\n"
+        "#define LONG 1L\n"
+        "#define EXPRESSION (1 << 3)\n"
+        "#define CALL f(1)\n"
+        "#define EMPTY\n",
+    )
+    assert found == [
+        Definition(MODULE, "NID_sha256", is_constant=True),
+        Definition(MODULE, "TLS1_VERSION", is_constant=True),
+        Definition(MODULE, "SN_sha256", is_constant=True),
+        Definition(MODULE, "NEGATIVE", is_constant=True),
+        Definition(MODULE, "LONG", is_constant=True),
+    ]

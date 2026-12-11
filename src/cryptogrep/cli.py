@@ -577,6 +577,14 @@ def policy(options: ScanOptions) -> None:
     help="Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'.",
 )
 @click.option(
+    "--constant",
+    "constants",
+    multiple=True,
+    metavar="PATTERN",
+    help="Report uses of constants (C/C++ object-like macros) matching this "
+    "pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
+)
+@click.option(
     "--grammar",
     metavar="NAME",
     help="Parse every file of the library with this grammar of the language "
@@ -591,6 +599,7 @@ def build(
     library_prefix: str,
     type_roots: tuple[Path, ...],
     fields: tuple[str, ...],
+    constants: tuple[str, ...],
     grammar: str | None,
     excludes: tuple[str, ...],
 ) -> None:
@@ -616,6 +625,7 @@ def build(
             type_roots,
             fields,
             grammar,
+            constants,
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

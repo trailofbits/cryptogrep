@@ -19,6 +19,11 @@ from .names import (
 )
 
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
+# The value of an object-like macro that is a constant: an integer literal,
+# possibly negative and in parentheses, or a string literal.
+CONSTANT = re.compile(
+    r'\(?\s*-?\s*(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)[uUlL]*\s*\)?|"(?:[^"\\]|\\.)*"'
+)
 TYPE_SPECIFIERS = frozenset(
     {"class_specifier", "struct_specifier", "union_specifier", "enum_specifier"}
 )
@@ -79,6 +84,7 @@ class Definitions:
         value_type: TypeRef | None = None,
         is_field: bool = False,
         alias_of: str | None = None,
+        is_constant: bool = False,
     ) -> None:
         self.found.append(
             Definition(
@@ -90,6 +96,7 @@ class Definitions:
                 value_type=value_type,
                 is_field=is_field,
                 alias_of=alias_of,
+                is_constant=is_constant,
             )
         )
 
@@ -282,3 +289,5 @@ class Definitions:
         target = self.text(value).strip()
         if IDENTIFIER.fullmatch(target):
             self.add(self.text(name), alias_of=target)
+        elif CONSTANT.fullmatch(target):
+            self.add(self.text(name), is_constant=True)

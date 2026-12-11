@@ -262,6 +262,9 @@ class Definition:
     # `#define EVP_MD_size EVP_MD_get_size`: listed only if the library
     # lists that name.
     alias_of: str | None = None
+    # An object-like macro defined as a literal, e.g. `#define NID_sha256
+    # 672`: listed only if selected.
+    is_constant: bool = False
 
 
 @dataclass(frozen=True)

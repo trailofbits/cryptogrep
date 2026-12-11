@@ -62,6 +62,7 @@ def build_catalog(
     type_roots: Sequence[Path] = (),
     fields: Sequence[str] = (),
     grammar: str | None = None,
+    constants: Sequence[str] = (),
 ) -> BuildResult:
     """
     Builds a catalog of the symbols of the library source under `root`, with
@@ -80,7 +81,10 @@ def build_catalog(
     Fields of struct types are listed as symbols only if `<module>.<name>`
     matches one of the `fields` patterns; the others keep their type, so
     that plugins can follow them, but are not reported. A pattern that
-    matches no field is logged as a warning.
+    matches no field is logged as a warning. Constants that are object-like
+    macros (C and C++) are listed only if `<module>.<name>` matches one of
+    the `constants` patterns, as are aliases of constants; a pattern that
+    matches none is logged as a warning.
 
     `grammar` parses every file with that grammar of the plugin instead of
     the one its extension selects. An alias (an object-like macro defined as
@@ -115,7 +119,18 @@ def build_catalog(
             continue  # definitions() listed the file as unreadable
         if reexport is not None:
             includes.setdefault(reexport[0], []).extend(reexport[1])
-    found = _resolve_names(plugin, _keep_aliases(found))
+    unmatched_constants = dict.fromkeys(constants)
+
+    def selected(d: Definition) -> bool:
+        name = f"{join_module(prefix, d.module)}.{d.name}"
+        matching = [p for p in constants if fnmatch.fnmatchcase(name, p)]
+        for pattern in matching:
+            unmatched_constants.pop(pattern, None)
+        return bool(matching)
+
+    found = _resolve_names(plugin, _keep_aliases(found, selected))
+    for pattern in unmatched_constants:
+        logger.warning(f"no constant matches '{pattern}'")
     own = {definition.module for definition in found}
 
     def qualify(ref: TypeRef) -> TypeRef:
@@ -223,21 +238,32 @@ def _including(includes: dict[str, list[str]]) -> dict[str, list[str]]:
     return result
 
 
-def _keep_aliases(definitions: list[Definition]) -> list[Definition]:
+def _keep_aliases(
+    definitions: list[Definition], selected: Callable[[Definition], bool]
+) -> list[Definition]:
     """
-    Drops the aliases whose name does not stand for one of the library's
-    other symbols, directly or through other aliases.
+    Drops the constants that are not `selected`, and the aliases whose name
+    does not stand for one of the library's other symbols, directly or
+    through other aliases, unless they stand for a constant and are
+    `selected` themselves.
     """
-    names = {d.name for d in definitions if not d.is_field and d.alias_of is None}
+    constants = {d.name for d in definitions if d.is_constant}
+    kept = [d for d in definitions if not d.is_constant or selected(d)]
+    names = {d.name for d in kept if not d.is_field and d.alias_of is None}
     aliases = [d for d in definitions if d.alias_of is not None]
     changed = True
     while changed:
         changed = False
         for alias in aliases:
-            if alias.name not in names and alias.alias_of in names:
+            if alias.name in names:
+                continue
+            if alias.alias_of in names or (
+                alias.alias_of in constants and selected(alias)
+            ):
                 names.add(alias.name)
+                constants.add(alias.name)
                 changed = True
-    return [d for d in definitions if d.alias_of is None or d.name in names]
+    return [d for d in kept if d.alias_of is None or d.name in names]
 
 
 def _resolve_names(

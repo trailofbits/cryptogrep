@@ -529,10 +529,11 @@ package directory with a slash. Code the go tool ignores (`testdata` and
 For C/C++, the module is the header's path after an `include/` directory, or
 its path relative to the library root. Headers are parsed with the C++
 grammar unless `--grammar c` says they are C. Object-like macros that are
-constants (`#define SHA256_DIGEST_LENGTH 32`) are not listed. Headers
-generated at build time or that declare functions through macros should be
-generated and preprocessed first; `scripts/catalogs/cpp-openssl.sh` shows how
-(it needs perl, make and a C compiler).
+constants (`#define SHA256_DIGEST_LENGTH 32`) are listed only if they match
+a `--constant` pattern. Headers generated at build time or that declare
+functions through macros should be generated and preprocessed first;
+`scripts/catalogs/cpp-openssl.sh` shows how (it needs perl, make and a C
+compiler).
 
 The classification file is written by hand. For each module, it gives a
 `default` classification, classifications by symbol prefix, and

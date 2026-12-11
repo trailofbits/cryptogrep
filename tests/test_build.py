@@ -736,3 +736,63 @@ def test_a_built_cpp_catalog_types_method_calls(tmp_path: Path) -> None:
         "Botan::HashFunction::create",
         "Botan::HashFunction::update",
     ]
+
+
+CONSTANTS = (
+    "#define NID_sha256 672\n"
+    "#define NID_md5 4\n"
+    "#define TLS1_VERSION 0x0301\n"
+    '#define SN_sha256 "SHA256"\n'
+    "#define EVP_PKEY_SHA NID_sha256\n"
+    "#define OTHER_ALIAS NID_md5\n"
+    "#define MACRO(x) (x)\n"
+    "int lib_hash(int nid);\n"
+    "#define lib_hash_alias lib_hash\n"
+)
+
+
+def test_build_lists_selected_constants(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
+    result = build_catalog(
+        load_plugin("cpp"),
+        tmp_path,
+        "lib",
+        "1.0",
+        constants=["lib/obj.h.NID_sha*", "lib/obj.h.TLS1_*", "lib/obj.h.EVP_PKEY_*"],
+    )
+    assert json.loads(result.catalog)["modules"]["lib/obj.h"]["symbols"] == [
+        "EVP_PKEY_SHA",
+        "MACRO",
+        "NID_sha256",
+        "TLS1_VERSION",
+        "lib_hash",
+        "lib_hash_alias",
+    ]
+
+
+def test_build_lists_no_constants_by_default(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
+    assert json.loads(result.catalog)["modules"]["lib/obj.h"]["symbols"] == [
+        "MACRO",
+        "lib_hash",
+        "lib_hash_alias",
+    ]
+
+
+def test_build_warns_about_constant_patterns_that_match_nothing(
+    tmp_path: Path, log_sink: io.StringIO
+) -> None:
+    write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
+    patterns = ["lib/obj.h.NID_*", "lib/obj.h.SSL_*"]
+    build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0", constants=patterns)
+    warnings = [line for line in log_sink.getvalue().splitlines() if "WARNING" in line]
+    assert [line.split(" - ", 1)[1] for line in warnings] == [
+        "no constant matches 'lib/obj.h.SSL_*'"
+    ]
+
+
+def test_go_constants_are_always_listed(tmp_path: Path) -> None:
+    write(tmp_path / "a" / "a.go", "package a\nconst Size = 32\n")
+    result = build_catalog(load_plugin("go"), tmp_path, "a", "v1", constants=["x"])
+    assert json.loads(result.catalog)["modules"]["a"]["symbols"] == ["Size"]

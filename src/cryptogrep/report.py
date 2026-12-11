@@ -10,6 +10,8 @@ from typing import TypeVar
 
 import click
 
+from . import vocabulary
+from .classification import UNKNOWN, Unknown
 from .model import Finding
 
 HOTSPOT_LIMIT = 10
@@ -134,14 +136,67 @@ def algorithm_report(
     for finding in findings:
         if fnmatchcase(finding.columns.algorithm, pattern):
             selected[finding.columns.algorithm].append(finding)
+    return _matches_by_location(
+        sorted(selected.items()),
+        ["Location", "Operation", "Bits"],
+        lambda finding: [finding.columns.operation, finding.columns.bits],
+        flagged,
+    )
+
+
+def operation_report(
+    findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
+) -> str:
+    """
+    Every use of each operation matching `pattern`, a glob, in the order of
+    the vocabulary, then the uses whose operation is unknown. A use with
+    several possible operations is listed under each; one with no operation
+    is left out.
+    """
+    selected: dict[str, list[Finding]] = defaultdict(list)
+    for finding in findings:
+        for operation in _operations(finding):
+            if fnmatchcase(operation, pattern):
+                selected[operation].append(finding)
+    order = [*vocabulary.OPERATIONS, UNKNOWN]
+    return _matches_by_location(
+        sorted(selected.items(), key=lambda entry: order.index(entry[0])),
+        ["Location", "Algorithm", "Bits"],
+        lambda finding: [finding.columns.algorithm, finding.columns.bits],
+        flagged,
+    )
+
+
+def _operations(finding: Finding) -> list[str]:
+    """The operations a finding may perform, `unknown` if it is not known."""
+    if finding.classification is None or finding.classification.operation is None:
+        return []
+    operation = finding.classification.operation
+    if isinstance(operation, Unknown):
+        return [UNKNOWN]
+    if isinstance(operation, str):
+        return [operation]
+    return sorted(operation)
+
+
+def _matches_by_location(
+    groups: Sequence[tuple[str, list[Finding]]],
+    headers: list[str],
+    cells: Callable[[Finding], list[str]],
+    flagged: Flagged,
+) -> str:
+    """
+    One table per group, titled by its name, listing its findings by
+    location followed by `cells`. The last column is right-aligned.
+    """
     tables = []
-    for algorithm, matches in sorted(selected.items()):
+    for name, matches in groups:
         table = Table(
-            algorithm,
+            name,
             "Matches by location",
             any(flagged(finding) for finding in matches),
-            ["Location", "Operation", "Bits"],
-            {2},
+            headers,
+            {len(headers) - 1},
         )
         by_location = sorted(
             matches,
@@ -153,7 +208,6 @@ def algorithm_report(
         )
         for finding in by_location:
             location = f"{finding.relative_path}#{finding.location.fragment}"
-            cells = [location, finding.columns.operation, finding.columns.bits]
-            table.rows.append((cells, flagged(finding)))
+            table.rows.append(([location, *cells(finding)], flagged(finding)))
         tables.append(table)
     return render(tables, [25, 15, 7])

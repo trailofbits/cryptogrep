@@ -6,7 +6,12 @@ import click
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile
 from cryptogrep.registry import default_registry
-from cryptogrep.report import algorithm_report, hotspots_report, libraries_report
+from cryptogrep.report import (
+    algorithm_report,
+    hotspots_report,
+    libraries_report,
+    operation_report,
+)
 
 MD5 = {"algorithm": "MD5", "operation": "hash"}
 AES = {"algorithm": "AES", "key_bits": {"unknown": "runtime-value"}}
@@ -73,6 +78,7 @@ def test_reports_flag_nothing_by_default() -> None:
         libraries_report(FINDINGS),
         hotspots_report(FINDINGS),
         algorithm_report(FINDINGS),
+        operation_report(FINDINGS),
     ):
         assert "💥" not in report
         assert "\x1b[31m" not in report
@@ -139,3 +145,90 @@ def test_default_glob_selects_every_algorithm() -> None:
 
 def test_empty_report() -> None:
     assert libraries_report([]) == ""
+
+
+def test_operation_report() -> None:
+    border = "+" + "-" * 55 + "+"
+    assert click.unstyle(operation_report(FINDINGS)).split("\n") == [
+        "",
+        "  hash (Matches by location)",
+        border,
+        "| Location                  | Algorithm       |    Bits |",
+        border,
+        "| a.go#L3-L3                | MD5             |         |",
+        "| a.go#L4-L4                | MD5             |         |",
+        border,
+    ]
+
+
+def test_operation_report_orders_operations_as_the_vocabulary() -> None:
+    findings = [
+        finding("a.go", 1, {"algorithm": "MD5", "operation": {"unknown": "x"}}),
+        finding("a.go", 2, {"algorithm": "Ed25519", "operation": "verify"}),
+        finding("a.go", 3, {"algorithm": "Ed25519", "operation": "sign"}),
+        finding("a.go", 4, MD5),
+        finding("a.go", 5, {"algorithm": "AES", "operation": "encrypt"}),
+    ]
+    report = click.unstyle(operation_report(findings))
+    titles = [line for line in report.split("\n") if "(Matches by location)" in line]
+    assert titles == [
+        f"  {operation} (Matches by location)"
+        for operation in ("encrypt", "hash", "sign", "verify", "unknown")
+    ]
+
+
+def test_operation_report_lists_uses_under_each_possible_operation() -> None:
+    signs = {"algorithm": "Ed25519", "operation": ["sign", "verify"]}
+    report = click.unstyle(operation_report([finding("b.go", 7, signs)]))
+    row = "| b.go#L7-L7                | Ed25519         |     128 |"
+    assert report.count(row) == 2
+    assert "\n  sign (Matches by location)\n" in report
+    assert "\n  verify (Matches by location)\n" in report
+
+
+def test_operation_report_leaves_out_uses_without_an_operation() -> None:
+    findings = [
+        finding("a.go", 1, AES),
+        finding("b.go", 1, {}),
+        finding("c.go", 1, None),
+    ]
+    assert operation_report(findings) == ""
+
+
+def test_operation_report_sorts_rows_by_location() -> None:
+    findings = [
+        finding("b.go", 1, MD5),
+        finding("a.go", 9, MD5),
+        finding("a.go", 2, MD5),
+    ]
+    report = click.unstyle(operation_report(findings))
+    locations = [line.split()[1] for line in report.split("\n") if ".go#" in line]
+    assert locations == ["a.go#L2-L2", "a.go#L9-L9", "b.go#L1-L1"]
+
+
+def test_operation_report_filters_by_pattern() -> None:
+    findings = [
+        finding("a.go", 1, {"algorithm": "Ed25519", "operation": "sign"}),
+        finding("a.go", 2, {"algorithm": "Ed25519", "operation": "verify"}),
+        finding("a.go", 3, {"algorithm": "MD5", "operation": {"unknown": "x"}}),
+    ]
+    report = click.unstyle(operation_report(findings, "[su]*"))
+    assert "\n  sign (Matches by location)\n" in report
+    assert "\n  unknown (Matches by location)\n" in report
+    assert "verify" not in report
+
+
+def test_operation_report_flags_titles_and_rows() -> None:
+    findings = [finding("a.go", 3, MD5), finding("a.go", 4, MD5, library="other")]
+    report = operation_report(findings, flagged=lambda f: f.library == "other")
+    assert report.startswith("\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n")
+    assert "| a.go#L3-L3                | MD5             |         |\n" in report
+    assert "| \x1b[31mMD5            \x1b[0m | \x1b[31m       \x1b[0m | 💥\n" in report
+
+
+def test_operation_and_algorithm_reports_share_column_widths() -> None:
+    wide = {"algorithm": "AES-GCM", "key_bits": 256, "operation": "encrypt"}
+    findings = [finding("a/very/long/path/to/the/file.go", 1, wide)]
+    operation = click.unstyle(operation_report(findings)).split("\n")
+    algorithm = click.unstyle(algorithm_report(findings)).split("\n")
+    assert len(operation[2]) == len(algorithm[2]) == 69

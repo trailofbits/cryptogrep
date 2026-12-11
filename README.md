@@ -54,6 +54,12 @@ restrict languages. Run any command with `--help` for all options.
   it the most.
 - `cryptogrep report algorithm -a 'AES*'` lists every use of the algorithms
   matching a glob (default `*`, every finding), as `relative/path#L12-L14`.
+- `cryptogrep report operation -o 'sign'` lists every use of the operations
+  matching a glob (default `*`), as `relative/path#L12-L14`, with its
+  algorithm and bits. Operations come in the order of the vocabulary, and
+  uses whose operation is not known come last, under `unknown`. A use with
+  several possible operations is listed under each, and uses without an
+  operation are left out.
 - `cryptogrep scan` prints all findings as JSON for further processing (see
   [JSON output](#json-output)).
 

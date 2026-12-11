@@ -42,6 +42,7 @@ def uri_path(uri: str) -> str:
         ["report", "libraries"],
         ["report", "hotspots"],
         ["report", "algorithm"],
+        ["report", "operation"],
         ["build"],
     ],
 )
@@ -215,6 +216,7 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         ["report", "libraries"],
         ["report", "hotspots"],
         ["report", "algorithm"],
+        ["report", "operation"],
     ],
 )
 def test_errors_before_scanning_create_no_cache(
@@ -240,6 +242,7 @@ def test_errors_before_scanning_create_no_cache(
         ["report", "libraries"],
         ["report", "hotspots"],
         ["report", "algorithm"],
+        ["report", "operation"],
         ["build", "-l", "go", "-n", "example"],
     ],
 )
@@ -265,6 +268,7 @@ def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
         ["report", "libraries", str(FIXTURE)],
         ["report", "hotspots", str(FIXTURE)],
         ["report", "algorithm", str(FIXTURE)],
+        ["report", "operation", str(FIXTURE)],
     ],
 )
 def test_an_invalid_ignore_algorithms_pattern_is_a_usage_error(
@@ -404,6 +408,9 @@ def test_scan_continues_without_a_cache_that_is_busy(
         (["libraries"], "| Algorithm "),
         (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
         (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5-L5"),
+        (["operation"], "hash (Matches by location)\n"),
+        (["operation"], "| Location                     | Algorithm "),
+        (["operation", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )
 def test_reports(command: list[str], expected: str) -> None:
@@ -429,6 +436,15 @@ def test_algorithm_report_filters_algorithms() -> None:
     assert result.exit_code == 0, result.output
     assert "MD5 (Matches by location)" in result.stdout
     assert "SHA" not in result.stdout
+
+
+def test_operation_report_filters_operations() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "operation", "--operation", "h*", str(FIXTURES)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "hash (Matches by location)" in result.stdout
+    assert "encrypt (Matches by location)" not in result.stdout
 
 
 def test_algorithm_report_selects_every_algorithm_by_default() -> None:
@@ -462,6 +478,16 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
             "(default is '*').",
         ),
         (
+            ["report", "operation"],
+            "Report cryptographic use, ordered by operation. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "operation"],
+            "-o, --operation GLOB Only report operations matching this pattern "
+            "(default is '*').",
+        ),
+        (
             ["scan"],
             "--ignore-algorithms REGEX Ignore findings whose algorithm matches this "
             "pattern.",
@@ -482,6 +508,7 @@ def test_report_help_lists_the_reports() -> None:
         "algorithm Report cryptographic use, ordered by algorithm.",
         "hotspots Report files containing cryptographic use.",
         "libraries Report cryptographic use, ordered by library.",
+        "operation Report cryptographic use, ordered by operation.",
     ]
 
 
@@ -745,7 +772,9 @@ def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     assert "/pkg/main.go" not in result.stdout
 
 
-@pytest.mark.parametrize("command", [["libraries"], ["hotspots"], ["algorithm"]])
+@pytest.mark.parametrize(
+    "command", [["libraries"], ["hotspots"], ["algorithm"], ["operation"]]
+)
 def test_every_report_scans_remote_repositories(
     github: Path, command: list[str]
 ) -> None:
@@ -918,6 +947,7 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         ["report", "libraries"],
         ["report", "hotspots"],
         ["report", "algorithm"],
+        ["report", "operation"],
     ],
 )
 def test_help_mentions_remote_repositories(command: list[str]) -> None:

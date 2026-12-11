@@ -373,6 +373,25 @@ def algorithm(options: ScanOptions, algorithm: str) -> None:
     exit_if_unreadable(result.unreadable)
 
 
+@report.command("operation")
+@scan_options
+@click.option(
+    "--operation",
+    "-o",
+    default="*",
+    metavar="GLOB",
+    help="Only report operations matching this pattern (default is '*').",
+)
+def operation(options: ScanOptions, operation: str) -> None:
+    """
+    Report cryptographic use, ordered by operation. Scans PATHS (files,
+    directories or remote Git repositories, default '.').
+    """
+    result = options.scan()
+    click.echo(reports.operation_report(result.findings, operation))
+    exit_if_unreadable(result.unreadable)
+
+
 @main.command()
 @click.option(
     "--language",

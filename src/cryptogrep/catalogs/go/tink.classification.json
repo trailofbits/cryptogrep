@@ -101,7 +101,7 @@
                 "XAES256GCM": {
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "note": "UNSURE: X-AES-GCM (C2SP XAES-256-GCM): AES-256-GCM under a per-message key derived from the 32-byte key with AES-CMAC (NIST SP 800-108 counter-mode KDF); the registry has no X-AES-GCM entry"
+                    "note": "X-AES-GCM (C2SP XAES-256-GCM): AES-256-GCM under a per-message key derived from the 32-byte key with AES-CMAC (NIST SP 800-108 counter-mode KDF); the registry has no X-AES-GCM entry"
                 },
                 "NewKMSEnvelopeAEAD": {
                     "primitive": "aead",
@@ -334,7 +334,7 @@
                 "NewParameters": {
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry; argument 2 is the salt size"
+                    "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry; argument 2 is the salt size"
                 },
                 "NewKey": {
                     "asset_type": "related-crypto-material",
@@ -342,12 +342,12 @@
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
                     "operation": "parse",
-                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
+                    "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
                 },
                 "NewAEAD": {
                     "algorithm": "AES-GCM",
                     "key_bits": 256,
-                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
+                    "note": "X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
                 }
             }
         },

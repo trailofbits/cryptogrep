@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import enum
 from collections.abc import Mapping, Sequence
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeAlias
 
 from . import vocabulary
-from .classification import Classification, Unknown
+from .classification import Classification, Unknown, json_value
 from .registry import Registry
 
 if TYPE_CHECKING:
@@ -371,6 +372,33 @@ class PolicyResult:
             and any(r.rule.flag_unknown for r in self.rules)
         )
 
+    def to_dict(self) -> dict[str, Any]:
+        """
+        The result as JSON-compatible data: a violated rule with its message,
+        an undecided rule with the facts it could not decide.
+        """
+        data: dict[str, Any] = {"policy": self.policy.name, "status": self.status.value}
+        if self.status is Status.VIOLATION:
+            data["rules"] = [
+                {"id": r.rule.id, "message": r.rule.message} for r in self.rules
+            ]
+        elif self.status is Status.UNKNOWN:
+            data["rules"] = [
+                {
+                    "id": r.rule.id,
+                    "unknown": {name: _json(v) for name, v in r.unknown.items()},
+                }
+                for r in self.rules
+            ]
+        return data
+
+
+def _json(value: Fact) -> object:
+    """A fact as JSON; a set's members that do not apply are left out."""
+    if isinstance(value, frozenset):
+        return json_value(frozenset(v for v in value if v is not None))
+    return json_value(value)
+
 
 def evaluate(policy: Policy, facts: Mapping[str, Fact]) -> PolicyResult:
     """
@@ -426,3 +454,39 @@ def _conditions_truth(
         truths.append(truth)
     truth = min(truths, default=Truth.TRUE)
     return truth, unknown if truth is Truth.UNKNOWN else {}
+
+
+class Checker:
+    """
+    Every policy's result for each finding, evaluated once per symbol and
+    classification.
+    """
+
+    def __init__(self, policies: Sequence[Policy], registry: Registry) -> None:
+        self._policies = tuple(policies)
+        self._registry = registry
+        self._results: dict[
+            tuple[str, str, str, Classification | None], tuple[PolicyResult, ...]
+        ] = {}
+
+    def results(self, finding: Finding) -> tuple[PolicyResult, ...]:
+        """The result of each policy, in order. Results do not depend on location."""
+        key = (
+            finding.library,
+            finding.module,
+            finding.symbol,
+            finding.classification,
+        )
+        results = self._results.get(key)
+        if results is None:
+            found = facts(finding, self._registry)
+            results = tuple(evaluate(policy, found) for policy in self._policies)
+            self._results[key] = results
+        return results
+
+    def flagged(self, finding: Finding) -> bool:
+        return any(result.flagged for result in self.results(finding))
+
+    def keeps(self, finding: Finding, statuses: AbstractSet[Status]) -> bool:
+        """Whether some policy gives the finding one of these statuses."""
+        return any(result.status in statuses for result in self.results(finding))

@@ -274,7 +274,9 @@ class Classification:
             "related_material": self.related_material,
             "material_format": self.material_format,
         }
-        return {key: _json(value) for key, value in facts.items() if value is not None}
+        return {
+            key: json_value(value) for key, value in facts.items() if value is not None
+        }
 
 
 @dataclass(frozen=True)
@@ -580,7 +582,8 @@ def _fact(value: object) -> object:
     return value
 
 
-def _json(value: object) -> object:
+def json_value(value: object) -> object:
+    """A fact as JSON-compatible data."""
     if isinstance(value, Unknown):
         return value.to_dict()
     if isinstance(value, frozenset):

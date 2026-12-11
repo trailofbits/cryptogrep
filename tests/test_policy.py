@@ -1,10 +1,12 @@
 import functools
 import json
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from cryptogrep import policy as policy_module
 from cryptogrep import vocabulary
 from cryptogrep.catalog import Catalog
 from cryptogrep.classification import Classification, Unknown, columns
@@ -12,6 +14,7 @@ from cryptogrep.model import Finding, LocalOrigin, Location, SourceFile, Symbol
 from cryptogrep.policy import (
     UNCLASSIFIED,
     AnyOf,
+    Checker,
     Conditions,
     Fact,
     Flag,
@@ -804,3 +807,134 @@ def test_flagged(tmp_path: Path) -> None:
     data["rules"][0]["flag_unknown"] = False
     path = write(tmp_path / "s.json", data)
     assert not evaluate(load_policy(path, REGISTRY), fact).flagged
+
+
+# Checker and JSON
+
+
+def test_checker_evaluates_each_policy_in_order() -> None:
+    policies = list(shipped().values())
+    checker = Checker(policies, REGISTRY)
+    results = checker.results(go_finding("crypto/md5", "Sum"))
+    assert [r.policy.name for r in results] == [
+        "legacy",
+        "ecc-128",
+        "quantum-vulnerable",
+    ]
+    assert [r.status for r in results] == [Status.VIOLATION, Status.OK, Status.OK]
+
+
+def test_checker_caches_by_symbol_and_classification(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[str] = []
+    original = policy_module.evaluate
+
+    def counting(policy: Policy, fact: Mapping[str, Fact]) -> PolicyResult:
+        calls.append(policy.name)
+        return original(policy, fact)
+
+    monkeypatch.setattr(policy_module, "evaluate", counting)
+    checker = Checker([shipped()["legacy"]], REGISTRY)
+    first = make_finding({"algorithm": "MD5"}, line=1)
+    second = make_finding({"algorithm": "MD5"}, line=7)
+    assert checker.results(first) == checker.results(second)
+    assert calls == ["legacy"]
+    checker.results(make_finding({"algorithm": "MD4"}, line=1))
+    assert calls == ["legacy", "legacy"]
+
+
+def test_checker_keeps() -> None:
+    checker = Checker([shipped()["legacy"]], REGISTRY)
+    md5 = go_finding("crypto/md5", "Sum")
+    aes = go_finding("crypto/aes", "NewCipher")
+    sha1 = go_finding("crypto/sha1", "Sum")
+    violation, unknown = {Status.VIOLATION}, {Status.UNKNOWN}
+    assert checker.keeps(md5, violation) and not checker.keeps(md5, unknown)
+    assert checker.keeps(aes, unknown) and not checker.keeps(aes, violation)
+    assert checker.keeps(md5, violation | unknown)
+    assert checker.keeps(aes, violation | unknown)
+    assert not checker.keeps(sha1, violation | unknown)
+
+
+def test_checker_flagged(tmp_path: Path) -> None:
+    lenient = Checker([shipped()["legacy"]], REGISTRY)
+    strict = Checker([custom({"family": "AES"}, tmp_path, flag_unknown=True)], REGISTRY)
+    aes = go_finding("crypto/aes", "NewCipher")
+    assert lenient.flagged(go_finding("crypto/md5", "Sum"))
+    assert not lenient.flagged(aes)
+    assert strict.flagged(make_finding(None))
+
+
+def test_policy_result_json() -> None:
+    legacy, ecc, _ = shipped().values()
+    tdea = evaluate(
+        legacy, facts(go_finding("crypto/des", "NewTripleDESCipher"), REGISTRY)
+    )
+    assert tdea.to_dict() == {
+        "policy": "legacy",
+        "status": "violation",
+        "rules": [
+            {
+                "id": "TDEA",
+                "message": "Triple DES (TDEA) is disallowed for encryption and "
+                "allowed only to decrypt legacy data.",
+            }
+        ],
+    }
+    ecdsa = evaluate(ecc, facts(go_finding("crypto/ecdsa", "Sign"), REGISTRY))
+    assert ecdsa.to_dict() == {
+        "policy": "ecc-128",
+        "status": "unknown",
+        "rules": [
+            {
+                "id": "ECC-128",
+                "unknown": {"security_bits": {"unknown": "set-elsewhere"}},
+            }
+        ],
+    }
+    rsa = evaluate(legacy, facts(go_finding("crypto/rsa", "GenerateKey"), REGISTRY))
+    assert rsa.to_dict()["rules"] == [
+        {
+            "id": "LOW-STRENGTH",
+            "unknown": {
+                "security_bits": {"unknown": "not-captured-yet", "argument": 2}
+            },
+        }
+    ]
+    either = make_finding(
+        {
+            "algorithm": ["RSASSA-PKCS1", "ECDSA"],
+            "curve": {"unknown": "set-elsewhere"},
+            "key_bits": {"unknown": "set-elsewhere"},
+        }
+    )
+    assert evaluate(ecc, facts(either, REGISTRY)).to_dict()["rules"] == [
+        {
+            "id": "ECC-128",
+            "unknown": {
+                "basis": ["elliptic-curve", "integer-factorization"],
+                "security_bits": {"unknown": "set-elsewhere"},
+            },
+        }
+    ]
+    unclassified = evaluate(ecc, facts(make_finding(None), REGISTRY))
+    assert unclassified.to_dict()["rules"] == [
+        {
+            "id": "ECC-128",
+            "unknown": {
+                "basis": {"unknown": "unclassified"},
+                "security_bits": {"unknown": "unclassified"},
+            },
+        }
+    ]
+    ok = evaluate(ecc, facts(go_finding("crypto/md5", "Sum"), REGISTRY))
+    assert ok.to_dict() == {"policy": "ecc-128", "status": "ok"}
+
+
+def test_policy_result_json_drops_absent_members_of_a_set(tmp_path: Path) -> None:
+    policy = custom({"curve": "Curve25519"}, tmp_path)
+    finding = make_finding({"algorithm": ["X25519", "ECDH"]})
+    assert evaluate(policy, facts(finding, REGISTRY)).to_dict()["rules"] == [
+        {"id": "R0", "unknown": {"curve": ["Curve25519"]}}
+    ]

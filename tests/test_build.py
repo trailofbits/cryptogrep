@@ -318,3 +318,129 @@ def test_go_module_files(tmp_path: Path) -> None:
     write(tmp_path / "io" / "fs" / "fs.go", "package fs\n")
     assert load_plugin("go").module_files(tmp_path, "io") == [io_file]
     assert load_plugin("go").module_files(tmp_path, "missing") == []
+
+
+def test_build_go_catalog_with_types(tmp_path: Path) -> None:
+    write(
+        tmp_path / "aead" / "aead.go",
+        "package aead\n"
+        'import "crypto/cipher"\n'
+        "type Key struct {\n  Cipher cipher.Block\n  Raw []byte\n  inner\n}\n"
+        "type Primitive interface {\n  cipher.AEAD\n  Rotate() *Key\n}\n"
+        "const (\n  ModeA Mode = iota\n  ModeB\n)\n"
+        "type Mode int\n"
+        "var Default = Key{}\n"
+        "func New(k *Key) (Primitive, error) { return nil, nil }\n"
+        "func (k *Key) Clone() Key { return *k }\n"
+        "func (k *key) hidden() {}\n",
+    )
+    write(tmp_path / "cmd" / "tool.go", "package main\nfunc Tool() {}\n")
+    result = build_catalog(
+        load_plugin("go"),
+        tmp_path,
+        "example",
+        "v1",
+        prefix="example.com/lib/",
+        fields=["example.com/lib/aead.Key.C*"],
+    )
+    modules = json.loads(result.catalog)["modules"]
+    assert list(modules) == ["example.com/lib/aead"]
+    own = {"module": "example.com/lib/aead"}
+    assert modules["example.com/lib/aead"] == {
+        "version": "v1",
+        "symbols": [
+            "Default",
+            "Key",
+            "Key.Cipher",
+            "Key.Clone",
+            "Mode",
+            "ModeA",
+            "ModeB",
+            "New",
+            "Primitive",
+            "Primitive.Rotate",
+        ],
+        "types": {
+            "Key": [],
+            "Mode": [],
+            "Primitive": [{"module": "crypto/cipher", "name": "AEAD"}],
+        },
+        "returns": {
+            "Key.Clone": [{**own, "name": "Key"}],
+            "New": [{**own, "name": "Primitive"}, None],
+            "Primitive.Rotate": [{**own, "name": "Key"}],
+        },
+        "fields": {
+            "Default": {**own, "name": "Key"},
+            "Key.Cipher": {"module": "crypto/cipher", "name": "Block"},
+            "ModeA": {**own, "name": "Mode"},
+            "ModeB": {**own, "name": "Mode"},
+        },
+    }
+
+
+def test_build_copies_members_inherited_from_type_sources(tmp_path: Path) -> None:
+    write(
+        tmp_path / "std" / "io" / "io.go",
+        "package io\n"
+        "type Writer interface {\n  Write(p []byte) (n int, err error)\n}\n"
+        "type ReadWriter interface {\n  Reader\n  Writer\n}\n"
+        "type Reader interface {\n  Read(p []byte) (n int, err error)\n}\n",
+    )
+    write(
+        tmp_path / "lib" / "hash" / "hash.go",
+        "package hash\n"
+        'import (\n  "crypto/cipher"\n  "io"\n)\n'
+        "type Hash interface {\n  io.Writer\n  Sum(b []byte) []byte\n}\n"
+        "type XOF interface {\n  io.ReadWriter\n  Read(p []byte) (int, error)\n}\n"
+        "type Other interface {\n  cipher.AEAD\n}\n",
+    )
+    result = build_catalog(
+        load_plugin("go"),
+        tmp_path / "lib",
+        "crypto",
+        "go1",
+        type_roots=[tmp_path / "std"],
+    )
+    module = json.loads(result.catalog)["modules"]["hash"]
+    assert module["symbols"] == [
+        "Hash",
+        "Hash.Sum",
+        "Hash.Write",
+        "Other",
+        "XOF",
+        "XOF.Read",
+        "XOF.Write",
+    ]
+    assert module["types"] == {
+        "Hash": [],
+        "Other": [{"module": "crypto/cipher", "name": "AEAD"}],
+        "XOF": [],
+    }
+    assert "returns" not in module
+
+
+def test_build_warns_about_unreadable_type_source_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    unreadable = write(tmp_path / "std" / "io" / "io.go", "package io\n")
+    write(
+        tmp_path / "lib" / "hash.go",
+        'package hash\nimport "io"\ntype Hash interface {\n  io.Writer\n}\n',
+    )
+    plugin = load_plugin("go")
+    definitions = plugin.definitions
+
+    def failing(path: Path, root: Path) -> list[Definition]:
+        if path == unreadable:
+            raise PermissionError(13, "Permission denied", str(path))
+        return definitions(path, root)
+
+    monkeypatch.setattr(plugin, "definitions", failing)
+    result = build_catalog(
+        plugin, tmp_path / "lib", "x", "1", type_roots=[tmp_path / "std"]
+    )
+    assert result.unreadable == [unreadable]
+    # The base stays, since its members could not be read.
+    module = json.loads(result.catalog)["modules"][""]
+    assert module["types"] == {"Hash": [{"module": "io", "name": "Writer"}]}

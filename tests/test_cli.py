@@ -590,6 +590,56 @@ def test_library_version_help() -> None:
     assert "Version of the library the catalog describes." in result.output
 
 
+def test_build_reads_type_sources_and_selects_fields(tmp_path: Path) -> None:
+    std = tmp_path / "std" / "io"
+    std.mkdir(parents=True)
+    (std / "io.go").write_text(
+        "package io\ntype Writer interface {\n  Write(p []byte) (int, error)\n}\n"
+    )
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "lib" / "hash.go").write_text(
+        'package hash\nimport "io"\ntype Hash interface {\n  io.Writer\n}\n'
+        "type Opts struct {\n  Size int\n  Name string\n}\n"
+    )
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "1"),
+            *("--library-prefix", "example.com/hash"),
+            *("--types-from", str(tmp_path / "std")),
+            *("--field", "example.com/hash.Opts.S*", str(tmp_path / "lib")),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    module = json.loads(result.stdout)["modules"]["example.com/hash"]
+    assert module["symbols"] == ["Hash", "Hash.Write", "Opts", "Opts.Size"]
+    assert f"parsing '{std / 'io.go'}'" in result.stderr
+
+
+def test_build_type_source_must_exist(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "1"),
+            *("--types-from", str(tmp_path / "missing"), str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 2
+    assert "Directory" in result.stderr and "does not exist" in result.stderr
+
+
+def test_type_source_and_field_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "Read the types that the library's types extend from source code under "
+        "this directory." in result.output
+    )
+    assert (
+        "Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'."
+        in result.output
+    )
+
+
 def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
     (tmp_path / "a.h").write_text("int a_sha256(void);\n")
     locked = tmp_path / "locked"

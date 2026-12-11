@@ -560,6 +560,22 @@ def policy(options: ScanOptions) -> None:
     metavar="PREFIX",
     help="Prefix added to all module names.",
 )
+@click.option(
+    "--types-from",
+    "type_roots",
+    multiple=True,
+    metavar="PATH",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Read the types that the library's types extend from source code under "
+    "this directory.",
+)
+@click.option(
+    "--field",
+    "fields",
+    multiple=True,
+    metavar="PATTERN",
+    help="Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'.",
+)
 @EXCLUDE
 def build(
     language: str,
@@ -567,6 +583,8 @@ def build(
     library_version: str,
     path: Path,
     library_prefix: str,
+    type_roots: tuple[Path, ...],
+    fields: tuple[str, ...],
     excludes: tuple[str, ...],
 ) -> None:
     """
@@ -581,6 +599,8 @@ def build(
             library_version,
             library_prefix,
             excludes,
+            type_roots,
+            fields,
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

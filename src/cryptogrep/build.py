@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+import dataclasses
+import fnmatch
 import os
 import subprocess
-from collections import defaultdict
-from collections.abc import Sequence
+from collections import deque
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from loguru import logger
 
 from .catalog import ModuleEntry, dump_catalog
+from .model import Definition, TypeRef
 from .plugin import LanguagePlugin
 from .scanner import Scanner
 
@@ -56,40 +59,185 @@ def build_catalog(
     version: str,
     prefix: str = "",
     excludes: Sequence[str] = (),
+    type_roots: Sequence[Path] = (),
+    fields: Sequence[str] = (),
 ) -> BuildResult:
     """
-    Builds a catalog of the symbols of the library source under `root`, in
-    version `version` of the library. Every module records the version and,
-    if `root` is in a Git checkout, its commit.
-    `prefix` is joined to every module name with a slash, e.g. a Go module
-    path. Paths matching the plugin's `library_excludes` or `excludes` are
-    skipped. Files that cannot be read are logged, skipped and listed in the
-    result.
+    Builds a catalog of the symbols of the library source under `root`, with
+    their type information, in version `version` of the library. Every
+    module records the version and, if `root` is in a Git checkout, its
+    commit. `prefix` is joined to every module name with a
+    slash, e.g. a Go module path. Paths matching the plugin's
+    `library_excludes` or `excludes` are skipped. Files that cannot be read
+    are logged, skipped and listed in the result.
+
+    Members that the library's types inherit from types defined under
+    `type_roots` (e.g. `io.Writer.Write`, inherited by `hash.Hash`) are
+    copied onto those types, since no catalog describes the type sources.
+    Fields of struct types are listed as symbols only if `<module>.<name>`
+    matches one of the `fields` patterns; the others keep their type, so
+    that plugins can follow them, but are not reported.
     """
-    symbols: dict[str, set[str]] = defaultdict(set)
     unreadable: list[Path] = []
 
     def on_error(path: Path, error: OSError) -> None:
         logger.warning(f"cannot read '{path}'")
         unreadable.append(path)
 
+    def definitions(path: Path, definitions_root: Path) -> list[Definition]:
+        logger.info(f"parsing '{path}'")
+        try:
+            return plugin.definitions(path, definitions_root)
+        except OSError as e:
+            on_error(path, e)
+            return []
+
     scanner = Scanner(
         [plugin], {}, [*plugin.library_excludes, *excludes], default_plugin=plugin
     )
-    for library_root, path, _ in scanner.walk([root], on_error):
-        logger.info(f"parsing '{path}'")
-        try:
-            definitions = plugin.definitions(path, library_root)
-        except OSError as e:
-            on_error(path, e)
-            continue
-        for definition in definitions:
-            symbols[join_module(prefix, definition.module)].add(definition.name)
+    found = [
+        definition
+        for library_root, path, _ in scanner.walk([root], on_error)
+        for definition in definitions(path, library_root)
+    ]
+    own = {definition.module for definition in found}
+
+    def qualify(ref: TypeRef) -> TypeRef:
+        # Plugins name the library's own modules without the prefix.
+        if ref.module in own:
+            return TypeRef(join_module(prefix, ref.module), ref.name)
+        return ref
+
+    library_definitions = [
+        dataclasses.replace(
+            d,
+            module=join_module(prefix, d.module),
+            bases=tuple(map(qualify, d.bases)),
+            returns=tuple(r and qualify(r) for r in d.returns),
+            value_type=d.value_type and qualify(d.value_type),
+        )
+        for d in found
+    ]
+    sources = _TypeSources(plugin, type_roots, definitions)
+    library_definitions = _inherit(library_definitions, sources)
+    declared = {TypeRef(d.module, d.name) for d in library_definitions if d.is_type}
+    modules_built = {d.module for d in library_definitions}
+
+    def known(ref: TypeRef | None) -> TypeRef | None:
+        # A reference into the library to a type it does not export (an
+        # unexported or built-in type, such as `error`) is unknown.
+        if ref is None or (ref.module in modules_built and ref not in declared):
+            return None
+        return ref
+
     commit = library_commit(root)
     modules: dict[str, ModuleEntry] = {}
-    for module, names in symbols.items():
-        entry = ModuleEntry(version=version, symbols=sorted(names))
-        if commit is not None:
-            entry["commit"] = commit
-        modules[module] = entry
+    for d in library_definitions:
+        entry = modules.get(d.module)
+        if entry is None:
+            entry = modules[d.module] = ModuleEntry(version=version, symbols=[])
+            if commit is not None:
+                entry["commit"] = commit
+        if not d.is_field or any(
+            fnmatch.fnmatchcase(f"{d.module}.{d.name}", pattern) for pattern in fields
+        ):
+            entry["symbols"].append(d.name)
+        if d.is_type:
+            entry.setdefault("types", {})[d.name] = [
+                base for base in d.bases if known(base)
+            ]
+        returns = [known(result) for result in d.returns]
+        if any(returns):
+            entry.setdefault("returns", {})[d.name] = returns
+        if value_type := known(d.value_type):
+            entry.setdefault("fields", {})[d.name] = value_type
     return BuildResult(dump_catalog(library, modules), unreadable)
+
+
+class _TypeSources:
+    """The definitions of modules under the type roots, read on demand."""
+
+    def __init__(
+        self,
+        plugin: LanguagePlugin,
+        roots: Sequence[Path],
+        read: Callable[[Path, Path], list[Definition]],
+    ) -> None:
+        self._plugin = plugin
+        self.roots = roots
+        self._read = read
+        self._modules: dict[str, list[Definition]] = {}
+
+    def module(self, module: str) -> list[Definition]:
+        if module not in self._modules:
+            found = [
+                definition
+                for root in self.roots
+                for path in self._plugin.module_files(root, module)
+                for definition in self._read(path, root)
+            ]
+            types = {d.name for d in found if d.is_type}
+
+            def known(ref: TypeRef | None) -> TypeRef | None:
+                if ref is None or (ref.module == module and ref.name not in types):
+                    return None
+                return ref
+
+            self._modules[module] = [
+                dataclasses.replace(
+                    d,
+                    returns=tuple(map(known, d.returns)),
+                    value_type=known(d.value_type),
+                )
+                for d in found
+            ]
+        return self._modules[module]
+
+    def type(self, ref: TypeRef) -> tuple[Definition, list[Definition]] | None:
+        """The type `ref` and its members, if a type root defines it."""
+        definitions = self.module(ref.module)
+        for definition in definitions:
+            if definition.is_type and definition.name == ref.name:
+                members = [d for d in definitions if d.name.startswith(f"{ref.name}.")]
+                return definition, members
+        return None
+
+
+def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Definition]:
+    """
+    Copies the members that types inherit from type sources onto the types,
+    and drops those bases.
+    """
+    if not sources.roots:
+        return definitions
+    names = {(d.module, d.name) for d in definitions}
+    modules = {d.module for d in definitions}
+    result: list[Definition] = []
+    for d in definitions:
+        if not d.is_type:
+            result.append(d)
+            continue
+        kept: list[TypeRef] = []
+        queue = deque(d.bases)
+        seen: set[TypeRef] = set()
+        while queue:
+            base = queue.popleft()
+            if base in seen:
+                continue
+            seen.add(base)
+            source = None if base.module in modules else sources.type(base)
+            if source is None:
+                if base in d.bases:
+                    kept.append(base)
+                continue
+            source_type, members = source
+            for member in members:
+                name = f"{d.name}{member.name[len(base.name) :]}"
+                if (d.module, name) not in names:
+                    names.add((d.module, name))
+                    result.append(
+                        dataclasses.replace(member, module=d.module, name=name)
+                    )
+            queue.extend(source_type.bases)
+        result.append(dataclasses.replace(d, bases=tuple(kept)))
+    return result

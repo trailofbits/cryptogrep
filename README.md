@@ -25,7 +25,12 @@ Matching is exact: a call is reported only if its name, resolved through the
 file's imports, is listed in a catalog. In C and C++, local includes
 (`#include "..."`) are followed relative to the including file, so a call
 counts if the header that declares it is included directly or through local
-headers. System includes (`#include <...>`) are not followed.
+headers. System includes (`#include <...>`) are not followed. In Go,
+cryptogrep also follows the types of values through the catalogs, so method
+calls (`gcm.Seal`), field reads and writes (`cfg.InsecureSkipVerify`, also as a
+key in `tls.Config{...}`), and package variables and constants
+(`tls.VersionTLS10`) are reported when a catalog lists them. A method of a
+value whose type is unknown is not reported.
 
 Adding libraries and languages is easy (see below).
 
@@ -391,14 +396,16 @@ stopped and the temporary directories are removed first.
 ### The cache
 
 Results are cached per file in `./cryptogrep.db`. A file is parsed again when
-it changes, when a header it includes changes or appears, or when cryptogrep
-itself changes. Catalogs are not part of the cache, so catalog edits and
-`--ignore-algorithms` take effect immediately. Use `--cache-path PATH` (`-c`)
-to move the cache, or `--no-cache` to disable it. Several scans can use one
-cache at the same time. If the cache cannot be used when it is opened or
-during a scan, for example because another program keeps it busy, cryptogrep
-logs a warning and carries on without it. If cryptogrep says the file does not
-seem to be a cryptogrep cache, delete it or pass `--no-cache`.
+it changes, when a header it includes changes or appears, when cryptogrep
+itself changes, or when the catalogs change, since they give the types that
+cryptogrep follows. Classification files and `--ignore-algorithms` are not
+part of the cache, so editing them takes effect without parsing again. Use
+`--cache-path PATH` (`-c`) to move the cache, or `--no-cache` to disable it.
+Several scans can use one cache at the same time. If the cache cannot be used
+when it is opened or during a scan, for example because another program keeps
+it busy, cryptogrep logs a warning and carries on without it. If cryptogrep
+says the file does not seem to be a cryptogrep cache, delete it or pass
+`--no-cache`.
 
 ## Adding libraries
 
@@ -431,13 +438,40 @@ and v2 import paths, or an umbrella header that includes the module's
 header). C++ symbols are listed by their full qualified name, e.g.
 `Botan::HashFunction::create`.
 
+A module can also say what types its symbols have, so that cryptogrep can
+follow values through method calls and fields: `types` lists each type with
+its base types (in Go, the interfaces it embeds), `returns` gives the result
+types of functions and methods by position (`null` where the type is not one a
+catalog describes), and `fields` the types of fields, variables and constants.
+A type is written `{"module": "crypto/cipher", "name": "AEAD"}`. Members of a
+type are named `Type.member` (`AEAD.Seal`). A field that has a type in
+`fields` but is not one of the module's `symbols` is followed, as in
+`cert.PublicKey.N`, but reading or setting it is not reported.
+
+```json
+"crypto/cipher": {
+    "version": "go1.27.5",
+    "symbols": ["AEAD", "AEAD.Seal", "NewGCM"],
+    "types": {"AEAD": []},
+    "returns": {"NewGCM": [{"module": "crypto/cipher", "name": "AEAD"}, null]}
+}
+```
+
 `cryptogrep build` generates the catalog from the library's source code. It
-lists the library's exported Go functions, or the functions declared in its
-C/C++ headers:
+lists the library's exported Go functions, types, methods, variables and
+constants with their types, or the functions declared in its C/C++ headers.
+Struct fields are listed only if they match a `--field` pattern
+(`<module>.<type>.<field>`, e.g. `'crypto/tls.Config.InsecureSkipVerify'`), so
+that a catalog lists only the fields whose use matters. Methods that the
+library's types inherit from other code, such as `Write` from Go's `io.Writer`
+in `hash.Hash`, are copied onto those types when that code is given with
+`--types-from` (for Go, the standard library's `src` directory). The commands
+that build the catalogs shipped with cryptogrep are in `scripts/catalogs/`.
 
 ```
 cryptogrep build -l go -n Example --library-version v2.1.0 path/to/library \
-    --library-prefix example.com/crypto > example.json
+    --library-prefix example.com/crypto --types-from path/to/go/src \
+    --field 'example.com/crypto/aead.Config.*' > example.json
 ```
 
 Every module records `--library-version`, and the commit checked out in the
@@ -464,7 +498,11 @@ The classification file is written by hand. For each module, it gives a
 classifications of single symbols. A symbol gets its own entry if it has
 one, else the entry of the longest prefix it starts with, else the default;
 entries are not merged. A module's `version` is the catalog version of the
-module that its classifications were reviewed against.
+module that its classifications were reviewed against. A symbol's own entry
+can also be a list of two or more classifications: each use of the symbol is
+then a use of each of them, with one finding per classification. A TLS cipher
+suite constant such as `TLS_RSA_WITH_RC4_128_SHA` is classified this way, as
+an RSA, an RC4 and an HMAC-SHA-1 use.
 
 ```json
 {

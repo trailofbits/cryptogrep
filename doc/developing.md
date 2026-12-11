@@ -41,20 +41,27 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    plugin by file extension. It owns path handling: each file becomes a
    `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
    an `Origin` that turns locations into URIs.
-2. The plugin (`languages/<name>/`) parses the file with tree-sitter and
-   returns a `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
+2. The plugin (`languages/<name>/`) parses the file with tree-sitter and,
+   given the language's catalog for its type information, returns a
+   `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
    file it read to find them (the file itself and, say, included headers),
    with `None` for paths it looked up but could not read. Each site has a
    `Location` in the scanned file, its source text, and a target `Symbol`: a
    name, such as `New`, plus the modules that may export it, such as
-   `{"crypto/sha512"}`.
+   `{"crypto/sha512"}`. The Go plugin walks each file with lexical scopes
+   (`scopes.py`), tracking the types of local names, and resolves method
+   calls and fields through the catalog's type queries (`declares`,
+   `is_type`, `bases`, `returns`, `field_type`, and `find_member` for
+   members inherited from base types).
 3. `Catalog.lookup` (`catalog.py`) matches each site's symbol against the
    catalogs in `catalogs/<language>/` and the scanner turns each hit into a
    `Finding`.
 4. `Cache` (`cache.py`) stores each file's usage sites in SQLite. An entry is
    valid while the plugin's fingerprint (its code, queries and configuration,
    the core modules that build sites, and the tree-sitter and grammar
-   versions) is unchanged and the file and each dependency still have the
+   versions) and the catalog's fingerprint (`Catalog.fingerprint`: the
+   symbols, paths and type information plugins read, but not
+   classification files) are unchanged and the file and each dependency still have the
    digest the plugin read. Locations are stored without their file, and
    rebuilt with the `SourceFile` being scanned. Each distinct module set is
    stored once per entry. The cache uses write-ahead logging and commits
@@ -93,14 +100,21 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    classification files, validating them against the JSON Schemas in
    `data/` (`validate.py`) and checking them against the algorithm registry
    (`registry.py`, `data/algorithms.json`). A finding carries the symbol's
-   classification and the three report columns (`classification.py`).
+   classification and the three report columns (`classification.py`). A
+   symbol with several classifications gives one finding per
+   classification at the same site.
 7. `scan` prints findings as JSON. The reports (`report.py`) render them as
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
    writes them as a catalog.
 
 ## Adding a library
 
-1. Generate a catalog with `cryptogrep build` and review it.
+1. Generate a catalog with `cryptogrep build` and review it. For Go, pass
+   the standard library's `src` directory with `--types-from`, so that
+   members the library's types inherit from it (such as `io.Writer.Write`)
+   are copied onto them, and select the security-relevant struct fields
+   with `--field`. Record the command in `scripts/catalogs/` (see
+   `go-crypto.sh` and `go-tink.sh`), so that the catalog can be rebuilt.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
@@ -134,22 +148,29 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      imports, `@call.*` or `@use.*` captures uses and `@def.name` captures
      definitions.
    - `__init__.py`: `class Plugin(LanguagePlugin)` implementing
-     `scan_file(file: SourceFile) -> FileScan`. It reads `file.path`, turns
+     `scan_file(file: SourceFile, catalog: Catalog) -> FileScan`. It reads
+     `file.path`, turns
      import captures into a map from local names to module paths, and turns
      each use into a `UsageSite` whose target is a `Symbol`, located with
      `Location.from_node(file, data, node)`. It never rewrites the path. It
      records the digest (`self.digest(data)`) of every file it reads in the
      `FileScan`. A plugin that keeps state between files, e.g. the
      includes of headers it has read, clears it in `start_scan()`, which the
-     scanner calls at the start of each scan.
-     Implement `definitions(path, root)` to support `build`.
+     scanner calls at the start of each scan. It may read type information
+     from `catalog`, but only through its type queries (`declares`,
+     `is_type`, `bases`, `returns`, `field_type`); the scanner keys its
+     cache on `catalog.fingerprint`. `scopes.py` has shared building blocks
+     for tracking the types of local names.
+     Implement `definitions(path, root)` to support `build`, returning
+     `Definition`s with their type facts, and `module_files(root, module)`
+     to support `build --types-from`.
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.
 
 Language knowledge belongs in the plugin and library knowledge in the
 catalogs; the core knows about neither. The Go plugin
-(`languages/go/__init__.py`) is the simplest example. The C/C++ plugin shows
-include resolution and file dependencies.
+(`languages/go/__init__.py`) shows scopes and type tracking. The C/C++
+plugin shows include resolution and file dependencies.
 
 ## Known gaps
 
@@ -158,3 +179,7 @@ include resolution and file dependencies.
   without a variant, or HMAC. A policy that keys on `security_bits`
   (`LOW-STRENGTH`, `ECC-128`) cannot flag these even when they are short,
   e.g. an HMAC key below 112 bits (SP 800-131A Rev. 2, Table 9).
+- The Go plugin does not track element types of slices, maps and channels
+  (except in composite literals), generic type parameters, method
+  expressions such as `(*T).M`, or values declared in another file of the
+  package. Uses through them are missed, never misreported.

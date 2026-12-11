@@ -145,16 +145,19 @@ class Classification:
 
     def _quantum_safe_of(self, registry: Registry, id: str) -> bool:
         """
-        A family used with one primitive is as quantum-safe as its variants
-        with that primitive, when they agree: hashing with the GOST family is
-        quantum-safe, although its signatures are not.
+        A family used with some of its primitives is as quantum-safe as its
+        variants with those primitives, when they agree: hashing with the
+        GOST family is quantum-safe, although its signatures are not.
         """
         algorithm = registry.algorithm(id)
-        if algorithm.is_family and isinstance(self.primitive, str):
+        if algorithm.is_family and not isinstance(self.primitive, Unknown | None):
+            primitives = (
+                {self.primitive} if isinstance(self.primitive, str) else self.primitive
+            )
             values = {
                 a.quantum_safe
                 for a in registry.members(id)
-                if not a.is_family and self.primitive in a.primitives
+                if not a.is_family and not primitives.isdisjoint(a.primitives)
             }
             if len(values) == 1:
                 return values.pop()

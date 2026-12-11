@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict, TypeVar
 
 from .classification import (
     CatalogError,
@@ -16,7 +17,7 @@ from .classification import (
     check_rules,
     columns,
 )
-from .model import Symbol
+from .model import Symbol, TypeRef
 from .registry import Registry, default_registry
 from .validate import ValidationError, read_json, validate
 
@@ -25,18 +26,27 @@ __all__ = ["Catalog", "CatalogError", "Hit", "ModuleEntry", "dump_catalog"]
 FORMAT_VERSION = 3
 CLASSIFICATION_SUFFIX = ".classification.json"
 
+V = TypeVar("V")
+
 
 class ModuleEntry(TypedDict):
     """
     A module in a catalog: the version of the library it describes, the
-    commit of the library's Git checkout if there was one, its symbols and,
-    optionally, alternative paths.
+    commit of the library's Git checkout if there was one, its symbols,
+    optionally alternative paths, and type information about some of its
+    symbols.
     """
 
     version: str
     commit: NotRequired[str]
     symbols: list[str]
     paths: NotRequired[list[str]]
+    # Type -> its base types.
+    types: NotRequired[dict[str, list[TypeRef]]]
+    # Function or method -> its result types by position, None where unknown.
+    returns: NotRequired[dict[str, list[TypeRef | None]]]
+    # Field, variable or constant -> its type.
+    fields: NotRequired[dict[str, TypeRef]]
 
 
 @dataclass(frozen=True)
@@ -67,6 +77,22 @@ class Catalog:
         {"library": "OpenSSL", "version": 3, "modules": {
             "openssl/evp.h": {"version": "3.4.0", "symbols": ["EVP_rc4"]}}}
 
+    A module may also give the base types of its types, the result types of
+    its functions and methods, and the types of fields, variables and
+    constants, each type written as the module that declares it and its name:
+
+        "crypto/cipher": {"version": "go1.27.5",
+            "symbols": ["AEAD", "AEAD.Seal", "NewGCM", "StreamReader.S"],
+            "types": {"AEAD": []},
+            "returns": {"NewGCM": [{"module": "crypto/cipher", "name": "AEAD"},
+                                   null]},
+            "fields": {"StreamReader.S": {"module": "crypto/cipher",
+                                          "name": "Stream"}}}
+
+    Plugins read the type information through `declares`, `is_type`, `bases`,
+    `returns` and `field_type`; members of a type are named
+    `Type<separator>member` with the language's separator.
+
     A classification file (`<library>.classification.json`, curated) says
     what the symbols are and do, by module default, prefix or exact symbol:
 
@@ -91,6 +117,13 @@ class Catalog:
         # Which file classified each (module, rule), to reject a second one.
         self._owners: dict[tuple[ModuleKey, str], str] = {}
         self._hits: dict[tuple[ModuleKey, str], Hit] = {}
+        # Type information, by (module path, name).
+        self._module_paths: dict[str, set[str]] = defaultdict(set)
+        self._bases: dict[tuple[str, str], list[TypeRef]] = {}
+        self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}
+        self._fields: dict[tuple[str, str], TypeRef] = {}
+        self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
+        self._fingerprint: str | None = None
 
     def add_dirs(self, directories: Iterable[Path]) -> None:
         """
@@ -127,11 +160,23 @@ class Catalog:
         for module, entry in data["modules"].items():
             key = (library, module)
             self._symbols[key].update(entry["symbols"])
-            for path in entry.get("paths", [module]):
+            paths = entry.get("paths", [module])
+            self._module_paths[module].update(paths)
+            for path in paths:
                 for name in entry["symbols"]:
                     self._index[(path, name)][key] = None
+                for name, bases in entry.get("types", {}).items():
+                    self._bases[(path, name)] = [_ref(b) for b in bases]
+                for name, results in entry.get("returns", {}).items():
+                    self._returns[(path, name)] = [
+                        None if r is None else _ref(r) for r in results
+                    ]
+                for name, field_type in entry.get("fields", {}).items():
+                    self._fields[(path, name)] = _ref(field_type)
         self._libraries.add(library)
         self._hits.clear()
+        self._fingerprint_data.append((library, data["modules"]))
+        self._fingerprint = None
 
     def add_classification(self, data: object, source: str) -> None:
         """
@@ -166,6 +211,66 @@ class Catalog:
                 self._owners[(key, rule)] = source
             self._rules[key] = _merge(self._rules.get(key), Rules.from_data(entry))
         self._hits.clear()
+
+    @property
+    def fingerprint(self) -> str:
+        """
+        A digest of the catalog data that plugins read: the symbols, paths
+        and type information of the catalogs added, in order. Classification
+        files, the versions catalogs were built from and `ignore_algorithms`
+        do not change it.
+        """
+        if self._fingerprint is None:
+            keys = ("paths", "symbols", "types", "returns", "fields")
+            data = [
+                [
+                    library,
+                    {m: {k: e[k] for k in keys if k in e} for m, e in mods.items()},
+                ]
+                for library, mods in self._fingerprint_data
+            ]
+            text = json.dumps(data, sort_keys=True, separators=(",", ":"))
+            self._fingerprint = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        return self._fingerprint
+
+    # Type information for plugins. None of these depend on classification
+    # files or `ignore_algorithms`.
+
+    def declares(self, symbol: Symbol) -> bool:
+        """Whether a catalog lists `symbol.name` under one of its modules."""
+        return any((path, symbol.name) in self._index for path in symbol.modules)
+
+    def is_type(self, symbol: Symbol) -> bool:
+        """Whether a catalog lists `symbol` as a type."""
+        return self._first(self._bases, symbol) is not None
+
+    def bases(self, symbol: Symbol) -> list[Symbol]:
+        """The base types of the type `symbol`, in declaration order."""
+        return [self._symbol(ref) for ref in self._first(self._bases, symbol) or []]
+
+    def returns(self, symbol: Symbol) -> tuple[Symbol | None, ...]:
+        """
+        The result types of the function or method `symbol` by position, None
+        where unknown; () if no catalog knows them.
+        """
+        results = self._first(self._returns, symbol) or []
+        return tuple(None if r is None else self._symbol(r) for r in results)
+
+    def field_type(self, symbol: Symbol) -> Symbol | None:
+        """The type of the field, variable or constant `symbol`, if known."""
+        ref = self._first(self._fields, symbol)
+        return None if ref is None else self._symbol(ref)
+
+    def _first(self, table: Mapping[tuple[str, str], V], symbol: Symbol) -> V | None:
+        for path in sorted(symbol.modules):
+            if (path, symbol.name) in table:
+                return table[(path, symbol.name)]
+        return None
+
+    def _symbol(self, ref: TypeRef) -> Symbol:
+        """The symbol of a type: its name under the paths of its module."""
+        paths = self._module_paths.get(ref.module) or {ref.module}
+        return Symbol(ref.name, frozenset(paths))
 
     def lookup(self, symbol: Symbol) -> list[Hit]:
         """
@@ -228,6 +333,10 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
                 )
 
 
+def _ref(data: Mapping[str, str]) -> TypeRef:
+    return TypeRef(data["module"], data["name"])
+
+
 def _rule_names(entry: Mapping[str, Any]) -> list[str]:
     """The rules of a module entry as in messages: `default`, `prefixes.<p>`, …"""
     names = ["default"] if "default" in entry else []
@@ -256,13 +365,26 @@ def dump_catalog(library: str, modules: Mapping[str, ModuleEntry]) -> str:
         "library": library,
         "version": FORMAT_VERSION,
         "modules": {
-            module: {
-                "version": entry["version"],
-                **({"commit": entry["commit"]} if "commit" in entry else {}),
-                **({"paths": list(entry["paths"])} if "paths" in entry else {}),
-                "symbols": sorted(set(entry["symbols"])),
-            }
-            for module, entry in sorted(modules.items())
+            module: _dump_module(entry) for module, entry in sorted(modules.items())
         },
     }
     return json.dumps(data, indent=4, ensure_ascii=False) + "\n"
+
+
+def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
+    def ref(ref: TypeRef | None) -> dict[str, str] | None:
+        return None if ref is None else {"module": ref.module, "name": ref.name}
+
+    data: dict[str, Any] = {"version": entry["version"]}
+    if "commit" in entry:
+        data["commit"] = entry["commit"]
+    if "paths" in entry:
+        data["paths"] = list(entry["paths"])
+    data["symbols"] = sorted(set(entry["symbols"]))
+    if types := entry.get("types"):
+        data["types"] = {n: [ref(b) for b in bs] for n, bs in sorted(types.items())}
+    if returns := entry.get("returns"):
+        data["returns"] = {n: [ref(r) for r in rs] for n, rs in sorted(returns.items())}
+    if fields := entry.get("fields"):
+        data["fields"] = {n: ref(t) for n, t in sorted(fields.items())}
+    return data

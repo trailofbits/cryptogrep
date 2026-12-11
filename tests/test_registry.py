@@ -613,6 +613,169 @@ FAMILY_STRENGTHS = {
 }  # fmt: skip
 
 
+# (strength, curve, key_bits, security_bits) of every algorithm that has one
+# of them; every other algorithm has none.
+STRENGTH_FACTS = {
+    "RSASSA-PKCS1": ("modulus", None, None, None),
+    "RSASSA-PSS": ("modulus", None, None, None),
+    "RSA-X931": ("modulus", None, None, None),
+    "RSAES-PKCS1": ("modulus", None, None, None),
+    "RSAES-OAEP": ("modulus", None, None, None),
+    "EdDSA": ("curve", None, None, None),
+    "Ed25519": ("curve", "Edwards25519", None, None),
+    "Ed448": ("curve", "Edwards448", None, None),
+    "ECDSA": ("curve", None, None, None),
+    "ECDSA-deterministic": ("curve", None, None, None),
+    "ECIES": ("curve", None, None, None),
+    "FFMQV": ("modulus", None, None, None),
+    "ECMQV": ("curve", None, None, None),
+    "ElGamal": ("modulus", None, None, None),
+    "DSA": ("modulus", None, None, None),
+    "ECDH": ("curve", None, None, None),
+    "X25519": ("curve", "Curve25519", None, None),
+    "X448": ("curve", "Curve448", None, None),
+    "FFDH": ("modulus", None, None, None),
+    "SRP": ("modulus", None, None, None),
+    "AES": ("symmetric", None, None, None),
+    "AES-128": ("symmetric", None, 128, None),
+    "AES-192": ("symmetric", None, 192, None),
+    "AES-256": ("symmetric", None, 256, None),
+    "AES-ECB": ("symmetric", None, None, None),
+    "AES-CBC": ("symmetric", None, None, None),
+    "AES-CFB": ("symmetric", None, None, None),
+    "AES-OFB": ("symmetric", None, None, None),
+    "AES-CTR": ("symmetric", None, None, None),
+    "AES-GCM": ("symmetric", None, None, None),
+    "AES-CCM": ("symmetric", None, None, None),
+    "AES-GCM-SIV": ("symmetric", None, None, None),
+    "AES-KW": ("symmetric", None, None, None),
+    "AES-KWP": ("symmetric", None, None, None),
+    "AES-GMAC": ("symmetric", None, None, None),
+    "AES-CMAC": ("symmetric", None, None, None),
+    "AES-XTS": ("symmetric", None, None, None),
+    "AES-CBC-CTS": ("symmetric", None, None, None),
+    "AES-OCB": ("symmetric", None, None, None),
+    "AES-EAX": ("symmetric", None, None, None),
+    "AES-SIV": ("symmetric", None, None, None),
+    "AES-128-CBC-HMAC-SHA-256": ("symmetric", None, 128, None),
+    "AES-192-CBC-HMAC-SHA-384": ("symmetric", None, 192, None),
+    "AES-256-CBC-HMAC-SHA-512": ("symmetric", None, 256, None),
+    "AES-CBC-HMAC-SHA-1": ("symmetric", None, None, None),
+    "AES-CBC-HMAC-SHA-256": ("symmetric", None, None, None),
+    "AES-CTR-HMAC": ("symmetric", None, None, None),
+    "ChaCha": ("symmetric", None, None, None),
+    "ChaCha20": ("symmetric", None, 256, None),
+    "XChaCha20": ("symmetric", None, 256, None),
+    "ChaCha20-Poly1305": ("symmetric", None, 256, None),
+    "XChaCha20-Poly1305": ("symmetric", None, 256, None),
+    "ChaCha8": ("symmetric", None, 256, None),
+    "ChaCha12": ("symmetric", None, 256, None),
+    "ChaCha20-Poly1305-OpenSSH": ("symmetric", None, 256, None),
+    "Salsa20": ("symmetric", None, None, None),
+    "XSalsa20": ("symmetric", None, 256, None),
+    "XSalsa20-Poly1305": ("symmetric", None, 256, None),
+    "3DES": ("tdea", None, None, None),
+    "3DES-2KEY": ("tdea", None, 112, 80),
+    "3DES-3KEY": ("tdea", None, 168, 112),
+    "DES": ("symmetric", None, 56, None),
+    "IDEA": ("symmetric", None, 128, None),
+    "ML-DSA-44": (None, None, None, 128),
+    "ML-DSA-65": (None, None, None, 192),
+    "ML-DSA-87": (None, None, None, 256),
+    "Falcon-512": (None, None, None, 128),
+    "Falcon-1024": (None, None, None, 256),
+    "ML-KEM-512": (None, None, None, 128),
+    "ML-KEM-768": (None, None, None, 192),
+    "ML-KEM-1024": (None, None, None, 256),
+    "GOST28147": ("symmetric", None, 256, None),
+    "GOSTR3410-2012": ("curve", None, None, None),
+    "Kuznyechik": ("symmetric", None, 256, None),
+    "GOSTR3410-2001": ("curve", None, None, None),
+    "VKO-GOSTR3410-2012": ("curve", None, None, None),
+    "SM2": ("curve", "SM2-P256", None, None),
+    "SM4": ("symmetric", None, 128, None),
+    "SM9": ("curve", "SM9-BN256", None, None),
+    "SEED": ("symmetric", None, 128, None),
+    "ARIA": ("symmetric", None, None, None),
+    "CAMELLIA": ("symmetric", None, None, None),
+    "Twofish": ("symmetric", None, None, None),
+    "Blowfish": ("symmetric", None, None, None),
+    "Skipjack": ("symmetric", None, 80, None),
+    "BLS": ("curve", None, None, None),
+    "ZUC": ("symmetric", None, None, None),
+    "ZUC-256": ("symmetric", None, 256, None),
+    "SNOW3G": ("symmetric", None, 128, None),
+    "Serpent": ("symmetric", None, None, None),
+    "CAST5": ("symmetric", None, None, None),
+    "CAST6": ("symmetric", None, None, None),
+    "RC5": ("symmetric", None, None, None),
+    "RC6": ("symmetric", None, None, None),
+    "HC": ("symmetric", None, None, None),
+    "RABBIT": ("symmetric", None, 128, None),
+    "Ascon-AEAD128": (None, None, 128, 128),
+    "RSA": ("modulus", None, None, None),
+    "RSA-KEM": ("modulus", None, None, None),
+    "NaCl-box": ("curve", "Curve25519", None, None),
+    "KASUMI": ("symmetric", None, 128, None),
+    "EC": ("curve", None, None, None),
+    "TEA": ("symmetric", None, 128, None),
+    "XTEA": ("symmetric", None, 128, None),
+    "Schnorr": ("curve", None, None, None),
+    "Schnorr-BIP340": ("curve", "secp256k1", None, None),
+    "EC-SDSA": ("curve", None, None, None),
+    "DHKEM": ("curve", None, None, None),
+    "DHKEM-P-256": ("curve", "P-256", None, None),
+    "DHKEM-P-384": ("curve", "P-384", None, None),
+    "DHKEM-P-521": ("curve", "P-521", None, None),
+    "DHKEM-X25519": ("curve", "Curve25519", None, None),
+    "DHKEM-X448": ("curve", "Curve448", None, None),
+    "Kyber512": (None, None, None, 128),
+    "Kyber768": (None, None, None, 192),
+    "Kyber1024": (None, None, None, 256),
+    "Dilithium2": (None, None, None, 128),
+    "Dilithium3": (None, None, None, 192),
+    "Dilithium5": (None, None, None, 256),
+}
+
+GROUP_KEY_BITS = {
+    "ffdhe2048": 2048,
+    "ffdhe3072": 3072,
+    "ffdhe4096": 4096,
+    "ffdhe6144": 6144,
+    "ffdhe8192": 8192,
+    "modp768": 768,
+    "modp1024": 1024,
+    "modp1536": 1536,
+    "modp2048": 2048,
+    "modp3072": 3072,
+    "modp4096": 4096,
+    "modp6144": 6144,
+    "modp8192": 8192,
+    "dh1024_160": 1024,
+    "dh2048_224": 2048,
+    "dh2048_256": 2048,
+}
+
+# NIST post-quantum categories other than 0, which every quantum-vulnerable
+# algorithm has; every other algorithm has none.
+NIST_QUANTUM_LEVELS = {
+    "ML-DSA-44": 2,
+    "ML-DSA-65": 3,
+    "ML-DSA-87": 5,
+    "Falcon-512": 1,
+    "Falcon-1024": 5,
+    "ML-KEM-512": 1,
+    "ML-KEM-768": 3,
+    "ML-KEM-1024": 5,
+    "Kyber512": 1,
+    "Kyber768": 3,
+    "Kyber1024": 5,
+    "Dilithium2": 2,
+    "Dilithium3": 3,
+    "Dilithium5": 5,
+}
+
+
 def test_quantum_vulnerable_algorithms() -> None:
     registry = default_registry()
     vulnerable = {a.id for a in registry.algorithms() if not a.quantum_safe}
@@ -660,6 +823,29 @@ def test_binary_curve_sources() -> None:
     # SP 800-186 leaves out K-163 and B-163 (Section 3.3.1.1).
     for id in ("K-163", "B-163"):
         assert curves[id]["source"].startswith("FIPS 186-4"), id
+
+
+def test_strength_facts() -> None:
+    registry = default_registry()
+    facts = {
+        a.id: (a.strength, a.curve, a.key_bits, a.security_bits)
+        for a in registry.algorithms()
+    }
+    assert {id: f for id, f in facts.items() if f != (None,) * 4} == STRENGTH_FACTS
+
+
+def test_group_key_bits() -> None:
+    registry = default_registry()
+    assert {g.id: g.key_bits for g in registry.groups()} == GROUP_KEY_BITS
+
+
+def test_every_nist_quantum_level() -> None:
+    registry = default_registry()
+    for algorithm in registry.algorithms():
+        expected = NIST_QUANTUM_LEVELS.get(
+            algorithm.id, None if algorithm.quantum_safe else 0
+        )
+        assert algorithm.nist_quantum_level == expected, algorithm.id
 
 
 def test_every_family_has_a_source() -> None:

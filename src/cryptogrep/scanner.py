@@ -211,14 +211,16 @@ class Scanner:
             unreadable.append(path)
 
         for root, path, plugin, origin in self._walk(roots, on_error):
+            catalog = self._catalogs[plugin.name]
             try:
                 file = SourceFile(path, origin)
                 local = isinstance(origin, LocalOrigin)
-                sites = self._scan_file(root, file, plugin, cache if local else None)
+                sites = self._scan_file(
+                    root, file, plugin, catalog, cache if local else None
+                )
             except OSError as e:
                 on_error(path, e)
                 continue
-            catalog = self._catalogs[plugin.name]
             for site in sites:
                 for hit in catalog.lookup(site.target):
                     findings.append(
@@ -236,10 +238,18 @@ class Scanner:
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)
 
     def _scan_file(
-        self, root: Path, file: SourceFile, plugin: LanguagePlugin, cache: Cache | None
+        self,
+        root: Path,
+        file: SourceFile,
+        plugin: LanguagePlugin,
+        catalog: Catalog,
+        cache: Cache | None,
     ) -> list[UsageSite]:
+        # Plugins read type information from the catalog, so the sites depend
+        # on the catalog's data as well as on the plugin.
+        fingerprint = f"{plugin.fingerprint}:{catalog.fingerprint}"
         if cache is not None:
-            sites = cache.get(file, plugin.fingerprint)
+            sites = cache.get(file, fingerprint)
             if sites is not None:
                 relative = file.path.relative_to(root)
                 logger.info(f"using cached results for '{relative}'")
@@ -248,14 +258,14 @@ class Scanner:
         # are shown relative to the repository, the root.
         local = isinstance(file.origin, LocalOrigin)
         logger.info(f"parsing '{file.path if local else file.path.relative_to(root)}'")
-        result = plugin.scan_file(file)
+        result = plugin.scan_file(file, catalog)
         if result.dependencies.get(file.path) is None:
             # A cache entry without it would stay valid whatever the file holds.
             raise ValueError(
                 f"the {plugin.name} plugin did not record the digest of '{file.path}'"
             )
         if cache is not None:
-            cache.put(file, plugin.fingerprint, result)
+            cache.put(file, fingerprint, result)
         return result.sites
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:

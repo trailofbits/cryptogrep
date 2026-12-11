@@ -59,8 +59,9 @@ class Cache:
     Caches the usage sites found in each file. An entry is reused only if the
     plugin fingerprint matches and neither the file nor any path it depends
     on (e.g. included headers, or headers that were missing) differs from
-    what the plugin read. Catalogs are not part of the key, since matching
-    sites against catalogs is cheap. Each entry stores each distinct set of
+    what the plugin read. The fingerprint includes the catalog data the
+    plugin read (`Catalog.fingerprint`), but not classification files, which
+    only affect matching. Each entry stores each distinct set of
     modules once (in C/C++, every site in a file has the same set, its
     includes), and entries for paths that no longer exist are dropped when
     the cache is closed.

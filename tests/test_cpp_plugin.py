@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import tree_sitter
 
+from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import LocalOrigin, SourceFile
 
@@ -46,7 +47,7 @@ def digests(*paths: Path) -> dict[Path, str]:
 )
 def test_qualified_names(tmp_path: Path, call: str, name: str) -> None:
     source = write(tmp_path / "main.cpp", f"#include <lib.h>\nvoid f() {{ {call}; }}\n")
-    [site] = load_plugin("cpp").scan_file(local(source)).sites
+    [site] = load_plugin("cpp").scan_file(local(source), Catalog()).sites
     assert site.target.name == name
 
 
@@ -56,7 +57,7 @@ def test_template_arguments_are_not_part_of_the_name(tmp_path: Path) -> None:
         "#include <lib.h>\n"
         "void f() { derive<Key>(x); lib::derive<Key, 32>(y); lib::Box<int>::make(); }\n"
     )
-    sites = load_plugin("cpp").scan_file(local(source)).sites
+    sites = load_plugin("cpp").scan_file(local(source), Catalog()).sites
     assert [site.target.name for site in sites] == [
         "derive",
         "lib::derive",
@@ -66,7 +67,7 @@ def test_template_arguments_are_not_part_of_the_name(tmp_path: Path) -> None:
 
 def test_includes_are_followed_transitively_through_cycles() -> None:
     file = local(PROJECT / "src" / "main.c")
-    result = load_plugin("cpp").scan_file(file)
+    result = load_plugin("cpp").scan_file(file, Catalog())
     [site] = [site for site in result.sites if site.target.name == "SHA256"]
     assert site.target.modules == {
         "../include/app/crypto.h",
@@ -96,8 +97,8 @@ def test_include_cycles_give_the_same_result_whatever_was_scanned_before(
 ) -> None:
     write_cycle(tmp_path)
     plugin = load_plugin("cpp")
-    plugin.scan_file(local(tmp_path / "a.h"))
-    result = plugin.scan_file(local(tmp_path / "file2.c"))
+    plugin.scan_file(local(tmp_path / "a.h"), Catalog())
+    result = plugin.scan_file(local(tmp_path / "file2.c"), Catalog())
     [site] = result.sites
     assert site.target.modules == {"a.h", "b.h", "c.h", "openssl/sha.h"}
     assert result.dependencies == digests(
@@ -109,7 +110,7 @@ def test_a_scanned_header_in_a_cycle_is_not_its_own_dependency(
     tmp_path: Path,
 ) -> None:
     write_cycle(tmp_path)
-    result = load_plugin("cpp").scan_file(local(tmp_path / "a.h"))
+    result = load_plugin("cpp").scan_file(local(tmp_path / "a.h"), Catalog())
     assert result.dependencies == digests(
         tmp_path / "a.h", *((tmp_path / f"{name}.h").resolve() for name in "bc")
     )
@@ -121,7 +122,7 @@ def test_deep_include_chains_are_followed(tmp_path: Path) -> None:
         write(tmp_path / f"h{index}.h", f'#include "h{index + 1}.h"\n')
     write(tmp_path / f"h{depth}.h", "#include <openssl/sha.h>\n")
     write(tmp_path / "main.c", '#include "h0.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
-    result = load_plugin("cpp").scan_file(local(tmp_path / "main.c"))
+    result = load_plugin("cpp").scan_file(local(tmp_path / "main.c"), Catalog())
     [site] = result.sites
     assert "openssl/sha.h" in site.target.modules
     assert len(result.dependencies) == depth + 2
@@ -145,7 +146,7 @@ def test_an_unreadable_header_is_logged_and_treated_as_unresolved(
         return parse(path)
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
-    [site] = plugin.scan_file(local(tmp_path / "m.c")).sites
+    [site] = plugin.scan_file(local(tmp_path / "m.c"), Catalog()).sites
     assert site.target.modules == {"openssl/rand.h", "secret.h"}
     assert f"cannot read '{secret}'\n" in log_sink.getvalue()
     assert "WARNING" in log_sink.getvalue()
@@ -158,7 +159,7 @@ def test_a_macro_include_is_ignored(tmp_path: Path) -> None:
         "#include <openssl/sha.h>\n#include CONFIG_FILE\n"
         "void g(void) { SHA256(d, 1, o); }\n",
     )
-    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"), Catalog())
     [site] = result.sites
     assert site.target.modules == {"openssl/sha.h"}
     assert result.dependencies == digests(tmp_path / "m.c")
@@ -172,7 +173,7 @@ def test_a_missing_local_header_is_a_module_and_a_dependency(
         '#include <openssl/sha.h>\n#include "config.h"\n'
         "void g(void) { SHA256(d, 1, o); }\n",
     )
-    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"), Catalog())
     [site] = result.sites
     assert site.target.modules == {"openssl/sha.h", "config.h"}
     # The cache notices when the header appears.
@@ -196,7 +197,7 @@ def test_an_unreadable_header_is_a_dependency(
         return parse(path)
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
-    assert plugin.scan_file(local(tmp_path / "m.c")).dependencies == {
+    assert plugin.scan_file(local(tmp_path / "m.c"), Catalog()).dependencies == {
         **digests(tmp_path / "m.c"),
         secret: None,
     }
@@ -210,11 +211,11 @@ def test_dependencies_are_the_digests_of_the_bytes_that_were_parsed(
     write(tmp_path / "a.c", '#include "h.h"\n')
     write(tmp_path / "b.c", '#include "h.h"\n')
     plugin = load_plugin("cpp")
-    plugin.scan_file(local(tmp_path / "a.c"))
+    plugin.scan_file(local(tmp_path / "a.c"), Catalog())
     # The header's includes were read while scanning a.c and are reused for
     # b.c, so b.c's result depends on the header as it was then.
     header.write_text("#include <openssl/md5.h>\n")
-    result = plugin.scan_file(local(tmp_path / "b.c"))
+    result = plugin.scan_file(local(tmp_path / "b.c"), Catalog())
     assert result.dependencies == {**digests(tmp_path / "b.c"), header: parsed}
 
 
@@ -231,7 +232,7 @@ def test_sites_come_only_from_the_scanned_file(tmp_path: Path) -> None:
     )
     write(tmp_path / "m.c", '#include "crypto.h"\nvoid g(void) { SHA256(d, 1, o); }\n')
     file = SourceFile(tmp_path / "m.c", StubOrigin())
-    sites = load_plugin("cpp").scan_file(file).sites
+    sites = load_plugin("cpp").scan_file(file, Catalog()).sites
     assert [site.target.name for site in sites] == ["SHA256"]
     assert all(site.location.file == file for site in sites)
     assert [str(site.location) for site in sites] == ["stub:m.c#2"]
@@ -242,7 +243,15 @@ def test_system_includes_are_not_followed_even_if_the_file_exists(
 ) -> None:
     write(tmp_path / "lib.h", "#include <openssl/sha.h>\n")
     write(tmp_path / "m.c", "#include <lib.h>\nvoid g(void) { SHA256(d, 1, o); }\n")
-    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"))
+    result = load_plugin("cpp").scan_file(local(tmp_path / "m.c"), Catalog())
     [site] = result.sites
     assert site.target.modules == {"lib.h"}
     assert result.dependencies == digests(tmp_path / "m.c")
+
+
+def test_module_files_is_the_header(tmp_path: Path) -> None:
+    header = write(tmp_path / "openssl" / "evp.h", "int EVP_rc4(void);\n")
+    plugin = load_plugin("cpp")
+    assert plugin.module_files(tmp_path, "openssl/evp.h") == [header]
+    assert plugin.module_files(tmp_path, "openssl/missing.h") == []
+    assert plugin.module_files(tmp_path, "openssl") == []

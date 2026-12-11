@@ -3,6 +3,7 @@ import os
 import re
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -21,11 +22,13 @@ from cryptogrep.scanner import (
 )
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
-MD5 = {"default": {"algorithm": "MD5", "operation": "hash"}}
+MD5: dict[str, Any] = {"default": {"algorithm": "MD5", "operation": "hash"}}
 
 
 def go_catalog(
-    libraries: tuple[str, ...] = ("crypto",), ignore: re.Pattern[str] | None = None
+    libraries: tuple[str, ...] = ("crypto",),
+    ignore: re.Pattern[str] | None = None,
+    md5: dict[str, Any] = MD5,
 ) -> Catalog:
     catalog = Catalog(ignore_algorithms=ignore)
     for library in libraries:
@@ -34,7 +37,7 @@ def go_catalog(
         classification = {
             "library": library,
             "version": 3,
-            "modules": {"crypto/md5": MD5},
+            "modules": {"crypto/md5": md5},
         }
         catalog.add_classification(classification, "")
     return catalog
@@ -221,10 +224,10 @@ def test_scan_continues_after_unreadable_files(
     plugin = load_plugin("go")
     scan_file = plugin.scan_file
 
-    def failing_scan_file(file: SourceFile) -> FileScan:
+    def failing_scan_file(file: SourceFile, catalog: Catalog) -> FileScan:
         if file.path == bad:
             raise PermissionError(13, "Permission denied", str(file.path))
-        return scan_file(file)
+        return scan_file(file, catalog)
 
     monkeypatch.setattr(plugin, "scan_file", failing_scan_file)
     catalog = go_catalog()
@@ -311,7 +314,9 @@ def test_scan_follows_headers_outside_the_scanned_directory(tmp_path: Path) -> N
         '#include "../include/app.h"\nvoid g(void) { SHA256(d, 1, o); }\n',
     )
     plugin = load_plugin("cpp")
-    result = plugin.scan_file(SourceFile(tmp_path / "src" / "m.c", LocalOrigin()))
+    result = plugin.scan_file(
+        SourceFile(tmp_path / "src" / "m.c", LocalOrigin()), Catalog()
+    )
     assert (tmp_path / "include" / "app.h").resolve() in result.dependencies
     [finding] = create_scanner(["cpp"]).scan([tmp_path / "src"]).findings
     assert (finding.relative_path, finding.text) == (Path("m.c"), "SHA256")
@@ -357,8 +362,8 @@ def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
     plugin = load_plugin("go")
     scan_file = plugin.scan_file
 
-    def save_during_scan(file: SourceFile) -> FileScan:
-        result = scan_file(file)
+    def save_during_scan(file: SourceFile, catalog: Catalog) -> FileScan:
+        result = scan_file(file, catalog)
         # An editor saves the file while the scan is running.
         source.write_text(GO_SOURCE.replace("md5", "sha256"))
         return result
@@ -369,27 +374,35 @@ def test_a_file_changed_after_it_was_parsed_is_not_cached_as_changed(
         Scanner([plugin], {"go": catalog}).scan([source], cache)
     with Cache(tmp_path / "cache.db") as cache:
         file = SourceFile(source, LocalOrigin())
-        assert cache.get(file, plugin.fingerprint) is None
+        fingerprint = f"{plugin.fingerprint}:{catalog.fingerprint}"
+        assert cache.get(file, fingerprint) is None
 
 
-def test_cached_sites_are_matched_against_the_current_catalog(
+def test_the_catalog_data_is_part_of_the_cache_key(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     source = write(tmp_path / "main.go", GO_SOURCE)
     plugin = load_plugin("go")
-    first = go_catalog()
+    scan_file = plugin.scan_file
+    parsed: list[str] = []
+
+    def record(file: SourceFile, catalog: Catalog) -> FileScan:
+        parsed.append(file.path.name)
+        return scan_file(file, catalog)
+
+    monkeypatch.setattr(plugin, "scan_file", record)
     with Cache(tmp_path / "cache.db") as cache:
-        Scanner([plugin], {"go": first}).scan([source], cache)
-
-        def fail(file: SourceFile) -> FileScan:
-            raise AssertionError(f"{file.path} was parsed despite a cache hit")
-
-        monkeypatch.setattr(plugin, "scan_file", fail)
-        renamed = go_catalog(("renamed",))
-        result = Scanner([plugin], {"go": renamed}).scan([source], cache)
-        assert [finding.library for finding in result.findings] == ["renamed"]
+        Scanner([plugin], {"go": go_catalog()}).scan([source], cache)
+        # Classification files and ignored algorithms are not part of it.
+        reclassified = go_catalog(md5={"symbols": {"Sum": {"algorithm": "SHA-1"}}})
+        Scanner([plugin], {"go": reclassified}).scan([source], cache)
         ignoring = go_catalog(ignore=re.compile("MD5"))
         assert Scanner([plugin], {"go": ignoring}).scan([source], cache).findings == []
+        assert parsed == ["main.go"]
+        renamed = go_catalog(("renamed",))
+        result = Scanner([plugin], {"go": renamed}).scan([source], cache)
+    assert [finding.library for finding in result.findings] == ["renamed"]
+    assert parsed == ["main.go", "main.go"]
 
 
 def test_editing_a_header_rescans_only_its_includers(
@@ -441,7 +454,7 @@ def test_a_scan_without_the_digest_of_the_scanned_file_is_rejected(
     source = write(tmp_path / "a.go", GO_SOURCE)
     plugin = load_plugin("go")
 
-    def scan_file(file: SourceFile) -> FileScan:
+    def scan_file(file: SourceFile, catalog: Catalog) -> FileScan:
         return FileScan([], dict(dependencies))
 
     monkeypatch.setattr(plugin, "scan_file", scan_file)
@@ -513,9 +526,9 @@ def test_scan_does_not_cache_files_with_another_origin(
         scan_file = plugin.scan_file
         parsed: list[Path] = []
 
-        def record(file: SourceFile) -> FileScan:
+        def record(file: SourceFile, catalog: Catalog) -> FileScan:
             parsed.append(file.path)
-            return scan_file(file)
+            return scan_file(file, catalog)
 
         monkeypatch.setattr(plugin, "scan_file", record)
         scanner.scan([tmp_path / "local", remote], cache)

@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.go import default_package_name
 from cryptogrep.model import LocalOrigin, Location, SourceFile
@@ -47,7 +48,7 @@ def test_scan_file_resolves_imports(tmp_path: Path) -> None:
         "}\n"
     )
     file = local(source)
-    sites = load_plugin("go").scan_file(file).sites
+    sites = load_plugin("go").scan_file(file, Catalog()).sites
     assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
         ("h.New", "New", {"crypto/sha512"}),
         ("Sum", "Sum", {"crypto/md5"}),
@@ -59,7 +60,7 @@ def test_scan_file_resolves_imports(tmp_path: Path) -> None:
 def test_the_dependencies_are_the_digest_of_the_parsed_file(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_text('package main\nimport "crypto/md5"\nfunc f() { md5.New() }\n')
-    result = load_plugin("go").scan_file(local(source))
+    result = load_plugin("go").scan_file(local(source), Catalog())
     assert result.dependencies == {
         source: hashlib.sha256(source.read_bytes()).hexdigest()
     }
@@ -72,7 +73,7 @@ def test_generic_calls(tmp_path: Path) -> None:
         'import (\n  "example.com/kdf"\n  . "example.com/util"\n)\n'
         "func main() { kdf.Derive[Key](x); kdf.Pair[A, B](y); Map[int](z) }\n"
     )
-    sites = load_plugin("go").scan_file(local(source)).sites
+    sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
         ("kdf.Derive[Key]", "Derive", {"example.com/kdf"}),
         ("kdf.Pair[A, B]", "Pair", {"example.com/kdf"}),
@@ -86,7 +87,7 @@ def test_columns_count_characters(tmp_path: Path) -> None:
         'package main\nimport "crypto/md5"\nfunc main() { _ = "é"; md5.Sum(nil) }\n'
     )
     file = local(source)
-    [site] = load_plugin("go").scan_file(file).sites
+    [site] = load_plugin("go").scan_file(file, Catalog()).sites
     # "é" is two bytes in UTF-8 but one character.
     assert site.location == Location(file, 3, 24, 3, 31)
 
@@ -98,7 +99,7 @@ def test_scan_file_keeps_the_given_path(tmp_path: Path) -> None:
     )
     link = tmp_path / "link.go"
     link.symlink_to(source)
-    [site] = load_plugin("go").scan_file(local(link)).sites
+    [site] = load_plugin("go").scan_file(local(link), Catalog()).sites
     assert site.location.path == link
 
 
@@ -115,7 +116,7 @@ def test_package_qualified_function_values(tmp_path: Path) -> None:
         "}\n"
     )
     file = local(source)
-    sites = load_plugin("go").scan_file(file).sites
+    sites = load_plugin("go").scan_file(file, Catalog()).sites
     assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
         ("hmac.New", "New", {"crypto/hmac"}),
         ("sha256.New", "New", {"crypto/sha256"}),
@@ -132,7 +133,7 @@ def test_dot_imports_only_provide_exported_names(tmp_path: Path) -> None:
         'import . "crypto/md5"\n'
         "func main() { Sum(nil); len(x); helper(); Énorme(); _x() }\n"
     )
-    sites = load_plugin("go").scan_file(local(source)).sites
+    sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [s.text for s in sites] == ["Sum", "Énorme"]
 
 
@@ -141,7 +142,7 @@ def test_columns_ignore_a_byte_order_mark(tmp_path: Path) -> None:
     source = tmp_path / "main.go"
     source.write_bytes(b"\xef\xbb\xbf" + text.encode())
     file = local(source)
-    [site] = load_plugin("go").scan_file(file).sites
+    [site] = load_plugin("go").scan_file(file, Catalog()).sites
     start = text.index("md5.Sum") + 1
     assert site.location == Location(file, 1, start, 1, start + len("md5.Sum"))
 
@@ -153,7 +154,7 @@ def test_columns_with_crlf_line_endings(tmp_path: Path) -> None:
         b"func main() {\r\n\tmd5.Sum(nil)\r\n}\r\n"
     )
     file = local(source)
-    [site] = load_plugin("go").scan_file(file).sites
+    [site] = load_plugin("go").scan_file(file, Catalog()).sites
     assert site.location == Location(file, 4, 2, 4, 9)
 
 
@@ -166,5 +167,5 @@ def test_columns_count_each_invalid_byte_as_one_character(tmp_path: Path) -> Non
         b'func main() { _ = "\xe9\xe9"; md5.Sum(nil) }\n'
     )
     file = local(source)
-    [site] = load_plugin("go").scan_file(file).sites
+    [site] = load_plugin("go").scan_file(file, Catalog()).sites
     assert site.location == Location(file, 3, 25, 3, 32)

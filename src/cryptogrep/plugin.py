@@ -10,13 +10,22 @@ from pathlib import Path
 import tree_sitter
 
 from . import __version__
+from .catalog import Catalog
 from .model import Definition, FileScan, SourceFile
 from .treesitter import Grammar
 
 # The core modules whose code shapes usage sites or the way the cache stores
-# them, and the distributions that provide the parser and the grammars.
+# them, including the catalog's type queries, and the distributions that
+# provide the parser and the grammars.
 CORE_DIRECTORY = Path(__file__).parent
-CORE_MODULES = ("model.py", "treesitter.py", "plugin.py", "cache.py")
+CORE_MODULES = (
+    "model.py",
+    "treesitter.py",
+    "plugin.py",
+    "cache.py",
+    "catalog.py",
+    "scopes.py",
+)
 GRAMMAR_DISTRIBUTIONS = ("tree-sitter", "tree-sitter-language-pack")
 
 
@@ -70,12 +79,15 @@ class LanguagePlugin(ABC):
         return
 
     @abstractmethod
-    def scan_file(self, file: SourceFile) -> FileScan:
+    def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         """
         Returns the usage sites in `file`, and the digest of every file read
         to find them, `file.path` included. Plugins read `file.path` and
         pass `file` to `Location.from_node`; they never rewrite the path
-        (the scanner owns path normalisation).
+        (the scanner owns path normalisation). `catalog` is the language's
+        catalog; plugins only call its type information queries
+        (`declares`, `is_type`, `bases`, `returns`, `field_type`), and the
+        scanner keys its cache on `catalog.fingerprint`.
         """
 
     def definitions(self, path: Path, root: Path) -> list[Definition]:
@@ -84,6 +96,13 @@ class LanguagePlugin(ABC):
         part of a library rooted at `root`. Used to build catalogs.
         """
         raise NotImplementedError(f"{self.name} does not support building catalogs")
+
+    def module_files(self, root: Path, module: str) -> list[Path]:
+        """
+        Returns the files under `root` that define `module`, for reading
+        type information from sources outside the library being built.
+        """
+        raise NotImplementedError(f"{self.name} does not support type sources")
 
 
 def fingerprint(directory: Path) -> str:

@@ -17,6 +17,7 @@ import pytest
 
 from cryptogrep import cache as cache_module
 from cryptogrep.cache import Cache, CacheError
+from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     FileScan,
@@ -374,7 +375,7 @@ def test_module_sets_are_stored_once_per_file(tmp_path: Path) -> None:
     )
     plugin = load_plugin("cpp")
     file = SourceFile(source, LocalOrigin())
-    result = plugin.scan_file(file)
+    result = plugin.scan_file(file, Catalog())
     assert len(result.sites) == len(calls)
     path = tmp_path / "cache.db"
     with Cache(path) as cache:

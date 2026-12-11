@@ -6,6 +6,7 @@ from typing import NamedTuple
 import tree_sitter
 from loguru import logger
 
+from ...catalog import Catalog
 from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
@@ -71,7 +72,7 @@ class Plugin(LanguagePlugin):
     def start_scan(self) -> None:
         self._direct.clear()
 
-    def scan_file(self, file: SourceFile) -> FileScan:
+    def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         path = file.path.resolve()
         data, tree = self.parse(file.path)
         captures = matches(self.query, tree.root_node)
@@ -110,6 +111,11 @@ class Plugin(LanguagePlugin):
             if "def.name" in capture
             for name in [node_text(data, capture["def.name"][0])]
         ]
+
+    def module_files(self, root: Path, module: str) -> list[Path]:
+        """The header `module` (e.g. `openssl/evp.h`) under `root`, if it exists."""
+        path = root / module
+        return [path] if path.is_file() else []
 
     def _includes(self, data: bytes, captures: list[Captures]) -> list[Include]:
         includes: list[Include] = []

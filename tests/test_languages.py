@@ -38,7 +38,9 @@ def plugin_copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return directory
 
 
-@pytest.mark.parametrize("name", ["model.py", "treesitter.py", "plugin.py"])
+@pytest.mark.parametrize(
+    "name", ["model.py", "treesitter.py", "plugin.py", "catalog.py", "scopes.py"]
+)
 def test_fingerprint_covers_core_modules(plugin_copy: Path, name: str) -> None:
     before = plugin.fingerprint(plugin_copy)
     with (plugin_copy.parent / name).open("a") as f:
@@ -96,7 +98,7 @@ def make_plugin_package(directory: Path, name: str) -> None:
         "from cryptogrep.model import FileScan, SourceFile\n"
         "from cryptogrep.plugin import LanguagePlugin\n"
         "class Plugin(LanguagePlugin):\n"
-        "    def scan_file(self, file: SourceFile) -> FileScan:\n"
+        "    def scan_file(self, file: SourceFile, catalog: object) -> FileScan:\n"
         "        data = file.path.read_bytes()\n"
         "        return FileScan([], {file.path: self.digest(data)})\n"
     )

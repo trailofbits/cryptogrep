@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from ...catalog import Catalog
 from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
@@ -29,7 +30,7 @@ def default_package_name(import_path: str) -> str:
 
 
 class Plugin(LanguagePlugin):
-    def scan_file(self, file: SourceFile) -> FileScan:
+    def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         data, tree = self.parse(file.path)
         captures = matches(self.query, tree.root_node)
         packages, dot_imports = self._imports(data, captures)

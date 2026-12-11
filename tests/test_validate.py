@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -8,6 +9,7 @@ from cryptogrep.registry import DATA
 from cryptogrep.validate import ValidationError, validate
 
 SOURCE = "'f.json'"
+POLICIES = Path(__file__).parents[1] / "policies"
 
 
 def message(schema: str, data: object) -> str:
@@ -123,7 +125,7 @@ FAILING = {"type", "const", "pattern", "minItems", "minProperties", "minLength",
            "minimum", "uniqueItems", "anyOf", "if", "not"}  # fmt: skip
 
 
-@pytest.mark.parametrize("name", ["catalog", "classification"])
+@pytest.mark.parametrize("name", ["catalog", "classification", "policy"])
 def test_every_failing_node_has_an_x_error(name: str) -> None:
     """
     Every node that can fail with a keyword other than required,
@@ -177,3 +179,70 @@ def test_classification_enums_match_vocabulary() -> None:
     assert defs["material_format"]["enum"] == list(vocabulary.MATERIAL_FORMATS)
     reasons = [r for r in vocabulary.UNKNOWN_REASONS if r != "not-captured-yet"]
     assert defs["unknown"]["properties"]["unknown"]["enum"] == reasons
+
+
+@pytest.mark.parametrize("path", sorted(POLICIES.glob("*.json")), ids=lambda p: p.name)
+def test_policy_schema_accepts_the_shipped_policies(path: Path) -> None:
+    validate("policy", json.loads(path.read_bytes()), SOURCE)
+
+
+def policy(**changes: object) -> dict[str, Any]:
+    rule = {"id": "R", "message": "M.", "when": {"family": "DES"}}
+    return {"name": "p", "description": "D", "rules": [rule]} | changes
+
+
+def rule(**changes: object) -> dict[str, Any]:
+    return policy(
+        rules=[{"id": "R", "message": "M.", "when": {"family": "DES"}} | changes]
+    )
+
+
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        ([], "must be a JSON object"),
+        (policy(**{"$schema": 1}), "$schema: must be a string"),
+        (policy(name="Legacy"), "name: must be lowercase letters, digits and hyphens"),
+        (policy(description=""), "description: must be a non-empty string"),
+        (policy(source=""), "source: must be a non-empty string"),
+        (policy(flag_unknown="yes"), "flag_unknown: must be true or false"),
+        (policy(rules=[]), "rules: must be a non-empty list of rules"),
+        (
+            policy(rules=[1]),
+            "rules.0: must be an object with 'id', 'message' and 'when'",
+        ),
+        (rule(id="r"), "rules.0.id: must be uppercase letters, digits and hyphens"),
+        (rule(message=""), "rules.0.message: must be a non-empty string"),
+        (rule(source=""), "rules.0.source: must be a non-empty string"),
+        (rule(flag_unknown=1), "rules.0.flag_unknown: must be true or false"),
+        (rule(when={}), "rules.0.when: must be an object of conditions"),
+        (
+            rule(when={"family": 1}),
+            'rules.0.when.family: must be a value, a list of values, or {"not": …}',
+        ),
+        (
+            rule(when={"family": {"not": []}}),
+            'rules.0.when.family: must be a value, a list of values, or {"not": …}',
+        ),
+        (
+            rule(when={"key_bits": "x"}),
+            "rules.0.when.key_bits: must be a number, a list of numbers, "
+            "or an object of lt, le, gt, ge and not",
+        ),
+        (
+            rule(when={"quantum_safe": 0}),
+            "rules.0.when.quantum_safe: must be true or false",
+        ),
+        (
+            rule(when={"any": [{"family": "DES"}]}),
+            "rules.0.when.any: must be a list of two or more condition objects",
+        ),
+        (rule(when={"colour": "red"}), "rules.0.when: unknown key 'colour'"),
+        (
+            policy(rules=[{"id": "R", "when": {"family": "DES"}}]),
+            "rules.0: missing 'message'",
+        ),
+    ],
+)
+def test_policy_schema_messages(data: object, expected: str) -> None:
+    assert message("policy", data) == f"{SOURCE}: {expected}"

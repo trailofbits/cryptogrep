@@ -10,6 +10,7 @@ from __future__ import annotations
 import functools
 import json
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 from typing import Any
 
 import jsonschema
@@ -22,6 +23,20 @@ from .registry import DATA
 
 class ValidationError(Exception):
     pass
+
+
+def read_json(path: Path) -> object:
+    """Reads a JSON file. Raises `ValidationError` naming the quoted path."""
+    try:
+        return json.loads(path.read_bytes().decode("utf-8"))
+    except OSError as e:
+        raise ValidationError(f"'{path}': {e.strerror}") from e
+    except UnicodeDecodeError as e:
+        raise ValidationError(f"'{path}': not valid UTF-8: {e}") from e
+    except json.JSONDecodeError as e:
+        raise ValidationError(
+            f"'{path}': invalid JSON: {e.msg} (line {e.lineno}, column {e.colno})"
+        ) from e
 
 
 @functools.cache

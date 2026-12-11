@@ -18,7 +18,7 @@ from .classification import (
 )
 from .model import Symbol
 from .registry import Registry, default_registry
-from .validate import ValidationError, validate
+from .validate import ValidationError, read_json, validate
 
 __all__ = ["Catalog", "CatalogError", "Hit", "ModuleEntry", "dump_catalog"]
 
@@ -198,15 +198,9 @@ class Catalog:
 
 def _read(path: Path) -> object:
     try:
-        return json.loads(path.read_bytes().decode("utf-8"))
-    except OSError as e:
-        raise CatalogError(f"'{path}': {e.strerror}") from e
-    except UnicodeDecodeError as e:
-        raise CatalogError(f"'{path}': not valid UTF-8: {e}") from e
-    except json.JSONDecodeError as e:
-        raise CatalogError(
-            f"'{path}': invalid JSON: {e.msg} (line {e.lineno}, column {e.colno})"
-        ) from e
+        return read_json(path)
+    except ValidationError as e:
+        raise CatalogError(str(e)) from e
 
 
 def _validate(schema_name: str, data: object, source: str) -> None:

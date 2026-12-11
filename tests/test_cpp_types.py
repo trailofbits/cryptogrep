@@ -634,3 +634,57 @@ def test_lambdas_see_the_enclosing_scope(tmp_path: Path) -> None:
         "Botan::HashFunction::final",
         "Botan::AES_128::clear",
     ]
+
+
+def test_class_members_inside_preprocessor_branches(tmp_path: Path) -> None:
+    text = (
+        "struct S {\n#ifdef X\n  std::unique_ptr<Botan::HashFunction> h_;\n"
+        "#else\n  Botan::AES_128 k_;\n#endif\n"
+        "  void m() { h_->final(); k_.clear(); }\n};\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::AES_128",
+        "Botan::HashFunction::final",
+        "Botan::AES_128::clear",
+    ]
+
+
+def test_out_of_class_methods_qualified_from_outside_the_namespace(
+    tmp_path: Path,
+) -> None:
+    text = (
+        "namespace app { class S { Botan::HashFunction *h_; void run(); }; }\n"
+        "void app::S::run() { h_->final(); }\n"
+        "namespace a = app;\nvoid a::S::stop() { this->h_->final(); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::HashFunction::final",
+        "Botan::HashFunction::final",
+    ]
+
+
+def test_unqualified_calls_of_inherited_methods(tmp_path: Path) -> None:
+    text = (
+        "struct B : Botan::HashFunction {};\n"
+        "struct S : B { void m() { update(x, 1); final(); g(); } };\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction",
+        "Botan::Buffered_Computation::update",
+        "Botan::HashFunction::final",
+    ]
+
+
+def test_conditional_and_subscript_receivers(tmp_path: Path) -> None:
+    text = (
+        'void f(bool c) { auto h = c ? Botan::HashFunction::create("x") : nullptr; '
+        "h->final(); Botan::AES_128 k[2]; k[1].clear(); }\n"
+    )
+    assert [t for _, t in typed(tmp_path, text)] == [
+        "Botan::HashFunction::create",
+        "Botan::HashFunction::final",
+        "Botan::AES_128",
+        "Botan::AES_128::clear",
+    ]

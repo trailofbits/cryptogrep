@@ -187,6 +187,8 @@ class Walker:
         # namespaces that `using namespace` names in each scope.
         self.namespaces: dict[Scope, str] = {}
         self.directives: dict[Scope, list[str]] = {}
+        # The classes declared in the file, by full name.
+        self.classes: dict[str, LocalType] = {}
         # Whether the catalog declares a name under `modules`, by name.
         self._declared: dict[str, bool] = {}
         # The site whose value each expression of this walker's tree is.
@@ -261,6 +263,7 @@ class Walker:
         walker.file_scope = self.file_scope
         walker.namespaces = self.namespaces
         walker.directives = self.directives
+        walker.classes = self.classes
         walker.file_data = self.file_data
         walker.redefined = self.redefined
         walker.unstable = self.unstable
@@ -488,10 +491,7 @@ class Walker:
         self.declarator_types(declarator, scope)
         name = function_name(declarator)
         if owner is None and name is not None and name.type == "qualified_identifier":
-            qualifier = name.child_by_field_name("scope")
-            binding = qualifier and scope.lookup(self.text(qualifier))
-            if isinstance(binding, LocalType):
-                owner = binding
+            owner = self.method_owner(name, scope)
         body_scope = Scope(scope if owner is None else self.member_scope(owner, scope))
         self.parameters(declarator, body_scope)
         if name is not None and name.type == "identifier" and owner is None:
@@ -509,6 +509,25 @@ class Walker:
                 for statement in child.named_children:
                     self.walk(statement, body_scope)
         self.unstable = outer
+
+    def method_owner(self, name: tree_sitter.Node, scope: Scope) -> LocalType | None:
+        """
+        The class declared in the file whose method an out-of-class
+        definition named `name` defines: `S` for `void S::run()`, also
+        from outside the namespace that declares it, `void app::S::run()`.
+        """
+        qualifier = qualified_name(self.data, name).rpartition("::")[0]
+        binding = scope.lookup(qualifier)
+        if isinstance(binding, LocalType):
+            return binding
+        first, _, rest = qualifier.partition("::")
+        alias = scope.lookup(first)
+        if isinstance(alias, Namespace):
+            qualifier = f"{alias.name}::{rest}" if rest else alias.name
+        for full in self.candidates(qualifier, scope):
+            if full in self.classes:
+                return self.classes[full]
+        return None
 
     def lambda_expression(self, node: tree_sitter.Node, scope: Scope) -> None:
         """A lambda's body sees the enclosing scope and its parameters."""
@@ -900,6 +919,16 @@ class Walker:
                 return None, binding.type
             if isinstance(binding, (LocalFunction, LocalType)):
                 return binding, None
+            this = scope.lookup("this")
+            if binding is None and isinstance(this, Value):
+                # In a method, a member that its class inherits.
+                member = self.member_of(this.type, self.text(node))
+                if isinstance(member, Symbol):
+                    self.record(member, node)
+                    return member, self.catalog.field_type(member)
+                if isinstance(member, Value):
+                    return None, member.type
+                return member, None
         return None, None
 
     def call(self, node: tree_sitter.Node, scope: Scope) -> Expression:
@@ -1102,12 +1131,18 @@ class Walker:
             # In C++, a class name is a type name.
             owner = LocalType(self.text(name), embedded=bases)
             scope.bind(qualified_name(self.data, name), owner)
+            full = "::".join(
+                part
+                for part in (self.namespace_of(scope), qualified_name(self.data, name))
+                if part
+            )
+            self.classes[full] = owner
             if node.type != "enum_specifier":
                 self.collect_members(owner, body, scope)
         body_scope = scope
         if owner is not None and node.type != "enum_specifier":
             body_scope = self.member_scope(owner, scope)
-        for member in body.named_children:
+        for member in class_members(body):
             if member.type == "enumerator":
                 self.evaluate(member, scope)
             elif member.type == "field_declaration":
@@ -1128,7 +1163,7 @@ class Walker:
         self, owner: LocalType, body: tree_sitter.Node, scope: Scope
     ) -> None:
         """Records the fields and methods a class body declares."""
-        for member in body.named_children:
+        for member in class_members(body):
             type_node = member.child_by_field_name("type")
             if member.type == "field_declaration":
                 declarators = member.children_by_field_name("declarator")
@@ -1430,6 +1465,24 @@ def branches(node: tree_sitter.Node) -> list[tree_sitter.Node]:
         if (child := node.child_by_field_name(field)) is not None
     }
     return [child for child in node.named_children if child not in tests]
+
+
+def class_members(body: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """
+    The members of a class or enum body in order, also those inside the
+    branches of `#if` and `#ifdef`.
+    """
+    found: list[tree_sitter.Node] = []
+    pending = list(reversed(body.named_children))
+    while pending:
+        member = pending.pop()
+        if member.type in PREPROCESSOR_TESTS:
+            pending.extend(reversed(branches(member)))
+        elif member.type == "preproc_else":
+            pending.extend(reversed(member.named_children))
+        else:
+            found.append(member)
+    return found
 
 
 def _blank(match: re.Match[bytes]) -> bytes:

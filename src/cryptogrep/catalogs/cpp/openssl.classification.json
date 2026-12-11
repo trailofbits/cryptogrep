@@ -2,6 +2,2817 @@
     "library": "OpenSSL",
     "version": 3,
     "modules": {
+        "openssl/aes.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "AES_KEY": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "expanded key schedule"
+                },
+                "AES_bi_ige_encrypt": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "note": "bidirectional IGE mode, which the vocabulary has no value for"
+                },
+                "AES_cbc_encrypt": {
+                    "algorithm": "AES-CBC",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "AES_cfb128_encrypt": {
+                    "algorithm": "AES-CFB",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "AES_cfb1_encrypt": {
+                    "algorithm": "AES-CFB",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "AES_cfb8_encrypt": {
+                    "algorithm": "AES-CFB",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "AES_decrypt": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "AES_ecb_encrypt": {
+                    "algorithm": "AES-ECB",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "AES_encrypt": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "AES_ige_encrypt": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "IGE mode, which the vocabulary has no value for"
+                },
+                "AES_ofb128_encrypt": {
+                    "algorithm": "AES-OFB",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "AES_options": {
+                    "note": "returns a string describing how AES was compiled"
+                },
+                "AES_set_decrypt_key": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands a decryption key schedule"
+                },
+                "AES_set_encrypt_key": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands an encryption key schedule"
+                },
+                "AES_unwrap_key": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "unwrap-key"
+                },
+                "AES_wrap_key": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "wrap-key"
+                }
+            }
+        },
+        "openssl/blowfish.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "BF_KEY": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "expanded key schedule"
+                },
+                "BF_cbc_encrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "BF_cfb64_encrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "BF_decrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "BF_ecb_encrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "BF_encrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "BF_ofb64_encrypt": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "BF_options": {
+                    "note": "returns a string describing how Blowfish was compiled"
+                },
+                "BF_set_key": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands a key schedule from argument 2 bytes"
+                }
+            }
+        },
+        "openssl/bn.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "big-number arithmetic"
+            },
+            "prefixes": {
+                "BN_BLINDING_": {
+                    "note": "blinding for RSA private-key operations"
+                }
+            },
+            "symbols": {
+                "BN_GF2m_cmp": {
+                    "note": "big-number arithmetic"
+                },
+                "BN_GF2m_sub": {
+                    "note": "big-number arithmetic"
+                },
+                "BN_X931_derive_prime_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key",
+                    "note": "derives an ANSI X9.31 prime for an RSA key"
+                },
+                "BN_X931_generate_Xpq": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "generate-key",
+                    "note": "generates the ANSI X9.31 prime seeds for an RSA key"
+                },
+                "BN_X931_generate_prime_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "generate-key",
+                    "note": "generates an ANSI X9.31 prime for an RSA key"
+                },
+                "BN_bntest_rand": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "for tests"
+                },
+                "BN_clear": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "BN_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "BN_consttime_swap": {
+                    "asset_type": "utility",
+                    "note": "constant-time conditional swap"
+                },
+                "BN_generate_dsa_nonce": {
+                    "primitive": "signature",
+                    "algorithm": [
+                        "DSA",
+                        "ECDSA"
+                    ],
+                    "operation": "generate-random",
+                    "note": "generates the per-signature nonce from the private key, message and random bytes"
+                },
+                "BN_generate_prime": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "generates a random prime"
+                },
+                "BN_generate_prime_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "generates a random prime"
+                },
+                "BN_generate_prime_ex2": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "generates a random prime"
+                },
+                "BN_get0_nist_prime_192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the curve's field prime",
+                    "curve": "P-192"
+                },
+                "BN_get0_nist_prime_224": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the curve's field prime",
+                    "curve": "P-224"
+                },
+                "BN_get0_nist_prime_256": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the curve's field prime",
+                    "curve": "P-256"
+                },
+                "BN_get0_nist_prime_384": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the curve's field prime",
+                    "curve": "P-384"
+                },
+                "BN_get0_nist_prime_521": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the curve's field prime",
+                    "curve": "P-521"
+                },
+                "BN_get_rfc2409_prime_1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp1024"
+                },
+                "BN_get_rfc2409_prime_768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp768"
+                },
+                "BN_get_rfc3526_prime_1536": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp1536"
+                },
+                "BN_get_rfc3526_prime_2048": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp2048"
+                },
+                "BN_get_rfc3526_prime_3072": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp3072"
+                },
+                "BN_get_rfc3526_prime_4096": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp4096"
+                },
+                "BN_get_rfc3526_prime_6144": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp6144"
+                },
+                "BN_get_rfc3526_prime_8192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp8192"
+                },
+                "BN_mod": {
+                    "note": "big-number arithmetic"
+                },
+                "BN_num_bytes": {
+                    "note": "big-number arithmetic"
+                },
+                "BN_one": {
+                    "note": "big-number arithmetic"
+                },
+                "BN_prime_checks_for_size": {
+                    "note": "number of primality test rounds for a size"
+                },
+                "BN_priv_rand": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_priv_rand_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_priv_rand_range": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_priv_rand_range_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_pseudo_rand": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_pseudo_rand_range": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_rand": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_rand_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_rand_range": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_rand_range_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random"
+                },
+                "BN_zero": {
+                    "note": "big-number arithmetic"
+                },
+                "get_rfc2409_prime_1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp1024",
+                    "note": "alias of BN_get_rfc2409_prime_1024"
+                },
+                "get_rfc2409_prime_768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp768",
+                    "note": "alias of BN_get_rfc2409_prime_768"
+                },
+                "get_rfc3526_prime_1536": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp1536",
+                    "note": "alias of BN_get_rfc3526_prime_1536"
+                },
+                "get_rfc3526_prime_2048": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp2048",
+                    "note": "alias of BN_get_rfc3526_prime_2048"
+                },
+                "get_rfc3526_prime_3072": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp3072",
+                    "note": "alias of BN_get_rfc3526_prime_3072"
+                },
+                "get_rfc3526_prime_4096": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp4096",
+                    "note": "alias of BN_get_rfc3526_prime_4096"
+                },
+                "get_rfc3526_prime_6144": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp6144",
+                    "note": "alias of BN_get_rfc3526_prime_6144"
+                },
+                "get_rfc3526_prime_8192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp8192",
+                    "note": "alias of BN_get_rfc3526_prime_8192"
+                }
+            }
+        },
+        "openssl/camellia.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "CAMELLIA_KEY": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "expanded key schedule"
+                },
+                "Camellia_cbc_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "Camellia_cfb128_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "Camellia_cfb1_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "Camellia_cfb8_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "Camellia_ctr128_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "Camellia_decrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "Camellia_ecb_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "Camellia_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "Camellia_ofb128_encrypt": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "Camellia_set_key": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands a key schedule"
+                },
+                "KEY_TABLE_TYPE": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the key table inside CAMELLIA_KEY"
+                }
+            }
+        },
+        "openssl/cast.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "CAST_KEY": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "expanded key schedule"
+                },
+                "CAST_cbc_encrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "CAST_cfb64_encrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "CAST_decrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "CAST_ecb_encrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "CAST_encrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "CAST_ofb64_encrypt": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "CAST_set_key": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands a key schedule from argument 2 bytes"
+                }
+            }
+        },
+        "openssl/cmac.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "CMAC",
+                "note": "the block cipher is set on the context"
+            },
+            "symbols": {
+                "CMAC_CTX": {
+                    "algorithm": "CMAC",
+                    "note": "the block cipher is set on the context"
+                },
+                "CMAC_CTX_get0_cipher_ctx": {
+                    "algorithm": "CMAC",
+                    "operation": "inspect",
+                    "note": "returns the context's block cipher context"
+                },
+                "CMAC_Final": {
+                    "algorithm": "CMAC",
+                    "operation": "authenticate"
+                },
+                "CMAC_Init": {
+                    "algorithm": "CMAC",
+                    "operation": "authenticate",
+                    "note": "argument 4 selects the block cipher"
+                },
+                "CMAC_Update": {
+                    "algorithm": "CMAC",
+                    "operation": "authenticate"
+                },
+                "CMAC_resume": {
+                    "algorithm": "CMAC",
+                    "operation": "authenticate"
+                }
+            }
+        },
+        "openssl/des.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "DES_LONG": {
+                    "note": "32-bit integer type used by the DES functions"
+                },
+                "DES_cbc_cksum": {
+                    "algorithm": "DES",
+                    "mode": "cbc",
+                    "operation": "authenticate",
+                    "note": "DES-CBC-MAC"
+                },
+                "DES_cbc_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "DES_cblock": {
+                    "algorithm": [
+                        "3DES",
+                        "DES"
+                    ],
+                    "primitive": "block-cipher",
+                    "note": "UNSURE: an 8-byte DES block, used for keys, IVs and data blocks alike"
+                },
+                "DES_cfb64_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "DES_cfb_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "DES_check_key_parity": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "DES",
+                    "operation": "validate"
+                },
+                "DES_crypt": {
+                    "algorithm": "DES-crypt",
+                    "operation": "hash"
+                },
+                "DES_decrypt3": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "2TDEA or 3TDEA, by the key schedules' values; one block"
+                },
+                "DES_ecb2_encrypt": {
+                    "algorithm": "3DES-2KEY",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    }
+                },
+                "DES_ecb3_encrypt": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "2TDEA or 3TDEA, by the key schedules' values"
+                },
+                "DES_ecb_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "DES_ede2_cbc_encrypt": {
+                    "algorithm": "3DES-2KEY",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "DES_ede2_cfb64_encrypt": {
+                    "algorithm": "3DES-2KEY",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    }
+                },
+                "DES_ede2_ofb64_encrypt": {
+                    "algorithm": "3DES-2KEY",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "DES_ede3_cbc_encrypt": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "note": "2TDEA or 3TDEA, by the key schedules' values"
+                },
+                "DES_ede3_cfb64_encrypt": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 9
+                    },
+                    "note": "2TDEA or 3TDEA, by the key schedules' values"
+                },
+                "DES_ede3_cfb_encrypt": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 9
+                    },
+                    "note": "2TDEA or 3TDEA, by the key schedules' values"
+                },
+                "DES_ede3_ofb64_encrypt": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ],
+                    "note": "2TDEA or 3TDEA, by the key schedules' values"
+                },
+                "DES_encrypt1": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "one block"
+                },
+                "DES_encrypt2": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "one block, without the initial and final permutations"
+                },
+                "DES_encrypt3": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "2TDEA or 3TDEA, by the key schedules' values; one block"
+                },
+                "DES_fcrypt": {
+                    "algorithm": "DES-crypt",
+                    "operation": "hash"
+                },
+                "DES_fixup_key_parity": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "DES",
+                    "note": "alias of DES_set_odd_parity; sets the key's parity bits"
+                },
+                "DES_is_weak_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "DES",
+                    "operation": "validate"
+                },
+                "DES_key_sched": {
+                    "algorithm": "DES",
+                    "note": "expands a key schedule"
+                },
+                "DES_key_schedule": {
+                    "algorithm": [
+                        "3DES",
+                        "DES"
+                    ],
+                    "primitive": "block-cipher",
+                    "note": "expanded key schedule; one per DES key, three for 3DES"
+                },
+                "DES_ncbc_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "DES_ofb64_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "DES_ofb_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "DES_options": {
+                    "note": "returns a string describing how DES was compiled"
+                },
+                "DES_pcbc_encrypt": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "PCBC mode, which the vocabulary has no value for"
+                },
+                "DES_quad_cksum": {
+                    "note": "the Kerberos v4 quadratic checksum; not a cryptographic hash and it uses no cipher"
+                },
+                "DES_random_key": {
+                    "algorithm": "DES",
+                    "operation": "generate-key"
+                },
+                "DES_set_key": {
+                    "algorithm": "DES",
+                    "note": "expands a key schedule"
+                },
+                "DES_set_key_checked": {
+                    "algorithm": "DES",
+                    "note": "expands a key schedule after checking parity and weak keys"
+                },
+                "DES_set_key_unchecked": {
+                    "algorithm": "DES",
+                    "note": "expands a key schedule"
+                },
+                "DES_set_odd_parity": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "DES",
+                    "note": "sets the key's parity bits"
+                },
+                "DES_string_to_2keys": {
+                    "algorithm": "3DES-2KEY",
+                    "operation": "derive-key",
+                    "note": "derives a two-key 3DES key from a password (DES-CBC checksum)"
+                },
+                "DES_string_to_key": {
+                    "algorithm": "DES",
+                    "operation": "derive-key",
+                    "note": "derives a DES key from a password (DES-CBC checksum)"
+                },
+                "DES_xcbc_encrypt": {
+                    "algorithm": "DESX",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "note": "DES with input and output whitening"
+                },
+                "const_DES_cblock": {
+                    "algorithm": [
+                        "3DES",
+                        "DES"
+                    ],
+                    "primitive": "block-cipher",
+                    "note": "UNSURE: an 8-byte DES block, used for keys, IVs and data blocks alike"
+                }
+            }
+        },
+        "openssl/dh.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "FFDH",
+                "key_bits": {
+                    "unknown": "set-elsewhere"
+                }
+            },
+            "prefixes": {
+                "DH_meth_": {
+                    "algorithm": "FFDH",
+                    "note": "a custom FFDH method table, for plugging in an implementation",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            },
+            "symbols": {
+                "DH_KDF_X9_42": {
+                    "algorithm": "X9.42-KDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 9
+                    },
+                    "operation": "derive-key",
+                    "note": "the ANSI X9.42 KDF; argument 6 is the key-wrap algorithm OID"
+                },
+                "DH_bits": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DH_check": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_check_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_check_params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_check_params_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_check_pub_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_check_pub_key_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "operation": "validate"
+                },
+                "DH_compute_key": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "DH_compute_key_padded": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "DH_generate_key": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key"
+                },
+                "DH_generate_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "DH_generate_parameters_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "DH_get_1024_160": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "dh1024_160"
+                },
+                "DH_get_2048_224": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "dh2048_224"
+                },
+                "DH_get_2048_256": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "dh2048_256"
+                },
+                "DH_get_ex_new_index": {
+                    "note": "allocates an application-data index"
+                },
+                "DH_get_nid": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "operation": "inspect",
+                    "group": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DH_new_by_nid": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "DH_security_bits": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DH_size": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DHparams_dup": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH"
+                },
+                "DHparams_it": {
+                    "note": "ASN.1 item table"
+                },
+                "DHparams_print": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "DHparams_print_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get0_dh_kdf_oid": {
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get0_dh_kdf_ukm": {
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_dh_kdf_md": {
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_dh_kdf_outlen": {
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_dh_kdf_type": {
+                    "algorithm": "FFDH",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_set0_dh_kdf_oid": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set0_dh_kdf_ukm": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_kdf_md": {
+                    "algorithm": "FFDH",
+                    "operation": "configure",
+                    "note": "argument 2 selects the X9.42 KDF's hash"
+                },
+                "EVP_PKEY_CTX_set_dh_kdf_outlen": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_kdf_type": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_nid": {
+                    "algorithm": "FFDH",
+                    "operation": "configure",
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_dh_pad": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_generator": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_gindex": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_prime_len": {
+                    "algorithm": "FFDH",
+                    "operation": "configure",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_seed": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_subprime_len": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_paramgen_type": {
+                    "algorithm": "FFDH",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dh_rfc5114": {
+                    "algorithm": "FFDH",
+                    "operation": "configure",
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "1, 2 and 3 are dh1024_160, dh2048_224 and dh2048_256"
+                },
+                "EVP_PKEY_CTX_set_dhx_rfc5114": {
+                    "algorithm": "FFDH",
+                    "operation": "configure",
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "1, 2 and 3 are dh1024_160, dh2048_224 and dh2048_256"
+                },
+                "d2i_DHparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DHparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DHparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DHxparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse",
+                    "note": "X9.42 DH parameters"
+                },
+                "d2i_DHxparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse",
+                    "note": "X9.42 DH parameters"
+                },
+                "d2i_DHxparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "parse",
+                    "note": "X9.42 DH parameters"
+                },
+                "i2d_DHparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DHparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DHparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DHxparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize",
+                    "note": "X9.42 DH parameters"
+                },
+                "i2d_DHxparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize",
+                    "note": "X9.42 DH parameters"
+                },
+                "i2d_DHxparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "material_format": "der",
+                    "operation": "serialize",
+                    "note": "X9.42 DH parameters"
+                }
+            }
+        },
+        "openssl/dsa.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "DSA",
+                "key_bits": {
+                    "unknown": "set-elsewhere"
+                }
+            },
+            "prefixes": {
+                "DSA_SIG_": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "DSA"
+                },
+                "DSA_meth_": {
+                    "algorithm": "DSA",
+                    "note": "a custom DSA method table, for plugging in an implementation",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            },
+            "symbols": {
+                "DSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "DSA"
+                },
+                "DSA_bits": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DSA_do_sign": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "DSA_do_verify": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "DSA_dup_DH": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "converts DSA parameters and key to DH"
+                },
+                "DSA_generate_key": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key"
+                },
+                "DSA_generate_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "DSA_generate_parameters_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "operation": "generate-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "DSA_get_ex_new_index": {
+                    "note": "allocates an application-data index"
+                },
+                "DSA_is_prime": {
+                    "note": "primality test"
+                },
+                "DSA_print": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DSA_print_fp": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DSA_security_bits": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DSA_sign": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "DSA_sign_setup": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "precomputes the per-signature nonce"
+                },
+                "DSA_size": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "DSA_verify": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "DSAparams_dup": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA"
+                },
+                "DSAparams_print": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "operation": "inspect"
+                },
+                "DSAparams_print_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_bits": {
+                    "algorithm": "DSA",
+                    "operation": "configure",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_gindex": {
+                    "algorithm": "DSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_md": {
+                    "algorithm": "DSA",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_md_props": {
+                    "algorithm": "DSA",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_q_bits": {
+                    "algorithm": "DSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_seed": {
+                    "algorithm": "DSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_dsa_paramgen_type": {
+                    "algorithm": "DSA",
+                    "operation": "configure"
+                },
+                "d2i_DSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DSAparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DSAparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_DSAparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "i2d_DSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DSAparams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DSAparams_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_DSAparams_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                }
+            }
+        },
+        "openssl/ec.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "EC",
+                "curve": {
+                    "unknown": "set-elsewhere"
+                }
+            },
+            "prefixes": {
+                "ECDSA_SIG_": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "ECDSA"
+                },
+                "EC_GROUP_": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_METHOD_": {
+                    "algorithm": "EC",
+                    "note": "a custom EC method table, for plugging in an implementation",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            },
+            "symbols": {
+                "ECDH_KDF_X9_62": {
+                    "algorithm": "ANSI-KDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "operation": "derive-key"
+                },
+                "ECDH_compute_key": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "ECDSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "ECDSA"
+                },
+                "ECDSA_do_sign": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "ECDSA_do_sign_ex": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "ECDSA_do_verify": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "ECDSA_sign": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "ECDSA_sign_ex": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "ECDSA_sign_setup": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "precomputes the per-signature nonce"
+                },
+                "ECDSA_size": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "ECDSA_verify": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "ECPARAMETERS": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPARAMETERS_free": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPARAMETERS_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ECPARAMETERS_new": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPKPARAMETERS": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPKPARAMETERS_free": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPKPARAMETERS_it": {
+                    "note": "ASN.1 item table"
+                },
+                "ECPKPARAMETERS_new": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPKParameters_print": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECPKParameters_print_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECParameters_dup": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "copies the parameters of an EC_KEY"
+                },
+                "ECParameters_print": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECParameters_print_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_GF2m_simple_method": {
+                    "note": "generic binary-field arithmetic"
+                },
+                "EC_GFp_mont_method": {
+                    "note": "Montgomery field arithmetic"
+                },
+                "EC_GFp_nist_method": {
+                    "note": "field arithmetic for NIST primes"
+                },
+                "EC_GFp_nistp224_method": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the optimised arithmetic for the curve",
+                    "curve": "P-224"
+                },
+                "EC_GFp_nistp256_method": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the optimised arithmetic for the curve",
+                    "curve": "P-256"
+                },
+                "EC_GFp_nistp521_method": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "the optimised arithmetic for the curve",
+                    "curve": "P-521"
+                },
+                "EC_GFp_simple_method": {
+                    "note": "generic prime-field arithmetic"
+                },
+                "EC_GROUP": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_GROUP_check": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "operation": "validate",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_GROUP_check_discriminant": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "operation": "validate",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_GROUP_check_named_curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "operation": "validate",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_GROUP_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "EC_GROUP_get0_seed": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the curve's generation seed, not the SEED cipher"
+                },
+                "EC_GROUP_get_seed_len": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the curve's generation seed, not the SEED cipher"
+                },
+                "EC_GROUP_new_by_curve_name": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_new_by_curve_name_ex": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    }
+                },
+                "EC_GROUP_new_curve_GF2m": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "explicit curve parameters (arguments 1 to 3)",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_new_curve_GFp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "note": "explicit curve parameters (arguments 1 to 3)",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_new_from_ecparameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_new_from_ecpkparameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_new_from_params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_GROUP_set_seed": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the curve's generation seed, not the SEED cipher"
+                },
+                "EC_KEY_OpenSSL": {
+                    "algorithm": "EC",
+                    "note": "a custom EC method table, for plugging in an implementation",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_check_key": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "EC_KEY_generate_key": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key"
+                },
+                "EC_KEY_get_conv_form": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "the public key's point encoding"
+                },
+                "EC_KEY_get_default_method": {
+                    "algorithm": "EC",
+                    "note": "a custom EC method table, for plugging in an implementation",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_get_ex_new_index": {
+                    "note": "allocates an application-data index"
+                },
+                "EC_KEY_get_method": {
+                    "algorithm": "EC",
+                    "note": "a custom EC method table, for plugging in an implementation",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_key2buf": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "serialize",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_new_by_curve_name": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "EC_KEY_new_by_curve_name_ex": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    }
+                },
+                "EC_KEY_oct2key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "parse",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_oct2priv": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "parse",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_print": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "EC_KEY_print_fp": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "EC_KEY_priv2buf": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "serialize",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_KEY_priv2oct": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "serialize",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EC_METHOD": {
+                    "note": "an implementation of elliptic-curve field arithmetic"
+                },
+                "EC_METHOD_get_field_type": {
+                    "note": "field type of an arithmetic method"
+                },
+                "EC_POINT": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "a point on an elliptic curve"
+                },
+                "EC_POINT_clear_free": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "clears the memory before freeing it"
+                },
+                "EC_builtin_curve": {
+                    "note": "an entry of the built-in curve list"
+                },
+                "EC_curve_nid2nist": {
+                    "note": "maps a curve NID to its NIST name"
+                },
+                "EC_curve_nist2nid": {
+                    "note": "maps a NIST curve name to its NID"
+                },
+                "EC_get_builtin_curves": {
+                    "note": "lists the built-in curves"
+                },
+                "EVP_EC_gen": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key"
+                },
+                "EVP_PKEY_CTX_get0_ecdh_kdf_ukm": {
+                    "algorithm": "ECDH",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_ecdh_cofactor_mode": {
+                    "algorithm": "ECDH",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_ecdh_kdf_md": {
+                    "algorithm": "ECDH",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_ecdh_kdf_outlen": {
+                    "algorithm": "ECDH",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_ecdh_kdf_type": {
+                    "algorithm": "ECDH",
+                    "operation": "inspect",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_set0_ecdh_kdf_ukm": {
+                    "algorithm": "ECDH",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_set_ec_param_enc": {
+                    "algorithm": "EC",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_set_ec_paramgen_curve_nid": {
+                    "algorithm": "EC",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_ecdh_cofactor_mode": {
+                    "algorithm": "ECDH",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_set_ecdh_kdf_md": {
+                    "algorithm": "ECDH",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "argument 2 selects the X9.63 KDF's hash"
+                },
+                "EVP_PKEY_CTX_set_ecdh_kdf_outlen": {
+                    "algorithm": "ECDH",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_set_ecdh_kdf_type": {
+                    "algorithm": "ECDH",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "OSSL_EC_curve_nid2name": {
+                    "note": "maps a curve NID to its name"
+                },
+                "d2i_ECDSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "ECDSA",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_ECPKParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_ECPKParameters_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_ECPKParameters_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_ECParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_ECPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "material_format": "sec1",
+                    "operation": "parse"
+                },
+                "i2d_ECDSA_SIG": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "ECDSA",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_ECPKParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_ECPKParameters_bio": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_ECPKParameters_fp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_ECParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "EC",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_ECPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "material_format": "sec1",
+                    "operation": "serialize"
+                },
+                "i2o_ECPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "serialize",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "o2i_ECPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "material_format": "raw",
+                    "operation": "parse",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "point_conversion_form_t": {
+                    "note": "point encoding (compressed, uncompressed or hybrid)"
+                }
+            }
+        },
+        "openssl/engine.h": {
+            "version": "3.6.5",
+            "default": {
+                "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+            },
+            "prefixes": {
+                "IMPLEMENT_": {
+                    "note": "macros that implement the library's functions"
+                }
+            },
+            "symbols": {
+                "ENGINE_CIPHERS_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_CMD_DEFN": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_CTRL_FUNC_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_DIGESTS_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_GEN_FUNC_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_GEN_INT_FUNC_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_LOAD_KEY_PTR": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "callback that loads a key held by an engine"
+                },
+                "ENGINE_PKEY_ASN1_METHS_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_PKEY_METHS_PTR": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_SSL_CLIENT_CERT_PTR": [
+                    {
+                        "asset_type": "certificate",
+                        "algorithm": {
+                            "unknown": "runtime-value"
+                        },
+                        "operation": "parse",
+                        "note": "loads a TLS client certificate and its key through an engine"
+                    },
+                    {
+                        "asset_type": "related-crypto-material",
+                        "related_material": "private-key",
+                        "algorithm": {
+                            "unknown": "runtime-value"
+                        },
+                        "operation": "parse"
+                    }
+                ],
+                "ENGINE_cleanup": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_RAND": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_ciphers": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_cmd_defns": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_ctrl_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_default_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_default_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_default_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_default_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_get_destroy_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_digests": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_ex_new_index": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_finish_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_init_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_load_privkey_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_load_pubkey_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_pkey_asn1_meth": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_pkey_asn1_meth_str": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_pkey_asn1_meths": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_pkey_meth": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_pkey_meths": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_get_ssl_client_cert_function": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_afalg": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_capi": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_cryptodev": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_dynamic": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_openssl": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_padlock": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "operation": "parse",
+                    "note": "loads a key held by an engine, such as an HSM",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "ENGINE_load_public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "note": "loads a key held by an engine, such as an HSM",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "ENGINE_load_rdrand": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_load_ssl_client_cert": [
+                    {
+                        "asset_type": "certificate",
+                        "algorithm": {
+                            "unknown": "runtime-value"
+                        },
+                        "operation": "parse",
+                        "note": "loads a TLS client certificate and its key through an engine"
+                    },
+                    {
+                        "asset_type": "related-crypto-material",
+                        "related_material": "private-key",
+                        "algorithm": {
+                            "unknown": "runtime-value"
+                        },
+                        "operation": "parse"
+                    }
+                ],
+                "ENGINE_pkey_asn1_find_str": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "ENGINE_register_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_all_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_all_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_all_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_register_all_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_default_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_default_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_default_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_set_default_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_unregister_DH": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_unregister_DSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_unregister_EC": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "ENGINE_unregister_RSA": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0; registers or returns an engine's implementation of the algorithm"
+                },
+                "dyn_MEM_free_fn": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dyn_MEM_malloc_fn": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dyn_MEM_realloc_fn": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dynamic_MEM_fns": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dynamic_bind_engine": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dynamic_fns": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                },
+                "dynamic_v_check_fn": {
+                    "note": "ENGINE: pluggable implementations, deprecated since 3.0"
+                }
+            }
+        },
         "openssl/evp.h": {
             "version": "3.6.5",
             "symbols": {
@@ -32,9 +2843,843 @@
                 }
             }
         },
-        "openssl/rand.h": {
+        "openssl/hmac.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "HMAC",
+                "hash": {
+                    "unknown": "set-elsewhere"
+                }
+            },
+            "symbols": {
+                "HMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC_CTX_get_md": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "HMAC_Final": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC_Init": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC_Init_ex": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC_Update": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC_size": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                }
+            }
+        },
+        "openssl/idea.h": {
             "version": "3.6.5",
             "symbols": {
+                "IDEA_INT": {
+                    "note": "integer type of the IDEA key schedule"
+                },
+                "IDEA_KEY_SCHEDULE": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "note": "expanded key schedule"
+                },
+                "IDEA_cbc_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "IDEA_cfb64_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "IDEA_ecb_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the key schedule decides the direction"
+                },
+                "IDEA_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "one block; the key schedule decides the direction"
+                },
+                "IDEA_ofb64_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "IDEA_options": {
+                    "note": "returns a string describing how IDEA was compiled"
+                },
+                "IDEA_set_decrypt_key": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "note": "inverts an encryption key schedule"
+                },
+                "IDEA_set_encrypt_key": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "note": "expands an encryption key schedule"
+                },
+                "idea_cbc_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "alias of IDEA_cbc_encrypt"
+                },
+                "idea_cfb64_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "note": "alias of IDEA_cfb64_encrypt"
+                },
+                "idea_ecb_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "alias of IDEA_ecb_encrypt; the key schedule decides the direction"
+                },
+                "idea_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "alias of IDEA_encrypt; one block; the key schedule decides the direction"
+                },
+                "idea_ofb64_encrypt": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ],
+                    "note": "alias of IDEA_ofb64_encrypt"
+                },
+                "idea_options": {
+                    "note": "alias of IDEA_options; returns a string describing how IDEA was compiled"
+                },
+                "idea_set_decrypt_key": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "note": "alias of IDEA_set_decrypt_key; inverts an encryption key schedule"
+                },
+                "idea_set_encrypt_key": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "note": "alias of IDEA_set_encrypt_key; expands an encryption key schedule"
+                }
+            }
+        },
+        "openssl/md2.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "MD2": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "MD2_CTX": {
+                    "algorithm": "MD2",
+                    "primitive": "hash"
+                },
+                "MD2_Final": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "MD2_INT": {
+                    "note": "integer type of the MD2 state"
+                },
+                "MD2_Init": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "MD2_Update": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "MD2_options": {
+                    "note": "returns a string describing how the hash was compiled"
+                }
+            }
+        },
+        "openssl/md4.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "MD4": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "MD4_CTX": {
+                    "algorithm": "MD4",
+                    "primitive": "hash"
+                },
+                "MD4_Final": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "MD4_Init": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "MD4_Transform": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "MD4_Update": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                }
+            }
+        },
+        "openssl/md5.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "MD5": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "MD5_CTX": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
+                "MD5_Final": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "MD5_Init": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "MD5_Transform": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "MD5_Update": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                }
+            }
+        },
+        "openssl/mdc2.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "MDC2": {
+                    "algorithm": "MDC2",
+                    "operation": "hash"
+                },
+                "MDC2_CTX": {
+                    "algorithm": "MDC2",
+                    "primitive": "hash"
+                },
+                "MDC2_Final": {
+                    "algorithm": "MDC2",
+                    "operation": "hash"
+                },
+                "MDC2_Init": {
+                    "algorithm": "MDC2",
+                    "operation": "hash"
+                },
+                "MDC2_Update": {
+                    "algorithm": "MDC2",
+                    "operation": "hash"
+                }
+            }
+        },
+        "openssl/modes.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "CCM128_CONTEXT": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm"
+                },
+                "CRYPTO_128_unwrap": {
+                    "primitive": "key-wrap",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "kw",
+                    "operation": "unwrap-key"
+                },
+                "CRYPTO_128_unwrap_pad": {
+                    "primitive": "key-wrap",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "kwp",
+                    "operation": "unwrap-key"
+                },
+                "CRYPTO_128_wrap": {
+                    "primitive": "key-wrap",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "kw",
+                    "operation": "wrap-key"
+                },
+                "CRYPTO_128_wrap_pad": {
+                    "primitive": "key-wrap",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "kwp",
+                    "operation": "wrap-key"
+                },
+                "CRYPTO_cbc128_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_cbc128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_ccm128_aad": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm"
+                },
+                "CRYPTO_ccm128_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_ccm128_decrypt_ccm64": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_ccm128_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_ccm128_encrypt_ccm64": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_ccm128_init": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "mode": "ccm"
+                },
+                "CRYPTO_ccm128_setiv": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm"
+                },
+                "CRYPTO_ccm128_tag": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ccm",
+                    "operation": "authenticate"
+                },
+                "CRYPTO_cfb128_1_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "CRYPTO_cfb128_8_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "CRYPTO_cfb128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "CRYPTO_ctr128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "mode": "ctr",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "CRYPTO_ctr128_encrypt_ctr32": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "mode": "ctr",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "CRYPTO_cts128_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_cts128_decrypt_block": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_cts128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_cts128_encrypt_block": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_gcm128_aad": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "CRYPTO_gcm128_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_gcm128_decrypt_ctr32": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_gcm128_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_gcm128_encrypt_ctr32": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_gcm128_finish": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "authenticate"
+                },
+                "CRYPTO_gcm128_init": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "mode": "gcm"
+                },
+                "CRYPTO_gcm128_new": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "mode": "gcm"
+                },
+                "CRYPTO_gcm128_release": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "CRYPTO_gcm128_setiv": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "CRYPTO_gcm128_tag": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "operation": "authenticate"
+                },
+                "CRYPTO_nistcts128_decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_nistcts128_decrypt_block": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_nistcts128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_nistcts128_encrypt_block": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "mode": "cbc-cts",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_ocb128_aad": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_cleanup": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_copy_ctx": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_decrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb",
+                    "operation": "decrypt"
+                },
+                "CRYPTO_ocb128_encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb",
+                    "operation": "encrypt"
+                },
+                "CRYPTO_ocb128_finish": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb",
+                    "operation": "authenticate"
+                },
+                "CRYPTO_ocb128_init": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_new": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_setiv": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb"
+                },
+                "CRYPTO_ocb128_tag": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb",
+                    "operation": "authenticate"
+                },
+                "CRYPTO_ofb128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "CRYPTO_xts128_encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "xts",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "GCM128_CONTEXT": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "OCB128_CONTEXT": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ocb"
+                },
+                "XTS128_CONTEXT": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "xts"
+                },
+                "block128_f": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "callback that encrypts or decrypts one 128-bit block"
+                },
+                "cbc128_f": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": "cbc",
+                    "note": "callback"
+                },
+                "ccm128_f": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": "ccm",
+                    "note": "callback"
+                },
+                "ctr128_f": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": "ctr",
+                    "note": "callback"
+                },
+                "ecb128_f": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": "ecb",
+                    "note": "callback"
+                },
+                "ocb128_f": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": "ocb",
+                    "note": "callback"
+                }
+            }
+        },
+        "openssl/rand.h": {
+            "version": "3.6.5",
+            "default": {
+                "primitive": "rng",
+                "algorithm": {
+                    "unknown": "set-elsewhere"
+                },
+                "operation": "configure",
+                "note": "seeds or configures the library's random generator"
+            },
+            "symbols": {
+                "RAND_OpenSSL": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "note": "returns the library's default RAND_METHOD"
+                },
                 "RAND_bytes": {
                     "primitive": "rng",
                     "algorithm": {
@@ -42,14 +3687,1138 @@
                     },
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
+                },
+                "RAND_bytes_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the DRBG is configurable"
+                },
+                "RAND_cleanup": {
+                    "note": "does nothing since OpenSSL 1.1.0"
+                },
+                "RAND_file_name": {
+                    "note": "returns the default seed file name"
+                },
+                "RAND_get0_primary": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RAND_get0_private": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RAND_get0_public": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RAND_get_rand_method": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "returns the RAND_METHOD in use"
+                },
+                "RAND_priv_bytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the DRBG is configurable"
+                },
+                "RAND_priv_bytes_ex": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the DRBG is configurable"
+                },
+                "RAND_pseudo_bytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "the DRBG is configurable"
+                },
+                "RAND_seed": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "seeds or configures the library's random generator; seeding, not the SEED cipher"
+                },
+                "RAND_set_DRBG_type": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "configure"
+                },
+                "RAND_set_seed_source_type": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "seeds or configures the library's random generator; seeding, not the SEED cipher"
+                },
+                "RAND_status": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RAND_write_file": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-random",
+                    "note": "writes random bytes to a seed file"
+                }
+            }
+        },
+        "openssl/rc2.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "RC2_INT": {
+                    "note": "integer type of the RC2 key schedule"
+                },
+                "RC2_KEY": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "note": "expanded key schedule"
+                },
+                "RC2_cbc_encrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "RC2_cfb64_encrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "RC2_decrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "RC2_ecb_encrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "RC2_encrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "RC2_ofb64_encrypt": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "RC2_set_key": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "note": "expands a key schedule; argument 4 limits the effective key bits"
+                }
+            }
+        },
+        "openssl/rc4.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "RC4": {
+                    "algorithm": "RC4",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "RC4_KEY": {
+                    "algorithm": "RC4",
+                    "primitive": "stream-cipher",
+                    "note": "key stream state"
+                },
+                "RC4_options": {
+                    "note": "returns a string describing how RC4 was compiled"
+                },
+                "RC4_set_key": {
+                    "algorithm": "RC4",
+                    "note": "sets up the key stream state"
+                }
+            }
+        },
+        "openssl/rc5.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "RC5_32_KEY": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "expanded key schedule; RC5-32 (32-bit words)"
+                },
+                "RC5_32_cbc_encrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "RC5-32 (32-bit words)"
+                },
+                "RC5_32_cfb64_encrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "note": "RC5-32 (32-bit words)"
+                },
+                "RC5_32_decrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "one block; RC5-32 (32-bit words)"
+                },
+                "RC5_32_ecb_encrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "note": "RC5-32 (32-bit words)"
+                },
+                "RC5_32_encrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "one block; RC5-32 (32-bit words)"
+                },
+                "RC5_32_ofb64_encrypt": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ],
+                    "note": "RC5-32 (32-bit words)"
+                },
+                "RC5_32_set_key": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "expands a key schedule; argument 4 sets the rounds; RC5-32 (32-bit words)"
+                }
+            }
+        },
+        "openssl/ripemd.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "RIPEMD160": {
+                    "algorithm": "RIPEMD-160",
+                    "operation": "hash"
+                },
+                "RIPEMD160_CTX": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "RIPEMD160_Final": {
+                    "algorithm": "RIPEMD-160",
+                    "operation": "hash"
+                },
+                "RIPEMD160_Init": {
+                    "algorithm": "RIPEMD-160",
+                    "operation": "hash"
+                },
+                "RIPEMD160_Transform": {
+                    "algorithm": "RIPEMD-160",
+                    "operation": "hash"
+                },
+                "RIPEMD160_Update": {
+                    "algorithm": "RIPEMD-160",
+                    "operation": "hash"
+                }
+            }
+        },
+        "openssl/rsa.h": {
+            "version": "3.6.5",
+            "default": {
+                "algorithm": "RSA",
+                "key_bits": {
+                    "unknown": "set-elsewhere"
+                }
+            },
+            "prefixes": {
+                "RSA_meth_": {
+                    "algorithm": "RSA",
+                    "note": "a custom RSA method table, for plugging in an implementation",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            },
+            "symbols": {
+                "EVP_PKEY_CTX_get0_rsa_oaep_label": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_rsa_mgf1_md": {
+                    "algorithm": "RSA",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_rsa_mgf1_md_name": {
+                    "algorithm": "RSA",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_rsa_oaep_md": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_rsa_oaep_md_name": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EVP_PKEY_CTX_get_rsa_padding": {
+                    "algorithm": "RSA",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_get_rsa_pss_saltlen": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "inspect"
+                },
+                "EVP_PKEY_CTX_set0_rsa_oaep_label": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set1_rsa_keygen_pubexp": {
+                    "algorithm": "RSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_rsa_keygen_bits": {
+                    "algorithm": "RSA",
+                    "operation": "configure",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_keygen_primes": {
+                    "algorithm": "RSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_rsa_keygen_pubexp": {
+                    "algorithm": "RSA",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_rsa_mgf1_md": {
+                    "algorithm": "RSA",
+                    "operation": "configure",
+                    "note": "argument 2 selects the MGF1 hash (OAEP or PSS)"
+                },
+                "EVP_PKEY_CTX_set_rsa_mgf1_md_name": {
+                    "algorithm": "RSA",
+                    "operation": "configure",
+                    "note": "argument 2 selects the MGF1 hash (OAEP or PSS)"
+                },
+                "EVP_PKEY_CTX_set_rsa_oaep_md": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_oaep_md_name": {
+                    "algorithm": "RSAES-OAEP",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_padding": {
+                    "algorithm": "RSA",
+                    "operation": "configure",
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_keygen_md": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_keygen_md_name": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    }
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure",
+                    "note": "argument 2 selects the MGF1 hash"
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md_name": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure",
+                    "note": "argument 2 selects the MGF1 hash"
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_keygen_saltlen": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure"
+                },
+                "EVP_PKEY_CTX_set_rsa_pss_saltlen": {
+                    "algorithm": "RSASSA-PSS",
+                    "operation": "configure"
+                },
+                "EVP_RSA_gen": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key"
+                },
+                "PKCS1_MGF1": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "note": "MGF1 mask generation (RFC 8017, B.2.1)"
+                },
+                "RSAPrivateKey_dup": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPrivateKey_it": {
+                    "note": "ASN.1 item table"
+                },
+                "RSAPublicKey_dup": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPublicKey_it": {
+                    "note": "ASN.1 item table"
+                },
+                "RSA_OAEP_PARAMS_free": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "OAEP parameters (hash, MGF and label)"
+                },
+                "RSA_OAEP_PARAMS_it": {
+                    "note": "ASN.1 item table"
+                },
+                "RSA_OAEP_PARAMS_new": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "OAEP parameters (hash, MGF and label)"
+                },
+                "RSA_PSS_PARAMS_dup": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PSS parameters (hash, MGF and salt length)"
+                },
+                "RSA_PSS_PARAMS_free": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PSS parameters (hash, MGF and salt length)"
+                },
+                "RSA_PSS_PARAMS_it": {
+                    "note": "ASN.1 item table"
+                },
+                "RSA_PSS_PARAMS_new": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PSS parameters (hash, MGF and salt length)"
+                },
+                "RSA_X931_derive_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "generate-key",
+                    "note": "derives an ANSI X9.31 key from given prime seeds"
+                },
+                "RSA_X931_generate_key_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "generate-key",
+                    "note": "ANSI X9.31 key generation"
+                },
+                "RSA_X931_hash_id": {
+                    "note": "maps a digest NID to its X9.31 hash identifier"
+                },
+                "RSA_bits": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RSA_check_key": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "RSA_check_key_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "RSA_generate_key": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key"
+                },
+                "RSA_generate_key_ex": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "generate-key"
+                },
+                "RSA_generate_multi_prime_key": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "generate-key"
+                },
+                "RSA_get0_pss_params": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the key's PSS restrictions",
+                    "operation": "inspect"
+                },
+                "RSA_get_app_data": {
+                    "note": "application data on an RSA key"
+                },
+                "RSA_get_ex_new_index": {
+                    "note": "allocates an application-data index"
+                },
+                "RSA_padding_add_PKCS1_OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-1",
+                    "note": "OAEP encoding with SHA-1"
+                },
+                "RSA_padding_add_PKCS1_OAEP_mgf1": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "note": "OAEP encoding"
+                },
+                "RSA_padding_add_PKCS1_PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "note": "PSS encoding"
+                },
+                "RSA_padding_add_PKCS1_PSS_mgf1": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "note": "PSS encoding"
+                },
+                "RSA_padding_add_PKCS1_type_1": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "note": "PKCS #1 v1.5 signature padding"
+                },
+                "RSA_padding_add_PKCS1_type_2": {
+                    "algorithm": "RSAES-PKCS1",
+                    "note": "PKCS #1 v1.5 encryption padding"
+                },
+                "RSA_padding_add_X931": {
+                    "algorithm": "RSA-X931",
+                    "note": "X9.31 signature padding"
+                },
+                "RSA_padding_add_none": {
+                    "algorithm": "RSA",
+                    "padding": "none",
+                    "note": "no padding (raw RSA)"
+                },
+                "RSA_padding_check_PKCS1_OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-1",
+                    "note": "OAEP decoding with SHA-1"
+                },
+                "RSA_padding_check_PKCS1_OAEP_mgf1": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 8
+                    },
+                    "note": "OAEP decoding"
+                },
+                "RSA_padding_check_PKCS1_type_1": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "note": "PKCS #1 v1.5 signature padding"
+                },
+                "RSA_padding_check_PKCS1_type_2": {
+                    "algorithm": "RSAES-PKCS1",
+                    "note": "PKCS #1 v1.5 encryption padding"
+                },
+                "RSA_padding_check_X931": {
+                    "algorithm": "RSA-X931",
+                    "note": "X9.31 signature padding"
+                },
+                "RSA_padding_check_none": {
+                    "algorithm": "RSA",
+                    "padding": "none",
+                    "note": "no padding (raw RSA)"
+                },
+                "RSA_pkey_ctx_ctrl": {
+                    "algorithm": "RSA",
+                    "operation": "configure"
+                },
+                "RSA_print": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RSA_print_fp": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RSA_private_decrypt": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "operation": "decrypt"
+                },
+                "RSA_private_encrypt": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "operation": "sign",
+                    "note": "raw RSA private-key operation, used for signatures"
+                },
+                "RSA_public_decrypt": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "operation": "verify",
+                    "note": "raw RSA public-key operation, used to recover signed data"
+                },
+                "RSA_public_encrypt": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "operation": "encrypt"
+                },
+                "RSA_security_bits": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RSA_set_app_data": {
+                    "note": "application data on an RSA key"
+                },
+                "RSA_setup_blinding": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "sets up blinding for private-key operations"
+                },
+                "RSA_sign": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "sign"
+                },
+                "RSA_sign_ASN1_OCTET_STRING": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "signs an OCTET STRING instead of a DigestInfo"
+                },
+                "RSA_size": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "RSA_verify": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "verify"
+                },
+                "RSA_verify_ASN1_OCTET_STRING": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "note": "verifies an OCTET STRING instead of a DigestInfo"
+                },
+                "RSA_verify_PKCS1_PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "RSA_verify_PKCS1_PSS_mgf1": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "d2i_RSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "material_format": "pkcs1",
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "d2i_RSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "material_format": "pkcs1",
+                    "operation": "parse",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "d2i_RSA_OAEP_PARAMS": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "OAEP parameters (hash, MGF and label)",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "d2i_RSA_PSS_PARAMS": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PSS parameters (hash, MGF and salt length)",
+                    "material_format": "der",
+                    "operation": "parse"
+                },
+                "i2d_RSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "material_format": "pkcs1",
+                    "operation": "serialize",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "i2d_RSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "material_format": "pkcs1",
+                    "operation": "serialize",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "i2d_RSA_OAEP_PARAMS": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "OAEP parameters (hash, MGF and label)",
+                    "material_format": "der",
+                    "operation": "serialize"
+                },
+                "i2d_RSA_PSS_PARAMS": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PSS parameters (hash, MGF and salt length)",
+                    "material_format": "der",
+                    "operation": "serialize"
+                }
+            }
+        },
+        "openssl/seed.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "SEED_KEY_SCHEDULE": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "note": "expanded key schedule"
+                },
+                "SEED_cbc_encrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    }
+                },
+                "SEED_cfb128_encrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    }
+                },
+                "SEED_decrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "operation": "decrypt",
+                    "note": "one block"
+                },
+                "SEED_ecb_encrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    }
+                },
+                "SEED_encrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "operation": "encrypt",
+                    "note": "one block"
+                },
+                "SEED_ofb128_encrypt": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                },
+                "SEED_set_key": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "note": "expands a key schedule"
                 }
             }
         },
         "openssl/sha.h": {
             "version": "3.6.5",
             "symbols": {
+                "SHA1": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "SHA1_Final": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "SHA1_Init": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "SHA1_Transform": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "SHA1_Update": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "SHA224": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "SHA224_Final": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "SHA224_Init": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "SHA224_Update": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
                 "SHA256": {
                     "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "SHA256_CTX": {
+                    "algorithm": [
+                        "SHA-224",
+                        "SHA-256"
+                    ],
+                    "primitive": "hash",
+                    "note": "the SHA-224 functions use it too"
+                },
+                "SHA256_Final": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "SHA256_Init": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "SHA256_Transform": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "SHA256_Update": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "SHA384": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "SHA384_Final": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "SHA384_Init": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "SHA384_Update": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "SHA512": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "SHA512_CTX": {
+                    "algorithm": [
+                        "SHA-384",
+                        "SHA-512"
+                    ],
+                    "primitive": "hash",
+                    "note": "the SHA-384 functions use it too"
+                },
+                "SHA512_Final": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "SHA512_Init": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "SHA512_Transform": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "SHA512_Update": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "SHA_CTX": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                }
+            }
+        },
+        "openssl/whrlpool.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "WHIRLPOOL": {
+                    "algorithm": "Whirlpool",
+                    "operation": "hash"
+                },
+                "WHIRLPOOL_BitUpdate": {
+                    "algorithm": "Whirlpool",
+                    "operation": "hash"
+                },
+                "WHIRLPOOL_CTX": {
+                    "algorithm": "Whirlpool",
+                    "primitive": "hash"
+                },
+                "WHIRLPOOL_Final": {
+                    "algorithm": "Whirlpool",
+                    "operation": "hash"
+                },
+                "WHIRLPOOL_Init": {
+                    "algorithm": "Whirlpool",
+                    "operation": "hash"
+                },
+                "WHIRLPOOL_Update": {
+                    "algorithm": "Whirlpool",
                     "operation": "hash"
                 }
             }

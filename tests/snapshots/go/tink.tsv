@@ -632,14 +632,14 @@ github.com/tink-crypto/tink-go/v2/jwt/jwthmac	HS512	HMAC-SHA-512				symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	IgnoredKID	library				symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	KIDStrategy	library				symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	KIDStrategy.String	library				symbol
-github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key	secret key (HMAC)			related_material=secret-key	symbol
-github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.Equal	secret key (HMAC)	compare		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key	secret key (HMAC)			hash=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.Equal	secret key (HMAC)	compare		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.IDRequirement	library				symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.KID	library				symbol
-github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.KeyBytes	secret key (HMAC)	inspect		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.KeyBytes	secret key (HMAC)	inspect		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Key.Parameters	HMAC	inspect		hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	KeyOpts	library				symbol
-github.com/tink-crypto/tink-go/v2/jwt/jwthmac	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	NewKey	secret key (HMAC)	parse		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	NewParameters	HMAC			hash=selected-by-argument:3	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Parameters	HMAC			hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/jwt/jwthmac	Parameters.Algorithm	HMAC	inspect		hash=set-elsewhere	symbol
@@ -912,13 +912,13 @@ github.com/tink-crypto/tink-go/v2/mac/aescmac	VariantTink	library				symbol
 github.com/tink-crypto/tink-go/v2/mac/aescmac	VariantUnknown	library				symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	HashType	library				symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	HashType.String	library				symbol
-github.com/tink-crypto/tink-go/v2/mac/hmac	Key	secret key (HMAC)			related_material=secret-key	symbol
-github.com/tink-crypto/tink-go/v2/mac/hmac	Key.Equal	secret key (HMAC)	compare		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	Key	secret key (HMAC)			hash=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	Key.Equal	secret key (HMAC)	compare		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	Key.IDRequirement	library				symbol
-github.com/tink-crypto/tink-go/v2/mac/hmac	Key.KeyBytes	secret key (HMAC)	inspect		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	Key.KeyBytes	secret key (HMAC)	inspect		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	Key.OutputPrefix	library				symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	Key.Parameters	HMAC	inspect		hash=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/mac/hmac	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	NewKey	secret key (HMAC)	parse		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	NewMAC	HMAC	authenticate		hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	NewParameters	HMAC			hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/mac/hmac	Parameters	HMAC			hash=set-elsewhere	symbol
@@ -1017,12 +1017,12 @@ github.com/tink-crypto/tink-go/v2/prf/hkdfprf	SHA512	SHA-512				symbol
 github.com/tink-crypto/tink-go/v2/prf/hkdfprf	UnknownHashType	library				symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	HashType	library				symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	HashType.String	library				symbol
-github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key	secret key (HMAC)			related_material=secret-key	symbol
-github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.Equal	secret key (HMAC)	compare		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key	secret key (HMAC)			hash=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.Equal	secret key (HMAC)	compare		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.IDRequirement	library				symbol
-github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.KeyBytes	secret key (HMAC)	inspect		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.KeyBytes	secret key (HMAC)	inspect		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	Key.Parameters	HMAC	inspect		hash=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/prf/hmacprf	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	NewKey	secret key (HMAC)	parse		hash=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	NewParameters	HMAC			hash=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	Parameters	HMAC			hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/prf/hmacprf	Parameters.Equal	library				symbol
@@ -1363,8 +1363,8 @@ github.com/tink-crypto/tink-go/v2/signature/slhdsa	PublicKey.KeyBytes	public key
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	PublicKey.OutputPrefix	library				symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	PublicKey.Parameters	SLH-DSA	inspect		hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	RegisterPrimitiveConstructors	library				prefix:Register
-github.com/tink-crypto/tink-go/v2/signature/slhdsa	SHA2	SLH-DSA-SHA-2			hash=SHA-2	symbol
-github.com/tink-crypto/tink-go/v2/signature/slhdsa	SHAKE	SLH-DSA				symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	SHA2	SHA-2				symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	SHAKE	SHAKE256				symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	SignatureType	library				symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	SmallSignature	SLH-DSA				symbol
 github.com/tink-crypto/tink-go/v2/signature/slhdsa	UnknownHashType	library				symbol

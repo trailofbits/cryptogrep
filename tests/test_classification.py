@@ -687,6 +687,20 @@ def test_check_version_without_known_versions(protocol: object) -> None:
     check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
 
 
+def test_check_key_material_may_name_its_hash() -> None:
+    # An HMAC key is used with a hash that its parameters choose.
+    key = {
+        "asset_type": "related-crypto-material",
+        "related_material": "secret-key",
+        "algorithm": "HMAC",
+        "hash": unknown("set-elsewhere"),
+    }
+    check_rules({"default": key}, DECLARED, default_registry(), "'f.json'", "m")
+    assert check({"default": {"asset_type": "utility", "hash": "SHA-256"}}) == (
+        "'f.json': modules.m.default: 'hash' needs asset_type 'algorithm'"
+    )
+
+
 @pytest.mark.parametrize(
     ("facts", "fact", "asset_type"),
     [

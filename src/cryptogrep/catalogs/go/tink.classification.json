@@ -3158,6 +3158,9 @@
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
                     "operation": "parse",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
                     "note": "builds a key object from its key material and parameters"
                 },
                 "Algorithm": {
@@ -3196,13 +3199,19 @@
                 "Key": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
-                    "algorithm": "HMAC"
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.Equal": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "compare"
+                    "operation": "compare",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.IDRequirement": {
                     "note": "the key's ID requirement"
@@ -3214,7 +3223,10 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.Parameters": {
                     "algorithm": "HMAC",
@@ -4886,6 +4898,9 @@
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
                     "operation": "parse",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewMAC": {
@@ -4904,13 +4919,19 @@
                 "Key": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
-                    "algorithm": "HMAC"
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.Equal": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "compare"
+                    "operation": "compare",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.IDRequirement": {
                     "note": "the key's ID requirement"
@@ -4919,7 +4940,10 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.OutputPrefix": {
                     "note": "the key's output prefix"
@@ -5402,6 +5426,9 @@
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
                     "operation": "parse",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
                     "note": "builds a key object from its key material and parameters"
                 },
                 "HashType": {
@@ -5413,13 +5440,19 @@
                 "Key": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
-                    "algorithm": "HMAC"
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.Equal": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "compare"
+                    "operation": "compare",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.IDRequirement": {
                     "note": "the key's ID requirement"
@@ -5428,7 +5461,10 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
                     "algorithm": "HMAC",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
                 },
                 "Key.Parameters": {
                     "algorithm": "HMAC",
@@ -7288,12 +7324,11 @@
                     "operation": "inspect"
                 },
                 "SHA2": {
-                    "algorithm": "SLH-DSA",
-                    "hash": "SHA-2",
+                    "algorithm": "SHA-2",
                     "note": "the SHA-2 instantiation"
                 },
                 "SHAKE": {
-                    "algorithm": "SLH-DSA",
+                    "algorithm": "SHAKE256",
                     "note": "the SHAKE instantiation"
                 },
                 "SignatureType": {

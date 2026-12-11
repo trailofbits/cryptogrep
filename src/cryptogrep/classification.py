@@ -374,6 +374,7 @@ FACT_ASSET_TYPES = {
     "algorithm": ("algorithm", "related-crypto-material", "certificate"),
     "key_bits": ("algorithm", "related-crypto-material"),
     "curve": ("algorithm", "related-crypto-material"),
+    "hash": ("algorithm", "related-crypto-material"),
     "group": ("algorithm", "related-crypto-material"),
     "material_format": ("related-crypto-material", "algorithm"),
     "protocol": ("protocol",),

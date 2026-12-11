@@ -98,7 +98,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "identifies a hash function; a conversion names one by its number"
+                    "note": "identifies a hash function; in a conversion, argument 1 names it by its number"
                 },
                 "Hash.Available": {
                     "primitive": "hash",

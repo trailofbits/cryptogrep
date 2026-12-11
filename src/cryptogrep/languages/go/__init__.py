@@ -4,10 +4,45 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import tree_sitter
+
 from ...catalog import Catalog
-from ...model import Definition, FileScan, Location, SourceFile, Symbol, UsageSite
+from ...model import (
+    Definition,
+    FileScan,
+    Location,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
 from ...plugin import LanguagePlugin
+from ...scopes import (
+    LocalFunction,
+    LocalType,
+    Module,
+    Scope,
+    Type,
+    Value,
+    find_member,
+)
 from ...treesitter import Captures, matches, node_text
+
+# Methods and fields are named `Type.Member`.
+SEPARATOR = "."
+
+# Nodes that open a new lexical scope.
+SCOPES = {
+    "block",
+    "if_statement",
+    "for_statement",
+    "expression_switch_statement",
+    "select_statement",
+    "expression_case",
+    "default_case",
+    "communication_case",
+}
+
+Results = tuple[Type | None, ...]
 
 
 def default_package_name(import_path: str) -> str:
@@ -32,32 +67,13 @@ def default_package_name(import_path: str) -> str:
 class Plugin(LanguagePlugin):
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         data, tree = self.parse(file.path)
-        captures = matches(self.query, tree.root_node)
-        packages, dot_imports = self._imports(data, captures)
-        sites: list[UsageSite] = []
-        for capture in captures:
-            if "use.name" not in capture:
-                continue
-            name = node_text(data, capture["use.name"][0])
-            if "use.receiver" in capture:
-                modules = packages.get(node_text(data, capture["use.receiver"][0]))
-            elif name[0].isupper():
-                # A dot import only brings exported (capitalised) names into
-                # scope.
-                modules = dot_imports
-            else:
-                continue
-            if not modules:
-                continue
-            use = capture["use"][0]
-            sites.append(
-                UsageSite(
-                    target=Symbol(name, frozenset(modules)),
-                    text=node_text(data, use),
-                    location=Location.from_node(file, data, use),
-                )
-            )
-        return FileScan(sites, {file.path: self.digest(data)})
+        packages, dot_imports = self._imports(data, matches(self.query, tree.root_node))
+        scope = Scope()
+        for name, paths in packages.items():
+            scope.bind(name, Module(frozenset(paths)))
+        walker = _Walker(file, data, catalog, frozenset(dot_imports))
+        walker.source_file(tree.root_node, scope)
+        return FileScan(walker.sites, {file.path: self.digest(data)})
 
     def definitions(self, path: Path, root: Path) -> list[Definition]:
         """
@@ -92,3 +108,458 @@ class Plugin(LanguagePlugin):
             elif alias != "_":
                 packages[alias].add(import_path)
         return packages, dot_imports
+
+
+def _field(node: tree_sitter.Node, name: str) -> tree_sitter.Node | None:
+    return node.child_by_field_name(name)
+
+
+def _fields(node: tree_sitter.Node, name: str) -> list[tree_sitter.Node]:
+    return node.children_by_field_name(name)
+
+
+def _unwrap_type(node: tree_sitter.Node) -> tree_sitter.Node:
+    """Strips pointers, parentheses and type arguments: `*T[K]` -> `T`."""
+    while True:
+        if node.type in ("pointer_type", "parenthesized_type"):
+            node = node.named_children[0]
+        elif node.type == "generic_type" and (inner := _field(node, "type")):
+            node = inner
+        else:
+            return node
+
+
+class _Walker:
+    """
+    Walks one file in source order, tracking the types of local names, and
+    records a usage site for each expression that names a catalog symbol:
+    functions, types, methods, fields, variables and constants, whether
+    called, read, written or set in a composite literal.
+    """
+
+    def __init__(
+        self,
+        file: SourceFile,
+        data: bytes,
+        catalog: Catalog,
+        dot_imports: frozenset[str],
+    ) -> None:
+        self.file = file
+        self.data = data
+        self.catalog = catalog
+        self.dot_imports = dot_imports
+        self.sites: list[UsageSite] = []
+
+    def text(self, node: tree_sitter.Node) -> str:
+        return node_text(self.data, node)
+
+    def source_file(self, root: tree_sitter.Node, scope: Scope) -> None:
+        # Package-level names are visible in the whole file, whatever their
+        # order: declare types, then functions, then evaluate variables, and
+        # only then walk function bodies.
+        declarations = root.named_children
+        for node in declarations:
+            if node.type == "type_declaration":
+                self.declare_types(node, scope)
+        for node in declarations:
+            if node.type in ("function_declaration", "method_declaration"):
+                self.declare_function(node, scope)
+        for node in declarations:
+            if node.type in ("var_declaration", "const_declaration"):
+                self.evaluate(node, scope)
+        for node in declarations:
+            if node.type in ("function_declaration", "method_declaration"):
+                self.function(node, scope)
+
+    def declare_types(self, node: tree_sitter.Node, scope: Scope) -> None:
+        specs = [
+            n for n in node.named_children if n.type in ("type_spec", "type_alias")
+        ]
+        # Bind every name first, so that fields can refer to later types.
+        for spec in specs:
+            name = _field(spec, "name")
+            body = _field(spec, "type")
+            if name is None or body is None:
+                continue
+            if body.type == "struct_type":
+                scope.bind(self.text(name), LocalType(self.text(name)))
+            elif isinstance(target := self.type_of(body, scope), Symbol):
+                scope.bind(self.text(name), target)
+        for spec in specs:
+            name = _field(spec, "name")
+            body = _field(spec, "type")
+            if name is None or body is None or body.type != "struct_type":
+                continue
+            local = scope.lookup(self.text(name))
+            assert isinstance(local, LocalType)
+            for declaration in body.named_children[0].named_children:
+                type_node = _field(declaration, "type")
+                if declaration.type != "field_declaration" or type_node is None:
+                    continue
+                field_type = self.type_of(type_node, scope)
+                names = _fields(declaration, "name")
+                if not names:
+                    # An embedded field, named after its type.
+                    if isinstance(field_type, Symbol):
+                        local.embedded.append(field_type)
+                    names = [_unwrap_type(type_node)]
+                    if names[0].type == "qualified_type" and (
+                        type_name := _field(names[0], "name")
+                    ):
+                        names = [type_name]
+                for field_name in names:
+                    local.fields[self.text(field_name)] = field_type
+
+    def declare_function(self, node: tree_sitter.Node, scope: Scope) -> None:
+        name = _field(node, "name")
+        if name is None:
+            return
+        function = LocalFunction(self.results(_field(node, "result"), scope))
+        if node.type == "function_declaration":
+            scope.bind(self.text(name), function)
+            return
+        receiver = _field(node, "receiver")
+        declarations = receiver.named_children if receiver else []
+        if declarations and (type_node := _field(declarations[0], "type")):
+            owner = self.type_of(type_node, scope)
+            if isinstance(owner, LocalType):
+                owner.methods[self.text(name)] = function
+
+    def results(self, node: tree_sitter.Node | None, scope: Scope) -> Results:
+        if node is None:
+            return ()
+        if node.type != "parameter_list":
+            return (self.type_of(node, scope),)
+        results: list[Type | None] = []
+        for declaration in node.named_children:
+            type_node = _field(declaration, "type")
+            result = self.type_of(type_node, scope) if type_node else None
+            results += [result] * max(1, len(_fields(declaration, "name")))
+        return tuple(results)
+
+    def function(self, node: tree_sitter.Node, scope: Scope) -> None:
+        inner = Scope(scope)
+        for parameters in ("receiver", "parameters"):
+            if parameter_list := _field(node, parameters):
+                self.parameters(parameter_list, inner)
+        if body := _field(node, "body"):
+            self.evaluate(body, inner)
+
+    def parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
+        for declaration in node.named_children:
+            type_node = _field(declaration, "type")
+            parameter_type = self.type_of(type_node, scope) if type_node else None
+            for name in _fields(declaration, "name"):
+                scope.bind(self.text(name), Value(parameter_type))
+
+    def type_of(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """The type that a type expression such as `*cipher.Block` denotes."""
+        node = _unwrap_type(node)
+        if node.type == "qualified_type":
+            package = _field(node, "package")
+            name = _field(node, "name")
+            binding = scope.lookup(self.text(package)) if package else None
+            if isinstance(binding, Module) and name is not None:
+                return Symbol(self.text(name), binding.paths)
+        elif node.type == "type_identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, (LocalType, Symbol)):
+                return binding
+            name = self.text(node)
+            if binding is None and self.dot_imports and name[0].isupper():
+                return Symbol(name, self.dot_imports)
+        return None
+
+    def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        """
+        Walks `node`, recording usage sites, and returns the types of its
+        values (several for a call with several results).
+        """
+        kind = node.type
+        if kind == "identifier":
+            binding = scope.lookup(self.text(node))
+            if binding is None:
+                # A dot-imported function or variable used as a value.
+                if symbol := self.dot_imported(node):
+                    self.record(symbol, node)
+                    return (self.catalog.field_type(symbol),)
+            return (binding.type,) if isinstance(binding, Value) else ()
+        if kind == "call_expression":
+            return self.call(node, scope)
+        if kind == "selector_expression":
+            return (self.selector(node, scope)[1],)
+        if kind in ("parenthesized_expression", "unary_expression"):
+            operand = _field(node, "operand") or node.named_children[0]
+            types = self.evaluate(operand, scope)
+            operator = node.children[0].type
+            return (
+                types if kind == "parenthesized_expression" or operator in "&*" else ()
+            )
+        if kind == "composite_literal":
+            return self.composite_literal(node, scope)
+        if kind == "type_assertion_expression":
+            for child in node.named_children:
+                self.evaluate(child, scope)
+            type_node = _field(node, "type")
+            return (self.type_of(type_node, scope),) if type_node else ()
+        if kind == "type_conversion_expression":
+            return self.generic_call(node, scope)
+        if kind == "short_var_declaration":
+            self.assign(_field(node, "left"), _field(node, "right"), None, scope)
+            return ()
+        if kind in ("var_declaration", "const_declaration"):
+            self.declarations(node, scope)
+            return ()
+        if kind == "range_clause":
+            if right := _field(node, "right"):
+                self.evaluate(right, scope)
+            # Element types are not tracked; binding the names still shadows.
+            self.assign(_field(node, "left"), None, None, scope)
+            return ()
+        if kind == "type_switch_statement":
+            self.type_switch(node, scope)
+            return ()
+        if kind == "func_literal":
+            inner = Scope(scope)
+            if parameters := _field(node, "parameters"):
+                self.parameters(parameters, inner)
+            if body := _field(node, "body"):
+                self.evaluate(body, inner)
+            return ()
+        if kind in SCOPES:
+            scope = Scope(scope)
+        for child in node.named_children:
+            self.evaluate(child, scope)
+        return ()
+
+    def declarations(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        `var` and `const` declarations. In a group, a constant without a type
+        or value repeats the previous type.
+        """
+        specs = node.named_children
+        if specs and specs[0].type in ("var_spec_list", "const_spec_list"):
+            specs = specs[0].named_children
+        previous: tree_sitter.Node | None = None
+        for spec in specs:
+            type_node = _field(spec, "type")
+            value = _field(spec, "value")
+            if node.type == "const_declaration" and type_node is None and value is None:
+                type_node = previous
+            previous = type_node
+            declared = self.type_of(type_node, scope) if type_node else None
+            names = [n for n in spec.named_children if n.type == "identifier"]
+            self.assign_names(names, value, declared, scope)
+
+    def assign(
+        self,
+        left: tree_sitter.Node | None,
+        right: tree_sitter.Node | None,
+        declared: Type | None,
+        scope: Scope,
+    ) -> None:
+        self.assign_names(left.named_children if left else [], right, declared, scope)
+
+    def assign_names(
+        self,
+        names: list[tree_sitter.Node],
+        right: tree_sitter.Node | None,
+        declared: Type | None,
+        scope: Scope,
+    ) -> None:
+        """Evaluates the values in `right`, then binds `names` to their types."""
+        values = right.named_children if right else []
+        if len(values) == 1 and len(names) > 1:
+            types = list(self.evaluate(values[0], scope))
+        else:
+            types = [next(iter(self.evaluate(value, scope)), None) for value in values]
+        for index, name in enumerate(names):
+            if name.type != "identifier" or self.text(name) == "_":
+                continue
+            value_type = declared or (types[index] if index < len(types) else None)
+            scope.bind(self.text(name), Value(value_type))
+
+    def type_switch(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """`switch v := x.(type)`: in a case with one type, `v` has that type."""
+        if value := _field(node, "value"):
+            self.evaluate(value, scope)
+        alias = _field(node, "alias")
+        names = alias.named_children if alias else []
+        for case in node.named_children:
+            if case.type not in ("type_case", "default_case"):
+                continue
+            inner = Scope(scope)
+            types = _fields(case, "type")
+            case_type = self.type_of(types[0], scope) if len(types) == 1 else None
+            for name in names:
+                inner.bind(self.text(name), Value(case_type))
+            for child in case.named_children:
+                if child not in types:
+                    self.evaluate(child, inner)
+
+    def call(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        function = _field(node, "function")
+        arguments = _field(node, "arguments")
+        callee = self.callee(function, scope) if function else None
+        if arguments:
+            self.evaluate(arguments, scope)
+        if isinstance(callee, LocalFunction):
+            return callee.returns
+        if isinstance(callee, Symbol):
+            if self.catalog.is_type(callee):
+                return (callee,)
+            return self.catalog.returns(callee)
+        return ()
+
+    def generic_call(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        """
+        Calls with explicit type arguments, e.g. `kdf.Derive[Key](x)`.
+        Without type information these parse as conversions to a generic type.
+        """
+        type_node = _field(node, "type")
+        callee = None
+        if type_node is not None and type_node.type == "generic_type":
+            callee = self.type_of(type_node, scope)
+        if isinstance(callee, Symbol) and type_node:
+            self.record(callee, type_node)
+        if operand := _field(node, "operand"):
+            self.evaluate(operand, scope)
+        if isinstance(callee, Symbol) and not self.catalog.is_type(callee):
+            return self.catalog.returns(callee)
+        return (callee,) if callee else ()
+
+    def callee(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> Symbol | LocalFunction | None:
+        """What a call's function expression refers to, if it is known."""
+        if node.type == "identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, (Symbol, LocalFunction)):
+                return binding
+            if binding is None and (symbol := self.dot_imported(node)):
+                self.record(symbol, node)
+                return symbol
+            return None
+        if node.type == "selector_expression":
+            return self.selector(node, scope)[0]
+        self.evaluate(node, scope)
+        return None
+
+    def selector(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> tuple[Symbol | LocalFunction | None, Type | None]:
+        """
+        For `x.name`, returns what `name` refers to (a catalog symbol or a
+        local method) and the type of its value, if known.
+        """
+        operand = _field(node, "operand")
+        field = _field(node, "field")
+        if operand is None or field is None:
+            return None, None
+        name = self.text(field)
+        if operand.type == "identifier":
+            binding = scope.lookup(self.text(operand))
+            if isinstance(binding, Module):
+                symbol = Symbol(name, binding.paths)
+                self.record(symbol, node)
+                return symbol, self.catalog.field_type(symbol)
+        owner = next(iter(self.evaluate(operand, scope)), None)
+        return self.member(owner, name, node)
+
+    def member(
+        self, owner: Type | None, name: str, node: tree_sitter.Node
+    ) -> tuple[Symbol | LocalFunction | None, Type | None]:
+        """
+        The member `name` of a value of type `owner`, and its type. Records a
+        site at `node` if a catalog lists the member.
+        """
+        if isinstance(owner, LocalType):
+            if name in owner.methods:
+                return owner.methods[name], None
+            if name in owner.fields:
+                return None, owner.fields[name]
+            members = [
+                member
+                for embedded in owner.embedded
+                if (member := find_member(self.catalog, embedded, name, SEPARATOR))
+            ]
+            found = members[0] if members else None
+        elif isinstance(owner, Symbol):
+            found = find_member(self.catalog, owner, name, SEPARATOR)
+        else:
+            found = None
+        if found is None:
+            return None, None
+        if self.catalog.declares(found):
+            self.record(found, node)
+        return found, self.catalog.field_type(found)
+
+    def composite_literal(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        """`T{...}` and `&T{...}`: records the keyed fields of `T` it sets."""
+        type_node = _field(node, "type")
+        literal_type = self.type_of(type_node, scope) if type_node else None
+        element = self.element_type(type_node, scope) if type_node else None
+        if body := _field(node, "body"):
+            self.literal_value(body, literal_type, element, scope)
+        return (literal_type,)
+
+    def element_type(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """The element type of a slice, array or map type, e.g. `[]tls.Certificate`."""
+        if node.type in ("slice_type", "array_type", "implicit_length_array_type"):
+            element = _field(node, "element")
+        elif node.type == "map_type":
+            element = _field(node, "value")
+        else:
+            return None
+        return self.type_of(element, scope) if element else None
+
+    def literal_value(
+        self,
+        node: tree_sitter.Node,
+        owner: Type | None,
+        element: Type | None,
+        scope: Scope,
+    ) -> None:
+        """
+        The body of a composite literal of type `owner`. Keys of a struct
+        literal are its fields; elements whose type is elided (`{...}` in a
+        slice literal) have type `element`.
+        """
+        for child in node.named_children:
+            value: tree_sitter.Node | None = child
+            value_type = element
+            if child.type == "keyed_element":
+                key = _field(child, "key")
+                value = _field(child, "value")
+                name = key.named_children[0] if key and key.named_children else None
+                if element is None and name is not None and name.type == "identifier":
+                    value_type = self.member(owner, self.text(name), name)[1]
+                elif key is not None and not (name and name.type == "identifier"):
+                    # A bare identifier is a field name, not a value.
+                    self.evaluate(key, scope)
+            if value is None:
+                continue
+            inner = value.named_children[0] if value.named_children else None
+            if inner is not None and inner.type == "literal_value":
+                self.literal_value(inner, value_type, None, scope)
+            else:
+                self.evaluate(value, scope)
+
+    def dot_imported(self, node: tree_sitter.Node) -> Symbol | None:
+        """
+        The symbol an unbound identifier names through dot imports, which
+        only bring exported (capitalised) names into scope.
+        """
+        name = self.text(node)
+        if self.dot_imports and name[0].isupper():
+            return Symbol(name, self.dot_imports)
+        return None
+
+    def record(self, symbol: Symbol, node: tree_sitter.Node) -> None:
+        self.sites.append(
+            UsageSite(
+                target=symbol,
+                text=self.text(node),
+                location=Location.from_node(self.file, self.data, node),
+            )
+        )

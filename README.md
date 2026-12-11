@@ -61,6 +61,9 @@ restrict languages. Run any command with `--help` for all options.
   uses whose operation is not known come last, under `unknown`. A use with
   several possible operations is listed under each, and uses without an
   operation are left out.
+- `cryptogrep report policy --policy PATH` lists the findings that violate
+  each rule of a policy, and those the policy cannot decide (see
+  [Policies](#policies)).
 - `cryptogrep scan` prints all findings as JSON for further processing (see
   [JSON output](#json-output)).
 
@@ -99,6 +102,127 @@ Symlinked directories are not followed. If a file or directory cannot be
 read, cryptogrep logs a warning, scans everything else, and exits with
 status 1.
 
+### Policies
+
+A policy is a JSON file of rules that flag findings, such as uses of
+algorithms or key sizes your organisation no longer allows. Check findings
+against one or more policies with `--policy PATH` (repeatable), which every
+scanning command takes. The `policies/` directory of this repository has
+three:
+
+- `policies/legacy.json` (`legacy`): what NIST SP 800-131A Rev. 2 and FIPS
+  186-5 disallow or keep only for legacy use (less than 112 bits of security,
+  Triple DES, SKIPJACK, DSA, SHA-1 signatures, RSA with PKCS #1 v1.5
+  encryption), broken algorithms NIST never approved (MD2, MD4, MD5, DES,
+  RC2, RC4, A5/1, A5/2, CMEA), 64-bit block ciphers (Sweet32), and TLS 1.1 and
+  earlier.
+- `policies/ecc-128.json` (`ecc-128`): elliptic-curve and pairing-based
+  cryptography with at most 128 bits of security (NIST SP 800-186, SP 800-57).
+- `policies/quantum-vulnerable.json` (`quantum-vulnerable`): public-key
+  algorithms that are not post-quantum (NIST IR 8547).
+
+```
+cryptogrep report libraries --policy policies/legacy.json src/
+cryptogrep scan --policy policies/quantum-vulnerable.json --fail-on violations src/
+```
+
+A policy has a `name`, which labels it in reports and JSON (two policies on
+one command line cannot share it), a `description`, an optional `source`,
+and a list of `rules`. Each rule has an `id`, a `message`, an optional
+`source`, and `when`, an object of conditions that must all hold:
+
+```json
+{
+    "name": "cnsa-like",
+    "description": "Shaped like CNSA 2.0",
+    "rules": [
+        {
+            "id": "QUANTUM-VULNERABLE",
+            "message": "Use ML-KEM-1024 or ML-DSA-87.",
+            "when": {"quantum_safe": false}
+        },
+        {
+            "id": "RSA-3072",
+            "message": "RSA keys must be at least 3072 bits.",
+            "flag_unknown": true,
+            "when": {"basis": "integer-factorization", "key_bits": {"lt": 3072}}
+        },
+        {
+            "id": "AES-256",
+            "message": "Use AES-256.",
+            "when": {
+                "basis": "symmetric",
+                "primitive": "block-cipher",
+                "security_bits": {"lt": 256}
+            }
+        },
+        {
+            "id": "SHA-384",
+            "message": "Use SHA-384 or SHA-512.",
+            "when": {"algorithm": ["SHA-1", "SHA-224", "SHA-256"]}
+        }
+    ]
+}
+```
+
+Conditions name facts of a finding:
+
+- Text facts: `asset_type`, `primitive`, `algorithm`, `family`,
+  `operation`, `mode`, `padding`, `curve`, `group`, `hash`, `basis`,
+  `protocol`, `version`, `related_material`, `material_format`, `library`,
+  `module` and `symbol`. A condition is a value, a list of values (any of
+  them), or `{"not": value or list}`. Values are the registry's IDs and the
+  vocabulary's names, which are checked when the policy is loaded: `family`
+  takes family IDs (`SHA-2`, not `SHA-256`), and `curve` takes curve IDs, not
+  aliases (`Curve25519`, not `X25519`).
+- Number facts: `key_bits` and `security_bits`. A condition is a number, a
+  list of numbers, or an object of `lt`, `le`, `gt`, `ge` and `not`, all of
+  which must hold.
+- `quantum_safe`: `true` or `false`.
+- `any`: a list of two or more condition objects, at least one of which must
+  hold.
+
+The facts are the finding's classification (as `scan` prints it), its
+library, module and symbol, and the facts cryptogrep derives through its
+algorithm registry: `family`, `basis`, `security_bits` and `quantum_safe`.
+Parameters an algorithm fixes count as facts: X25519 has curve
+`Curve25519`, and `RSAES-PKCS1` has padding `pkcs1v15`. Keys and other
+related material that name their algorithm count as uses of it, so a key
+parsed with `x509.ParsePKCS1PrivateKey` is an RSA use; on a classical curve
+or group they are not quantum-safe.
+
+Facts may be unknown, so a condition is true, false or unknown:
+
+| The fact is | `"family": "3DES"`, `"security_bits": {"lt": 112}` | `{"not": …}`, or only `not` for a number |
+|---|---|---|
+| a value | whether it matches | whether it does not match |
+| one of several values (`ECDSA or RSA`) | true if all match, false if none does, else unknown | the same for "does not match" |
+| unknown | unknown | unknown |
+| absent (does not apply) | false | true |
+
+A rule holds if all its conditions are true, does not hold if one is
+false, and is unknown otherwise; `any` is true if one branch is true. A
+finding *violates* a policy if one of its rules holds; otherwise the
+policy's status is *unknown* if a rule is unknown, and *ok* if not. An
+unclassified finding is unknown under every rule. Set `"flag_unknown":
+true` on a policy, or on a rule (where it overrides the policy's), to flag
+findings that are unknown under it like violations.
+
+Reports highlight flagged findings in red with 💥: the rows of `report
+libraries`, the titles of `report hotspots`, and the titles and rows of
+`report algorithm` and `report operation`. `report policy` shows one table
+per violated rule, titled by the policy and rule with the rule's message
+underneath, and one table per policy of the findings it cannot decide, with
+the facts it could not decide (`security_bits: runtime-value`). `scan` adds
+each finding's results to the JSON (see [JSON output](#json-output)).
+
+- `--only violations` or `--only unknown` (repeatable) keeps only the
+  findings with that status under some policy.
+- `--fail-on violations` or `--fail-on unknown` (repeatable) makes
+  cryptogrep exit with status 3 when some finding has that status, counting
+  every finding of the scan, also those `--only` leaves out. It prints how
+  many, after the summary of unreadable paths. Status 3 wins over status 1.
+
 ### JSON output
 
 `cryptogrep scan` prints a list of findings, indented with four spaces:
@@ -136,6 +260,32 @@ not apply are left out. A fact that applies but is not known is
 chosen by an argument is reported as `not-captured-yet`, with the argument's
 position. `classification` is `{}` for a call that is not a cryptographic
 asset, and left out for an unclassified one.
+
+With `--policy`, each finding also has `policies`, one result per policy in
+the order given:
+
+```json
+"policies": [
+    {
+        "policy": "legacy",
+        "status": "unknown",
+        "rules": [
+            {
+                "id": "LOW-STRENGTH",
+                "unknown": {"security_bits": {"unknown": "not-captured-yet", "argument": 1}}
+            }
+        ]
+    },
+    {"policy": "quantum-vulnerable", "status": "ok"}
+]
+```
+
+`status` is `violation`, `unknown` or `ok`. A violation lists the rules
+that hold, with their messages; an unknown status lists the undecided rules
+with the facts they could not decide, where a fact with several possible
+values is the list of the values (`"basis": ["elliptic-curve",
+"integer-factorization"]`) and an unclassified finding's facts are
+`{"unknown": "unclassified"}`; `ok` lists no rules.
 
 ### Remote repositories
 

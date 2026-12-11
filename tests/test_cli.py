@@ -1228,3 +1228,47 @@ def test_reports_take_the_policy_options(command: list[str]) -> None:
     )
     assert result.exit_code == 3
     assert result.stderr.endswith("1 finding violates policies\n")
+
+
+def test_report_libraries_with_legacy_flags_only_md5() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "libraries", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+        color=True,
+    )
+    assert result.exit_code == 0, result.output
+    flagged = [line for line in result.stdout.splitlines() if "💥" in line]
+    assert len(flagged) == 1
+    assert flagged[0].startswith("| \x1b[31mMD5 ")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+)
+def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
+    def report(*options: str) -> str:
+        result = CliRunner().invoke(
+            main,
+            ["report", *command, "--no-cache", *options, str(FIXTURES)],
+            color=True,
+        )
+        assert result.exit_code == 0, result.output
+        return result.stdout
+
+    plain = report()
+    assert "💥" not in plain
+    assert report("--policy", str(POLICIES / "ecc-128.json")) == plain
+    assert report("--policy", str(LEGACY)) != plain
+
+
+def test_report_operation_with_legacy_flags_the_md5_row() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "operation", "--no-cache", "--policy", str(LEGACY), str(FIXTURES)],
+        color=True,
+    )
+    assert "\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n" in result.stdout
+    flagged = [line for line in result.stdout.splitlines() if line.endswith("💥")]
+    assert len(flagged) == 2  # the title and the MD5 row
+    assert "MD5" in flagged[1]

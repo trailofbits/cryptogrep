@@ -232,3 +232,50 @@ def test_operation_and_algorithm_reports_share_column_widths() -> None:
     operation = click.unstyle(operation_report(findings)).split("\n")
     algorithm = click.unstyle(algorithm_report(findings)).split("\n")
     assert len(operation[2]) == len(algorithm[2]) == 69
+
+
+def test_algorithm_report_marks_flagged_rows() -> None:
+    findings = [finding("a.go", 3, MD5), finding("a.go", 4, MD5, library="other")]
+    report = algorithm_report(findings, flagged=lambda f: f.library == "other")
+    assert report == (
+        "\x1b[31m\n  MD5\x1b[0m (Matches by location) 💥\n"
+        "+-------------------------------------------------------+\n"
+        "| \x1b[33mLocation                 \x1b[0m | \x1b[33mOperation      \x1b[0m"
+        " | \x1b[33m   Bits\x1b[0m |\n"
+        "+-------------------------------------------------------+\n"
+        "| a.go#L3-L3                | hash            |         |\n"
+        "| \x1b[31ma.go#L4-L4               \x1b[0m | \x1b[31mhash           \x1b[0m"
+        " | \x1b[31m       \x1b[0m | 💥\n"
+        "+-------------------------------------------------------+"
+    )
+
+
+def test_operation_report_marks_flagged_rows() -> None:
+    findings = [finding("a.go", 3, MD5), finding("a.go", 4, MD5, library="other")]
+    report = operation_report(findings, flagged=lambda f: f.library == "other")
+    assert report == (
+        "\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n"
+        "+-------------------------------------------------------+\n"
+        "| \x1b[33mLocation                 \x1b[0m | \x1b[33mAlgorithm      \x1b[0m"
+        " | \x1b[33m   Bits\x1b[0m |\n"
+        "+-------------------------------------------------------+\n"
+        "| a.go#L3-L3                | MD5             |         |\n"
+        "| \x1b[31ma.go#L4-L4               \x1b[0m | \x1b[31mMD5            \x1b[0m"
+        " | \x1b[31m       \x1b[0m | 💥\n"
+        "+-------------------------------------------------------+"
+    )
+
+
+def test_operation_report_flags_a_finding_in_each_of_its_operations() -> None:
+    both = {"algorithm": "ECDSA", "operation": ["sign", "verify"]}
+    report = operation_report([finding("a.go", 1, both)], flagged=lambda f: True)
+    assert "\x1b[31m\n  sign\x1b[0m (Matches by location) 💥\n" in report
+    assert "\x1b[31m\n  verify\x1b[0m (Matches by location) 💥\n" in report
+    assert report.count("| 💥\n") == 2
+
+
+def test_libraries_row_flagged_when_any_finding_is() -> None:
+    findings = [finding("a.go", 3, MD5), finding("b.go", 4, MD5)]
+    report = libraries_report(findings, lambda f: f.location.start_line == 4)
+    assert report.count("💥") == 1
+    assert "| \x1b[31m    2\x1b[0m | 💥\n" in report

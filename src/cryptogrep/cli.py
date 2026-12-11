@@ -453,7 +453,7 @@ def libraries(options: ScanOptions) -> None:
     directories or remote Git repositories, default '.').
     """
     run = options.run()
-    click.echo(reports.libraries_report(run.findings))
+    click.echo(reports.libraries_report(run.findings, run.flagged))
     run.exit()
 
 
@@ -465,7 +465,7 @@ def hotspots(options: ScanOptions) -> None:
     directories or remote Git repositories, default '.').
     """
     run = options.run()
-    click.echo(reports.hotspots_report(run.findings))
+    click.echo(reports.hotspots_report(run.findings, run.flagged))
     run.exit()
 
 
@@ -484,7 +484,7 @@ def algorithm(options: ScanOptions, algorithm: str) -> None:
     directories or remote Git repositories, default '.').
     """
     run = options.run()
-    click.echo(reports.algorithm_report(run.findings, algorithm))
+    click.echo(reports.algorithm_report(run.findings, algorithm, run.flagged))
     run.exit()
 
 
@@ -503,7 +503,7 @@ def operation(options: ScanOptions, operation: str) -> None:
     directories or remote Git repositories, default '.').
     """
     run = options.run()
-    click.echo(reports.operation_report(run.findings, operation))
+    click.echo(reports.operation_report(run.findings, operation, run.flagged))
     run.exit()
 
 

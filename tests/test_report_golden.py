@@ -20,10 +20,12 @@ each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
 5. The location column of the algorithm report: 0.2 showed
    `path:line:column`, cryptogrep shows `path#L12-L14`.
 6. Nothing is highlighted: 0.2's reporters get a deny list that matches
-   nothing, since policies decide what is flagged.
+   nothing, since policies decide what is flagged. With flagged findings,
+   0.2's reporters get a deny list matching exactly their rows or titles.
 """
 
 import importlib
+import re
 import subprocess
 import sys
 from collections.abc import Callable, Iterator, Mapping, Sequence
@@ -282,3 +284,39 @@ def test_synthetic_findings_cover_the_columns() -> None:
     assert max(len(c.algorithm) for c in cells) > 30
     assert max(len(c.operation) for c in cells) > 15
     assert max(len(c.bits) for c in cells) > 7
+
+
+def row(finding: Finding) -> str:
+    columns = finding.columns
+    return "\t".join((columns.algorithm, columns.operation, columns.bits))
+
+
+FLAGGED_REPORTS: dict[
+    str, tuple[Report, Callable[..., str], Callable[[Finding], str]]
+] = {
+    "libraries": (
+        lambda module, evd: module.LibraryReporter(deny_list=DENY_LIST).get_report(evd),
+        libraries_report,
+        row,
+    ),
+    "hotspots": (
+        lambda module, evd: module.HotspotReporter(deny_list=DENY_LIST).get_report(evd),
+        hotspots_report,
+        lambda finding: finding.columns.algorithm,
+    ),
+}
+FLAGGED = {"SHA-1\thash\t", "DES\tencrypt\t56", "SHA-1", "DES", "MD5\thash\t", "MD5"}
+DENY_LIST = [f"^{re.escape(s)}$" for s in FLAGGED]
+
+
+@pytest.mark.parametrize("name", FLAGGED_REPORTS)
+@pytest.mark.parametrize("findings", [fixture_findings, synthetic_findings])
+def test_flagged_reports_render_as_in_0_2(
+    reporter: ModuleType, name: str, findings: Callable[[], list[Finding]]
+) -> None:
+    old, new, key = FLAGGED_REPORTS[name]
+    selected = findings()
+    evd = evidence(selected, all_columns=name == "libraries")
+    report = new(selected, lambda finding: key(finding) in FLAGGED)
+    assert "💥" in report
+    assert report == old(reporter, evd)

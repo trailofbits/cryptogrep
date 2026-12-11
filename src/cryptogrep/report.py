@@ -16,7 +16,7 @@ from .model import Finding
 
 HOTSPOT_LIMIT = 10
 
-# Whether a finding is highlighted. Nothing is, until policies decide it.
+# Whether a finding is highlighted: policies flag it. Nothing is by default.
 Flagged = Callable[[Finding], bool]
 K = TypeVar("K", bound=Hashable)
 

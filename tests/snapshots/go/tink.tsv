@@ -3,8 +3,8 @@ github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	ClientOption	library
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	EncryptionContextName	library				default
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	EncryptionContextName.String	library				default
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	KMSAPI	library				default
-github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	KMSAPI.Decrypt	library				default
-github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	KMSAPI.Encrypt	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	KMSAPI.Decrypt	aead	decrypt		primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	KMSAPI.Encrypt	aead	encrypt		primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	LegacyAdditionalData	library				default
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewAEADWithContext	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewClient	library				default
@@ -16,19 +16,19 @@ github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	WithEncryptionContex
 github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	WithKMS	library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client	library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.Close	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.GetAEAD	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.GetAEAD	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.Supported	library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	DefaultOptions	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMAC	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMACWithContext	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMAC	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMACWithContext	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.Sign	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.SignWithContext	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCVerifier	library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCVerifier.Verify	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC	mac			primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMAC	mac	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMACWithContext	mac	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMAC	mac	verify		primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMACWithContext	mac	verify		primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner	signature			primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.Sign	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.SignWithContext	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCVerifier	signature			primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCVerifier.Verify	signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GetAEADWithContext	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClient	library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClientWithOptions	library				default
@@ -258,7 +258,7 @@ github.com/tink-crypto/tink-go/v2/core/registry	ClearKMSClients	library				defau
 github.com/tink-crypto/tink-go/v2/core/registry	GetKMSClient	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	GetKeyManager	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	KMSClient	library				default
-github.com/tink-crypto/tink-go/v2/core/registry	KMSClient.GetAEAD	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	KMSClient.GetAEAD	aead			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	KMSClient.Supported	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	KeyManager	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	KeyManager.DoesSupport	library				default

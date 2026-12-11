@@ -8,6 +8,20 @@
                 "note": "KMS client or client option; it holds no keys of its own and only calls the KMS"
             },
             "symbols": {
+                "KMSAPI.Decrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt"
+                },
+                "KMSAPI.Encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt"
+                },
                 "NewAEADWithContext": {
                     "primitive": "aead",
                     "algorithm": {
@@ -23,6 +37,83 @@
                 "note": "KMS client or client option; it holds no keys of its own and only calls the KMS"
             },
             "symbols": {
+                "Client.GetAEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote AEAD: the KMS key decides the algorithm"
+                },
+                "GRPCMAC": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote MAC: the Cloud KMS key decides the algorithm"
+                },
+                "GRPCMAC.ComputeMAC": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "GRPCMAC.ComputeMACWithContext": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "GRPCMAC.VerifyMAC": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "GRPCMAC.VerifyMACWithContext": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "GRPCSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote signer: the Cloud KMS key decides the algorithm"
+                },
+                "GRPCSigner.Sign": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "GRPCSigner.SignWithContext": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "GRPCVerifier": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "local verifier for a Cloud KMS public key, which decides the algorithm"
+                },
+                "GRPCVerifier.Verify": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
                 "GetAEADWithContext": {
                     "primitive": "aead",
                     "algorithm": {
@@ -1124,6 +1215,13 @@
                 "note": "registry of key managers and KMS clients"
             },
             "symbols": {
+                "KMSClient.GetAEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote AEAD: the KMS key decides the algorithm"
+                },
                 "NewKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",

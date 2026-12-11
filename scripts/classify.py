@@ -267,6 +267,38 @@ def lint_prefixes(library: Library) -> list[tuple[str, str]]:
     ]
 
 
+def lint_constructors(library: Library) -> list[tuple[str, str, str, str]]:
+    """
+    Types and their members that the module default covers with `{}` while
+    a function returning the type has an exact, non-empty classification,
+    as (module, symbol, function, type): a remote KMS signer's `Sign` is a
+    signature like its constructor, not a library call.
+    """
+    constructors: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for module in sorted(library.types):
+        for function, results in sorted(
+            library.types[module].get("returns", {}).items()
+        ):
+            if library.rule_of(module, function) != ("symbol", function) or not any(
+                c.asset_type for c in library.resolve(module, function)
+            ):
+                continue
+            for result in results:
+                if result is not None and result["module"] == module:
+                    constructors[(module, result["name"])].append(function)
+    hits = []
+    for module, symbol in library.symbols_sorted():
+        owner = symbol.split(".", 1)[0]
+        functions = constructors.get((module, owner))
+        if (
+            functions
+            and library.rule_of(module, symbol) == ("default", "")
+            and not any(c.asset_type for c in library.resolve(module, symbol))
+        ):
+            hits.append((module, symbol, functions[0], owner))
+    return hits
+
+
 def contradictions(library: Library) -> list[tuple[str, str, str]]:
     """
     Rules whose facts contradict each other, as (module, rule, problem): an
@@ -382,6 +414,11 @@ def check(library: Library, acceptance: Path) -> int:
             f"lint: {module}.{prefix}: prefix covers members of '{prefix}' and "
             f"other symbols; use '{prefix}.' for its members"
             for module, prefix in lint_prefixes(library)
+        ]
+        problems += [
+            f"lint: {module}.{symbol}: default covers it, but {function}, which "
+            f"returns '{owner}', is classified"
+            for module, symbol, function, owner in lint_constructors(library)
         ]
         problems += [f"lint: {m} {r}: {p}" for m, r, p in contradictions(library)]
         problems += [f"unclassified: {m}.{s}" for m, s in unclassified(library)]

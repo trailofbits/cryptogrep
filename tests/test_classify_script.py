@@ -408,3 +408,57 @@ def test_snapshot_and_review_list_each_of_several_classifications(
     assert "| symbol `NewDES` | SHA-1 |" in review
     check = run("check", "go", "x", "--catalogs", catalogs)
     assert check.stdout == "unclassified: x/hash.SHA256Sum\n"
+
+
+def test_check_flags_members_left_to_the_default_of_a_classified_constructor(
+    tmp_path: Path,
+) -> None:
+    signer = {"module": "k", "name": "Signer"}
+    symbols = {
+        "library": "k",
+        "version": 3,
+        "modules": {
+            "k": {
+                "version": "1.0",
+                "symbols": [
+                    "Client",
+                    "Client.Close",
+                    "NewClient",
+                    "NewSigner",
+                    "Signer",
+                    "Signer.Close",
+                    "Signer.Sign",
+                ],
+                "types": {"Client": [], "Signer": []},
+                "returns": {
+                    "NewClient": [{"module": "k", "name": "Client"}],
+                    "NewSigner": [signer, None],
+                },
+            }
+        },
+    }
+    remote = {"primitive": "signature", "algorithm": {"unknown": "set-elsewhere"}}
+    classification = {
+        "library": "k",
+        "version": 3,
+        "modules": {
+            "k": {
+                "version": "1.0",
+                "default": {},
+                "symbols": {
+                    "NewSigner": {**remote, "operation": "sign"},
+                    "Signer.Sign": {**remote, "operation": "sign"},
+                    "Signer.Close": {},
+                },
+            }
+        },
+    }
+    directory = tmp_path / "catalogs" / "go"
+    directory.mkdir(parents=True)
+    (directory / "k.json").write_text(json.dumps(symbols))
+    (directory / "k.classification.json").write_text(json.dumps(classification))
+    result = run("check", "go", "k", "--catalogs", tmp_path / "catalogs")
+    assert result.stdout == (
+        "lint: k.Signer: default covers it, but NewSigner, which returns "
+        "'Signer', is classified\n"
+    )

@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -66,31 +67,83 @@ def test_build_cpp_catalog(tmp_path: Path) -> None:
 
 
 def git(directory: Path, *arguments: str) -> str:
+    # Isolated from the developer's config and signing, and from any GIT_*
+    # variables inherited from an outer process, so the test always commits
+    # to `directory` regardless of the machine or environment it runs on.
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    environment["GIT_CONFIG_GLOBAL"] = "/dev/null"
+    environment["GIT_CONFIG_NOSYSTEM"] = "1"
     return subprocess.run(
         ["git", "-C", str(directory), *arguments],
         check=True,
         capture_output=True,
         text=True,
+        env=environment,
     ).stdout.strip()
+
+
+def commit(directory: Path) -> str:
+    git(
+        directory,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@t",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "x",
+    )
+    return git(directory, "rev-parse", "HEAD")
 
 
 def test_build_records_the_commit_of_the_library_checkout(tmp_path: Path) -> None:
     write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(void);\n")
     git(tmp_path, "init", "-q")
     git(tmp_path, "add", ".")
-    git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")
-    commit = git(tmp_path, "rev-parse", "HEAD")
+    sha = commit(tmp_path)
     for root in (tmp_path, tmp_path / "include", tmp_path / "include/lib/hash.h"):
         result = build_catalog(load_plugin("cpp"), root, "lib", "1.0")
         [entry] = json.loads(result.catalog)["modules"].values()
-        assert entry == {"version": "1.0", "commit": commit, "symbols": ["lib_sha256"]}
+        assert entry == {"version": "1.0", "commit": sha, "symbols": ["lib_sha256"]}
 
 
 def test_build_records_no_commit_outside_a_git_repository(tmp_path: Path) -> None:
     write(tmp_path / "hash.h", "int lib_sha256(void);\n")
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
+    assert "commit" not in json.loads(result.catalog)["modules"]["hash.h"]
+
+
+def test_build_records_no_commit_in_a_repository_without_commits(
+    tmp_path: Path,
+) -> None:
+    write(tmp_path / "hash.h", "int lib_sha256(void);\n")
     git(tmp_path, "init", "-q")  # a repository without commits has no HEAD
     result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
     assert "commit" not in json.loads(result.catalog)["modules"]["hash.h"]
+
+
+def test_build_ignores_a_git_dir_naming_another_repository(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    other = tmp_path / "other"
+    write(other / "x.txt", "x")
+    git(other, "init", "-q")
+    git(other, "add", ".")
+    other_commit = commit(other)
+
+    library = tmp_path / "library"
+    write(library / "include" / "lib" / "hash.h", "int lib_sha256(void);\n")
+    git(library, "init", "-q")
+    git(library, "add", ".")
+    library_commit = commit(library)
+
+    monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+    result = build_catalog(load_plugin("cpp"), library, "lib", "1.0")
+    [entry] = json.loads(result.catalog)["modules"].values()
+    assert entry["commit"] == library_commit
+    assert entry["commit"] != other_commit
 
 
 def test_build_skips_excluded_paths(tmp_path: Path) -> None:

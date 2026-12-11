@@ -1325,6 +1325,29 @@ def test_report_policy_only_violations_with_several_policies() -> None:
     assert "Policy violations" not in unknown.stdout
 
 
+def test_report_policy_only_violations_hides_undecided_of_another_policy(
+    tmp_path: Path,
+) -> None:
+    # cipher.NewGCM(block) violates `a` and is undecided under `b`.
+    def policy(name: str, when: dict[str, Any]) -> str:
+        path = tmp_path / f"{name}.json"
+        rule = {"id": "R", "message": "m", "when": when}
+        path.write_text(json.dumps({"name": name, "description": "d", "rules": [rule]}))
+        return str(path)
+
+    a = policy("a", {"symbol": "NewGCM"})
+    b = policy("b", {"family": "AES"})
+    args = ["report", "policy", "--no-cache", "--policy", a, "--policy", b]
+    default = CliRunner().invoke(main, [*args, str(FIXTURE)])
+    assert default.exit_code == 0, default.output
+    assert "\n  a R (Policy violations) 💥\n" in default.stdout
+    assert "\n  b (Undecided)\n" in default.stdout
+    only = CliRunner().invoke(main, [*args, "--only", "violations", str(FIXTURE)])
+    assert only.exit_code == 0, only.output
+    assert "\n  a R (Policy violations) 💥\n" in only.stdout
+    assert "Undecided" not in only.stdout
+
+
 def test_report_policy_only_violations() -> None:
     result = CliRunner().invoke(
         main,

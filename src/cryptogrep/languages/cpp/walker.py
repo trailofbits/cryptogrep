@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import dataclasses
 import re
+from collections.abc import Generator
 from dataclasses import dataclass
 
 import tree_sitter
@@ -116,6 +117,9 @@ REFERENCES = """
   value: (identifier) @assigned)
 """
 _ASSIGNED_QUERIES: dict[str, tree_sitter.Query] = {}
+# The evaluation of an expression: yields subexpressions, receives their
+# types and returns the expression's type (`Walker.evaluate`).
+Expression = Generator[tree_sitter.Node, Type | None, Type | None]
 # A node's identity within one syntax tree.
 NodeKey = tuple[int, int, str]
 # C's simple escape sequences.
@@ -264,10 +268,26 @@ class Walker:
     # Statements and declarations.
 
     def walk(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """Walks the statements and declarations in `node`."""
+        """
+        Walks the statements and declarations in `node`. Generated code
+        nests blocks, `if`s and `#elif`s deeper than recursion allows, so
+        nested statements are walked from a stack, in source order.
+        """
+        pending = [(node, scope)]
+        while pending:
+            current, current_scope = pending.pop()
+            pending.extend(reversed(self.statement(current, current_scope)))
+
+    def statement(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[tree_sitter.Node, Scope]]:
+        """
+        Walks one statement or declaration, and returns the statements
+        nested in it that are still to be walked, with their scopes.
+        """
         kind = node.type
         if kind in SKIPPED:
-            return
+            return []
         if kind == "function_definition":
             self.function(node, scope)
         elif kind == "declaration":
@@ -285,16 +305,9 @@ class Walker:
         elif kind == "alias_declaration":
             self.alias(node, scope)
         elif kind == "if_statement":
-            self.if_statement(node, scope)
+            return self.if_statement(node, scope)
         elif kind in PREPROCESSOR_TESTS:
-            tests = {
-                child
-                for field in PREPROCESSOR_TESTS[kind]
-                if (child := node.child_by_field_name(field)) is not None
-            }
-            for child in node.named_children:
-                if child not in tests:
-                    self.walk(child, scope)
+            return [(child, scope) for child in branches(node)]
         elif kind == "expression_statement":
             for child in node.named_children:
                 self.evaluate(child, scope)
@@ -302,17 +315,18 @@ class Walker:
             self.lambda_expression(node, scope)
         elif kind in SCOPES:
             inner_scope = Scope(scope)
-            for child in node.named_children:
-                self.walk(child, inner_scope)
+            return [(child, inner_scope) for child in node.named_children]
         elif kind in ("labeled_statement", "goto_statement"):
-            for child in node.named_children:
-                if child.type != "statement_identifier":
-                    self.walk(child, scope)
+            return [
+                (child, scope)
+                for child in node.named_children
+                if child.type != "statement_identifier"
+            ]
         elif kind in STATEMENT_CONTAINERS:
-            for child in node.named_children:
-                self.walk(child, scope)
+            return [(child, scope) for child in node.named_children]
         else:
             self.evaluate(node, scope)
+        return []
 
     def namespace(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
@@ -420,23 +434,32 @@ class Walker:
             if known is not None:
                 self.file_scope.bind(self.text(name), Value(None, known))
 
-    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """An `if` and its `else if` chain, which can be thousands long."""
+    def if_statement(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[tree_sitter.Node, Scope]]:
+        """
+        An `if` and its `else if` chain, which can be thousands long: returns
+        their parts, each with the scope of its branch.
+        """
+        parts: list[tuple[tree_sitter.Node, Scope]] = []
         current: tree_sitter.Node | None = node
         while current is not None and current.type == "if_statement":
             branch = Scope(scope)
             alternative = current.child_by_field_name("alternative")
-            for child in current.named_children:
-                if child != alternative:
-                    self.walk(child, branch)
+            parts.extend(
+                (child, branch)
+                for child in current.named_children
+                if child != alternative
+            )
             current = None
             if alternative is not None:
                 rest = alternative.named_children
                 if len(rest) == 1 and rest[0].type == "if_statement":
                     current = rest[0]
                 else:
-                    for child in rest:
-                        self.walk(child, Scope(scope))
+                    else_scope = Scope(scope)
+                    parts.extend((child, else_scope) for child in rest)
+        return parts
 
     def function(
         self, node: tree_sitter.Node, scope: Scope, owner: LocalType | None = None
@@ -724,7 +747,31 @@ class Walker:
     # Expressions.
 
     def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
-        """Walks the expression `node`, recording sites, and returns its type."""
+        """
+        Walks the expression `node`, recording sites, and returns its type.
+        Generated code nests calls, operators and initializer lists deeper
+        than recursion allows, so each subexpression is evaluated by a
+        generator (`expression`) that yields the subexpressions it needs the
+        types of, and the generators are run from a stack.
+        """
+        stack = [self.expression(node, scope)]
+        found: Type | None = None
+        while stack:
+            try:
+                child = stack[-1].send(found)
+            except StopIteration as stop:
+                stack.pop()
+                found = stop.value
+            else:
+                stack.append(self.expression(child, scope))
+                found = None
+        return found
+
+    def expression(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        """
+        Walks the expression `node`, yielding each subexpression to have
+        it evaluated and receive its type, and returns the type of `node`.
+        """
         kind = node.type
         if kind in SKIPPED:
             return None
@@ -736,14 +783,10 @@ class Walker:
         if kind in TYPE_NODES:
             self.reference(node, scope)
             return self.type_of(node, scope)
-        if kind in CHAINS:
-            for operand in operands(node):
-                self.evaluate(operand, scope)
-            return None
         if kind == "call_expression":
-            return self.call(node, scope)
+            return (yield from self.call(node, scope))
         if kind == "field_expression":
-            target = self.member(node, scope)
+            target = yield from self.member(node, scope)
             if isinstance(target, Symbol):
                 if self.catalog.declares(target):
                     self.record(target, node, self.receiver(node, scope))
@@ -751,15 +794,34 @@ class Walker:
             return target.type if isinstance(target, Value) else None
         if kind in ("parenthesized_expression", "pointer_expression"):
             argument = node.child_by_field_name("argument") or node.named_children[0]
-            found = self.evaluate(argument, scope)
+            found = yield argument
             star = kind == "pointer_expression" and node.children[0].type == "*"
             if star and isinstance(found, Pointer):
                 return found.pointee
             return found
+        if kind == "conditional_expression":
+            # `c ? x : y` has the type of `x` or of `y`, whichever is known.
+            condition = node.child_by_field_name("condition")
+            found = None
+            for child in node.named_children:
+                child_type = yield child
+                if found is None and child != condition:
+                    found = child_type
+            return found
+        if kind == "subscript_expression":
+            # An element of an array or a pointer: declarations record the
+            # type of the elements, `T *p` and `T a[n]` as `T`.
+            argument = node.child_by_field_name("argument")
+            found = None
+            for child in node.named_children:
+                child_type = yield child
+                if child == argument:
+                    found = child_type
+            return found.pointee if isinstance(found, Pointer) else found
         if kind == "new_expression":
             type_node = node.child_by_field_name("type")
             for child in node.named_children:
-                self.evaluate(child, scope)
+                yield child
             site = self.produced.get(_key(type_node)) if type_node else None
             if site is not None:
                 arguments = node.child_by_field_name("arguments")
@@ -774,7 +836,7 @@ class Walker:
         if kind in ("cast_expression", "compound_literal_expression"):
             type_node = node.child_by_field_name("type")
             for child in node.named_children:
-                self.evaluate(child, scope)
+                yield child
             if kind == "compound_literal_expression" and type_node is not None:
                 # `(T){...}` has the value of the site of `T`.
                 site = self.produced.get(_key(type_node))
@@ -787,7 +849,7 @@ class Walker:
         if kind == "initializer_pair":
             value = node.child_by_field_name("value")
             if value is not None:
-                self.evaluate(value, scope)
+                yield value
             return None
         if kind in ("declaration", "function_definition") or kind in SCOPES:
             # Statements inside expressions: GNU statement expressions,
@@ -797,17 +859,18 @@ class Walker:
         if kind == "enumerator":
             value = node.child_by_field_name("value")
             if value is not None:
-                self.evaluate(value, scope)
+                yield value
             name = node.child_by_field_name("name")
             if name is not None:
                 known = self.known(value, scope) if value is not None else None
                 scope.bind(self.text(name), Value(None, known))
             return None
-        for child in node.named_children:
+        # Operator chains are thousands long in generated code.
+        for child in operands(node) if kind in CHAINS else node.named_children:
             if child.type in STATEMENTS:
                 self.walk(child, scope)
             else:
-                self.evaluate(child, scope)
+                yield child
         return None
 
     def name(
@@ -830,7 +893,7 @@ class Walker:
                 return binding, None
         return None, None
 
-    def call(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+    def call(self, node: tree_sitter.Node, scope: Scope) -> Expression:
         """A call; returns the type of its result, if known."""
         function = node.child_by_field_name("function")
         arguments = node.child_by_field_name("arguments")
@@ -838,7 +901,7 @@ class Walker:
         if function is None:
             pass
         elif function.type == "field_expression":
-            result = self.method_call(function, scope)
+            result = yield from self.method_call(function, scope)
         elif function.type in (
             "identifier",
             "qualified_identifier",
@@ -847,11 +910,11 @@ class Walker:
             target, _ = self.name(function, scope)
             result = self.call_result(function, target, scope)
         else:
-            callee = self.evaluate(function, scope)
+            callee = yield function
             if isinstance(callee, LocalType) and function.type in TYPE_NODES:
                 result = callee  # a construction, `Thing(...)`
         if arguments is not None:
-            self.evaluate(arguments, scope)
+            yield arguments
         values = [
             child
             for child in (arguments.named_children if arguments else [])
@@ -896,14 +959,14 @@ class Walker:
                 return self.type_of(argument, scope)
         return None
 
-    def method_call(self, function: tree_sitter.Node, scope: Scope) -> Type | None:
+    def method_call(self, function: tree_sitter.Node, scope: Scope) -> Expression:
         """`x.m(...)` or `x->m(...)`: records a catalog method."""
         field = function.child_by_field_name("field")
         argument = function.child_by_field_name("argument")
         if field is None or argument is None:
             return None
         if self.arrow(function) is False:
-            receiver = self.evaluate(argument, scope)
+            receiver = yield argument
             if isinstance(receiver, Pointer):
                 # Members of the smart pointer itself.
                 if self.text(field) in ("get", "release"):
@@ -911,7 +974,7 @@ class Walker:
                 return None
             target = self.member_of(receiver, self.text(field))
         else:
-            target = self.member(function, scope)
+            target = yield from self.member(function, scope)
         if isinstance(target, Symbol):
             self.record(target, function, self.receiver(function, scope))
             returns = self.catalog.returns(target)
@@ -933,13 +996,15 @@ class Walker:
 
     def member(
         self, node: tree_sitter.Node, scope: Scope
-    ) -> Symbol | Value | LocalFunction | None:
+    ) -> Generator[
+        tree_sitter.Node, Type | None, Symbol | Value | LocalFunction | None
+    ]:
         """The member a field expression `x.f` or `x->f` names."""
         field = node.child_by_field_name("field")
         argument = node.child_by_field_name("argument")
         if field is None or argument is None:
             return None
-        receiver = self.evaluate(argument, scope)
+        receiver = yield argument
         if isinstance(receiver, Pointer):
             if not self.arrow(node):
                 return None  # a member of the smart pointer itself
@@ -1346,6 +1411,16 @@ def operands(node: tree_sitter.Node) -> list[tree_sitter.Node]:
         else:
             found.append(current)
     return found
+
+
+def branches(node: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """The children of a preprocessor conditional other than its test."""
+    tests = {
+        child
+        for field in PREPROCESSOR_TESTS[node.type]
+        if (child := node.child_by_field_name(field)) is not None
+    }
+    return [child for child in node.named_children if child not in tests]
 
 
 def _key(node: tree_sitter.Node) -> NodeKey:

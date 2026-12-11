@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import LocalOrigin, SourceFile, UsageSite
@@ -110,6 +112,60 @@ def test_long_else_if_chains_and_operator_chains(tmp_path: Path) -> None:
         f"int x = 0;\n{branches}\nint s = {terms};\nx = ({commas});\nlib_hash();"
     )
     assert sites(tmp_path, text) == [("lib_hash", "lib_hash")]
+
+
+DEPTH = 3000
+
+
+@pytest.mark.parametrize(
+    ("statement", "count"),
+    [
+        pytest.param(
+            "g(" * DEPTH + "lib_hash()" + ")" * DEPTH + ";", 1, id="calls in arguments"
+        ),
+        pytest.param("lib_hash()" + "->n" * DEPTH + ";", 1, id="field chain"),
+        pytest.param(
+            "lib_hash()" + ".n(lib_free())" * DEPTH + ";", 1 + DEPTH, id="method chain"
+        ),
+        pytest.param(
+            "lib_hash()" + "->n(lib_free())" * DEPTH + ";",
+            1 + DEPTH,
+            id="arrow method chain",
+        ),
+        pytest.param("x ? 1 : " * DEPTH + "lib_hash();", 1, id="conditionals"),
+        pytest.param(
+            "(" * DEPTH + "lib_hash()" + ")" * DEPTH + ";", 1, id="parentheses"
+        ),
+        pytest.param("!~-" * (DEPTH // 3) + "lib_hash();", 1, id="unary operators"),
+        pytest.param("*&" * (DEPTH // 2) + "lib_hash();", 1, id="pointer operators"),
+        pytest.param("(int)" * DEPTH + "lib_hash();", 1, id="casts"),
+        pytest.param("x = " * DEPTH + "lib_hash();", 1, id="assignments"),
+        pytest.param(
+            "x[" * DEPTH + "lib_hash()" + "]" * DEPTH + ";", 1, id="subscripts"
+        ),
+        pytest.param(
+            "int a[] = " + "{" * DEPTH + "lib_hash()" + "}" * DEPTH + ";",
+            1,
+            id="initializer lists",
+        ),
+        pytest.param("{" * DEPTH + "lib_hash();" + "}" * DEPTH, 1, id="blocks"),
+        pytest.param("if (x) " * DEPTH + "lib_hash();", 1, id="ifs"),
+        pytest.param(
+            "#if A\n" + "#elif B\n" * DEPTH + "#else\nlib_hash();\n#endif",
+            1,
+            id="elifs",
+        ),
+    ],
+)
+@pytest.mark.parametrize("suffix", ["c", "cpp"])
+def test_deeply_nested_code(
+    tmp_path: Path, statement: str, count: int, suffix: str
+) -> None:
+    # Generated code nests expressions and blocks deeper than recursion allows.
+    text = in_function(f"{statement}\nlib_new();")
+    found = sites(tmp_path, text, suffix=suffix)
+    assert found[-1] == ("lib_new", "lib_new")
+    assert [t for _, t in found[:-1]] == ["lib_hash"] + ["lib_free"] * (count - 1)
 
 
 def test_sites_in_c_and_cpp_files_match(tmp_path: Path) -> None:

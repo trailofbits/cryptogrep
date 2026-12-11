@@ -10,7 +10,15 @@ import tree_sitter
 from ...catalog import Catalog
 from ...model import Location, SourceFile, Symbol, UsageSite
 from ...plugin import Parsed
-from ...scopes import LocalFunction, LocalType, Scope, Type, Value
+from ...scopes import (
+    LocalFunction,
+    LocalType,
+    Namespace,
+    Scope,
+    Type,
+    Value,
+    find_member,
+)
 from ...treesitter import Grammar, node_text
 from .names import declared_name, function_name, inner, qualified_name
 
@@ -88,6 +96,10 @@ class Walker:
         self.file_data = parsed.data
         self.offset = (0, 0)
         self._newlines: list[int] | None = None
+        # The full name of the namespace each scope opens, and the
+        # namespaces that `using namespace` names in each scope.
+        self.namespaces: dict[Scope, str] = {}
+        self.directives: dict[Scope, list[str]] = {}
         # Whether the catalog declares a name under `modules`, by name.
         self._declared: dict[str, bool] = {}
 
@@ -118,6 +130,8 @@ class Walker:
         walker.sites = self.sites
         walker._declared = self._declared
         walker.file_scope = self.file_scope
+        walker.namespaces = self.namespaces
+        walker.directives = self.directives
         walker.file_data = self.file_data
         shift, rows = self.offset
         walker.offset = (shift + line_start, rows + self.row(start))
@@ -144,6 +158,14 @@ class Walker:
             self.type_definition(node, scope)
         elif kind in ("preproc_def", "preproc_function_def"):
             self.macro(node)
+        elif kind == "namespace_definition":
+            self.namespace(node, scope)
+        elif kind == "namespace_alias_definition":
+            self.namespace_alias(node, scope)
+        elif kind == "using_declaration":
+            self.using(node, scope)
+        elif kind == "alias_declaration":
+            self.alias(node, scope)
         elif kind == "if_statement":
             self.if_statement(node, scope)
         elif kind in PREPROCESSOR_TESTS:
@@ -173,6 +195,79 @@ class Walker:
                 self.walk(child, scope)
         else:
             self.evaluate(node, scope)
+
+    def namespace(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        A namespace body: names in it are looked up in the namespace first.
+        Inline and anonymous namespaces add no name.
+        """
+        name = node.child_by_field_name("name")
+        body = node.child_by_field_name("body")
+        full = self.namespace_of(scope)
+        if name is not None and not any(c.type == "inline" for c in node.children):
+            full = "::".join(
+                part for part in (full, self.namespace_name(name, scope)) if part
+            )
+        inner_scope = Scope(scope)
+        if full:
+            self.namespaces[inner_scope] = full
+        for child in body.named_children if body else []:
+            self.walk(child, inner_scope)
+
+    def namespace_of(self, scope: Scope | None) -> str:
+        """The full name of the innermost namespace around `scope`."""
+        while scope is not None:
+            if scope in self.namespaces:
+                return self.namespaces[scope]
+            scope = scope.parent
+        return ""
+
+    def namespace_name(self, node: tree_sitter.Node, scope: Scope) -> str:
+        """A namespace name as written, through namespace aliases."""
+        first, _, rest = "".join(self.text(node).split()).partition("::")
+        binding = scope.lookup(first)
+        if isinstance(binding, Namespace):
+            first = binding.name
+        return f"{first}::{rest}" if rest else first
+
+    def namespace_alias(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """`namespace B = Botan;`"""
+        name = node.child_by_field_name("name")
+        target = next((c for c in node.named_children if c != name), None)
+        if name is not None and target is not None:
+            full = self.namespace_name(target, scope).removeprefix("::")
+            scope.bind(self.text(name), Namespace(full))
+
+    def using(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        `using namespace N;` makes N's names visible in the scope; `using
+        N::X;` binds X to N::X, and names it.
+        """
+        target = next(iter(node.named_children), None)
+        if target is None:
+            return
+        if any(child.type == "namespace" for child in node.children):
+            name = self.namespace_name(target, scope).removeprefix("::")
+            self.directives.setdefault(scope, []).append(name)
+            return
+        symbol = self.resolve(target, scope)
+        if symbol is not None:
+            self.record(symbol, target)
+            scope.bind(symbol.name.rpartition("::")[2], symbol)
+
+    def alias(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """`using A = T;`: like a typedef."""
+        name = node.child_by_field_name("name")
+        type_node = node.child_by_field_name("type")
+        if type_node is not None:
+            self.reference(type_node, scope)
+        if name is None:
+            return
+        target = self.type_of(type_node, scope)
+        if isinstance(target, Symbol):
+            scope.bind(self.text(name), target)
+        else:
+            scope.bind(self.text(name), LocalType(self.text(name)))
 
     def macro(self, node: tree_sitter.Node) -> None:
         """
@@ -509,22 +604,75 @@ class Walker:
         return self._declared[name]
 
     def resolve(self, node: tree_sitter.Node, scope: Scope) -> Symbol | None:
-        """The catalog symbol a name refers to, if it is not bound locally."""
-        if node.type in ("identifier", "type_identifier"):
-            name = self.text(node)
-            binding = scope.lookup(name)
-            if isinstance(binding, Symbol):
-                return binding
-            if binding is not None:
-                return None
-        elif node.type in ("template_function", "template_type"):
+        """
+        The catalog symbol a name refers to, if it is not bound locally:
+        `identifier`, `type_identifier`, `qualified_identifier` and template
+        names (their arguments are walked separately).
+        """
+        if node.type in ("template_function", "template_type"):
             name_node = node.child_by_field_name("name")
-            if name_node is None:
-                return None
-            return self.resolve(name_node, scope)
+            return None if name_node is None else self.resolve(name_node, scope)
+        if node.type == "qualified_identifier":
+            parts = qualified_name(self.data, node).split("::")
+            absolute = node.child_by_field_name("scope") is None
+            return self.resolve_name(parts, scope, absolute)
+        return self.resolve_name([self.text(node)], scope, False)
+
+    def resolve_name(
+        self, parts: list[str], scope: Scope, absolute: bool
+    ) -> Symbol | None:
+        """
+        Resolves a name given by its components, with C++ lookup:
+        - an unqualified name bound in a scope is that binding: a `Symbol`
+          (`using`, an alias of a catalog type) or a local name;
+        - a qualified name whose first component is bound to a namespace
+          alias or a catalog symbol continues from that name;
+        - otherwise the name is looked up in the enclosing namespaces and
+          those named by `using namespace` (`candidates`), or only globally
+          after a leading `::`;
+        - failing that, `T::member` is a member that the catalog type `T`
+          inherits, e.g. a static method declared on a base class.
+        """
+        binding = None if absolute else scope.lookup(parts[0])
+        if isinstance(binding, (Namespace, Symbol)) and len(parts) > 1:
+            names = ["::".join([binding.name, *parts[1:]])]
+        elif isinstance(binding, Symbol):
+            return binding
+        elif binding is not None:
+            return None
+        elif absolute:
+            names = ["::".join(parts)]
         else:
-            name = qualified_name(self.data, node)
-        return Symbol(name, self.modules) if self.declared(name) else None
+            names = self.candidates("::".join(parts), scope)
+        for name in names:
+            if self.declared(name):
+                return Symbol(name, self.modules)
+        if len(parts) > 1:
+            owner = self.resolve_name(parts[:-1], scope, absolute)
+            if owner is not None and self.catalog.is_type(owner):
+                return find_member(self.catalog, owner, parts[-1], "::")
+        return None
+
+    def candidates(self, name: str, scope: Scope) -> list[str]:
+        """
+        The full names an unqualified or relative name may have, in lookup
+        order: from the innermost scope outward, in each namespace a scope
+        opens (and the namespaces around it) and each namespace a `using
+        namespace` in it names; then the name itself.
+        """
+        found: dict[str, None] = {}
+        current: Scope | None = scope
+        while current is not None:
+            if namespace := self.namespaces.get(current):
+                # `namespace A::B {` opens A::B inside A.
+                components = namespace.split("::")
+                for length in range(len(components), 0, -1):
+                    found["::".join([*components[:length], name])] = None
+            for directive in self.directives.get(current, ()):
+                found[f"{directive}::{name}"] = None
+            current = current.parent
+        found[name] = None
+        return list(found)
 
     def record(self, symbol: Symbol, node: tree_sitter.Node) -> None:
         self.sites.append(

@@ -20,6 +20,16 @@ class Module:
 
 
 @dataclass(frozen=True)
+class Namespace:
+    """
+    A name bound to a namespace, e.g. a C++ namespace alias: qualified names
+    through it start with `name`.
+    """
+
+    name: str
+
+
+@dataclass(frozen=True)
 class LocalFunction:
     """A function or method declared in the scanned file, with its result types."""
 
@@ -54,7 +64,7 @@ class Value:
 
 # What a name in a scope refers to. A `Symbol` binding names a catalog symbol
 # directly, e.g. an imported function or a type alias.
-Binding = Module | Value | LocalType | LocalFunction | Symbol
+Binding = Module | Namespace | Value | LocalType | LocalFunction | Symbol
 
 
 class Scope:

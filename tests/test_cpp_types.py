@@ -273,3 +273,84 @@ def test_macro_parameters_and_uses_are_not_expanded(tmp_path: Path) -> None:
 def test_macro_bodies_in_cpp_files(tmp_path: Path) -> None:
     text = "#define NEW_KEY() new Botan::AES_128()\n"
     assert targets(tmp_path, text, suffix="cpp") == ["Botan::AES_128"]
+
+
+NAMES = catalog_of(
+    [
+        "Botan::HashFunction",
+        "Botan::HashFunction::create",
+        "Botan::HashFunction::update",
+        "Botan::AES_128",
+        "Botan::SHA_256",
+        "CryptoPP::SHA256",
+    ],
+    types={
+        "Botan::HashFunction": [],
+        "Botan::AES_128": [],
+        "Botan::SHA_256": [ref("Botan::HashFunction")],
+        "CryptoPP::SHA256": [],
+    },
+    returns={"Botan::HashFunction::create": [ref("Botan::HashFunction")]},
+)
+
+
+def cpp_targets(tmp_path: Path, text: str, catalog: Catalog = NAMES) -> list[str]:
+    return targets(tmp_path, text, catalog, "cpp")
+
+
+def test_namespace_alias(tmp_path: Path) -> None:
+    text = 'namespace B = Botan;\nvoid f() { B::HashFunction::create("x"); }\n'
+    assert cpp_targets(tmp_path, text) == ["Botan::HashFunction::create"]
+
+
+def test_using_directive(tmp_path: Path) -> None:
+    text = "using namespace CryptoPP;\nvoid f() { SHA256 h; }\n"
+    assert cpp_targets(tmp_path, text) == ["CryptoPP::SHA256"]
+
+
+def test_using_directive_is_scoped(tmp_path: Path) -> None:
+    text = "void f() { using namespace CryptoPP; }\nvoid g() { SHA256 h; }\n"
+    assert cpp_targets(tmp_path, text) == []
+
+
+def test_using_declaration_and_aliases(tmp_path: Path) -> None:
+    text = (
+        "using Botan::HashFunction;\nusing A = Botan::AES_128;\n"
+        "typedef Botan::AES_128 T;\n"
+        'void f() { HashFunction::create("x"); A a; T t; }\n'
+    )
+    assert cpp_targets(tmp_path, text) == [
+        "Botan::HashFunction",
+        "Botan::AES_128",
+        "Botan::AES_128",
+        "Botan::HashFunction::create",
+        "Botan::AES_128",
+        "Botan::AES_128",
+    ]
+
+
+def test_code_inside_a_namespace_finds_its_names(tmp_path: Path) -> None:
+    text = "namespace Botan { void f() { AES_128 a; } }\n"
+    assert cpp_targets(tmp_path, text) == ["Botan::AES_128"]
+
+
+def test_nested_and_inline_namespaces(tmp_path: Path) -> None:
+    text = (
+        "namespace Botan::detail { inline namespace v1 { void f() { AES_128 a; } } }\n"
+    )
+    assert cpp_targets(tmp_path, text) == ["Botan::AES_128"]
+
+
+def test_global_qualifier(tmp_path: Path) -> None:
+    text = "namespace Botan { void f() { ::AES_128 a; } }\n"
+    assert cpp_targets(tmp_path, text) == []
+
+
+def test_inherited_static_member(tmp_path: Path) -> None:
+    text = 'void f() { Botan::SHA_256::create("x"); }\n'
+    assert cpp_targets(tmp_path, text) == ["Botan::HashFunction::create"]
+
+
+def test_local_class_shadows_a_using_directive(tmp_path: Path) -> None:
+    text = "using namespace CryptoPP;\nstruct SHA256 {};\nvoid f() { SHA256 h; }\n"
+    assert cpp_targets(tmp_path, text) == []

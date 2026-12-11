@@ -1,6 +1,6 @@
 from cryptogrep.catalog import Catalog
 from cryptogrep.model import Symbol
-from cryptogrep.scopes import Module, Scope, Value, find_member
+from cryptogrep.scopes import Module, Namespace, Scope, Value, find_member
 
 
 def ref(module: str, name: str) -> dict[str, str]:
@@ -53,3 +53,9 @@ def test_find_member_searches_base_types() -> None:
     )
     # The bases form a cycle, which ends the search.
     assert find_member(catalog, sha256, "missing", ".") is None
+
+
+def test_namespace_bindings() -> None:
+    outer = Scope()
+    outer.bind("B", Namespace("Botan"))
+    assert Scope(outer).lookup("B") == Namespace("Botan")

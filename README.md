@@ -26,11 +26,10 @@ file's imports, is listed in a catalog. In C and C++, local includes
 (`#include "..."`) are followed relative to the including file, so a call
 counts if the header that declares it is included directly or through local
 headers. System includes (`#include <...>`) are not followed. In Go,
-cryptogrep also follows the types of values through the catalogs, so method
-calls (`gcm.Seal`), field reads and writes (`cfg.InsecureSkipVerify`, also as a
-key in `tls.Config{...}`), and package variables and constants
-(`tls.VersionTLS10`) are reported when a catalog lists them. A method of a
-value whose type is unknown is not reported.
+cryptogrep also tracks types, so method calls (`gcm.Seal`), field reads and
+writes (`cfg.InsecureSkipVerify`), function parameters, and package variables
+and constants (`tls.VersionTLS10`) are all reported when they are recognized
+as a cryptographic use.
 
 Adding libraries and languages is easy (see below).
 

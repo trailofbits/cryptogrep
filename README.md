@@ -17,9 +17,9 @@ of known cryptographic libraries. It comes with catalogs for:
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
-strength in bits. The Go catalogs are classified completely. The other
-libraries are classified only for a few symbols so far; their other uses are
-reported as `unclassified`.
+strength in bits. OpenSSL and the Go catalogs are classified completely. The
+other libraries are classified only for a few symbols so far; their other uses
+are reported as `unclassified`.
 
 Matching is exact: a use is reported only if its name, resolved through the
 file's imports or includes, is listed in a catalog. In C and C++, local

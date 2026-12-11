@@ -16,6 +16,23 @@ WRAPPERS = frozenset(
         "reference_declarator",
     }
 )
+# Children of a declarator that can hold the declared name; a
+# parenthesized declarator holds it without a field name.
+DECLARATORS = frozenset(
+    {
+        "pointer_declarator",
+        "parenthesized_declarator",
+        "attributed_declarator",
+        "reference_declarator",
+        "function_declarator",
+        "array_declarator",
+        "init_declarator",
+        "identifier",
+        "type_identifier",
+        "field_identifier",
+        "qualified_identifier",
+    }
+)
 # Class templates whose values `->` and `*` reach a value of their first
 # template argument, so a function that returns one returns that type.
 SMART_POINTERS = frozenset({"std::unique_ptr", "std::shared_ptr"})
@@ -83,7 +100,9 @@ def declared_name(declarator: tree_sitter.Node | None) -> tree_sitter.Node | Non
     `get_closer` in `(*get_closer(const M *m))(U *)`.
     """
     while declarator is not None and declarator.type not in NAMES:
-        declarator = declarator.child_by_field_name("declarator")
+        declarator = declarator.child_by_field_name("declarator") or next(
+            (c for c in declarator.named_children if c.type in DECLARATORS), None
+        )
     return declarator
 
 
@@ -91,15 +110,26 @@ def function_name(declarator: tree_sitter.Node | None) -> tree_sitter.Node | Non
     """
     Returns the name declared by `declarator` if it declares a function:
     its name is the declarator of a function declarator, e.g. `f` in
-    `*f(void)` and in `(*f(int))(char)`, but not in `(*f)(void)`.
+    `*f(void)` and in `(*f(int))(char)`, but not in `(*f)(void)`, a
+    pointer to a function.
     """
-    parent: tree_sitter.Node | None = None
-    current = inner(declarator)
-    while current is not None and current.type not in NAMES:
-        parent = current
-        current = inner(current.child_by_field_name("declarator"))
-    if parent is not None and parent.type == "function_declarator":
-        return current
+    current = declarator
+    while current is not None:
+        if current.type == "function_declarator":
+            current = current.child_by_field_name("declarator")
+            while current is not None and current.type in (
+                "parenthesized_declarator",
+                "attributed_declarator",
+            ):
+                current = current.named_children[0] if current.named_children else None
+            if current is not None and current.type in NAMES:
+                return current
+        elif current.type in WRAPPERS:
+            current = current.child_by_field_name("declarator") or next(
+                (c for c in current.named_children if c.type != "attribute"), None
+            )
+        else:
+            return None
     return None
 
 

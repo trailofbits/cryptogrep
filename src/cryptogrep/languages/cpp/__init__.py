@@ -10,16 +10,14 @@ from ...catalog import Catalog
 from ...model import (
     Definition,
     FileScan,
-    Location,
     SourceFile,
-    Symbol,
     TypeRef,
     UsageSite,
 )
 from ...plugin import LanguagePlugin
 from ...treesitter import Captures, matches, node_text
 from .definitions import Definitions
-from .names import qualified_name
+from .walker import Walker
 
 
 class Include(NamedTuple):
@@ -51,29 +49,18 @@ class Plugin(LanguagePlugin):
 
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         path = file.path.resolve()
-        data, tree, grammar = self.parse(file.path)
-        captures = matches(self.queries[grammar], tree.root_node)
-        includes = self._includes(data, captures)
-        digest = self.digest(data)
+        parsed = self.parse(file.path)
+        captures = matches(self.queries[parsed.grammar], parsed.tree.root_node)
+        includes = self._includes(parsed.data, captures)
+        digest = self.digest(parsed.data)
         self._direct[path] = digest, includes
         modules, headers = self._transitive_includes(path, includes)
         sites: list[UsageSite] = []
         # No catalog symbol can match without an include.
-        for capture in captures if modules else []:
-            if "call.callee" not in capture:
-                continue
-            callee = capture["call.callee"][0]
-            if "call.qualified" in capture:
-                name = qualified_name(data, capture["call.qualified"][0])
-            else:
-                name = node_text(data, capture["call.name"][0])
-            sites.append(
-                UsageSite(
-                    target=Symbol(name, modules),
-                    text=node_text(data, callee),
-                    location=Location.from_node(file, data, callee),
-                )
-            )
+        if modules:
+            walker = Walker(file, parsed, catalog, modules)
+            walker.translation_unit(parsed.tree.root_node)
+            sites = walker.sites
         return FileScan(sites, {file.path: digest, **headers})
 
     def definitions(

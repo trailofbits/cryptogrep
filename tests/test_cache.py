@@ -375,7 +375,18 @@ def test_module_sets_are_stored_once_per_file(tmp_path: Path) -> None:
     )
     plugin = load_plugin("cpp")
     file = SourceFile(source, LocalOrigin())
-    result = plugin.scan_file(file, Catalog())
+    catalog = Catalog()
+    names = [f"lib_function_{index}" for index in range(200)]
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {headers[0]: {"version": "1", "symbols": names}},
+        },
+        "test",
+        check_schema=False,
+    )
+    result = plugin.scan_file(file, catalog)
     assert len(result.sites) == len(calls)
     path = tmp_path / "cache.db"
     with Cache(path) as cache:

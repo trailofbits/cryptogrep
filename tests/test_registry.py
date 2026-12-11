@@ -757,6 +757,21 @@ GROUP_KEY_BITS = {
     "dh2048_256": 2048,
 }
 
+# (key_sizes, max_key_bits) of every algorithm that has either; every other
+# algorithm accepts only its key_bits, or any length.
+KEY_LENGTHS = {
+    "AES": ((128, 192, 256), None),
+    "ARIA": ((128, 192, 256), None),
+    "CAMELLIA": ((128, 192, 256), None),
+    "Twofish": ((128, 192, 256), None),
+    "Serpent": ((128, 192, 256), None),
+    "ZUC": ((128, 256), None),
+    "CAST5": ((40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128), None),
+    "CAST6": ((128, 160, 192, 224, 256), None),
+    "Blowfish": ((), 448),
+    "RC5": ((), 2040),
+}
+
 # NIST post-quantum categories other than 0, which every quantum-vulnerable
 # algorithm has; every other algorithm has none.
 NIST_QUANTUM_LEVELS = {
@@ -838,6 +853,18 @@ def test_strength_facts() -> None:
 def test_group_key_bits() -> None:
     registry = default_registry()
     assert {g.id: g.key_bits for g in registry.groups()} == GROUP_KEY_BITS
+
+
+def test_key_lengths() -> None:
+    registry = default_registry()
+    lengths = {a.id: (a.key_sizes, a.max_key_bits) for a in registry.algorithms()}
+    assert {id: k for id, k in lengths.items() if k != ((), None)} == KEY_LENGTHS
+
+
+def test_gost_hash_sources() -> None:
+    gost = json.loads(ALGORITHMS.read_bytes())["families"]["GOST"]
+    # gosthash94cp is the hash with RFC 4357's CryptoPro S-box.
+    assert "RFC 4357, Section 11.2" in gost["variants"]["GOSTR3411-94"]["source"]
 
 
 def test_every_nist_quantum_level() -> None:

@@ -935,7 +935,7 @@
                         "gosthash94",
                         "gosthash94cp"
                     ],
-                    "source": "RFC 5831",
+                    "source": "RFC 5831; RFC 4357, Section 11.2 (the CryptoPro S-box of gosthash94cp)",
                     "basis": "symmetric",
                     "quantum_safe": true
                 },

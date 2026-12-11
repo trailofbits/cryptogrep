@@ -43,7 +43,7 @@
                 "symbols"
             ],
             "additionalProperties": false,
-            "x-error": "must be an object with 'symbols'",
+            "x-error": "must be an object with 'version' and 'symbols'",
             "properties": {
                 "version": {
                     "type": "string",

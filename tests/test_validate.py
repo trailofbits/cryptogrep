@@ -53,6 +53,10 @@ def test_catalog_modules_record_a_version_and_optionally_a_commit() -> None:
     assert message("catalog", catalog(version="1", commit=7, symbols=["N"])) == (
         "'f.json': modules.m.commit: must be a non-empty string"
     )
+    not_an_object = {"library": "x", "version": 3, "modules": {"m": ["N"]}}
+    assert message("catalog", not_an_object) == (
+        "'f.json': modules.m: must be an object with 'version' and 'symbols'"
+    )
 
 
 def test_classification_modules_may_record_the_version_they_classify() -> None:

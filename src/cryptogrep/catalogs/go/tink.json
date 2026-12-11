@@ -2,86 +2,151 @@
     "library": "Tink",
     "version": 3,
     "modules": {
-        "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms",
-                "github.com/google/tink/go/integration/awskms"
-            ],
+        "github.com/tink-crypto/tink-go-awskms/v3/integration/awskms": {
+            "version": "v3.0.0",
+            "commit": "29d637cf44d200d8d8d338be1a7f82012474a02f",
             "symbols": [
+                "NewAEADWithContext",
                 "NewClient",
                 "NewClientWithCredentials",
-                "NewClientWithKMS"
+                "NewClientWithKMS",
+                "NewClientWithOptions",
+                "WithCredentialPath",
+                "WithEncryptionContextName",
+                "WithKMS"
             ]
         },
         "github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms",
-                "github.com/google/tink/go/integration/gcpkms"
-            ],
+            "version": "v2.4.0",
+            "commit": "d889ad1ec866cdd1a82c19326919a53a22e2dbb6",
             "symbols": [
+                "GetAEADWithContext",
                 "NewClient",
-                "NewClientWithCredentials"
+                "NewClientWithOptions",
+                "NewGRPCMAC",
+                "NewGRPCSigner",
+                "NewGRPCVerifier",
+                "NewGRPCVerifierFromPublicKey",
+                "WithGoogleAPIClientOptions",
+                "WithTransport"
             ]
         },
         "github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault",
-                "github.com/google/tink/go/integration/hcvault"
-            ],
+            "version": "v2.5.0",
+            "commit": "b67d2d6eb67657c4eee5d01831f9348d231a0d1b",
             "symbols": [
-                "NewClient"
+                "NewAEAD",
+                "NewClient",
+                "NewClientWithAEADOptions",
+                "WithLegacyContextParamater"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/aead": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/aead",
-                "github.com/google/tink/go/aead"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "AES128CTRHMACSHA256KeyTemplate",
                 "AES128GCMKeyTemplate",
+                "AES128GCMNoPrefixKeyTemplate",
+                "AES128GCMSIVKeyTemplate",
                 "AES256CTRHMACSHA256KeyTemplate",
                 "AES256GCMKeyTemplate",
                 "AES256GCMNoPrefixKeyTemplate",
+                "AES256GCMSIVKeyTemplate",
+                "AES256GCMSIVNoPrefixKeyTemplate",
                 "ChaCha20Poly1305KeyTemplate",
+                "CreateKMSEnvelopeAEADKeyTemplate",
                 "KMSEnvelopeAEADKeyTemplate",
                 "New",
-                "NewKMSEnvelopeAEAD",
                 "NewKMSEnvelopeAEAD2",
-                "NewWithKeyManager",
+                "NewKMSEnvelopeAEADWithContext",
+                "NewWithConfig",
+                "XAES256GCM160BitNonceKeyTemplate",
+                "XAES256GCM160BitNonceNoPrefixKeyTemplate",
+                "XAES256GCM192BitNonceKeyTemplate",
+                "XAES256GCM192BitNonceNoPrefixKeyTemplate",
                 "XChaCha20Poly1305KeyTemplate"
             ]
         },
+        "github.com/tink-crypto/tink-go/v2/aead/aesctrhmac": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/aesgcm": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAEAD",
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/chacha20poly1305": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAESCTR",
+                "NewAESGCM",
+                "NewAESGCMSIV",
+                "NewChaCha20Poly1305",
+                "NewEncryptThenAuthenticate",
+                "NewPolyval",
+                "NewXChaCha20Poly1305",
+                "ValidateAESKeySize"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/xaesgcm": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAEAD",
+                "NewKey",
+                "NewParameters"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/xchacha20poly1305": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
         "github.com/tink-crypto/tink-go/v2/core/cryptofmt": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/core/cryptofmt",
-                "github.com/google/tink/go/core/cryptofmt"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "OutputPrefix"
             ]
         },
-        "github.com/tink-crypto/tink-go/v2/core/primitiveset": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/core/primitiveset",
-                "github.com/google/tink/go/core/primitiveset"
-            ],
-            "symbols": [
-                "New"
-            ]
-        },
         "github.com/tink-crypto/tink-go/v2/core/registry": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/core/registry",
-                "github.com/google/tink/go/core/registry"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "ClearKMSClients",
                 "GetKMSClient",
@@ -91,54 +156,229 @@
                 "Primitive",
                 "PrimitiveFromKeyData",
                 "RegisterKMSClient",
-                "RegisterKeyManager"
+                "RegisterKeyManager",
+                "UnregisterKeyManager"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/daead": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/daead",
-                "github.com/google/tink/go/daead"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "AESSIVKeyTemplate",
                 "New",
-                "NewWithKeyManager"
+                "NewWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/daead/aessiv": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewDeterministicAEAD",
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/daead/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAESSIV"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/hybrid": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/hybrid",
-                "github.com/google/tink/go/hybrid"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template",
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template",
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Key_Template",
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Raw_Key_Template",
                 "ECIESHKDFAES128CTRHMACSHA256KeyTemplate",
                 "ECIESHKDFAES128GCMKeyTemplate",
                 "NewHybridDecrypt",
-                "NewHybridDecryptWithKeyManager",
+                "NewHybridDecryptWithConfig",
                 "NewHybridEncrypt",
-                "NewHybridEncryptWithKeyManager"
+                "NewHybridEncryptWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/ecies": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewHybridDecrypt",
+                "NewHybridEncrypt",
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyFromPublicKey",
+                "NewPublicKey",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/hpke": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewHybridDecrypt",
+                "NewHybridEncrypt",
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyFromPublicKey",
+                "NewPublicKey",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "ComputeSharedSecret",
+                "GenerateECDHKeyPair",
+                "GetCurve",
+                "GetECPrivateKey",
+                "KeysetHandleFromSerializedPublicKey",
+                "NewECIESAEADHKDFHybridDecrypt",
+                "NewECIESAEADHKDFHybridEncrypt",
+                "PointDecode",
+                "PointEncode",
+                "SerializePrimaryPublicKey"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset",
-                "github.com/google/tink/go/insecurecleartextkeyset"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
+                "KeysetHandle",
+                "KeysetMaterial",
                 "Read",
                 "Write"
             ]
         },
-        "github.com/tink-crypto/tink-go/v2/keyset": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/keyset",
-                "github.com/google/tink/go/keyset"
-            ],
+        "github.com/tink-crypto/tink-go/v2/jwt": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
+                "ES256Template",
+                "ES384Template",
+                "ES512Template",
+                "HS256Template",
+                "HS384Template",
+                "HS512Template",
+                "IsExpirationErr",
+                "JWKSetFromPublicKeysetHandle",
+                "JWKSetToPublicKeysetHandle",
+                "NewMAC",
+                "NewMACWithConfig",
+                "NewRawJWT",
+                "NewRawJWTFromJSON",
+                "NewSigner",
+                "NewSignerWithConfig",
+                "NewValidator",
+                "NewVerifier",
+                "NewVerifierWithConfig",
+                "PS256_2048_F4_Key_Template",
+                "PS256_3072_F4_Key_Template",
+                "PS384_3072_F4_Key_Template",
+                "PS512_4096_F4_Key_Template",
+                "RS256_2048_F4_Key_Template",
+                "RS256_3072_F4_Key_Template",
+                "RS384_3072_F4_Key_Template",
+                "RS512_4096_F4_Key_Template",
+                "RawES256Template",
+                "RawES384Template",
+                "RawES512Template",
+                "RawHS256Template",
+                "RawHS384Template",
+                "RawHS512Template",
+                "RawPS256_2048_F4_Key_Template",
+                "RawPS256_3072_F4_Key_Template",
+                "RawPS384_3072_F4_Key_Template",
+                "RawPS512_4096_F4_Key_Template",
+                "RawRS256_2048_F4_Key_Template",
+                "RawRS256_3072_F4_Key_Template",
+                "RawRS384_3072_F4_Key_Template",
+                "RawRS512_4096_F4_Key_Template",
+                "RegisterJWTECDSAPrimitiveConstructor",
+                "RegisterJWTHMACPrimitiveConstructor",
+                "RegisterJWTMLDSAPrimitiveConstructor",
+                "RegisterJWTRSASSAPKCS1PrimitiveConstructor",
+                "RegisterJWTRSASSAPSSPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtecdsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKeyFromPublicKey",
+                "NewPublicKey"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwthmac": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtmldsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKeyFromPublicKey",
+                "NewPublicKey"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapkcs1": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPublicKey"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPublicKey"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/keyderivation": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "CreatePRFBasedKeyTemplate",
+                "New",
+                "NewWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewKeyDeriver",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/keyset": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "AsPrimary",
                 "NewBinaryReader",
                 "NewBinaryWriter",
                 "NewHandle",
@@ -148,17 +388,26 @@
                 "NewManager",
                 "NewManagerFromHandle",
                 "Read",
+                "ReadWithAssociatedData",
+                "ReadWithContext",
                 "ReadWithNoSecrets",
                 "Validate",
-                "ValidateKeyVersion"
+                "ValidateKeyVersion",
+                "WithAnnotations",
+                "WithFixedID",
+                "WithStatus"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/kwp/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKWP"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/mac": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/mac",
-                "github.com/google/tink/go/mac"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "AESCMACTag128KeyTemplate",
                 "HMACSHA256Tag128KeyTemplate",
@@ -166,51 +415,261 @@
                 "HMACSHA512Tag256KeyTemplate",
                 "HMACSHA512Tag512KeyTemplate",
                 "New",
-                "NewWithKeyManager"
+                "NewWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/aescmac": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewMAC",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/hmac": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewMAC",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAESCMAC",
+                "NewHMAC",
+                "ValidateCMACParams",
+                "ValidateHMACParams"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/monitoring": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewContext",
+                "NewKeysetInfo"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/prf": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/prf",
-                "github.com/google/tink/go/prf"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "AESCMACPRFKeyTemplate",
                 "HKDFSHA256PRFKeyTemplate",
                 "HMACSHA256PRFKeyTemplate",
                 "HMACSHA512PRFKeyTemplate",
                 "NewPRFSet",
-                "NewPRFSetWithKeyManager"
+                "NewPRFSetWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/aescmacprf": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/hkdfprf": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/hmacprf": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAESCMACPRF",
+                "NewHKDFPRF",
+                "NewHMACPRF",
+                "ValidateAESCMACPRFParams",
+                "ValidateHKDFPRFParams",
+                "ValidateHMACPRFParams"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/secretdata": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewBytesFromData",
+                "NewBytesFromRand"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/signature": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/signature",
-                "github.com/google/tink/go/signature"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "ECDSAP256KeyTemplate",
                 "ECDSAP256KeyWithoutPrefixTemplate",
-                "ECDSAP384KeyTemplate",
+                "ECDSAP256RawKeyTemplate",
                 "ECDSAP384KeyWithoutPrefixTemplate",
+                "ECDSAP384SHA384KeyTemplate",
+                "ECDSAP384SHA384KeyWithoutPrefixTemplate",
+                "ECDSAP384SHA512KeyTemplate",
                 "ECDSAP521KeyTemplate",
                 "ECDSAP521KeyWithoutPrefixTemplate",
                 "ED25519KeyTemplate",
                 "ED25519KeyWithoutPrefixTemplate",
                 "NewSigner",
-                "NewSignerWithKeyManager",
+                "NewSignerWithConfig",
                 "NewVerifier",
-                "NewVerifierWithKeyManager"
+                "NewVerifierWithConfig",
+                "RSA_SSA_PKCS1_3072_SHA256_F4_Key_Template",
+                "RSA_SSA_PKCS1_3072_SHA256_F4_RAW_Key_Template",
+                "RSA_SSA_PKCS1_4096_SHA512_F4_Key_Template",
+                "RSA_SSA_PKCS1_4096_SHA512_F4_RAW_Key_Template",
+                "RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template",
+                "RSA_SSA_PSS_3072_SHA256_32_F4_Raw_Key_Template",
+                "RSA_SSA_PSS_4096_SHA512_64_F4_Key_Template",
+                "RSA_SSA_PSS_4096_SHA512_64_F4_Raw_Key_Template"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/compositemldsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/ecdsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyFromPublicKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/ed25519": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyWithPublicKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/mldsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyWithPublicKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/rsassapss": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/slhdsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewParameters",
+                "NewPrivateKey",
+                "NewPrivateKeyWithPublicKey",
+                "NewPublicKey",
+                "NewSigner",
+                "NewVerifier",
+                "RegisterPrimitiveConstructors"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "DecodeECDSASignature",
+                "NewECDSASignature",
+                "NewECDSASigner",
+                "NewECDSASignerFromPrivateKey",
+                "NewECDSAVerifier",
+                "NewECDSAVerifierFromPublicKey",
+                "NewED25519Signer",
+                "NewED25519SignerFromPrivateKey",
+                "NewED25519Verifier",
+                "NewED25519VerifierFromPublicKey",
+                "ValidateECDSAParams"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signprehash": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewPrehash",
+                "NewPrehashSigner",
+                "NewPrehashSignerWithConfig",
+                "NewPrehashWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/signprehash/mldsa": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewPrehash",
+                "NewPrehashSigner",
+                "RegisterPrimitiveConstructor"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/streamingaead": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/streamingaead",
-                "github.com/google/tink/go/streamingaead"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "AES128CTRHMACSHA256Segment1MBKeyTemplate",
                 "AES128CTRHMACSHA256Segment4KBKeyTemplate",
@@ -221,108 +680,66 @@
                 "AES256GCMHKDF1MBKeyTemplate",
                 "AES256GCMHKDF4KBKeyTemplate",
                 "New",
-                "NewWithKeyManager"
+                "NewWithConfig"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/aesctrhmac": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/aesgcmhkdf": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewKey",
+                "NewParameters",
+                "RegisterPrimitiveConstructor"
+            ]
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/subtle": {
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
+            "symbols": [
+                "NewAESCTRHMAC",
+                "NewAESGCMHKDF"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased",
-                "github.com/google/tink/go/streamingaead/subtle/noncebased"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "NewReader",
                 "NewWriter"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/subtle": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/subtle",
-                "github.com/google/tink/go/subtle"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "ComputeHKDF",
                 "ComputeHash",
-                "ComputeSharedSecret",
+                "ComputeSharedSecretX25519",
                 "ConvertCurveName",
                 "ConvertHashName",
-                "DecodeECDSASignature",
-                "GenerateECDHKeyPair",
-                "GenerateRSAKey",
+                "GeneratePrivateKeyX25519",
                 "GetCurve",
-                "GetECPrivateKey",
                 "GetHashDigestSize",
                 "GetHashFunc",
-                "NewAESCMAC",
-                "NewAESCMACPRF",
-                "NewAESCTR",
-                "NewAESCTRHMAC",
-                "NewAESGCM",
-                "NewAESGCMHKDF",
-                "NewAESGCMSIV",
-                "NewAESSIV",
                 "NewBigIntFromHex",
-                "NewChaCha20Poly1305",
-                "NewECDSASignature",
-                "NewECDSASigner",
-                "NewECDSASignerFromPrivateKey",
-                "NewECDSAVerifier",
-                "NewECDSAVerifierFromPublicKey",
-                "NewECIESAEADHKDFHybridDecrypt",
-                "NewECIESAEADHKDFHybridEncrypt",
-                "NewED25519Signer",
-                "NewED25519SignerFromPrivateKey",
-                "NewED25519Verifier",
-                "NewED25519VerifierFromPublicKey",
-                "NewEncryptThenAuthenticate",
-                "NewHKDFPRF",
-                "NewHMAC",
-                "NewHMACPRF",
-                "NewKWP",
-                "NewPolyval",
-                "NewXChaCha20Poly1305",
-                "PointDecode",
-                "PointEncode",
-                "ValidateAESCMACPRFParams",
-                "ValidateAESKeySize",
-                "ValidateCMACParams",
-                "ValidateECDSAParams",
-                "ValidateHKDFPRFParams",
-                "ValidateHMACPRFParams",
-                "ValidateHMACParams"
+                "PublicFromPrivateX25519"
             ]
         },
         "github.com/tink-crypto/tink-go/v2/subtle/random": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/subtle/random",
-                "github.com/google/tink/go/subtle/random"
-            ],
+            "version": "v2.9.0",
+            "commit": "991d2dc20e84ca1159209bab9212c960eb893a2f",
             "symbols": [
                 "GetRandomBytes",
                 "GetRandomUint32"
-            ]
-        },
-        "github.com/tink-crypto/tink-go/v2/testing/fakekms": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/testing/fakekms",
-                "github.com/google/tink/go/testing/fakekms"
-            ],
-            "symbols": [
-                "NewClient",
-                "NewKeyURI"
-            ]
-        },
-        "github.com/tink-crypto/tink-go/v2/testutil": {
-            "version": "unknown",
-            "paths": [
-                "github.com/tink-crypto/tink-go/v2/testutil",
-                "github.com/google/tink/go/testutil"
-            ],
-            "symbols": [
-                "PopulateSuite"
             ]
         }
     }

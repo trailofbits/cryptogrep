@@ -1,15 +1,17 @@
 package fixtures
 
 import (
-	"github.com/google/tink/go/aead"
-	"github.com/google/tink/go/keyset"
+	"context"
+
+	"github.com/tink-crypto/tink-go-awskms/v3/integration/awskms"
+	"github.com/tink-crypto/tink-go/v2/aead"
 	registry "github.com/tink-crypto/tink-go/v2/core/registry"
-	"github.com/tink-crypto/tink-go-awskms/v2/integration/awskms"
+	"github.com/tink-crypto/tink-go/v2/keyset"
 )
 
 func Tink() {
 	handle, _ := keyset.NewHandle(aead.AES256GCMKeyTemplate())  // expect: key | generate-key |, AES-256-GCM | | 256
 	primitive, _ := aead.New(handle)  // expect: aead | | unknown
 	registry.NewKey(nil)  // expect: key | generate-key |
-	awskms.NewClient("aws-kms://")  // expect: library | |
+	awskms.NewClient(context.Background(), "aws-kms://")  // expect: library | |
 }

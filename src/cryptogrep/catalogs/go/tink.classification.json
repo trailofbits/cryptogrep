@@ -2,13 +2,159 @@
     "library": "Tink",
     "version": 3,
     "modules": {
-        "github.com/tink-crypto/tink-go/v2/aead": {
+        "github.com/tink-crypto/tink-go-awskms/v3/integration/awskms": {
+            "version": "v3.0.0",
+            "default": {
+                "note": "KMS client or client option; it holds no keys of its own and only calls the KMS"
+            },
             "symbols": {
-                "AES256GCMKeyTemplate": {
+                "NewAEADWithContext": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote AEAD: the KMS key decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms": {
+            "version": "v2.4.0",
+            "default": {
+                "note": "KMS client or client option; it holds no keys of its own and only calls the KMS"
+            },
+            "symbols": {
+                "GetAEADWithContext": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote AEAD: the KMS key decides the algorithm"
+                },
+                "NewGRPCMAC": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote MAC: the Cloud KMS key decides the algorithm"
+                },
+                "NewGRPCSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "remote signer: the Cloud KMS key decides the algorithm"
+                },
+                "NewGRPCVerifier": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "note": "local verifier for a Cloud KMS public key, which decides the algorithm"
+                },
+                "NewGRPCVerifierFromPublicKey": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "verify",
+                    "note": "local verifier; argument 2 is the Cloud KMS algorithm (ECDSA, RSA, Ed25519 or ML-DSA)"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault": {
+            "version": "v2.5.0",
+            "default": {
+                "note": "KMS client or client option; it holds no keys of its own and only calls the KMS"
+            },
+            "symbols": {
+                "NewAEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "remote AEAD: Vault's transit key decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "AES128GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "AES256GCM": {
                     "algorithm": "AES-GCM",
                     "key_bits": 256
                 },
+                "AES128GCMSIV": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": 128
+                },
+                "AES256GCMSIV": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": 256
+                },
+                "XAES256GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: X-AES-GCM (C2SP XAES-256-GCM): AES-256-GCM under a per-message key derived from the 32-byte key with AES-CMAC (NIST SP 800-108 counter-mode KDF); the registry has no X-AES-GCM entry"
+                },
+                "NewKMSEnvelopeAEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "envelope encryption: the data key's algorithm comes from the template in argument 1; the KMS key that wraps it is the remote AEAD in argument 2"
+                }
+            },
+            "symbols": {
+                "AES128CTRHMACSHA256KeyTemplate": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": 128,
+                    "hash": "SHA-256",
+                    "note": "16-byte AES key, 32-byte HMAC-SHA-256 key, 16-byte tag"
+                },
+                "AES256CTRHMACSHA256KeyTemplate": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": 256,
+                    "hash": "SHA-256",
+                    "note": "32-byte AES key, 32-byte HMAC-SHA-256 key, 32-byte tag"
+                },
+                "ChaCha20Poly1305KeyTemplate": {
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "XChaCha20Poly1305KeyTemplate": {
+                    "algorithm": "XChaCha20-Poly1305"
+                },
+                "CreateKMSEnvelopeAEADKeyTemplate": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "envelope encryption: the data key's algorithm comes from the template in argument 2; argument 1 is the KMS key URI"
+                },
+                "KMSEnvelopeAEADKeyTemplate": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "envelope encryption: the data key's algorithm comes from the template in argument 2; argument 1 is the KMS key URI"
+                },
                 "New": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the keyset decides the algorithm"
+                },
+                "NewWithConfig": {
                     "primitive": "aead",
                     "algorithm": {
                         "unknown": "set-elsewhere"
@@ -17,29 +163,2354 @@
                 }
             }
         },
+        "github.com/tink-crypto/tink-go/v2/aead/aesctrhmac": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's fields give the AES key size and the HMAC hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/aesgcm": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's KeySizeInBytes gives the key size"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewAEAD": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1 is the key size in bytes"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/chacha20poly1305": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "note": "key parameters, the typed equivalent of a key template"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewAESCTR": {
+                    "algorithm": "AES-CTR",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "NewAESGCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "NewAESGCMSIV": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "NewChaCha20Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "NewXChaCha20Poly1305": {
+                    "algorithm": "XChaCha20-Poly1305"
+                },
+                "NewEncryptThenAuthenticate": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "generic encrypt-then-MAC: the cipher in argument 1 and the MAC in argument 2 decide the algorithm"
+                },
+                "NewPolyval": {
+                    "asset_type": "utility",
+                    "note": "POLYVAL, the universal hash inside AES-GCM-SIV (RFC 8452); not in the registry and not a MAC on its own"
+                },
+                "ValidateAESKeySize": {
+                    "algorithm": "AES",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate",
+                    "note": "argument 1 is the key size in bytes"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/xaesgcm": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry; argument 2 is the salt size"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "parse",
+                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
+                },
+                "NewAEAD": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: X-AES-GCM: AES-256-GCM under a per-message key derived with AES-CMAC (NIST SP 800-108); the registry has no X-AES-GCM entry"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/aead/xchacha20poly1305": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "XChaCha20-Poly1305",
+                    "note": "key parameters, the typed equivalent of a key template"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "XChaCha20-Poly1305",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/core/cryptofmt": {
+            "version": "v2.9.0",
+            "default": {
+                "note": "computes the Tink output prefix (key ID header) of a key"
+            }
+        },
         "github.com/tink-crypto/tink-go/v2/core/registry": {
+            "version": "v2.9.0",
+            "default": {
+                "note": "registry of key managers and KMS clients"
+            },
             "symbols": {
                 "NewKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
                     "operation": "generate-key"
+                },
+                "NewKeyData": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "generate-key"
+                },
+                "Primitive": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the key type URL in argument 1 selects the primitive and algorithm"
+                },
+                "PrimitiveFromKeyData": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the key data in argument 1 selects the primitive and algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/daead": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "New": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "deterministic AEAD; the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "AESSIVKeyTemplate": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": 256,
+                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/daead/aessiv": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1 is the key size in bytes (32, 48 or 64: two AES keys)"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewDeterministicAEAD": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/daead/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewAESSIV": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": 256,
+                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "NewHybridDecrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "the keyset decides the algorithm"
+                },
+                "NewHybridEncrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(P-256, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Raw_Key_Template": {
+                    "algorithm": "HPKE",
+                    "curve": "Curve25519",
+                    "hash": "SHA-256",
+                    "note": "HPKE (RFC 9180) with DHKEM(X25519, HKDF-SHA256) and HKDF-SHA256; the AEAD is in the name"
+                },
+                "ECIESHKDFAES128CTRHMACSHA256KeyTemplate": {
+                    "algorithm": "ECIES",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "ECIES on P-256 with HKDF-SHA-256 and an AES-128-CTR-HMAC-SHA-256 DEM, uncompressed points"
+                },
+                "ECIESHKDFAES128GCMKeyTemplate": {
+                    "algorithm": "ECIES",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "ECIES on P-256 with HKDF-SHA-256 and an AES-128-GCM DEM, uncompressed points"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/ecies": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's fields give the curve (NIST or X25519), the HKDF hash and the DEM"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKeyFromPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewHybridEncrypt": {
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt"
+                },
+                "NewHybridDecrypt": {
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/hpke": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's fields give the KEM, KDF and AEAD IDs. UNSURE: the KEM may be X-Wing or ML-KEM, which have no curve"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters; the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters; the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
+                },
+                "NewPrivateKeyFromPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters; the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
+                },
+                "NewHybridEncrypt": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "note": "the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
+                },
+                "NewHybridDecrypt": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "the KEM (DHKEM on a NIST curve or X25519, X-Wing, ML-KEM-768 or ML-KEM-1024) comes from the parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/hybrid/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "ComputeSharedSecret": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "GenerateECDHKeyPair": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key"
+                },
+                "GetCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "GetECPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "note": "builds an EC private key from its scalar bytes"
+                },
+                "PointDecode": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "note": "point format selected by argument 2"
+                },
+                "PointEncode": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "serialize",
+                    "note": "point format selected by argument 2"
+                },
+                "NewECIESAEADHKDFHybridDecrypt": {
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "decrypt",
+                    "note": "the DEM is the helper in argument 5"
+                },
+                "NewECIESAEADHKDFHybridEncrypt": {
+                    "algorithm": "ECIES",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "encrypt",
+                    "note": "the DEM is the helper in argument 5"
+                },
+                "SerializePrimaryPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "HPKE",
+                    "operation": "serialize",
+                    "note": "the HPKE KEM encoding (RFC 9180 SerializePublicKey) of the keyset's primary public key"
+                },
+                "KeysetHandleFromSerializedPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "HPKE",
+                    "operation": "parse",
+                    "note": "reads an HPKE KEM-encoded public key (RFC 9180) into a keyset"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset": {
+            "version": "v2.9.0",
+            "symbols": {
+                "Read": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "note": "reads an unencrypted keyset"
+                },
+                "Write": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "serialize",
+                    "note": "writes a keyset unencrypted"
+                },
+                "KeysetHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "note": "wraps cleartext keyset material in a handle"
+                },
+                "KeysetMaterial": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "serialize",
+                    "note": "exports a handle's cleartext key material"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                },
+                "HS256": {
+                    "algorithm": "HMAC-SHA-256",
+                    "note": "JWT key template for JWS HS256"
+                },
+                "RawHS256": {
+                    "algorithm": "HMAC-SHA-256",
+                    "note": "JWT key template for JWS HS256, without a key ID"
+                },
+                "HS384": {
+                    "algorithm": "HMAC-SHA-384",
+                    "note": "JWT key template for JWS HS384"
+                },
+                "RawHS384": {
+                    "algorithm": "HMAC-SHA-384",
+                    "note": "JWT key template for JWS HS384, without a key ID"
+                },
+                "HS512": {
+                    "algorithm": "HMAC-SHA-512",
+                    "note": "JWT key template for JWS HS512"
+                },
+                "RawHS512": {
+                    "algorithm": "HMAC-SHA-512",
+                    "note": "JWT key template for JWS HS512, without a key ID"
+                },
+                "ES256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS ES256"
+                },
+                "RawES256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS ES256, without a key ID"
+                },
+                "ES384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS ES384"
+                },
+                "RawES384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS ES384, without a key ID"
+                },
+                "ES512": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS ES512"
+                },
+                "RawES512": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS ES512, without a key ID"
+                },
+                "RS256_2048_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 2048,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS RS256"
+                },
+                "RawRS256_2048_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 2048,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS RS256, without a key ID"
+                },
+                "RS256_3072_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS RS256"
+                },
+                "RawRS256_3072_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS RS256, without a key ID"
+                },
+                "RS384_3072_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS RS384"
+                },
+                "RawRS384_3072_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS RS384, without a key ID"
+                },
+                "RS512_4096_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS RS512"
+                },
+                "RawRS512_4096_": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS RS512, without a key ID"
+                },
+                "PS256_2048_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 2048,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS PS256"
+                },
+                "RawPS256_2048_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 2048,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS PS256, without a key ID"
+                },
+                "PS256_3072_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS PS256"
+                },
+                "RawPS256_3072_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "JWT key template for JWS PS256, without a key ID"
+                },
+                "PS384_3072_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS PS384"
+                },
+                "RawPS384_3072_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-384",
+                    "note": "JWT key template for JWS PS384, without a key ID"
+                },
+                "PS512_4096_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS PS512"
+                },
+                "RawPS512_4096_": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "JWT key template for JWS PS512, without a key ID"
+                },
+                "NewMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "JWT MAC (HS256, HS384 or HS512); the keyset decides the algorithm"
+                },
+                "NewSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "JWT signer; the keyset decides the algorithm"
+                },
+                "NewVerifier": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "note": "JWT verifier; the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "NewValidator": {
+                    "asset_type": "protocol",
+                    "protocol": "jose",
+                    "operation": "validate",
+                    "note": "validates a JWT's claims (issuer, audience, expiry)"
+                },
+                "NewRawJWT": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "note": "builds an unsigned JWT from claims"
+                },
+                "NewRawJWTFromJSON": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "operation": "parse",
+                    "note": "builds an unsigned JWT from a JSON payload"
+                },
+                "JWKSetToPublicKeysetHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "material_format": "jwk",
+                    "note": "reads a JWK set of public keys into a keyset"
+                },
+                "JWKSetFromPublicKeysetHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "serialize",
+                    "material_format": "jwk",
+                    "note": "writes a public keyset as a JWK set"
+                },
+                "IsExpirationErr": {
+                    "note": "tells whether an error is a JWT expiry error"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtecdsa": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "JWT key parameters; argument 2 is ES256, ES384 or ES512"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKeyFromPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwthmac": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "JWT key parameters; argument 3 is HS256, HS384 or HS512, argument 1 the key size in bytes"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "HMAC",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtmldsa": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ML-DSA",
+                    "note": "JWT key parameters; argument 2 selects ML-DSA-44, ML-DSA-65 or ML-DSA-87"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKeyFromPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapkcs1": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "JWT key parameters; argument 1's fields give the modulus size and the algorithm (hash)"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "JWT key parameters; argument 1's fields give the modulus size and the algorithm (hash)"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/keyderivation": {
+            "version": "v2.9.0",
+            "symbols": {
+                "New": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "note": "keyset deriver; the keyset decides the algorithm"
+                },
+                "NewWithConfig": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "note": "keyset deriver; the keyset decides the algorithm"
+                },
+                "CreatePRFBasedKeyTemplate": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "template for keys derived with the PRF in argument 1 (HKDF in Tink); argument 2 is the derived key's template"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters: the PRF's parameters in argument 1, the derived key's in argument 2"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "note": "builds a key derivation key object from the PRF key in argument 2"
+                },
+                "NewKeyDeriver": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key",
+                    "note": "the PRF key decides the algorithm"
                 }
             }
         },
         "github.com/tink-crypto/tink-go/v2/keyset": {
+            "version": "v2.9.0",
             "symbols": {
+                "NewBinaryReader": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "note": "creates a reader of Tink's binary (protobuf) keyset format; the keyset is read later by keyset.Read or insecurecleartextkeyset.Read"
+                },
+                "NewJSONReader": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "note": "creates a reader of Tink's JSON keyset format; the keyset is read later by keyset.Read or insecurecleartextkeyset.Read"
+                },
+                "NewBinaryWriter": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "serialize",
+                    "note": "creates a writer of Tink's binary (protobuf) keyset format"
+                },
+                "NewJSONWriter": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "serialize",
+                    "note": "creates a writer of Tink's JSON keyset format"
+                },
                 "NewHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
                     "operation": "generate-key"
+                },
+                "NewHandleWithNoSecrets": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "note": "wraps a keyset that holds no secret key material (public keys only)"
+                },
+                "NewManager": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "configure",
+                    "note": "keyset manager, which adds, rotates, enables and disables keys"
+                },
+                "NewManagerFromHandle": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "configure",
+                    "note": "keyset manager, which adds, rotates, enables and disables keys"
+                },
+                "Read": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "decrypt",
+                    "note": "reads a keyset encrypted with the master-key AEAD in argument 2"
+                },
+                "ReadWithAssociatedData": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "decrypt",
+                    "note": "reads a keyset encrypted with the master-key AEAD in argument 2"
+                },
+                "ReadWithContext": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "decrypt",
+                    "note": "reads a keyset encrypted with the master-key AEAD in argument 3"
+                },
+                "ReadWithNoSecrets": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "note": "reads a keyset that holds no secret key material"
+                },
+                "Validate": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "validate",
+                    "note": "checks a keyset's structure"
+                },
+                "ValidateKeyVersion": {
+                    "note": "compares a key's version number with the supported maximum"
+                },
+                "AsPrimary": {
+                    "note": "option for Manager.AddKey: make the key primary"
+                },
+                "WithFixedID": {
+                    "note": "option for Manager.AddKey: the key ID"
+                },
+                "WithStatus": {
+                    "note": "option for Manager.AddKey: the key status"
+                },
+                "WithAnnotations": {
+                    "note": "option for reading a keyset: monitoring annotations"
                 }
             }
         },
-        "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms": {
+        "github.com/tink-crypto/tink-go/v2/kwp/subtle": {
+            "version": "v2.9.0",
             "symbols": {
-                "NewClient": {
-                    "note": "AWS KMS client"
+                "NewKWP": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
                 }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/mac": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "HMACSHA256": {
+                    "algorithm": "HMAC-SHA-256"
+                },
+                "HMACSHA512": {
+                    "algorithm": "HMAC-SHA-512"
+                },
+                "New": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "AESCMACTag128KeyTemplate": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": 256,
+                    "note": "32-byte key, 16-byte tag"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/aescmac": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's KeySizeInBytes gives the key size"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewMAC": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/hmac": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's HashType gives the hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "HMAC",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/mac/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewAESCMAC": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "authenticate"
+                },
+                "NewHMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "authenticate"
+                },
+                "ValidateCMACParams": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate",
+                    "note": "argument 1 is the key size in bytes"
+                },
+                "ValidateHMACParams": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/monitoring": {
+            "version": "v2.9.0",
+            "default": {
+                "note": "monitoring context and keyset information for Tink's monitoring hooks"
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/prf": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "NewPRFSet": {
+                    "primitive": [
+                        "kdf",
+                        "mac"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "UNSURE: a keyed PRF set (HMAC, HKDF or AES-CMAC); the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "AESCMACPRFKeyTemplate": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": 256,
+                    "note": "AES-CMAC used as a PRF, 32-byte key"
+                },
+                "HKDFSHA256PRFKeyTemplate": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "note": "HKDF used as a PRF, 32-byte key, empty salt"
+                },
+                "HMACSHA256PRFKeyTemplate": {
+                    "algorithm": "HMAC-SHA-256",
+                    "note": "HMAC used as a PRF, 32-byte key"
+                },
+                "HMACSHA512PRFKeyTemplate": {
+                    "algorithm": "HMAC-SHA-512",
+                    "note": "HMAC used as a PRF, 64-byte key"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/aescmacprf": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "AES-CMAC PRF key parameters; argument 1 is the key size in bytes"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "builds an AES-CMAC PRF key object from its key bytes"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/hkdfprf": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "HKDF PRF key parameters; argument 2 is the hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "HKDF",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/hmacprf": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "HMAC PRF key parameters; argument 2 is the hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "HMAC",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/prf/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewAESCMACPRF": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "AES-CMAC used as a PRF"
+                },
+                "NewHKDFPRF": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "HKDF used as a PRF"
+                },
+                "NewHMACPRF": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "HMAC used as a PRF"
+                },
+                "ValidateAESCMACPRFParams": {
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate",
+                    "note": "argument 1 is the key size in bytes"
+                },
+                "ValidateHKDFPRFParams": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate"
+                },
+                "ValidateHMACPRFParams": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "validate"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/secretdata": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewBytesFromRand": {
+                    "algorithm": "OS-RNG",
+                    "operation": "generate-random",
+                    "note": "random secret bytes from crypto/rand"
+                },
+                "NewBytesFromData": {
+                    "note": "wraps existing secret bytes; needs an insecuresecretdataaccess.Token"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "ECDSAP256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "DER signatures, except the Raw template's IEEE P1363"
+                },
+                "ECDSAP384SHA384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "DER signatures"
+                },
+                "ECDSAP384SHA512": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-512",
+                    "note": "DER signatures"
+                },
+                "ECDSAP521": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512",
+                    "note": "DER signatures"
+                },
+                "ED25519": {
+                    "algorithm": "Ed25519"
+                },
+                "NewSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "the keyset decides the algorithm"
+                },
+                "NewVerifier": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "note": "the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "ECDSAP384KeyWithoutPrefixTemplate": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-512",
+                    "note": "SHA-512, not SHA-384 (Tink's docs and source); DER signatures"
+                },
+                "RSA_SSA_PKCS1_3072_SHA256_F4_Key_Template": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PKCS1_3072_SHA256_F4_RAW_Key_Template": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PKCS1_4096_SHA512_F4_Key_Template": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PKCS1_4096_SHA512_F4_RAW_Key_Template": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "SHA-256 for MGF1 too, 32-byte salt, public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PSS_3072_SHA256_32_F4_Raw_Key_Template": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 3072,
+                    "hash": "SHA-256",
+                    "note": "SHA-256 for MGF1 too, 32-byte salt, public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PSS_4096_SHA512_64_F4_Key_Template": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "SHA-512 for MGF1 too, 64-byte salt, public exponent 65537 (F4)"
+                },
+                "RSA_SSA_PSS_4096_SHA512_64_F4_Raw_Key_Template": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": 4096,
+                    "hash": "SHA-512",
+                    "note": "SHA-512 for MGF1 too, 64-byte salt, public exponent 65537 (F4)"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/compositemldsa": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "Composite-ML-DSA",
+                    "note": "key parameters; argument 1 is the classical algorithm (Ed25519, ECDSA or RSA), argument 2 the ML-DSA instance"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "verify"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/ecdsa": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "key parameters, the typed equivalent of a key template"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "NewPrivateKeyFromPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/ed25519": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "Ed25519",
+                    "note": "key parameters, the typed equivalent of a key template"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
+                },
+                "NewPrivateKeyWithPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/mldsa": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "ML-DSA",
+                    "note": "key parameters; argument 1 selects ML-DSA-44, ML-DSA-65 or ML-DSA-87"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "ML-DSA",
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "ML-DSA",
+                    "operation": "verify"
+                },
+                "NewPrivateKeyWithPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "key parameters, the typed equivalent of a key template"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/rsassapss": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1's fields give the modulus size, the hashes and the salt length"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/slhdsa": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "SLH-DSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "key parameters; argument 1 is the hash (SHA-2 or SHAKE), argument 2 the key size, argument 3 the signature type (fast or small)"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "SLH-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "SLH-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                },
+                "NewSigner": {
+                    "algorithm": "SLH-DSA",
+                    "operation": "sign"
+                },
+                "NewVerifier": {
+                    "algorithm": "SLH-DSA",
+                    "operation": "verify"
+                },
+                "NewPrivateKeyWithPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "SLH-DSA",
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signature/subtle": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "NewED25519Signer": {
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "NewED25519Verifier": {
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
+                }
+            },
+            "symbols": {
+                "DecodeECDSASignature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "an ECDSA signature value: DER or IEEE P1363, by argument 2"
+                },
+                "NewECDSASignature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "note": "builds an ECDSA signature value from r and s"
+                },
+                "NewECDSASigner": {
+                    "algorithm": "ECDSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "sign"
+                },
+                "NewECDSASignerFromPrivateKey": {
+                    "algorithm": "ECDSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign"
+                },
+                "NewECDSAVerifier": {
+                    "algorithm": "ECDSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "verify"
+                },
+                "NewECDSAVerifierFromPublicKey": {
+                    "algorithm": "ECDSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify"
+                },
+                "ValidateECDSAParams": {
+                    "algorithm": "ECDSA",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "validate"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signprehash": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "NewPrehashSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "note": "signs prehashed messages (ML-DSA external mu); the keyset decides the algorithm"
+                },
+                "NewPrehashWithConfig": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "note": "UNSURE: computes the prehash (ML-DSA external mu) that a prehash signer signs; the keyset decides the algorithm"
+                }
+            },
+            "symbols": {
+                "NewPrehash": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "hash",
+                    "note": "UNSURE: computes the prehash (ML-DSA external mu) that a prehash signer signs; the keyset decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/signprehash/mldsa": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewPrehash": {
+                    "algorithm": "ML-DSA",
+                    "operation": "hash",
+                    "note": "UNSURE: computes the prehash (ML-DSA external mu) that a prehash signer signs"
+                },
+                "NewPrehashSigner": {
+                    "algorithm": "ML-DSA",
+                    "operation": "sign",
+                    "note": "signs an ML-DSA external mu"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "AES128CTRHMACSHA256Segment": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": 128,
+                    "hash": "SHA-256",
+                    "note": "streaming: HKDF-SHA-256 derives per-stream AES-128-CTR and HMAC-SHA-256 keys"
+                },
+                "AES256CTRHMACSHA256Segment": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": 256,
+                    "hash": "SHA-256",
+                    "note": "streaming: HKDF-SHA-256 derives per-stream AES-256-CTR and HMAC-SHA-256 keys"
+                },
+                "AES128GCMHKDF": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "streaming: HKDF-SHA-256 derives a per-stream AES-128-GCM key"
+                },
+                "AES256GCMHKDF": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "streaming: HKDF-SHA-256 derives a per-stream AES-256-GCM key"
+                },
+                "New": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "streaming AEAD; the keyset decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/aesctrhmac": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "streaming key parameters; argument 1's fields give the derived key size, the HKDF hash and the HMAC hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/aesgcmhkdf": {
+            "version": "v2.9.0",
+            "prefixes": {
+                "Register": {
+                    "note": "registers a primitive constructor in a config; takes an internalapi.Token, so it is not callable outside Tink"
+                }
+            },
+            "symbols": {
+                "NewParameters": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "streaming key parameters; argument 1's fields give the derived key size and the HKDF hash"
+                },
+                "NewKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its key material and parameters"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewAESCTRHMAC": {
+                    "algorithm": "AES-CTR-HMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "note": "streaming; argument 2 is the HKDF hash, argument 4 the HMAC hash"
+                },
+                "NewAESGCMHKDF": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "streaming; HKDF with the hash in argument 2 derives per-stream keys"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased": {
+            "version": "v2.9.0",
+            "symbols": {
+                "NewReader": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "decrypt",
+                    "note": "segmented stream decryption; the segment decrypter in argument 1's parameters decides the algorithm"
+                },
+                "NewWriter": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "encrypt",
+                    "note": "segmented stream encryption; the segment encrypter in argument 1's parameters decides the algorithm"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/subtle": {
+            "version": "v2.9.0",
+            "symbols": {
+                "ComputeHKDF": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key"
+                },
+                "ComputeHash": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "hash"
+                },
+                "ComputeSharedSecretX25519": {
+                    "algorithm": "X25519",
+                    "operation": "derive-key"
+                },
+                "ConvertCurveName": {
+                    "note": "normalizes a curve name"
+                },
+                "ConvertHashName": {
+                    "note": "normalizes a hash name"
+                },
+                "GeneratePrivateKeyX25519": {
+                    "algorithm": "X25519",
+                    "operation": "generate-key"
+                },
+                "GetCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
+                },
+                "GetHashDigestSize": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "inspect"
+                },
+                "GetHashFunc": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "returns the hash constructor named by argument 1"
+                },
+                "NewBigIntFromHex": {
+                    "note": "parses a hexadecimal big integer"
+                },
+                "PublicFromPrivateX25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "note": "computes the X25519 public key of a private key"
+                }
+            }
+        },
+        "github.com/tink-crypto/tink-go/v2/subtle/random": {
+            "version": "v2.9.0",
+            "default": {
+                "algorithm": "OS-RNG",
+                "operation": "generate-random",
+                "note": "reads crypto/rand"
             }
         }
     }

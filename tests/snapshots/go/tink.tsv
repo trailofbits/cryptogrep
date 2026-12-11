@@ -1,0 +1,380 @@
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewAEADWithContext	aead		unknown	primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewClient	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewClientWithCredentials	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewClientWithKMS	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	NewClientWithOptions	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	WithCredentialPath	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	WithEncryptionContextName	library				default
+github.com/tink-crypto/tink-go-awskms/v3/integration/awskms	WithKMS	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GetAEADWithContext	aead		unknown	primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClient	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClientWithOptions	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCMAC	mac		unknown	primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCSigner	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifier	signature	verify	unknown	primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifierFromPublicKey	signature	verify	unknown	primitive=signature;algorithm=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	WithGoogleAPIClientOptions	library				default
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	WithTransport	library				default
+github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault	NewAEAD	aead		unknown	primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault	NewClient	library				default
+github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault	NewClientWithAEADOptions	library				default
+github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault	WithLegacyContextParamater	library				default
+github.com/tink-crypto/tink-go/v2/aead	AES128CTRHMACSHA256KeyTemplate	AES-128-CTR-HMAC-SHA-256		128	key_bits=128;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/aead	AES128GCMKeyTemplate	AES-128-GCM		128	key_bits=128	prefix:AES128GCM
+github.com/tink-crypto/tink-go/v2/aead	AES128GCMNoPrefixKeyTemplate	AES-128-GCM		128	key_bits=128	prefix:AES128GCM
+github.com/tink-crypto/tink-go/v2/aead	AES128GCMSIVKeyTemplate	AES-128-GCM-SIV		128	key_bits=128	prefix:AES128GCMSIV
+github.com/tink-crypto/tink-go/v2/aead	AES256CTRHMACSHA256KeyTemplate	AES-256-CTR-HMAC-SHA-256		256	key_bits=256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/aead	AES256GCMKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:AES256GCM
+github.com/tink-crypto/tink-go/v2/aead	AES256GCMNoPrefixKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:AES256GCM
+github.com/tink-crypto/tink-go/v2/aead	AES256GCMSIVKeyTemplate	AES-256-GCM-SIV		256	key_bits=256	prefix:AES256GCMSIV
+github.com/tink-crypto/tink-go/v2/aead	AES256GCMSIVNoPrefixKeyTemplate	AES-256-GCM-SIV		256	key_bits=256	prefix:AES256GCMSIV
+github.com/tink-crypto/tink-go/v2/aead	ChaCha20Poly1305KeyTemplate	ChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead	CreateKMSEnvelopeAEADKeyTemplate	aead		unknown	primitive=aead;algorithm=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/aead	KMSEnvelopeAEADKeyTemplate	aead		unknown	primitive=aead;algorithm=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/aead	New	aead		unknown	primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/aead	NewKMSEnvelopeAEAD2	aead		unknown	primitive=aead;algorithm=selected-by-argument:1	prefix:NewKMSEnvelopeAEAD
+github.com/tink-crypto/tink-go/v2/aead	NewKMSEnvelopeAEADWithContext	aead		unknown	primitive=aead;algorithm=selected-by-argument:1	prefix:NewKMSEnvelopeAEAD
+github.com/tink-crypto/tink-go/v2/aead	NewWithConfig	aead		unknown	primitive=aead;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/aead	XAES256GCM160BitNonceKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:XAES256GCM
+github.com/tink-crypto/tink-go/v2/aead	XAES256GCM160BitNonceNoPrefixKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:XAES256GCM
+github.com/tink-crypto/tink-go/v2/aead	XAES256GCM192BitNonceKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:XAES256GCM
+github.com/tink-crypto/tink-go/v2/aead	XAES256GCM192BitNonceNoPrefixKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:XAES256GCM
+github.com/tink-crypto/tink-go/v2/aead	XChaCha20Poly1305KeyTemplate	XChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead/aesctrhmac	NewKey	secret key (AES-CTR-HMAC)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesctrhmac	NewParameters	AES-CTR-HMAC		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesctrhmac	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/aead/aesgcm	NewAEAD	AES-GCM		unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesgcm	NewKey	secret key (AES-GCM)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesgcm	NewParameters	AES-GCM		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesgcm	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv	NewKey	secret key (AES-GCM-SIV)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv	NewParameters	AES-GCM-SIV		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/aead/chacha20poly1305	NewKey	secret key (ChaCha20-Poly1305)	parse	256	related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/chacha20poly1305	NewParameters	ChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead/chacha20poly1305	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewAESCTR	AES-CTR		unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewAESGCM	AES-GCM		unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewAESGCMSIV	AES-GCM-SIV		unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewChaCha20Poly1305	ChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewEncryptThenAuthenticate	aead		unknown	primitive=aead;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewPolyval	utility				symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	NewXChaCha20Poly1305	XChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize	AES	validate	unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/xaesgcm	NewAEAD	AES-256-GCM		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/aead/xaesgcm	NewKey	secret key (AES-256-GCM)	parse	256	key_bits=256;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/xaesgcm	NewParameters	AES-256-GCM		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/aead/xchacha20poly1305	NewKey	secret key (XChaCha20-Poly1305)	parse	256	related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/aead/xchacha20poly1305	NewParameters	XChaCha20-Poly1305		256		symbol
+github.com/tink-crypto/tink-go/v2/aead/xchacha20poly1305	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/core/cryptofmt	OutputPrefix	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	ClearKMSClients	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	GetKMSClient	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	GetKeyManager	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	NewKey	key	generate-key		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	NewKeyData	key	generate-key		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	Primitive	unknown		unknown	primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	PrimitiveFromKeyData	unknown		unknown	primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	RegisterKMSClient	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	RegisterKeyManager	library				default
+github.com/tink-crypto/tink-go/v2/core/registry	UnregisterKeyManager	library				default
+github.com/tink-crypto/tink-go/v2/daead	AESSIVKeyTemplate	AES-256-SIV		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/daead	New	aead		unknown	primitive=aead;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/daead	NewWithConfig	aead		unknown	primitive=aead;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewDeterministicAEAD	AES-SIV		unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewKey	secret key (AES-SIV)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters	AES-SIV		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/daead/subtle	NewAESSIV	AES-256-SIV		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template	HPKE-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template	HPKE-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template	HPKE-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template	HPKE-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Raw_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_CHACHA20_POLY1305_Raw_Key_Template	HPKE-Curve25519-SHA-256		128	curve=Curve25519;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	ECIESHKDFAES128CTRHMACSHA256KeyTemplate	ECIES-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	ECIESHKDFAES128GCMKeyTemplate	ECIES-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/hybrid	NewHybridDecrypt	public-key-encryption	decrypt	unknown	primitive=public-key-encryption;algorithm=set-elsewhere	prefix:NewHybridDecrypt
+github.com/tink-crypto/tink-go/v2/hybrid	NewHybridDecryptWithConfig	public-key-encryption	decrypt	unknown	primitive=public-key-encryption;algorithm=set-elsewhere	prefix:NewHybridDecrypt
+github.com/tink-crypto/tink-go/v2/hybrid	NewHybridEncrypt	public-key-encryption	encrypt	unknown	primitive=public-key-encryption;algorithm=set-elsewhere	prefix:NewHybridEncrypt
+github.com/tink-crypto/tink-go/v2/hybrid	NewHybridEncryptWithConfig	public-key-encryption	encrypt	unknown	primitive=public-key-encryption;algorithm=set-elsewhere	prefix:NewHybridEncrypt
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewHybridDecrypt	ECIES	decrypt	unknown	curve=set-elsewhere;hash=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewHybridEncrypt	ECIES	encrypt	unknown	curve=set-elsewhere;hash=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewParameters	ECIES		unknown	curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewPrivateKey	private key (ECIES)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewPrivateKeyFromPublicKey	private key (ECIES)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	NewPublicKey	public key (ECIES)	parse	unknown	curve=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/ecies	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewHybridDecrypt	HPKE	decrypt	unknown	curve=set-elsewhere;hash=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewHybridEncrypt	HPKE	encrypt	unknown	curve=set-elsewhere;hash=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewParameters	HPKE		unknown	curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewPrivateKey	private key (HPKE)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewPrivateKeyFromPublicKey	private key (HPKE)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	NewPublicKey	public key (HPKE)	parse	unknown	curve=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	ComputeSharedSecret	ECDH	derive-key	unknown	curve=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	GenerateECDHKeyPair	ECDH	generate-key	unknown	curve=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	GetCurve	domain parameters		unknown	curve=selected-by-argument:1;related_material=domain-parameters	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	GetECPrivateKey	private key (EC)	parse	unknown	curve=selected-by-argument:1;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	KeysetHandleFromSerializedPublicKey	public key (HPKE)	parse	unknown	related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	NewECIESAEADHKDFHybridDecrypt	ECIES	decrypt	unknown	curve=set-elsewhere;hash=selected-by-argument:3	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	NewECIESAEADHKDFHybridEncrypt	ECIES	encrypt	unknown	curve=set-elsewhere;hash=selected-by-argument:3	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	PointDecode	public key (EC)	parse	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	PointEncode	public key (EC)	serialize	unknown	curve=selected-by-argument:1;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/hybrid/subtle	SerializePrimaryPublicKey	public key (HPKE)	serialize	unknown	related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetHandle	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetMaterial	key	serialize		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Read	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Write	key	serialize		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/jwt	ES256Template	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:ES256
+github.com/tink-crypto/tink-go/v2/jwt	ES384Template	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	prefix:ES384
+github.com/tink-crypto/tink-go/v2/jwt	ES512Template	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	prefix:ES512
+github.com/tink-crypto/tink-go/v2/jwt	HS256Template	HMAC-SHA-256				prefix:HS256
+github.com/tink-crypto/tink-go/v2/jwt	HS384Template	HMAC-SHA-384				prefix:HS384
+github.com/tink-crypto/tink-go/v2/jwt	HS512Template	HMAC-SHA-512				prefix:HS512
+github.com/tink-crypto/tink-go/v2/jwt	IsExpirationErr	library				symbol
+github.com/tink-crypto/tink-go/v2/jwt	JWKSetFromPublicKeysetHandle	public key	serialize		related_material=public-key;material_format=jwk	symbol
+github.com/tink-crypto/tink-go/v2/jwt	JWKSetToPublicKeysetHandle	public key	parse		related_material=public-key;material_format=jwk	symbol
+github.com/tink-crypto/tink-go/v2/jwt	NewMAC	HMAC			hash=set-elsewhere	prefix:NewMAC
+github.com/tink-crypto/tink-go/v2/jwt	NewMACWithConfig	HMAC			hash=set-elsewhere	prefix:NewMAC
+github.com/tink-crypto/tink-go/v2/jwt	NewRawJWT	token			related_material=token	symbol
+github.com/tink-crypto/tink-go/v2/jwt	NewRawJWTFromJSON	token	parse		related_material=token	symbol
+github.com/tink-crypto/tink-go/v2/jwt	NewSigner	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/jwt	NewSignerWithConfig	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/jwt	NewValidator	JOSE	validate		protocol=jose	symbol
+github.com/tink-crypto/tink-go/v2/jwt	NewVerifier	signature	verify	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewVerifier
+github.com/tink-crypto/tink-go/v2/jwt	NewVerifierWithConfig	signature	verify	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewVerifier
+github.com/tink-crypto/tink-go/v2/jwt	PS256_2048_F4_Key_Template	RSASSA-PSS-2048-SHA-256		112	key_bits=2048;hash=SHA-256	prefix:PS256_2048_
+github.com/tink-crypto/tink-go/v2/jwt	PS256_3072_F4_Key_Template	RSASSA-PSS-3072-SHA-256		128	key_bits=3072;hash=SHA-256	prefix:PS256_3072_
+github.com/tink-crypto/tink-go/v2/jwt	PS384_3072_F4_Key_Template	RSASSA-PSS-3072-SHA-384		128	key_bits=3072;hash=SHA-384	prefix:PS384_3072_
+github.com/tink-crypto/tink-go/v2/jwt	PS512_4096_F4_Key_Template	RSASSA-PSS-4096-SHA-512		128	key_bits=4096;hash=SHA-512	prefix:PS512_4096_
+github.com/tink-crypto/tink-go/v2/jwt	RS256_2048_F4_Key_Template	RSASSA-PKCS1-2048-SHA-256		112	key_bits=2048;hash=SHA-256	prefix:RS256_2048_
+github.com/tink-crypto/tink-go/v2/jwt	RS256_3072_F4_Key_Template	RSASSA-PKCS1-3072-SHA-256		128	key_bits=3072;hash=SHA-256	prefix:RS256_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RS384_3072_F4_Key_Template	RSASSA-PKCS1-3072-SHA-384		128	key_bits=3072;hash=SHA-384	prefix:RS384_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RS512_4096_F4_Key_Template	RSASSA-PKCS1-4096-SHA-512		128	key_bits=4096;hash=SHA-512	prefix:RS512_4096_
+github.com/tink-crypto/tink-go/v2/jwt	RawES256Template	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:RawES256
+github.com/tink-crypto/tink-go/v2/jwt	RawES384Template	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	prefix:RawES384
+github.com/tink-crypto/tink-go/v2/jwt	RawES512Template	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	prefix:RawES512
+github.com/tink-crypto/tink-go/v2/jwt	RawHS256Template	HMAC-SHA-256				prefix:RawHS256
+github.com/tink-crypto/tink-go/v2/jwt	RawHS384Template	HMAC-SHA-384				prefix:RawHS384
+github.com/tink-crypto/tink-go/v2/jwt	RawHS512Template	HMAC-SHA-512				prefix:RawHS512
+github.com/tink-crypto/tink-go/v2/jwt	RawPS256_2048_F4_Key_Template	RSASSA-PSS-2048-SHA-256		112	key_bits=2048;hash=SHA-256	prefix:RawPS256_2048_
+github.com/tink-crypto/tink-go/v2/jwt	RawPS256_3072_F4_Key_Template	RSASSA-PSS-3072-SHA-256		128	key_bits=3072;hash=SHA-256	prefix:RawPS256_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RawPS384_3072_F4_Key_Template	RSASSA-PSS-3072-SHA-384		128	key_bits=3072;hash=SHA-384	prefix:RawPS384_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RawPS512_4096_F4_Key_Template	RSASSA-PSS-4096-SHA-512		128	key_bits=4096;hash=SHA-512	prefix:RawPS512_4096_
+github.com/tink-crypto/tink-go/v2/jwt	RawRS256_2048_F4_Key_Template	RSASSA-PKCS1-2048-SHA-256		112	key_bits=2048;hash=SHA-256	prefix:RawRS256_2048_
+github.com/tink-crypto/tink-go/v2/jwt	RawRS256_3072_F4_Key_Template	RSASSA-PKCS1-3072-SHA-256		128	key_bits=3072;hash=SHA-256	prefix:RawRS256_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RawRS384_3072_F4_Key_Template	RSASSA-PKCS1-3072-SHA-384		128	key_bits=3072;hash=SHA-384	prefix:RawRS384_3072_
+github.com/tink-crypto/tink-go/v2/jwt	RawRS512_4096_F4_Key_Template	RSASSA-PKCS1-4096-SHA-512		128	key_bits=4096;hash=SHA-512	prefix:RawRS512_4096_
+github.com/tink-crypto/tink-go/v2/jwt	RegisterJWTECDSAPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/jwt	RegisterJWTHMACPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/jwt	RegisterJWTMLDSAPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/jwt	RegisterJWTRSASSAPKCS1PrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/jwt	RegisterJWTRSASSAPSSPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/jwt/jwtecdsa	NewParameters	ECDSA		unknown	curve=selected-by-argument:2;hash=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtecdsa	NewPrivateKeyFromPublicKey	private key (ECDSA)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtecdsa	NewPublicKey	public key (ECDSA)	parse	unknown	curve=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwthmac	NewParameters	HMAC			hash=selected-by-argument:3	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtmldsa	NewParameters	ML-DSA				symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtmldsa	NewPrivateKeyFromPublicKey	private key (ML-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtmldsa	NewPublicKey	public key (ML-DSA)	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapkcs1	NewParameters	RSASSA-PKCS1		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapkcs1	NewPrivateKey	private key (RSASSA-PKCS1)	parse	unknown	key_bits=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapkcs1	NewPublicKey	public key (RSASSA-PKCS1)	parse	unknown	key_bits=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss	NewParameters	RSASSA-PSS		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss	NewPrivateKey	private key (RSASSA-PSS)	parse	unknown	key_bits=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss	NewPublicKey	public key (RSASSA-PSS)	parse	unknown	key_bits=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	CreatePRFBasedKeyTemplate	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	New	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	NewWithConfig	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKey	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKeyDeriver	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewParameters	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/keyset	AsPrimary	library				symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewBinaryReader	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewBinaryWriter	key	serialize		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewHandle	key	generate-key		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewHandleWithNoSecrets	public key	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewJSONReader	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewJSONWriter	key	serialize		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewManager	key	configure		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewManagerFromHandle	key	configure		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	Read	key	decrypt		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithAssociatedData	key	decrypt		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithContext	key	decrypt		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithNoSecrets	public key	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	Validate	key	validate		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ValidateKeyVersion	library				symbol
+github.com/tink-crypto/tink-go/v2/keyset	WithAnnotations	library				symbol
+github.com/tink-crypto/tink-go/v2/keyset	WithFixedID	library				symbol
+github.com/tink-crypto/tink-go/v2/keyset	WithStatus	library				symbol
+github.com/tink-crypto/tink-go/v2/kwp/subtle	NewKWP	AES-KWP		unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/mac	AESCMACTag128KeyTemplate	AES-256-CMAC		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/mac	HMACSHA256Tag128KeyTemplate	HMAC-SHA-256				prefix:HMACSHA256
+github.com/tink-crypto/tink-go/v2/mac	HMACSHA256Tag256KeyTemplate	HMAC-SHA-256				prefix:HMACSHA256
+github.com/tink-crypto/tink-go/v2/mac	HMACSHA512Tag256KeyTemplate	HMAC-SHA-512				prefix:HMACSHA512
+github.com/tink-crypto/tink-go/v2/mac	HMACSHA512Tag512KeyTemplate	HMAC-SHA-512				prefix:HMACSHA512
+github.com/tink-crypto/tink-go/v2/mac	New	mac		unknown	primitive=mac;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/mac	NewWithConfig	mac		unknown	primitive=mac;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/mac/aescmac	NewKey	secret key (AES-CMAC)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/aescmac	NewMAC	AES-CMAC	authenticate	unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/mac/aescmac	NewParameters	AES-CMAC		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/mac/aescmac	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/mac/hmac	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	NewMAC	HMAC	authenticate		hash=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	NewParameters	HMAC			hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/mac/hmac	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/mac/subtle	NewAESCMAC	AES-CMAC	authenticate	unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/mac/subtle	NewHMAC	HMAC	authenticate		hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/mac/subtle	ValidateCMACParams	AES-CMAC	validate	unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/mac/subtle	ValidateHMACParams	HMAC	validate		hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/monitoring	NewContext	library				default
+github.com/tink-crypto/tink-go/v2/monitoring	NewKeysetInfo	library				default
+github.com/tink-crypto/tink-go/v2/prf	AESCMACPRFKeyTemplate	AES-256-CMAC		256	key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/prf	HKDFSHA256PRFKeyTemplate	HKDF-SHA-256			hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/prf	HMACSHA256PRFKeyTemplate	HMAC-SHA-256				symbol
+github.com/tink-crypto/tink-go/v2/prf	HMACSHA512PRFKeyTemplate	HMAC-SHA-512				symbol
+github.com/tink-crypto/tink-go/v2/prf	NewPRFSet	unknown		unknown	primitive=kdf,mac;algorithm=set-elsewhere	prefix:NewPRFSet
+github.com/tink-crypto/tink-go/v2/prf	NewPRFSetWithConfig	unknown		unknown	primitive=kdf,mac;algorithm=set-elsewhere	prefix:NewPRFSet
+github.com/tink-crypto/tink-go/v2/prf/aescmacprf	NewKey	secret key (AES-CMAC)	parse	unknown	key_bits=runtime-value;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/aescmacprf	NewParameters	AES-CMAC		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/prf/aescmacprf	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/prf/hkdfprf	NewKey	secret key (HKDF)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hkdfprf	NewParameters	HKDF			hash=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/prf/hkdfprf	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	NewKey	secret key (HMAC)	parse		related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	NewParameters	HMAC			hash=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/prf/hmacprf	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/prf/subtle	NewAESCMACPRF	AES-CMAC		unknown	key_bits=runtime-value	symbol
+github.com/tink-crypto/tink-go/v2/prf/subtle	NewHKDFPRF	HKDF			hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/prf/subtle	NewHMACPRF	HMAC			hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/prf/subtle	ValidateAESCMACPRFParams	AES-CMAC	validate	unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/prf/subtle	ValidateHKDFPRFParams	HKDF	validate		hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/prf/subtle	ValidateHMACPRFParams	HMAC	validate		hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/secretdata	NewBytesFromData	library				symbol
+github.com/tink-crypto/tink-go/v2/secretdata	NewBytesFromRand	OS-RNG	generate-random			symbol
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP256KeyTemplate	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:ECDSAP256
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP256KeyWithoutPrefixTemplate	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:ECDSAP256
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP256RawKeyTemplate	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:ECDSAP256
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP384KeyWithoutPrefixTemplate	ECDSA-P-384-SHA-512		192	curve=P-384;hash=SHA-512	symbol
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP384SHA384KeyTemplate	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	prefix:ECDSAP384SHA384
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP384SHA384KeyWithoutPrefixTemplate	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	prefix:ECDSAP384SHA384
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP384SHA512KeyTemplate	ECDSA-P-384-SHA-512		192	curve=P-384;hash=SHA-512	prefix:ECDSAP384SHA512
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP521KeyTemplate	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	prefix:ECDSAP521
+github.com/tink-crypto/tink-go/v2/signature	ECDSAP521KeyWithoutPrefixTemplate	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	prefix:ECDSAP521
+github.com/tink-crypto/tink-go/v2/signature	ED25519KeyTemplate	Ed25519		128		prefix:ED25519
+github.com/tink-crypto/tink-go/v2/signature	ED25519KeyWithoutPrefixTemplate	Ed25519		128		prefix:ED25519
+github.com/tink-crypto/tink-go/v2/signature	NewSigner	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/signature	NewSignerWithConfig	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewSigner
+github.com/tink-crypto/tink-go/v2/signature	NewVerifier	signature	verify	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewVerifier
+github.com/tink-crypto/tink-go/v2/signature	NewVerifierWithConfig	signature	verify	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewVerifier
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PKCS1_3072_SHA256_F4_Key_Template	RSASSA-PKCS1-3072-SHA-256		128	key_bits=3072;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PKCS1_3072_SHA256_F4_RAW_Key_Template	RSASSA-PKCS1-3072-SHA-256		128	key_bits=3072;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PKCS1_4096_SHA512_F4_Key_Template	RSASSA-PKCS1-4096-SHA-512		128	key_bits=4096;hash=SHA-512	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PKCS1_4096_SHA512_F4_RAW_Key_Template	RSASSA-PKCS1-4096-SHA-512		128	key_bits=4096;hash=SHA-512	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template	RSASSA-PSS-3072-SHA-256		128	key_bits=3072;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PSS_3072_SHA256_32_F4_Raw_Key_Template	RSASSA-PSS-3072-SHA-256		128	key_bits=3072;hash=SHA-256	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PSS_4096_SHA512_64_F4_Key_Template	RSASSA-PSS-4096-SHA-512		128	key_bits=4096;hash=SHA-512	symbol
+github.com/tink-crypto/tink-go/v2/signature	RSA_SSA_PSS_4096_SHA512_64_F4_Raw_Key_Template	RSASSA-PSS-4096-SHA-512		128	key_bits=4096;hash=SHA-512	symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewParameters	Composite-ML-DSA				symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewPrivateKey	private key (Composite-ML-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewPublicKey	public key (Composite-ML-DSA)	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewSigner	Composite-ML-DSA	sign			symbol
+github.com/tink-crypto/tink-go/v2/signature/compositemldsa	NewVerifier	Composite-ML-DSA	verify			symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewParameters	ECDSA		unknown	curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPrivateKey	private key (ECDSA)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPrivateKeyFromPublicKey	private key (ECDSA)	parse	unknown	curve=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewPublicKey	public key (ECDSA)	parse	unknown	curve=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewSigner	ECDSA	sign	unknown	curve=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	NewVerifier	ECDSA	verify	unknown	curve=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/ecdsa	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewParameters	Ed25519		128		symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPrivateKey	private key (Ed25519)	parse	128	related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPrivateKeyWithPublicKey	private key (Ed25519)	parse	128	related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewPublicKey	public key (Ed25519)	parse	128	related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewSigner	Ed25519	sign	128		symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	NewVerifier	Ed25519	verify	128		symbol
+github.com/tink-crypto/tink-go/v2/signature/ed25519	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewParameters	ML-DSA				symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPrivateKey	private key (ML-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPrivateKeyWithPublicKey	private key (ML-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewPublicKey	public key (ML-DSA)	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewSigner	ML-DSA	sign			symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	NewVerifier	ML-DSA	verify			symbol
+github.com/tink-crypto/tink-go/v2/signature/mldsa	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewParameters	RSASSA-PKCS1		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewPrivateKey	private key (RSASSA-PKCS1)	parse	unknown	key_bits=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewPublicKey	public key (RSASSA-PKCS1)	parse	unknown	key_bits=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewSigner	RSASSA-PKCS1	sign	unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	NewVerifier	RSASSA-PKCS1	verify	unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapkcs1	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewParameters	RSASSA-PSS		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewPrivateKey	private key (RSASSA-PSS)	parse	unknown	key_bits=set-elsewhere;related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewPublicKey	public key (RSASSA-PSS)	parse	unknown	key_bits=set-elsewhere;related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewSigner	RSASSA-PSS	sign	unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	NewVerifier	RSASSA-PSS	verify	unknown	key_bits=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signature/rsassapss	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewParameters	SLH-DSA			hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPrivateKey	private key (SLH-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPrivateKeyWithPublicKey	private key (SLH-DSA)	parse		related_material=private-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewPublicKey	public key (SLH-DSA)	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewSigner	SLH-DSA	sign			symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	NewVerifier	SLH-DSA	verify			symbol
+github.com/tink-crypto/tink-go/v2/signature/slhdsa	RegisterPrimitiveConstructors	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/signature/subtle	DecodeECDSASignature	signature	parse		related_material=signature;material_format=selected-by-argument:2	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignature	signature			related_material=signature	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASigner	ECDSA	sign	unknown	curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSASignerFromPrivateKey	ECDSA	sign	unknown	curve=set-elsewhere;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifier	ECDSA	verify	unknown	curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewECDSAVerifierFromPublicKey	ECDSA	verify	unknown	curve=set-elsewhere;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519Signer	Ed25519	sign	128		prefix:NewED25519Signer
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519SignerFromPrivateKey	Ed25519	sign	128		prefix:NewED25519Signer
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519Verifier	Ed25519	verify	128		prefix:NewED25519Verifier
+github.com/tink-crypto/tink-go/v2/signature/subtle	NewED25519VerifierFromPublicKey	Ed25519	verify	128		prefix:NewED25519Verifier
+github.com/tink-crypto/tink-go/v2/signature/subtle	ValidateECDSAParams	ECDSA	validate	unknown	curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehash	signature	hash	unknown	primitive=signature;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSigner	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewPrehashSigner
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashSignerWithConfig	signature	sign	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewPrehashSigner
+github.com/tink-crypto/tink-go/v2/signprehash	NewPrehashWithConfig	signature	hash	unknown	primitive=signature;algorithm=set-elsewhere	prefix:NewPrehashWithConfig
+github.com/tink-crypto/tink-go/v2/signprehash/mldsa	NewPrehash	ML-DSA	hash			symbol
+github.com/tink-crypto/tink-go/v2/signprehash/mldsa	NewPrehashSigner	ML-DSA	sign			symbol
+github.com/tink-crypto/tink-go/v2/signprehash/mldsa	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/streamingaead	AES128CTRHMACSHA256Segment1MBKeyTemplate	AES-128-CTR-HMAC-SHA-256		128	key_bits=128;hash=SHA-256	prefix:AES128CTRHMACSHA256Segment
+github.com/tink-crypto/tink-go/v2/streamingaead	AES128CTRHMACSHA256Segment4KBKeyTemplate	AES-128-CTR-HMAC-SHA-256		128	key_bits=128;hash=SHA-256	prefix:AES128CTRHMACSHA256Segment
+github.com/tink-crypto/tink-go/v2/streamingaead	AES128GCMHKDF1MBKeyTemplate	AES-128-GCM		128	key_bits=128	prefix:AES128GCMHKDF
+github.com/tink-crypto/tink-go/v2/streamingaead	AES128GCMHKDF4KBKeyTemplate	AES-128-GCM		128	key_bits=128	prefix:AES128GCMHKDF
+github.com/tink-crypto/tink-go/v2/streamingaead	AES256CTRHMACSHA256Segment1MBKeyTemplate	AES-256-CTR-HMAC-SHA-256		256	key_bits=256;hash=SHA-256	prefix:AES256CTRHMACSHA256Segment
+github.com/tink-crypto/tink-go/v2/streamingaead	AES256CTRHMACSHA256Segment4KBKeyTemplate	AES-256-CTR-HMAC-SHA-256		256	key_bits=256;hash=SHA-256	prefix:AES256CTRHMACSHA256Segment
+github.com/tink-crypto/tink-go/v2/streamingaead	AES256GCMHKDF1MBKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:AES256GCMHKDF
+github.com/tink-crypto/tink-go/v2/streamingaead	AES256GCMHKDF4KBKeyTemplate	AES-256-GCM		256	key_bits=256	prefix:AES256GCMHKDF
+github.com/tink-crypto/tink-go/v2/streamingaead	New	aead		unknown	primitive=aead;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/streamingaead	NewWithConfig	aead		unknown	primitive=aead;algorithm=set-elsewhere	prefix:New
+github.com/tink-crypto/tink-go/v2/streamingaead/aesctrhmac	NewKey	secret key (AES-CTR-HMAC)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/aesctrhmac	NewParameters	AES-CTR-HMAC		unknown	key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/aesctrhmac	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/streamingaead/aesgcmhkdf	NewKey	secret key (AES-GCM)	parse	unknown	key_bits=set-elsewhere;related_material=secret-key	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/aesgcmhkdf	NewParameters	AES-GCM		unknown	key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/aesgcmhkdf	RegisterPrimitiveConstructor	library				prefix:Register
+github.com/tink-crypto/tink-go/v2/streamingaead/subtle	NewAESCTRHMAC	AES-CTR-HMAC		unknown	key_bits=selected-by-argument:3;hash=selected-by-argument:4	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/subtle	NewAESGCMHKDF	AES-GCM		unknown	key_bits=selected-by-argument:3	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased	NewReader	aead	decrypt	unknown	primitive=aead;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased	NewWriter	aead	encrypt	unknown	primitive=aead;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	ComputeHKDF	HKDF	derive-key		hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	ComputeHash	hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	ComputeSharedSecretX25519	X25519	derive-key	128		symbol
+github.com/tink-crypto/tink-go/v2/subtle	ConvertCurveName	library				symbol
+github.com/tink-crypto/tink-go/v2/subtle	ConvertHashName	library				symbol
+github.com/tink-crypto/tink-go/v2/subtle	GeneratePrivateKeyX25519	X25519	generate-key	128		symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetCurve	domain parameters		unknown	curve=selected-by-argument:1;related_material=domain-parameters	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize	hash	inspect		primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc	hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	NewBigIntFromHex	library				symbol
+github.com/tink-crypto/tink-go/v2/subtle	PublicFromPrivateX25519	public key (X25519)		128	related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/subtle/random	GetRandomBytes	OS-RNG	generate-random			default
+github.com/tink-crypto/tink-go/v2/subtle/random	GetRandomUint32	OS-RNG	generate-random			default

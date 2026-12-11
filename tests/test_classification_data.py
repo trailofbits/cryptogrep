@@ -12,7 +12,7 @@ from cryptogrep.languages import available_languages
 from cryptogrep.scanner import BUILTIN_CATALOGS
 
 # The libraries whose classification covers every symbol of their catalog.
-COMPLETE = {("go", "crypto")}
+COMPLETE = {("go", "crypto"), ("go", "tink")}
 
 
 def catalog_files() -> list[tuple[str, Path]]:

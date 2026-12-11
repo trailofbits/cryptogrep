@@ -53,7 +53,8 @@ restrict languages. Run any command with `--help` for all options.
 - `cryptogrep report hotspots` lists, for each algorithm, the files that use
   it the most.
 - `cryptogrep report algorithm -a 'AES*'` lists every use of the algorithms
-  matching a glob (default `*`, every finding), as `relative/path#L12-L14`.
+  matching a glob (default `*`, every finding), as `relative/path#L12-L14`,
+  with its operation and bits.
 - `cryptogrep report operation -o 'sign'` lists every use of the operations
   matching a glob (default `*`), as `relative/path#L12-L14`, with its
   algorithm and bits. Operations come in the order of the vocabulary, and
@@ -160,8 +161,9 @@ The same commit of a repository is scanned only once, even if it is given
 more than once. Only the commit to scan is fetched, without history. A
 server cannot fetch an abbreviated commit ID on its own, so for one (like
 `@27282b6`) the whole repository is fetched instead, which can take long for
-a large repository. There is no size limit. Files from a remote repository are never cached. Their `uri` in
-`scan` output is a permalink to the lines at the scanned commit, such as
+a large repository. There is no size limit. Files from a remote repository
+are never cached. Their `uri` in `scan` output is a permalink to the lines
+at the scanned commit, such as
 `https://github.com/FiloSottile/age/blob/27282b6f4feedd127d810e21e119d1ca61fcbadb/x25519.go#L190-L190`,
 and the reports show paths relative to the repository root.
 

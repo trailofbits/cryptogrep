@@ -494,3 +494,26 @@ def test_instantiated_local_types_declared_from_catalog_types(tmp_path: Path) ->
     catalog.add_symbols(TYPED, "test")
     result = load_plugin("go").scan_file(SourceFile(source, LocalOrigin()), catalog)
     assert [s.text for s in result.sites] == ["cipher.Block"]
+
+
+def test_parameter_names_do_not_hide_packages_in_the_signature(tmp_path: Path) -> None:
+    # A parameter's scope is the function body, not the rest of the signature.
+    body = (
+        "type t struct{}\n"
+        "func f(cipher int, b cipher.Block) {\n  b.Encrypt(nil, nil)\n}\n"
+        "func g(hash int) (h hash.Hash) {\n  h.Write(nil)\n  return\n}\n"
+        "func (cipher *t) m(b cipher.Block) {\n  b.Encrypt(nil, nil)\n}\n"
+        "func k(b cipher.Block) {\n"
+        "  _ = func(cipher int) cipher.Block { return b }\n"
+        "}\n"
+    )
+    assert sites(tmp_path, body) == [
+        ("cipher.Block", "Block"),
+        ("b.Encrypt", "Block.Encrypt"),
+        ("hash.Hash", "Hash"),
+        ("h.Write", "Hash.Write"),
+        ("cipher.Block", "Block"),
+        ("b.Encrypt", "Block.Encrypt"),
+        ("cipher.Block", "Block"),
+        ("cipher.Block", "Block"),
+    ]

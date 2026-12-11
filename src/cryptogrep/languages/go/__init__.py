@@ -312,13 +312,19 @@ class _Walker:
         """
         inner = self.type_parameters(node, scope)
         self.reference_type_parameters(node, scope)
+        # The names are bound in the body only, so the whole signature is
+        # resolved first: in `func f(cipher int, b cipher.Block)`, `cipher`
+        # is still the package.
+        names: list[tuple[str, Value]] = []
         for parameters in ("receiver", "parameters", "result"):
             parameter_list = _field(node, parameters)
             if parameter_list and parameter_list.type == "parameter_list":
-                self.parameters(parameter_list, inner)
+                names += self.parameters(parameter_list, inner)
             elif parameter_list:
                 # A single result type: `func f() cipher.AEAD`.
                 self.reference(parameter_list, inner)
+        for name, value in names:
+            inner.bind(name, value)
         if body := _field(node, "body"):
             self.evaluate(body, inner)
 
@@ -360,14 +366,19 @@ class _Walker:
                 if constraint := _field(declaration, "type"):
                     self.reference(constraint, inner)
 
-    def parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def parameters(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[str, Value]]:
+        """Records the types in a parameter list and returns its names' values."""
+        names: list[tuple[str, Value]] = []
         for declaration in node.named_children:
             type_node = _field(declaration, "type")
             parameter_type = self.type_of(type_node, scope) if type_node else None
             if type_node:
                 self.reference(type_node, scope)
             for name in _fields(declaration, "name"):
-                scope.bind(self.text(name), Value(parameter_type))
+                names.append((self.text(name), Value(parameter_type)))
+        return names
 
     def type_of(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
         """The type that a type expression such as `*cipher.Block` denotes."""

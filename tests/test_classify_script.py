@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -115,6 +116,66 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
         "lint: x/cipher symbol NewDES: curve P-256 is not the curve of Ed25519\n"
         "lint: x/hash symbol SHA256Sum: curve P-256 does not apply to AES or RSA\n"
     )
+
+
+NEUTRAL = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
+
+
+def check_rules_of(catalogs: Path, symbols: dict[str, Any]) -> tuple[int, str]:
+    """Runs `check` on a library whose module x/k has the `NEUTRAL` symbols."""
+    catalog = {"library": "x", "version": 3, "modules": {"x/k": {"symbols": NEUTRAL}}}
+    (catalogs / "go" / "x.json").write_text(json.dumps(catalog))
+    rules = {"default": {"note": "helpers"}, "symbols": symbols}
+    classification = {"library": "x", "version": 3, "modules": {"x/k": rules}}
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(classification))
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    return result.returncode, result.stdout
+
+
+def test_check_reports_facts_that_do_not_fit_the_algorithm(catalogs: Path) -> None:
+    private_key = {
+        "asset_type": "related-crypto-material",
+        "related_material": "private-key",
+    }
+    symbols = {
+        "One": {"primitive": "block-cipher"},
+        "Two": {"key_bits": 128},
+        "Three": {"algorithm": "ECDSA", "curve": "BLS12-381"},
+        "Four": {"algorithm": "BLS", "curve": "P-256"},
+        "Five": {"algorithm": "EdDSA", "curve": "P-256"},
+        "Six": {"algorithm": "ECDSA", "key_bits": 256, "curve": "P-256"},
+        "Seven": {**private_key, "algorithm": "SHA-256"},
+        "Eight": {**private_key, "algorithm": ["HMAC", "SHA3-256"]},
+    }
+    assert check_rules_of(catalogs, symbols) == (
+        1,
+        "lint: x/k symbol Eight: related material names the hash SHA3-256\n"
+        "lint: x/k symbol Five: curve P-256 is not a curve of EdDSA\n"
+        "lint: x/k symbol Four: curve P-256 does not apply to BLS\n"
+        "lint: x/k symbol One: algorithm asset without an algorithm\n"
+        "lint: x/k symbol Seven: related material names the hash SHA-256\n"
+        "lint: x/k symbol Six: key_bits 256 does not apply to ECDSA\n"
+        "lint: x/k symbol Three: curve BLS12-381 does not apply to ECDSA\n"
+        "lint: x/k symbol Two: algorithm asset without an algorithm\n",
+    )
+
+
+def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
+    symbols = {
+        "One": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}},
+        "Two": {"algorithm": "BLS", "curve": "BLS12-381"},
+        "Three": {"algorithm": "EdDSA", "curve": "Edwards448"},
+        "Four": {"algorithm": ["ECDSA", "RSA"], "key_bits": 2048, "curve": "P-256"},
+        "Five": {
+            "asset_type": "related-crypto-material",
+            "related_material": "key",
+            "algorithm": "HMAC",
+        },
+        "Six": {"algorithm": "ECDSA", "curve": "brainpoolP256r1"},
+        "Seven": {"algorithm": "HMAC", "hash": "SHA-256"},
+        "Eight": {"asset_type": "certificate"},
+    }
+    assert check_rules_of(catalogs, symbols) == (0, "")
 
 
 def test_check_reports_load_errors_of_a_draft(catalogs: Path, tmp_path: Path) -> None:

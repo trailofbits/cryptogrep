@@ -229,14 +229,13 @@ def lint(library: Library) -> list[tuple[str, str, tuple[str, str], list[str]]]:
     return hits
 
 
-CURVE_BASES = frozenset({"elliptic-curve", "pairing"})
-
-
 def contradictions(library: Library) -> list[tuple[str, str, str]]:
     """
-    Rules whose facts contradict each other, as (module, rule, problem): a
-    curve or group that none of the algorithms takes, a curve other than the
-    one an algorithm fixes, or facts without an asset type.
+    Rules whose facts contradict each other, as (module, rule, problem): an
+    algorithm asset without an algorithm, a curve or group that none of the
+    algorithms takes, a curve other than the one an algorithm fixes or than
+    the EdDSA curves, a key length that only curve algorithms are given,
+    related material that names a hash, or facts without an asset type.
     """
     hits = []
     for module in sorted(library.rules):
@@ -254,25 +253,44 @@ def contradictions(library: Library) -> list[tuple[str, str, str]]:
 def _contradictions(c: Classification, library: Library) -> list[str]:
     if c.asset_type is None:
         return ["operation without an asset type"] if c.operation is not None else []
+    if c.asset_type == "algorithm" and c.algorithm is None:
+        return ["algorithm asset without an algorithm"]
     if isinstance(c.algorithm, str):
         ids = [c.algorithm]
     elif isinstance(c.algorithm, frozenset):
         ids = sorted(c.algorithm)
     else:
         return []
-    algorithms = [library.registry.algorithm(id) for id in ids]
+    registry = library.registry
+    algorithms = [registry.algorithm(id) for id in ids]
     problems = []
-    for fact, value, bases in (
-        ("curve", c.curve, CURVE_BASES),
-        ("group", c.group, frozenset({"finite-field"})),
+    curve = registry.curve(c.curve) if isinstance(c.curve, str) else None
+    if curve is not None and not any(curve.basis in a.basis for a in algorithms):
+        problems.append(f"curve {c.curve} does not apply to {' or '.join(ids)}")
+    if isinstance(c.group, str) and not any(
+        "finite-field" in a.basis for a in algorithms
     ):
-        if isinstance(value, str) and not any(a.basis & bases for a in algorithms):
-            problems.append(f"{fact} {value} does not apply to {' or '.join(ids)}")
-    if isinstance(c.curve, str):
+        problems.append(f"group {c.group} does not apply to {' or '.join(ids)}")
+    if curve is not None:
         problems += [
             f"curve {c.curve} is not the curve of {a.id}"
             for a in algorithms
-            if a.curve is not None and a.curve != c.curve
+            if a.curve is not None and a.curve != curve.id
+        ]
+        # EdDSA is defined on the curves of its variants alone.
+        problems += [
+            f"curve {c.curve} is not a curve of {a.id}"
+            for a in algorithms
+            if a.id == "EdDSA"
+            and curve.id not in {v.curve for v in registry.members(a.id)}
+        ]
+    if isinstance(c.key_bits, int) and all(a.strength == "curve" for a in algorithms):
+        problems.append(f"key_bits {c.key_bits} does not apply to {' or '.join(ids)}")
+    if c.asset_type == "related-crypto-material":
+        problems += [
+            f"related material names the hash {a.id}"
+            for a in algorithms
+            if a.primitives <= {"hash", "xof"}
         ]
     return problems
 

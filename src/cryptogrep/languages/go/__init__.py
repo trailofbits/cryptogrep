@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import bisect
+import dataclasses
 import functools
 import re
 from collections import defaultdict
@@ -10,9 +12,13 @@ import tree_sitter
 
 from ...catalog import Catalog
 from ...model import (
+    MAX_LITERAL,
+    Argument,
     Definition,
     FileScan,
+    Literal,
     Location,
+    SiteValue,
     SourceFile,
     Symbol,
     TypeRef,
@@ -62,6 +68,21 @@ TYPES = {
 }
 
 Results = tuple[Type | None, ...]
+# A node's identity within one syntax tree.
+NodeKey = tuple[int, int, str]
+# Go's simple escape sequences.
+ESCAPES = {
+    "a": "\a",
+    "b": "\b",
+    "f": "\f",
+    "n": "\n",
+    "r": "\r",
+    "t": "\t",
+    "v": "\v",
+    "\\": "\\",
+    '"': '"',
+    "'": "'",
+}
 
 
 def default_package_name(import_path: str) -> str:
@@ -86,13 +107,14 @@ def default_package_name(import_path: str) -> str:
 class Plugin(LanguagePlugin):
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         data, tree, _ = self.parse(file.path)
-        packages, dot_imports = self._imports(
-            data, matches(self.queries["go"], tree.root_node)
-        )
+        captures = matches(self.queries["go"], tree.root_node)
+        packages, dot_imports = self._imports(data, captures)
         scope = Scope()
         for name, paths in packages.items():
             scope.bind(name, Module(frozenset(paths)))
-        walker = _Walker(file, data, catalog, frozenset(dot_imports))
+        walker = _Walker(
+            file, data, catalog, frozenset(dot_imports), _assigned(data, captures)
+        )
         walker.source_file(tree.root_node, scope)
         return FileScan(walker.sites, {file.path: self.digest(data)})
 
@@ -178,6 +200,72 @@ def _element_type(node: tree_sitter.Node) -> tree_sitter.Node | None:
     return None
 
 
+def _assigned(data: bytes, captures: list[Captures]) -> list[tuple[int, str]]:
+    """
+    The names that are assigned, incremented, decremented or have their
+    address taken, and those declared with `:=` again in the same block,
+    with where that happens, sorted by position.
+    """
+    found: list[tuple[int, str]] = []
+    declared: set[tuple[int, str]] = set()
+    for capture in captures:
+        for node in capture.get("assigned", []):
+            found.append((node.start_byte, node_text(data, node)))
+        for node in capture.get("declared", []):
+            name = node_text(data, node)
+            declaration = node.parent.parent if node.parent else None
+            block = declaration.parent if declaration else None
+            key = (block.start_byte if block else -1, name)
+            if key in declared:
+                found.append((node.start_byte, name))
+            declared.add(key)
+    return sorted(found)
+
+
+def _key(node: tree_sitter.Node) -> NodeKey:
+    return (node.start_byte, node.end_byte, node.type)
+
+
+def _go_int(text: str) -> int | None:
+    """The value of a Go integer literal: decimal, `0x`, `0o`, `0b` or `0` octal."""
+    digits = text.replace("_", "")
+    try:
+        if len(digits) > 1 and digits[0] == "0" and digits[1].isdigit():
+            return int(digits, 8)
+        return int(digits, 0)
+    except ValueError:
+        return None
+
+
+def _go_string(node: tree_sitter.Node, data: bytes) -> str | None:
+    """
+    The value of a Go string literal, None if it holds bytes that are not
+    UTF-8 text (`"\\xff"`).
+    """
+    text = node_text(data, node)
+    if node.type == "raw_string_literal":
+        return text[1:-1].replace("\r", "")
+    value = bytearray()
+    for child in node.children:
+        part = node_text(data, child)
+        if child.type == "escape_sequence":
+            letter = part[1]
+            if letter in ESCAPES:
+                value += ESCAPES[letter].encode()
+            elif letter in "uU":
+                value += chr(int(part[2:], 16)).encode("utf-8", "surrogatepass")
+            elif letter == "x":
+                value.append(int(part[2:], 16))
+            else:
+                value.append(int(part[1:], 8) & 0xFF)
+        elif child.type not in ('"',):
+            value += part.encode("utf-8")
+    try:
+        return value.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
 def _chained(node: tree_sitter.Node) -> tree_sitter.Node | None:
     """
     The expression that a call or selector is applied to: the function of
@@ -202,12 +290,21 @@ class _Walker:
         data: bytes,
         catalog: Catalog,
         dot_imports: frozenset[str],
+        assigned: list[tuple[int, str]],
     ) -> None:
         self.file = file
         self.data = data
         self.catalog = catalog
         self.dot_imports = dot_imports
         self.sites: list[UsageSite] = []
+        # Where names are assigned in the file, by position.
+        self.assigned = assigned
+        # The names that are assigned in the function being walked (None
+        # outside functions): locals with these names have no known value.
+        self.unstable: frozenset[str] | None = None
+        # The site whose value each expression is: the expression that
+        # names a symbol, and a call of it.
+        self.produced: dict[NodeKey, SiteValue] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -326,7 +423,16 @@ class _Walker:
         for name, value in names:
             inner.bind(name, value)
         if body := _field(node, "body"):
+            outer = self.unstable
+            self.unstable = (outer or frozenset()) | self.assigned_in(body)
             self.evaluate(body, inner)
+            self.unstable = outer
+
+    def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
+        """The names assigned anywhere in `node`, nested functions included."""
+        start = bisect.bisect_left(self.assigned, (node.start_byte, ""))
+        end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
+        return frozenset(name for _, name in self.assigned[start:end])
 
     def type_parameters(self, node: tree_sitter.Node, scope: Scope) -> Scope:
         """
@@ -547,7 +653,8 @@ class _Walker:
             previous = type_node
             declared = self.type_of(type_node, scope) if type_node else None
             names = [n for n in spec.named_children if n.type == "identifier"]
-            self.assign_names(names, value, declared, scope)
+            constant = node.type == "const_declaration"
+            self.assign_names(names, value, declared, scope, constant)
 
     def assign(
         self,
@@ -564,18 +671,33 @@ class _Walker:
         right: tree_sitter.Node | None,
         declared: Type | None,
         scope: Scope,
+        constant: bool = False,
     ) -> None:
-        """Evaluates the values in `right`, then binds `names` to their types."""
+        """
+        Evaluates the values in `right`, then binds `names` to their types
+        and, for constants and for locals that are never assigned again in
+        their function, their known values. Of several results of one call,
+        only one whose type the catalog gives is that call's value.
+        """
         values = right.named_children if right else []
+        knowns: list[Argument | None]
         if len(values) == 1 and len(names) > 1:
             types = list(self.evaluate(values[0], scope))
+            value = self.known(values[0], scope)
+            knowns = [value if t is not None else None for t in types]
         else:
             types = [next(iter(self.evaluate(value, scope)), None) for value in values]
+            knowns = [self.known(value, scope) for value in values]
         for index, name in enumerate(names):
             if name.type != "identifier" or self.text(name) == "_":
                 continue
             value_type = declared or (types[index] if index < len(types) else None)
-            scope.bind(self.text(name), Value(value_type))
+            known = knowns[index] if index < len(knowns) else None
+            if not constant and (
+                self.unstable is None or self.text(name) in self.unstable
+            ):
+                known = None
+            scope.bind(self.text(name), Value(value_type, known))
 
     def type_switch(self, node: tree_sitter.Node, scope: Scope) -> None:
         """`switch v := x.(type)`: in a case with one type, `v` has that type."""
@@ -604,6 +726,7 @@ class _Walker:
         """
         type_node = _field(node, "type")
         callee = None
+        site: int | None = None
         if type_node is not None and type_node.type == "generic_type":
             callee = self.type_of(type_node, scope)
             name = _field(type_node, "type")
@@ -616,7 +739,7 @@ class _Walker:
                 )
             ):
                 # Not a local type declared from a catalog type.
-                self.record(callee, type_node)
+                site = self.record(callee, type_node)
             if arguments := _field(type_node, "type_arguments"):
                 self.reference(arguments, scope)
         elif type_node is not None:
@@ -624,7 +747,10 @@ class _Walker:
             self.reference(type_node, scope)
         if operand := _field(node, "operand"):
             self.evaluate(operand, scope)
-        if isinstance(callee, Symbol) and not self.catalog.is_type(callee):
+        is_call = isinstance(callee, Symbol) and not self.catalog.is_type(callee)
+        if site is not None and operand is not None:
+            self.called(node, site, [operand], is_call, scope)
+        if is_call and isinstance(callee, Symbol):
             return self.catalog.returns(callee)
         return (callee,) if callee else ()
 
@@ -675,6 +801,15 @@ class _Walker:
                 self.reference(type_arguments, scope)
             if arguments := _field(link, "arguments"):
                 self.evaluate(arguments, scope)
+            site = self.produced.get(_key(operand)) if operand is not None else None
+            if isinstance(callee, Symbol) and site is not None:
+                values = [
+                    child
+                    for child in (arguments.named_children if arguments else [])
+                    if child.type != "comment"
+                ]
+                is_call = not self.catalog.is_type(callee)
+                self.called(link, site.site, values, is_call, scope)
             referent = None
             if isinstance(callee, LocalFunction):
                 types = callee.returns
@@ -711,15 +846,26 @@ class _Walker:
                 return symbol, (self.catalog.field_type(symbol),)
         if not walked:
             operand_types = self.evaluate(operand, scope)
-        found, value_type = self.member(next(iter(operand_types), None), name, node)
+        receiver = self.known(operand, scope)
+        found, value_type = self.member(
+            next(iter(operand_types), None),
+            name,
+            node,
+            receiver if isinstance(receiver, SiteValue) else None,
+        )
         return found, (value_type,)
 
     def member(
-        self, owner: Type | None, name: str, node: tree_sitter.Node
+        self,
+        owner: Type | None,
+        name: str,
+        node: tree_sitter.Node,
+        receiver: SiteValue | None = None,
     ) -> tuple[Symbol | LocalFunction | None, Type | None]:
         """
         The member `name` of a value of type `owner`, and its type. Records a
-        site at `node` if a catalog lists the member.
+        site at `node` if a catalog lists the member, with the value of the
+        `receiver` it is a member of, if known.
         """
         # Search `owner` and the types it embeds breadth-first, as Go does.
         found: Symbol | None = None
@@ -739,7 +885,7 @@ class _Walker:
         if found is None:
             return None, None
         if self.catalog.declares(found):
-            self.record(found, node)
+            self.record(found, node, receiver)
         return found, self.catalog.field_type(found)
 
     def composite_literal(self, node: tree_sitter.Node, scope: Scope) -> Results:
@@ -752,6 +898,9 @@ class _Walker:
         literal_type = self.literal(node, scope, pending)
         while pending:
             pending.pop()()
+        type_node = _field(node, "type")
+        if type_node is not None and (site := self.produced.get(_key(type_node))):
+            self.produced[_key(node)] = site
         return (literal_type,)
 
     def literal(
@@ -843,14 +992,88 @@ class _Walker:
             return Symbol(name, self.dot_imports)
         return None
 
-    def record(self, symbol: Symbol, node: tree_sitter.Node) -> None:
+    def record(
+        self,
+        symbol: Symbol,
+        node: tree_sitter.Node,
+        receiver: SiteValue | None = None,
+    ) -> int:
+        """Records a site at `node`, which then has its value; returns its index."""
         self.sites.append(
             UsageSite(
                 target=symbol,
                 text=self.text(node),
                 location=Location.from_node(self.file, self.data, node),
+                receiver=receiver,
             )
         )
+        index = len(self.sites) - 1
+        self.produced[_key(node)] = SiteValue(index)
+        return index
+
+    def called(
+        self,
+        call: tree_sitter.Node,
+        site: int,
+        arguments: list[tree_sitter.Node],
+        is_call: bool,
+        scope: Scope,
+    ) -> None:
+        """
+        `call` calls or converts to the symbol of site number `site` with
+        `arguments`, already walked: records their known values on the
+        site. A call's value is the site's; a conversion to a catalog type,
+        `cipher.AEAD(x)`, has the value of `x`.
+        """
+        values = [self.known(argument, scope) for argument in arguments]
+        while values and values[-1] is None:
+            values.pop()
+        if values:
+            self.sites[site] = dataclasses.replace(
+                self.sites[site], arguments=tuple(values)
+            )
+        value = SiteValue(site) if is_call else None
+        if not is_call and len(arguments) == 1:
+            known = self.known(arguments[0], scope)
+            value = known if isinstance(known, SiteValue) else None
+        if value is not None:
+            self.produced[_key(call)] = value
+
+    def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
+        """
+        The value of the expression `node`, already walked, if it is known:
+        a literal, a site's value, or a name bound to a known value, also in
+        parentheses, behind `&` or `*`, converted or asserted to a type.
+        """
+        while True:
+            if (site := self.produced.get(_key(node))) is not None:
+                return site
+            kind = node.type
+            if kind == "parenthesized_expression" and node.named_children:
+                node = node.named_children[0]
+            elif kind == "unary_expression" and node.children[0].type in ("&", "*"):
+                if (operand := _field(node, "operand")) is None:
+                    return None
+                node = operand
+            elif kind in ("type_assertion_expression", "type_conversion_expression"):
+                if (operand := _field(node, "operand")) is None:
+                    return None
+                node = operand
+            else:
+                break
+        if kind == "int_literal":
+            value = _go_int(self.text(node))
+            return None if value is None else Literal(value)
+        if kind in ("interpreted_string_literal", "raw_string_literal"):
+            text = _go_string(node, self.data)
+            if text is None or len(text) > MAX_LITERAL:
+                return None
+            return Literal(text)
+        if kind == "identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, Value):
+                return binding.known
+        return None
 
 
 class _Definitions:

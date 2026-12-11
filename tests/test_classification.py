@@ -748,3 +748,16 @@ def test_check_fact_needs_asset_type(
     assert check({"default": facts}) == (
         f"'f.json': modules.m.default: '{fact}' needs asset_type '{asset_type}'"
     )
+
+
+def test_a_certificate_may_name_its_hash_and_format() -> None:
+    # X509_sign(x, k, EVP_sha1()) signs with SHA-1; d2i_X509 reads DER.
+    data = {"asset_type": "certificate", "hash": "SHA-1", "material_format": "der"}
+    check_rules({"default": data}, DECLARED, default_registry(), "'f.json'", "m")
+
+
+def test_a_protocol_may_not_name_a_hash() -> None:
+    data = {"asset_type": "protocol", "protocol": "tls", "hash": "SHA-256"}
+    assert check({"default": data}) == (
+        "'f.json': modules.m.default: 'hash' needs asset_type 'algorithm'"
+    )

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import functools
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import tree_sitter
@@ -174,6 +176,16 @@ def _element_type(node: tree_sitter.Node) -> tree_sitter.Node | None:
     if node.type == "map_type":
         return _field(node, "value")
     return None
+
+
+def _chained(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    """
+    The expression that a call or selector is applied to: the function of
+    `f(x)` or the operand of `x.name`.
+    """
+    if node.type == "call_expression":
+        return _field(node, "function")
+    return _field(node, "operand") if _field(node, "field") else None
 
 
 class _Walker:
@@ -436,17 +448,21 @@ class _Walker:
             for operand in reversed(operands):
                 self.evaluate(operand, scope)
             return ()
-        if kind == "call_expression":
-            return self.call(node, scope)
-        if kind == "selector_expression":
-            return (self.selector(node, scope)[1],)
+        if kind in ("call_expression", "selector_expression"):
+            return self.chain(node, scope)
         if kind in ("parenthesized_expression", "unary_expression"):
-            operand = _field(node, "operand") or node.named_children[0]
-            types = self.evaluate(operand, scope)
-            operator = node.children[0].type
-            return (
-                types if kind == "parenthesized_expression" or operator in "&*" else ()
-            )
+            # Walk nested parentheses and operators in a loop, as generated
+            # code can nest them deeper than recursion allows. `(x)`, `&x`
+            # and `*x` keep the type of `x`.
+            keeps_type = True
+            while kind in ("parenthesized_expression", "unary_expression"):
+                operator = node.children[0].type
+                if kind == "unary_expression" and operator not in ("&", "*"):
+                    keeps_type = False
+                node = _field(node, "operand") or node.named_children[0]
+                kind = node.type
+            types = self.evaluate(node, scope)
+            return types if keeps_type else ()
         if kind == "composite_literal":
             return self.composite_literal(node, scope)
         if kind == "type_assertion_expression":
@@ -570,20 +586,6 @@ class _Walker:
                 if child not in types:
                     self.evaluate(child, inner)
 
-    def call(self, node: tree_sitter.Node, scope: Scope) -> Results:
-        function = _field(node, "function")
-        arguments = _field(node, "arguments")
-        callee = self.callee(function, scope) if function else None
-        if arguments:
-            self.evaluate(arguments, scope)
-        if isinstance(callee, LocalFunction):
-            return callee.returns
-        if isinstance(callee, Symbol):
-            if self.catalog.is_type(callee):
-                return (callee,)
-            return self.catalog.returns(callee)
-        return ()
-
     def generic_call(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """
         Calls with explicit type arguments, e.g. `kdf.Derive[Key](x)`.
@@ -615,43 +617,88 @@ class _Walker:
             return self.catalog.returns(callee)
         return (callee,) if callee else ()
 
-    def callee(
-        self, node: tree_sitter.Node, scope: Scope
-    ) -> Symbol | LocalFunction | None:
-        """What a call's function expression refers to, if it is known."""
-        if node.type == "identifier":
-            binding = scope.lookup(self.text(node))
-            if isinstance(binding, (Symbol, LocalFunction)):
-                return binding
-            if binding is None and (symbol := self.dot_imported(node)):
-                self.record(symbol, node)
-                return symbol
-            return None
-        if node.type == "selector_expression":
-            return self.selector(node, scope)[0]
-        self.evaluate(node, scope)
-        return None
+    def chain(self, node: tree_sitter.Node, scope: Scope) -> Results:
+        """
+        Walks a call `f(...)` or selector `x.name` and the calls and
+        selectors it is applied to, as in `b.X().Y.Z()`, and returns the
+        types of its values. Generated builders chain calls deeper than
+        recursion allows, so the chain is walked in a loop, innermost first.
+        """
+        links: list[tree_sitter.Node] = []
+        inner: tree_sitter.Node | None = node
+        while inner is not None and inner.type in (
+            "call_expression",
+            "selector_expression",
+        ):
+            links.append(inner)
+            inner = _chained(inner)
+        # What the previous (inner) link refers to, and the types of its values.
+        referent: Symbol | LocalFunction | None = None
+        types: Results = ()
+        for index in reversed(range(len(links))):
+            link = links[index]
+            operand = _chained(link)
+            # Whether `operand` is the previous link, already walked.
+            walked = index + 1 < len(links)
+            if link.type == "selector_expression":
+                referent, types = self.selector(link, operand, types, walked, scope)
+                continue
+            callee: Symbol | LocalFunction | None = None
+            if operand is None:
+                pass
+            elif walked:
+                # A call of a call's result has no known callee.
+                if operand.type == "selector_expression":
+                    callee = referent
+            elif operand.type == "identifier":
+                binding = scope.lookup(self.text(operand))
+                if isinstance(binding, (Symbol, LocalFunction)):
+                    callee = binding
+                elif binding is None and (symbol := self.dot_imported(operand)):
+                    self.record(symbol, operand)
+                    callee = symbol
+            else:
+                self.evaluate(operand, scope)
+            if arguments := _field(link, "arguments"):
+                self.evaluate(arguments, scope)
+            referent = None
+            if isinstance(callee, LocalFunction):
+                types = callee.returns
+            elif isinstance(callee, Symbol) and self.catalog.is_type(callee):
+                types = (callee,)
+            elif isinstance(callee, Symbol):
+                types = self.catalog.returns(callee)
+            else:
+                types = ()
+        return types
 
     def selector(
-        self, node: tree_sitter.Node, scope: Scope
-    ) -> tuple[Symbol | LocalFunction | None, Type | None]:
+        self,
+        node: tree_sitter.Node,
+        operand: tree_sitter.Node | None,
+        operand_types: Results,
+        walked: bool,
+        scope: Scope,
+    ) -> tuple[Symbol | LocalFunction | None, Results]:
         """
         For `x.name`, returns what `name` refers to (a catalog symbol or a
-        local method) and the type of its value, if known.
+        local method) and the type of its value, if known. If `walked`, `x`
+        has been walked already and has the types `operand_types`.
         """
-        operand = _field(node, "operand")
         field = _field(node, "field")
         if operand is None or field is None:
-            return None, None
+            return None, (None,)
         name = self.text(field)
-        if operand.type == "identifier":
+        if not walked and operand.type == "identifier":
             binding = scope.lookup(self.text(operand))
             if isinstance(binding, Module):
                 symbol = Symbol(name, binding.paths)
                 self.record(symbol, node)
-                return symbol, self.catalog.field_type(symbol)
-        owner = next(iter(self.evaluate(operand, scope)), None)
-        return self.member(owner, name, node)
+                return symbol, (self.catalog.field_type(symbol),)
+        if not walked:
+            operand_types = self.evaluate(operand, scope)
+        found, value_type = self.member(next(iter(operand_types), None), name, node)
+        return found, (value_type,)
 
     def member(
         self, owner: Type | None, name: str, node: tree_sitter.Node
@@ -682,15 +729,35 @@ class _Walker:
         return found, self.catalog.field_type(found)
 
     def composite_literal(self, node: tree_sitter.Node, scope: Scope) -> Results:
-        """`T{...}` and `&T{...}`: records the keyed fields of `T` it sets."""
+        """
+        `T{...}` and `&T{...}`: records the keyed fields of `T` it sets.
+        Generated tables nest literals deeper than recursion allows, so the
+        elements of nested literals are walked from a stack, in source order.
+        """
+        pending: list[Callable[[], None]] = []
+        literal_type = self.literal(node, scope, pending)
+        while pending:
+            pending.pop()()
+        return (literal_type,)
+
+    def literal(
+        self,
+        node: tree_sitter.Node,
+        scope: Scope,
+        pending: list[Callable[[], None]],
+    ) -> Type | None:
+        """
+        Records the type of the composite literal `node` and adds the walks
+        of its elements to `pending`. Returns the literal's type.
+        """
         type_node = _field(node, "type")
         if type_node is not None:
             self.reference(type_node, scope)
         literal_type = self.type_of(type_node, scope) if type_node else None
         element = _element_type(type_node) if type_node else None
         if body := _field(node, "body"):
-            self.literal_value(body, literal_type, element, scope)
-        return (literal_type,)
+            self.literal_value(body, literal_type, element, scope, pending)
+        return literal_type
 
     def literal_value(
         self,
@@ -698,33 +765,59 @@ class _Walker:
         owner: Type | None,
         element: tree_sitter.Node | None,
         scope: Scope,
+        pending: list[Callable[[], None]],
     ) -> None:
         """
-        The body of a composite literal of type `owner`. Keys of a struct
+        Adds the walks of the elements of `node`, the body of a composite
+        literal of type `owner`, to `pending`, the first element on top.
+        """
+        for child in reversed(node.named_children):
+            pending.append(
+                functools.partial(
+                    self.literal_element, child, owner, element, scope, pending
+                )
+            )
+
+    def literal_element(
+        self,
+        node: tree_sitter.Node,
+        owner: Type | None,
+        element: tree_sitter.Node | None,
+        scope: Scope,
+        pending: list[Callable[[], None]],
+    ) -> None:
+        """
+        An element of a composite literal of type `owner`. Keys of a struct
         literal are its fields; elements whose type is elided (`{...}` in a
         slice literal) have the type that the type expression `element`
         denotes.
         """
-        for child in node.named_children:
-            value: tree_sitter.Node | None = child
-            value_type = self.type_of(element, scope) if element else None
-            value_element = _element_type(element) if element else None
-            if child.type == "keyed_element":
-                key = _field(child, "key")
-                value = _field(child, "value")
-                name = key.named_children[0] if key and key.named_children else None
-                if element is None and name is not None and name.type == "identifier":
-                    value_type = self.member(owner, self.text(name), name)[1]
-                elif key is not None and not (name and name.type == "identifier"):
-                    # A bare identifier is a field name, not a value.
-                    self.evaluate(key, scope)
-            if value is None:
-                continue
-            inner = value.named_children[0] if value.named_children else None
-            if inner is not None and inner.type == "literal_value":
-                self.literal_value(inner, value_type, value_element, scope)
-            else:
-                self.evaluate(value, scope)
+        value: tree_sitter.Node | None = node
+        value_type = self.type_of(element, scope) if element else None
+        value_element = _element_type(element) if element else None
+        if node.type == "keyed_element":
+            key = _field(node, "key")
+            value = _field(node, "value")
+            name = key.named_children[0] if key and key.named_children else None
+            if element is None and name is not None and name.type == "identifier":
+                value_type = self.member(owner, self.text(name), name)[1]
+            elif key is not None and not (name and name.type == "identifier"):
+                # A bare identifier is a field name, not a value.
+                self.evaluate(key, scope)
+        if value is None:
+            return
+        inner = value.named_children[0] if value.named_children else None
+        if inner is not None and inner.type == "unary_expression":
+            operand = _field(inner, "operand")
+            if inner.children[0].type == "&" and operand is not None:
+                inner = operand
+        if inner is not None and inner.type == "literal_value":
+            self.literal_value(inner, value_type, value_element, scope, pending)
+        elif inner is not None and inner.type == "composite_literal":
+            # `T{...}` or `&T{...}`; its type is not needed.
+            self.literal(inner, scope, pending)
+        else:
+            self.evaluate(value, scope)
 
     def dot_imported(self, node: tree_sitter.Node) -> Symbol | None:
         """

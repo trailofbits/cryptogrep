@@ -184,3 +184,32 @@ def test_long_operator_chains(tmp_path: Path) -> None:
     )
     sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [s.text for s in sites] == ["md5.Sum"]
+
+
+def deeply_nested(tmp_path: Path, expression: str) -> list[str]:
+    source = tmp_path / "main.go"
+    source.write_text(
+        f'package main\nimport "crypto/md5"\nfunc main() {{\n  _ = {expression}\n}}\n'
+    )
+    return [s.text for s in load_plugin("go").scan_file(local(source), Catalog()).sites]
+
+
+def test_long_method_chains(tmp_path: Path) -> None:
+    # Generated builders chain hundreds of calls: `b.X().X()...`.
+    chain = "b" + ".X(md5.Sum(nil))" * 300
+    assert deeply_nested(tmp_path, chain) == ["md5.Sum"] * 300
+
+
+def test_deeply_nested_parentheses_and_operators(tmp_path: Path) -> None:
+    assert deeply_nested(tmp_path, "(" * 1500 + "md5.Sum(nil)" + ")" * 1500) == [
+        "md5.Sum"
+    ]
+    assert deeply_nested(tmp_path, "-^" * 750 + "md5.Size") == ["md5.Size"]
+
+
+def test_deeply_nested_composite_literals(tmp_path: Path) -> None:
+    # Generated tables nest literals deeply.
+    nested = "[]any{&t{" * 350 + "md5.Sum(nil)" + "}}" * 350
+    assert deeply_nested(tmp_path, nested) == ["md5.Sum"]
+    elided = "[]any{[][]any{" + "{" * 700 + "md5.Size" + "}" * 702
+    assert deeply_nested(tmp_path, elided) == ["md5.Size"]

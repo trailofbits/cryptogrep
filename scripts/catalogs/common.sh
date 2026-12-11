@@ -34,14 +34,14 @@ go_types() {
 }
 
 # checkout URL TAG DIR: a shallow clone of URL at TAG in $src/DIR, unless SRC
-# names a directory that already holds DIR at that tag.
+# names a directory that already holds DIR at that tag's commit.
 checkout() {
     src=${SRC:-$tmp/src}
     if [ -z "${SRC:-}" ]; then
         mkdir -p "$src"
         git clone -q --depth 1 --branch "$2" "$1" "$src/$3"
     fi
-    if [ "$(git -C "$src/$3" describe --tags --exact-match)" != "$2" ]; then
+    if [ "$(git -C "$src/$3" rev-parse HEAD)" != "$(git -C "$src/$3" rev-parse "$2^{commit}")" ]; then
         echo "'$src/$3' is not at $2" >&2
         exit 1
     fi

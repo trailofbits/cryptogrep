@@ -1,0 +1,86 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from cryptogrep.catalog import ModuleEntry, dump_catalog
+from cryptogrep.model import TypeRef
+
+REPOSITORY = Path(__file__).parent.parent
+SCRIPT = REPOSITORY / "scripts" / "catalogs" / "merge.py"
+CATALOGS = REPOSITORY / "src" / "cryptogrep" / "catalogs" / "go"
+
+
+def run(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *map(str, arguments)],
+        capture_output=True,
+        text=True,
+        cwd=REPOSITORY,
+    )
+
+
+def write(path: Path, library: str, modules: dict[str, Any]) -> Path:
+    path.write_text(json.dumps({"library": library, "version": 3, "modules": modules}))
+    return path
+
+
+def test_merges_modules_in_the_catalog_format(tmp_path: Path) -> None:
+    a = write(
+        tmp_path / "a.json",
+        "x",
+        {
+            "x/b": {
+                "version": "1.0",
+                "commit": "abc",
+                "symbols": ["T", "T.F", "New"],
+                "types": {"T": [{"module": "io", "name": "Reader"}]},
+                "returns": {"New": [{"module": "x/b", "name": "T"}, None]},
+                "fields": {"T.F": {"module": "x/b", "name": "T"}},
+            }
+        },
+    )
+    b = write(tmp_path / "b.json", "x", {"x/a": {"version": "2.0", "symbols": ["F"]}})
+    modules: dict[str, ModuleEntry] = {
+        "x/a": {"version": "2.0", "symbols": ["F"]},
+        "x/b": {
+            "version": "1.0",
+            "commit": "abc",
+            "symbols": ["New", "T", "T.F"],
+            "types": {"T": [TypeRef("io", "Reader")]},
+            "returns": {"New": [TypeRef("x/b", "T"), None]},
+            "fields": {"T.F": TypeRef("x/b", "T")},
+        },
+    }
+    result = run("x", a, b)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == dump_catalog("x", modules)
+
+
+def test_shipped_catalogs_merge_to_themselves(tmp_path: Path) -> None:
+    for name in ("tink.json", "x-crypto.json"):
+        catalog = json.loads((CATALOGS / name).read_text())
+        modules = sorted(catalog["modules"].items())
+        half = len(modules) // 2
+        first = write(tmp_path / "first.json", catalog["library"], dict(modules[:half]))
+        rest = write(tmp_path / "rest.json", catalog["library"], dict(modules[half:]))
+        result = run(catalog["library"], rest, first)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout == (CATALOGS / name).read_text()
+
+
+def test_catalogs_of_another_library_are_rejected(tmp_path: Path) -> None:
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
+    b = write(tmp_path / "b.json", "y", {"x/b": {"version": "1", "symbols": []}})
+    result = run("x", a, b)
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
+def test_shared_modules_are_rejected(tmp_path: Path) -> None:
+    a = write(tmp_path / "a.json", "x", {"x/a": {"version": "1", "symbols": []}})
+    b = write(tmp_path / "b.json", "x", {"x/a": {"version": "2", "symbols": []}})
+    result = run("x", a, b)
+    assert result.returncode != 0
+    assert result.stdout == ""

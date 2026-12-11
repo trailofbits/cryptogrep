@@ -18,10 +18,10 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 from . import vocabulary
 from .classification import Classification, Unknown, json_value
 from .registry import Registry
+from .validate import ValidationError, read_json, validate
 
 if TYPE_CHECKING:
     from .model import Finding
-from .validate import ValidationError, read_json, validate
 
 # The facts conditions on numbers and booleans name; every other fact but
 # `any` is text.

@@ -270,9 +270,15 @@ def policy_report(
             [*columns, "Unknown"],
             {3},
         )
-        unknown = {id(finding): result for finding, result in entries}
-        for finding in _by_location([finding for finding, _ in entries]):
-            cells = [*_policy_cells(finding), _unknown_cell(unknown[id(finding)])]
+        for finding, result in sorted(
+            entries,
+            key=lambda pair: (
+                pair[0].location.path,
+                pair[0].location.start_line,
+                pair[0].location.start_column,
+            ),
+        ):
+            cells = [*_policy_cells(finding), _unknown_cell(result)]
             table.rows.append((cells, False))
         undecided_tables.append(table)
     groups = [

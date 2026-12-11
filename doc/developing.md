@@ -186,9 +186,11 @@ plugin shows include resolution and file dependencies.
   e.g. an HMAC key below 112 bits (SP 800-131A Rev. 2, Table 9).
 - The Go plugin does not track element types of slices, maps and channels
   (except in composite literals), the members of generic type parameters,
-  method expressions such as `(*T).M`, or values and types declared in
-  another file of the package. Uses through them are missed, never
-  misreported.
+  method expressions such as `(*T).M`, or values, types and methods
+  declared in another file of the package. Uses through them are missed,
+  with one exception: since methods declared in another file of the
+  package are not seen, a call of a method that overrides a promoted
+  catalog method is reported as the catalog method.
 - `build` lists only exported types, so the exported methods and fields
   that a type promotes from an embedded unexported type
   (`type T struct{ inner }`) are not in the catalog, and uses of them are

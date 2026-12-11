@@ -1,5 +1,6 @@
 import functools
 import json
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -77,6 +78,32 @@ def test_shipped_policies_load() -> None:
         assert policy.name == name
         assert [rule.id for rule in policy.rules] == ids
         assert not any(rule.flag_unknown for rule in policy.rules)
+
+
+def test_readme_example_policy_loads(tmp_path: Path) -> None:
+    readme = (Path(__file__).parents[1] / "README.md").read_text()
+    blocks = re.findall(r"```json\n(.*?)\n```", readme, re.DOTALL)
+    (text,) = [b for b in blocks if '"name": "cnsa-like"' in b]
+    data = json.loads(text)
+    policy = load_policy(write(tmp_path / "p.json", data), REGISTRY)
+    assert policy.name == "cnsa-like"
+    assert [rule.id for rule in policy.rules] == [
+        "QUANTUM-VULNERABLE",
+        "RSA-3072",
+        "AES-256",
+        "SHA-384",
+    ]
+    aead_aes_128: dict[str, Fact] = {
+        "basis": "symmetric",
+        "primitive": "aead",
+        "security_bits": 128,
+        "key_bits": None,
+        "algorithm": None,
+        "quantum_safe": True,
+    }
+    result = evaluate(policy, aead_aes_128)
+    assert result.status is Status.VIOLATION
+    assert [rule_result.rule.id for rule_result in result.rules] == ["AES-256"]
 
 
 def test_custom_policy_loads(tmp_path: Path) -> None:

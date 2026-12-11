@@ -153,7 +153,7 @@ and a list of `rules`. Each rule has an `id`, a `message`, an optional
             "message": "Use AES-256.",
             "when": {
                 "basis": "symmetric",
-                "primitive": "block-cipher",
+                "primitive": ["block-cipher", "aead"],
                 "security_bits": {"lt": 256}
             }
         },

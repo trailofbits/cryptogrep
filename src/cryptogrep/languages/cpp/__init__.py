@@ -86,6 +86,31 @@ class Plugin(LanguagePlugin):
         module = header_module(path, root)
         return Definitions(data, module).translation_unit(tree.root_node)
 
+    def reexports(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> tuple[str, list[str]] | None:
+        """
+        A header's module and its includes: a local include that names a
+        header under `root` by that header's module, others as written.
+        """
+        if not path.suffix.lower().startswith(".h"):
+            return None
+        data, tree, grammar = self.parse(path, grammar)
+        query = self.queries[grammar]
+        names: list[str] = []
+        resolved_root = root.resolve()
+        for include in self._includes(data, matches(query, tree.root_node)):
+            header = (path.parent / include.name).resolve()
+            if (
+                not include.system
+                and header.is_file()
+                and header.is_relative_to(resolved_root)
+            ):
+                names.append(header_module(header, resolved_root))
+            else:
+                names.append(include.name)
+        return header_module(path, root), names
+
     def resolve_type(
         self, name: str, owner: str, types: Mapping[str, str]
     ) -> TypeRef | None:

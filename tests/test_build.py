@@ -618,3 +618,55 @@ def test_build_uses_the_given_grammar(tmp_path: Path) -> None:
         result = build_catalog(plugin, tmp_path, "lib", "1.0", grammar=grammar)
         modules = json.loads(result.catalog)["modules"]
         assert modules.get("lib/a.h", {"symbols": []})["symbols"] == symbols
+
+
+def write_reexporting_library(root: Path) -> None:
+    include = root / "include" / "lib"
+    write(include / "types.h", "typedef struct c_st CTX;\n")
+    write(include / "core.h", "#include <lib/types.h>\nint core(void);\n")
+    write(include / "evp.h", '#include "core.h"\nint evp(void);\n')
+    write(include / "all.h", "#include <lib/evp.h>\n#include <stdio.h>\n")
+
+
+def test_headers_that_include_a_module_are_its_paths(tmp_path: Path) -> None:
+    write_reexporting_library(tmp_path)
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
+    modules = json.loads(result.catalog)["modules"]
+    assert modules["lib/types.h"]["paths"] == [
+        "lib/all.h",
+        "lib/core.h",
+        "lib/evp.h",
+        "lib/types.h",
+    ]
+    assert modules["lib/evp.h"]["paths"] == ["lib/all.h", "lib/evp.h"]
+    assert "lib/all.h" not in modules  # it declares nothing itself
+
+
+def test_paths_are_joined_with_the_prefix(tmp_path: Path) -> None:
+    write_reexporting_library(tmp_path)
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0", prefix="x")
+    modules = json.loads(result.catalog)["modules"]
+    assert modules["x/lib/evp.h"]["paths"] == ["x/lib/all.h", "x/lib/evp.h"]
+
+
+def test_include_cycles_in_a_library_terminate(tmp_path: Path) -> None:
+    write(tmp_path / "a.h", '#include "b.h"\nint a(void);\n')
+    write(tmp_path / "b.h", '#include "a.h"\nint b(void);\n')
+    modules = json.loads(
+        build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0").catalog
+    )["modules"]
+    assert modules["a.h"]["paths"] == ["a.h", "b.h"]
+    assert modules["b.h"]["paths"] == ["a.h", "b.h"]
+
+
+def test_a_type_is_found_through_the_header_that_includes_it(tmp_path: Path) -> None:
+    write_reexporting_library(tmp_path / "lib")
+    result = build_catalog(load_plugin("cpp"), tmp_path / "lib", "Lib", "1.0")
+    write(tmp_path / "catalogs" / "cpp" / "lib.json", result.catalog)
+    source = write(
+        tmp_path / "app" / "main.c",
+        "#include <lib/evp.h>\nvoid f(void) { core(); }\n",
+    )
+    scanner = create_scanner(["cpp"], [tmp_path / "catalogs"])
+    [finding] = scanner.scan([source]).findings
+    assert (finding.module, finding.symbol) == ("lib/core.h", "core")

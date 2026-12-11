@@ -105,11 +105,16 @@ def build_catalog(
     scanner = Scanner(
         [plugin], {}, [*plugin.library_excludes, *excludes], default_plugin=plugin
     )
-    found = [
-        definition
-        for library_root, path, _ in scanner.walk([root], on_error)
-        for definition in definitions(path, library_root)
-    ]
+    found: list[Definition] = []
+    includes: dict[str, list[str]] = {}
+    for library_root, path, _ in scanner.walk([root], on_error):
+        found.extend(definitions(path, library_root))
+        try:
+            reexport = plugin.reexports(path, library_root, grammar)
+        except OSError:
+            continue  # definitions() listed the file as unreadable
+        if reexport is not None:
+            includes.setdefault(reexport[0], []).extend(reexport[1])
     found = _resolve_names(plugin, _keep_aliases(found))
     own = {definition.module for definition in found}
 
@@ -154,6 +159,10 @@ def build_catalog(
             return None
         return ref
 
+    including = {
+        join_module(prefix, module): [join_module(prefix, m) for m in names]
+        for module, names in _including(includes).items()
+    }
     commit = library_commit(root)
     modules: dict[str, ModuleEntry] = {}
     unmatched = dict.fromkeys(fields)
@@ -163,6 +172,8 @@ def build_catalog(
             entry = modules[d.module] = ModuleEntry(version=version, symbols=[])
             if commit is not None:
                 entry["commit"] = commit
+            if len(paths := including.get(d.module, [])) > 1:
+                entry["paths"] = paths
         if not d.is_field:
             entry["symbols"].append(d.name)
         elif matching := [
@@ -185,6 +196,31 @@ def build_catalog(
     for pattern in unmatched:
         logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
+
+
+def _including(includes: dict[str, list[str]]) -> dict[str, list[str]]:
+    """
+    Returns, for each module of `includes` (a module's direct includes),
+    the sorted modules whose code sees its symbols: itself and every module
+    that includes it, directly or through other modules. Includes of names
+    that are not modules are ignored.
+    """
+    included_by: dict[str, set[str]] = {module: set() for module in includes}
+    for module, names in includes.items():
+        for name in names:
+            if name in included_by:
+                included_by[name].add(module)
+    result: dict[str, list[str]] = {}
+    for module in includes:
+        seen = {module}
+        pending = [module]
+        while pending:
+            for includer in included_by[pending.pop()]:
+                if includer not in seen:
+                    seen.add(includer)
+                    pending.append(includer)
+        result[module] = sorted(seen)
+    return result
 
 
 def _keep_aliases(definitions: list[Definition]) -> list[Definition]:

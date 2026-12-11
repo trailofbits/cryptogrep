@@ -135,6 +135,17 @@ class LanguagePlugin(ABC):
         """
         raise NotImplementedError(f"{self.name} does not support building catalogs")
 
+    def reexports(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> tuple[str, list[str]] | None:
+        """
+        Returns the module the file at `path` (part of a library rooted at
+        `root`) defines and the modules whose symbols it makes visible to
+        code that imports it, e.g. a C header's includes; None if the
+        language has no such re-exports.
+        """
+        return None
+
     def resolve_type(
         self, name: str, owner: str, types: Mapping[str, str]
     ) -> TypeRef | None:

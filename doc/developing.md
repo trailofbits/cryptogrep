@@ -189,6 +189,10 @@ plugin shows include resolution and file dependencies.
   method expressions such as `(*T).M`, or values and types declared in
   another file of the package. Uses through them are missed, never
   misreported.
+- `build` lists only exported types, so the exported methods and fields
+  that a type promotes from an embedded unexported type
+  (`type T struct{ inner }`) are not in the catalog, and uses of them are
+  missed.
 - With a dot import, the Go plugin takes every unbound capitalised
   identifier to name a symbol of the dot-imported packages, including
   functions and types declared in another file of the package. Exact

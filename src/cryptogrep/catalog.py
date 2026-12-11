@@ -117,7 +117,9 @@ class Catalog:
         # Which file classified each (module, rule), to reject a second one.
         self._owners: dict[tuple[ModuleKey, str], str] = {}
         self._hits: dict[tuple[ModuleKey, str], list[Hit]] = {}
-        # Type information, by (module path, name).
+        # Type information, by (module path, name). A type reference names a
+        # module, not a library (Tink's types refer to `crypto/cipher`), so
+        # the paths of a module are those every library gives it.
         self._module_paths: dict[str, set[str]] = defaultdict(set)
         self._bases: dict[tuple[str, str], list[TypeRef]] = {}
         self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}

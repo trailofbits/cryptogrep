@@ -150,3 +150,11 @@ Language knowledge belongs in the plugin and library knowledge in the
 catalogs; the core knows about neither. The Go plugin
 (`languages/go/__init__.py`) is the simplest example. The C/C++ plugin shows
 include resolution and file dependencies.
+
+## Known gaps
+
+- The registry gives no strength rule to X3DH, OPAQUE, SPAKE2,
+  SPAKE2PLUS, J-PAKE, the MQV family (ECMQV has one), the GOST family
+  without a variant, or HMAC. A policy that keys on `security_bits`
+  (`LOW-STRENGTH`, `ECC-128`) cannot flag these even when they are short,
+  e.g. an HMAC key below 112 bits (SP 800-131A Rev. 2, Table 9).

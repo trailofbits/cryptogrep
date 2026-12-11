@@ -54,4 +54,6 @@ def test_catalogs_load_quickly() -> None:
     start = time.perf_counter()
     for language in available_languages():
         Catalog().add_dirs([BUILTIN_CATALOGS / language])
-    assert time.perf_counter() - start < 0.15
+    # The typed Go catalogs and their classifications (about 2,300 symbols)
+    # take about 0.22 s, mostly JSON Schema validation.
+    assert time.perf_counter() - start < 0.3

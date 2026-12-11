@@ -10,6 +10,12 @@ trap 'rm -rf "$tmp"' EXIT
 TAG=openssl-3.6.5
 checkout https://github.com/openssl/openssl.git "$TAG" openssl
 lib=$src/openssl
+if [ -n "${SRC:-}" ]; then
+    # The next steps write into the checkout: build from a copy of SRC's.
+    git clone -q --no-checkout "$lib" "$tmp/openssl"
+    git -C "$tmp/openssl" checkout -q "$(git -C "$lib" rev-parse HEAD)"
+    lib=$tmp/openssl
+fi
 # Generate the headers that are templates (*.h.in), as 'make install' would.
 (cd "$lib" && perl Configure >/dev/null && make build_generated >/dev/null)
 # Enable every optional feature, so that no declaration is left out, except

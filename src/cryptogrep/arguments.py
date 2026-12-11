@@ -313,6 +313,11 @@ def _merged(parts: list[Facts]) -> Facts:
     )
 
 
+def apply(outcome: Outcome, c: Classification, position: int) -> list[Classification]:
+    """The classifications that `c` becomes when argument `position` has `outcome`."""
+    return _outcome(outcome, position)(c)
+
+
 def _outcome(outcome: Outcome, position: int) -> Effect:
     if isinstance(outcome, tuple):
         return lambda c: list(outcome)
@@ -338,4 +343,4 @@ def _fill(c: Classification, position: int, facts: Facts) -> Classification:
     return dataclasses.replace(c, **changes)
 
 
-__all__ = ["Resolved", "resolve"]
+__all__ = ["Resolved", "apply", "resolve"]

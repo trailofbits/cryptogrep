@@ -470,3 +470,127 @@ def test_check_flags_members_left_to_the_default_of_a_classified_constructor(
         "lint: k.Signer: default covers it, but NewSigner, which returns "
         "'Signer', is classified\n"
     )
+
+
+ARGUMENT_SYMBOLS = {
+    "library": "x",
+    "version": 3,
+    "modules": {
+        "x/evp": {
+            "version": "1.0",
+            "symbols": ["Fetch", "Generate", "Encrypt", "PAD_OAEP", "Lookup"],
+        }
+    },
+}
+SELECTED = {"unknown": "selected-by-argument", "argument": 1}
+ARGUMENT_CLASSIFICATION = {
+    "library": "x",
+    "version": 3,
+    "tables": {
+        "ciphers": {
+            "case": "insensitive",
+            "strings": {
+                "aes-128-gcm": {
+                    "primitive": "aead",
+                    "algorithm": "AES",
+                    "key_bits": 128,
+                    "mode": "gcm",
+                },
+                "des-ede3-cbc": {
+                    "primitive": "block-cipher",
+                    "algorithm": "3DES",
+                    "key_bits": 168,
+                    "mode": "cbc",
+                },
+            },
+        },
+        "unused": {"strings": {"x": {}}},
+    },
+    "modules": {
+        "x/evp": {
+            "version": "1.0",
+            "symbols": {
+                "Fetch": {
+                    "primitive": ["aead", "block-cipher"],
+                    "algorithm": SELECTED,
+                    "key_bits": SELECTED,
+                    "mode": SELECTED,
+                    "arguments": {"1": {"table": "ciphers"}},
+                },
+                "Generate": {
+                    "algorithm": "RSA",
+                    "operation": "generate-key",
+                    "key_bits": {"unknown": "selected-by-argument", "argument": 2},
+                    "arguments": {"2": {"integer": "key_bits", "integers": {"0": {}}}},
+                },
+                "Encrypt": {
+                    "algorithm": SELECTED,
+                    "operation": "encrypt",
+                    "arguments": {
+                        "1": {"constants": {"PAD_OAEP": {"algorithm": "RSAES-OAEP"}}}
+                    },
+                },
+                "PAD_OAEP": {},
+                "Lookup": {
+                    "algorithm": SELECTED,
+                    "note": "the name is a string literal",
+                },
+            },
+        }
+    },
+}
+
+
+@pytest.fixture
+def argument_catalogs(tmp_path: Path) -> Path:
+    directory = tmp_path / "catalogs" / "cpp"
+    directory.mkdir(parents=True)
+    (directory / "x.json").write_text(json.dumps(ARGUMENT_SYMBOLS))
+    (directory / "x.classification.json").write_text(
+        json.dumps(ARGUMENT_CLASSIFICATION)
+    )
+    return tmp_path / "catalogs"
+
+
+def test_snapshot_lists_argument_rules_and_table_values(
+    argument_catalogs: Path,
+) -> None:
+    result = run("snapshot", "cpp", "x", "--catalogs", argument_catalogs)
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    assert "x/evp\tEncrypt #1 PAD_OAEP\tRSAES-OAEP\tencrypt\t\t\tsymbol" in lines
+    assert (
+        "x/evp\tFetch #1 table ciphers\t\t\t\tprimitive=aead,block-cipher;"
+        "algorithm=selected-by-argument:1;mode=selected-by-argument:1;"
+        "key_bits=selected-by-argument:1\tsymbol"
+    ) in lines
+    assert (
+        "x/evp\tGenerate #2 integer → key_bits\tRSA\tgenerate-key\t"
+        "\tkey_bits=selected-by-argument:2\tsymbol"
+    ) in lines
+    assert "x/evp\tGenerate #2 0\tRSA\tgenerate-key\t\t\tsymbol" in lines
+    assert (
+        "x/evp\ttable ciphers: 'des-ede3-cbc'\t3DES-168-CBC\t\t112"
+        "\tprimitive=block-cipher;mode=cbc;key_bits=168\tsymbol"
+    ) in lines
+
+
+def test_check_reports_unused_tables_and_rules_to_write(
+    argument_catalogs: Path,
+) -> None:
+    result = run("check", "cpp", "x", "--catalogs", argument_catalogs)
+    assert "table 'unused' is used by no rule" in result.stdout.splitlines()
+    assert (
+        "lint: x/evp.Lookup: argument 1 selects algorithm, and the note "
+        "names a literal or constant, but no rule reads it"
+    ) in result.stdout.splitlines()
+
+
+def test_review_lists_argument_rules(argument_catalogs: Path) -> None:
+    result = run("review", "cpp", "x", "--catalogs", argument_catalogs)
+    assert result.returncode == 0, result.stderr
+    assert "## Argument rules" in result.stdout
+    assert "| `x/evp` | Fetch #1 table ciphers |" in result.stdout
+    assert "| `x/evp` | table ciphers: 'aes-128-gcm' | AES-128-GCM | | 128 |" in (
+        result.stdout
+    )

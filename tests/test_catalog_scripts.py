@@ -1,5 +1,7 @@
+import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 COMMON = Path(__file__).parent.parent / "scripts" / "catalogs" / "common.sh"
@@ -53,3 +55,75 @@ def test_checkout_rejects_another_commit(tmp_path: Path) -> None:
     commit(lib, "v2")
     assert checkout(tmp_path, "v2").returncode == 0
     assert checkout(tmp_path, "v1").returncode != 0
+
+
+NAMES_H = """\
+/*-
+ * Symmetric ciphers
+ * -----------------
+ */
+#define PROV_NAMES_AES_128_GCM "AES-128-GCM:id-aes128-GCM:2.16.840.1.101.3.4.1.6"
+#define PROV_NAMES_DES_EDE3_CBC "DES-EDE3-CBC:DES3:1.2.840.113549.3.7"
+#define PROV_NAMES_FOO "FOO-CBC"
+/*-
+ * Digests
+ * -------
+ */
+#define PROV_NAMES_SHA2_256 "SHA2-256:SHA-256:SHA256:2.16.840.1.101.3.4.2.1"
+"""
+
+
+def test_openssl_names_drafts_tables(tmp_path: Path) -> None:
+    files = {
+        "providers/implementations/include/prov/names.h": NAMES_H,
+        "include/openssl/obj_mac.h": (
+            '#define SN_des_ede3_cbc "DES-EDE3-CBC"\n'
+            '#define LN_des_ede3_cbc "des-ede3-cbc"\n'
+        ),
+        "crypto/evp/c_allc.c": 'EVP_add_cipher_alias(SN_des_ede3_cbc, "des3x");\n',
+        "providers/common/capabilities.c": (
+            'TLS_GROUP_ENTRY("secp256r1", "prime256v1", "EC", 22),\n'
+            'TLS_GROUP_ENTRY("x25519", "X25519", "X25519", 28),\n'
+        ),
+        "include/openssl/tls1.h": (
+            '#define TLS1_3_RFC_AES_128_GCM_SHA256 "TLS_AES_128_GCM_SHA256"\n'
+        ),
+    }
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text)
+    script = Path(__file__).parent.parent / "scripts" / "catalogs" / "openssl_names.py"
+    result = subprocess.run(
+        [sys.executable, str(script), str(tmp_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    tables = json.loads(result.stdout)["tables"]
+    ciphers = tables["evp-ciphers"]
+    assert ciphers["case"] == "insensitive"
+    des3 = {
+        "algorithm": "3DES",
+        "key_bits": 168,
+        "mode": "cbc",
+        "primitive": "block-cipher",
+        "note": "UNSURE: guessed from 'DES-EDE3-CBC'",
+    }
+    # The long name differs from the short one only in case.
+    assert {k: v for k, v in ciphers["strings"].items() if v == des3} == {
+        "1.2.840.113549.3.7": des3,
+        "DES-EDE3-CBC": des3,
+        "DES3": des3,
+        "des3x": des3,
+    }
+    assert ciphers["strings"]["FOO-CBC"] == {
+        "note": "UNSURE: no registry match for 'FOO-CBC'"
+    }
+    assert tables["evp-digests"]["strings"]["SHA2-256"] == {"algorithm": "SHA-256"}
+    groups = tables["tls-groups"]
+    assert groups["split"] == {"separator": ":", "join": "list"}
+    assert groups["strings"] == {
+        "secp256r1": [{"algorithm": "ECDH", "curve": "P-256"}],
+        "x25519": [{"algorithm": "X25519"}],
+    }
+    assert list(tables["tls13-suites"]["strings"]) == ["TLS_AES_128_GCM_SHA256"]

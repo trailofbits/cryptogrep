@@ -27,8 +27,15 @@ from pathlib import Path
 from typing import Any
 
 from cryptogrep import vocabulary
+from cryptogrep.arguments import apply
 from cryptogrep.catalog import CLASSIFICATION_SUFFIX, Catalog, CatalogError
-from cryptogrep.classification import Classification, Rules, Unknown, columns
+from cryptogrep.classification import (
+    Classification,
+    Rules,
+    Unknown,
+    ValueTable,
+    columns,
+)
 from cryptogrep.registry import Registry, default_registry, normalise
 from cryptogrep.scanner import BUILTIN_CATALOGS
 
@@ -58,6 +65,8 @@ class Library:
     notes: dict[tuple[str, str], str]  # (module, rule) -> note
     errors: list[str]
     registry: Registry
+    # The classification file's value tables, by name.
+    tables: dict[str, ValueTable] = dataclasses.field(default_factory=dict)
 
     def symbols_sorted(self) -> Iterable[tuple[str, str]]:
         for module in sorted(self.symbols):
@@ -101,8 +110,13 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
     except CatalogError as e:
         result.errors.append(str(e))
         return result
-    for module, entry in json.loads(path.read_text())["modules"].items():
-        result.rules[module] = Rules.from_data(entry)
+    classification = json.loads(path.read_text())
+    result.tables = {
+        name: ValueTable.from_data(table)
+        for name, table in classification.get("tables", {}).items()
+    }
+    for module, entry in classification["modules"].items():
+        result.rules[module] = Rules.from_data(entry, result.tables)
         result.reviewed[module] = entry.get("version")
         for kind, name, facts in _entries(entry):
             if "note" in facts:
@@ -218,7 +232,136 @@ def snapshot_lines(library: Library) -> list[str]:
                 facts = ";".join(f"{k}={v}" for k, v in pairs)
             shown = cells(c, library.registry)
             lines.append("\t".join([module, symbol, *shown, facts, _tsv_rule(rule)]))
+    for row in argument_rows(library):
+        for c in row.found:
+            pairs = [(k, _value(v, "{reason}:{argument}")) for k, v in other_facts(c)]
+            facts = ";".join(f"{k}={v}" for k, v in pairs)
+            shown = cells(c, library.registry)
+            lines.append(
+                "\t".join([row.module, row.label, *shown, facts, _tsv_rule(row.rule)])
+            )
     return lines
+
+
+@dataclass(frozen=True)
+class ArgumentRow:
+    """
+    An argument rule or one of its values, with the classifications it
+    gives: `label` is `<symbol> #<n> '<string>'`, `<symbol> #<n> <integer>`,
+    `<symbol> #<n> <CONSTANT>`, `<symbol> #<n> integer → key_bits`,
+    `<symbol> #<n> table <name>` or `table <name>: '<string>'`.
+    """
+
+    module: str
+    label: str
+    found: tuple[Classification, ...]
+    rule: tuple[str, str]
+
+
+def argument_rows(library: Library) -> list[ArgumentRow]:
+    """
+    A row per argument rule and per value of an inline rule, then a row
+    per value of each table, applied to the first classification that
+    uses the table.
+    """
+    rows: list[ArgumentRow] = []
+    users: dict[str, tuple[str, tuple[str, str], Classification, int]] = {}
+    names = {id(table): name for name, table in library.tables.items()}
+    for module in sorted(library.rules):
+        rules = library.rules[module]
+        for rule in sorted(rules.arguments):
+            subject = rule[1] if rule[0] == "symbol" else _tsv_rule(rule)
+            several = _classifications(rules, rule)
+            for c, arguments in zip(several, rules.arguments[rule], strict=True):
+                for position, table in sorted(arguments.items()):
+                    label = f"{subject} #{position}"
+                    if (name := names.get(id(table))) is not None:
+                        users.setdefault(name, (module, rule, c, position))
+                        rows.append(
+                            ArgumentRow(module, f"{label} table {name}", (c,), rule)
+                        )
+                        continue
+                    for value, found in _table_rows(table, c, position):
+                        rows.append(
+                            ArgumentRow(module, f"{label} {value}", found, rule)
+                        )
+    for name in sorted(users):
+        module, rule, c, position = users[name]
+        for value, found in _table_rows(library.tables[name], c, position):
+            rows.append(ArgumentRow(module, f"table {name}: {value}", found, rule))
+    return rows
+
+
+def _table_rows(
+    table: ValueTable, c: Classification, position: int
+) -> list[tuple[str, tuple[Classification, ...]]]:
+    rows = [
+        (f"'{key}'", tuple(apply(outcome, c, position)))
+        for key, outcome in sorted(table.strings.items())
+    ]
+    rows += [
+        (str(key), tuple(apply(outcome, c, position)))
+        for key, outcome in sorted(table.integers.items())
+    ]
+    rows += [
+        (key, tuple(apply(outcome, c, position)))
+        for key, outcome in sorted(table.constants.items())
+    ]
+    if table.key_bits_unit is not None:
+        rows.append(("integer → key_bits", (c,)))
+    return rows
+
+
+def unused_tables(library: Library) -> list[str]:
+    used = {
+        id(table)
+        for rules in library.rules.values()
+        for several in rules.arguments.values()
+        for arguments in several
+        for table in arguments.values()
+    }
+    return [name for name, table in library.tables.items() if id(table) not in used]
+
+
+def lint_arguments(library: Library) -> list[tuple[str, str, int, list[str]]]:
+    """
+    Classifications with facts that an argument selects, without a rule for
+    that argument, whose note names a literal or constant: rules to write.
+    """
+    hits = []
+    for module in sorted(library.rules):
+        rules = library.rules[module]
+        for kind, name in _rule_keys(rules):
+            note = library.notes.get((module, _rule_key(kind, name)), "")
+            if not LITERAL_NOTE.search(note):
+                continue
+            several = _classifications(rules, (kind, name))
+            arguments = rules.arguments.get((kind, name), ({},) * len(several))
+            for c, rule_arguments in zip(several, arguments, strict=True):
+                selected: dict[int, list[str]] = defaultdict(list)
+                for fact, value in other_facts(c):
+                    if (
+                        isinstance(value, Unknown)
+                        and value.reason == "selected-by-argument"
+                        and value.argument is not None
+                    ):
+                        selected[value.argument].append(fact)
+                for position, facts in sorted(selected.items()):
+                    if position not in rule_arguments:
+                        subject = name if kind == "symbol" else _rule_key(kind, name)
+                        hits.append((module, subject, position, facts))
+    return hits
+
+
+# Notes that say an argument is a literal or a constant.
+LITERAL_NOTE = re.compile(r'literal|constant|"[^"]+"', re.IGNORECASE)
+
+
+def _rule_keys(rules: Rules) -> list[tuple[str, str]]:
+    keys = [("default", "")] if rules.default is not None else []
+    keys += [("prefix", p) for p in sorted(rules.prefixes)]
+    keys += [("symbol", s) for s in sorted(rules.symbols)]
+    return keys
 
 
 def _tsv_rule(rule: tuple[str, str] | None) -> str:
@@ -420,6 +563,15 @@ def check(library: Library, acceptance: Path) -> int:
             for module, symbol, function, owner in lint_constructors(library)
         ]
         problems += [f"lint: {m} {r}: {p}" for m, r, p in contradictions(library)]
+        problems += [
+            f"lint: {module}.{subject}: argument {position} selects "
+            f"{', '.join(facts)}, and the note names a literal or constant, but "
+            "no rule reads it"
+            for module, subject, position, facts in lint_arguments(library)
+        ]
+        problems += [
+            f"table '{name}' is used by no rule" for name in unused_tables(library)
+        ]
         problems += [f"unclassified: {m}.{s}" for m, s in unclassified(library)]
         problems += acceptance_problems(library, acceptance)
     for problem in problems:
@@ -517,6 +669,23 @@ def review(library: Library, changed_since: str | None) -> int:
             row = [str(number), f"`{module}`", _rule_text(rule), algorithm]
             row += [operation, bits, facts, str(len(covered)), examples, note]
             print(_row(row))
+    rows = argument_rows(library)
+    if rows:
+        print("\n## Argument rules\n")
+        headers = ["#", "Module", "Value", "Algorithm", "Operation", "Bits"]
+        headers += ["Other facts"]
+        print(_row(headers))
+        print(_row(["---"] * len(headers)).replace(" ", ""))
+        for row in rows:
+            for c in row.found:
+                number += 1
+                algorithm, operation, bits = cells(c, library.registry)
+                facts = ", ".join(
+                    f"{k}: {_value(v, '{reason} (argument {argument})')}"
+                    for k, v in other_facts(c)
+                )
+                fields = [str(number), f"`{row.module}`", row.label, algorithm]
+                print(_row([*fields, operation, bits, facts]))
     return 0
 
 

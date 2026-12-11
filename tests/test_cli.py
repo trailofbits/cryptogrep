@@ -443,19 +443,18 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
     [
         (
             ["report", "libraries"],
-            "Report the algorithms used from each library, with their operations "
-            "and bits. Scans PATHS (files, directories or remote Git repositories, "
-            "default '.').",
+            "Report cryptographic use, ordered by library. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
         ),
         (
             ["report", "hotspots"],
-            "Report the files that use each algorithm the most. Scans PATHS "
-            "(files, directories or remote Git repositories, default '.').",
+            "Report files containing cryptographic use. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
         ),
         (
             ["report", "algorithm"],
-            "Report every use of the algorithms matching --algorithm. Scans PATHS "
-            "(files, directories or remote Git repositories, default '.').",
+            "Report cryptographic use, ordered by algorithm. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
         ),
         (
             ["report", "algorithm"],
@@ -473,6 +472,17 @@ def test_report_help(command: list[str], text: str) -> None:
     result = CliRunner().invoke(main, [*command, "--help"])
     assert result.exit_code == 0, result.output
     assert text in " ".join(result.output.split())
+
+
+def test_report_help_lists_the_reports() -> None:
+    result = CliRunner().invoke(main, ["report", "--help"])
+    assert result.exit_code == 0, result.output
+    commands = result.output.split("Commands:\n", 1)[1]
+    assert [" ".join(line.split()) for line in commands.splitlines()] == [
+        "algorithm Report cryptographic use, ordered by algorithm.",
+        "hotspots Report files containing cryptographic use.",
+        "libraries Report cryptographic use, ordered by library.",
+    ]
 
 
 def test_report_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:

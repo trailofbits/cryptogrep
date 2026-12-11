@@ -334,9 +334,8 @@ def report() -> None:
 @scan_options
 def libraries(options: ScanOptions) -> None:
     """
-    Report the algorithms used from each library, with their operations and
-    bits. Scans PATHS (files, directories or remote Git repositories, default
-    '.').
+    Report cryptographic use, ordered by library. Scans PATHS (files,
+    directories or remote Git repositories, default '.').
     """
     result = options.scan()
     click.echo(reports.libraries_report(result.findings))
@@ -347,7 +346,7 @@ def libraries(options: ScanOptions) -> None:
 @scan_options
 def hotspots(options: ScanOptions) -> None:
     """
-    Report the files that use each algorithm the most. Scans PATHS (files,
+    Report files containing cryptographic use. Scans PATHS (files,
     directories or remote Git repositories, default '.').
     """
     result = options.scan()
@@ -366,8 +365,8 @@ def hotspots(options: ScanOptions) -> None:
 )
 def algorithm(options: ScanOptions, algorithm: str) -> None:
     """
-    Report every use of the algorithms matching --algorithm. Scans PATHS
-    (files, directories or remote Git repositories, default '.').
+    Report cryptographic use, ordered by algorithm. Scans PATHS (files,
+    directories or remote Git repositories, default '.').
     """
     result = options.scan()
     click.echo(reports.algorithm_report(result.findings, algorithm))

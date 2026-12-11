@@ -3,7 +3,9 @@ Policies: JSON files of rules that flag findings. A rule's conditions name
 facts of a finding: its classification, the facts derived from it through
 the registry, and its library, module and symbol. Evaluation is
 three-valued (Kleene): a condition on an unknown fact is unknown, and a
-fact that does not apply matches no value.
+fact that does not apply matches no value. Findings are flagged only on
+evidence: a condition on a parameter holds only if the parameter is known
+to match it.
 """
 
 from __future__ import annotations
@@ -299,6 +301,8 @@ CLASSIFICATION_FACTS = (
     "material_format",
 )
 FIXED = ("mode", "padding", "key_bits", "curve", "hash")  # an algorithm can fix these
+# Conditions on these are false unless the value is known to match.
+PARAMETERS = ("key_bits", "security_bits", "curve", "group", "mode", "padding", "hash")
 
 
 def facts(finding: Finding, registry: Registry) -> dict[str, Fact]:
@@ -386,18 +390,11 @@ class PolicyResult:
             data["rules"] = [
                 {
                     "id": r.rule.id,
-                    "unknown": {name: _json(v) for name, v in r.unknown.items()},
+                    "unknown": {name: json_value(v) for name, v in r.unknown.items()},
                 }
                 for r in self.rules
             ]
         return data
-
-
-def _json(value: Fact) -> object:
-    """A fact as JSON; a set's members that do not apply are left out."""
-    if isinstance(value, frozenset):
-        return json_value(frozenset(v for v in value if v is not None))
-    return json_value(value)
 
 
 def evaluate(policy: Policy, facts: Mapping[str, Fact]) -> PolicyResult:
@@ -447,7 +444,9 @@ def _conditions_truth(
                         unknown.update(left)
         else:
             truth = _leaf(condition, facts[name])
-            if truth is Truth.UNKNOWN:
+            if truth is Truth.UNKNOWN and name in PARAMETERS:
+                truth = Truth.FALSE
+            elif truth is Truth.UNKNOWN:
                 unknown[name] = facts[name]
         if truth is Truth.FALSE:
             return Truth.FALSE, {}

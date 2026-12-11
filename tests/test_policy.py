@@ -337,12 +337,35 @@ def test_kleene_and_or(tmp_path: Path) -> None:
         return _conditions_truth(policy.rules[0].when, fact)[0]
 
     yes, maybe, no = "DES", Unknown("set-elsewhere"), "RC4"
-    both = {"family": "DES", "mode": "cbc"}
-    assert truth(both, {"family": yes, "mode": maybe}) is U  # TRUE and UNKNOWN
-    assert truth(both, {"family": no, "mode": maybe}) is F  # FALSE and UNKNOWN
-    either = {"any": [{"family": "DES"}, {"mode": "cbc"}]}
-    assert truth(either, {"family": yes, "mode": maybe}) is T  # TRUE or UNKNOWN
-    assert truth(either, {"family": no, "mode": maybe}) is U  # FALSE or UNKNOWN
+    both = {"family": "DES", "operation": "encrypt"}
+    assert truth(both, {"family": yes, "operation": maybe}) is U  # TRUE and UNKNOWN
+    assert truth(both, {"family": no, "operation": maybe}) is F  # FALSE and UNKNOWN
+    either = {"any": [{"family": "DES"}, {"operation": "encrypt"}]}
+    assert truth(either, {"family": yes, "operation": maybe}) is T  # TRUE or UNKNOWN
+    assert truth(either, {"family": no, "operation": maybe}) is U  # FALSE or UNKNOWN
+
+
+@pytest.mark.parametrize("name", policy_module.PARAMETERS)
+def test_a_parameter_matches_only_when_known(name: str, tmp_path: Path) -> None:
+    # Flag only on evidence: a condition on an unknown parameter, or on one
+    # of several possible values, is false, also under `not`.
+    value: dict[str, Any] = {
+        "key_bits": 1024,
+        "security_bits": 80,
+        "curve": "P-192",
+        "group": "dh2048_256",
+        "mode": "ecb",
+        "padding": "pkcs1v15",
+        "hash": "SHA-1",
+    }
+    other: Fact = {"key_bits": 2048, "security_bits": 128}.get(name, "other")
+    for when in ({name: value[name]}, {name: {"not": value[name]}}):
+        conditions = custom(when, tmp_path).rules[0].when
+        for fact in (RUNTIME, frozenset({value[name], other})):
+            assert _conditions_truth(conditions, {name: fact}) == (F, {})
+    conditions = custom({name: value[name]}, tmp_path).rules[0].when
+    assert _conditions_truth(conditions, {name: value[name]})[0] is T
+    assert _conditions_truth(conditions, {name: frozenset({value[name]})})[0] is T
 
 
 POSITIVE = Text(frozenset({"a"}))
@@ -421,7 +444,7 @@ def test_fixed_parameter_of_a_set_of_algorithms(tmp_path: Path) -> None:
     mixed = curve(["X25519", "ECDH"])
     assert mixed == frozenset({"Curve25519", None})
     policy = custom({"curve": "Curve25519"}, tmp_path)
-    assert _conditions_truth(policy.rules[0].when, {"curve": mixed})[0] is U
+    assert _conditions_truth(policy.rules[0].when, {"curve": mixed})[0] is F
 
 
 def test_related_material_with_an_algorithm() -> None:
@@ -463,10 +486,9 @@ Expected = tuple[str, Any]
 GO = "go"
 
 
-def unknown_by_name(fact: Fact, low: Fact) -> dict[str, dict[str, Fact]]:
-    """legacy's undecided rules when family, algorithm and strength are unknown."""
+def unknown_by_name(fact: Fact) -> dict[str, dict[str, Fact]]:
+    """legacy's undecided rules when family and algorithm are unknown."""
     return {
-        "LOW-STRENGTH": {"security_bits": low},
         **{rule: {"family": fact} for rule in BY_NAME},
         "SMALL-BLOCK": {"family": fact, "algorithm": fact},
     }
@@ -503,13 +525,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         8,
         ("crypto/rsa", "SignPKCS1v15"),
-        (
-            "unknown",
-            {
-                "LOW-STRENGTH": {"security_bits": SET_ELSEWHERE},
-                "SHA1-SIGNATURE": {"hash": Unknown("not-captured-yet", 3)},
-            },
-        ),
+        OK,
         OK,
         QV,
     ),
@@ -528,10 +544,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         10,
         ("crypto/rsa", "GenerateKey"),
-        (
-            "unknown",
-            {"LOW-STRENGTH": {"security_bits": Unknown("not-captured-yet", 2)}},
-        ),
+        OK,
         OK,
         QV,
     ),
@@ -552,7 +565,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         12,
         ("crypto/x509", "ParsePKCS1PrivateKey"),
-        ("unknown", {"LOW-STRENGTH": {"security_bits": RUNTIME}}),
+        OK,
         OK,
         QV,
     ),
@@ -561,14 +574,8 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         15,
         ("crypto/ecdsa", "Sign"),
-        (
-            "unknown",
-            {
-                "LOW-STRENGTH": {"security_bits": SET_ELSEWHERE},
-                "SHA1-SIGNATURE": {"hash": SET_ELSEWHERE},
-            },
-        ),
-        ("unknown", {"ECC-128": {"security_bits": SET_ELSEWHERE}}),
+        OK,
+        OK,
         QV,
     ),
     # Q1c: domain parameters on a classical curve or group are not quantum-safe.
@@ -611,21 +618,8 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         21,
         ("crypto/cipher", "NewGCM"),
-        (
-            "unknown",
-            unknown_by_name(
-                Unknown("not-captured-yet", 1), Unknown("not-captured-yet", 1)
-            ),
-        ),
-        (
-            "unknown",
-            {
-                "ECC-128": {
-                    "basis": Unknown("not-captured-yet", 1),
-                    "security_bits": Unknown("not-captured-yet", 1),
-                }
-            },
-        ),
+        ("unknown", unknown_by_name(Unknown("not-captured-yet", 1))),
+        OK,
         (
             "unknown",
             {"QUANTUM-VULNERABLE": {"quantum_safe": Unknown("not-captured-yet", 1)}},
@@ -634,7 +628,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         22,
         ("crypto/aes", "NewCipher"),
-        ("unknown", {"LOW-STRENGTH": {"security_bits": RUNTIME}}),
+        OK,
         OK,
         OK,
     ),
@@ -679,16 +673,8 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             "curve": {"unknown": "set-elsewhere"},
             "key_bits": {"unknown": "set-elsewhere"},
         },
-        ("unknown", {"LOW-STRENGTH": {"security_bits": SET_ELSEWHERE}}),
-        (
-            "unknown",
-            {
-                "ECC-128": {
-                    "basis": frozenset({"elliptic-curve", "integer-factorization"}),
-                    "security_bits": SET_ELSEWHERE,
-                }
-            },
-        ),
+        OK,
+        OK,
         QV,
     ),
     (
@@ -724,18 +710,11 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         (
             "unknown",
             {
-                "LOW-STRENGTH": {"security_bits": UNCLASSIFIED},
-                **{rule: {"family": UNCLASSIFIED} for rule in BY_NAME[:3]},
-                "SHA1-SIGNATURE": {"operation": UNCLASSIFIED, "hash": UNCLASSIFIED},
-                **{rule: {"family": UNCLASSIFIED} for rule in BY_NAME[3:]},
-                "SMALL-BLOCK": {"family": UNCLASSIFIED, "algorithm": UNCLASSIFIED},
+                **unknown_by_name(UNCLASSIFIED),
                 "OLD-TLS": {"protocol": UNCLASSIFIED, "version": UNCLASSIFIED},
             },
         ),
-        (
-            "unknown",
-            {"ECC-128": {"basis": UNCLASSIFIED, "security_bits": UNCLASSIFIED}},
-        ),
+        OK,
         ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": UNCLASSIFIED}}),
     ),
     (
@@ -745,8 +724,8 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             "curve": {"unknown": "set-elsewhere"},
             "operation": "encrypt",
         },
-        ("unknown", {"LOW-STRENGTH": {"security_bits": SET_ELSEWHERE}}),
-        ("unknown", {"ECC-128": {"security_bits": SET_ELSEWHERE}}),
+        OK,
+        OK,
         QV,
     ),
 ]
@@ -798,32 +777,37 @@ def test_x25519_matches_its_registry_curve(tmp_path: Path) -> None:
 
 
 def test_unknown_rule_records_facts_in_condition_order(tmp_path: Path) -> None:
-    policy = custom({"mode": "cbc", "family": "AES", "key_bits": 128}, tmp_path)
+    when = {"operation": "encrypt", "family": "AES", "primitive": "block-cipher"}
+    policy = custom(when, tmp_path)
     fact: dict[str, Fact] = {
-        "mode": Unknown("set-elsewhere"),
+        "operation": Unknown("set-elsewhere"),
         "family": "AES",
-        "key_bits": Unknown("runtime-value"),
+        "primitive": Unknown("runtime-value"),
     }
     (rule,) = evaluate(policy, fact).rules
     assert list(rule.unknown.items()) == [
-        ("mode", Unknown("set-elsewhere")),
-        ("key_bits", Unknown("runtime-value")),
+        ("operation", Unknown("set-elsewhere")),
+        ("primitive", Unknown("runtime-value")),
     ]
 
 
 def test_any_records_the_facts_of_its_unknown_branches(tmp_path: Path) -> None:
-    when = {"any": [{"mode": "cbc"}, {"family": "DES"}, {"curve": "P-256"}]}
-    policy = custom(when, tmp_path)
-    fact: dict[str, Fact] = {"mode": RUNTIME, "family": "AES", "curve": SET_ELSEWHERE}
+    branches = [{"operation": "sign"}, {"family": "DES"}, {"primitive": "mac"}]
+    policy = custom({"any": branches}, tmp_path)
+    fact: dict[str, Fact] = {
+        "operation": RUNTIME,
+        "family": "AES",
+        "primitive": SET_ELSEWHERE,
+    }
     (rule,) = evaluate(policy, fact).rules
-    assert dict(rule.unknown) == {"mode": RUNTIME, "curve": SET_ELSEWHERE}
+    assert dict(rule.unknown) == {"operation": RUNTIME, "primitive": SET_ELSEWHERE}
 
 
 def test_flagged(tmp_path: Path) -> None:
-    fact: dict[str, Fact] = {"family": "DES", "mode": RUNTIME}
+    fact: dict[str, Fact] = {"family": "DES", "operation": RUNTIME}
     violation = custom({"family": "DES"}, tmp_path)
     assert evaluate(violation, fact).flagged
-    undecided = {"mode": "cbc"}
+    undecided = {"operation": "encrypt"}
     assert not evaluate(custom(undecided, tmp_path), fact).flagged
     assert evaluate(custom(undecided, tmp_path, flag_unknown=True), fact).flagged
     data = policy_data(undecided)
@@ -874,13 +858,13 @@ def test_checker_caches_by_symbol_and_classification(
 def test_checker_keeps() -> None:
     checker = Checker([shipped()["legacy"]], REGISTRY)
     md5 = go_finding("crypto/md5", "Sum")
-    aes = go_finding("crypto/aes", "NewCipher")
+    gcm = go_finding("crypto/cipher", "NewGCM")
     sha1 = go_finding("crypto/sha1", "Sum")
     violation, unknown = {Status.VIOLATION}, {Status.UNKNOWN}
     assert checker.keeps(md5, violation) and not checker.keeps(md5, unknown)
-    assert checker.keeps(aes, unknown) and not checker.keeps(aes, violation)
+    assert checker.keeps(gcm, unknown) and not checker.keeps(gcm, violation)
     assert checker.keeps(md5, violation | unknown)
-    assert checker.keeps(aes, violation | unknown)
+    assert checker.keeps(gcm, violation | unknown)
     assert not checker.keeps(sha1, violation | unknown)
 
 
@@ -894,7 +878,7 @@ def test_checker_flagged(tmp_path: Path) -> None:
 
 
 def test_policy_result_json() -> None:
-    legacy, ecc, _ = shipped().values()
+    legacy, ecc, quantum = shipped().values()
     tdea = evaluate(
         legacy, facts(go_finding("crypto/des", "NewTripleDESCipher"), REGISTRY)
     )
@@ -909,59 +893,26 @@ def test_policy_result_json() -> None:
             }
         ],
     }
-    ecdsa = evaluate(ecc, facts(go_finding("crypto/ecdsa", "Sign"), REGISTRY))
-    assert ecdsa.to_dict() == {
-        "policy": "ecc-128",
+    gcm = evaluate(legacy, facts(go_finding("crypto/cipher", "NewGCM"), REGISTRY))
+    assert gcm.to_dict()["status"] == "unknown"
+    assert gcm.to_dict()["rules"][0] == {
+        "id": "TDEA",
+        "unknown": {"family": {"unknown": "not-captured-yet", "argument": 1}},
+    }
+    either = make_finding({"algorithm": ["DES", "AES"]})
+    assert {"id": "BROKEN-CIPHER", "unknown": {"family": ["AES", "DES"]}} in (
+        evaluate(legacy, facts(either, REGISTRY)).to_dict()["rules"]
+    )
+    unclassified = evaluate(quantum, facts(make_finding(None), REGISTRY))
+    assert unclassified.to_dict() == {
+        "policy": "quantum-vulnerable",
         "status": "unknown",
         "rules": [
             {
-                "id": "ECC-128",
-                "unknown": {"security_bits": {"unknown": "set-elsewhere"}},
+                "id": "QUANTUM-VULNERABLE",
+                "unknown": {"quantum_safe": {"unknown": "unclassified"}},
             }
         ],
     }
-    rsa = evaluate(legacy, facts(go_finding("crypto/rsa", "GenerateKey"), REGISTRY))
-    assert rsa.to_dict()["rules"] == [
-        {
-            "id": "LOW-STRENGTH",
-            "unknown": {
-                "security_bits": {"unknown": "not-captured-yet", "argument": 2}
-            },
-        }
-    ]
-    either = make_finding(
-        {
-            "algorithm": ["RSASSA-PKCS1", "ECDSA"],
-            "curve": {"unknown": "set-elsewhere"},
-            "key_bits": {"unknown": "set-elsewhere"},
-        }
-    )
-    assert evaluate(ecc, facts(either, REGISTRY)).to_dict()["rules"] == [
-        {
-            "id": "ECC-128",
-            "unknown": {
-                "basis": ["elliptic-curve", "integer-factorization"],
-                "security_bits": {"unknown": "set-elsewhere"},
-            },
-        }
-    ]
-    unclassified = evaluate(ecc, facts(make_finding(None), REGISTRY))
-    assert unclassified.to_dict()["rules"] == [
-        {
-            "id": "ECC-128",
-            "unknown": {
-                "basis": {"unknown": "unclassified"},
-                "security_bits": {"unknown": "unclassified"},
-            },
-        }
-    ]
     ok = evaluate(ecc, facts(go_finding("crypto/md5", "Sum"), REGISTRY))
     assert ok.to_dict() == {"policy": "ecc-128", "status": "ok"}
-
-
-def test_policy_result_json_drops_absent_members_of_a_set(tmp_path: Path) -> None:
-    policy = custom({"curve": "Curve25519"}, tmp_path)
-    finding = make_finding({"algorithm": ["X25519", "ECDH"]})
-    assert evaluate(policy, facts(finding, REGISTRY)).to_dict()["rules"] == [
-        {"id": "R0", "unknown": {"curve": ["Curve25519"]}}
-    ]

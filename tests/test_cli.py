@@ -1154,7 +1154,7 @@ def test_fail_on_unknown_summary() -> None:
     )
     assert code == 3
     assert stderr.endswith(
-        "1 finding violates policies\n2 findings have an unknown policy status\n"
+        "1 finding violates policies\n1 finding has an unknown policy status\n"
     )
 
 
@@ -1300,7 +1300,9 @@ def test_report_policy_on_fixtures() -> None:
     assert "never approved by NIST" not in result.stdout
     assert "| go/stdlib.go#L23-L23      | MD5 " in result.stdout
     assert "\n  legacy (Undecided)\n" in result.stdout
-    assert "security_bits: runtime-value" in result.stdout
+    assert "family: not-captured-yet" in result.stdout
+    # aes.NewCipher(key): a key length known only at run time is no evidence.
+    assert "go/stdlib.go#L14-L14" not in result.stdout
 
 
 def test_report_policy_only_violations() -> None:

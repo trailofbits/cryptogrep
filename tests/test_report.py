@@ -455,41 +455,34 @@ POLICY_REPORT = (
     + "\n"
     + "  alpha (Undecided)\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+\n"
     + "| Location                  | Algorithm                      | Operati"
-    + "on       |    Bits | Unknown                                          "
-    + "                            |\n"
+    + "on       |    Bits | Unknown                                        |\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+\n"
     + "| e.go#L9-L9                | unclassified                   |        "
-    + "         |         | family: unclassified, algorithm: unclassified    "
-    + "                            |\n"
+    + "         |         | family: unclassified, algorithm: unclassified  |\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+\n"
     + "\n"
+    # B1 is false for AES, whose bits are unknown: flag only on evidence.
     + "  beta (Undecided)\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+\n"
     + "| Location                  | Algorithm                      | Operati"
-    + "on       |    Bits | Unknown                                          "
-    + "                            |\n"
+    + "on       |    Bits | Unknown                                        |\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+\n"
-    + "| c.go#L2-L2                | AES                            |        "
-    + "         |         | security_bits: runtime-value                     "
-    + "                            |\n"
     + "| d.go#L5-L5                | ECDSA or RSA                   | sign   "
-    + "         |         | security_bits: set-elsewhere, basis: elliptic-cur"
-    + "ve or integer-factorization |\n"
+    + "         |         | basis: elliptic-curve or integer-factorization |\n"
     + "| e.go#L9-L9                | unclassified                   |        "
-    + "         |         | security_bits: unclassified, basis: unclassified "
-    + "                            |\n"
+    + "         |         | basis: unclassified                            |\n"
     + "+"
-    + "-" * 167
+    + "-" * 137
     + "+"
 )

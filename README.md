@@ -201,6 +201,14 @@ Facts may be unknown, so a condition is true, false or unknown:
 | unknown | unknown | unknown |
 | absent (does not apply) | false | true |
 
+Findings are flagged only on evidence: a condition on a parameter
+(`key_bits`, `security_bits`, `curve`, `group`, `mode`, `padding` or `hash`)
+is false where the table says unknown, so it holds only when the value is
+known to match. `aes.NewCipher(key)`, whose key length is chosen at run
+time, does not have less than 112 bits of security; a key that is too
+small is flagged when its length is known. An unknown algorithm, family,
+primitive, basis or `quantum_safe` stays unknown.
+
 A rule holds if all its conditions are true, does not hold if one is
 false, and is unknown otherwise; `any` is true if one branch is true. A
 finding *violates* a policy if one of its rules holds; otherwise the
@@ -213,7 +221,7 @@ Reports highlight flagged findings in red with 💥: the rows of `report
 libraries`, the titles of `report hotspots`, and the titles and rows of
 `report algorithm` and `report operation`. `report policy` shows one table
 per violated rule, titled by the policy and rule, and one table per policy
-of the findings it cannot decide, with the facts it could not decide (`security_bits: runtime-value`). `scan` adds
+of the findings it cannot decide, with the facts it could not decide (`family: set-elsewhere`). `scan` adds
 each finding's results to the JSON (see [JSON output](#json-output)).
 
 - `--only violations` or `--only unknown` (repeatable) keeps only the

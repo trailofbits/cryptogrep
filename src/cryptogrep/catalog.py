@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
-from collections.abc import Collection, Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, NotRequired, TypedDict, TypeVar
@@ -49,6 +49,21 @@ class ModuleEntry(TypedDict):
     returns: NotRequired[dict[str, list[TypeRef | None]]]
     # Field, variable or constant -> its type.
     fields: NotRequired[dict[str, TypeRef]]
+    # Function -> result types that depend on the value of an argument.
+    argument_returns: NotRequired[dict[str, ArgumentReturns]]
+
+
+class ArgumentReturns(TypedDict):
+    """
+    The result types of a function by the value of argument `argument`
+    (1-based): a string literal, an integer literal or a constant of the
+    module. Integer keys are written in decimal.
+    """
+
+    argument: int
+    strings: NotRequired[dict[str, list[TypeRef | None]]]
+    integers: NotRequired[dict[str, list[TypeRef | None]]]
+    constants: NotRequired[dict[str, list[TypeRef | None]]]
 
 
 @dataclass(frozen=True)
@@ -134,6 +149,7 @@ class Catalog:
         self._bases: dict[tuple[str, str], list[TypeRef]] = {}
         self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}
         self._fields: dict[tuple[str, str], TypeRef] = {}
+        self._argument_returns: dict[tuple[str, str], _ByArgument] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
 
@@ -194,6 +210,10 @@ class Catalog:
                 ]
             for name, field_type in entry.get("fields", {}).items():
                 self._fields[(module, name)] = _ref(field_type)
+            for name, table in entry.get("argument_returns", {}).items():
+                self._argument_returns[(module, name)] = _ByArgument.from_data(
+                    module, table
+                )
         self._libraries.add(library)
         self._hits.clear()
         self._fingerprint_data.append((library, data["modules"]))
@@ -266,7 +286,14 @@ class Catalog:
         do not change it.
         """
         if self._fingerprint is None:
-            keys = ("paths", "symbols", "types", "returns", "fields")
+            keys = (
+                "paths",
+                "symbols",
+                "types",
+                "returns",
+                "fields",
+                "argument_returns",
+            )
             data = [
                 [
                     library,
@@ -297,12 +324,21 @@ class Catalog:
         """The base types of the type `symbol`, in declaration order."""
         return [self._symbol(ref) for ref in self._first(self._bases, symbol) or []]
 
-    def returns(self, symbol: Symbol) -> tuple[Symbol | None, ...]:
+    def returns(
+        self,
+        symbol: Symbol,
+        arguments: Sequence[str | int | Symbol | None] = (),
+    ) -> tuple[Symbol | None, ...]:
         """
         The result types of the function or method `symbol` by position, None
-        where unknown; () if no catalog knows them.
+        where unknown; () if no catalog knows them. `arguments` are the
+        values of a call's arguments where known (a literal, or the symbol
+        of a constant), which some functions' result types depend on.
         """
         results = self._first(self._returns, symbol) or []
+        by_argument = self._first(self._argument_returns, symbol)
+        if by_argument is not None:
+            results = by_argument.results(arguments, self._module_paths) or results
         return tuple(None if r is None else self._symbol(r) for r in results)
 
     def field_type(self, symbol: Symbol) -> Symbol | None:
@@ -381,21 +417,72 @@ def _validate(schema_name: str, data: object, source: str) -> None:
 def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     """
     Checks that the types and the functions with result types are symbols of
-    the module. Fields need not be: a field that is not a symbol has a type,
-    for following chains such as `cert.PublicKey.N`, but is not reported.
+    the module, as are the constants that result types depend on. Fields
+    need not be: a field that is not a symbol has a type, for following
+    chains such as `cert.PublicKey.N`, but is not reported.
     """
     symbols = set(entry["symbols"])
-    for table in ("types", "returns"):
+    for table in ("types", "returns", "argument_returns"):
         for name in entry.get(table, {}):
             if name not in symbols:
                 raise CatalogError(
                     f"{source}: modules.{module}.{table}.{name}: "
                     "not a symbol of this module"
                 )
+    for name, by_argument in entry.get("argument_returns", {}).items():
+        for constant in by_argument.get("constants", {}):
+            if constant not in symbols:
+                raise CatalogError(
+                    f"{source}: modules.{module}.argument_returns.{name}."
+                    f"constants.{constant}: not a symbol of this module"
+                )
 
 
 def _ref(data: Mapping[str, str]) -> TypeRef:
     return TypeRef(data["module"], data["name"])
+
+
+def _refs(results: list[Any]) -> list[TypeRef | None]:
+    return [None if r is None else _ref(r) for r in results]
+
+
+@dataclass(frozen=True)
+class _ByArgument:
+    """Result types of a function of `module` by the value of one argument."""
+
+    module: str
+    position: int
+    strings: dict[str, list[TypeRef | None]]
+    integers: dict[int, list[TypeRef | None]]
+    constants: dict[str, list[TypeRef | None]]
+
+    @staticmethod
+    def from_data(module: str, data: Mapping[str, Any]) -> _ByArgument:
+        return _ByArgument(
+            module=module,
+            position=data["argument"],
+            strings={k: _refs(v) for k, v in data.get("strings", {}).items()},
+            integers={int(k): _refs(v) for k, v in data.get("integers", {}).items()},
+            constants={k: _refs(v) for k, v in data.get("constants", {}).items()},
+        )
+
+    def results(
+        self,
+        arguments: Sequence[str | int | Symbol | None],
+        module_paths: Mapping[str, set[str]],
+    ) -> list[TypeRef | None] | None:
+        """The result types for these argument values, None if none match."""
+        index = self.position - 1
+        value = arguments[index] if index < len(arguments) else None
+        if isinstance(value, str):
+            return self.strings.get(value)
+        if isinstance(value, int):
+            return self.integers.get(value)
+        if isinstance(value, Symbol):
+            paths = module_paths.get(self.module) or {self.module}
+            if value.modules & paths:
+                return self.constants.get(value.name)
+        return None
 
 
 def _rule_names(entry: Mapping[str, Any]) -> list[str]:
@@ -449,4 +536,19 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
         data["returns"] = {n: [ref(r) for r in rs] for n, rs in sorted(returns.items())}
     if fields := entry.get("fields"):
         data["fields"] = {n: ref(t) for n, t in sorted(fields.items())}
+    if argument_returns := entry.get("argument_returns"):
+        data["argument_returns"] = {
+            name: {
+                "argument": table["argument"],
+                **{
+                    kind: {
+                        value: [ref(r) for r in results]
+                        for value, results in sorted(table[kind].items())
+                    }
+                    for kind in ("strings", "integers", "constants")
+                    if kind in table
+                },
+            }
+            for name, table in sorted(argument_returns.items())
+        }
     return data

@@ -801,13 +801,13 @@ class _Walker:
                 self.reference(type_arguments, scope)
             if arguments := _field(link, "arguments"):
                 self.evaluate(arguments, scope)
+            values = [
+                child
+                for child in (arguments.named_children if arguments else [])
+                if child.type != "comment"
+            ]
             site = self.produced.get(_key(operand)) if operand is not None else None
             if isinstance(callee, Symbol) and site is not None:
-                values = [
-                    child
-                    for child in (arguments.named_children if arguments else [])
-                    if child.type != "comment"
-                ]
                 is_call = not self.catalog.is_type(callee)
                 self.called(link, site.site, values, is_call, scope)
             referent = None
@@ -816,7 +816,7 @@ class _Walker:
             elif isinstance(callee, Symbol) and self.catalog.is_type(callee):
                 types = (callee,)
             elif isinstance(callee, Symbol):
-                types = self.catalog.returns(callee)
+                types = self.catalog.returns(callee, self.hints(values, scope))
             else:
                 types = ()
         return types
@@ -1038,6 +1038,24 @@ class _Walker:
             value = known if isinstance(known, SiteValue) else None
         if value is not None:
             self.produced[_key(call)] = value
+
+    def hints(
+        self, arguments: list[tree_sitter.Node], scope: Scope
+    ) -> list[str | int | Symbol | None]:
+        """
+        The values of a call's arguments that result types can depend on:
+        literals, and the symbols of sites (constants).
+        """
+        hints: list[str | int | Symbol | None] = []
+        for argument in arguments:
+            known = self.known(argument, scope)
+            if isinstance(known, Literal):
+                hints.append(known.value)
+            elif isinstance(known, SiteValue):
+                hints.append(self.sites[known.site].target)
+            else:
+                hints.append(None)
+        return hints
 
     def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
         """

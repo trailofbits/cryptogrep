@@ -1,11 +1,13 @@
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 import pytest
 
 from cryptogrep.catalog import Catalog, CatalogError, ModuleEntry, dump_catalog
-from cryptogrep.model import Symbol, TypeRef
+from cryptogrep.languages import load_plugin
+from cryptogrep.model import LocalOrigin, SourceFile, Symbol, TypeRef
 
 TYPE = 'must be a type: {"module": "<module>", "name": "<name>"}'
 RESULTS = "must be a list of result types, null where unknown, with at least one type"
@@ -189,4 +191,154 @@ def test_dump_catalog_writes_type_information() -> None:
     catalog.add_symbols(json.loads(text), "test")
     assert catalog.bases(symbol("AEAD", "crypto/cipher")) == [
         symbol("Block", "crypto/cipher")
+    ]
+
+
+PKG = "example.com/pkg"
+ARGUMENT_RETURNS: dict[str, Any] = {
+    "library": "pkg",
+    "version": 3,
+    "modules": {
+        PKG: {
+            "version": "1",
+            "symbols": ["New", "ModeX", "ModeY", "X", "X.Method", "D", "D.Other"],
+            "types": {"X": [], "D": []},
+            "returns": {"New": [ref(PKG, "D"), None]},
+            "argument_returns": {
+                "New": {
+                    "argument": 2,
+                    "constants": {"ModeX": [ref(PKG, "X"), None]},
+                    "strings": {"x": [ref(PKG, "X"), None]},
+                    "integers": {"7": [ref(PKG, "X"), None]},
+                }
+            },
+        }
+    },
+}
+
+
+def test_returns_by_argument_value() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(ARGUMENT_RETURNS, "test")
+    new = symbol("New", PKG)
+    x, d = symbol("X", PKG), symbol("D", PKG)
+    assert catalog.returns(new) == (d, None)
+    assert catalog.returns(new, [None, symbol("ModeX", PKG)]) == (x, None)
+    assert catalog.returns(new, [None, symbol("ModeY", PKG)]) == (d, None)
+    assert catalog.returns(new, [None, symbol("ModeX", "other")]) == (d, None)
+    assert catalog.returns(new, ["k", "x"]) == (x, None)
+    assert catalog.returns(new, ["k", 7]) == (x, None)
+    assert catalog.returns(new, ["x"]) == (d, None)
+    assert catalog.returns(symbol("D.Other", PKG), [None, "x"]) == ()
+
+
+@pytest.mark.parametrize(
+    ("table", "message"),
+    [
+        (
+            {"Nope": {"argument": 1, "strings": {"a": [ref(PKG, "X")]}}},
+            f"modules.{PKG}.argument_returns.Nope: not a symbol of this module",
+        ),
+        (
+            {"New": {"argument": 1, "constants": {"Nope": [ref(PKG, "X")]}}},
+            f"modules.{PKG}.argument_returns.New.constants.Nope: "
+            "not a symbol of this module",
+        ),
+    ],
+)
+def test_argument_returns_checks(table: dict[str, Any], message: str) -> None:
+    data = json.loads(json.dumps(ARGUMENT_RETURNS))
+    data["modules"][PKG]["argument_returns"] = table
+    with pytest.raises(CatalogError) as e:
+        Catalog().add_symbols(data, "'f.json'")
+    assert str(e.value) == f"'f.json': {message}"
+
+
+ARGUMENT_RETURNS_ERROR = (
+    'must be an object of {"argument": <n>, "strings" / "integers" / "constants": '
+    "{<value>: [<type>, …]}}"
+)
+
+
+@pytest.mark.parametrize(
+    "table",
+    [
+        [],
+        {"New": {"argument": 0, "strings": {"a": [ref(PKG, "X")]}}},
+        {"New": {"argument": 1}},
+        {"New": {"argument": 1, "integers": {"ten": [ref(PKG, "X")]}}},
+        {"New": {"argument": 1, "strings": {"a": []}}},
+    ],
+)
+def test_argument_returns_schema(table: object) -> None:
+    data = json.loads(json.dumps(ARGUMENT_RETURNS))
+    data["modules"][PKG]["argument_returns"] = table
+    with pytest.raises(CatalogError) as e:
+        Catalog().add_symbols(data, "'f.json'")
+    assert str(e.value).startswith(f"'f.json': modules.{PKG}.argument_returns")
+    assert str(e.value).endswith(ARGUMENT_RETURNS_ERROR)
+
+
+def test_argument_returns_need_the_argument() -> None:
+    data = json.loads(json.dumps(ARGUMENT_RETURNS))
+    data["modules"][PKG]["argument_returns"] = {"New": {"strings": {"a": []}}}
+    with pytest.raises(CatalogError) as e:
+        Catalog().add_symbols(data, "'f.json'")
+    assert str(e.value) == (
+        f"'f.json': modules.{PKG}.argument_returns.New: missing 'argument'"
+    )
+
+
+def test_the_fingerprint_covers_argument_returns() -> None:
+    def fingerprint(data: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(data, "test")
+        return catalog.fingerprint
+
+    changed = json.loads(json.dumps(ARGUMENT_RETURNS))
+    changed["modules"][PKG]["argument_returns"]["New"]["argument"] = 3
+    assert fingerprint(ARGUMENT_RETURNS) != fingerprint(changed)
+
+
+def test_dump_catalog_keeps_argument_returns() -> None:
+    entry = ARGUMENT_RETURNS["modules"][PKG]
+    modules: dict[str, ModuleEntry] = {
+        PKG: {
+            "version": "1",
+            "symbols": entry["symbols"],
+            "argument_returns": {
+                "New": {
+                    "argument": 2,
+                    "constants": {"ModeX": [TypeRef(PKG, "X"), None]},
+                }
+            },
+        }
+    }
+    dumped = json.loads(dump_catalog("pkg", modules))["modules"][PKG]
+    assert dumped["argument_returns"] == {
+        "New": {"argument": 2, "constants": {"ModeX": [ref(PKG, "X"), None]}}
+    }
+
+
+def test_go_calls_take_result_types_by_argument_value(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text(
+        "package main\n"
+        f'import "{PKG}"\n'
+        "func f(k []byte) {\n"
+        "  x, _ := pkg.New(k, pkg.ModeX)\n"
+        "  x.Method()\n"
+        '  y, _ := pkg.New(k, "x")\n'
+        "  y.Method()\n"
+        "  d, _ := pkg.New(k, pkg.ModeY)\n"
+        "  d.Other()\n"
+        "}\n"
+    )
+    catalog = Catalog()
+    catalog.add_symbols(ARGUMENT_RETURNS, "test")
+    sites = load_plugin("go").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    assert [s.text for s in sites.sites if "." in s.target.name] == [
+        "x.Method",
+        "y.Method",
+        "d.Other",
     ]

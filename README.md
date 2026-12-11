@@ -484,6 +484,9 @@ A type is written `{"module": "crypto/cipher", "name": "AEAD"}`. Members of a
 type are named `Type.member` (`AEAD.Seal`). A field that has a type in
 `fields` but is not one of the module's `symbols` is followed, as in
 `cert.PublicKey.N`, but reading or setting it is not reported.
+`argument_returns` gives result types that depend on an argument's value:
+for a function, the argument's position and, per string, integer or
+constant value, the result types.
 
 ```json
 "crypto/cipher": {

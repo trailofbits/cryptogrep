@@ -36,7 +36,7 @@ func Hashes(data []byte) {
 	sha1.Sum(data)  // expect: SHA-1 | hash |
 }
 
-func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey, ecPriv *ecdsa.PrivateKey, edPriv ed25519.PrivateKey, der, digest []byte) {
+func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey, ecPriv *ecdsa.PrivateKey, edPriv ed25519.PrivateKey, der, digest []byte) {  // expect: public key (RSA) | |, private key (RSA) | |, private key (DSA) | |, private key (ECDSA) | |, private key (Ed25519) | | 128
 	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | encrypt |, OS-RNG | generate-random |
 	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: RSASSA-PSS | sign |, OS-RNG | generate-random |, SHA-256 | |
 	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | sign |, OS-RNG | generate-random |

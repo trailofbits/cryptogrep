@@ -76,7 +76,10 @@ def test_generic_calls(tmp_path: Path) -> None:
     sites = load_plugin("go").scan_file(local(source), Catalog()).sites
     assert [(s.text, s.target.name, set(s.target.modules)) for s in sites] == [
         ("kdf.Derive[Key]", "Derive", {"example.com/kdf"}),
+        ("Key", "Key", {"example.com/util"}),
         ("kdf.Pair[A, B]", "Pair", {"example.com/kdf"}),
+        ("A", "A", {"example.com/util"}),
+        ("B", "B", {"example.com/util"}),
         ("Map[int]", "Map", {"example.com/util"}),
     ]
 

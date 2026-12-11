@@ -12,8 +12,8 @@ import (
 )
 
 type sealer struct {
-	aead cipher.AEAD
-	h    hash.Hash
+	aead cipher.AEAD  // expect: aead | |
+	h    hash.Hash  // expect: hash | |
 }
 
 func newSealer(key []byte) (*sealer, error) {
@@ -37,22 +37,22 @@ func digest(data []byte) []byte {
 }
 
 func checksum(data []byte) uint32 {
-	var h hash.Hash32 = crc32.NewIEEE()
+	var h hash.Hash32 = crc32.NewIEEE()  // expect: non-cryptographic-hash | |
 	h.Write(data)  // expect: non-cryptographic-hash | hash |
 	return h.Sum32()  // expect: non-cryptographic-hash | hash |
 }
 
-func shadowed(sha256 cipher.Block, data []byte) {
+func shadowed(sha256 cipher.Block, data []byte) {  // expect: block-cipher | |
 	sha256.Encrypt(data, data)  // expect: block-cipher | encrypt |
 	unknown().Seal(nil, nil, nil, nil)
 }
 
-func modulus(key *rsa.PrivateKey) int {
+func modulus(key *rsa.PrivateKey) int {  // expect: private key (RSA) | |
 	return key.PublicKey.N.BitLen()  // expect: public key (RSA) | inspect |
 }
 
-func config() *tls.Config {
-	return &tls.Config{
+func config() *tls.Config {  // expect: TLS | configure |
+	return &tls.Config{  // expect: TLS | configure |
 		MinVersion:         tls.VersionTLS10,  // expect: TLS | configure |, TLS 1.0 | |
 		InsecureSkipVerify: true,  // expect: TLS | configure |
 		CipherSuites: []uint16{  // expect: TLS | configure |

@@ -37,6 +37,12 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (35, "md5.Sum"): ("BROKEN-HASH", OK, OK),
     # SHA1-SIGNATURE is about signatures only.
     (36, "sha1.Sum"): (OK, OK, OK),
+    # Key types named in parameters are uses of their algorithms.
+    (39, "rsa.PublicKey"): (OK, OK, QV),
+    (39, "rsa.PrivateKey"): (OK, OK, QV),
+    (39, "dsa.PrivateKey"): ("DSA", OK, QV),
+    (39, "ecdsa.PrivateKey"): (OK, OK, QV),
+    (39, "ed25519.PrivateKey"): (OK, "ECC-128", QV),
     (40, "rsa.EncryptPKCS1v15"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
     # The random source and the hash ID are uses too.
     (40, "rand.Reader"): (OK, OK, OK),
@@ -160,5 +166,5 @@ def test_fail_on_counts_each_finding_once() -> None:
     code, _, stderr = scan("--fail-on", "violations", "--fail-on", "unknown")
     assert code == 3
     assert stderr.endswith(
-        "15 findings violate policies\n2 findings have an unknown policy status\n"
+        "20 findings violate policies\n2 findings have an unknown policy status\n"
     )

@@ -43,6 +43,22 @@ SCOPES = {
     "communication_case",
 }
 
+# Type expressions that can appear where a value is expected, e.g. as the
+# argument of `new` or `make`.
+TYPES = {
+    "array_type",
+    "channel_type",
+    "function_type",
+    "generic_type",
+    "implicit_length_array_type",
+    "interface_type",
+    "map_type",
+    "pointer_type",
+    "qualified_type",
+    "slice_type",
+    "struct_type",
+}
+
 Results = tuple[Type | None, ...]
 
 
@@ -161,7 +177,7 @@ class _Walker:
     Walks one file in source order, tracking the types of local names, and
     records a usage site for each expression that names a catalog symbol:
     functions, types, methods, fields, variables and constants, whether
-    called, read, written or set in a composite literal.
+    called, read, written, set in a composite literal or named as a type.
     """
 
     def __init__(
@@ -218,7 +234,11 @@ class _Walker:
         for spec in specs:
             name = _field(spec, "name")
             body = _field(spec, "type")
-            if name is None or body is None or body.type != "struct_type":
+            if name is None or body is None:
+                continue
+            self.reference_type_parameters(spec, scope)
+            self.reference(body, self.type_parameters(spec, scope))
+            if body.type != "struct_type":
                 continue
             local = scope.lookup(self.text(name))
             assert isinstance(local, LocalType)
@@ -275,10 +295,14 @@ class _Walker:
         parameters and named results, then walks its body.
         """
         inner = self.type_parameters(node, scope)
+        self.reference_type_parameters(node, scope)
         for parameters in ("receiver", "parameters", "result"):
             parameter_list = _field(node, parameters)
             if parameter_list and parameter_list.type == "parameter_list":
                 self.parameters(parameter_list, inner)
+            elif parameter_list:
+                # A single result type: `func f() cipher.AEAD`.
+                self.reference(parameter_list, inner)
         if body := _field(node, "body"):
             self.evaluate(body, inner)
 
@@ -312,10 +336,20 @@ class _Walker:
             inner.bind(self.text(name), LocalType(self.text(name)))
         return inner
 
+    def reference_type_parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """Records the catalog types in the constraints of `node`'s type parameters."""
+        if parameter_list := _field(node, "type_parameters"):
+            inner = self.type_parameters(node, scope)
+            for declaration in parameter_list.named_children:
+                if constraint := _field(declaration, "type"):
+                    self.reference(constraint, inner)
+
     def parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
         for declaration in node.named_children:
             type_node = _field(declaration, "type")
             parameter_type = self.type_of(type_node, scope) if type_node else None
+            if type_node:
+                self.reference(type_node, scope)
             for name in _fields(declaration, "name"):
                 scope.bind(self.text(name), Value(parameter_type))
 
@@ -336,6 +370,30 @@ class _Walker:
             if binding is None and self.dot_imports and name[0].isupper():
                 return Symbol(name, self.dot_imports)
         return None
+
+    def reference(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        Records a usage site for each catalog type that the type expression
+        `node` names, e.g. both types in `map[string]*rsa.PublicKey` or
+        `func(cipher.Block) cipher.Stream`, and walks the expressions in it,
+        such as an array length `[sha256.Size]byte`.
+        """
+        if node.type in ("qualified_type", "type_identifier"):
+            if isinstance(target := self.type_of(node, scope), Symbol):
+                self.record(target, node)
+            return
+        length = _field(node, "length") if node.type == "array_type" else None
+        if length is not None:
+            self.evaluate(length, scope)
+        for child in node.named_children:
+            if child != length and child.type not in (
+                "identifier",
+                "field_identifier",
+                "package_identifier",
+                "raw_string_literal",
+                "interpreted_string_literal",
+            ):
+                self.reference(child, scope)
 
     def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """
@@ -380,10 +438,13 @@ class _Walker:
         if kind == "composite_literal":
             return self.composite_literal(node, scope)
         if kind == "type_assertion_expression":
-            for child in node.named_children:
-                self.evaluate(child, scope)
+            if operand := _field(node, "operand"):
+                self.evaluate(operand, scope)
             type_node = _field(node, "type")
-            return (self.type_of(type_node, scope),) if type_node else ()
+            if type_node is None:
+                return ()
+            self.reference(type_node, scope)
+            return (self.type_of(type_node, scope),)
         if kind == "type_conversion_expression":
             return self.generic_call(node, scope)
         if kind == "short_var_declaration":
@@ -418,6 +479,10 @@ class _Walker:
             elif left:
                 self.evaluate(left, scope)
             return ()
+        if kind in TYPES:
+            # `new(tls.Config)`, `make([]tls.Certificate, n)`.
+            self.reference(node, scope)
+            return ()
         if kind in SCOPES:
             scope = Scope(scope)
         for child in node.named_children:
@@ -436,6 +501,8 @@ class _Walker:
         for spec in specs:
             type_node = _field(spec, "type")
             value = _field(spec, "value")
+            if type_node is not None:
+                self.reference(type_node, scope)
             if node.type == "const_declaration" and type_node is None and value is None:
                 type_node = previous
             previous = type_node
@@ -482,6 +549,8 @@ class _Walker:
                 continue
             inner = Scope(scope)
             types = _fields(case, "type")
+            for type_node in types:
+                self.reference(type_node, scope)
             case_type = self.type_of(types[0], scope) if len(types) == 1 else None
             for name in names:
                 inner.bind(self.text(name), Value(case_type))
@@ -512,8 +581,13 @@ class _Walker:
         callee = None
         if type_node is not None and type_node.type == "generic_type":
             callee = self.type_of(type_node, scope)
-        if isinstance(callee, Symbol) and type_node:
-            self.record(callee, type_node)
+            if isinstance(callee, Symbol):
+                self.record(callee, type_node)
+            if arguments := _field(type_node, "type_arguments"):
+                self.reference(arguments, scope)
+        elif type_node is not None:
+            # A conversion to a type that is not an expression: `[]byte(x)`.
+            self.reference(type_node, scope)
         if operand := _field(node, "operand"):
             self.evaluate(operand, scope)
         if isinstance(callee, Symbol) and not self.catalog.is_type(callee):
@@ -589,6 +663,8 @@ class _Walker:
     def composite_literal(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """`T{...}` and `&T{...}`: records the keyed fields of `T` it sets."""
         type_node = _field(node, "type")
+        if type_node is not None:
+            self.reference(type_node, scope)
         literal_type = self.type_of(type_node, scope) if type_node else None
         element = _element_type(type_node) if type_node else None
         if body := _field(node, "body"):

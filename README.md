@@ -13,11 +13,11 @@ of known cryptographic libraries. It comes with catalogs for:
 | Language | Libraries |
 |---|---|
 | C/C++ | Botan, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
-| Go | `crypto` (standard library), Tink |
+| Go | `crypto` (standard library), Tink, x/crypto |
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
-strength in bits. Go's `crypto` and Tink are classified completely. The other
+strength in bits. The Go catalogs are classified completely. The other
 libraries are classified only for a few symbols so far; their other uses are
 reported as `unclassified`.
 

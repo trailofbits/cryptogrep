@@ -293,14 +293,14 @@ def test_packet(catalogs: Path) -> None:
     assert "- `NewDES`: names DES" in packet
 
 
-@pytest.mark.parametrize("library", ["crypto", "tink"])
+@pytest.mark.parametrize("library", ["crypto", "tink", "x-crypto"])
 def test_snapshot_is_up_to_date(library: str) -> None:
     result = run("snapshot", "go", library)
     assert result.returncode == 0, result.stderr
     assert result.stdout == (SNAPSHOTS / "go" / f"{library}.tsv").read_text()
 
 
-@pytest.mark.parametrize("library", ["crypto", "tink"])
+@pytest.mark.parametrize("library", ["crypto", "tink", "x-crypto"])
 def test_passes_check(library: str) -> None:
     result = run("check", "go", library)
     assert (result.returncode, result.stdout) == (0, "")

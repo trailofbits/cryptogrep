@@ -1,0 +1,980 @@
+golang.org/x/crypto/acme	ALPNProto	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	AcceptTOS	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	Account	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	Authorization	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	AuthorizationError	library				symbol
+golang.org/x/crypto/acme	AuthorizationError.Error	library				symbol
+golang.org/x/crypto/acme	AuthzID	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonAACompromise	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonAffiliationChanged	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonCACompromise	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonCertificateHold	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonCessationOfOperation	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonCode	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonKeyCompromise	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonPrivilegeWithdrawn	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonRemoveFromCRL	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonSuperseded	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CRLReasonUnspecified	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	CertOption	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	Challenge	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	Client	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	Client.Accept	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.AccountKeyRollover	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	Client.Authorize	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.AuthorizeIP	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.AuthorizeOrder	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.CreateCert	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.CreateCertFromOrder	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.CreateOrderCert	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.DNS01ChallengeRecord	SHA-256	hash			symbol
+golang.org/x/crypto/acme	Client.DeactivateReg	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.Discover	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.FetchCert	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.GetAuthorization	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.GetChallenge	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.GetOrder	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.GetReg	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.HTTP01ChallengePath	library				symbol
+golang.org/x/crypto/acme	Client.HTTP01ChallengeResponse	SHA-256	hash			symbol
+golang.org/x/crypto/acme	Client.Key	private key	inspect		algorithm=runtime-value;related_material=private-key	symbol
+golang.org/x/crypto/acme	Client.ListCertAlternates	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.Register	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.RevokeAuthorization	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.RevokeCert	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.TLSALPN01ChallengeCert	certificate	serialize		algorithm=selected-by-argument:3	symbol
+golang.org/x/crypto/acme	Client.TLSSNI01ChallengeCert	certificate	serialize		algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/acme	Client.TLSSNI02ChallengeCert	certificate	serialize		algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/acme	Client.UpdateReg	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.WaitAuthorization	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Client.WaitOrder	ACME	configure		protocol=acme	prefix:Client.
+golang.org/x/crypto/acme	Directory	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	DomainIDs	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	ErrAccountAlreadyExists	library				symbol
+golang.org/x/crypto/acme	ErrNoAccount	library				symbol
+golang.org/x/crypto/acme	ErrUnsupportedKey	library				symbol
+golang.org/x/crypto/acme	Error	library				symbol
+golang.org/x/crypto/acme	Error.Error	library				symbol
+golang.org/x/crypto/acme	ExternalAccountBinding	secret key (HMAC-SHA-256)			hash=SHA-256;related_material=secret-key	symbol
+golang.org/x/crypto/acme	ExternalAccountBinding.String	library				symbol
+golang.org/x/crypto/acme	IPIDs	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	JWKThumbprint	SHA-256	hash			symbol
+golang.org/x/crypto/acme	KeyID	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	LetsEncryptURL	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	Order	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	OrderError	library				symbol
+golang.org/x/crypto/acme	OrderError.Error	library				symbol
+golang.org/x/crypto/acme	OrderOption	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	ProfileName	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	RateLimit	library				symbol
+golang.org/x/crypto/acme	StatusDeactivated	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusExpired	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusInvalid	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusPending	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusProcessing	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusReady	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusRevoked	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusUnknown	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	StatusValid	ACME			protocol=acme	symbol
+golang.org/x/crypto/acme	Subproblem	library				symbol
+golang.org/x/crypto/acme	Subproblem.String	library				symbol
+golang.org/x/crypto/acme	WithKey	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	WithOrderIssuanceProfile	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	WithOrderNotAfter	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	WithOrderNotBefore	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme	WithTemplate	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	AcceptTOS	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Cache	key storage				symbol
+golang.org/x/crypto/acme/autocert	Cache.Delete	key storage				symbol
+golang.org/x/crypto/acme/autocert	Cache.Get	key storage				symbol
+golang.org/x/crypto/acme/autocert	Cache.Put	key storage				symbol
+golang.org/x/crypto/acme/autocert	DefaultACMEDirectory	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	DirCache	key storage				symbol
+golang.org/x/crypto/acme/autocert	DirCache.Delete	key storage				symbol
+golang.org/x/crypto/acme/autocert	DirCache.Get	key storage				symbol
+golang.org/x/crypto/acme/autocert	DirCache.Put	key storage				symbol
+golang.org/x/crypto/acme/autocert	ErrCacheMiss	library				symbol
+golang.org/x/crypto/acme/autocert	HostPolicy	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	HostWhitelist	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.Cache	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.ForceRSA	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.GetCertificate	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.HTTPHandler	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.HostPolicy	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.Listener	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.Prompt	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	Manager.TLSConfig	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/acme/autocert	NewListener	ACME	configure		protocol=acme	symbol
+golang.org/x/crypto/argon2	IDKey	Argon2id	derive-key			symbol
+golang.org/x/crypto/argon2	Key	Argon2i	derive-key			symbol
+golang.org/x/crypto/argon2	Version	Argon2i or Argon2id	inspect			symbol
+golang.org/x/crypto/bcrypt	CompareHashAndPassword	bcrypt	verify		primitive=password-hash	symbol
+golang.org/x/crypto/bcrypt	Cost	bcrypt	inspect		primitive=password-hash	symbol
+golang.org/x/crypto/bcrypt	DefaultCost	bcrypt	inspect		primitive=password-hash	symbol
+golang.org/x/crypto/bcrypt	ErrHashTooShort	library				symbol
+golang.org/x/crypto/bcrypt	ErrMismatchedHashAndPassword	library				symbol
+golang.org/x/crypto/bcrypt	ErrPasswordTooLong	library				symbol
+golang.org/x/crypto/bcrypt	GenerateFromPassword	bcrypt	hash		primitive=password-hash	symbol
+golang.org/x/crypto/bcrypt	HashVersionTooNewError	library				symbol
+golang.org/x/crypto/bcrypt	HashVersionTooNewError.Error	library				symbol
+golang.org/x/crypto/bcrypt	InvalidCostError	library				symbol
+golang.org/x/crypto/bcrypt	InvalidCostError.Error	library				symbol
+golang.org/x/crypto/bcrypt	InvalidHashPrefixError	library				symbol
+golang.org/x/crypto/bcrypt	InvalidHashPrefixError.Error	library				symbol
+golang.org/x/crypto/bcrypt	MaxCost	bcrypt	inspect		primitive=password-hash	symbol
+golang.org/x/crypto/bcrypt	MinCost	bcrypt	inspect		primitive=password-hash	symbol
+golang.org/x/crypto/blake2b	BlockSize	BLAKE2b	inspect			symbol
+golang.org/x/crypto/blake2b	New	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	New256	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	New384	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	New512	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	NewXOF	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	OutputLengthUnknown	BLAKE2b	inspect			symbol
+golang.org/x/crypto/blake2b	Size	BLAKE2b	inspect			symbol
+golang.org/x/crypto/blake2b	Size256	BLAKE2b	inspect			symbol
+golang.org/x/crypto/blake2b	Size384	BLAKE2b	inspect			symbol
+golang.org/x/crypto/blake2b	Sum256	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	Sum384	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	Sum512	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	XOF	BLAKE2b				symbol
+golang.org/x/crypto/blake2b	XOF.Clone	BLAKE2b				symbol
+golang.org/x/crypto/blake2b	XOF.Read	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	XOF.Reset	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2b	XOF.Write	BLAKE2b	hash			symbol
+golang.org/x/crypto/blake2s	BlockSize	BLAKE2s	inspect			symbol
+golang.org/x/crypto/blake2s	New128	BLAKE2s	authenticate		primitive=mac	symbol
+golang.org/x/crypto/blake2s	New256	BLAKE2s	hash			symbol
+golang.org/x/crypto/blake2s	NewXOF	BLAKE2s	hash			symbol
+golang.org/x/crypto/blake2s	OutputLengthUnknown	BLAKE2s	inspect			symbol
+golang.org/x/crypto/blake2s	Size	BLAKE2s	inspect			symbol
+golang.org/x/crypto/blake2s	Size128	BLAKE2s	inspect			symbol
+golang.org/x/crypto/blake2s	Sum256	BLAKE2s	hash			symbol
+golang.org/x/crypto/blake2s	XOF	BLAKE2s				symbol
+golang.org/x/crypto/blake2s	XOF.Clone	BLAKE2s				symbol
+golang.org/x/crypto/blake2s	XOF.Read	BLAKE2s	hash			symbol
+golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s	hash			symbol
+golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s	hash			symbol
+golang.org/x/crypto/blowfish	BlockSize	Blowfish	inspect		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	Cipher	Blowfish			key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	Cipher.BlockSize	Blowfish	inspect		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	Cipher.Decrypt	Blowfish	decrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	Cipher.Encrypt	Blowfish	encrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	ExpandKey	Blowfish			key_bits=runtime-value	symbol
+golang.org/x/crypto/blowfish	KeySizeError	library				symbol
+golang.org/x/crypto/blowfish	KeySizeError.Error	library				symbol
+golang.org/x/crypto/blowfish	NewCipher	Blowfish			key_bits=runtime-value	symbol
+golang.org/x/crypto/blowfish	NewSaltedCipher	Blowfish			key_bits=runtime-value	symbol
+golang.org/x/crypto/bn256	G1	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.Add	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.Marshal	domain parameters (BN256-NNS)	serialize	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.Neg	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.ScalarBaseMult	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.ScalarMult	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G1.String	library				symbol
+golang.org/x/crypto/bn256	G1.Unmarshal	domain parameters (BN256-NNS)	parse	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2.Add	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2.Marshal	domain parameters (BN256-NNS)	serialize	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2.ScalarBaseMult	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2.ScalarMult	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	G2.String	library				symbol
+golang.org/x/crypto/bn256	G2.Unmarshal	domain parameters (BN256-NNS)	parse	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT.Add	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT.Marshal	domain parameters (BN256-NNS)	serialize	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT.Neg	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT.ScalarMult	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	GT.String	library				symbol
+golang.org/x/crypto/bn256	GT.Unmarshal	domain parameters (BN256-NNS)	parse	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	Order	domain parameters (BN256-NNS)	inspect	128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	Pair	domain parameters (BN256-NNS)		128	curve=BN256-NNS;related_material=domain-parameters	symbol
+golang.org/x/crypto/bn256	RandomG1	key pair (BN256-NNS)	generate-key	128	curve=BN256-NNS;related_material=key-pair	symbol
+golang.org/x/crypto/bn256	RandomG2	key pair (BN256-NNS)	generate-key	128	curve=BN256-NNS;related_material=key-pair	symbol
+golang.org/x/crypto/cast5	BlockSize	CAST5-128	inspect	128	key_bits=128	symbol
+golang.org/x/crypto/cast5	Cipher	CAST5-128		128	key_bits=128	symbol
+golang.org/x/crypto/cast5	Cipher.BlockSize	CAST5-128	inspect	128	key_bits=128	symbol
+golang.org/x/crypto/cast5	Cipher.Decrypt	CAST5-128	decrypt	128	key_bits=128	symbol
+golang.org/x/crypto/cast5	Cipher.Encrypt	CAST5-128	encrypt	128	key_bits=128	symbol
+golang.org/x/crypto/cast5	KeySize	CAST5-128	inspect	128	key_bits=128	symbol
+golang.org/x/crypto/cast5	NewCipher	CAST5-128		128	key_bits=128	symbol
+golang.org/x/crypto/chacha20	Cipher	ChaCha20		256	primitive=stream-cipher	symbol
+golang.org/x/crypto/chacha20	Cipher.SetCounter	ChaCha20		256	primitive=stream-cipher	symbol
+golang.org/x/crypto/chacha20	Cipher.XORKeyStream	ChaCha20	decrypt or encrypt	256	primitive=stream-cipher	symbol
+golang.org/x/crypto/chacha20	HChaCha20	XChaCha20	derive-key	256		symbol
+golang.org/x/crypto/chacha20	KeySize	ChaCha20 or XChaCha20	inspect	256		symbol
+golang.org/x/crypto/chacha20	NewUnauthenticatedCipher	ChaCha20		256	primitive=stream-cipher	symbol
+golang.org/x/crypto/chacha20	NonceSize	ChaCha20	inspect	256		symbol
+golang.org/x/crypto/chacha20	NonceSizeX	XChaCha20	inspect	256		symbol
+golang.org/x/crypto/chacha20poly1305	KeySize	ChaCha20-Poly1305 or XChaCha20-Poly1305	inspect	256		symbol
+golang.org/x/crypto/chacha20poly1305	New	ChaCha20-Poly1305		256		symbol
+golang.org/x/crypto/chacha20poly1305	NewX	XChaCha20-Poly1305		256		symbol
+golang.org/x/crypto/chacha20poly1305	NonceSize	ChaCha20-Poly1305	inspect	256		symbol
+golang.org/x/crypto/chacha20poly1305	NonceSizeX	XChaCha20-Poly1305	inspect	256		symbol
+golang.org/x/crypto/chacha20poly1305	Overhead	ChaCha20-Poly1305 or XChaCha20-Poly1305	inspect	256		symbol
+golang.org/x/crypto/cryptobyte	BuildError	library				default
+golang.org/x/crypto/cryptobyte	Builder	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1BigInt	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1BitString	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1Boolean	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1Enum	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1GeneralizedTime	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1Int64	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1Int64WithTag	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1NULL	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1ObjectIdentifier	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1OctetString	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1UTCTime	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddASN1Uint64	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddBytes	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint16	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint16LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint24	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint24LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint32	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint32LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint48	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint64	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint8	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddUint8LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	Builder.AddValue	library				default
+golang.org/x/crypto/cryptobyte	Builder.Bytes	library				default
+golang.org/x/crypto/cryptobyte	Builder.BytesOrPanic	library				default
+golang.org/x/crypto/cryptobyte	Builder.MarshalASN1	library				default
+golang.org/x/crypto/cryptobyte	Builder.SetError	library				default
+golang.org/x/crypto/cryptobyte	Builder.Unwrite	library				default
+golang.org/x/crypto/cryptobyte	BuilderContinuation	library				default
+golang.org/x/crypto/cryptobyte	MarshalingValue	library				default
+golang.org/x/crypto/cryptobyte	MarshalingValue.Marshal	library				default
+golang.org/x/crypto/cryptobyte	NewBuilder	library				symbol
+golang.org/x/crypto/cryptobyte	NewFixedBuilder	library				symbol
+golang.org/x/crypto/cryptobyte	String	library				default
+golang.org/x/crypto/cryptobyte	String.CopyBytes	library				default
+golang.org/x/crypto/cryptobyte	String.Empty	library				default
+golang.org/x/crypto/cryptobyte	String.PeekASN1Tag	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1BitString	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1BitStringAsBytes	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Boolean	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Bytes	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Element	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Enum	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1GeneralizedTime	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Int64WithTag	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1Integer	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1ObjectIdentifier	library				default
+golang.org/x/crypto/cryptobyte	String.ReadASN1UTCTime	library				default
+golang.org/x/crypto/cryptobyte	String.ReadAnyASN1	library				default
+golang.org/x/crypto/cryptobyte	String.ReadAnyASN1Element	library				default
+golang.org/x/crypto/cryptobyte	String.ReadBytes	library				default
+golang.org/x/crypto/cryptobyte	String.ReadOptionalASN1	library				default
+golang.org/x/crypto/cryptobyte	String.ReadOptionalASN1Boolean	library				default
+golang.org/x/crypto/cryptobyte	String.ReadOptionalASN1Integer	library				default
+golang.org/x/crypto/cryptobyte	String.ReadOptionalASN1OctetString	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint16	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint16LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint24	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint24LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint32	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint48	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint64	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint8	library				default
+golang.org/x/crypto/cryptobyte	String.ReadUint8LengthPrefixed	library				default
+golang.org/x/crypto/cryptobyte	String.Skip	library				default
+golang.org/x/crypto/cryptobyte	String.SkipASN1	library				default
+golang.org/x/crypto/cryptobyte	String.SkipOptionalASN1	library				default
+golang.org/x/crypto/cryptobyte/asn1	BIT_STRING	library				default
+golang.org/x/crypto/cryptobyte/asn1	BOOLEAN	library				default
+golang.org/x/crypto/cryptobyte/asn1	ENUM	library				default
+golang.org/x/crypto/cryptobyte/asn1	GeneralString	library				default
+golang.org/x/crypto/cryptobyte/asn1	GeneralizedTime	library				default
+golang.org/x/crypto/cryptobyte/asn1	IA5String	library				default
+golang.org/x/crypto/cryptobyte/asn1	INTEGER	library				default
+golang.org/x/crypto/cryptobyte/asn1	NULL	library				default
+golang.org/x/crypto/cryptobyte/asn1	OBJECT_IDENTIFIER	library				default
+golang.org/x/crypto/cryptobyte/asn1	OCTET_STRING	library				default
+golang.org/x/crypto/cryptobyte/asn1	PrintableString	library				default
+golang.org/x/crypto/cryptobyte/asn1	SEQUENCE	library				default
+golang.org/x/crypto/cryptobyte/asn1	SET	library				default
+golang.org/x/crypto/cryptobyte/asn1	T61String	library				default
+golang.org/x/crypto/cryptobyte/asn1	Tag	library				default
+golang.org/x/crypto/cryptobyte/asn1	Tag.Constructed	library				default
+golang.org/x/crypto/cryptobyte/asn1	Tag.ContextSpecific	library				default
+golang.org/x/crypto/cryptobyte/asn1	UTCTime	library				default
+golang.org/x/crypto/cryptobyte/asn1	UTF8String	library				default
+golang.org/x/crypto/curve25519	Basepoint	domain parameters (Curve25519)		128	curve=Curve25519;related_material=domain-parameters	symbol
+golang.org/x/crypto/curve25519	PointSize	X25519	inspect	128		symbol
+golang.org/x/crypto/curve25519	ScalarBaseMult	public key (X25519)		128	related_material=public-key	symbol
+golang.org/x/crypto/curve25519	ScalarMult	X25519	derive-key	128		symbol
+golang.org/x/crypto/curve25519	ScalarSize	X25519	inspect	128		symbol
+golang.org/x/crypto/curve25519	X25519	X25519	derive-key	128		symbol
+golang.org/x/crypto/ed25519	GenerateKey	Ed25519	generate-key	128		symbol
+golang.org/x/crypto/ed25519	NewKeyFromSeed	Ed25519	generate-key	128		symbol
+golang.org/x/crypto/ed25519	PrivateKey	private key (Ed25519)		128	related_material=private-key	symbol
+golang.org/x/crypto/ed25519	PrivateKeySize	Ed25519	inspect	128		symbol
+golang.org/x/crypto/ed25519	PublicKey	public key (Ed25519)		128	related_material=public-key	symbol
+golang.org/x/crypto/ed25519	PublicKeySize	Ed25519	inspect	128		symbol
+golang.org/x/crypto/ed25519	SeedSize	Ed25519	inspect	128		symbol
+golang.org/x/crypto/ed25519	Sign	Ed25519	sign	128		symbol
+golang.org/x/crypto/ed25519	SignatureSize	Ed25519	inspect	128		symbol
+golang.org/x/crypto/ed25519	Verify	Ed25519	verify	128		symbol
+golang.org/x/crypto/hkdf	Expand	HKDF	derive-key		hash=selected-by-argument:1	symbol
+golang.org/x/crypto/hkdf	Extract	HKDF	derive-key		hash=selected-by-argument:1	symbol
+golang.org/x/crypto/hkdf	New	HKDF	derive-key		hash=selected-by-argument:1	symbol
+golang.org/x/crypto/md4	BlockSize	MD4	inspect			symbol
+golang.org/x/crypto/md4	New	MD4	hash			symbol
+golang.org/x/crypto/md4	Size	MD4	inspect			symbol
+golang.org/x/crypto/nacl/auth	KeySize	HMAC-SHA-512	inspect		hash=SHA-512	symbol
+golang.org/x/crypto/nacl/auth	Size	HMAC-SHA-512	inspect		hash=SHA-512	symbol
+golang.org/x/crypto/nacl/auth	Sum	HMAC-SHA-512	authenticate		hash=SHA-512	symbol
+golang.org/x/crypto/nacl/auth	Verify	HMAC-SHA-512	verify		hash=SHA-512	symbol
+golang.org/x/crypto/nacl/box	AnonymousOverhead	NaCl-box	inspect	128		symbol
+golang.org/x/crypto/nacl/box	GenerateKey	NaCl-box	generate-key	128		symbol
+golang.org/x/crypto/nacl/box	Open	NaCl-box	decrypt	128		symbol
+golang.org/x/crypto/nacl/box	OpenAfterPrecomputation	NaCl-box	decrypt	128		symbol
+golang.org/x/crypto/nacl/box	OpenAnonymous	NaCl-box	decrypt	128		symbol
+golang.org/x/crypto/nacl/box	Overhead	NaCl-box	inspect	128		symbol
+golang.org/x/crypto/nacl/box	Precompute	NaCl-box	derive-key	128		symbol
+golang.org/x/crypto/nacl/box	Seal	NaCl-box	encrypt	128		symbol
+golang.org/x/crypto/nacl/box	SealAfterPrecomputation	NaCl-box	encrypt	128		symbol
+golang.org/x/crypto/nacl/box	SealAnonymous	NaCl-box	encrypt	128		symbol
+golang.org/x/crypto/nacl/secretbox	Open	XSalsa20-Poly1305	decrypt	256		symbol
+golang.org/x/crypto/nacl/secretbox	Overhead	XSalsa20-Poly1305	inspect	256		symbol
+golang.org/x/crypto/nacl/secretbox	Seal	XSalsa20-Poly1305	encrypt	256		symbol
+golang.org/x/crypto/nacl/sign	GenerateKey	Ed25519	generate-key	128		symbol
+golang.org/x/crypto/nacl/sign	Open	Ed25519	verify	128		symbol
+golang.org/x/crypto/nacl/sign	Overhead	Ed25519	inspect	128		symbol
+golang.org/x/crypto/nacl/sign	Sign	Ed25519	sign	128		symbol
+golang.org/x/crypto/ocsp	AACompromise	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	AffiliationChanged	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	CACompromise	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	CertificateHold	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	CessationOfOperation	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	CreateRequest	OCSP	serialize		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	CreateResponse	OCSP	sign		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Good	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	InternalError	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	InternalErrorErrorResponse	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	KeyCompromise	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Malformed	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	MalformedRequestErrorResponse	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	ParseError	library				symbol
+golang.org/x/crypto/ocsp	ParseError.Error	library				symbol
+golang.org/x/crypto/ocsp	ParseRequest	OCSP	parse		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	ParseResponse	OCSP	parse		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	ParseResponseForCert	OCSP	parse		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	PrivilegeWithdrawn	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	RemoveFromCRL	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Request	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Request.HashAlgorithm	hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+golang.org/x/crypto/ocsp	Request.Marshal	OCSP	serialize		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	RequestOptions	OCSP	configure		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	RequestOptions.Hash	hash	configure		primitive=hash;algorithm=runtime-value	symbol
+golang.org/x/crypto/ocsp	Response	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Response.CheckSignatureFrom	OCSP	verify		protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Response.SignatureAlgorithm	signature	inspect		primitive=signature;algorithm=runtime-value	symbol
+golang.org/x/crypto/ocsp	ResponseError	library				symbol
+golang.org/x/crypto/ocsp	ResponseError.Error	library				symbol
+golang.org/x/crypto/ocsp	ResponseStatus	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	ResponseStatus.String	library				symbol
+golang.org/x/crypto/ocsp	Revoked	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	ServerFailed	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	SigRequredErrorResponse	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	SignatureRequired	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Success	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Superseded	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	TryLater	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	TryLaterErrorResponse	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Unauthorized	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	UnauthorizedErrorResponse	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Unknown	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/ocsp	Unspecified	OCSP			protocol=ocsp	symbol
+golang.org/x/crypto/otr	Conversation	FFDH-modp1536		80	group=modp1536	symbol
+golang.org/x/crypto/otr	Conversation	DSA			key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	Conversation	HMAC-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/otr	Conversation	SHA-256				symbol
+golang.org/x/crypto/otr	Conversation	AES-128-CTR		128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation	HMAC-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/otr	Conversation	SHA-1				symbol
+golang.org/x/crypto/otr	Conversation.Authenticate	domain parameters (modp1536)		80	group=modp1536;related_material=domain-parameters	symbol
+golang.org/x/crypto/otr	Conversation.Authenticate	SHA-256	hash			symbol
+golang.org/x/crypto/otr	Conversation.Authenticate	AES-128-CTR	encrypt	128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation.Authenticate	HMAC-SHA-1	authenticate		hash=SHA-1	symbol
+golang.org/x/crypto/otr	Conversation.Authenticate	SHA-1	hash			symbol
+golang.org/x/crypto/otr	Conversation.End	AES-128-CTR	encrypt	128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation.End	HMAC-SHA-1	authenticate		hash=SHA-1	symbol
+golang.org/x/crypto/otr	Conversation.End	SHA-1	hash			symbol
+golang.org/x/crypto/otr	Conversation.IsEncrypted	AES-128-CTR	inspect	128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation.Receive	FFDH-modp1536	derive-key	80	group=modp1536	symbol
+golang.org/x/crypto/otr	Conversation.Receive	DSA	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	Conversation.Receive	HMAC-SHA-256	verify		hash=SHA-256	symbol
+golang.org/x/crypto/otr	Conversation.Receive	SHA-256	hash			symbol
+golang.org/x/crypto/otr	Conversation.Receive	AES-128-CTR	decrypt	128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation.Receive	HMAC-SHA-1	verify		hash=SHA-1	symbol
+golang.org/x/crypto/otr	Conversation.Receive	SHA-1	hash			symbol
+golang.org/x/crypto/otr	Conversation.SMPQuestion	library				symbol
+golang.org/x/crypto/otr	Conversation.Send	AES-128-CTR	encrypt	128	key_bits=128	symbol
+golang.org/x/crypto/otr	Conversation.Send	HMAC-SHA-1	authenticate		hash=SHA-1	symbol
+golang.org/x/crypto/otr	Conversation.Send	SHA-1	hash			symbol
+golang.org/x/crypto/otr	ConversationEnded	library				symbol
+golang.org/x/crypto/otr	ErrorPrefix	library				symbol
+golang.org/x/crypto/otr	NewKeys	library				symbol
+golang.org/x/crypto/otr	NoChange	library				symbol
+golang.org/x/crypto/otr	PrivateKey	private key (DSA)			key_bits=set-elsewhere;related_material=private-key	symbol
+golang.org/x/crypto/otr	PrivateKey.Fingerprint	SHA-1	hash			symbol
+golang.org/x/crypto/otr	PrivateKey.Generate	private key (DSA-1024)	generate-key	80	key_bits=1024;related_material=private-key	symbol
+golang.org/x/crypto/otr	PrivateKey.Import	private key (DSA)	parse		key_bits=set-elsewhere;related_material=private-key	symbol
+golang.org/x/crypto/otr	PrivateKey.Parse	private key (DSA)	parse		key_bits=set-elsewhere;related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PrivateKey.Serialize	private key (DSA)	serialize		key_bits=set-elsewhere;related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PrivateKey.Sign	DSA	sign		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	PrivateKey.Verify	DSA	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	PublicKey	public key (DSA)			key_bits=set-elsewhere;related_material=public-key	symbol
+golang.org/x/crypto/otr	PublicKey.Fingerprint	SHA-1	hash			symbol
+golang.org/x/crypto/otr	PublicKey.Parse	public key (DSA)	parse		key_bits=set-elsewhere;related_material=public-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PublicKey.Serialize	public key (DSA)	serialize		key_bits=set-elsewhere;related_material=public-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PublicKey.Verify	DSA	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	QueryMessage	library				symbol
+golang.org/x/crypto/otr	SMPComplete	library				symbol
+golang.org/x/crypto/otr	SMPFailed	library				symbol
+golang.org/x/crypto/otr	SMPSecretNeeded	library				symbol
+golang.org/x/crypto/otr	SecurityChange	library				symbol
+golang.org/x/crypto/pbkdf2	Key	PBKDF2	derive-key		hash=selected-by-argument:5	symbol
+golang.org/x/crypto/pkcs12	Decode	private key	parse		related_material=private-key;material_format=pkcs12	symbol
+golang.org/x/crypto/pkcs12	ErrDecryption	library				symbol
+golang.org/x/crypto/pkcs12	ErrIncorrectPassword	library				symbol
+golang.org/x/crypto/pkcs12	NotImplementedError	library				symbol
+golang.org/x/crypto/pkcs12	NotImplementedError.Error	library				symbol
+golang.org/x/crypto/pkcs12	ToPEM	private key	parse		related_material=private-key;material_format=pkcs12	symbol
+golang.org/x/crypto/poly1305	MAC	Poly1305				symbol
+golang.org/x/crypto/poly1305	MAC.Size	Poly1305	inspect			symbol
+golang.org/x/crypto/poly1305	MAC.Sum	Poly1305	authenticate			symbol
+golang.org/x/crypto/poly1305	MAC.Verify	Poly1305	verify			symbol
+golang.org/x/crypto/poly1305	MAC.Write	Poly1305	authenticate			symbol
+golang.org/x/crypto/poly1305	New	Poly1305	authenticate			symbol
+golang.org/x/crypto/poly1305	Sum	Poly1305	authenticate			symbol
+golang.org/x/crypto/poly1305	TagSize	Poly1305	inspect			symbol
+golang.org/x/crypto/poly1305	Verify	Poly1305	verify			symbol
+golang.org/x/crypto/ripemd160	BlockSize	RIPEMD-160	inspect			symbol
+golang.org/x/crypto/ripemd160	New	RIPEMD-160	hash			symbol
+golang.org/x/crypto/ripemd160	Size	RIPEMD-160	inspect			symbol
+golang.org/x/crypto/salsa20	XORKeyStream	Salsa20-256		256	primitive=stream-cipher;key_bits=256	symbol
+golang.org/x/crypto/salsa20/salsa	Core208	library				symbol
+golang.org/x/crypto/salsa20/salsa	HSalsa20	XSalsa20	derive-key	256		symbol
+golang.org/x/crypto/salsa20/salsa	Sigma	Salsa20	inspect			symbol
+golang.org/x/crypto/salsa20/salsa	XORKeyStream	Salsa20-256		256	primitive=stream-cipher;key_bits=256	symbol
+golang.org/x/crypto/scrypt	Key	scrypt	derive-key			symbol
+golang.org/x/crypto/sha3	New224	SHA3-224	hash			symbol
+golang.org/x/crypto/sha3	New256	SHA3-256	hash			symbol
+golang.org/x/crypto/sha3	New384	SHA3-384	hash			symbol
+golang.org/x/crypto/sha3	New512	SHA3-512	hash			symbol
+golang.org/x/crypto/sha3	NewCShake128	cSHAKE128	hash			symbol
+golang.org/x/crypto/sha3	NewCShake256	cSHAKE256	hash			symbol
+golang.org/x/crypto/sha3	NewLegacyKeccak256	Keccak-256	hash			symbol
+golang.org/x/crypto/sha3	NewLegacyKeccak512	Keccak-512	hash			symbol
+golang.org/x/crypto/sha3	NewShake128	SHAKE128	hash			symbol
+golang.org/x/crypto/sha3	NewShake256	SHAKE256	hash			symbol
+golang.org/x/crypto/sha3	ShakeHash	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256				symbol
+golang.org/x/crypto/sha3	ShakeHash.Clone	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256				symbol
+golang.org/x/crypto/sha3	ShakeHash.Read	SHAKE128 or SHAKE256 or cSHAKE128 or cSHAKE256	hash			symbol
+golang.org/x/crypto/sha3	ShakeSum128	SHAKE128	hash			symbol
+golang.org/x/crypto/sha3	ShakeSum256	SHAKE256	hash			symbol
+golang.org/x/crypto/sha3	Sum224	SHA3-224	hash			symbol
+golang.org/x/crypto/sha3	Sum256	SHA3-256	hash			symbol
+golang.org/x/crypto/sha3	Sum384	SHA3-384	hash			symbol
+golang.org/x/crypto/sha3	Sum512	SHA3-512	hash			symbol
+golang.org/x/crypto/ssh	AlgorithmNegotiationError	library				symbol
+golang.org/x/crypto/ssh	AlgorithmNegotiationError.Error	library				symbol
+golang.org/x/crypto/ssh	AlgorithmSigner	signature			primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	AlgorithmSigner.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	AlgorithmSigner.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	AlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	Algorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.Algorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	AlgorithmsConnMetadata.User	library				symbol
+golang.org/x/crypto/ssh	AuthMethod	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	BannerCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	BannerDisplayStderr	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	BannerError	library				symbol
+golang.org/x/crypto/ssh	BannerError.Error	library				symbol
+golang.org/x/crypto/ssh	BannerError.Unwrap	library				symbol
+golang.org/x/crypto/ssh	CS7	library				symbol
+golang.org/x/crypto/ssh	CS8	library				symbol
+golang.org/x/crypto/ssh	CertAlgoDSAv01	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	CertAlgoECDSA256v01	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	CertAlgoECDSA384v01	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	symbol
+golang.org/x/crypto/ssh	CertAlgoECDSA521v01	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	CertAlgoED25519v01	Ed25519		128		symbol
+golang.org/x/crypto/ssh	CertAlgoMLDSA44Ed25519	Composite-ML-DSA				symbol
+golang.org/x/crypto/ssh	CertAlgoMLDSA44v01Go	ML-DSA-44		128		symbol
+golang.org/x/crypto/ssh	CertAlgoMLDSA65v01Go	ML-DSA-65		192		symbol
+golang.org/x/crypto/ssh	CertAlgoMLDSA87v01Go	ML-DSA-87		256		symbol
+golang.org/x/crypto/ssh	CertAlgoRSASHA256v01	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	CertAlgoRSASHA512v01	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	CertAlgoRSAv01	RSASSA-PKCS1-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	CertAlgoSKECDSA256v01	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	CertAlgoSKED25519v01	Ed25519		128		symbol
+golang.org/x/crypto/ssh	CertChecker	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	CertChecker.Authenticate	certificate	validate		algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	CertChecker.CheckCert	certificate	validate		algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	CertChecker.CheckHostKey	certificate	validate		algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	CertChecker.IsHostAuthority	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	CertChecker.IsRevoked	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	CertChecker.IsUserAuthority	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	CertSigAlgoRSASHA2256v01	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	CertSigAlgoRSASHA2512v01	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	CertSigAlgoRSAv01	RSASSA-PKCS1-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	CertTimeInfinity	library				symbol
+golang.org/x/crypto/ssh	Certificate	certificate			algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	Certificate.Key	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+golang.org/x/crypto/ssh	Certificate.Marshal	certificate	serialize		algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	Certificate.SignCert	certificate	sign		algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/ssh	Certificate.SignatureKey	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+golang.org/x/crypto/ssh	Certificate.Type	certificate	inspect		algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh	Certificate.Verify	signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	Channel	library				symbol
+golang.org/x/crypto/ssh	Channel.Close	library				symbol
+golang.org/x/crypto/ssh	Channel.CloseWrite	library				symbol
+golang.org/x/crypto/ssh	Channel.Read	library				symbol
+golang.org/x/crypto/ssh	Channel.SendRequest	library				symbol
+golang.org/x/crypto/ssh	Channel.Stderr	library				symbol
+golang.org/x/crypto/ssh	Channel.Write	library				symbol
+golang.org/x/crypto/ssh	CipherAES128CTR	AES-128-CTR		128	key_bits=128	symbol
+golang.org/x/crypto/ssh	CipherAES128GCM	AES-128-GCM		128	key_bits=128	symbol
+golang.org/x/crypto/ssh	CipherAES192CTR	AES-192-CTR		192	key_bits=192	symbol
+golang.org/x/crypto/ssh	CipherAES256CTR	AES-256-CTR		256	key_bits=256	symbol
+golang.org/x/crypto/ssh	CipherAES256GCM	AES-256-GCM		256	key_bits=256	symbol
+golang.org/x/crypto/ssh	CipherChaCha20Poly1305	ChaCha20-Poly1305-OpenSSH		256		symbol
+golang.org/x/crypto/ssh	Client	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Client.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Client.Close	library				symbol
+golang.org/x/crypto/ssh	Client.Dial	library				symbol
+golang.org/x/crypto/ssh	Client.DialContext	library				symbol
+golang.org/x/crypto/ssh	Client.DialTCP	library				symbol
+golang.org/x/crypto/ssh	Client.HandleChannelOpen	library				symbol
+golang.org/x/crypto/ssh	Client.Listen	library				symbol
+golang.org/x/crypto/ssh	Client.ListenTCP	library				symbol
+golang.org/x/crypto/ssh	Client.ListenUnix	library				symbol
+golang.org/x/crypto/ssh	Client.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	Client.NewSession	library				symbol
+golang.org/x/crypto/ssh	Client.OpenChannel	library				symbol
+golang.org/x/crypto/ssh	Client.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	Client.SendRequest	library				symbol
+golang.org/x/crypto/ssh	Client.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Client.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Client.User	library				symbol
+golang.org/x/crypto/ssh	Client.Wait	library				symbol
+golang.org/x/crypto/ssh	ClientAuthCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ClientAuthContext	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ClientConfig	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ClientConfig.HostKeyAlgorithms	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ClientConfig.HostKeyCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ClientConfig.SetDefaults	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey	private key (Composite-ML-DSA)			related_material=private-key	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Algorithm	private key (Composite-ML-DSA)	inspect		related_material=private-key	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Bytes	private key (Composite-ML-DSA)	serialize		related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Equal	private key (Composite-ML-DSA)	compare		related_material=private-key	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Public	public key (Composite-ML-DSA)	inspect		related_material=public-key	symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Sign	Composite-ML-DSA	sign			symbol
+golang.org/x/crypto/ssh	CompositePublicKey	public key (Composite-ML-DSA)			related_material=public-key	symbol
+golang.org/x/crypto/ssh	CompositePublicKey.Algorithm	public key (Composite-ML-DSA)	inspect		related_material=public-key	symbol
+golang.org/x/crypto/ssh	CompositePublicKey.Equal	public key (Composite-ML-DSA)	compare		related_material=public-key	symbol
+golang.org/x/crypto/ssh	Config	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Config.Ciphers	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Config.KeyExchanges	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Config.MACs	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Config.Rand	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Config.SetDefaults	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Conn	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Conn.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Conn.Close	library				symbol
+golang.org/x/crypto/ssh	Conn.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	Conn.OpenChannel	library				symbol
+golang.org/x/crypto/ssh	Conn.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	Conn.SendRequest	library				symbol
+golang.org/x/crypto/ssh	Conn.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Conn.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Conn.User	library				symbol
+golang.org/x/crypto/ssh	Conn.Wait	library				symbol
+golang.org/x/crypto/ssh	ConnMetadata	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ConnMetadata.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ConnMetadata.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	ConnMetadata.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	ConnMetadata.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ConnMetadata.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ConnMetadata.User	library				symbol
+golang.org/x/crypto/ssh	ConnectionFailed	library				symbol
+golang.org/x/crypto/ssh	CryptoPublicKey	public key			algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	CryptoPublicKey.CryptoPublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	Dial	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	DirectionAlgorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	DiscardRequests	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ECHO	library				symbol
+golang.org/x/crypto/ssh	ECHOCTL	library				symbol
+golang.org/x/crypto/ssh	ECHOE	library				symbol
+golang.org/x/crypto/ssh	ECHOK	library				symbol
+golang.org/x/crypto/ssh	ECHOKE	library				symbol
+golang.org/x/crypto/ssh	ECHONL	library				symbol
+golang.org/x/crypto/ssh	ErrNoAuth	library				symbol
+golang.org/x/crypto/ssh	ExitError	library				symbol
+golang.org/x/crypto/ssh	ExitError.Error	library				symbol
+golang.org/x/crypto/ssh	ExitError.ExitStatus	library				symbol
+golang.org/x/crypto/ssh	ExitError.Lang	library				symbol
+golang.org/x/crypto/ssh	ExitError.Msg	library				symbol
+golang.org/x/crypto/ssh	ExitError.Signal	library				symbol
+golang.org/x/crypto/ssh	ExitError.String	library				symbol
+golang.org/x/crypto/ssh	ExitMissingError	library				symbol
+golang.org/x/crypto/ssh	ExitMissingError.Error	library				symbol
+golang.org/x/crypto/ssh	FingerprintLegacyMD5	MD5	hash			symbol
+golang.org/x/crypto/ssh	FingerprintSHA256	SHA-256	hash			symbol
+golang.org/x/crypto/ssh	FixedHostKey	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIClient	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIClient.DeleteSecContext	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIClient.GetMIC	mac	authenticate		primitive=mac;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	GSSAPIClient.InitSecContext	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIServer	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIServer.AcceptSecContext	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIServer.DeleteSecContext	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIServer.VerifyMIC	mac	verify		primitive=mac;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	GSSAPIWithMICAuthMethod	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GSSAPIWithMICConfig	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	GenerateCompositeKey	Composite-ML-DSA	generate-key			symbol
+golang.org/x/crypto/ssh	HMACSHA1	HMAC-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/ssh	HMACSHA256	HMAC-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	HMACSHA256ETM	HMAC-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	HMACSHA512	HMAC-SHA-512			hash=SHA-512	symbol
+golang.org/x/crypto/ssh	HMACSHA512ETM	HMAC-SHA-512			hash=SHA-512	symbol
+golang.org/x/crypto/ssh	HostCert	library				symbol
+golang.org/x/crypto/ssh	HostKeyCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ICANON	library				symbol
+golang.org/x/crypto/ssh	ICRNL	library				symbol
+golang.org/x/crypto/ssh	IEXTEN	library				symbol
+golang.org/x/crypto/ssh	IGNCR	library				symbol
+golang.org/x/crypto/ssh	IGNPAR	library				symbol
+golang.org/x/crypto/ssh	IMAXBEL	library				symbol
+golang.org/x/crypto/ssh	INLCR	library				symbol
+golang.org/x/crypto/ssh	INPCK	library				symbol
+golang.org/x/crypto/ssh	ISIG	library				symbol
+golang.org/x/crypto/ssh	ISTRIP	library				symbol
+golang.org/x/crypto/ssh	IUCLC	library				symbol
+golang.org/x/crypto/ssh	IUTF8	library				symbol
+golang.org/x/crypto/ssh	IXANY	library				symbol
+golang.org/x/crypto/ssh	IXOFF	library				symbol
+golang.org/x/crypto/ssh	IXON	library				symbol
+golang.org/x/crypto/ssh	InsecureAlgorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	InsecureCertAlgoDSAv01	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	InsecureCipherAES128CBC	AES-128-CBC		128	key_bits=128	symbol
+golang.org/x/crypto/ssh	InsecureCipherRC4	RC4			key_bits=128	symbol
+golang.org/x/crypto/ssh	InsecureCipherRC4128	RC4			key_bits=128	symbol
+golang.org/x/crypto/ssh	InsecureCipherRC4256	RC4			key_bits=256	symbol
+golang.org/x/crypto/ssh	InsecureCipherTripleDESCBC	3DES-3KEY-CBC		112	mode=cbc	symbol
+golang.org/x/crypto/ssh	InsecureHMACSHA196	HMAC-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/ssh	InsecureIgnoreHostKey	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	InsecureKeyAlgoDSA	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDH14SHA1	FFDH-modp2048		112	group=modp2048	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDH14SHA1	SSH-KDF-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDH1SHA1	FFDH-modp1024		80	group=modp1024	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDH1SHA1	SSH-KDF-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDHGEXSHA1	FFDH			group=negotiated	symbol
+golang.org/x/crypto/ssh	InsecureKeyExchangeDHGEXSHA1	SSH-KDF-SHA-1			hash=SHA-1	symbol
+golang.org/x/crypto/ssh	KeyAlgoDSA	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	KeyAlgoECDSA256	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyAlgoECDSA384	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	symbol
+golang.org/x/crypto/ssh	KeyAlgoECDSA521	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	KeyAlgoED25519	Ed25519		128		symbol
+golang.org/x/crypto/ssh	KeyAlgoMLDSA44	ML-DSA-44		128		symbol
+golang.org/x/crypto/ssh	KeyAlgoMLDSA44Ed25519	Composite-ML-DSA				symbol
+golang.org/x/crypto/ssh	KeyAlgoMLDSA65	ML-DSA-65		192		symbol
+golang.org/x/crypto/ssh	KeyAlgoMLDSA87	ML-DSA-87		256		symbol
+golang.org/x/crypto/ssh	KeyAlgoRSA	RSASSA-PKCS1-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	KeyAlgoRSASHA256	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyAlgoRSASHA512	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	KeyAlgoSKECDSA256	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyAlgoSKED25519	Ed25519		128		symbol
+golang.org/x/crypto/ssh	KeyExchangeCurve25519	X25519		128		symbol
+golang.org/x/crypto/ssh	KeyExchangeCurve25519	SSH-KDF-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyExchangeDH14SHA256	FFDH-modp2048		112	group=modp2048	symbol
+golang.org/x/crypto/ssh	KeyExchangeDH14SHA256	SSH-KDF-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyExchangeDH16SHA512	FFDH-modp4096		128	group=modp4096	symbol
+golang.org/x/crypto/ssh	KeyExchangeDH16SHA512	SSH-KDF-SHA-512			hash=SHA-512	symbol
+golang.org/x/crypto/ssh	KeyExchangeDHGEXSHA256	FFDH			group=negotiated	symbol
+golang.org/x/crypto/ssh	KeyExchangeDHGEXSHA256	SSH-KDF-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP256	ECDH-P-256		128	curve=P-256	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP256	SSH-KDF-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP384	ECDH-P-384		192	curve=P-384	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP384	SSH-KDF-SHA-384			hash=SHA-384	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP521	ECDH-P-521		256	curve=P-521	symbol
+golang.org/x/crypto/ssh	KeyExchangeECDHP521	SSH-KDF-SHA-512			hash=SHA-512	symbol
+golang.org/x/crypto/ssh	KeyExchangeMLKEM768X25519	ML-KEM-768		192		symbol
+golang.org/x/crypto/ssh	KeyExchangeMLKEM768X25519	X25519		128		symbol
+golang.org/x/crypto/ssh	KeyExchangeMLKEM768X25519	SSH-KDF-SHA-256			hash=SHA-256	symbol
+golang.org/x/crypto/ssh	KeyboardInteractive	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	KeyboardInteractiveChallenge	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Marshal	library				symbol
+golang.org/x/crypto/ssh	MarshalAuthorizedKey	public key	serialize		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MarshalPrivateKey	private key	serialize		related_material=private-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MarshalPrivateKeyWithPassphrase	private key	serialize		related_material=private-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner	signature			primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.Algorithms	signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	NOFLSH	library				symbol
+golang.org/x/crypto/ssh	NegotiatedAlgorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	NewCertSigner	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	NewChannel	library				symbol
+golang.org/x/crypto/ssh	NewChannel.Accept	library				symbol
+golang.org/x/crypto/ssh	NewChannel.ChannelType	library				symbol
+golang.org/x/crypto/ssh	NewChannel.ExtraData	library				symbol
+golang.org/x/crypto/ssh	NewChannel.Reject	library				symbol
+golang.org/x/crypto/ssh	NewClient	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	NewClientConn	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	NewCompositePrivateKey	private key (Composite-ML-DSA)	parse		related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/ssh	NewControlClientConn	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	NewPublicKey	public key	parse		related_material=public-key	symbol
+golang.org/x/crypto/ssh	NewServerConn	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	NewSignerFromKey	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	NewSignerFromSigner	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	NewSignerWithAlgorithms	signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
+golang.org/x/crypto/ssh	OCRNL	library				symbol
+golang.org/x/crypto/ssh	OLCUC	library				symbol
+golang.org/x/crypto/ssh	ONLCR	library				symbol
+golang.org/x/crypto/ssh	ONLRET	library				symbol
+golang.org/x/crypto/ssh	ONOCR	library				symbol
+golang.org/x/crypto/ssh	OPOST	library				symbol
+golang.org/x/crypto/ssh	OpenChannelError	library				symbol
+golang.org/x/crypto/ssh	OpenChannelError.Error	library				symbol
+golang.org/x/crypto/ssh	PARENB	library				symbol
+golang.org/x/crypto/ssh	PARMRK	library				symbol
+golang.org/x/crypto/ssh	PARODD	library				symbol
+golang.org/x/crypto/ssh	PENDIN	library				symbol
+golang.org/x/crypto/ssh	ParseAuthorizedKey	public key	parse		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParseDSAPrivateKey	private key (DSA)	parse		related_material=private-key;material_format=der	symbol
+golang.org/x/crypto/ssh	ParseKnownHosts	public key	parse		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParsePrivateKey	private key	parse		related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParsePrivateKeyWithPassphrase	private key	parse		related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParsePublicKey	public key	parse		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	ParseRawPrivateKey	private key	parse		related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	ParseRawPrivateKeyWithPassphrase	private key	parse		related_material=private-key;material_format=pem	symbol
+golang.org/x/crypto/ssh	PartialSuccessError	library				symbol
+golang.org/x/crypto/ssh	PartialSuccessError.Error	library				symbol
+golang.org/x/crypto/ssh	PassphraseMissingError	library				symbol
+golang.org/x/crypto/ssh	PassphraseMissingError.Error	library				symbol
+golang.org/x/crypto/ssh	Password	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	PasswordCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Permissions	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	Prohibited	library				symbol
+golang.org/x/crypto/ssh	PublicKey	public key			algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	PublicKey.Marshal	public key	serialize		algorithm=selected-by-receiver;related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh	PublicKey.Type	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	PublicKey.Verify	signature	verify		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	PublicKeys	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	PublicKeysCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	RejectionReason	library				symbol
+golang.org/x/crypto/ssh	RejectionReason.String	library				symbol
+golang.org/x/crypto/ssh	Request	library				symbol
+golang.org/x/crypto/ssh	Request.Reply	library				symbol
+golang.org/x/crypto/ssh	ResourceShortage	library				symbol
+golang.org/x/crypto/ssh	RetryableAuthMethod	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	SIGABRT	library				symbol
+golang.org/x/crypto/ssh	SIGALRM	library				symbol
+golang.org/x/crypto/ssh	SIGFPE	library				symbol
+golang.org/x/crypto/ssh	SIGHUP	library				symbol
+golang.org/x/crypto/ssh	SIGILL	library				symbol
+golang.org/x/crypto/ssh	SIGINT	library				symbol
+golang.org/x/crypto/ssh	SIGKILL	library				symbol
+golang.org/x/crypto/ssh	SIGPIPE	library				symbol
+golang.org/x/crypto/ssh	SIGQUIT	library				symbol
+golang.org/x/crypto/ssh	SIGSEGV	library				symbol
+golang.org/x/crypto/ssh	SIGTERM	library				symbol
+golang.org/x/crypto/ssh	SIGUSR1	library				symbol
+golang.org/x/crypto/ssh	SIGUSR2	library				symbol
+golang.org/x/crypto/ssh	ServerAuthCallbacks	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerAuthError	library				symbol
+golang.org/x/crypto/ssh	ServerAuthError.Error	library				symbol
+golang.org/x/crypto/ssh	ServerConfig	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.AddHostKey	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.KeyboardInteractiveCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.NoClientAuth	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.NoClientAuthCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.PasswordCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.PublicKeyAuthAlgorithms	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.PublicKeyCallback	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConfig.SetDefaults	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConn	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConn.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConn.Close	library				symbol
+golang.org/x/crypto/ssh	ServerConn.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	ServerConn.OpenChannel	library				symbol
+golang.org/x/crypto/ssh	ServerConn.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	ServerConn.SendRequest	library				symbol
+golang.org/x/crypto/ssh	ServerConn.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConn.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerConn.User	library				symbol
+golang.org/x/crypto/ssh	ServerConn.Wait	library				symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn	SSH 2			protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.ClientVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.LocalAddr	library				symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.RemoteAddr	library				symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.SendAuthBanner	library				symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.ServerVersion	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.SessionID	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	ServerPreAuthConn.User	library				symbol
+golang.org/x/crypto/ssh	Session	library				symbol
+golang.org/x/crypto/ssh	Session.Close	library				symbol
+golang.org/x/crypto/ssh	Session.CombinedOutput	library				symbol
+golang.org/x/crypto/ssh	Session.Output	library				symbol
+golang.org/x/crypto/ssh	Session.RequestPty	library				symbol
+golang.org/x/crypto/ssh	Session.RequestSubsystem	library				symbol
+golang.org/x/crypto/ssh	Session.Run	library				symbol
+golang.org/x/crypto/ssh	Session.SendRequest	library				symbol
+golang.org/x/crypto/ssh	Session.Setenv	library				symbol
+golang.org/x/crypto/ssh	Session.Shell	library				symbol
+golang.org/x/crypto/ssh	Session.Signal	library				symbol
+golang.org/x/crypto/ssh	Session.Start	library				symbol
+golang.org/x/crypto/ssh	Session.StderrPipe	library				symbol
+golang.org/x/crypto/ssh	Session.StdinPipe	library				symbol
+golang.org/x/crypto/ssh	Session.StdoutPipe	library				symbol
+golang.org/x/crypto/ssh	Session.Wait	library				symbol
+golang.org/x/crypto/ssh	Session.WindowChange	library				symbol
+golang.org/x/crypto/ssh	SigAlgoRSA	RSASSA-PKCS1-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	SigAlgoRSASHA2256	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	SigAlgoRSASHA2512	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	Signal	library				symbol
+golang.org/x/crypto/ssh	Signature	signature			algorithm=runtime-value;related_material=signature	symbol
+golang.org/x/crypto/ssh	Signer	signature			primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	Signer.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
+golang.org/x/crypto/ssh	Signer.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	SupportedAlgorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh	TOSTOP	library				symbol
+golang.org/x/crypto/ssh	TTY_OP_ISPEED	library				symbol
+golang.org/x/crypto/ssh	TTY_OP_OSPEED	library				symbol
+golang.org/x/crypto/ssh	TerminalModes	library				symbol
+golang.org/x/crypto/ssh	UnknownChannelType	library				symbol
+golang.org/x/crypto/ssh	Unmarshal	library				symbol
+golang.org/x/crypto/ssh	UserCert	library				symbol
+golang.org/x/crypto/ssh	VDISCARD	library				symbol
+golang.org/x/crypto/ssh	VDSUSP	library				symbol
+golang.org/x/crypto/ssh	VEOF	library				symbol
+golang.org/x/crypto/ssh	VEOL	library				symbol
+golang.org/x/crypto/ssh	VEOL2	library				symbol
+golang.org/x/crypto/ssh	VERASE	library				symbol
+golang.org/x/crypto/ssh	VFLUSH	library				symbol
+golang.org/x/crypto/ssh	VINTR	library				symbol
+golang.org/x/crypto/ssh	VKILL	library				symbol
+golang.org/x/crypto/ssh	VLNEXT	library				symbol
+golang.org/x/crypto/ssh	VQUIT	library				symbol
+golang.org/x/crypto/ssh	VREPRINT	library				symbol
+golang.org/x/crypto/ssh	VSTART	library				symbol
+golang.org/x/crypto/ssh	VSTATUS	library				symbol
+golang.org/x/crypto/ssh	VSTOP	library				symbol
+golang.org/x/crypto/ssh	VSUSP	library				symbol
+golang.org/x/crypto/ssh	VSWTCH	library				symbol
+golang.org/x/crypto/ssh	VWERASE	library				symbol
+golang.org/x/crypto/ssh	Waitmsg	library				symbol
+golang.org/x/crypto/ssh	Waitmsg.ExitStatus	library				symbol
+golang.org/x/crypto/ssh	Waitmsg.Lang	library				symbol
+golang.org/x/crypto/ssh	Waitmsg.Msg	library				symbol
+golang.org/x/crypto/ssh	Waitmsg.Signal	library				symbol
+golang.org/x/crypto/ssh	Waitmsg.String	library				symbol
+golang.org/x/crypto/ssh	XCASE	library				symbol
+golang.org/x/crypto/ssh/agent	AddedKey	private key			algorithm=runtime-value;related_material=private-key	symbol
+golang.org/x/crypto/ssh/agent	AddedKey.PrivateKey	private key	inspect		algorithm=runtime-value;related_material=private-key	symbol
+golang.org/x/crypto/ssh/agent	Agent	key storage				symbol
+golang.org/x/crypto/ssh/agent	Agent.Add	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	Agent.List	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	Agent.Lock	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	Agent.Remove	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	Agent.RemoveAll	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	Agent.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	Agent.Signers	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	Agent.Unlock	key storage				prefix:Agent.
+golang.org/x/crypto/ssh/agent	ConstraintExtension	key storage				symbol
+golang.org/x/crypto/ssh/agent	ErrExtensionUnsupported	library				symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent	key storage				symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Add	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Extension	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.List	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Lock	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Remove	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.RemoveAll	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent.SignWithFlags	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Signers	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh/agent	ExtendedAgent.Unlock	key storage				prefix:ExtendedAgent.
+golang.org/x/crypto/ssh/agent	ForwardToAgent	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh/agent	ForwardToRemote	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh/agent	Key	public key			algorithm=runtime-value;related_material=public-key	symbol
+golang.org/x/crypto/ssh/agent	Key.Marshal	public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh/agent	Key.String	library				symbol
+golang.org/x/crypto/ssh/agent	Key.Type	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+golang.org/x/crypto/ssh/agent	Key.Verify	signature	verify		primitive=signature;algorithm=runtime-value	symbol
+golang.org/x/crypto/ssh/agent	NewClient	key storage				symbol
+golang.org/x/crypto/ssh/agent	NewKeyring	key storage				symbol
+golang.org/x/crypto/ssh/agent	RequestAgentForwarding	SSH 2	configure		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh/agent	ServeAgent	key storage				symbol
+golang.org/x/crypto/ssh/agent	SignatureFlagReserved	library				symbol
+golang.org/x/crypto/ssh/agent	SignatureFlagRsaSha256	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+golang.org/x/crypto/ssh/agent	SignatureFlagRsaSha512	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+golang.org/x/crypto/ssh/agent	SignatureFlags	library				symbol
+golang.org/x/crypto/ssh/knownhosts	HashHostname	HMAC-SHA-1	authenticate		hash=SHA-1	symbol
+golang.org/x/crypto/ssh/knownhosts	KeyError	library				symbol
+golang.org/x/crypto/ssh/knownhosts	KeyError.Error	library				symbol
+golang.org/x/crypto/ssh/knownhosts	KnownKey	public key			algorithm=runtime-value;related_material=public-key	symbol
+golang.org/x/crypto/ssh/knownhosts	KnownKey.String	library				symbol
+golang.org/x/crypto/ssh/knownhosts	Line	public key	serialize		related_material=public-key;material_format=openssh	symbol
+golang.org/x/crypto/ssh/knownhosts	New	SSH 2	validate		protocol=ssh;version=2	symbol
+golang.org/x/crypto/ssh/knownhosts	Normalize	library				symbol
+golang.org/x/crypto/ssh/knownhosts	RevokedError	library				symbol
+golang.org/x/crypto/ssh/knownhosts	RevokedError.Error	library				symbol
+golang.org/x/crypto/ssh/terminal	ErrPasteIndicator	library				default
+golang.org/x/crypto/ssh/terminal	EscapeCodes	library				default
+golang.org/x/crypto/ssh/terminal	GetSize	library				symbol
+golang.org/x/crypto/ssh/terminal	GetState	library				symbol
+golang.org/x/crypto/ssh/terminal	IsTerminal	library				symbol
+golang.org/x/crypto/ssh/terminal	MakeRaw	library				symbol
+golang.org/x/crypto/ssh/terminal	NewTerminal	library				symbol
+golang.org/x/crypto/ssh/terminal	ReadPassword	library				symbol
+golang.org/x/crypto/ssh/terminal	Restore	library				symbol
+golang.org/x/crypto/ssh/terminal	State	library				default
+golang.org/x/crypto/ssh/terminal	Terminal	library				default
+golang.org/x/crypto/tea	BlockSize	TEA	inspect	128		symbol
+golang.org/x/crypto/tea	KeySize	TEA	inspect	128		symbol
+golang.org/x/crypto/tea	NewCipher	TEA		128		symbol
+golang.org/x/crypto/tea	NewCipherWithRounds	TEA		128		symbol
+golang.org/x/crypto/twofish	BlockSize	Twofish	inspect		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	Cipher	Twofish			key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	Cipher.BlockSize	Twofish	inspect		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	Cipher.Decrypt	Twofish	decrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	Cipher.Encrypt	Twofish	encrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	KeySizeError	library				symbol
+golang.org/x/crypto/twofish	KeySizeError.Error	library				symbol
+golang.org/x/crypto/twofish	NewCipher	Twofish			key_bits=runtime-value	symbol
+golang.org/x/crypto/x509roots/fallback/bundle	Root	certificate			algorithm=runtime-value	symbol
+golang.org/x/crypto/x509roots/fallback/bundle	Roots	certificate	configure			symbol
+golang.org/x/crypto/x509roots/nss	CKA_NSS_SERVER_DISTRUST_AFTER	library				symbol
+golang.org/x/crypto/x509roots/nss	Certificate	certificate			algorithm=runtime-value	symbol
+golang.org/x/crypto/x509roots/nss	Constraint	library				symbol
+golang.org/x/crypto/x509roots/nss	Constraint.Kind	library				symbol
+golang.org/x/crypto/x509roots/nss	DistrustAfter	library				symbol
+golang.org/x/crypto/x509roots/nss	DistrustAfter.Kind	library				symbol
+golang.org/x/crypto/x509roots/nss	Kind	library				symbol
+golang.org/x/crypto/x509roots/nss	Parse	certificate	parse			symbol
+golang.org/x/crypto/xtea	BlockSize	XTEA	inspect	128		symbol
+golang.org/x/crypto/xtea	Cipher	XTEA		128		symbol
+golang.org/x/crypto/xtea	Cipher.BlockSize	XTEA	inspect	128		symbol
+golang.org/x/crypto/xtea	Cipher.Decrypt	XTEA	decrypt	128		symbol
+golang.org/x/crypto/xtea	Cipher.Encrypt	XTEA	encrypt	128		symbol
+golang.org/x/crypto/xtea	KeySizeError	library				symbol
+golang.org/x/crypto/xtea	KeySizeError.Error	library				symbol
+golang.org/x/crypto/xtea	NewCipher	XTEA		128		symbol
+golang.org/x/crypto/xts	Cipher	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+golang.org/x/crypto/xts	Cipher.Decrypt	block-cipher	decrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+golang.org/x/crypto/xts	Cipher.Encrypt	block-cipher	encrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+golang.org/x/crypto/xts	NewCipher	block-cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=xts	symbol

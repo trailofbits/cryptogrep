@@ -200,3 +200,7 @@ plugin shows include resolution and file dependencies.
   functions and types declared in another file of the package. Exact
   matching keeps this from misreporting, since a package cannot declare a
   name that a dot import already brings into a file.
+- A library type that aliases or embeds a type of another catalog (x/crypto's
+  `ed25519.PrivateKey` is the standard library's `ed25519.PrivateKey`)
+  resolves its methods through that catalog, so the findings name the other
+  library.

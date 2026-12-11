@@ -1,0 +1,3203 @@
+{
+    "library": "x/crypto",
+    "version": 3,
+    "modules": {
+        "golang.org/x/crypto/acme": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "ALPNProto",
+                "AcceptTOS",
+                "Account",
+                "Authorization",
+                "AuthorizationError",
+                "AuthorizationError.Error",
+                "AuthzID",
+                "CRLReasonAACompromise",
+                "CRLReasonAffiliationChanged",
+                "CRLReasonCACompromise",
+                "CRLReasonCertificateHold",
+                "CRLReasonCessationOfOperation",
+                "CRLReasonCode",
+                "CRLReasonKeyCompromise",
+                "CRLReasonPrivilegeWithdrawn",
+                "CRLReasonRemoveFromCRL",
+                "CRLReasonSuperseded",
+                "CRLReasonUnspecified",
+                "CertOption",
+                "Challenge",
+                "Client",
+                "Client.Accept",
+                "Client.AccountKeyRollover",
+                "Client.Authorize",
+                "Client.AuthorizeIP",
+                "Client.AuthorizeOrder",
+                "Client.CreateCert",
+                "Client.CreateCertFromOrder",
+                "Client.CreateOrderCert",
+                "Client.DNS01ChallengeRecord",
+                "Client.DeactivateReg",
+                "Client.Discover",
+                "Client.FetchCert",
+                "Client.GetAuthorization",
+                "Client.GetChallenge",
+                "Client.GetOrder",
+                "Client.GetReg",
+                "Client.HTTP01ChallengePath",
+                "Client.HTTP01ChallengeResponse",
+                "Client.Key",
+                "Client.ListCertAlternates",
+                "Client.Register",
+                "Client.RevokeAuthorization",
+                "Client.RevokeCert",
+                "Client.TLSALPN01ChallengeCert",
+                "Client.TLSSNI01ChallengeCert",
+                "Client.TLSSNI02ChallengeCert",
+                "Client.UpdateReg",
+                "Client.WaitAuthorization",
+                "Client.WaitOrder",
+                "Directory",
+                "DomainIDs",
+                "ErrAccountAlreadyExists",
+                "ErrNoAccount",
+                "ErrUnsupportedKey",
+                "Error",
+                "Error.Error",
+                "ExternalAccountBinding",
+                "ExternalAccountBinding.String",
+                "IPIDs",
+                "JWKThumbprint",
+                "KeyID",
+                "LetsEncryptURL",
+                "Order",
+                "OrderError",
+                "OrderError.Error",
+                "OrderOption",
+                "ProfileName",
+                "RateLimit",
+                "StatusDeactivated",
+                "StatusExpired",
+                "StatusInvalid",
+                "StatusPending",
+                "StatusProcessing",
+                "StatusReady",
+                "StatusRevoked",
+                "StatusUnknown",
+                "StatusValid",
+                "Subproblem",
+                "Subproblem.String",
+                "WithKey",
+                "WithOrderIssuanceProfile",
+                "WithOrderNotAfter",
+                "WithOrderNotBefore",
+                "WithTemplate"
+            ],
+            "types": {
+                "Account": [],
+                "Authorization": [],
+                "AuthorizationError": [],
+                "AuthzID": [],
+                "CRLReasonCode": [],
+                "CertOption": [],
+                "Challenge": [],
+                "Client": [],
+                "Directory": [],
+                "Error": [],
+                "ExternalAccountBinding": [],
+                "KeyID": [],
+                "Order": [],
+                "OrderError": [],
+                "OrderOption": [],
+                "ProfileName": [],
+                "Subproblem": []
+            },
+            "returns": {
+                "Client.Accept": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Challenge"
+                    },
+                    null
+                ],
+                "Client.Authorize": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Authorization"
+                    },
+                    null
+                ],
+                "Client.AuthorizeIP": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Authorization"
+                    },
+                    null
+                ],
+                "Client.AuthorizeOrder": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Order"
+                    },
+                    null
+                ],
+                "Client.Discover": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Directory"
+                    },
+                    null
+                ],
+                "Client.GetAuthorization": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Authorization"
+                    },
+                    null
+                ],
+                "Client.GetChallenge": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Challenge"
+                    },
+                    null
+                ],
+                "Client.GetOrder": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Order"
+                    },
+                    null
+                ],
+                "Client.GetReg": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Account"
+                    },
+                    null
+                ],
+                "Client.Register": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Account"
+                    },
+                    null
+                ],
+                "Client.TLSALPN01ChallengeCert": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null
+                ],
+                "Client.TLSSNI01ChallengeCert": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null,
+                    null
+                ],
+                "Client.TLSSNI02ChallengeCert": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null,
+                    null
+                ],
+                "Client.UpdateReg": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Account"
+                    },
+                    null
+                ],
+                "Client.WaitAuthorization": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Authorization"
+                    },
+                    null
+                ],
+                "Client.WaitOrder": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "Order"
+                    },
+                    null
+                ],
+                "RateLimit": [
+                    {
+                        "module": "time",
+                        "name": "Duration"
+                    },
+                    null
+                ],
+                "WithKey": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "CertOption"
+                    }
+                ],
+                "WithOrderIssuanceProfile": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "OrderOption"
+                    }
+                ],
+                "WithOrderNotAfter": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "OrderOption"
+                    }
+                ],
+                "WithOrderNotBefore": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "OrderOption"
+                    }
+                ],
+                "WithTemplate": [
+                    {
+                        "module": "golang.org/x/crypto/acme",
+                        "name": "CertOption"
+                    }
+                ]
+            },
+            "fields": {
+                "Account.ExternalAccountBinding": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "ExternalAccountBinding"
+                },
+                "Authorization.Expires": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Authorization.Identifier": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "AuthzID"
+                },
+                "CRLReasonAACompromise": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonAffiliationChanged": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonCACompromise": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonCertificateHold": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonCessationOfOperation": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonKeyCompromise": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonPrivilegeWithdrawn": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonRemoveFromCRL": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonSuperseded": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "CRLReasonUnspecified": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "CRLReasonCode"
+                },
+                "Challenge.Payload": {
+                    "module": "encoding/json",
+                    "name": "RawMessage"
+                },
+                "Challenge.Validated": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Client.HTTPClient": {
+                    "module": "net/http",
+                    "name": "Client"
+                },
+                "Client.KID": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "KeyID"
+                },
+                "Client.Key": {
+                    "module": "crypto",
+                    "name": "Signer"
+                },
+                "Error.Header": {
+                    "module": "net/http",
+                    "name": "Header"
+                },
+                "Order.Error": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "Error"
+                },
+                "Order.Expires": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Order.NotAfter": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Order.NotBefore": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Order.Profile": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "ProfileName"
+                },
+                "OrderError.Problem": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "Error"
+                },
+                "Subproblem.Identifier": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "AuthzID"
+                }
+            }
+        },
+        "golang.org/x/crypto/acme/autocert": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "AcceptTOS",
+                "Cache",
+                "Cache.Delete",
+                "Cache.Get",
+                "Cache.Put",
+                "DefaultACMEDirectory",
+                "DirCache",
+                "DirCache.Delete",
+                "DirCache.Get",
+                "DirCache.Put",
+                "ErrCacheMiss",
+                "HostPolicy",
+                "HostWhitelist",
+                "Manager",
+                "Manager.Cache",
+                "Manager.ForceRSA",
+                "Manager.GetCertificate",
+                "Manager.HTTPHandler",
+                "Manager.HostPolicy",
+                "Manager.Listener",
+                "Manager.Prompt",
+                "Manager.TLSConfig",
+                "NewListener"
+            ],
+            "types": {
+                "Cache": [],
+                "DirCache": [],
+                "HostPolicy": [],
+                "Manager": []
+            },
+            "returns": {
+                "HostWhitelist": [
+                    {
+                        "module": "golang.org/x/crypto/acme/autocert",
+                        "name": "HostPolicy"
+                    }
+                ],
+                "Manager.GetCertificate": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null
+                ],
+                "Manager.HTTPHandler": [
+                    {
+                        "module": "net/http",
+                        "name": "Handler"
+                    }
+                ],
+                "Manager.Listener": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    }
+                ],
+                "Manager.TLSConfig": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Config"
+                    }
+                ],
+                "NewListener": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    }
+                ]
+            },
+            "fields": {
+                "Manager.Cache": {
+                    "module": "golang.org/x/crypto/acme/autocert",
+                    "name": "Cache"
+                },
+                "Manager.Client": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "Client"
+                },
+                "Manager.ExternalAccountBinding": {
+                    "module": "golang.org/x/crypto/acme",
+                    "name": "ExternalAccountBinding"
+                },
+                "Manager.HostPolicy": {
+                    "module": "golang.org/x/crypto/acme/autocert",
+                    "name": "HostPolicy"
+                },
+                "Manager.RenewBefore": {
+                    "module": "time",
+                    "name": "Duration"
+                }
+            }
+        },
+        "golang.org/x/crypto/argon2": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "IDKey",
+                "Key",
+                "Version"
+            ]
+        },
+        "golang.org/x/crypto/bcrypt": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "CompareHashAndPassword",
+                "Cost",
+                "DefaultCost",
+                "ErrHashTooShort",
+                "ErrMismatchedHashAndPassword",
+                "ErrPasswordTooLong",
+                "GenerateFromPassword",
+                "HashVersionTooNewError",
+                "HashVersionTooNewError.Error",
+                "InvalidCostError",
+                "InvalidCostError.Error",
+                "InvalidHashPrefixError",
+                "InvalidHashPrefixError.Error",
+                "MaxCost",
+                "MinCost"
+            ],
+            "types": {
+                "HashVersionTooNewError": [],
+                "InvalidCostError": [],
+                "InvalidHashPrefixError": []
+            }
+        },
+        "golang.org/x/crypto/blake2b": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "New256",
+                "New384",
+                "New512",
+                "NewXOF",
+                "OutputLengthUnknown",
+                "Size",
+                "Size256",
+                "Size384",
+                "Sum256",
+                "Sum384",
+                "Sum512",
+                "XOF",
+                "XOF.Clone",
+                "XOF.Read",
+                "XOF.Reset",
+                "XOF.Write"
+            ],
+            "types": {
+                "XOF": []
+            },
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "New256": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "New384": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "New512": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "NewXOF": [
+                    {
+                        "module": "golang.org/x/crypto/blake2b",
+                        "name": "XOF"
+                    },
+                    null
+                ],
+                "XOF.Clone": [
+                    {
+                        "module": "golang.org/x/crypto/blake2b",
+                        "name": "XOF"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/blake2s": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "New128",
+                "New256",
+                "NewXOF",
+                "OutputLengthUnknown",
+                "Size",
+                "Size128",
+                "Sum256",
+                "XOF",
+                "XOF.Clone",
+                "XOF.Read",
+                "XOF.Reset",
+                "XOF.Write"
+            ],
+            "types": {
+                "XOF": []
+            },
+            "returns": {
+                "New128": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "New256": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    },
+                    null
+                ],
+                "NewXOF": [
+                    {
+                        "module": "golang.org/x/crypto/blake2s",
+                        "name": "XOF"
+                    },
+                    null
+                ],
+                "XOF.Clone": [
+                    {
+                        "module": "golang.org/x/crypto/blake2s",
+                        "name": "XOF"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/blowfish": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "Cipher",
+                "Cipher.BlockSize",
+                "Cipher.Decrypt",
+                "Cipher.Encrypt",
+                "ExpandKey",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher",
+                "NewSaltedCipher"
+            ],
+            "types": {
+                "Cipher": [],
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "golang.org/x/crypto/blowfish",
+                        "name": "Cipher"
+                    },
+                    null
+                ],
+                "NewSaltedCipher": [
+                    {
+                        "module": "golang.org/x/crypto/blowfish",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/bn256": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "G1",
+                "G1.Add",
+                "G1.Marshal",
+                "G1.Neg",
+                "G1.ScalarBaseMult",
+                "G1.ScalarMult",
+                "G1.String",
+                "G1.Unmarshal",
+                "G2",
+                "G2.Add",
+                "G2.Marshal",
+                "G2.ScalarBaseMult",
+                "G2.ScalarMult",
+                "G2.String",
+                "G2.Unmarshal",
+                "GT",
+                "GT.Add",
+                "GT.Marshal",
+                "GT.Neg",
+                "GT.ScalarMult",
+                "GT.String",
+                "GT.Unmarshal",
+                "Order",
+                "Pair",
+                "RandomG1",
+                "RandomG2"
+            ],
+            "types": {
+                "G1": [],
+                "G2": [],
+                "GT": []
+            },
+            "returns": {
+                "G1.Add": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    }
+                ],
+                "G1.Neg": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    }
+                ],
+                "G1.ScalarBaseMult": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    }
+                ],
+                "G1.ScalarMult": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    }
+                ],
+                "G1.Unmarshal": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    },
+                    null
+                ],
+                "G2.Add": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G2"
+                    }
+                ],
+                "G2.ScalarBaseMult": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G2"
+                    }
+                ],
+                "G2.ScalarMult": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G2"
+                    }
+                ],
+                "G2.Unmarshal": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G2"
+                    },
+                    null
+                ],
+                "GT.Add": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "GT"
+                    }
+                ],
+                "GT.Neg": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "GT"
+                    }
+                ],
+                "GT.ScalarMult": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "GT"
+                    }
+                ],
+                "GT.Unmarshal": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "GT"
+                    },
+                    null
+                ],
+                "Pair": [
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "GT"
+                    }
+                ],
+                "RandomG1": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G1"
+                    },
+                    null
+                ],
+                "RandomG2": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "golang.org/x/crypto/bn256",
+                        "name": "G2"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/cast5": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "Cipher",
+                "Cipher.BlockSize",
+                "Cipher.Decrypt",
+                "Cipher.Encrypt",
+                "KeySize",
+                "NewCipher"
+            ],
+            "types": {
+                "Cipher": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "golang.org/x/crypto/cast5",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/chacha20": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Cipher",
+                "Cipher.SetCounter",
+                "Cipher.XORKeyStream",
+                "HChaCha20",
+                "KeySize",
+                "NewUnauthenticatedCipher",
+                "NonceSize",
+                "NonceSizeX"
+            ],
+            "types": {
+                "Cipher": []
+            },
+            "returns": {
+                "NewUnauthenticatedCipher": [
+                    {
+                        "module": "golang.org/x/crypto/chacha20",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/chacha20poly1305": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "KeySize",
+                "New",
+                "NewX",
+                "NonceSize",
+                "NonceSizeX",
+                "Overhead"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewX": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/cryptobyte": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BuildError",
+                "Builder",
+                "Builder.AddASN1",
+                "Builder.AddASN1BigInt",
+                "Builder.AddASN1BitString",
+                "Builder.AddASN1Boolean",
+                "Builder.AddASN1Enum",
+                "Builder.AddASN1GeneralizedTime",
+                "Builder.AddASN1Int64",
+                "Builder.AddASN1Int64WithTag",
+                "Builder.AddASN1NULL",
+                "Builder.AddASN1ObjectIdentifier",
+                "Builder.AddASN1OctetString",
+                "Builder.AddASN1UTCTime",
+                "Builder.AddASN1Uint64",
+                "Builder.AddBytes",
+                "Builder.AddUint16",
+                "Builder.AddUint16LengthPrefixed",
+                "Builder.AddUint24",
+                "Builder.AddUint24LengthPrefixed",
+                "Builder.AddUint32",
+                "Builder.AddUint32LengthPrefixed",
+                "Builder.AddUint48",
+                "Builder.AddUint64",
+                "Builder.AddUint8",
+                "Builder.AddUint8LengthPrefixed",
+                "Builder.AddValue",
+                "Builder.Bytes",
+                "Builder.BytesOrPanic",
+                "Builder.MarshalASN1",
+                "Builder.SetError",
+                "Builder.Unwrite",
+                "BuilderContinuation",
+                "MarshalingValue",
+                "MarshalingValue.Marshal",
+                "NewBuilder",
+                "NewFixedBuilder",
+                "String",
+                "String.CopyBytes",
+                "String.Empty",
+                "String.PeekASN1Tag",
+                "String.ReadASN1",
+                "String.ReadASN1BitString",
+                "String.ReadASN1BitStringAsBytes",
+                "String.ReadASN1Boolean",
+                "String.ReadASN1Bytes",
+                "String.ReadASN1Element",
+                "String.ReadASN1Enum",
+                "String.ReadASN1GeneralizedTime",
+                "String.ReadASN1Int64WithTag",
+                "String.ReadASN1Integer",
+                "String.ReadASN1ObjectIdentifier",
+                "String.ReadASN1UTCTime",
+                "String.ReadAnyASN1",
+                "String.ReadAnyASN1Element",
+                "String.ReadBytes",
+                "String.ReadOptionalASN1",
+                "String.ReadOptionalASN1Boolean",
+                "String.ReadOptionalASN1Integer",
+                "String.ReadOptionalASN1OctetString",
+                "String.ReadUint16",
+                "String.ReadUint16LengthPrefixed",
+                "String.ReadUint24",
+                "String.ReadUint24LengthPrefixed",
+                "String.ReadUint32",
+                "String.ReadUint48",
+                "String.ReadUint64",
+                "String.ReadUint8",
+                "String.ReadUint8LengthPrefixed",
+                "String.Skip",
+                "String.SkipASN1",
+                "String.SkipOptionalASN1"
+            ],
+            "types": {
+                "BuildError": [],
+                "Builder": [],
+                "BuilderContinuation": [],
+                "MarshalingValue": [],
+                "String": []
+            },
+            "returns": {
+                "NewBuilder": [
+                    {
+                        "module": "golang.org/x/crypto/cryptobyte",
+                        "name": "Builder"
+                    }
+                ],
+                "NewFixedBuilder": [
+                    {
+                        "module": "golang.org/x/crypto/cryptobyte",
+                        "name": "Builder"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/cryptobyte/asn1": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BIT_STRING",
+                "BOOLEAN",
+                "ENUM",
+                "GeneralString",
+                "GeneralizedTime",
+                "IA5String",
+                "INTEGER",
+                "NULL",
+                "OBJECT_IDENTIFIER",
+                "OCTET_STRING",
+                "PrintableString",
+                "SEQUENCE",
+                "SET",
+                "T61String",
+                "Tag",
+                "Tag.Constructed",
+                "Tag.ContextSpecific",
+                "UTCTime",
+                "UTF8String"
+            ],
+            "types": {
+                "Tag": []
+            },
+            "returns": {
+                "Tag.Constructed": [
+                    {
+                        "module": "golang.org/x/crypto/cryptobyte/asn1",
+                        "name": "Tag"
+                    }
+                ],
+                "Tag.ContextSpecific": [
+                    {
+                        "module": "golang.org/x/crypto/cryptobyte/asn1",
+                        "name": "Tag"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/curve25519": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Basepoint",
+                "PointSize",
+                "ScalarBaseMult",
+                "ScalarMult",
+                "ScalarSize",
+                "X25519"
+            ]
+        },
+        "golang.org/x/crypto/ed25519": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "GenerateKey",
+                "NewKeyFromSeed",
+                "PrivateKey",
+                "PrivateKeySize",
+                "PublicKey",
+                "PublicKeySize",
+                "SeedSize",
+                "Sign",
+                "SignatureSize",
+                "Verify"
+            ],
+            "types": {
+                "PrivateKey": [
+                    {
+                        "module": "crypto/ed25519",
+                        "name": "PrivateKey"
+                    }
+                ],
+                "PublicKey": [
+                    {
+                        "module": "crypto/ed25519",
+                        "name": "PublicKey"
+                    }
+                ]
+            },
+            "returns": {
+                "GenerateKey": [
+                    {
+                        "module": "golang.org/x/crypto/ed25519",
+                        "name": "PublicKey"
+                    },
+                    {
+                        "module": "golang.org/x/crypto/ed25519",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewKeyFromSeed": [
+                    {
+                        "module": "golang.org/x/crypto/ed25519",
+                        "name": "PrivateKey"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/hkdf": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Expand",
+                "Extract",
+                "New"
+            ],
+            "returns": {
+                "Expand": [
+                    {
+                        "module": "io",
+                        "name": "Reader"
+                    }
+                ],
+                "New": [
+                    {
+                        "module": "io",
+                        "name": "Reader"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/md4": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "Size"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/nacl/auth": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "KeySize",
+                "Size",
+                "Sum",
+                "Verify"
+            ]
+        },
+        "golang.org/x/crypto/nacl/box": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "AnonymousOverhead",
+                "GenerateKey",
+                "Open",
+                "OpenAfterPrecomputation",
+                "OpenAnonymous",
+                "Overhead",
+                "Precompute",
+                "Seal",
+                "SealAfterPrecomputation",
+                "SealAnonymous"
+            ]
+        },
+        "golang.org/x/crypto/nacl/secretbox": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Open",
+                "Overhead",
+                "Seal"
+            ]
+        },
+        "golang.org/x/crypto/nacl/sign": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "GenerateKey",
+                "Open",
+                "Overhead",
+                "Sign"
+            ]
+        },
+        "golang.org/x/crypto/ocsp": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "AACompromise",
+                "AffiliationChanged",
+                "CACompromise",
+                "CertificateHold",
+                "CessationOfOperation",
+                "CreateRequest",
+                "CreateResponse",
+                "Good",
+                "InternalError",
+                "InternalErrorErrorResponse",
+                "KeyCompromise",
+                "Malformed",
+                "MalformedRequestErrorResponse",
+                "ParseError",
+                "ParseError.Error",
+                "ParseRequest",
+                "ParseResponse",
+                "ParseResponseForCert",
+                "PrivilegeWithdrawn",
+                "RemoveFromCRL",
+                "Request",
+                "Request.HashAlgorithm",
+                "Request.Marshal",
+                "RequestOptions",
+                "RequestOptions.Hash",
+                "Response",
+                "Response.CheckSignatureFrom",
+                "Response.SignatureAlgorithm",
+                "ResponseError",
+                "ResponseError.Error",
+                "ResponseStatus",
+                "ResponseStatus.String",
+                "Revoked",
+                "ServerFailed",
+                "SigRequredErrorResponse",
+                "SignatureRequired",
+                "Success",
+                "Superseded",
+                "TryLater",
+                "TryLaterErrorResponse",
+                "Unauthorized",
+                "UnauthorizedErrorResponse",
+                "Unknown",
+                "Unspecified"
+            ],
+            "types": {
+                "ParseError": [],
+                "Request": [],
+                "RequestOptions": [],
+                "Response": [],
+                "ResponseError": [],
+                "ResponseStatus": []
+            },
+            "returns": {
+                "ParseRequest": [
+                    {
+                        "module": "golang.org/x/crypto/ocsp",
+                        "name": "Request"
+                    },
+                    null
+                ],
+                "ParseResponse": [
+                    {
+                        "module": "golang.org/x/crypto/ocsp",
+                        "name": "Response"
+                    },
+                    null
+                ],
+                "ParseResponseForCert": [
+                    {
+                        "module": "golang.org/x/crypto/ocsp",
+                        "name": "Response"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "InternalError": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "Malformed": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "Request.HashAlgorithm": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "Request.SerialNumber": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "RequestOptions.Hash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "Response.Certificate": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                },
+                "Response.IssuerHash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "Response.NextUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Response.ProducedAt": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Response.RevokedAt": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Response.SerialNumber": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "Response.SignatureAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "Response.ThisUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "ResponseError.Status": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "SignatureRequired": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "Success": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "TryLater": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                },
+                "Unauthorized": {
+                    "module": "golang.org/x/crypto/ocsp",
+                    "name": "ResponseStatus"
+                }
+            }
+        },
+        "golang.org/x/crypto/otr": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Conversation",
+                "Conversation.Authenticate",
+                "Conversation.End",
+                "Conversation.IsEncrypted",
+                "Conversation.Receive",
+                "Conversation.SMPQuestion",
+                "Conversation.Send",
+                "ConversationEnded",
+                "ErrorPrefix",
+                "NewKeys",
+                "NoChange",
+                "PrivateKey",
+                "PrivateKey.Fingerprint",
+                "PrivateKey.Generate",
+                "PrivateKey.Import",
+                "PrivateKey.Parse",
+                "PrivateKey.Serialize",
+                "PrivateKey.Sign",
+                "PrivateKey.Verify",
+                "PublicKey",
+                "PublicKey.Fingerprint",
+                "PublicKey.Parse",
+                "PublicKey.Serialize",
+                "PublicKey.Verify",
+                "QueryMessage",
+                "SMPComplete",
+                "SMPFailed",
+                "SMPSecretNeeded",
+                "SecurityChange"
+            ],
+            "types": {
+                "Conversation": [],
+                "PrivateKey": [
+                    {
+                        "module": "golang.org/x/crypto/otr",
+                        "name": "PublicKey"
+                    },
+                    {
+                        "module": "crypto/dsa",
+                        "name": "PrivateKey"
+                    }
+                ],
+                "PublicKey": [
+                    {
+                        "module": "crypto/dsa",
+                        "name": "PublicKey"
+                    }
+                ],
+                "SecurityChange": []
+            },
+            "returns": {
+                "Conversation.Receive": [
+                    null,
+                    null,
+                    {
+                        "module": "golang.org/x/crypto/otr",
+                        "name": "SecurityChange"
+                    },
+                    null,
+                    null
+                ]
+            },
+            "fields": {
+                "Conversation.PrivateKey": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "PrivateKey"
+                },
+                "Conversation.Rand": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "Conversation.TheirPublicKey": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "PublicKey"
+                },
+                "ConversationEnded": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                },
+                "NewKeys": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                },
+                "NoChange": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                },
+                "PrivateKey.PrivateKey": {
+                    "module": "crypto/dsa",
+                    "name": "PrivateKey"
+                },
+                "PrivateKey.PublicKey": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "PublicKey"
+                },
+                "PublicKey.PublicKey": {
+                    "module": "crypto/dsa",
+                    "name": "PublicKey"
+                },
+                "SMPComplete": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                },
+                "SMPFailed": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                },
+                "SMPSecretNeeded": {
+                    "module": "golang.org/x/crypto/otr",
+                    "name": "SecurityChange"
+                }
+            }
+        },
+        "golang.org/x/crypto/pbkdf2": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Key"
+            ]
+        },
+        "golang.org/x/crypto/pkcs12": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Decode",
+                "ErrDecryption",
+                "ErrIncorrectPassword",
+                "NotImplementedError",
+                "NotImplementedError.Error",
+                "ToPEM"
+            ],
+            "types": {
+                "NotImplementedError": []
+            },
+            "returns": {
+                "Decode": [
+                    null,
+                    {
+                        "module": "crypto/x509",
+                        "name": "Certificate"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/poly1305": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "MAC",
+                "MAC.Size",
+                "MAC.Sum",
+                "MAC.Verify",
+                "MAC.Write",
+                "New",
+                "Sum",
+                "TagSize",
+                "Verify"
+            ],
+            "types": {
+                "MAC": []
+            },
+            "returns": {
+                "New": [
+                    {
+                        "module": "golang.org/x/crypto/poly1305",
+                        "name": "MAC"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/ripemd160": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "Size"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/salsa20": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "XORKeyStream"
+            ]
+        },
+        "golang.org/x/crypto/salsa20/salsa": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Core208",
+                "HSalsa20",
+                "Sigma",
+                "XORKeyStream"
+            ]
+        },
+        "golang.org/x/crypto/scrypt": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Key"
+            ]
+        },
+        "golang.org/x/crypto/sha3": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "New224",
+                "New256",
+                "New384",
+                "New512",
+                "NewCShake128",
+                "NewCShake256",
+                "NewLegacyKeccak256",
+                "NewLegacyKeccak512",
+                "NewShake128",
+                "NewShake256",
+                "ShakeHash",
+                "ShakeHash.Clone",
+                "ShakeHash.Read",
+                "ShakeSum128",
+                "ShakeSum256",
+                "Sum224",
+                "Sum256",
+                "Sum384",
+                "Sum512"
+            ],
+            "types": {
+                "ShakeHash": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            },
+            "returns": {
+                "New224": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New256": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New384": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New512": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "NewCShake128": [
+                    {
+                        "module": "golang.org/x/crypto/sha3",
+                        "name": "ShakeHash"
+                    }
+                ],
+                "NewCShake256": [
+                    {
+                        "module": "golang.org/x/crypto/sha3",
+                        "name": "ShakeHash"
+                    }
+                ],
+                "NewLegacyKeccak256": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "NewLegacyKeccak512": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "NewShake128": [
+                    {
+                        "module": "golang.org/x/crypto/sha3",
+                        "name": "ShakeHash"
+                    }
+                ],
+                "NewShake256": [
+                    {
+                        "module": "golang.org/x/crypto/sha3",
+                        "name": "ShakeHash"
+                    }
+                ],
+                "ShakeHash.Clone": [
+                    {
+                        "module": "golang.org/x/crypto/sha3",
+                        "name": "ShakeHash"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/ssh": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "AlgorithmNegotiationError",
+                "AlgorithmNegotiationError.Error",
+                "AlgorithmSigner",
+                "AlgorithmSigner.PublicKey",
+                "AlgorithmSigner.Sign",
+                "AlgorithmSigner.SignWithAlgorithm",
+                "Algorithms",
+                "AlgorithmsConnMetadata",
+                "AlgorithmsConnMetadata.Algorithms",
+                "AlgorithmsConnMetadata.ClientVersion",
+                "AlgorithmsConnMetadata.LocalAddr",
+                "AlgorithmsConnMetadata.RemoteAddr",
+                "AlgorithmsConnMetadata.ServerVersion",
+                "AlgorithmsConnMetadata.SessionID",
+                "AlgorithmsConnMetadata.User",
+                "AuthMethod",
+                "BannerCallback",
+                "BannerDisplayStderr",
+                "BannerError",
+                "BannerError.Error",
+                "BannerError.Unwrap",
+                "CS7",
+                "CS8",
+                "CertAlgoDSAv01",
+                "CertAlgoECDSA256v01",
+                "CertAlgoECDSA384v01",
+                "CertAlgoECDSA521v01",
+                "CertAlgoED25519v01",
+                "CertAlgoMLDSA44Ed25519",
+                "CertAlgoMLDSA44v01Go",
+                "CertAlgoMLDSA65v01Go",
+                "CertAlgoMLDSA87v01Go",
+                "CertAlgoRSASHA256v01",
+                "CertAlgoRSASHA512v01",
+                "CertAlgoRSAv01",
+                "CertAlgoSKECDSA256v01",
+                "CertAlgoSKED25519v01",
+                "CertChecker",
+                "CertChecker.Authenticate",
+                "CertChecker.CheckCert",
+                "CertChecker.CheckHostKey",
+                "CertChecker.IsHostAuthority",
+                "CertChecker.IsRevoked",
+                "CertChecker.IsUserAuthority",
+                "CertSigAlgoRSASHA2256v01",
+                "CertSigAlgoRSASHA2512v01",
+                "CertSigAlgoRSAv01",
+                "CertTimeInfinity",
+                "Certificate",
+                "Certificate.Key",
+                "Certificate.Marshal",
+                "Certificate.SignCert",
+                "Certificate.SignatureKey",
+                "Certificate.Type",
+                "Certificate.Verify",
+                "Channel",
+                "Channel.Close",
+                "Channel.CloseWrite",
+                "Channel.Read",
+                "Channel.SendRequest",
+                "Channel.Stderr",
+                "Channel.Write",
+                "CipherAES128CTR",
+                "CipherAES128GCM",
+                "CipherAES192CTR",
+                "CipherAES256CTR",
+                "CipherAES256GCM",
+                "CipherChaCha20Poly1305",
+                "Client",
+                "Client.ClientVersion",
+                "Client.Close",
+                "Client.Dial",
+                "Client.DialContext",
+                "Client.DialTCP",
+                "Client.HandleChannelOpen",
+                "Client.Listen",
+                "Client.ListenTCP",
+                "Client.ListenUnix",
+                "Client.LocalAddr",
+                "Client.NewSession",
+                "Client.OpenChannel",
+                "Client.RemoteAddr",
+                "Client.SendRequest",
+                "Client.ServerVersion",
+                "Client.SessionID",
+                "Client.User",
+                "Client.Wait",
+                "ClientAuthCallback",
+                "ClientAuthContext",
+                "ClientConfig",
+                "ClientConfig.HostKeyAlgorithms",
+                "ClientConfig.HostKeyCallback",
+                "ClientConfig.SetDefaults",
+                "CompositePrivateKey",
+                "CompositePrivateKey.Algorithm",
+                "CompositePrivateKey.Bytes",
+                "CompositePrivateKey.Equal",
+                "CompositePrivateKey.Public",
+                "CompositePrivateKey.Sign",
+                "CompositePublicKey",
+                "CompositePublicKey.Algorithm",
+                "CompositePublicKey.Equal",
+                "Config",
+                "Config.Ciphers",
+                "Config.KeyExchanges",
+                "Config.MACs",
+                "Config.Rand",
+                "Config.SetDefaults",
+                "Conn",
+                "Conn.ClientVersion",
+                "Conn.Close",
+                "Conn.LocalAddr",
+                "Conn.OpenChannel",
+                "Conn.RemoteAddr",
+                "Conn.SendRequest",
+                "Conn.ServerVersion",
+                "Conn.SessionID",
+                "Conn.User",
+                "Conn.Wait",
+                "ConnMetadata",
+                "ConnMetadata.ClientVersion",
+                "ConnMetadata.LocalAddr",
+                "ConnMetadata.RemoteAddr",
+                "ConnMetadata.ServerVersion",
+                "ConnMetadata.SessionID",
+                "ConnMetadata.User",
+                "ConnectionFailed",
+                "CryptoPublicKey",
+                "CryptoPublicKey.CryptoPublicKey",
+                "Dial",
+                "DirectionAlgorithms",
+                "DiscardRequests",
+                "ECHO",
+                "ECHOCTL",
+                "ECHOE",
+                "ECHOK",
+                "ECHOKE",
+                "ECHONL",
+                "ErrNoAuth",
+                "ExitError",
+                "ExitError.Error",
+                "ExitError.ExitStatus",
+                "ExitError.Lang",
+                "ExitError.Msg",
+                "ExitError.Signal",
+                "ExitError.String",
+                "ExitMissingError",
+                "ExitMissingError.Error",
+                "FingerprintLegacyMD5",
+                "FingerprintSHA256",
+                "FixedHostKey",
+                "GSSAPIClient",
+                "GSSAPIClient.DeleteSecContext",
+                "GSSAPIClient.GetMIC",
+                "GSSAPIClient.InitSecContext",
+                "GSSAPIServer",
+                "GSSAPIServer.AcceptSecContext",
+                "GSSAPIServer.DeleteSecContext",
+                "GSSAPIServer.VerifyMIC",
+                "GSSAPIWithMICAuthMethod",
+                "GSSAPIWithMICConfig",
+                "GenerateCompositeKey",
+                "HMACSHA1",
+                "HMACSHA256",
+                "HMACSHA256ETM",
+                "HMACSHA512",
+                "HMACSHA512ETM",
+                "HostCert",
+                "HostKeyCallback",
+                "ICANON",
+                "ICRNL",
+                "IEXTEN",
+                "IGNCR",
+                "IGNPAR",
+                "IMAXBEL",
+                "INLCR",
+                "INPCK",
+                "ISIG",
+                "ISTRIP",
+                "IUCLC",
+                "IUTF8",
+                "IXANY",
+                "IXOFF",
+                "IXON",
+                "InsecureAlgorithms",
+                "InsecureCertAlgoDSAv01",
+                "InsecureCipherAES128CBC",
+                "InsecureCipherRC4",
+                "InsecureCipherRC4128",
+                "InsecureCipherRC4256",
+                "InsecureCipherTripleDESCBC",
+                "InsecureHMACSHA196",
+                "InsecureIgnoreHostKey",
+                "InsecureKeyAlgoDSA",
+                "InsecureKeyExchangeDH14SHA1",
+                "InsecureKeyExchangeDH1SHA1",
+                "InsecureKeyExchangeDHGEXSHA1",
+                "KeyAlgoDSA",
+                "KeyAlgoECDSA256",
+                "KeyAlgoECDSA384",
+                "KeyAlgoECDSA521",
+                "KeyAlgoED25519",
+                "KeyAlgoMLDSA44",
+                "KeyAlgoMLDSA44Ed25519",
+                "KeyAlgoMLDSA65",
+                "KeyAlgoMLDSA87",
+                "KeyAlgoRSA",
+                "KeyAlgoRSASHA256",
+                "KeyAlgoRSASHA512",
+                "KeyAlgoSKECDSA256",
+                "KeyAlgoSKED25519",
+                "KeyExchangeCurve25519",
+                "KeyExchangeDH14SHA256",
+                "KeyExchangeDH16SHA512",
+                "KeyExchangeDHGEXSHA256",
+                "KeyExchangeECDHP256",
+                "KeyExchangeECDHP384",
+                "KeyExchangeECDHP521",
+                "KeyExchangeMLKEM768X25519",
+                "KeyboardInteractive",
+                "KeyboardInteractiveChallenge",
+                "Marshal",
+                "MarshalAuthorizedKey",
+                "MarshalPrivateKey",
+                "MarshalPrivateKeyWithPassphrase",
+                "MultiAlgorithmSigner",
+                "MultiAlgorithmSigner.Algorithms",
+                "MultiAlgorithmSigner.PublicKey",
+                "MultiAlgorithmSigner.Sign",
+                "MultiAlgorithmSigner.SignWithAlgorithm",
+                "NOFLSH",
+                "NegotiatedAlgorithms",
+                "NewCertSigner",
+                "NewChannel",
+                "NewChannel.Accept",
+                "NewChannel.ChannelType",
+                "NewChannel.ExtraData",
+                "NewChannel.Reject",
+                "NewClient",
+                "NewClientConn",
+                "NewCompositePrivateKey",
+                "NewControlClientConn",
+                "NewPublicKey",
+                "NewServerConn",
+                "NewSignerFromKey",
+                "NewSignerFromSigner",
+                "NewSignerWithAlgorithms",
+                "OCRNL",
+                "OLCUC",
+                "ONLCR",
+                "ONLRET",
+                "ONOCR",
+                "OPOST",
+                "OpenChannelError",
+                "OpenChannelError.Error",
+                "PARENB",
+                "PARMRK",
+                "PARODD",
+                "PENDIN",
+                "ParseAuthorizedKey",
+                "ParseDSAPrivateKey",
+                "ParseKnownHosts",
+                "ParsePrivateKey",
+                "ParsePrivateKeyWithPassphrase",
+                "ParsePublicKey",
+                "ParseRawPrivateKey",
+                "ParseRawPrivateKeyWithPassphrase",
+                "PartialSuccessError",
+                "PartialSuccessError.Error",
+                "PassphraseMissingError",
+                "PassphraseMissingError.Error",
+                "Password",
+                "PasswordCallback",
+                "Permissions",
+                "Prohibited",
+                "PublicKey",
+                "PublicKey.Marshal",
+                "PublicKey.Type",
+                "PublicKey.Verify",
+                "PublicKeys",
+                "PublicKeysCallback",
+                "RejectionReason",
+                "RejectionReason.String",
+                "Request",
+                "Request.Reply",
+                "ResourceShortage",
+                "RetryableAuthMethod",
+                "SIGABRT",
+                "SIGALRM",
+                "SIGFPE",
+                "SIGHUP",
+                "SIGILL",
+                "SIGINT",
+                "SIGKILL",
+                "SIGPIPE",
+                "SIGQUIT",
+                "SIGSEGV",
+                "SIGTERM",
+                "SIGUSR1",
+                "SIGUSR2",
+                "ServerAuthCallbacks",
+                "ServerAuthError",
+                "ServerAuthError.Error",
+                "ServerConfig",
+                "ServerConfig.AddHostKey",
+                "ServerConfig.KeyboardInteractiveCallback",
+                "ServerConfig.NoClientAuth",
+                "ServerConfig.NoClientAuthCallback",
+                "ServerConfig.PasswordCallback",
+                "ServerConfig.PublicKeyAuthAlgorithms",
+                "ServerConfig.PublicKeyCallback",
+                "ServerConfig.SetDefaults",
+                "ServerConn",
+                "ServerConn.ClientVersion",
+                "ServerConn.Close",
+                "ServerConn.LocalAddr",
+                "ServerConn.OpenChannel",
+                "ServerConn.RemoteAddr",
+                "ServerConn.SendRequest",
+                "ServerConn.ServerVersion",
+                "ServerConn.SessionID",
+                "ServerConn.User",
+                "ServerConn.Wait",
+                "ServerPreAuthConn",
+                "ServerPreAuthConn.ClientVersion",
+                "ServerPreAuthConn.LocalAddr",
+                "ServerPreAuthConn.RemoteAddr",
+                "ServerPreAuthConn.SendAuthBanner",
+                "ServerPreAuthConn.ServerVersion",
+                "ServerPreAuthConn.SessionID",
+                "ServerPreAuthConn.User",
+                "Session",
+                "Session.Close",
+                "Session.CombinedOutput",
+                "Session.Output",
+                "Session.RequestPty",
+                "Session.RequestSubsystem",
+                "Session.Run",
+                "Session.SendRequest",
+                "Session.Setenv",
+                "Session.Shell",
+                "Session.Signal",
+                "Session.Start",
+                "Session.StderrPipe",
+                "Session.StdinPipe",
+                "Session.StdoutPipe",
+                "Session.Wait",
+                "Session.WindowChange",
+                "SigAlgoRSA",
+                "SigAlgoRSASHA2256",
+                "SigAlgoRSASHA2512",
+                "Signal",
+                "Signature",
+                "Signer",
+                "Signer.PublicKey",
+                "Signer.Sign",
+                "SupportedAlgorithms",
+                "TOSTOP",
+                "TTY_OP_ISPEED",
+                "TTY_OP_OSPEED",
+                "TerminalModes",
+                "UnknownChannelType",
+                "Unmarshal",
+                "UserCert",
+                "VDISCARD",
+                "VDSUSP",
+                "VEOF",
+                "VEOL",
+                "VEOL2",
+                "VERASE",
+                "VFLUSH",
+                "VINTR",
+                "VKILL",
+                "VLNEXT",
+                "VQUIT",
+                "VREPRINT",
+                "VSTART",
+                "VSTATUS",
+                "VSTOP",
+                "VSUSP",
+                "VSWTCH",
+                "VWERASE",
+                "Waitmsg",
+                "Waitmsg.ExitStatus",
+                "Waitmsg.Lang",
+                "Waitmsg.Msg",
+                "Waitmsg.Signal",
+                "Waitmsg.String",
+                "XCASE"
+            ],
+            "types": {
+                "AlgorithmNegotiationError": [],
+                "AlgorithmSigner": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    }
+                ],
+                "Algorithms": [],
+                "AlgorithmsConnMetadata": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "ConnMetadata"
+                    }
+                ],
+                "AuthMethod": [],
+                "BannerCallback": [],
+                "BannerError": [],
+                "CertChecker": [],
+                "Certificate": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Permissions"
+                    }
+                ],
+                "Channel": [],
+                "Client": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Conn"
+                    }
+                ],
+                "ClientAuthCallback": [],
+                "ClientAuthContext": [],
+                "ClientConfig": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Config"
+                    }
+                ],
+                "CompositePrivateKey": [],
+                "CompositePublicKey": [],
+                "Config": [],
+                "Conn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "ConnMetadata"
+                    }
+                ],
+                "ConnMetadata": [],
+                "CryptoPublicKey": [],
+                "DirectionAlgorithms": [],
+                "ExitError": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Waitmsg"
+                    }
+                ],
+                "ExitMissingError": [],
+                "GSSAPIClient": [],
+                "GSSAPIServer": [],
+                "GSSAPIWithMICConfig": [],
+                "HostKeyCallback": [],
+                "KeyboardInteractiveChallenge": [],
+                "MultiAlgorithmSigner": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AlgorithmSigner"
+                    }
+                ],
+                "NegotiatedAlgorithms": [],
+                "NewChannel": [],
+                "OpenChannelError": [],
+                "PartialSuccessError": [],
+                "PassphraseMissingError": [],
+                "Permissions": [],
+                "PublicKey": [],
+                "RejectionReason": [],
+                "Request": [],
+                "ServerAuthCallbacks": [],
+                "ServerAuthError": [],
+                "ServerConfig": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Config"
+                    }
+                ],
+                "ServerConn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Conn"
+                    }
+                ],
+                "ServerPreAuthConn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "ConnMetadata"
+                    }
+                ],
+                "Session": [],
+                "Signal": [],
+                "Signature": [],
+                "Signer": [],
+                "TerminalModes": [],
+                "Waitmsg": []
+            },
+            "returns": {
+                "AlgorithmSigner.PublicKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    }
+                ],
+                "AlgorithmSigner.Sign": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "AlgorithmSigner.SignWithAlgorithm": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "AlgorithmsConnMetadata.Algorithms": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "NegotiatedAlgorithms"
+                    }
+                ],
+                "AlgorithmsConnMetadata.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "AlgorithmsConnMetadata.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "BannerDisplayStderr": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "BannerCallback"
+                    }
+                ],
+                "CertChecker.Authenticate": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Permissions"
+                    },
+                    null
+                ],
+                "Channel.Stderr": [
+                    {
+                        "module": "io",
+                        "name": "ReadWriter"
+                    }
+                ],
+                "Client.Dial": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Client.DialContext": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Client.DialTCP": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Client.Listen": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    },
+                    null
+                ],
+                "Client.ListenTCP": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    },
+                    null
+                ],
+                "Client.ListenUnix": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    },
+                    null
+                ],
+                "Client.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "Client.NewSession": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Session"
+                    },
+                    null
+                ],
+                "Client.OpenChannel": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Channel"
+                    },
+                    null,
+                    null
+                ],
+                "Client.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "CompositePrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "Conn.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "Conn.OpenChannel": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Channel"
+                    },
+                    null,
+                    null
+                ],
+                "Conn.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "ConnMetadata.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "ConnMetadata.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "CryptoPublicKey.CryptoPublicKey": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "Dial": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Client"
+                    },
+                    null
+                ],
+                "FixedHostKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "HostKeyCallback"
+                    }
+                ],
+                "GSSAPIWithMICAuthMethod": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "GenerateCompositeKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "CompositePrivateKey"
+                    },
+                    null
+                ],
+                "InsecureAlgorithms": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Algorithms"
+                    }
+                ],
+                "InsecureIgnoreHostKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "HostKeyCallback"
+                    }
+                ],
+                "KeyboardInteractive": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "MarshalPrivateKey": [
+                    {
+                        "module": "encoding/pem",
+                        "name": "Block"
+                    },
+                    null
+                ],
+                "MarshalPrivateKeyWithPassphrase": [
+                    {
+                        "module": "encoding/pem",
+                        "name": "Block"
+                    },
+                    null
+                ],
+                "MultiAlgorithmSigner.PublicKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    }
+                ],
+                "MultiAlgorithmSigner.Sign": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "MultiAlgorithmSigner.SignWithAlgorithm": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "NewCertSigner": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    },
+                    null
+                ],
+                "NewChannel.Accept": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Channel"
+                    },
+                    null,
+                    null
+                ],
+                "NewClient": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Client"
+                    }
+                ],
+                "NewClientConn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Conn"
+                    },
+                    null,
+                    null,
+                    null
+                ],
+                "NewCompositePrivateKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "CompositePrivateKey"
+                    },
+                    null
+                ],
+                "NewControlClientConn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Conn"
+                    },
+                    null,
+                    null,
+                    null
+                ],
+                "NewPublicKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "NewServerConn": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "ServerConn"
+                    },
+                    null,
+                    null,
+                    null
+                ],
+                "NewSignerFromKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    },
+                    null
+                ],
+                "NewSignerFromSigner": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    },
+                    null
+                ],
+                "NewSignerWithAlgorithms": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "MultiAlgorithmSigner"
+                    },
+                    null
+                ],
+                "ParseAuthorizedKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    },
+                    null,
+                    null,
+                    null,
+                    null
+                ],
+                "ParseDSAPrivateKey": [
+                    {
+                        "module": "crypto/dsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "ParseKnownHosts": [
+                    null,
+                    null,
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    },
+                    null,
+                    null,
+                    null
+                ],
+                "ParsePrivateKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    },
+                    null
+                ],
+                "ParsePrivateKeyWithPassphrase": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signer"
+                    },
+                    null
+                ],
+                "ParsePublicKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "Password": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "PasswordCallback": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "PublicKeys": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "PublicKeysCallback": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "RetryableAuthMethod": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "AuthMethod"
+                    }
+                ],
+                "ServerConn.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "ServerConn.OpenChannel": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Channel"
+                    },
+                    null,
+                    null
+                ],
+                "ServerConn.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "ServerPreAuthConn.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "ServerPreAuthConn.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "Session.StderrPipe": [
+                    {
+                        "module": "io",
+                        "name": "Reader"
+                    },
+                    null
+                ],
+                "Session.StdinPipe": [
+                    {
+                        "module": "io",
+                        "name": "WriteCloser"
+                    },
+                    null
+                ],
+                "Session.StdoutPipe": [
+                    {
+                        "module": "io",
+                        "name": "Reader"
+                    },
+                    null
+                ],
+                "Signer.PublicKey": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "PublicKey"
+                    }
+                ],
+                "Signer.Sign": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "SupportedAlgorithms": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Algorithms"
+                    }
+                ]
+            },
+            "fields": {
+                "CertChecker.HostKeyFallback": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "HostKeyCallback"
+                },
+                "Certificate.Key": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "PublicKey"
+                },
+                "Certificate.Permissions": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Permissions"
+                },
+                "Certificate.Signature": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signature"
+                },
+                "Certificate.SignatureKey": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "PublicKey"
+                },
+                "Client.Conn": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Conn"
+                },
+                "ClientAuthContext.Algorithms": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "NegotiatedAlgorithms"
+                },
+                "ClientAuthContext.Metadata": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "ConnMetadata"
+                },
+                "ClientConfig.AuthCallback": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "ClientAuthCallback"
+                },
+                "ClientConfig.BannerCallback": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "BannerCallback"
+                },
+                "ClientConfig.Config": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Config"
+                },
+                "ClientConfig.HostKeyCallback": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "HostKeyCallback"
+                },
+                "ClientConfig.Rand": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "ClientConfig.Timeout": {
+                    "module": "time",
+                    "name": "Duration"
+                },
+                "Config.Rand": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "ConnectionFailed": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "RejectionReason"
+                },
+                "ExitError.Waitmsg": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Waitmsg"
+                },
+                "GSSAPIWithMICConfig.Server": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "GSSAPIServer"
+                },
+                "NegotiatedAlgorithms.Read": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "DirectionAlgorithms"
+                },
+                "NegotiatedAlgorithms.Write": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "DirectionAlgorithms"
+                },
+                "OpenChannelError.Reason": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "RejectionReason"
+                },
+                "PartialSuccessError.Next": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "ServerAuthCallbacks"
+                },
+                "PassphraseMissingError.PublicKey": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "PublicKey"
+                },
+                "Prohibited": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "RejectionReason"
+                },
+                "ResourceShortage": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "RejectionReason"
+                },
+                "SIGABRT": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGALRM": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGFPE": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGHUP": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGILL": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGINT": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGKILL": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGPIPE": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGQUIT": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGSEGV": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGTERM": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGUSR1": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "SIGUSR2": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Signal"
+                },
+                "ServerAuthCallbacks.GSSAPIWithMICConfig": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "GSSAPIWithMICConfig"
+                },
+                "ServerConfig.Config": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Config"
+                },
+                "ServerConfig.GSSAPIWithMICConfig": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "GSSAPIWithMICConfig"
+                },
+                "ServerConfig.Rand": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "ServerConn.Conn": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Conn"
+                },
+                "ServerConn.Permissions": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Permissions"
+                },
+                "Session.Stderr": {
+                    "module": "io",
+                    "name": "Writer"
+                },
+                "Session.Stdin": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "Session.Stdout": {
+                    "module": "io",
+                    "name": "Writer"
+                },
+                "UnknownChannelType": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "RejectionReason"
+                }
+            }
+        },
+        "golang.org/x/crypto/ssh/agent": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "AddedKey",
+                "AddedKey.PrivateKey",
+                "Agent",
+                "Agent.Add",
+                "Agent.List",
+                "Agent.Lock",
+                "Agent.Remove",
+                "Agent.RemoveAll",
+                "Agent.Sign",
+                "Agent.Signers",
+                "Agent.Unlock",
+                "ConstraintExtension",
+                "ErrExtensionUnsupported",
+                "ExtendedAgent",
+                "ExtendedAgent.Add",
+                "ExtendedAgent.Extension",
+                "ExtendedAgent.List",
+                "ExtendedAgent.Lock",
+                "ExtendedAgent.Remove",
+                "ExtendedAgent.RemoveAll",
+                "ExtendedAgent.Sign",
+                "ExtendedAgent.SignWithFlags",
+                "ExtendedAgent.Signers",
+                "ExtendedAgent.Unlock",
+                "ForwardToAgent",
+                "ForwardToRemote",
+                "Key",
+                "Key.Marshal",
+                "Key.String",
+                "Key.Type",
+                "Key.Verify",
+                "NewClient",
+                "NewKeyring",
+                "RequestAgentForwarding",
+                "ServeAgent",
+                "SignatureFlagReserved",
+                "SignatureFlagRsaSha256",
+                "SignatureFlagRsaSha512",
+                "SignatureFlags"
+            ],
+            "types": {
+                "AddedKey": [],
+                "Agent": [],
+                "ConstraintExtension": [],
+                "ExtendedAgent": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/agent",
+                        "name": "Agent"
+                    }
+                ],
+                "Key": [],
+                "SignatureFlags": []
+            },
+            "returns": {
+                "Agent.Sign": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "ExtendedAgent.Sign": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "ExtendedAgent.SignWithFlags": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "Signature"
+                    },
+                    null
+                ],
+                "NewClient": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/agent",
+                        "name": "ExtendedAgent"
+                    }
+                ],
+                "NewKeyring": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/agent",
+                        "name": "Agent"
+                    }
+                ]
+            },
+            "fields": {
+                "AddedKey.Certificate": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "Certificate"
+                },
+                "SignatureFlagReserved": {
+                    "module": "golang.org/x/crypto/ssh/agent",
+                    "name": "SignatureFlags"
+                },
+                "SignatureFlagRsaSha256": {
+                    "module": "golang.org/x/crypto/ssh/agent",
+                    "name": "SignatureFlags"
+                },
+                "SignatureFlagRsaSha512": {
+                    "module": "golang.org/x/crypto/ssh/agent",
+                    "name": "SignatureFlags"
+                }
+            }
+        },
+        "golang.org/x/crypto/ssh/knownhosts": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "HashHostname",
+                "KeyError",
+                "KeyError.Error",
+                "KnownKey",
+                "KnownKey.String",
+                "Line",
+                "New",
+                "Normalize",
+                "RevokedError",
+                "RevokedError.Error"
+            ],
+            "types": {
+                "KeyError": [],
+                "KnownKey": [],
+                "RevokedError": []
+            },
+            "returns": {
+                "New": [
+                    {
+                        "module": "golang.org/x/crypto/ssh",
+                        "name": "HostKeyCallback"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "KnownKey.Key": {
+                    "module": "golang.org/x/crypto/ssh",
+                    "name": "PublicKey"
+                },
+                "RevokedError.Revoked": {
+                    "module": "golang.org/x/crypto/ssh/knownhosts",
+                    "name": "KnownKey"
+                }
+            }
+        },
+        "golang.org/x/crypto/ssh/terminal": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "ErrPasteIndicator",
+                "EscapeCodes",
+                "GetSize",
+                "GetState",
+                "IsTerminal",
+                "MakeRaw",
+                "NewTerminal",
+                "ReadPassword",
+                "Restore",
+                "State",
+                "Terminal"
+            ],
+            "types": {
+                "EscapeCodes": [
+                    {
+                        "module": "golang.org/x/term",
+                        "name": "EscapeCodes"
+                    }
+                ],
+                "State": [
+                    {
+                        "module": "golang.org/x/term",
+                        "name": "State"
+                    }
+                ],
+                "Terminal": [
+                    {
+                        "module": "golang.org/x/term",
+                        "name": "Terminal"
+                    }
+                ]
+            },
+            "returns": {
+                "GetState": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/terminal",
+                        "name": "State"
+                    },
+                    null
+                ],
+                "MakeRaw": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/terminal",
+                        "name": "State"
+                    },
+                    null
+                ],
+                "NewTerminal": [
+                    {
+                        "module": "golang.org/x/crypto/ssh/terminal",
+                        "name": "Terminal"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/tea": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "KeySize",
+                "NewCipher",
+                "NewCipherWithRounds"
+            ],
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Block"
+                    },
+                    null
+                ],
+                "NewCipherWithRounds": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Block"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/twofish": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "Cipher",
+                "Cipher.BlockSize",
+                "Cipher.Decrypt",
+                "Cipher.Encrypt",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher"
+            ],
+            "types": {
+                "Cipher": [],
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "golang.org/x/crypto/twofish",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/x509roots/fallback/bundle": {
+            "version": "v0.0.0-20261209163907-f33c338f61b1",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Root",
+                "Roots"
+            ],
+            "types": {
+                "Root": []
+            },
+            "returns": {
+                "Roots": [
+                    {
+                        "module": "iter",
+                        "name": "Seq"
+                    }
+                ]
+            }
+        },
+        "golang.org/x/crypto/x509roots/nss": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "CKA_NSS_SERVER_DISTRUST_AFTER",
+                "Certificate",
+                "Constraint",
+                "Constraint.Kind",
+                "DistrustAfter",
+                "DistrustAfter.Kind",
+                "Kind",
+                "Parse"
+            ],
+            "types": {
+                "Certificate": [],
+                "Constraint": [],
+                "DistrustAfter": [],
+                "Kind": []
+            },
+            "returns": {
+                "Constraint.Kind": [
+                    {
+                        "module": "golang.org/x/crypto/x509roots/nss",
+                        "name": "Kind"
+                    }
+                ],
+                "DistrustAfter.Kind": [
+                    {
+                        "module": "golang.org/x/crypto/x509roots/nss",
+                        "name": "Kind"
+                    }
+                ]
+            },
+            "fields": {
+                "CKA_NSS_SERVER_DISTRUST_AFTER": {
+                    "module": "golang.org/x/crypto/x509roots/nss",
+                    "name": "Kind"
+                },
+                "Certificate.X509": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                }
+            }
+        },
+        "golang.org/x/crypto/xtea": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "BlockSize",
+                "Cipher",
+                "Cipher.BlockSize",
+                "Cipher.Decrypt",
+                "Cipher.Encrypt",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher"
+            ],
+            "types": {
+                "Cipher": [],
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "golang.org/x/crypto/xtea",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "golang.org/x/crypto/xts": {
+            "version": "v0.61.0",
+            "commit": "f33c338f61b1cad377791ecdce4b6579c668a2cc",
+            "symbols": [
+                "Cipher",
+                "Cipher.Decrypt",
+                "Cipher.Encrypt",
+                "NewCipher"
+            ],
+            "types": {
+                "Cipher": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "golang.org/x/crypto/xts",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        }
+    }
+}

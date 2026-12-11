@@ -44,6 +44,28 @@ You classify the symbols of the library below for cryptogrep. Write
 - Use the operations `serialize` (PEM/DER writers), `validate` (certificate
   path or key checks), `wrap-key`/`unwrap-key`, `compare` and `zeroize`
   where they fit, and `material_format` for key and certificate encodings.
+- Types, methods, fields, variables and constants are symbols too. Each
+  symbol's notes say what it is (`type`, `member of <T>`, `field`, `value`,
+  `returns ...`). Members are named `Type.member`; a prefix for all of a
+  type's members ends with the separator (`"AEAD."`), never `"AEAD"`,
+  which would also cover `AEADFunc`.
+  - Interfaces whose implementation picks the algorithm (`cipher.AEAD`,
+    `cipher.Block`, `hash.Hash`, `crypto.Signer`) and their methods get the
+    primitive with `"algorithm": {"unknown": "selected-by-receiver"}`, and
+    each method its operation: `Seal`/`Encrypt`/`XORKeyStream` encrypt,
+    `Open`/`Decrypt` decrypt, `Sum`/`Write`/`Reset` on hashes hash, `Sign`
+    sign, `NonceSize`/`Overhead`/`BlockSize`/`Size` inspect.
+  - Key types are related material with their algorithm. Their methods
+    get operations (`Sign` sign, `Decrypt` decrypt, `Public`/`Bytes`
+    serialize or inspect, `Equal` compare), and their fields are the same
+    material with `inspect`.
+  - Constants that name an algorithm, curve, group or protocol version get
+    that fact without an operation (`crypto.SHA256` is SHA-256,
+    `tls.VersionTLS10` is protocol `tls` with `version` `1.0`).
+  - Configuration fields (`tls.Config.MinVersion`) get the protocol with
+    the operation `configure`.
+  - `String`, `Equal` and other accessors on things that are not
+    cryptographic assets are `{}` with a note.
 - Use only registry IDs and vocabulary values. If an algorithm is missing,
   add it to `registry-additions.json` with a primary source (an RFC, a NIST
   publication or the library's documentation). Variants go under their

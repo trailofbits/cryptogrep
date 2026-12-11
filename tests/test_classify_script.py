@@ -304,3 +304,87 @@ def test_snapshot_is_up_to_date(library: str) -> None:
 def test_passes_check(library: str) -> None:
     result = run("check", "go", library)
     assert (result.returncode, result.stdout) == (0, "")
+
+
+TYPED = {
+    "library": "t",
+    "version": 3,
+    "modules": {
+        "m": {
+            "version": "1.0",
+            "symbols": [
+                "AEAD",
+                "Block",
+                "Config",
+                "Config.MinVersion",
+                "Config.Rand",
+                "Hash",
+                "Hash.Write",
+                "HashFunc",
+                "NewGCM",
+                "Reader",
+            ],
+            "types": {
+                "AEAD": [{"module": "crypto/cipher", "name": "Block"}],
+                "Block": [],
+                "Config": [],
+                "Hash": [],
+            },
+            "returns": {"NewGCM": [{"module": "crypto/cipher", "name": "AEAD"}, None]},
+            "fields": {
+                "Config.Rand": {"module": "io", "name": "Reader"},
+                "Reader": {"module": "io", "name": "Reader"},
+            },
+        }
+    },
+}
+
+
+def typed_catalogs(tmp_path: Path, classification: dict[str, Any] | None) -> Path:
+    directory = tmp_path / "catalogs" / "go"
+    directory.mkdir(parents=True)
+    (directory / "t.json").write_text(json.dumps(TYPED))
+    if classification is not None:
+        (directory / "t.classification.json").write_text(json.dumps(classification))
+    return tmp_path / "catalogs"
+
+
+def test_packet_shows_the_kind_of_each_symbol(tmp_path: Path) -> None:
+    result = run("packet", "go", "t", "--catalogs", typed_catalogs(tmp_path, None))
+    assert result.returncode == 0, result.stderr
+    lines = set(result.stdout.splitlines())
+    assert {
+        "- `Block`: type",
+        "- `AEAD`: type, bases crypto/cipher.Block",
+        "- `NewGCM`: returns crypto/cipher.AEAD, unknown",
+        "- `Config.Rand`: field, type io.Reader",
+        "- `Config.MinVersion`: member of `Config`",
+        "- `Hash.Write`: member of `Hash`",
+        "- `Reader`: value, type io.Reader",
+        "- `HashFunc`",
+    } <= lines
+
+
+def test_check_flags_a_prefix_covering_members_and_other_symbols(
+    tmp_path: Path,
+) -> None:
+    classification = {
+        "library": "t",
+        "version": 3,
+        "modules": {
+            "m": {
+                "version": "1.0",
+                "default": {},
+                "prefixes": {
+                    "Hash": {"algorithm": {"unknown": "selected-by-receiver"}},
+                    "Config.": {},
+                },
+            }
+        },
+    }
+    catalogs = typed_catalogs(tmp_path, classification)
+    result = run("check", "go", "t", "--catalogs", catalogs)
+    assert result.stdout == (
+        "lint: m.Hash: prefix covers members of 'Hash' and other symbols; "
+        "use 'Hash.' for its members\n"
+    )

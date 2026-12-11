@@ -51,6 +51,8 @@ class Library:
     name: str
     symbols: dict[str, list[str]]
     versions: dict[str, str]  # module -> the catalog's version
+    # module -> the catalog's type information: `types`, `returns`, `fields`
+    types: dict[str, dict[str, Any]]
     rules: dict[str, Rules]
     reviewed: dict[str, str | None]  # module -> the version its rules classify
     notes: dict[tuple[str, str], str]  # (module, rule) -> note
@@ -77,11 +79,16 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
     path = file or directory / f"{library}{CLASSIFICATION_SUFFIX}"
     registry = default_registry()
     result = Library(
-        language, library, data["library"], {}, {}, {}, {}, {}, [], registry
+        language, library, data["library"], {}, {}, {}, {}, {}, {}, [], registry
     )
     for module, entry in data["modules"].items():
         result.symbols[module] = list(entry["symbols"])
         result.versions[module] = entry["version"]
+        result.types[module] = {
+            table: entry[table]
+            for table in ("types", "returns", "fields")
+            if table in entry
+        }
     if not path.exists():
         return result
     catalog = Catalog(registry)
@@ -235,6 +242,25 @@ def lint(library: Library) -> list[tuple[str, str, tuple[str, str], list[str]]]:
     return hits
 
 
+def lint_prefixes(library: Library) -> list[tuple[str, str]]:
+    """
+    Prefixes that cover both members of a type (`Hash.Write`) and other
+    symbols (`HashFunc`), as (module, prefix): a prefix for a type's members
+    should end with the separator.
+    """
+    covered: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for module, symbol in library.symbols_sorted():
+        rule = library.rule_of(module, symbol)
+        if rule is not None and rule[0] == "prefix":
+            covered[(module, rule[1])].append(symbol)
+    return [
+        (module, prefix)
+        for (module, prefix), symbols in sorted(covered.items())
+        if any(s.startswith(f"{prefix}.") for s in symbols)
+        and any("." not in s[len(prefix) :] for s in symbols)
+    ]
+
+
 def contradictions(library: Library) -> list[tuple[str, str, str]]:
     """
     Rules whose facts contradict each other, as (module, rule, problem): an
@@ -342,6 +368,11 @@ def check(library: Library, acceptance: Path) -> int:
                 f"lint: {module}.{symbol}: names {', '.join(missing)}, which "
                 f"{_rule_text(rule).replace('`', '')} does not reflect"
             )
+        problems += [
+            f"lint: {module}.{prefix}: prefix covers members of '{prefix}' and "
+            f"other symbols; use '{prefix}.' for its members"
+            for module, prefix in lint_prefixes(library)
+        ]
         problems += [f"lint: {m} {r}: {p}" for m, r, p in contradictions(library)]
         problems += [f"unclassified: {m}.{s}" for m, s in unclassified(library)]
         problems += acceptance_problems(library, acceptance)
@@ -595,9 +626,35 @@ def packet(library: Library) -> int:
                     notes.append(f"names {', '.join(named)}")
                 if (module, name) in hints:
                     notes.append(f"0.2: {', '.join(hints[(module, name)])}")
+                if kind := symbol_kind(library.types[module], name):
+                    notes.append(kind)
                 print(f"- `{name}`" + (f": {'; '.join(notes)}" if notes else ""))
             print()
     return 0
+
+
+def symbol_kind(types: dict[str, Any], name: str) -> str | None:
+    """
+    What the catalog's type information says `name` is: a type, a member of
+    a type, a field, a value or a function with known result types.
+    """
+
+    def ref(ref: dict[str, str] | None) -> str:
+        return "unknown" if ref is None else f"{ref['module']}.{ref['name']}"
+
+    owner = name.rsplit(".", 1)[0] if "." in name else None
+    member = owner is not None and owner in types.get("types", {})
+    if name in types.get("types", {}):
+        bases = types["types"][name]
+        return "type" + (f", bases {', '.join(map(ref, bases))}" if bases else "")
+    if name in types.get("returns", {}):
+        return f"returns {', '.join(map(ref, types['returns'][name]))}"
+    if name in types.get("fields", {}):
+        kind = "field" if member else "value"
+        return f"{kind}, type {ref(types['fields'][name])}"
+    if member:
+        return f"member of `{owner}`"
+    return None
 
 
 def prefix_groups(symbols: Sequence[str]) -> list[tuple[str, list[str]]]:

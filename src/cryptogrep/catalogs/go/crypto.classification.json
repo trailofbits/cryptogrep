@@ -579,12 +579,18 @@
                 "LoadX509KeyPair": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse",
                     "material_format": "pem"
                 },
                 "X509KeyPair": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse",
                     "material_format": "pem"
                 }
@@ -612,12 +618,20 @@
                 "DecryptPEMBlock": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
                     "operation": "decrypt",
                     "material_format": "pem"
                 },
                 "EncryptPEMBlock": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
                     "operation": "encrypt",
                     "material_format": "pem"
                 },
@@ -630,6 +644,7 @@
                 "MarshalECPrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": "EC",
                     "operation": "serialize",
                     "material_format": "sec1"
                 },
@@ -650,12 +665,18 @@
                 "MarshalPKCS8PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "serialize",
                     "material_format": "pkcs8"
                 },
                 "MarshalPKIXPublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "serialize",
                     "material_format": "spki"
                 },
@@ -695,6 +716,7 @@
                 "ParseECPrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": "EC",
                     "operation": "parse",
                     "material_format": "sec1"
                 },
@@ -715,12 +737,18 @@
                 "ParsePKCS8PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse",
                     "material_format": "pkcs8"
                 },
                 "ParsePKIXPublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse",
                     "material_format": "spki"
                 }

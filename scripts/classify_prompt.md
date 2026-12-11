@@ -19,6 +19,10 @@ You classify the symbols of the library below for cryptogrep. Write
   - `negotiated` (decided by a protocol handshake).
 
   Never guess a value.
+- Omit a fact only when it cannot apply; otherwise write it as unknown.
+  Policies read an omitted fact as "does not apply": a PKCS #8 parser
+  without `algorithm` would pass every policy, so it gets
+  `"algorithm": {"unknown": "runtime-value"}`.
 - Leave out facts that do not apply. An empty object `{}` means "not a
   cryptographic asset" (memory, errors, initialisation, encoding helpers,
   KMS clients). Always add a `note` to `{}` saying what the symbols are.

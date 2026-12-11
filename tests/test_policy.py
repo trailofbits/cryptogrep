@@ -776,6 +776,43 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         OK,
         QV,
     ),
+    # Keys: omitted only when the algorithm cannot apply, else unknown.
+    (44, ("crypto/x509", "ParseECPrivateKey"), OK, OK, QV),
+    (45, ("crypto/x509", "MarshalECPrivateKey"), OK, OK, QV),
+    *[
+        (
+            f"46 ({symbol})",
+            (module, symbol),
+            ("unknown", unknown_by_name(RUNTIME)),
+            OK,
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": RUNTIME}}),
+        )
+        for module, symbol in [
+            ("crypto/x509", "ParsePKCS8PrivateKey"),
+            ("crypto/x509", "MarshalPKCS8PrivateKey"),
+            ("crypto/x509", "ParsePKIXPublicKey"),
+            ("crypto/x509", "MarshalPKIXPublicKey"),
+            ("crypto/tls", "X509KeyPair"),
+            ("crypto/tls", "LoadX509KeyPair"),
+        ]
+    ],
+    *[
+        (
+            f"47 ({symbol})",
+            ("crypto/x509", symbol),
+            ("unknown", unknown_by_name(Unknown("not-captured-yet", argument))),
+            OK,
+            (
+                "unknown",
+                {
+                    "QUANTUM-VULNERABLE": {
+                        "quantum_safe": Unknown("not-captured-yet", argument)
+                    }
+                },
+            ),
+        )
+        for symbol, argument in [("EncryptPEMBlock", 5), ("DecryptPEMBlock", 1)]
+    ],
 ]
 
 

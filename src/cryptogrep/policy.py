@@ -397,10 +397,14 @@ class PolicyResult:
         return data
 
 
-def evaluate(policy: Policy, facts: Mapping[str, Fact]) -> PolicyResult:
+def evaluate(
+    policy: Policy, facts: Mapping[str, Fact], type_reference: bool = False
+) -> PolicyResult:
     """
     The policy's status for a finding with these facts: `violation` with the
-    rules that hold, else `unknown` with the undecided rules, else `ok`.
+    rules that hold, else `unknown` with the undecided rules, else `ok`. A
+    `type_reference` (a type only named, without an operation) is never
+    `unknown`: it violates a policy only through what is known about it.
     """
     violated: list[RuleResult] = []
     undecided: list[RuleResult] = []
@@ -412,7 +416,7 @@ def evaluate(policy: Policy, facts: Mapping[str, Fact]) -> PolicyResult:
             undecided.append(RuleResult(rule, unknown))
     if violated:
         return PolicyResult(policy, Status.VIOLATION, tuple(violated))
-    if undecided:
+    if undecided and not (type_reference and facts.get("operation") is None):
         return PolicyResult(policy, Status.UNKNOWN, tuple(undecided))
     return PolicyResult(policy, Status.OK, ())
 
@@ -465,7 +469,8 @@ class Checker:
         self._policies = tuple(policies)
         self._registry = registry
         self._results: dict[
-            tuple[str, str, str, Classification | None], tuple[PolicyResult, ...]
+            tuple[str, str, str, Classification | None, bool],
+            tuple[PolicyResult, ...],
         ] = {}
 
     def results(self, finding: Finding) -> tuple[PolicyResult, ...]:
@@ -475,11 +480,13 @@ class Checker:
             finding.module,
             finding.symbol,
             finding.classification,
+            finding.type_reference,
         )
         results = self._results.get(key)
         if results is None:
             found = facts(finding, self._registry)
-            results = tuple(evaluate(policy, found) for policy in self._policies)
+            named = finding.type_reference
+            results = tuple(evaluate(p, found, named) for p in self._policies)
             self._results[key] = results
         return results
 

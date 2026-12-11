@@ -1,3 +1,4 @@
+import dataclasses
 import functools
 import json
 import re
@@ -1049,9 +1050,11 @@ def test_checker_caches_by_symbol_and_classification(
     calls: list[str] = []
     original = policy_module.evaluate
 
-    def counting(policy: Policy, fact: Mapping[str, Fact]) -> PolicyResult:
+    def counting(
+        policy: Policy, fact: Mapping[str, Fact], type_reference: bool = False
+    ) -> PolicyResult:
         calls.append(policy.name)
-        return original(policy, fact)
+        return original(policy, fact, type_reference)
 
     monkeypatch.setattr(policy_module, "evaluate", counting)
     checker = Checker([shipped()["legacy"]], REGISTRY)
@@ -1124,3 +1127,24 @@ def test_policy_result_json() -> None:
     }
     ok = evaluate(ecc, facts(go_finding("crypto/md5", "Sum"), REGISTRY))
     assert ok.to_dict() == {"policy": "ecc-128", "status": "ok"}
+
+
+def test_a_type_reference_is_never_undecided(tmp_path: Path) -> None:
+    policy = custom({"family": "AES"}, tmp_path)
+    unknown_family = {"family": Unknown("runtime-value"), "operation": None}
+    assert evaluate(policy, unknown_family).status is Status.UNKNOWN
+    assert evaluate(policy, unknown_family, type_reference=True).status is Status.OK
+    # What is known about a named type can still violate a rule.
+    aes = {"family": "AES", "operation": None}
+    assert evaluate(policy, aes, type_reference=True).status is Status.VIOLATION
+    # A type whose classification has an operation is a use.
+    encrypt = {"family": Unknown("runtime-value"), "operation": "encrypt"}
+    assert evaluate(policy, encrypt, type_reference=True).status is Status.UNKNOWN
+
+
+def test_the_checker_reads_type_references() -> None:
+    checker = Checker([shipped()["legacy"]], REGISTRY)
+    block = {"primitive": "block-cipher", "algorithm": {"unknown": "runtime-value"}}
+    named = dataclasses.replace(make_finding(block), type_reference=True)
+    assert [r.status for r in checker.results(make_finding(block))] == [Status.UNKNOWN]
+    assert [r.status for r in checker.results(named)] == [Status.OK]

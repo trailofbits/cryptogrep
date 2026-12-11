@@ -278,7 +278,10 @@ A rule holds if all its conditions are true, does not hold if one is
 false, and is unknown otherwise; `any` is true if one branch is true. A
 finding *violates* a policy if one of its rules holds; otherwise the
 policy's status is *unknown* if a rule is unknown, and *ok* if not. An
-unclassified finding is unknown under every rule. Set `"flag_unknown":
+unclassified finding is unknown under every rule. A type that is only named,
+in a declaration, a parameter or a composite literal, is never undecided: it
+can violate a rule through what is known about it, but an unknown fact of a
+named type does not make it undecided. Set `"flag_unknown":
 true` on a policy, or on a rule (where it overrides the policy's), to flag
 findings that are unknown under it like violations.
 

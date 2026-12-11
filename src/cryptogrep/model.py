@@ -314,6 +314,8 @@ class Finding:
     classification file covers the symbol, else the symbol's classification
     with the facts that argument values and the receiver select filled in;
     `evidence` lists those values. `columns` is how text reports show it.
+    `type_reference` is set when the symbol is a type that the site names
+    (in a declaration, a parameter, a conversion or a literal).
     """
 
     location: Location
@@ -325,6 +327,7 @@ class Finding:
     classification: Classification | None
     columns: Columns
     evidence: tuple[Evidence, ...] = ()
+    type_reference: bool = False
 
     @property
     def relative_path(self) -> Path:

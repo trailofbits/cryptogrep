@@ -1260,10 +1260,10 @@ def test_fail_on_unknown_summary() -> None:
         str(FIXTURE),
     )
     assert code == 3
-    # In Seal, where the block is a parameter: NewGCM, Seal on its value,
-    # and the parameter's type.
+    # In Seal, where the block is a parameter: NewGCM and Seal on its value.
+    # The parameter's type, cipher.Block, is only named: never undecided.
     assert stderr.endswith(
-        "1 finding violates policies\n3 findings have an unknown policy status\n"
+        "1 finding violates policies\n2 findings have an unknown policy status\n"
     )
 
 

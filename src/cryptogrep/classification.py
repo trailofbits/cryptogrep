@@ -363,7 +363,7 @@ def _longest_prefix(prefixes: Iterable[str], symbol: str) -> str | None:
 # The asset types a fact belongs to; the first is named in errors.
 FACT_ASSET_TYPES = {
     **{fact: ("algorithm",) for fact in ALGORITHM_FACTS},
-    "algorithm": ("algorithm", "related-crypto-material"),
+    "algorithm": ("algorithm", "related-crypto-material", "certificate"),
     "key_bits": ("algorithm", "related-crypto-material"),
     "curve": ("algorithm", "related-crypto-material"),
     "group": ("algorithm", "related-crypto-material"),

@@ -38,6 +38,9 @@ You classify the symbols of the library below for cryptogrep. Write
   `{"asset_type": "related-crypto-material", "related_material":
   "private-key", "algorithm": "RSA", "material_format": "pkcs1"}`. Add
   `key_bits`, `curve` or `group` when the API fixes them.
+- Certificates, certificate signing requests and revocation lists record
+  the `algorithm` of the key that signs them or that they hold, usually
+  `{"unknown": "runtime-value"}` (`x509.ParseCertificate`).
 - Use the operations `serialize` (PEM/DER writers), `validate` (certificate
   path or key checks), `wrap-key`/`unwrap-key`, `compare` and `zeroize`
   where they fit, and `material_format` for key and certificate encodings.

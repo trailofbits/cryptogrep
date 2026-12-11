@@ -601,17 +601,26 @@
             "symbols": {
                 "CreateCertificate": {
                     "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "serialize"
                 },
                 "CreateCertificateRequest": {
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-signing-request",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "serialize",
                     "material_format": "der"
                 },
                 "CreateRevocationList": {
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "serialize",
                     "material_format": "der"
                 },
@@ -691,6 +700,9 @@
                 "ParseCRL": {
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse"
                 },
                 "ParseDERCRL": {
@@ -701,15 +713,24 @@
                 },
                 "ParseCertificate": {
                     "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse"
                 },
                 "ParseCertificates": {
                     "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse"
                 },
                 "ParseCertificateRequest": {
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-signing-request",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
                     "operation": "parse",
                     "material_format": "der"
                 },

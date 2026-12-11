@@ -387,11 +387,17 @@
                 "NewKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "generate-key"
                 },
                 "NewKeyData": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "generate-key"
                 },
                 "Primitive": {
@@ -1069,6 +1075,9 @@
                 "JWKSetToPublicKeysetHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "material_format": "jwk",
                     "note": "reads a JWK set of public keys into a keyset"
@@ -1076,6 +1085,9 @@
                 "JWKSetFromPublicKeysetHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "serialize",
                     "material_format": "jwk",
                     "note": "writes a public keyset as a JWK set"
@@ -1287,6 +1299,9 @@
                 "NewKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "builds a key derivation key object from the PRF key in argument 2"
                 },
@@ -1350,6 +1365,9 @@
                 "NewHandleWithNoSecrets": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "wraps a keyset that holds no secret key material (public keys only)"
                 },
@@ -1401,6 +1419,9 @@
                 "ReadWithNoSecrets": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "reads a keyset that holds no secret key material"
                 },

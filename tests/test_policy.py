@@ -838,6 +838,33 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("insecurecleartextkeyset", "Write"),
             ("insecurecleartextkeyset", "KeysetHandle"),
             ("insecurecleartextkeyset", "KeysetMaterial"),
+            ("keyset", "ReadWithNoSecrets"),
+            ("keyset", "NewHandleWithNoSecrets"),
+            ("jwt", "JWKSetToPublicKeysetHandle"),
+            ("jwt", "JWKSetFromPublicKeysetHandle"),
+            ("core/registry", "NewKey"),
+            ("core/registry", "NewKeyData"),
+            ("keyderivation/prfbasedkeyderivation", "NewKey"),
+        ]
+    ],
+    # Certificates, requests and revocation lists sign with, or hold, a key
+    # whose algorithm is known only at run time.
+    *[
+        (
+            f"50 ({symbol})",
+            ("crypto/x509", symbol),
+            ("unknown", unknown_by_name(RUNTIME)),
+            OK,
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": RUNTIME}}),
+        )
+        for symbol in [
+            "CreateCertificate",
+            "CreateCertificateRequest",
+            "CreateRevocationList",
+            "ParseCertificate",
+            "ParseCertificates",
+            "ParseCertificateRequest",
+            "ParseCRL",
         ]
     ],
     # An unknown algorithm with only symmetric primitives is quantum-safe.

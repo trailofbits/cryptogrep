@@ -570,6 +570,17 @@ def test_check_accepts_valid_rules() -> None:
     check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
 
 
+def test_a_certificate_may_name_its_algorithm() -> None:
+    # The algorithm of the key that signs it, or that it holds.
+    data = {"asset_type": "certificate", "algorithm": unknown("runtime-value")}
+    check_rules({"default": data}, DECLARED, default_registry(), "'f.json'", "m")
+    registry = default_registry()
+    classification = Classification.from_data(data)
+    assert columns(classification, registry) == Columns("certificate", "", "")
+    facts = classification.to_dict(registry)
+    assert facts["algorithm"] == facts["quantum_safe"] == unknown("runtime-value")
+
+
 def test_check_undeclared_symbol() -> None:
     assert check({"symbols": {"Other": {}}}) == (
         "'f.json': modules.m.symbols.Other: not a symbol of this module"
@@ -663,7 +674,8 @@ def test_check_version_without_known_versions(protocol: object) -> None:
 @pytest.mark.parametrize(
     ("facts", "fact", "asset_type"),
     [
-        ({"asset_type": "certificate", "algorithm": "RSA"}, "algorithm", "algorithm"),
+        ({"asset_type": "utility", "algorithm": "RSA"}, "algorithm", "algorithm"),
+        ({"asset_type": "certificate", "key_bits": 2048}, "key_bits", "algorithm"),
         ({"asset_type": "utility", "key_bits": 128}, "key_bits", "algorithm"),
         ({"asset_type": "protocol", "key_bits": 128}, "key_bits", "algorithm"),
         ({"asset_type": "algorithm", "protocol": "tls"}, "protocol", "protocol"),

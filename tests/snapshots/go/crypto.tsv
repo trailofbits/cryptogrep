@@ -123,9 +123,9 @@ crypto/tls	NewLRUClientSessionCache	TLS	configure		protocol=tls	symbol
 crypto/tls	NewListener	TLS	configure		protocol=tls;version=negotiated	default
 crypto/tls	Server	TLS	configure		protocol=tls;version=negotiated	default
 crypto/tls	X509KeyPair	key pair	parse		algorithm=runtime-value;related_material=key-pair;material_format=pem	symbol
-crypto/x509	CreateCertificate	certificate	serialize			symbol
-crypto/x509	CreateCertificateRequest	certificate signing request	serialize		related_material=certificate-signing-request;material_format=der	symbol
-crypto/x509	CreateRevocationList	certificate revocation list	serialize		related_material=certificate-revocation-list;material_format=der	symbol
+crypto/x509	CreateCertificate	certificate	serialize		algorithm=runtime-value	symbol
+crypto/x509	CreateCertificateRequest	certificate signing request	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
+crypto/x509	CreateRevocationList	certificate revocation list	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=der	symbol
 crypto/x509	DecryptPEMBlock	private key	decrypt		algorithm=selected-by-argument:1;related_material=private-key;material_format=pem	symbol
 crypto/x509	EncryptPEMBlock	private key	encrypt		algorithm=selected-by-argument:5;related_material=private-key;material_format=pem	symbol
 crypto/x509	IsEncryptedPEMBlock	private key	inspect		related_material=private-key;material_format=pem	symbol
@@ -135,10 +135,10 @@ crypto/x509	MarshalPKCS1PublicKey	public key (RSA)	serialize		related_material=p
 crypto/x509	MarshalPKCS8PrivateKey	private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 crypto/x509	MarshalPKIXPublicKey	public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
 crypto/x509	NewCertPool	certificate	configure			symbol
-crypto/x509	ParseCRL	certificate revocation list	parse		related_material=certificate-revocation-list	symbol
-crypto/x509	ParseCertificate	certificate	parse			symbol
-crypto/x509	ParseCertificateRequest	certificate signing request	parse		related_material=certificate-signing-request;material_format=der	symbol
-crypto/x509	ParseCertificates	certificate	parse			symbol
+crypto/x509	ParseCRL	certificate revocation list	parse		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+crypto/x509	ParseCertificate	certificate	parse		algorithm=runtime-value	symbol
+crypto/x509	ParseCertificateRequest	certificate signing request	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
+crypto/x509	ParseCertificates	certificate	parse		algorithm=runtime-value	symbol
 crypto/x509	ParseDERCRL	certificate revocation list	parse		related_material=certificate-revocation-list;material_format=der	symbol
 crypto/x509	ParseECPrivateKey	private key (EC)	parse		related_material=private-key;material_format=sec1	symbol
 crypto/x509	ParsePKCS1PrivateKey	private key (RSA)	parse		related_material=private-key;material_format=pkcs1	symbol

@@ -71,8 +71,8 @@ github.com/tink-crypto/tink-go/v2/core/cryptofmt	OutputPrefix	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	ClearKMSClients	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	GetKMSClient	library				default
 github.com/tink-crypto/tink-go/v2/core/registry	GetKeyManager	library				default
-github.com/tink-crypto/tink-go/v2/core/registry	NewKey	key	generate-key		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/core/registry	NewKeyData	key	generate-key		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	NewKey	key	generate-key		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/core/registry	NewKeyData	key	generate-key		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	Primitive				primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	PrimitiveFromKeyData				primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	RegisterKMSClient	library				default
@@ -137,8 +137,8 @@ github.com/tink-crypto/tink-go/v2/jwt	HS256Template	HMAC-SHA-256				prefix:HS256
 github.com/tink-crypto/tink-go/v2/jwt	HS384Template	HMAC-SHA-384				prefix:HS384
 github.com/tink-crypto/tink-go/v2/jwt	HS512Template	HMAC-SHA-512				prefix:HS512
 github.com/tink-crypto/tink-go/v2/jwt	IsExpirationErr	library				symbol
-github.com/tink-crypto/tink-go/v2/jwt	JWKSetFromPublicKeysetHandle	public key	serialize		related_material=public-key;material_format=jwk	symbol
-github.com/tink-crypto/tink-go/v2/jwt	JWKSetToPublicKeysetHandle	public key	parse		related_material=public-key;material_format=jwk	symbol
+github.com/tink-crypto/tink-go/v2/jwt	JWKSetFromPublicKeysetHandle	public key	serialize		algorithm=set-elsewhere;related_material=public-key;material_format=jwk	symbol
+github.com/tink-crypto/tink-go/v2/jwt	JWKSetToPublicKeysetHandle	public key	parse		algorithm=set-elsewhere;related_material=public-key;material_format=jwk	symbol
 github.com/tink-crypto/tink-go/v2/jwt	NewMAC	HMAC			hash=set-elsewhere	prefix:NewMAC
 github.com/tink-crypto/tink-go/v2/jwt	NewMACWithConfig	HMAC			hash=set-elsewhere	prefix:NewMAC
 github.com/tink-crypto/tink-go/v2/jwt	NewRawJWT	token			related_material=token	symbol
@@ -192,7 +192,7 @@ github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss	NewPublicKey	public key (RSAS
 github.com/tink-crypto/tink-go/v2/keyderivation	CreatePRFBasedKeyTemplate	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation	New	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation	NewWithConfig	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKey	key	parse		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKey	key	parse		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKeyDeriver	kdf	derive-key		primitive=kdf;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewParameters	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	RegisterPrimitiveConstructor	library				prefix:Register
@@ -200,7 +200,7 @@ github.com/tink-crypto/tink-go/v2/keyset	AsPrimary	library				symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewBinaryReader	key	parse		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewBinaryWriter	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewHandle	key	generate-key		algorithm=set-elsewhere;related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewHandleWithNoSecrets	public key	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewHandleWithNoSecrets	public key	parse		algorithm=set-elsewhere;related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewJSONReader	key	parse		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewJSONWriter	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewManager	key	configure		algorithm=set-elsewhere;related_material=key	symbol
@@ -208,7 +208,7 @@ github.com/tink-crypto/tink-go/v2/keyset	NewManagerFromHandle	key	configure		alg
 github.com/tink-crypto/tink-go/v2/keyset	Read	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	ReadWithAssociatedData	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	ReadWithContext	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	ReadWithNoSecrets	public key	parse		related_material=public-key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithNoSecrets	public key	parse		algorithm=set-elsewhere;related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	Validate	key	validate		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	ValidateKeyVersion	library				symbol
 github.com/tink-crypto/tink-go/v2/keyset	WithAnnotations	library				symbol

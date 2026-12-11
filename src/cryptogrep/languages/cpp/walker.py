@@ -7,7 +7,7 @@ import tree_sitter
 from ...catalog import Catalog
 from ...model import Location, SourceFile, Symbol, UsageSite
 from ...plugin import Parsed
-from ...scopes import LocalFunction, Scope, Type, Value
+from ...scopes import LocalFunction, LocalType, Scope, Type, Value
 from ...treesitter import node_text
 from .names import declared_name, function_name, inner, qualified_name
 
@@ -99,6 +99,8 @@ class Walker:
             self.function(node, scope)
         elif kind == "declaration":
             self.declaration(node, scope)
+        elif kind == "type_definition":
+            self.type_definition(node, scope)
         elif kind == "if_statement":
             self.if_statement(node, scope)
         elif kind in PREPROCESSOR_TESTS:
@@ -150,6 +152,10 @@ class Walker:
     def function(self, node: tree_sitter.Node, scope: Scope) -> None:
         declarator = node.child_by_field_name("declarator")
         body_scope = Scope(scope)
+        result = node.child_by_field_name("type")
+        if result is not None:
+            self.reference(result, scope)
+        self.declarator_types(declarator, scope)
         self.parameters(declarator, body_scope)
         name = function_name(declarator)
         if name is not None and name.type == "identifier":
@@ -167,6 +173,7 @@ class Walker:
         body_scope = Scope(scope)
         declarator = node.child_by_field_name("declarator")
         if declarator is not None:
+            self.declarator_types(declarator, scope)
             self.parameters(declarator, body_scope)
         body = node.child_by_field_name("body")
         if body is not None:
@@ -201,10 +208,15 @@ class Walker:
                 continue
             name = declared_name(parameter.child_by_field_name("declarator"))
             if name is not None:
-                scope.bind(self.text(name), Value(None))
+                type_node = parameter.child_by_field_name("type")
+                scope.bind(self.text(name), Value(self.type_of(type_node, scope)))
 
     def declaration(self, node: tree_sitter.Node, scope: Scope) -> None:
+        type_node = node.child_by_field_name("type")
+        if type_node is not None:
+            self.reference(type_node, scope)
         for declarator in node.children_by_field_name("declarator"):
+            self.declarator_types(declarator, scope)
             if (name := function_name(declarator)) is not None:
                 # A function declaration, at file scope or in a block.
                 if scope.parent is None:
@@ -220,21 +232,59 @@ class Walker:
                 target = declarator.child_by_field_name("declarator")
             if value is not None:
                 self.evaluate(value, scope)
-            self.declarator_expressions(target, scope)
             name = declared_name(target)
             if name is not None:
-                scope.bind(self.text(name), Value(None))
+                scope.bind(self.text(name), Value(self.type_of(type_node, scope)))
 
-    def declarator_expressions(
+    def type_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        A typedef: a name for a catalog type stands for that type, other
+        names are local types.
+        """
+        type_node = node.child_by_field_name("type")
+        if type_node is not None:
+            self.reference(type_node, scope)
+        for declarator in node.children_by_field_name("declarator"):
+            self.declarator_types(declarator, scope)
+            name = declared_name(declarator)
+            if name is None:
+                continue
+            target = self.type_of(type_node, scope) if declarator == name else None
+            if isinstance(target, Symbol):
+                scope.bind(self.text(name), target)
+            else:
+                scope.bind(self.text(name), LocalType(self.text(name)))
+
+    def declarator_types(
         self, declarator: tree_sitter.Node | None, scope: Scope
     ) -> None:
-        """Evaluates array sizes in a declarator: `md[SHA256_DIGEST_LENGTH]`."""
-        while declarator is not None:
-            if declarator.type == "array_declarator":
-                size = declarator.child_by_field_name("size")
+        """
+        References the types of the parameters in a declarator, also of
+        function pointers, and evaluates array sizes:
+        `(*cb)(CTX *c)`, `md[SHA256_DIGEST_LENGTH]`.
+        """
+        pending = [declarator] if declarator is not None else []
+        while pending:
+            current = pending.pop()
+            if current.type == "array_declarator":
+                size = current.child_by_field_name("size")
                 if size is not None:
                     self.evaluate(size, scope)
-            declarator = declarator.child_by_field_name("declarator")
+            elif current.type == "parameter_list":
+                for parameter in current.named_children:
+                    type_node = parameter.child_by_field_name("type")
+                    if type_node is not None:
+                        self.reference(type_node, scope)
+                    nested = parameter.child_by_field_name("declarator")
+                    if nested is not None:
+                        self.declarator_types(nested, scope)
+                    default = parameter.child_by_field_name("default_value")
+                    if default is not None:
+                        self.evaluate(default, scope)
+                continue
+            elif current.type not in DECLARATOR_PARTS:
+                continue
+            pending.extend(reversed(current.named_children))
 
     # Expressions.
 
@@ -254,6 +304,9 @@ class Walker:
                 self.record(symbol, node)
             self.template_arguments(node, scope)
             return None
+        if kind in TYPE_NODES:
+            self.reference(node, scope)
+            return self.type_of(node, scope)
         if kind in CHAINS:
             for operand in operands(node):
                 self.evaluate(operand, scope)
@@ -288,6 +341,85 @@ class Walker:
                 self.evaluate(child, scope)
         return None
 
+    # Types.
+
+    def reference(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        Records a site for each catalog type that the type expression `node`
+        names and walks the expressions in it: `Botan::GCM<Botan::AES_128>`
+        names two, `STACK_OF(X509)` a macro and a type. A struct, union or
+        enum tag names no type (`struct CTX` is not the typedef `CTX`).
+        """
+        kind = node.type
+        if kind in NAMED_TYPES:
+            symbol = self.resolve(node, scope)
+            if symbol is not None:
+                self.record(symbol, node)
+            self.template_arguments(node, scope)
+        elif kind == "type_descriptor":
+            type_node = node.child_by_field_name("type")
+            if type_node is not None:
+                self.reference(type_node, scope)
+            self.declarator_types(node.child_by_field_name("declarator"), scope)
+        elif kind == "macro_type_specifier":
+            name = node.child_by_field_name("name")
+            if name is not None:
+                self.evaluate(name, scope)
+            type_node = node.child_by_field_name("type")
+            if type_node is not None:
+                self.reference(type_node, scope)
+        elif kind in SPECIFIERS:
+            self.specifier(node, scope)
+        elif kind in ("decltype", "array_declarator", "parameter_list"):
+            for child in node.named_children:
+                self.evaluate(child, scope)
+        elif kind not in SKIPPED:
+            for child in node.named_children:
+                self.reference(child, scope)
+
+    def specifier(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A struct, union, class or enum: its bases and members' types."""
+        name = node.child_by_field_name("name")
+        body = node.child_by_field_name("body")
+        if self.grammar == "cpp" and name is not None and body is not None:
+            # In C++, a class name is a type name.
+            scope.bind(qualified_name(self.data, name), LocalType(self.text(name)))
+        for child in node.named_children:
+            if child.type == "base_class_clause":
+                for base in child.named_children:
+                    if base.type != "access_specifier":
+                        self.reference(base, scope)
+        if body is None:
+            return
+        for member in body.named_children:
+            if member.type == "enumerator":
+                self.evaluate(member, scope)
+            elif member.type == "field_declaration":
+                type_node = member.child_by_field_name("type")
+                if type_node is not None:
+                    self.reference(type_node, scope)
+                for declarator in member.children_by_field_name("declarator"):
+                    self.declarator_types(declarator, scope)
+                default = member.child_by_field_name("default_value")
+                if default is not None:
+                    self.evaluate(default, scope)
+            elif member.type not in ("access_specifier", "field_identifier"):
+                self.walk(member, scope)
+
+    def type_of(self, node: tree_sitter.Node | None, scope: Scope) -> Type | None:
+        """The type a type expression denotes, without recording sites."""
+        if node is None:
+            return None
+        if node.type == "type_descriptor":
+            return self.type_of(node.child_by_field_name("type"), scope)
+        if node.type in NAMED_TYPES:
+            if node.type == "type_identifier":
+                binding = scope.lookup(self.text(node))
+                if isinstance(binding, LocalType):
+                    return binding
+            return self.resolve(node, scope)
+        return None
+
     def template_arguments(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
         Walks the template arguments of a name, including those of its
@@ -317,14 +449,14 @@ class Walker:
 
     def resolve(self, node: tree_sitter.Node, scope: Scope) -> Symbol | None:
         """The catalog symbol a name refers to, if it is not bound locally."""
-        if node.type == "identifier":
+        if node.type in ("identifier", "type_identifier"):
             name = self.text(node)
             binding = scope.lookup(name)
             if isinstance(binding, Symbol):
                 return binding
             if binding is not None:
                 return None
-        elif node.type == "template_function":
+        elif node.type in ("template_function", "template_type"):
             name_node = node.child_by_field_name("name")
             if name_node is None:
                 return None
@@ -380,6 +512,35 @@ STATEMENTS = (
             *PREPROCESSOR_TESTS,
         }
     )
+)
+
+
+# Type expressions in expression position: casts, `sizeof`, compound
+# literals, `new`, template arguments.
+SPECIFIERS = frozenset(
+    {"struct_specifier", "union_specifier", "enum_specifier", "class_specifier"}
+)
+NAMED_TYPES = frozenset({"type_identifier", "qualified_identifier", "template_type"})
+TYPE_NODES = SPECIFIERS | frozenset(
+    {"type_descriptor", "type_identifier", "template_type", "macro_type_specifier"}
+)
+# Declarator nodes whose parts can hold parameter lists and array sizes.
+DECLARATOR_PARTS = frozenset(
+    {
+        "pointer_declarator",
+        "parenthesized_declarator",
+        "attributed_declarator",
+        "reference_declarator",
+        "function_declarator",
+        "array_declarator",
+        "init_declarator",
+        "abstract_pointer_declarator",
+        "abstract_function_declarator",
+        "abstract_array_declarator",
+        "abstract_parenthesized_declarator",
+        "abstract_reference_declarator",
+        "lambda_declarator",
+    }
 )
 
 

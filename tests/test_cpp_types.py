@@ -151,3 +151,98 @@ def test_condition_declarations_and_template_argument_expressions(
 def test_function_pointer_variables_are_values(tmp_path: Path) -> None:
     text = in_function("int (*lib_hash)(void) = 0; lib_hash();")
     assert sites(tmp_path, text) == []
+
+
+TYPES = catalog_of(
+    [
+        "CTX",
+        "KEY",
+        "ctx_new",
+        "STACK_OF",
+        "Botan::AES_128",
+        "Botan::GCM",
+        "Botan::HashFunction",
+    ],
+    types={
+        "CTX": [],
+        "KEY": [],
+        "Botan::AES_128": [],
+        "Botan::GCM": [],
+        "Botan::HashFunction": [],
+    },
+    returns={"ctx_new": [ref("CTX")]},
+)
+
+
+def targets(
+    tmp_path: Path, text: str, catalog: Catalog = TYPES, suffix: str = "c"
+) -> list[str]:
+    return [s.target.name for s in scan(tmp_path, text, catalog, suffix)]
+
+
+def test_type_references_in_c_declarations(tmp_path: Path) -> None:
+    text = in_function("CTX *c = ctx_new(); KEY k; const CTX *p; struct s { CTX *c; };")
+    assert targets(tmp_path, text) == ["CTX", "ctx_new", "KEY", "CTX", "CTX"]
+
+
+def test_type_references_in_c_signatures(tmp_path: Path) -> None:
+    text = "CTX *mk(KEY *k, int n);\nCTX *mk(KEY *k, int n) { return 0; }\n"
+    assert targets(tmp_path, text) == ["CTX", "KEY", "CTX", "KEY"]
+
+
+def test_type_references_in_c_expressions(tmp_path: Path) -> None:
+    text = in_function("(CTX *)p; sizeof(KEY); (KEY){0}; offsetof(KEY, f);")
+    assert targets(tmp_path, text) == ["CTX", "KEY", "KEY", "KEY"]
+
+
+def test_macro_type_specifiers(tmp_path: Path) -> None:
+    text = in_function("STACK_OF(KEY) *chain;")
+    assert targets(tmp_path, text) == ["STACK_OF", "KEY"]
+
+
+def test_type_references_in_cpp(tmp_path: Path) -> None:
+    text = (
+        "void f() { Botan::AES_128 a; auto p = new Botan::AES_128(); "
+        "std::unique_ptr<Botan::HashFunction> h; Botan::GCM<Botan::AES_128> g; "
+        "std::vector<CTX*> v; }\n"
+    )
+    assert targets(tmp_path, text, suffix="cpp") == [
+        "Botan::AES_128",
+        "Botan::AES_128",
+        "Botan::HashFunction",
+        "Botan::GCM",
+        "Botan::AES_128",
+        "CTX",
+    ]
+
+
+def test_base_classes_and_casts_are_type_references(tmp_path: Path) -> None:
+    text = (
+        "class S : public Botan::HashFunction {};\n"
+        "void f() { static_cast<CTX*>(p); "
+        "dynamic_cast<Botan::HashFunction&>(*q); }\n"
+    )
+    assert targets(tmp_path, text, suffix="cpp") == [
+        "Botan::HashFunction",
+        "CTX",
+        "Botan::HashFunction",
+    ]
+
+
+def test_template_arguments_of_calls_are_type_references(tmp_path: Path) -> None:
+    text = "void f() { auto a = std::make_unique<Botan::AES_128>(); }\n"
+    assert targets(tmp_path, text, suffix="cpp") == ["Botan::AES_128"]
+
+
+def test_local_and_builtin_types_are_not_reported(tmp_path: Path) -> None:
+    text = (
+        "typedef struct mine Mine;\n"
+        + in_function("Mine m; int i; size_t n; struct CTX *raw;")
+        + "typedef int KEY;\nKEY shadowed;\n"
+    )
+    assert targets(tmp_path, text) == []
+
+
+def test_typedefs_of_catalog_types_are_references(tmp_path: Path) -> None:
+    text = "typedef CTX MyCtx;\nMyCtx *c;\n"
+    assert targets(tmp_path, text) == ["CTX", "CTX"]

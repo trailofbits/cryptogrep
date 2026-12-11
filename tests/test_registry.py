@@ -592,7 +592,8 @@ CURVE_STRENGTHS = {
     "TC26-256-A": 112, "CryptoPro-A": 128, "CryptoPro-B": 128,
     "CryptoPro-C": 128, "TC26-512-A": 256, "TC26-512-B": 256,
     "TC26-512-C": 192, "ristretto255": 128,
-    "decaf448": 224, "BLS12-381": 112, "BN254": 112, "SM9-BN256": 128,
+    "decaf448": 224, "BLS12-381": 112, "BN254": 112, "BN256-NNS": 128,
+    "SM9-BN256": 128,
 }  # fmt: skip
 
 FAMILY_STRENGTHS = {

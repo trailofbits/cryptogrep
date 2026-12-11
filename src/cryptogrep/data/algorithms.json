@@ -2340,6 +2340,12 @@
             ],
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 254 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
         },
+        "BN256-NNS": {
+            "security_bits": 128,
+            "field_bits": 256,
+            "basis": "pairing",
+            "source": "Naehrig, Niederhagen and Schwabe, New software speed records for cryptographic pairings (LATINCRYPT 2010), the curve with u = 6518589491078791937 implemented by golang.org/x/crypto/bn256; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+        },
         "SM9-BN256": {
             "security_bits": 128,
             "field_bits": 256,

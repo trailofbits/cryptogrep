@@ -49,12 +49,18 @@ def test_fingerprint_covers_core_modules(plugin_copy: Path, name: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["__init__.py", "helpers.py", "language.toml", "queries.scm"]
+    "name", ["__init__.py", "helpers.py", "language.toml", "queries/go.scm"]
 )
 def test_fingerprint_covers_plugin_files(plugin_copy: Path, name: str) -> None:
     before = plugin.fingerprint(plugin_copy)
     with (plugin_copy / name).open("a") as f:
         f.write("\n")
+    assert plugin.fingerprint(plugin_copy) != before
+
+
+def test_fingerprint_covers_every_query_file(plugin_copy: Path) -> None:
+    before = plugin.fingerprint(plugin_copy)
+    (plugin_copy / "queries" / "extra.scm").write_text("")
     assert plugin.fingerprint(plugin_copy) != before
 
 
@@ -92,7 +98,10 @@ def test_plugin_class_must_be_a_language_plugin(
         load_plugin("go")
 
 
-def make_plugin_package(directory: Path, name: str) -> None:
+def make_plugin_package(
+    directory: Path, name: str, grammars: dict[str, list[str]] | None = None
+) -> None:
+    grammars = {"go": ["go"]} if grammars is None else grammars
     directory.mkdir()
     (directory / "__init__.py").write_text(
         "from cryptogrep.model import FileScan, SourceFile\n"
@@ -102,10 +111,13 @@ def make_plugin_package(directory: Path, name: str) -> None:
         "        data = file.path.read_bytes()\n"
         "        return FileScan([], {file.path: self.digest(data)})\n"
     )
+    listed = "".join(f"{g} = {extensions!r}\n" for g, extensions in grammars.items())
     (directory / "language.toml").write_text(
-        f'name = "{name}"\ngrammar = "go"\nextensions = ["go"]\n'
+        f'name = "{name}"\n\n[grammars]\n{listed}'.replace("'", '"')
     )
-    (directory / "queries.scm").write_text("(identifier) @name\n")
+    (directory / "queries").mkdir()
+    for grammar in grammars:
+        (directory / "queries" / f"{grammar}.scm").write_text("(identifier) @name\n")
 
 
 def test_language_name_must_match_package_name(
@@ -131,3 +143,47 @@ def test_language_name_matching_package_name_is_accepted(
         assert module.Plugin().name == "golang2"
     finally:
         monkeypatch.delitem(sys.modules, "golang2", raising=False)
+
+
+def test_grammar_is_chosen_by_extension() -> None:
+    plugin = load_plugin("cpp")
+    assert plugin.grammar_of(Path("a.c")) == "c"
+    assert plugin.grammar_of(Path("a.h")) == "cpp"
+    assert plugin.grammar_of(Path("a.cc")) == "cpp"
+    assert plugin.grammar_of(Path("a.unknown")) == "cpp"
+    assert plugin.extensions == {
+        "c",
+        "h",
+        "hh",
+        "hpp",
+        "hxx",
+        "h++",
+        "cc",
+        "cpp",
+        "cxx",
+        "c++",
+    }
+
+
+def test_parse_reports_the_grammar(tmp_path: Path) -> None:
+    source = tmp_path / "a.c"
+    source.write_text("int x;\n")
+    assert load_plugin("cpp").parse(source).grammar == "c"
+    assert load_plugin("cpp").parse(source, "cpp").grammar == "cpp"
+
+
+def test_an_extension_in_two_grammars_is_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    make_plugin_package(
+        tmp_path / "twice", "twice", grammars={"c": ["c"], "cpp": ["c", "cc"]}
+    )
+    monkeypatch.syspath_prepend(tmp_path)
+    module = importlib.import_module("twice")
+    try:
+        with pytest.raises(
+            ValueError, match="extension 'c' is listed for more than one grammar"
+        ):
+            module.Plugin()
+    finally:
+        monkeypatch.delitem(sys.modules, "twice", raising=False)

@@ -74,8 +74,8 @@ class Plugin(LanguagePlugin):
 
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         path = file.path.resolve()
-        data, tree = self.parse(file.path)
-        captures = matches(self.query, tree.root_node)
+        data, tree, grammar = self.parse(file.path)
+        captures = matches(self.queries[grammar], tree.root_node)
         includes = self._includes(data, captures)
         digest = self.digest(data)
         self._direct[path] = digest, includes
@@ -103,11 +103,11 @@ class Plugin(LanguagePlugin):
         """Functions declared or defined in header files."""
         if not path.suffix.lower().startswith(".h"):
             return []
-        data, tree = self.parse(path)
+        data, tree, grammar = self.parse(path)
         module = header_module(path, root)
         return [
             Definition(module, name)
-            for capture in matches(self.query, tree.root_node)
+            for capture in matches(self.queries[grammar], tree.root_node)
             if "def.name" in capture
             for name in [node_text(data, capture["def.name"][0])]
         ]
@@ -133,12 +133,13 @@ class Plugin(LanguagePlugin):
         """
         if header not in self._direct:
             try:
-                data, tree = self.parse(header)
+                data, tree, grammar = self.parse(header)
             except OSError:
                 logger.warning(f"cannot read '{header}'")
                 self._direct[header] = None
             else:
-                includes = self._includes(data, matches(self.query, tree.root_node))
+                query = self.queries[grammar]
+                includes = self._includes(data, matches(query, tree.root_node))
                 self._direct[header] = self.digest(data), includes
         return self._direct[header]
 

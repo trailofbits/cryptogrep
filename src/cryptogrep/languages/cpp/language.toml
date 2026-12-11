@@ -1,4 +1,7 @@
-# C and C++ are both parsed with the C++ grammar.
 name = "cpp"
-grammar = "cpp"
-extensions = ["h", "hh", "hpp", "hxx", "h++", "c", "cc", "cpp", "cxx", "c++"]
+
+# Grammar -> the file extensions it parses. C files use the C grammar: the
+# C++ grammar drops calls in C code that uses `new` or `class` as names.
+[grammars]
+cpp = ["h", "hh", "hpp", "hxx", "h++", "cc", "cpp", "cxx", "c++"]
+c = ["c"]

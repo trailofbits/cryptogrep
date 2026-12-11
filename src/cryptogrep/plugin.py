@@ -6,6 +6,7 @@ import tomllib
 from abc import ABC, abstractmethod
 from importlib.metadata import version
 from pathlib import Path
+from typing import NamedTuple
 
 import tree_sitter
 
@@ -29,40 +30,73 @@ CORE_MODULES = (
 GRAMMAR_DISTRIBUTIONS = ("tree-sitter", "tree-sitter-language-pack")
 
 
+class Parsed(NamedTuple):
+    """A parsed file: its contents, syntax tree and the grammar used."""
+
+    data: bytes
+    tree: tree_sitter.Tree
+    grammar: str
+
+
 class LanguagePlugin(ABC):
     """
     Base class for language plugins. A plugin is a package under
     `cryptogrep/languages/` that contains:
 
-      - `language.toml` with `name` (the package name), `grammar` (a
-        tree-sitter-language-pack name), `extensions` and optionally
-        `library_excludes`, exclude patterns for paths in a library's
-        source that are not part of its API (used to build catalogs)
-      - `queries.scm` with the tree-sitter queries the plugin runs
+      - `language.toml` with `name` (the package name), `[grammars]`, which
+        maps each tree-sitter-language-pack grammar the plugin uses to the
+        file extensions it parses (the first grammar also parses files
+        with other extensions), and optionally `library_excludes`, exclude
+        patterns for paths in a library's source that are not part of its
+        API (used to build catalogs)
+      - `queries/<grammar>.scm` with the tree-sitter queries the plugin
+        runs on files of each grammar
       - `__init__.py` defining `Plugin`, a subclass of this class
     """
 
     def __init__(self) -> None:
         directory = Path(inspect.getfile(type(self))).parent
-        config = tomllib.loads((directory / "language.toml").read_text("utf-8"))
-        query_source = (directory / "queries.scm").read_text(encoding="utf-8")
+        config_path = directory / "language.toml"
+        config = tomllib.loads(config_path.read_text("utf-8"))
         if config["name"] != directory.name:
             raise ValueError(
-                f"'{directory / 'language.toml'}': name {config['name']!r} does not "
+                f"'{config_path}': name {config['name']!r} does not "
                 f"match the plugin package name {directory.name!r}"
             )
         self.name: str = config["name"]
-        self.extensions: frozenset[str] = frozenset(config["extensions"])
+        self.grammars: dict[str, Grammar] = {}
+        self.queries: dict[str, tree_sitter.Query] = {}
+        self._by_extension: dict[str, str] = {}
+        for name, extensions in config["grammars"].items():
+            for extension in extensions:
+                if extension in self._by_extension:
+                    raise ValueError(
+                        f"'{config_path}': extension '{extension}' is listed for "
+                        "more than one grammar"
+                    )
+                self._by_extension[extension] = name
+            grammar = self.grammars[name] = Grammar(name)
+            source = (directory / "queries" / f"{name}.scm").read_text("utf-8")
+            self.queries[name] = grammar.query(source)
+        self.extensions: frozenset[str] = frozenset(self._by_extension)
         self.library_excludes: tuple[str, ...] = tuple(
             config.get("library_excludes", ())
         )
-        self.grammar = Grammar(config["grammar"])
-        self.query = self.grammar.query(query_source)
         self.fingerprint = fingerprint(directory)
 
-    def parse(self, path: Path) -> tuple[bytes, tree_sitter.Tree]:
+    def grammar_of(self, path: Path) -> str:
+        """
+        The grammar that parses `path`: the one that lists its extension, or
+        the first grammar.
+        """
+        extension = path.suffix.removeprefix(".")
+        return self._by_extension.get(extension, next(iter(self.grammars)))
+
+    def parse(self, path: Path, grammar: str | None = None) -> Parsed:
+        """Parses `path` with `grammar`, or the grammar that `grammar_of` chooses."""
+        grammar = grammar or self.grammar_of(path)
         data = path.read_bytes()
-        return data, self.grammar.parse(data)
+        return Parsed(data, self.grammars[grammar].parse(data), grammar)
 
     @staticmethod
     def digest(data: bytes) -> str:
@@ -127,7 +161,7 @@ def fingerprint(directory: Path) -> str:
     plugin_files = [
         *sorted(directory.rglob("*.py")),
         directory / "language.toml",
-        directory / "queries.scm",
+        *sorted(directory.rglob("*.scm")),
     ]
     for path in plugin_files:
         add(f"plugin/{path.relative_to(directory).as_posix()}", path.read_bytes())

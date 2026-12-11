@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
-import tree_sitter
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import LocalOrigin, SourceFile
+from cryptogrep.plugin import Parsed
 
 PROJECT = Path(__file__).parent / "fixtures" / "cpp" / "project"
 
@@ -140,10 +140,10 @@ def test_an_unreadable_header_is_logged_and_treated_as_unresolved(
     plugin = load_plugin("cpp")
     parse = plugin.parse
 
-    def failing_parse(path: Path) -> tuple[bytes, tree_sitter.Tree]:
+    def failing_parse(path: Path, grammar: str | None = None) -> Parsed:
         if path == secret:
             raise PermissionError(13, "Permission denied", str(path))
-        return parse(path)
+        return parse(path, grammar)
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
     [site] = plugin.scan_file(local(tmp_path / "m.c"), Catalog()).sites
@@ -191,10 +191,10 @@ def test_an_unreadable_header_is_a_dependency(
     plugin = load_plugin("cpp")
     parse = plugin.parse
 
-    def failing_parse(path: Path) -> tuple[bytes, tree_sitter.Tree]:
+    def failing_parse(path: Path, grammar: str | None = None) -> Parsed:
         if path == secret:
             raise PermissionError(13, "Permission denied", str(path))
-        return parse(path)
+        return parse(path, grammar)
 
     monkeypatch.setattr(plugin, "parse", failing_parse)
     assert plugin.scan_file(local(tmp_path / "m.c"), Catalog()).dependencies == {
@@ -255,3 +255,17 @@ def test_module_files_is_the_header(tmp_path: Path) -> None:
     assert plugin.module_files(tmp_path, "openssl/evp.h") == [header]
     assert plugin.module_files(tmp_path, "openssl/missing.h") == []
     assert plugin.module_files(tmp_path, "openssl") == []
+
+
+def test_c_files_are_parsed_with_the_c_grammar(tmp_path: Path) -> None:
+    text = (
+        "#include <openssl/evp.h>\n"
+        "void f(void) {\n"
+        "  EVP_MD_CTX *new = EVP_MD_CTX_new();\n"
+        "  EVP_DigestInit_ex(new, EVP_sha256(), NULL);\n"
+        "}\n"
+    )
+    source = write(tmp_path / "m.c", text)
+    sites = load_plugin("cpp").scan_file(local(source), Catalog()).sites
+    names = [s.target.name for s in sites if s.target.name.startswith("EVP")]
+    assert names == ["EVP_MD_CTX_new", "EVP_DigestInit_ex", "EVP_sha256"]

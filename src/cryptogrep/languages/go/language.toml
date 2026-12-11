@@ -1,6 +1,7 @@
 name = "go"
-grammar = "go"
-extensions = ["go"]
 # Files and directories the go tool leaves out of `./...`, and internal
 # packages, which cannot be imported from outside their module.
 library_excludes = ["testdata/", "vendor/", "_*", ".*", "internal/"]
+
+[grammars]
+go = ["go"]

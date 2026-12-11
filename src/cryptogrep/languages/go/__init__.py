@@ -83,8 +83,10 @@ def default_package_name(import_path: str) -> str:
 
 class Plugin(LanguagePlugin):
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
-        data, tree = self.parse(file.path)
-        packages, dot_imports = self._imports(data, matches(self.query, tree.root_node))
+        data, tree, _ = self.parse(file.path)
+        packages, dot_imports = self._imports(
+            data, matches(self.queries["go"], tree.root_node)
+        )
         scope = Scope()
         for name, paths in packages.items():
             scope.bind(name, Module(frozenset(paths)))
@@ -100,8 +102,8 @@ class Plugin(LanguagePlugin):
         """
         if path.name.endswith("_test.go"):
             return []
-        data, tree = self.parse(path)
-        captures = matches(self.query, tree.root_node)
+        data, tree, _ = self.parse(path)
+        captures = matches(self.queries["go"], tree.root_node)
         package = next(
             (node_text(data, c["package"][0]) for c in captures if "package" in c), ""
         )

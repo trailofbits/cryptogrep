@@ -111,18 +111,23 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 
 ## Adding a library
 
-1. Generate a catalog with `cryptogrep build` and review it. For Go, pass
-   the standard library's `src` directory with `--types-from`, so that
-   members the library's types inherit from it (such as `io.Writer.Write`)
-   are copied onto them, and select the security-relevant struct fields
-   with `--field`. Members inherited from the library's own types are
-   copied too, so that the classification can say what each does on each
-   type (`hash.Hash32.Write` feeds a checksum, `hash.Hash.Write` a
-   cryptographic hash). Record the command in `scripts/catalogs/` (see
-   `go-crypto.sh` and `go-tink.sh`), so that the catalog can be rebuilt.
-   C libraries whose headers are templates or declare functions through
-   macros are generated and preprocessed before `build`, as
-   `scripts/catalogs/cpp-openssl.sh` does with
+1. Generate a catalog with `cryptogrep build` and review it. For a Go
+   library, build it with the helpers in `scripts/catalogs/common.sh`:
+   `checkout` fetches and verifies the library's release, and `go_types`
+   gives a `--types-from` directory, the Go source without `crypto/` and
+   `hash/`, so that types the library takes from the standard library's
+   crypto packages keep them as bases and resolve through the `crypto`
+   catalog instead of getting copies of their members. Only the `crypto`
+   catalog itself is built from the full Go source (`go_source`). Use
+   `scripts/catalogs/merge.py` when a library spans several Go modules, and
+   select the security-relevant struct fields with `--field`. Members
+   inherited from the library's own types are copied too, so that the
+   classification can say what each does on each type (`hash.Hash32.Write`
+   feeds a checksum, `hash.Hash.Write` a cryptographic hash). Record the
+   command in `scripts/catalogs/` (see `go-crypto.sh` and `go-tink.sh`), so
+   that the catalog can be rebuilt. C libraries whose headers are templates
+   or declare functions through macros are generated and preprocessed before
+   `build`, as `scripts/catalogs/cpp-openssl.sh` does with
    `scripts/catalogs/flatten_headers.py`.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`

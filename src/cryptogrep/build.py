@@ -257,11 +257,13 @@ def _keep_aliases(
         for alias in aliases:
             if alias.name in names:
                 continue
-            if alias.alias_of in names or (
-                alias.alias_of in constants and selected(alias)
-            ):
+            # Selecting is evaluated for every alias of a constant, so that
+            # a pattern naming one counts as matched.
+            named = alias.alias_of in constants and selected(alias)
+            if alias.alias_of in names or named:
                 names.add(alias.name)
-                constants.add(alias.name)
+                if alias.alias_of in constants:
+                    constants.add(alias.name)
                 changed = True
     return [d for d in kept if d.alias_of is None or d.name in names]
 

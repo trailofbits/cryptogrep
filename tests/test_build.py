@@ -796,3 +796,16 @@ def test_go_constants_are_always_listed(tmp_path: Path) -> None:
     write(tmp_path / "a" / "a.go", "package a\nconst Size = 32\n")
     result = build_catalog(load_plugin("go"), tmp_path, "a", "v1", constants=["x"])
     assert json.loads(result.catalog)["modules"]["a"]["symbols"] == ["Size"]
+
+
+def test_a_pattern_naming_an_alias_of_a_listed_constant_is_used(
+    tmp_path: Path, log_sink: io.StringIO
+) -> None:
+    write(tmp_path / "include" / "lib" / "obj.h", CONSTANTS)
+    patterns = ["lib/obj.h.NID_sha256", "lib/obj.h.EVP_PKEY_SHA"]
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", constants=patterns
+    )
+    symbols = json.loads(result.catalog)["modules"]["lib/obj.h"]["symbols"]
+    assert "EVP_PKEY_SHA" in symbols
+    assert "no constant matches" not in log_sink.getvalue()

@@ -12,9 +12,10 @@ each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
    Calls, with minimum widths 30, 15, 7 and 5, Bits and Calls right-aligned,
    and one row per (algorithm, operation, bits).
 3. The hotspots report's kind is "Hotspots by algorithm".
-4. The algorithm report (0.2's API type report) adds the columns Operation
-   and Bits (minimum widths 15 and 7, Bits right-aligned). Its glob is
-   `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
+4. The algorithm report (0.2's API type report) replaces the columns
+   Library and API with Operation and Bits (minimum widths 15 and 7, Bits
+   right-aligned), so its columns are Location, Operation and Bits. Its glob
+   is `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
    `/`, which algorithm cells never contain; both are given `*`.
 5. The location column of the algorithm report: 0.2 showed
    `path:line:column`, cryptogrep shows `path#L12-L14`.
@@ -68,25 +69,22 @@ SUBSTITUTIONS = [
     # 4. The algorithm report's columns.
     (
         "self.column_widths = [25, 15, 15]",
-        "self.column_widths = [25, 15, 15, 15, 7]",
+        "self.column_widths = [25, 15, 7]",
         1,
     ),
     (
         '.with_titles(["Location", "Library", "API"], color=Color.YELLOW)',
-        '.with_titles(["Location", "Library", "API", "Operation", "Bits"], '
-        "color=Color.YELLOW)",
+        '.with_titles(["Location", "Operation", "Bits"], color=Color.YELLOW)',
         1,
     ),
     (
         ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])",
-        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT, "
-        "Alignment.LEFT, Alignment.RIGHT])",
+        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.RIGHT])",
         1,
     ),
     (
         "table.add_row([location, evd.library_name, evd.matching_str])",
-        "table.add_row([location, evd.library_name, evd.matching_str, "
-        "evd.operation, evd.bits])",
+        "table.add_row([location, evd.operation, evd.bits])",
         1,
     ),
     # 5. The location column.

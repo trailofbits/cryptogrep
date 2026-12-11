@@ -104,16 +104,14 @@ def test_hotspots_report_lists_the_ten_files_with_most_uses() -> None:
 
 
 def test_algorithm_report() -> None:
-    border = "+" + "-" * 91 + "+"
+    border = "+" + "-" * 55 + "+"
     assert click.unstyle(algorithm_report(FINDINGS, "A*")).split("\n") == [
         "",
         "  AES (Matches by location)",
         border,
-        "| Location                  | Library         | API             "
-        "| Operation       |    Bits |",
+        "| Location                  | Operation       |    Bits |",
         border,
-        "| b.go#L1-L1                | crypto          | md5.Sum         "
-        "|                 | unknown |",
+        "| b.go#L1-L1                |                 | unknown |",
         border,
     ]
 
@@ -121,8 +119,7 @@ def test_algorithm_report() -> None:
 def test_algorithm_report_filters_by_pattern() -> None:
     report = click.unstyle(algorithm_report(FINDINGS, "MD?"))
     assert "AES" not in report
-    row = "| a.go#L3-L3                | crypto          | md5.Sum         | hash "
-    assert row in report
+    assert "| a.go#L3-L3                | hash            |         |" in report
     assert "| a.go#L4-L4 " in report
 
 

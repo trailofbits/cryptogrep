@@ -140,8 +140,8 @@ def algorithm_report(
             algorithm,
             "Matches by location",
             any(flagged(finding) for finding in matches),
-            ["Location", "Library", "API", "Operation", "Bits"],
-            {4},
+            ["Location", "Operation", "Bits"],
+            {2},
         )
         by_location = sorted(
             matches,
@@ -153,8 +153,7 @@ def algorithm_report(
         )
         for finding in by_location:
             location = f"{finding.relative_path}#{finding.location.fragment}"
-            cells = [location, finding.library, finding.text]
-            cells += [finding.columns.operation, finding.columns.bits]
+            cells = [location, finding.columns.operation, finding.columns.bits]
             table.rows.append((cells, flagged(finding)))
         tables.append(table)
-    return render(tables, [25, 15, 15, 15, 7])
+    return render(tables, [25, 15, 7])

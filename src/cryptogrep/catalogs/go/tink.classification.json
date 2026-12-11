@@ -827,24 +827,36 @@
                 "Read": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "reads an unencrypted keyset"
                 },
                 "Write": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "serialize",
                     "note": "writes a keyset unencrypted"
                 },
                 "KeysetHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "wraps cleartext keyset material in a handle"
                 },
                 "KeysetMaterial": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "serialize",
                     "note": "exports a handle's cleartext key material"
                 }
@@ -1294,30 +1306,45 @@
                 "NewBinaryReader": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "creates a reader of Tink's binary (protobuf) keyset format; the keyset is read later by keyset.Read or insecurecleartextkeyset.Read"
                 },
                 "NewJSONReader": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "parse",
                     "note": "creates a reader of Tink's JSON keyset format; the keyset is read later by keyset.Read or insecurecleartextkeyset.Read"
                 },
                 "NewBinaryWriter": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "serialize",
                     "note": "creates a writer of Tink's binary (protobuf) keyset format"
                 },
                 "NewJSONWriter": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "serialize",
                     "note": "creates a writer of Tink's JSON keyset format"
                 },
                 "NewHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "generate-key"
                 },
                 "NewHandleWithNoSecrets": {
@@ -1329,30 +1356,45 @@
                 "NewManager": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "configure",
                     "note": "keyset manager, which adds, rotates, enables and disables keys"
                 },
                 "NewManagerFromHandle": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "configure",
                     "note": "keyset manager, which adds, rotates, enables and disables keys"
                 },
                 "Read": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "decrypt",
                     "note": "reads a keyset encrypted with the master-key AEAD in argument 2"
                 },
                 "ReadWithAssociatedData": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "decrypt",
                     "note": "reads a keyset encrypted with the master-key AEAD in argument 2"
                 },
                 "ReadWithContext": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "decrypt",
                     "note": "reads a keyset encrypted with the master-key AEAD in argument 3"
                 },
@@ -1365,6 +1407,9 @@
                 "Validate": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
                     "operation": "validate",
                     "note": "checks a keyset's structure"
                 },

@@ -813,6 +813,33 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         )
         for symbol, argument in [("EncryptPEMBlock", 5), ("DecryptPEMBlock", 1)]
     ],
+    # Tink keysets: the algorithm is that of the keys in the keyset.
+    *[
+        (
+            f"49 ({module}.{symbol})",
+            (f"github.com/tink-crypto/tink-go/v2/{module}", symbol),
+            ("unknown", unknown_by_name(SET_ELSEWHERE)),
+            OK,
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": SET_ELSEWHERE}}),
+        )
+        for module, symbol in [
+            ("keyset", "NewBinaryReader"),
+            ("keyset", "NewJSONReader"),
+            ("keyset", "NewBinaryWriter"),
+            ("keyset", "NewJSONWriter"),
+            ("keyset", "NewHandle"),
+            ("keyset", "NewManager"),
+            ("keyset", "NewManagerFromHandle"),
+            ("keyset", "Read"),
+            ("keyset", "ReadWithAssociatedData"),
+            ("keyset", "ReadWithContext"),
+            ("keyset", "Validate"),
+            ("insecurecleartextkeyset", "Read"),
+            ("insecurecleartextkeyset", "Write"),
+            ("insecurecleartextkeyset", "KeysetHandle"),
+            ("insecurecleartextkeyset", "KeysetMaterial"),
+        ]
+    ],
     # An unknown algorithm with only symmetric primitives is quantum-safe.
     (
         48,

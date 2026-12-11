@@ -126,10 +126,10 @@ github.com/tink-crypto/tink-go/v2/hybrid/subtle	NewECIESAEADHKDFHybridEncrypt	EC
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	PointDecode	public key (EC)	parse		curve=selected-by-argument:1;related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	PointEncode	public key (EC)	serialize		curve=selected-by-argument:1;related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	SerializePrimaryPublicKey	public key (HPKE)	serialize		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetHandle	key	parse		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetMaterial	key	serialize		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Read	key	parse		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Write	key	serialize		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetHandle	key	parse		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	KeysetMaterial	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Read	key	parse		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset	Write	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/jwt	ES256Template	ECDSA-P-256-SHA-256		128	curve=P-256;hash=SHA-256	prefix:ES256
 github.com/tink-crypto/tink-go/v2/jwt	ES384Template	ECDSA-P-384-SHA-384		192	curve=P-384;hash=SHA-384	prefix:ES384
 github.com/tink-crypto/tink-go/v2/jwt	ES512Template	ECDSA-P-521-SHA-512		256	curve=P-521;hash=SHA-512	prefix:ES512
@@ -197,19 +197,19 @@ github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKeyDeri
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewParameters	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	RegisterPrimitiveConstructor	library				prefix:Register
 github.com/tink-crypto/tink-go/v2/keyset	AsPrimary	library				symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewBinaryReader	key	parse		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewBinaryWriter	key	serialize		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewHandle	key	generate-key		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewBinaryReader	key	parse		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewBinaryWriter	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewHandle	key	generate-key		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	NewHandleWithNoSecrets	public key	parse		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewJSONReader	key	parse		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewJSONWriter	key	serialize		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewManager	key	configure		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	NewManagerFromHandle	key	configure		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	Read	key	decrypt		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	ReadWithAssociatedData	key	decrypt		related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	ReadWithContext	key	decrypt		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewJSONReader	key	parse		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewJSONWriter	key	serialize		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewManager	key	configure		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	NewManagerFromHandle	key	configure		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	Read	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithAssociatedData	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	ReadWithContext	key	decrypt		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	ReadWithNoSecrets	public key	parse		related_material=public-key	symbol
-github.com/tink-crypto/tink-go/v2/keyset	Validate	key	validate		related_material=key	symbol
+github.com/tink-crypto/tink-go/v2/keyset	Validate	key	validate		algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/keyset	ValidateKeyVersion	library				symbol
 github.com/tink-crypto/tink-go/v2/keyset	WithAnnotations	library				symbol
 github.com/tink-crypto/tink-go/v2/keyset	WithFixedID	library				symbol

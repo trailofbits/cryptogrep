@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "bcrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "BCryptAddContextFunction",
                 "BCryptCloseAlgorithmProvider",
@@ -41,6 +42,7 @@
             ]
         },
         "ncrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "NCryptCreatePersistedKey",
                 "NCryptDecrypt",
@@ -52,6 +54,7 @@
             ]
         },
         "wincrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "BOOL",
                 "CertAddCRLContextToStore",

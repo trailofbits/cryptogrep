@@ -14,8 +14,11 @@ SYMBOLS = {
     "library": "x",
     "version": 3,
     "modules": {
-        "x/cipher": {"symbols": ["Helper", "NewAES", "NewDES", "Open"]},
-        "x/hash": {"symbols": ["SHA256Sum"]},
+        "x/cipher": {
+            "version": "1.0",
+            "symbols": ["Helper", "NewAES", "NewDES", "Open"],
+        },
+        "x/hash": {"version": "1.0", "symbols": ["SHA256Sum"]},
     },
 }
 CLASSIFICATION = {
@@ -23,6 +26,7 @@ CLASSIFICATION = {
     "version": 3,
     "modules": {
         "x/cipher": {
+            "version": "1.0",
             "default": {"note": "helpers"},
             "prefixes": {
                 "New": {"algorithm": "AES", "key_bits": {"unknown": "runtime-value"}}
@@ -84,6 +88,7 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
         "version": 3,
         "modules": {
             "x/cipher": {
+                "version": "1.0",
                 "symbols": {
                     "Helper": {"operation": "compare"},
                     "NewAES": {
@@ -93,9 +98,10 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
                     },
                     "NewDES": {"algorithm": "Ed25519", "curve": "P-256"},
                     "Open": {"algorithm": ["ECDSA", "RSA"], "curve": "P-256"},
-                }
+                },
             },
             "x/hash": {
+                "version": "1.0",
                 "symbols": {
                     "SHA256Sum": {
                         "asset_type": "related-crypto-material",
@@ -103,7 +109,7 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
                         "algorithm": ["AES", "RSA"],
                         "curve": "P-256",
                     }
-                }
+                },
             },
         },
     }
@@ -123,9 +129,13 @@ NEUTRAL = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
 
 def check_rules_of(catalogs: Path, symbols: dict[str, Any]) -> tuple[int, str]:
     """Runs `check` on a library whose module x/k has the `NEUTRAL` symbols."""
-    catalog = {"library": "x", "version": 3, "modules": {"x/k": {"symbols": NEUTRAL}}}
+    catalog = {
+        "library": "x",
+        "version": 3,
+        "modules": {"x/k": {"version": "1.0", "symbols": NEUTRAL}},
+    }
     (catalogs / "go" / "x.json").write_text(json.dumps(catalog))
-    rules = {"default": {"note": "helpers"}, "symbols": symbols}
+    rules = {"version": "1.0", "default": {"note": "helpers"}, "symbols": symbols}
     classification = {"library": "x", "version": 3, "modules": {"x/k": rules}}
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(classification))
     result = run("check", "go", "x", "--catalogs", catalogs)
@@ -206,10 +216,29 @@ def test_check_runs_acceptance_queries(catalogs: Path, tmp_path: Path) -> None:
 def test_check_passes_a_complete_library(catalogs: Path) -> None:
     complete = json.loads(json.dumps(CLASSIFICATION))
     complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {"algorithm": "DES"}
-    complete["modules"]["x/hash"] = {"default": {"algorithm": "SHA-256"}}
+    complete["modules"]["x/hash"] = {
+        "version": "1.0",
+        "default": {"algorithm": "SHA-256"},
+    }
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(complete))
     result = run("check", "go", "x", "--catalogs", catalogs)
     assert (result.returncode, result.stdout) == (0, "")
+
+
+def test_check_reports_modules_reviewed_against_another_version(
+    catalogs: Path,
+) -> None:
+    complete = json.loads(json.dumps(CLASSIFICATION))
+    complete["modules"]["x/cipher"]["version"] = "0.9"
+    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {"algorithm": "DES"}
+    complete["modules"]["x/hash"] = {"default": {"algorithm": "SHA-256"}}
+    (catalogs / "go" / "x.classification.json").write_text(json.dumps(complete))
+    result = run("check", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 1
+    assert result.stdout == (
+        "version: x/cipher: reviewed against 0.9, the catalog has 1.0\n"
+        "version: x/hash: no version recorded\n"
+    )
 
 
 def test_review(catalogs: Path) -> None:
@@ -259,7 +288,8 @@ def test_packet(catalogs: Path) -> None:
     assert "## Registry" in packet
     assert "- `AES`: aead, block-cipher, key-wrap, mac; basis symmetric" in packet
     assert "- `P-256` (aliases: " in packet
-    assert "### `x/cipher`" in packet
+    assert "### `x/cipher` (version 1.0)" in packet
+    assert "`version`, the catalog version of the module" in packet
     assert "- `NewDES`: names DES" in packet
 
 

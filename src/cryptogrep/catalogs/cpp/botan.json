@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "botan/adler32.h": {
+            "version": "unknown",
             "symbols": [
                 "Adler32",
                 "clear",
@@ -13,6 +14,7 @@
             ]
         },
         "botan/aead.h": {
+            "version": "unknown",
             "symbols": [
                 "associated_data_requires_key",
                 "authenticated",
@@ -27,6 +29,7 @@
             ]
         },
         "botan/aes.h": {
+            "version": "unknown",
             "symbols": [
                 "aesni_key_schedule",
                 "clear",
@@ -44,6 +47,7 @@
             ]
         },
         "botan/argon2.h": {
+            "version": "unknown",
             "symbols": [
                 "Argon2",
                 "M",
@@ -66,6 +70,7 @@
             ]
         },
         "botan/aria.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -74,6 +79,7 @@
             ]
         },
         "botan/asn1_obj.h": {
+            "version": "unknown",
             "symbols": [
                 "ASN1_Object",
                 "ASN1_String",
@@ -124,6 +130,7 @@
             ]
         },
         "botan/asn1_print.h": {
+            "version": "unknown",
             "symbols": [
                 "ASN1_Formatter",
                 "ASN1_Pretty_Printer",
@@ -135,6 +142,7 @@
             ]
         },
         "botan/assert.h": {
+            "version": "unknown",
             "symbols": [
                 "assertion_failure",
                 "throw_invalid_argument",
@@ -142,6 +150,7 @@
             ]
         },
         "botan/auto_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "AutoSeeded_RNG",
                 "accepts_input",
@@ -155,12 +164,14 @@
             ]
         },
         "botan/base32.h": {
+            "version": "unknown",
             "symbols": [
                 "base32_decode",
                 "base32_encode"
             ]
         },
         "botan/base58.h": {
+            "version": "unknown",
             "symbols": [
                 "base58_check_decode",
                 "base58_check_encode",
@@ -169,6 +180,7 @@
             ]
         },
         "botan/base64.h": {
+            "version": "unknown",
             "symbols": [
                 "base64_decode",
                 "base64_decode_max_output",
@@ -177,12 +189,14 @@
             ]
         },
         "botan/bcrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "check_bcrypt",
                 "generate_bcrypt"
             ]
         },
         "botan/bcrypt_pbkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "Bcrypt_PBKDF",
                 "bcrypt_pbkdf",
@@ -200,6 +214,7 @@
             ]
         },
         "botan/ber_dec.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_Decoder",
                 "decode",
@@ -226,6 +241,7 @@
             ]
         },
         "botan/bigint.h": {
+            "version": "unknown",
             "symbols": [
                 "BigInt",
                 "abs",
@@ -311,6 +327,7 @@
             ]
         },
         "botan/blake2b.h": {
+            "version": "unknown",
             "symbols": [
                 "BLAKE2b",
                 "clear",
@@ -325,6 +342,7 @@
             ]
         },
         "botan/blinding.h": {
+            "version": "unknown",
             "symbols": [
                 "Blinder",
                 "blind",
@@ -334,6 +352,7 @@
             ]
         },
         "botan/block_cipher.h": {
+            "version": "unknown",
             "symbols": [
                 "block_size",
                 "clone",
@@ -352,6 +371,7 @@
             ]
         },
         "botan/blowfish.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -364,12 +384,14 @@
             ]
         },
         "botan/bswap.h": {
+            "version": "unknown",
             "symbols": [
                 "bswap_4",
                 "reverse_bytes"
             ]
         },
         "botan/buf_comp.h": {
+            "version": "unknown",
             "symbols": [
                 "add_data",
                 "final",
@@ -384,6 +406,7 @@
             ]
         },
         "botan/calendar.h": {
+            "version": "unknown",
             "symbols": [
                 "calendar_value",
                 "to_std_timepoint",
@@ -391,6 +414,7 @@
             ]
         },
         "botan/camellia.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -399,6 +423,7 @@
             ]
         },
         "botan/cascade.h": {
+            "version": "unknown",
             "symbols": [
                 "Cascade_Cipher",
                 "block_size",
@@ -410,6 +435,7 @@
             ]
         },
         "botan/cast128.h": {
+            "version": "unknown",
             "symbols": [
                 "cast_ks",
                 "clear",
@@ -419,6 +445,7 @@
             ]
         },
         "botan/cast256.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -427,6 +454,7 @@
             ]
         },
         "botan/cbc.h": {
+            "version": "unknown",
             "symbols": [
                 "CTS_Decryption",
                 "CTS_Encryption",
@@ -445,6 +473,7 @@
             ]
         },
         "botan/cbc_mac.h": {
+            "version": "unknown",
             "symbols": [
                 "CBC_MAC",
                 "clear",
@@ -456,6 +485,7 @@
             ]
         },
         "botan/cecpq1.h": {
+            "version": "unknown",
             "symbols": [
                 "CECPQ1_accept",
                 "CECPQ1_finish",
@@ -463,6 +493,7 @@
             ]
         },
         "botan/certstor.h": {
+            "version": "unknown",
             "symbols": [
                 "Certificate_Store_In_Memory",
                 "add_certificate",
@@ -477,6 +508,7 @@
             ]
         },
         "botan/certstor_flatfile.h": {
+            "version": "unknown",
             "symbols": [
                 "Flatfile_Certificate_Store",
                 "all_subjects",
@@ -487,6 +519,7 @@
             ]
         },
         "botan/certstor_macos.h": {
+            "version": "unknown",
             "symbols": [
                 "Certificate_Store_MacOS",
                 "all_subjects",
@@ -498,6 +531,7 @@
             ]
         },
         "botan/certstor_sql.h": {
+            "version": "unknown",
             "symbols": [
                 "Certificate_Store_In_SQL",
                 "affirm_cert",
@@ -518,6 +552,7 @@
             ]
         },
         "botan/certstor_system.h": {
+            "version": "unknown",
             "symbols": [
                 "all_subjects",
                 "find_all_certs",
@@ -528,6 +563,7 @@
             ]
         },
         "botan/cfb.h": {
+            "version": "unknown",
             "symbols": [
                 "block_size",
                 "cipher",
@@ -539,6 +575,7 @@
             ]
         },
         "botan/chacha.h": {
+            "version": "unknown",
             "symbols": [
                 "ChaCha",
                 "chacha_avx2_x8",
@@ -559,6 +596,7 @@
             ]
         },
         "botan/chacha20poly1305.h": {
+            "version": "unknown",
             "symbols": [
                 "cfrg_version",
                 "finish",
@@ -569,6 +607,7 @@
             ]
         },
         "botan/chacha_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "ChaCha_RNG",
                 "clear_state",
@@ -579,6 +618,7 @@
             ]
         },
         "botan/charset.h": {
+            "version": "unknown",
             "symbols": [
                 "caseless_cmp",
                 "char2digit",
@@ -592,6 +632,7 @@
             ]
         },
         "botan/cipher_mode.h": {
+            "version": "unknown",
             "symbols": [
                 "authenticated",
                 "create",
@@ -613,6 +654,7 @@
             ]
         },
         "botan/cmac.h": {
+            "version": "unknown",
             "symbols": [
                 "CMAC",
                 "clear",
@@ -625,6 +667,7 @@
             ]
         },
         "botan/comb4p.h": {
+            "version": "unknown",
             "symbols": [
                 "add_data",
                 "clear",
@@ -637,6 +680,7 @@
             ]
         },
         "botan/compression.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "create_or_throw",
@@ -651,6 +695,7 @@
             ]
         },
         "botan/cpuid.h": {
+            "version": "unknown",
             "symbols": [
                 "CPUID_Data",
                 "bit_from_string",
@@ -702,6 +747,7 @@
             ]
         },
         "botan/crc24.h": {
+            "version": "unknown",
             "symbols": [
                 "CRC24",
                 "clear",
@@ -712,6 +758,7 @@
             ]
         },
         "botan/crc32.h": {
+            "version": "unknown",
             "symbols": [
                 "CRC32",
                 "clear",
@@ -722,6 +769,7 @@
             ]
         },
         "botan/credentials_manager.h": {
+            "version": "unknown",
             "symbols": [
                 "attempt_srp",
                 "cert_chain",
@@ -738,6 +786,7 @@
             ]
         },
         "botan/cryptobox.h": {
+            "version": "unknown",
             "symbols": [
                 "decrypt",
                 "decrypt_bin",
@@ -745,6 +794,7 @@
             ]
         },
         "botan/ctr.h": {
+            "version": "unknown",
             "symbols": [
                 "CTR_BE",
                 "add_counter",
@@ -759,6 +809,7 @@
             ]
         },
         "botan/curve25519.h": {
+            "version": "unknown",
             "symbols": [
                 "Curve25519_PrivateKey",
                 "Curve25519_PublicKey",
@@ -777,6 +828,7 @@
             ]
         },
         "botan/curve_gfp.h": {
+            "version": "unknown",
             "symbols": [
                 "CurveGFp",
                 "a_is_minus_3",
@@ -809,6 +861,7 @@
             ]
         },
         "botan/curve_nistp.h": {
+            "version": "unknown",
             "symbols": [
                 "prime_p192",
                 "prime_p224",
@@ -823,6 +876,7 @@
             ]
         },
         "botan/data_snk.h": {
+            "version": "unknown",
             "symbols": [
                 "DataSink",
                 "DataSink_Stream",
@@ -832,6 +886,7 @@
             ]
         },
         "botan/data_src.h": {
+            "version": "unknown",
             "symbols": [
                 "DataSource",
                 "DataSource_Memory",
@@ -848,6 +903,7 @@
             ]
         },
         "botan/database.h": {
+            "version": "unknown",
             "symbols": [
                 "SQL_DB_Error",
                 "bind",
@@ -864,6 +920,7 @@
             ]
         },
         "botan/datastor.h": {
+            "version": "unknown",
             "symbols": [
                 "add",
                 "create_alt_name",
@@ -877,6 +934,7 @@
             ]
         },
         "botan/der_enc.h": {
+            "version": "unknown",
             "symbols": [
                 "DER_Encoder",
                 "DER_Sequence",
@@ -898,6 +956,7 @@
             ]
         },
         "botan/des.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -906,6 +965,7 @@
             ]
         },
         "botan/desx.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -914,6 +974,7 @@
             ]
         },
         "botan/dh.h": {
+            "version": "unknown",
             "symbols": [
                 "DH_PrivateKey",
                 "DH_PublicKey",
@@ -923,6 +984,7 @@
             ]
         },
         "botan/divide.h": {
+            "version": "unknown",
             "symbols": [
                 "ct_divide",
                 "ct_divide_u8",
@@ -932,6 +994,7 @@
             ]
         },
         "botan/dl_algo.h": {
+            "version": "unknown",
             "symbols": [
                 "DL_Scheme_PrivateKey",
                 "DL_Scheme_PublicKey",
@@ -950,6 +1013,7 @@
             ]
         },
         "botan/dl_group.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_decode",
                 "BER_decode_DL_group",
@@ -988,6 +1052,7 @@
             ]
         },
         "botan/dlies.h": {
+            "version": "unknown",
             "symbols": [
                 "DLIES_Decryptor",
                 "DLIES_Encryptor",
@@ -999,6 +1064,7 @@
             ]
         },
         "botan/dsa.h": {
+            "version": "unknown",
             "symbols": [
                 "DSA_PrivateKey",
                 "DSA_PublicKey",
@@ -1011,12 +1077,14 @@
             ]
         },
         "botan/dyn_load.h": {
+            "version": "unknown",
             "symbols": [
                 "resolve",
                 "resolve_symbol"
             ]
         },
         "botan/eax.h": {
+            "version": "unknown",
             "symbols": [
                 "finish",
                 "minimum_final_size",
@@ -1024,6 +1092,7 @@
             ]
         },
         "botan/ec_group.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_decode_EC_group",
                 "DER_encode",
@@ -1073,6 +1142,7 @@
             ]
         },
         "botan/ecc_key.h": {
+            "version": "unknown",
             "symbols": [
                 "DER_domain",
                 "EC_PrivateKey",
@@ -1093,6 +1163,7 @@
             ]
         },
         "botan/ecdh.h": {
+            "version": "unknown",
             "symbols": [
                 "ECDH_PublicKey",
                 "algo_name",
@@ -1100,6 +1171,7 @@
             ]
         },
         "botan/ecdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ECDSA_PublicKey",
                 "algo_name",
@@ -1110,6 +1182,7 @@
             ]
         },
         "botan/ecgdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ECGDSA_PublicKey",
                 "algo_name",
@@ -1119,6 +1192,7 @@
             ]
         },
         "botan/ecies.h": {
+            "version": "unknown",
             "symbols": [
                 "ECIES_Encryptor",
                 "ECIES_KA_Params",
@@ -1143,6 +1217,7 @@
             ]
         },
         "botan/eckcdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ECKCDSA_PublicKey",
                 "algo_name",
@@ -1152,6 +1227,7 @@
             ]
         },
         "botan/ed25519.h": {
+            "version": "unknown",
             "symbols": [
                 "Ed25519_PrivateKey",
                 "Ed25519_PublicKey",
@@ -1171,6 +1247,7 @@
             ]
         },
         "botan/elgamal.h": {
+            "version": "unknown",
             "symbols": [
                 "ElGamal_PrivateKey",
                 "ElGamal_PublicKey",
@@ -1180,6 +1257,7 @@
             ]
         },
         "botan/eme.h": {
+            "version": "unknown",
             "symbols": [
                 "encode",
                 "get_eme",
@@ -1189,18 +1267,21 @@
             ]
         },
         "botan/eme_pkcs.h": {
+            "version": "unknown",
             "symbols": [
                 "pad",
                 "unpad"
             ]
         },
         "botan/eme_raw.h": {
+            "version": "unknown",
             "symbols": [
                 "EME_Raw",
                 "unpad"
             ]
         },
         "botan/emsa.h": {
+            "version": "unknown",
             "symbols": [
                 "clone",
                 "config_for_x509",
@@ -1214,6 +1295,7 @@
             ]
         },
         "botan/emsa1.h": {
+            "version": "unknown",
             "symbols": [
                 "EMSA1",
                 "clone",
@@ -1226,6 +1308,7 @@
             ]
         },
         "botan/emsa_pkcs1.h": {
+            "version": "unknown",
             "symbols": [
                 "EMSA_PKCS1v15_Raw",
                 "clone",
@@ -1238,6 +1321,7 @@
             ]
         },
         "botan/emsa_raw.h": {
+            "version": "unknown",
             "symbols": [
                 "EMSA_Raw",
                 "encoding_of",
@@ -1247,6 +1331,7 @@
             ]
         },
         "botan/emsa_x931.h": {
+            "version": "unknown",
             "symbols": [
                 "clone",
                 "encoding_of",
@@ -1256,6 +1341,7 @@
             ]
         },
         "botan/entropy_src.h": {
+            "version": "unknown",
             "symbols": [
                 "Entropy_Source",
                 "Entropy_Sources",
@@ -1267,6 +1353,7 @@
             ]
         },
         "botan/exceptn.h": {
+            "version": "unknown",
             "symbols": [
                 "Algorithm_Not_Found",
                 "Decoding_Error",
@@ -1296,6 +1383,7 @@
             ]
         },
         "botan/ffi.h": {
+            "version": "unknown",
             "symbols": [
                 "botan_base64_decode",
                 "botan_base64_encode",
@@ -1544,6 +1632,7 @@
             ]
         },
         "botan/filter.h": {
+            "version": "unknown",
             "symbols": [
                 "Filter",
                 "attach",
@@ -1563,6 +1652,7 @@
             ]
         },
         "botan/filters.h": {
+            "version": "unknown",
             "symbols": [
                 "Base64_Decoder",
                 "Base64_Encoder",
@@ -1602,6 +1692,7 @@
             ]
         },
         "botan/fpe_fe1.h": {
+            "version": "unknown",
             "symbols": [
                 "F",
                 "clear",
@@ -1615,6 +1706,7 @@
             ]
         },
         "botan/gcm.h": {
+            "version": "unknown",
             "symbols": [
                 "finish",
                 "key_schedule",
@@ -1624,6 +1716,7 @@
             ]
         },
         "botan/gf2m_small_m.h": {
+            "version": "unknown",
             "symbols": [
                 "GF2m_Field",
                 "_gf_modq_1",
@@ -1663,6 +1756,7 @@
             ]
         },
         "botan/ghash.h": {
+            "version": "unknown",
             "symbols": [
                 "add_final_block",
                 "clear",
@@ -1686,6 +1780,7 @@
             ]
         },
         "botan/gmac.h": {
+            "version": "unknown",
             "symbols": [
                 "GMAC",
                 "clone",
@@ -1698,6 +1793,7 @@
             ]
         },
         "botan/gost_28147.h": {
+            "version": "unknown",
             "symbols": [
                 "GOST_28147_89",
                 "GOST_28147_89_Params",
@@ -1711,6 +1807,7 @@
             ]
         },
         "botan/gost_3410.h": {
+            "version": "unknown",
             "symbols": [
                 "GOST_3410_PublicKey",
                 "algo_name",
@@ -1725,6 +1822,7 @@
             ]
         },
         "botan/gost_3411.h": {
+            "version": "unknown",
             "symbols": [
                 "add_data",
                 "clear",
@@ -1736,6 +1834,7 @@
             ]
         },
         "botan/hash.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -1748,12 +1847,14 @@
             ]
         },
         "botan/hash_id.h": {
+            "version": "unknown",
             "symbols": [
                 "ieee1363_hash_id",
                 "pkcs_hash_id"
             ]
         },
         "botan/hex.h": {
+            "version": "unknown",
             "symbols": [
                 "hex_decode",
                 "hex_decode_locked",
@@ -1761,6 +1862,7 @@
             ]
         },
         "botan/hkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "HKDF",
                 "HKDF_Expand",
@@ -1772,6 +1874,7 @@
             ]
         },
         "botan/hmac.h": {
+            "version": "unknown",
             "symbols": [
                 "HMAC",
                 "clone",
@@ -1783,6 +1886,7 @@
             ]
         },
         "botan/hmac_drbg.h": {
+            "version": "unknown",
             "symbols": [
                 "HMAC_DRBG",
                 "clear_state",
@@ -1793,6 +1897,7 @@
             ]
         },
         "botan/http_util.h": {
+            "version": "unknown",
             "symbols": [
                 "GET_sync",
                 "HTTP_Error",
@@ -1804,6 +1909,7 @@
             ]
         },
         "botan/idea.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -1816,6 +1922,7 @@
             ]
         },
         "botan/init.h": {
+            "version": "unknown",
             "symbols": [
                 "LibraryInitializer",
                 "deinitialize",
@@ -1823,6 +1930,7 @@
             ]
         },
         "botan/iso9796.h": {
+            "version": "unknown",
             "symbols": [
                 "ISO_9796_DS2",
                 "clone",
@@ -1833,6 +1941,7 @@
             ]
         },
         "botan/kasumi.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -1841,6 +1950,7 @@
             ]
         },
         "botan/kdf.h": {
+            "version": "unknown",
             "symbols": [
                 "clone",
                 "create",
@@ -1854,6 +1964,7 @@
             ]
         },
         "botan/kdf1.h": {
+            "version": "unknown",
             "symbols": [
                 "KDF1",
                 "clone",
@@ -1861,6 +1972,7 @@
             ]
         },
         "botan/kdf1_iso18033.h": {
+            "version": "unknown",
             "symbols": [
                 "KDF1_18033",
                 "clone",
@@ -1868,6 +1980,7 @@
             ]
         },
         "botan/kdf2.h": {
+            "version": "unknown",
             "symbols": [
                 "KDF2",
                 "clone",
@@ -1875,6 +1988,7 @@
             ]
         },
         "botan/keccak.h": {
+            "version": "unknown",
             "symbols": [
                 "Keccak_1600",
                 "clear",
@@ -1887,12 +2001,14 @@
             ]
         },
         "botan/keypair.h": {
+            "version": "unknown",
             "symbols": [
                 "encryption_consistency_check",
                 "signature_consistency_check"
             ]
         },
         "botan/lion.h": {
+            "version": "unknown",
             "symbols": [
                 "Lion",
                 "block_size",
@@ -1905,6 +2021,7 @@
             ]
         },
         "botan/loadstor.h": {
+            "version": "unknown",
             "symbols": [
                 "copy_out_be",
                 "copy_out_le",
@@ -1921,6 +2038,7 @@
             ]
         },
         "botan/locking_allocator.h": {
+            "version": "unknown",
             "symbols": [
                 "allocate",
                 "deallocate",
@@ -1928,6 +2046,7 @@
             ]
         },
         "botan/lookup.h": {
+            "version": "unknown",
             "symbols": [
                 "get_block_cipher",
                 "get_block_cipher_providers",
@@ -1945,6 +2064,7 @@
             ]
         },
         "botan/mac.h": {
+            "version": "unknown",
             "symbols": [
                 "clone",
                 "create_or_throw",
@@ -1956,12 +2076,14 @@
             ]
         },
         "botan/mceies.h": {
+            "version": "unknown",
             "symbols": [
                 "mceies_decrypt",
                 "mceies_encrypt"
             ]
         },
         "botan/mceliece.h": {
+            "version": "unknown",
             "symbols": [
                 "McEliece_PrivateKey",
                 "McEliece_PublicKey",
@@ -1989,6 +2111,7 @@
             ]
         },
         "botan/md4.h": {
+            "version": "unknown",
             "symbols": [
                 "MD4",
                 "clear",
@@ -1999,6 +2122,7 @@
             ]
         },
         "botan/md5.h": {
+            "version": "unknown",
             "symbols": [
                 "MD5",
                 "clear",
@@ -2009,6 +2133,7 @@
             ]
         },
         "botan/mdx_hash.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "compress_n",
@@ -2019,6 +2144,7 @@
             ]
         },
         "botan/mem_ops.h": {
+            "version": "unknown",
             "symbols": [
                 "Allocator_Initializer",
                 "allocate_memory",
@@ -2039,11 +2165,13 @@
             ]
         },
         "botan/mgf1.h": {
+            "version": "unknown",
             "symbols": [
                 "mgf1_mask"
             ]
         },
         "botan/misty1.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -2052,6 +2180,7 @@
             ]
         },
         "botan/mode_pad.h": {
+            "version": "unknown",
             "symbols": [
                 "add_padding",
                 "get_bc_pad",
@@ -2061,6 +2190,7 @@
             ]
         },
         "botan/monty.h": {
+            "version": "unknown",
             "symbols": [
                 "Montgomery_Int",
                 "Montgomery_Params",
@@ -2098,16 +2228,19 @@
             ]
         },
         "botan/mul128.h": {
+            "version": "unknown",
             "symbols": [
                 "mul64x64_128"
             ]
         },
         "botan/mutex.h": {
+            "version": "unknown",
             "symbols": [
                 "lock_guard"
             ]
         },
         "botan/newhope.h": {
+            "version": "unknown",
             "symbols": [
                 "newhope_keygen",
                 "newhope_shareda",
@@ -2115,6 +2248,7 @@
             ]
         },
         "botan/nist_keywrap.h": {
+            "version": "unknown",
             "symbols": [
                 "nist_key_unwrap",
                 "nist_key_unwrap_padded",
@@ -2123,6 +2257,7 @@
             ]
         },
         "botan/noekeon.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -2136,6 +2271,7 @@
             ]
         },
         "botan/numthry.h": {
+            "version": "unknown",
             "symbols": [
                 "abs",
                 "almost_montgomery_inverse",
@@ -2166,11 +2302,13 @@
             ]
         },
         "botan/oaep.h": {
+            "version": "unknown",
             "symbols": [
                 "OAEP"
             ]
         },
         "botan/ocb.h": {
+            "version": "unknown",
             "symbols": [
                 "finish",
                 "minimum_final_size",
@@ -2178,6 +2316,7 @@
             ]
         },
         "botan/ocsp.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_encode",
                 "CertID",
@@ -2207,6 +2346,7 @@
             ]
         },
         "botan/ofb.h": {
+            "version": "unknown",
             "symbols": [
                 "OFB",
                 "clear",
@@ -2220,6 +2360,7 @@
             ]
         },
         "botan/oids.h": {
+            "version": "unknown",
             "symbols": [
                 "add_oid",
                 "add_oid2str",
@@ -2238,6 +2379,7 @@
             ]
         },
         "botan/otp.h": {
+            "version": "unknown",
             "symbols": [
                 "HOTP",
                 "TOTP",
@@ -2248,6 +2390,7 @@
             ]
         },
         "botan/p11.h": {
+            "version": "unknown",
             "symbols": [
                 "C_CancelFunction",
                 "C_CloseAllSessions",
@@ -2332,6 +2475,7 @@
             ]
         },
         "botan/p11_ecc_key.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS11_EC_PrivateKey",
                 "PKCS11_EC_PublicKey",
@@ -2350,6 +2494,7 @@
             ]
         },
         "botan/p11_ecdh.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS11_ECDH_PrivateKey",
                 "PKCS11_ECDH_PublicKey",
@@ -2362,6 +2507,7 @@
             ]
         },
         "botan/p11_ecdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS11_ECDSA_PrivateKey",
                 "PKCS11_ECDSA_PublicKey",
@@ -2377,6 +2523,7 @@
             ]
         },
         "botan/p11_object.h": {
+            "version": "unknown",
             "symbols": [
                 "AttributeContainer",
                 "Object",
@@ -2441,6 +2588,7 @@
             ]
         },
         "botan/p11_randomgenerator.h": {
+            "version": "unknown",
             "symbols": [
                 "accepts_input",
                 "add_entropy",
@@ -2452,6 +2600,7 @@
             ]
         },
         "botan/p11_rsa.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS11_RSA_PrivateKey",
                 "PKCS11_RSA_PublicKey",
@@ -2475,6 +2624,7 @@
             ]
         },
         "botan/p11_types.h": {
+            "version": "unknown",
             "symbols": [
                 "Module",
                 "Session",
@@ -2498,6 +2648,7 @@
             ]
         },
         "botan/p11_x509.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS11_X509_Certificate",
                 "X509_CertificateProperties",
@@ -2512,12 +2663,14 @@
             ]
         },
         "botan/package.h": {
+            "version": "unknown",
             "symbols": [
                 "aont_package",
                 "aont_unpackage"
             ]
         },
         "botan/par_hash.h": {
+            "version": "unknown",
             "symbols": [
                 "Parallel",
                 "add_data",
@@ -2529,6 +2682,7 @@
             ]
         },
         "botan/parsing.h": {
+            "version": "unknown",
             "symbols": [
                 "clean_ws",
                 "erase_chars",
@@ -2551,6 +2705,7 @@
             ]
         },
         "botan/passhash9.h": {
+            "version": "unknown",
             "symbols": [
                 "check_passhash9",
                 "generate_passhash9",
@@ -2558,6 +2713,7 @@
             ]
         },
         "botan/pbes2.h": {
+            "version": "unknown",
             "symbols": [
                 "pbes2_decrypt",
                 "pbes2_encrypt",
@@ -2566,6 +2722,7 @@
             ]
         },
         "botan/pbkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "clone",
                 "create_or_throw",
@@ -2580,6 +2737,7 @@
             ]
         },
         "botan/pbkdf1.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS5_PBKDF1",
                 "clone",
@@ -2588,6 +2746,7 @@
             ]
         },
         "botan/pbkdf2.h": {
+            "version": "unknown",
             "symbols": [
                 "PBKDF2",
                 "PKCS5_PBKDF2",
@@ -2605,6 +2764,7 @@
             ]
         },
         "botan/pem.h": {
+            "version": "unknown",
             "symbols": [
                 "decode",
                 "decode_check_label",
@@ -2613,6 +2773,7 @@
             ]
         },
         "botan/pgp_s2k.h": {
+            "version": "unknown",
             "symbols": [
                 "OpenPGP_S2K",
                 "RFC4880_decode_count",
@@ -2633,6 +2794,7 @@
             ]
         },
         "botan/pipe.h": {
+            "version": "unknown",
             "symbols": [
                 "Pipe",
                 "append",
@@ -2665,6 +2827,7 @@
             ]
         },
         "botan/pk_algs.h": {
+            "version": "unknown",
             "symbols": [
                 "create_private_key",
                 "load_private_key",
@@ -2673,6 +2836,7 @@
             ]
         },
         "botan/pk_keys.h": {
+            "version": "unknown",
             "symbols": [
                 "PK_Key_Agreement_Key",
                 "Private_Key",
@@ -2707,6 +2871,7 @@
             ]
         },
         "botan/pk_ops.h": {
+            "version": "unknown",
             "symbols": [
                 "agree",
                 "agreed_value_size",
@@ -2724,6 +2889,7 @@
             ]
         },
         "botan/pkcs10.h": {
+            "version": "unknown",
             "symbols": [
                 "PKCS10_Request",
                 "alternate_PEM_labels",
@@ -2742,6 +2908,7 @@
             ]
         },
         "botan/pkcs8.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_encode",
                 "BER_encode_encrypted_pbkdf_iter",
@@ -2755,11 +2922,13 @@
             ]
         },
         "botan/pkix_enums.h": {
+            "version": "unknown",
             "symbols": [
                 "to_string"
             ]
         },
         "botan/pkix_types.h": {
+            "version": "unknown",
             "symbols": [
                 "AlternativeName",
                 "Attribute",
@@ -2825,6 +2994,7 @@
             ]
         },
         "botan/point_gfp.h": {
+            "version": "unknown",
             "symbols": [
                 "EC2OSP",
                 "Illegal_Point",
@@ -2860,6 +3030,7 @@
             ]
         },
         "botan/poly1305.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -2870,6 +3041,7 @@
             ]
         },
         "botan/polyn_gf2m.h": {
+            "version": "unknown",
             "symbols": [
                 "find_roots_gf2m_decomp",
                 "polyn_gf2m",
@@ -2879,6 +3051,7 @@
             ]
         },
         "botan/pow_mod.h": {
+            "version": "unknown",
             "symbols": [
                 "Fixed_Base_Power_Mod",
                 "Fixed_Exponent_Power_Mod",
@@ -2891,6 +3064,7 @@
             ]
         },
         "botan/prf_tls.h": {
+            "version": "unknown",
             "symbols": [
                 "TLS_12_PRF",
                 "TLS_PRF",
@@ -2899,6 +3073,7 @@
             ]
         },
         "botan/prf_x942.h": {
+            "version": "unknown",
             "symbols": [
                 "X942_PRF",
                 "clone",
@@ -2906,6 +3081,7 @@
             ]
         },
         "botan/processor_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "accepts_input",
                 "add_entropy",
@@ -2917,6 +3093,7 @@
             ]
         },
         "botan/psk_db.h": {
+            "version": "unknown",
             "symbols": [
                 "get",
                 "get_str",
@@ -2933,6 +3110,7 @@
             ]
         },
         "botan/pssr.h": {
+            "version": "unknown",
             "symbols": [
                 "PSSR",
                 "PSSR_Raw",
@@ -2945,6 +3123,7 @@
             ]
         },
         "botan/pubkey.h": {
+            "version": "unknown",
             "symbols": [
                 "PK_Decryptor",
                 "PK_Decryptor_EME",
@@ -2976,6 +3155,7 @@
             ]
         },
         "botan/pwdhash.h": {
+            "version": "unknown",
             "symbols": [
                 "create_or_throw",
                 "default_params",
@@ -2993,6 +3173,7 @@
             ]
         },
         "botan/rc4.h": {
+            "version": "unknown",
             "symbols": [
                 "RC4",
                 "clear",
@@ -3005,6 +3186,7 @@
             ]
         },
         "botan/rdrand_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "accepts_input",
                 "add_entropy",
@@ -3017,6 +3199,7 @@
             ]
         },
         "botan/reducer.h": {
+            "version": "unknown",
             "symbols": [
                 "Modular_Reducer",
                 "cube",
@@ -3028,18 +3211,21 @@
             ]
         },
         "botan/rfc3394.h": {
+            "version": "unknown",
             "symbols": [
                 "rfc3394_keyunwrap",
                 "rfc3394_keywrap"
             ]
         },
         "botan/rfc6979.h": {
+            "version": "unknown",
             "symbols": [
                 "generate_rfc6979_nonce",
                 "nonce_for"
             ]
         },
         "botan/rmd160.h": {
+            "version": "unknown",
             "symbols": [
                 "RIPEMD_160",
                 "clear",
@@ -3050,6 +3236,7 @@
             ]
         },
         "botan/rng.h": {
+            "version": "unknown",
             "symbols": [
                 "RandomNumberGenerator",
                 "Serialized_RNG",
@@ -3072,6 +3259,7 @@
             ]
         },
         "botan/rotate.h": {
+            "version": "unknown",
             "symbols": [
                 "rotate_left",
                 "rotate_right",
@@ -3082,6 +3270,7 @@
             ]
         },
         "botan/roughtime.h": {
+            "version": "unknown",
             "symbols": [
                 "Chain",
                 "Nonce",
@@ -3109,6 +3298,7 @@
             ]
         },
         "botan/rsa.h": {
+            "version": "unknown",
             "symbols": [
                 "RSA_PrivateKey",
                 "RSA_PublicKey",
@@ -3139,6 +3329,7 @@
             ]
         },
         "botan/salsa20.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -3154,6 +3345,7 @@
             ]
         },
         "botan/scan_name.h": {
+            "version": "unknown",
             "symbols": [
                 "SCAN_Name",
                 "algo_name",
@@ -3170,6 +3362,7 @@
             ]
         },
         "botan/scrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "N",
                 "Scrypt",
@@ -3190,6 +3383,7 @@
             ]
         },
         "botan/secmem.h": {
+            "version": "unknown",
             "symbols": [
                 "secure_allocator",
                 "unlock",
@@ -3198,11 +3392,13 @@
             ]
         },
         "botan/secqueue.h": {
+            "version": "unknown",
             "symbols": [
                 "SecureQueue"
             ]
         },
         "botan/seed.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -3211,6 +3407,7 @@
             ]
         },
         "botan/serpent.h": {
+            "version": "unknown",
             "symbols": [
                 "avx2_decrypt_8",
                 "avx2_encrypt_8",
@@ -3226,6 +3423,7 @@
             ]
         },
         "botan/sha160.h": {
+            "version": "unknown",
             "symbols": [
                 "SHA_160",
                 "clear",
@@ -3239,6 +3437,7 @@
             ]
         },
         "botan/sha2_32.h": {
+            "version": "unknown",
             "symbols": [
                 "SHA_224",
                 "SHA_256",
@@ -3256,6 +3455,7 @@
             ]
         },
         "botan/sha2_64.h": {
+            "version": "unknown",
             "symbols": [
                 "SHA_384",
                 "SHA_512",
@@ -3271,6 +3471,7 @@
             ]
         },
         "botan/sha3.h": {
+            "version": "unknown",
             "symbols": [
                 "SHA_3",
                 "absorb",
@@ -3289,6 +3490,7 @@
             ]
         },
         "botan/shacal2.h": {
+            "version": "unknown",
             "symbols": [
                 "avx2_decrypt_8",
                 "avx2_encrypt_8",
@@ -3304,6 +3506,7 @@
             ]
         },
         "botan/shake.h": {
+            "version": "unknown",
             "symbols": [
                 "SHAKE_128",
                 "SHAKE_256",
@@ -3317,6 +3520,7 @@
             ]
         },
         "botan/shake_cipher.h": {
+            "version": "unknown",
             "symbols": [
                 "cipher",
                 "clear",
@@ -3328,6 +3532,7 @@
             ]
         },
         "botan/siphash.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -3339,6 +3544,7 @@
             ]
         },
         "botan/skein_512.h": {
+            "version": "unknown",
             "symbols": [
                 "add_data",
                 "clear",
@@ -3354,6 +3560,7 @@
             ]
         },
         "botan/sm2.h": {
+            "version": "unknown",
             "symbols": [
                 "SM2_PrivateKey",
                 "SM2_PublicKey",
@@ -3370,6 +3577,7 @@
             ]
         },
         "botan/sm3.h": {
+            "version": "unknown",
             "symbols": [
                 "SM3",
                 "clear",
@@ -3380,6 +3588,7 @@
             ]
         },
         "botan/sm4.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -3392,6 +3601,7 @@
             ]
         },
         "botan/sodium.h": {
+            "version": "unknown",
             "symbols": [
                 "crypto_aead_chacha20poly1305_abytes",
                 "crypto_aead_chacha20poly1305_decrypt",
@@ -3640,6 +3850,7 @@
             ]
         },
         "botan/sp800_108.h": {
+            "version": "unknown",
             "symbols": [
                 "SP800_108_Counter",
                 "SP800_108_Feedback",
@@ -3649,6 +3860,7 @@
             ]
         },
         "botan/sp800_56a.h": {
+            "version": "unknown",
             "symbols": [
                 "SP800_56A_HMAC",
                 "SP800_56A_Hash",
@@ -3657,6 +3869,7 @@
             ]
         },
         "botan/sp800_56c.h": {
+            "version": "unknown",
             "symbols": [
                 "SP800_56C",
                 "clone",
@@ -3664,6 +3877,7 @@
             ]
         },
         "botan/sqlite3.h": {
+            "version": "unknown",
             "symbols": [
                 "Sqlite3_Statement",
                 "bind",
@@ -3678,6 +3892,7 @@
             ]
         },
         "botan/srp6.h": {
+            "version": "unknown",
             "symbols": [
                 "generate_srp6_verifier",
                 "srp6_client_agree",
@@ -3687,6 +3902,7 @@
             ]
         },
         "botan/stateful_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "Stateful_RNG",
                 "accepts_input",
@@ -3709,11 +3925,13 @@
             ]
         },
         "botan/stl_compatibility.h": {
+            "version": "unknown",
             "symbols": [
                 "make_unique"
             ]
         },
         "botan/stream_cipher.h": {
+            "version": "unknown",
             "symbols": [
                 "cipher",
                 "cipher1",
@@ -3733,6 +3951,7 @@
             ]
         },
         "botan/stream_mode.h": {
+            "version": "unknown",
             "symbols": [
                 "Stream_Cipher_Mode",
                 "clear",
@@ -3750,6 +3969,7 @@
             ]
         },
         "botan/streebog.h": {
+            "version": "unknown",
             "symbols": [
                 "compress",
                 "compress_64",
@@ -3757,6 +3977,7 @@
             ]
         },
         "botan/sym_algo.h": {
+            "version": "unknown",
             "symbols": [
                 "Key_Length_Specification",
                 "clear",
@@ -3772,6 +3993,7 @@
             ]
         },
         "botan/symkey.h": {
+            "version": "unknown",
             "symbols": [
                 "OctetString",
                 "as_string",
@@ -3784,6 +4006,7 @@
             ]
         },
         "botan/system_rng.h": {
+            "version": "unknown",
             "symbols": [
                 "accepts_input",
                 "add_entropy",
@@ -3794,6 +4017,7 @@
             ]
         },
         "botan/threefish_512.h": {
+            "version": "unknown",
             "symbols": [
                 "avx2_decrypt_n",
                 "avx2_encrypt_n",
@@ -3809,6 +4033,7 @@
             ]
         },
         "botan/tiger.h": {
+            "version": "unknown",
             "symbols": [
                 "Tiger",
                 "clear",
@@ -3820,6 +4045,7 @@
             ]
         },
         "botan/tls_alert.h": {
+            "version": "unknown",
             "symbols": [
                 "Alert",
                 "is_fatal",
@@ -3830,6 +4056,7 @@
             ]
         },
         "botan/tls_algos.h": {
+            "version": "unknown",
             "symbols": [
                 "all_signature_schemes",
                 "auth_method_from_string",
@@ -3849,6 +4076,7 @@
             ]
         },
         "botan/tls_blocking.h": {
+            "version": "unknown",
             "symbols": [
                 "Blocking_Client",
                 "alert_cb",
@@ -3862,6 +4090,7 @@
             ]
         },
         "botan/tls_callbacks.h": {
+            "version": "unknown",
             "symbols": [
                 "Compat_Callbacks",
                 "tls_alert",
@@ -3888,6 +4117,7 @@
             ]
         },
         "botan/tls_channel.h": {
+            "version": "unknown",
             "symbols": [
                 "Channel",
                 "activate_session",
@@ -3938,6 +4168,7 @@
             ]
         },
         "botan/tls_ciphersuite.h": {
+            "version": "unknown",
             "symbols": [
                 "Ciphersuite",
                 "all_known_ciphersuites",
@@ -3967,6 +4198,7 @@
             ]
         },
         "botan/tls_client.h": {
+            "version": "unknown",
             "symbols": [
                 "Client",
                 "application_protocol",
@@ -3978,6 +4210,7 @@
             ]
         },
         "botan/tls_exceptn.h": {
+            "version": "unknown",
             "symbols": [
                 "Unexpected_Message",
                 "error_code",
@@ -3985,6 +4218,7 @@
             ]
         },
         "botan/tls_extensions.h": {
+            "version": "unknown",
             "symbols": [
                 "Application_Layer_Protocol_Notification",
                 "Certificate_Status_Request",
@@ -4028,17 +4262,20 @@
             ]
         },
         "botan/tls_handshake_msg.h": {
+            "version": "unknown",
             "symbols": [
                 "serialize",
                 "type"
             ]
         },
         "botan/tls_magic.h": {
+            "version": "unknown",
             "symbols": [
                 "handshake_type_to_string"
             ]
         },
         "botan/tls_messages.h": {
+            "version": "unknown",
             "symbols": [
                 "Certificate",
                 "Certificate_Req",
@@ -4101,6 +4338,7 @@
             ]
         },
         "botan/tls_policy.h": {
+            "version": "unknown",
             "symbols": [
                 "Text_Policy",
                 "abort_connection_on_undesired_renegotiation",
@@ -4158,6 +4396,7 @@
             ]
         },
         "botan/tls_server.h": {
+            "version": "unknown",
             "symbols": [
                 "Server",
                 "application_protocol",
@@ -4176,6 +4415,7 @@
             ]
         },
         "botan/tls_server_info.h": {
+            "version": "unknown",
             "symbols": [
                 "Server_Information",
                 "empty",
@@ -4185,6 +4425,7 @@
             ]
         },
         "botan/tls_session.h": {
+            "version": "unknown",
             "symbols": [
                 "DER_encode",
                 "PEM_encode",
@@ -4209,6 +4450,7 @@
             ]
         },
         "botan/tls_session_manager.h": {
+            "version": "unknown",
             "symbols": [
                 "load_from_server_info",
                 "load_from_session_id",
@@ -4219,6 +4461,7 @@
             ]
         },
         "botan/tls_session_manager_sql.h": {
+            "version": "unknown",
             "symbols": [
                 "Session_Manager_SQL",
                 "load_from_server_info",
@@ -4230,6 +4473,7 @@
             ]
         },
         "botan/tls_version.h": {
+            "version": "unknown",
             "symbols": [
                 "Protocol_Version",
                 "is_datagram_protocol",
@@ -4248,6 +4492,7 @@
             ]
         },
         "botan/tss.h": {
+            "version": "unknown",
             "symbols": [
                 "RTSS_Share",
                 "data",
@@ -4260,6 +4505,7 @@
             ]
         },
         "botan/twofish.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -4268,6 +4514,7 @@
             ]
         },
         "botan/uuid.h": {
+            "version": "unknown",
             "symbols": [
                 "UUID",
                 "binary_value",
@@ -4276,6 +4523,7 @@
             ]
         },
         "botan/version.h": {
+            "version": "unknown",
             "symbols": [
                 "runtime_version_check",
                 "short_version_cstr",
@@ -4289,6 +4537,7 @@
             ]
         },
         "botan/whrlpool.h": {
+            "version": "unknown",
             "symbols": [
                 "Whirlpool",
                 "clear",
@@ -4299,6 +4548,7 @@
             ]
         },
         "botan/workfactor.h": {
+            "version": "unknown",
             "symbols": [
                 "dl_exponent_size",
                 "dl_work_factor",
@@ -4307,6 +4557,7 @@
             ]
         },
         "botan/x509_ca.h": {
+            "version": "unknown",
             "symbols": [
                 "X509_CA",
                 "ca_certificate",
@@ -4319,6 +4570,7 @@
             ]
         },
         "botan/x509_crl.h": {
+            "version": "unknown",
             "symbols": [
                 "CRL_Entry",
                 "X509_CRL",
@@ -4342,6 +4594,7 @@
             ]
         },
         "botan/x509_ext.h": {
+            "version": "unknown",
             "symbols": [
                 "Authority_Information_Access",
                 "Authority_Key_ID",
@@ -4386,6 +4639,7 @@
             ]
         },
         "botan/x509_key.h": {
+            "version": "unknown",
             "symbols": [
                 "BER_encode",
                 "PEM_encode",
@@ -4394,6 +4648,7 @@
             ]
         },
         "botan/x509_obj.h": {
+            "version": "unknown",
             "symbols": [
                 "PEM_encode",
                 "PEM_label",
@@ -4409,6 +4664,7 @@
             ]
         },
         "botan/x509cert.h": {
+            "version": "unknown",
             "symbols": [
                 "X509_Certificate",
                 "allowed_extended_usage",
@@ -4465,6 +4721,7 @@
             ]
         },
         "botan/x509path.h": {
+            "version": "unknown",
             "symbols": [
                 "Path_Validation_Restrictions",
                 "Path_Validation_Result",
@@ -4486,6 +4743,7 @@
             ]
         },
         "botan/x509self.h": {
+            "version": "unknown",
             "symbols": [
                 "CA_key",
                 "X509_Cert_Options",
@@ -4499,6 +4757,7 @@
             ]
         },
         "botan/x919_mac.h": {
+            "version": "unknown",
             "symbols": [
                 "ANSI_X919_MAC",
                 "clone",
@@ -4510,6 +4769,7 @@
             ]
         },
         "botan/xmss.h": {
+            "version": "unknown",
             "symbols": [
                 "XMSS_PrivateKey",
                 "XMSS_PublicKey",
@@ -4546,11 +4806,13 @@
             ]
         },
         "botan/xmss_hash.h": {
+            "version": "unknown",
             "symbols": [
                 "XMSS_Hash"
             ]
         },
         "botan/xmss_key_pair.h": {
+            "version": "unknown",
             "symbols": [
                 "XMSS_Key_Pair",
                 "private_key",
@@ -4558,6 +4820,7 @@
             ]
         },
         "botan/xmss_parameters.h": {
+            "version": "unknown",
             "symbols": [
                 "XMSS_Parameters",
                 "element_size",
@@ -4573,6 +4836,7 @@
             ]
         },
         "botan/xmss_wots.h": {
+            "version": "unknown",
             "symbols": [
                 "TreeSignature",
                 "XMSS_WOTS_Parameters",
@@ -4581,6 +4845,7 @@
             ]
         },
         "botan/xtea.h": {
+            "version": "unknown",
             "symbols": [
                 "clear",
                 "clone",
@@ -4589,6 +4854,7 @@
             ]
         },
         "botan/xts.h": {
+            "version": "unknown",
             "symbols": [
                 "XTS_Decryption",
                 "XTS_Encryption",
@@ -4604,6 +4870,7 @@
             ]
         },
         "botan/zlib.h": {
+            "version": "unknown",
             "symbols": [
                 "Gzip_Compression",
                 "name"

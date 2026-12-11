@@ -29,7 +29,7 @@ def go_catalog(
 ) -> Catalog:
     catalog = Catalog(ignore_algorithms=ignore)
     for library in libraries:
-        modules = {"crypto/md5": {"symbols": ["Sum"]}}
+        modules = {"crypto/md5": {"version": "1.0", "symbols": ["Sum"]}}
         catalog.add_symbols({"library": library, "version": 3, "modules": modules}, "")
         classification = {
             "library": library,

@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "gcrypt.h": {
+            "version": "unknown",
             "symbols": [
                 "_gcry_mpi_get_const",
                 "gcry_calloc",

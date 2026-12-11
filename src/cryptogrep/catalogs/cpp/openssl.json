@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "openssl/aes.h": {
+            "version": "unknown",
             "symbols": [
                 "AES_bi_ige_encrypt",
                 "AES_cbc_encrypt",
@@ -22,6 +23,7 @@
             ]
         },
         "openssl/asn1.h": {
+            "version": "unknown",
             "symbols": [
                 "ASN1_BIT_STRING_check",
                 "ASN1_BIT_STRING_get_bit",
@@ -195,11 +197,13 @@
             ]
         },
         "openssl/asn1err.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_ASN1_strings"
             ]
         },
         "openssl/asn1t.h": {
+            "version": "unknown",
             "symbols": [
                 "ASN1_item_ex_d2i",
                 "ASN1_item_ex_free",
@@ -208,6 +212,7 @@
             ]
         },
         "openssl/async.h": {
+            "version": "unknown",
             "symbols": [
                 "ASYNC_WAIT_CTX_clear_fd",
                 "ASYNC_WAIT_CTX_free",
@@ -228,11 +233,13 @@
             ]
         },
         "openssl/asyncerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_ASYNC_strings"
             ]
         },
         "openssl/bio.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_ADDRINFO_address",
                 "BIO_ADDRINFO_family",
@@ -405,11 +412,13 @@
             ]
         },
         "openssl/bioerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_BIO_strings"
             ]
         },
         "openssl/blowfish.h": {
+            "version": "unknown",
             "symbols": [
                 "BF_cbc_encrypt",
                 "BF_cfb64_encrypt",
@@ -422,6 +431,7 @@
             ]
         },
         "openssl/bn.h": {
+            "version": "unknown",
             "symbols": [
                 "BN_BLINDING_convert",
                 "BN_BLINDING_convert_ex",
@@ -610,11 +620,13 @@
             ]
         },
         "openssl/bnerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_BN_strings"
             ]
         },
         "openssl/buffer.h": {
+            "version": "unknown",
             "symbols": [
                 "BUF_MEM_free",
                 "BUF_MEM_grow",
@@ -625,11 +637,13 @@
             ]
         },
         "openssl/buffererr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_BUF_strings"
             ]
         },
         "openssl/camellia.h": {
+            "version": "unknown",
             "symbols": [
                 "Camellia_cbc_encrypt",
                 "Camellia_cfb128_encrypt",
@@ -644,6 +658,7 @@
             ]
         },
         "openssl/cast.h": {
+            "version": "unknown",
             "symbols": [
                 "CAST_cbc_encrypt",
                 "CAST_cfb64_encrypt",
@@ -655,6 +670,7 @@
             ]
         },
         "openssl/cmac.h": {
+            "version": "unknown",
             "symbols": [
                 "CMAC_CTX_cleanup",
                 "CMAC_CTX_copy",
@@ -668,6 +684,7 @@
             ]
         },
         "openssl/cms.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_new_CMS",
                 "CMS_EncryptedData_decrypt",
@@ -769,11 +786,13 @@
             ]
         },
         "openssl/cmserr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_CMS_strings"
             ]
         },
         "openssl/comp.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_f_zlib",
                 "COMP_CTX_free",
@@ -788,11 +807,13 @@
             ]
         },
         "openssl/comperr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_COMP_strings"
             ]
         },
         "openssl/conf.h": {
+            "version": "unknown",
             "symbols": [
                 "CONF_get1_default_config_file",
                 "CONF_get_string",
@@ -830,6 +851,7 @@
             ]
         },
         "openssl/conf_api.h": {
+            "version": "unknown",
             "symbols": [
                 "_CONF_add_string",
                 "_CONF_free_data",
@@ -841,11 +863,13 @@
             ]
         },
         "openssl/conferr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_CONF_strings"
             ]
         },
         "openssl/crypto.h": {
+            "version": "unknown",
             "symbols": [
                 "CRYPTO_THREAD_cleanup_local",
                 "CRYPTO_THREAD_compare_id",
@@ -934,11 +958,13 @@
             ]
         },
         "openssl/cryptoerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_CRYPTO_strings"
             ]
         },
         "openssl/ct.h": {
+            "version": "unknown",
             "symbols": [
                 "CTLOG_STORE_free",
                 "CTLOG_STORE_get0_log_by_id",
@@ -996,11 +1022,13 @@
             ]
         },
         "openssl/cterr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_CT_strings"
             ]
         },
         "openssl/des.h": {
+            "version": "unknown",
             "symbols": [
                 "DES_cbc_cksum",
                 "DES_cbc_encrypt",
@@ -1039,6 +1067,7 @@
             ]
         },
         "openssl/dh.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_0_9_8",
                 "DH_KDF_X9_42",
@@ -1117,11 +1146,13 @@
             ]
         },
         "openssl/dherr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_DH_strings"
             ]
         },
         "openssl/dsa.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_0_9_8",
                 "DEPRECATEDIN_1_2_0",
@@ -1208,17 +1239,20 @@
             ]
         },
         "openssl/dsaerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_DSA_strings"
             ]
         },
         "openssl/ebcdic.h": {
+            "version": "unknown",
             "symbols": [
                 "ascii2ebcdic",
                 "ebcdic2ascii"
             ]
         },
         "openssl/ec.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_2_0",
                 "ECDH_KDF_X9_62",
@@ -1397,11 +1431,13 @@
             ]
         },
         "openssl/ecerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_EC_strings"
             ]
         },
         "openssl/engine.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_1_0",
                 "ENGINE_add",
@@ -1528,11 +1564,13 @@
             ]
         },
         "openssl/engineerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_ENGINE_strings"
             ]
         },
         "openssl/err.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_0_0",
                 "DEPRECATEDIN_1_1_0",
@@ -1572,6 +1610,7 @@
             ]
         },
         "openssl/evp.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_f_base64",
                 "BIO_f_cipher",
@@ -2084,11 +2123,13 @@
             ]
         },
         "openssl/evperr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_EVP_strings"
             ]
         },
         "openssl/hmac.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_1_0",
                 "HMAC",
@@ -2106,6 +2147,7 @@
             ]
         },
         "openssl/idea.h": {
+            "version": "unknown",
             "symbols": [
                 "IDEA_cbc_encrypt",
                 "IDEA_cfb64_encrypt",
@@ -2118,11 +2160,13 @@
             ]
         },
         "openssl/kdferr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_KDF_strings"
             ]
         },
         "openssl/lhash.h": {
+            "version": "unknown",
             "symbols": [
                 "OPENSSL_LH_delete",
                 "OPENSSL_LH_doall",
@@ -2145,6 +2189,7 @@
             ]
         },
         "openssl/md2.h": {
+            "version": "unknown",
             "symbols": [
                 "MD2",
                 "MD2_Final",
@@ -2154,6 +2199,7 @@
             ]
         },
         "openssl/md4.h": {
+            "version": "unknown",
             "symbols": [
                 "MD4",
                 "MD4_Final",
@@ -2163,6 +2209,7 @@
             ]
         },
         "openssl/md5.h": {
+            "version": "unknown",
             "symbols": [
                 "MD5",
                 "MD5_Final",
@@ -2172,6 +2219,7 @@
             ]
         },
         "openssl/mdc2.h": {
+            "version": "unknown",
             "symbols": [
                 "MDC2",
                 "MDC2_Final",
@@ -2180,6 +2228,7 @@
             ]
         },
         "openssl/modes.h": {
+            "version": "unknown",
             "symbols": [
                 "CRYPTO_128_unwrap",
                 "CRYPTO_128_unwrap_pad",
@@ -2234,6 +2283,7 @@
             ]
         },
         "openssl/objects.h": {
+            "version": "unknown",
             "symbols": [
                 "OBJ_NAME_add",
                 "OBJ_NAME_cleanup",
@@ -2269,11 +2319,13 @@
             ]
         },
         "openssl/objectserr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_OBJ_strings"
             ]
         },
         "openssl/ocsp.h": {
+            "version": "unknown",
             "symbols": [
                 "DECLARE_ASN1_FUNCTIONS",
                 "OCSP_BASICRESP_add1_ext_i2d",
@@ -2379,11 +2431,13 @@
             ]
         },
         "openssl/ocsperr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_OCSP_strings"
             ]
         },
         "openssl/pem.h": {
+            "version": "unknown",
             "symbols": [
                 "PEM_ASN1_read",
                 "PEM_ASN1_read_bio",
@@ -2429,11 +2483,13 @@
             ]
         },
         "openssl/pemerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_PEM_strings"
             ]
         },
         "openssl/pkcs12.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_1_0",
                 "OPENSSL_asc2uni",
@@ -2496,11 +2552,13 @@
             ]
         },
         "openssl/pkcs12err.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_PKCS12_strings"
             ]
         },
         "openssl/pkcs7.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_new_PKCS7",
                 "PEM_write_bio_PKCS7_stream",
@@ -2552,11 +2610,13 @@
             ]
         },
         "openssl/pkcs7err.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_PKCS7_strings"
             ]
         },
         "openssl/rand.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_1_0",
                 "RAND_OpenSSL",
@@ -2582,6 +2642,7 @@
             ]
         },
         "openssl/rand_drbg.h": {
+            "version": "unknown",
             "symbols": [
                 "RAND_DRBG_bytes",
                 "RAND_DRBG_free",
@@ -2605,11 +2666,13 @@
             ]
         },
         "openssl/randerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_RAND_strings"
             ]
         },
         "openssl/rc2.h": {
+            "version": "unknown",
             "symbols": [
                 "RC2_cbc_encrypt",
                 "RC2_cfb64_encrypt",
@@ -2621,6 +2684,7 @@
             ]
         },
         "openssl/rc4.h": {
+            "version": "unknown",
             "symbols": [
                 "RC4",
                 "RC4_options",
@@ -2628,6 +2692,7 @@
             ]
         },
         "openssl/rc5.h": {
+            "version": "unknown",
             "symbols": [
                 "RC5_32_cbc_encrypt",
                 "RC5_32_cfb64_encrypt",
@@ -2639,6 +2704,7 @@
             ]
         },
         "openssl/ripemd.h": {
+            "version": "unknown",
             "symbols": [
                 "RIPEMD160",
                 "RIPEMD160_Final",
@@ -2648,6 +2714,7 @@
             ]
         },
         "openssl/rsa.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_0_9_8",
                 "PKCS1_MGF1",
@@ -2767,17 +2834,20 @@
             ]
         },
         "openssl/rsaerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_RSA_strings"
             ]
         },
         "openssl/safestack.h": {
+            "version": "unknown",
             "symbols": [
                 "DEFINE_SPECIAL_STACK_OF",
                 "DEFINE_SPECIAL_STACK_OF_CONST"
             ]
         },
         "openssl/seed.h": {
+            "version": "unknown",
             "symbols": [
                 "SEED_cbc_encrypt",
                 "SEED_cfb128_encrypt",
@@ -2789,6 +2859,7 @@
             ]
         },
         "openssl/sha.h": {
+            "version": "unknown",
             "symbols": [
                 "SHA1",
                 "SHA1_Final",
@@ -2816,6 +2887,7 @@
             ]
         },
         "openssl/srp.h": {
+            "version": "unknown",
             "symbols": [
                 "DEPRECATEDIN_1_1_0",
                 "SRP_Calc_A",
@@ -2839,12 +2911,14 @@
             ]
         },
         "openssl/srtp.h": {
+            "version": "unknown",
             "symbols": [
                 "SSL_CTX_set_tlsext_use_srtp",
                 "SSL_set_tlsext_use_srtp"
             ]
         },
         "openssl/ssl.h": {
+            "version": "unknown",
             "symbols": [
                 "BIO_f_ssl",
                 "BIO_new_buffer_ssl_connect",
@@ -3312,11 +3386,13 @@
             ]
         },
         "openssl/sslerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_SSL_strings"
             ]
         },
         "openssl/stack.h": {
+            "version": "unknown",
             "symbols": [
                 "OPENSSL_sk_deep_copy",
                 "OPENSSL_sk_delete",
@@ -3345,6 +3421,7 @@
             ]
         },
         "openssl/store.h": {
+            "version": "unknown",
             "symbols": [
                 "OSSL_STORE_INFO_free",
                 "OSSL_STORE_INFO_get0_CERT",
@@ -3406,11 +3483,13 @@
             ]
         },
         "openssl/storeerr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_OSSL_STORE_strings"
             ]
         },
         "openssl/tls1.h": {
+            "version": "unknown",
             "symbols": [
                 "SSL_CTX_set_tlsext_max_fragment_length",
                 "SSL_export_keying_material",
@@ -3425,6 +3504,7 @@
             ]
         },
         "openssl/ts.h": {
+            "version": "unknown",
             "symbols": [
                 "ESS_CERT_ID_V2_dup",
                 "ESS_CERT_ID_V2_free",
@@ -3627,11 +3707,13 @@
             ]
         },
         "openssl/tserr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_TS_strings"
             ]
         },
         "openssl/txt_db.h": {
+            "version": "unknown",
             "symbols": [
                 "TXT_DB_create_index",
                 "TXT_DB_free",
@@ -3642,6 +3724,7 @@
             ]
         },
         "openssl/ui.h": {
+            "version": "unknown",
             "symbols": [
                 "UI_OpenSSL",
                 "UI_UTIL_read_pw",
@@ -3703,11 +3786,13 @@
             ]
         },
         "openssl/uierr.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_UI_strings"
             ]
         },
         "openssl/whrlpool.h": {
+            "version": "unknown",
             "symbols": [
                 "WHIRLPOOL",
                 "WHIRLPOOL_BitUpdate",
@@ -3717,6 +3802,7 @@
             ]
         },
         "openssl/x509.h": {
+            "version": "unknown",
             "symbols": [
                 "ASN1_digest",
                 "ASN1_item_digest",
@@ -4102,6 +4188,7 @@
             ]
         },
         "openssl/x509_vfy.h": {
+            "version": "unknown",
             "symbols": [
                 "X509_LOOKUP_by_alias",
                 "X509_LOOKUP_by_fingerprint",
@@ -4278,11 +4365,13 @@
             ]
         },
         "openssl/x509err.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_X509_strings"
             ]
         },
         "openssl/x509v3.h": {
+            "version": "unknown",
             "symbols": [
                 "ADMISSIONS_get0_admissionAuthority",
                 "ADMISSIONS_get0_namingAuthority",
@@ -4421,6 +4510,7 @@
             ]
         },
         "openssl/x509v3err.h": {
+            "version": "unknown",
             "symbols": [
                 "ERR_load_X509V3_strings"
             ]

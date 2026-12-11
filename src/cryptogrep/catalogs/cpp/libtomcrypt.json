@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "tomcrypt_argchk.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_argchk.h",
                 "tomcrypt.h"
@@ -12,6 +13,7 @@
             ]
         },
         "tomcrypt_cfg.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_cfg.h",
                 "tomcrypt.h"
@@ -30,6 +32,7 @@
             ]
         },
         "tomcrypt_cipher.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_cipher.h",
                 "tomcrypt.h"
@@ -244,6 +247,7 @@
             ]
         },
         "tomcrypt_hash.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_hash.h",
                 "tomcrypt.h"
@@ -365,6 +369,7 @@
             ]
         },
         "tomcrypt_mac.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_mac.h",
                 "tomcrypt.h"
@@ -457,6 +462,7 @@
             ]
         },
         "tomcrypt_macros.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_macros.h",
                 "tomcrypt.h"
@@ -471,6 +477,7 @@
             ]
         },
         "tomcrypt_math.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_math.h",
                 "tomcrypt.h"
@@ -483,6 +490,7 @@
             ]
         },
         "tomcrypt_misc.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_misc.h",
                 "tomcrypt.h"
@@ -523,6 +531,7 @@
             ]
         },
         "tomcrypt_pk.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_pk.h",
                 "tomcrypt.h"
@@ -684,6 +693,7 @@
             ]
         },
         "tomcrypt_pkcs.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_pkcs.h",
                 "tomcrypt.h"
@@ -705,6 +715,7 @@
             ]
         },
         "tomcrypt_prng.h": {
+            "version": "unknown",
             "paths": [
                 "tomcrypt_prng.h",
                 "tomcrypt.h"

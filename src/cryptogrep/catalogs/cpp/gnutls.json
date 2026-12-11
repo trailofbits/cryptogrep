@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "gnutls/abstract.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_certificate_set_key",
                 "gnutls_certificate_set_retrieve_function2",
@@ -116,6 +117,7 @@
             ]
         },
         "gnutls/compat.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_compression_get",
                 "gnutls_compression_get_id",
@@ -131,6 +133,7 @@
             ]
         },
         "gnutls/crypto.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_aead_cipher_decrypt",
                 "gnutls_aead_cipher_decryptv2",
@@ -186,6 +189,7 @@
             ]
         },
         "gnutls/dane.h": {
+            "version": "unknown",
             "symbols": [
                 "dane_cert_type_name",
                 "dane_cert_usage_name",
@@ -208,6 +212,7 @@
             ]
         },
         "gnutls/dtls.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_dtls_cookie_send",
                 "gnutls_dtls_cookie_verify",
@@ -222,6 +227,7 @@
             ]
         },
         "gnutls/gnutls.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_alert_get",
                 "gnutls_alert_get_name",
@@ -636,6 +642,7 @@
             ]
         },
         "gnutls/gnutlsxx.h": {
+            "version": "unknown",
             "symbols": [
                 "anon_client_credentials",
                 "anon_server_credentials",
@@ -655,6 +662,7 @@
             ]
         },
         "gnutls/ocsp.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_ocsp_req_add_cert",
                 "gnutls_ocsp_req_add_cert_id",
@@ -697,6 +705,7 @@
             ]
         },
         "gnutls/openpgp.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_certificate_get_openpgp_crt",
                 "gnutls_certificate_get_openpgp_key",
@@ -777,6 +786,7 @@
             ]
         },
         "gnutls/pkcs11.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_pkcs11_add_provider",
                 "gnutls_pkcs11_copy_attached_extension",
@@ -842,6 +852,7 @@
             ]
         },
         "gnutls/pkcs12.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_pkcs12_bag_decrypt",
                 "gnutls_pkcs12_bag_deinit",
@@ -874,6 +885,7 @@
             ]
         },
         "gnutls/pkcs7.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_pkcs7_add_attr",
                 "gnutls_pkcs7_attrs_deinit",
@@ -908,11 +920,13 @@
             ]
         },
         "gnutls/socket.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_transport_set_fastopen"
             ]
         },
         "gnutls/system-keys.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_system_key_add_x509",
                 "gnutls_system_key_delete",
@@ -921,6 +935,7 @@
             ]
         },
         "gnutls/tpm.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_tpm_get_registered",
                 "gnutls_tpm_key_list_deinit",
@@ -930,11 +945,13 @@
             ]
         },
         "gnutls/urls.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_register_custom_url"
             ]
         },
         "gnutls/x509-ext.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_subject_alt_names_deinit",
                 "gnutls_subject_alt_names_get",
@@ -995,6 +1012,7 @@
             ]
         },
         "gnutls/x509.h": {
+            "version": "unknown",
             "symbols": [
                 "gnutls_certificate_get_trust_list",
                 "gnutls_certificate_set_trust_list",

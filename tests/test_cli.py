@@ -157,7 +157,7 @@ def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
     )
     catalogs = tmp_path / "catalogs" / "go"
     catalogs.mkdir(parents=True)
-    modules = {"example.com/kms": {"symbols": ["Wrap"]}}
+    modules = {"example.com/kms": {"version": "1.0", "symbols": ["Wrap"]}}
     catalog = {"library": "kms", "version": 3, "modules": modules}
     (catalogs / "kms.json").write_text(json.dumps(catalog))
     modules = {"example.com/kms": {"default": {}}}
@@ -243,7 +243,7 @@ def test_errors_before_scanning_create_no_cache(
         ["report", "hotspots"],
         ["report", "algorithm"],
         ["report", "operation"],
-        ["build", "-l", "go", "-n", "example"],
+        ["build", "-l", "go", "-n", "example", "--library-version", "1"],
     ],
 )
 @pytest.mark.parametrize("kind", ["device", "fifo"])
@@ -537,13 +537,16 @@ def test_build(tmp_path: Path) -> None:
     (tmp_path / "lib" / "test" / "t.h").write_text("int t_md5(void);\n")
     result = CliRunner().invoke(
         main,
-        ["build", "-l", "cpp", "-n", "lib", str(tmp_path / "lib"), "--exclude", "test"],
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "2.1"),
+            *(str(tmp_path / "lib"), "--exclude", "test"),
+        ],
     )
     assert result.exit_code == 0, result.output
     assert json.loads(result.stdout) == {
         "library": "lib",
         "version": 3,
-        "modules": {"lib/hash.h": {"symbols": ["lib_sha256"]}},
+        "modules": {"lib/hash.h": {"version": "2.1", "symbols": ["lib_sha256"]}},
     }
     assert result.stdout.startswith('{\n    "library": "lib",\n')
 
@@ -552,12 +555,26 @@ def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
     (isolated / "aead.go").write_text("package aead\nfunc Seal() {}\n")
     result = CliRunner().invoke(
         main,
-        ["build", "-l", "go", "-n", "x", "--library-prefix", "example.com/x/"],
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "v1"),
+            *("--library-prefix", "example.com/x/"),
+        ],
     )
     assert result.exit_code == 0, result.output
     assert json.loads(result.stdout)["modules"] == {
-        "example.com/x": {"symbols": ["Seal"]}
+        "example.com/x": {"version": "v1", "symbols": ["Seal"]}
     }
+
+
+def test_build_requires_the_library_version(tmp_path: Path) -> None:
+    result = CliRunner().invoke(main, ["build", "-l", "go", "-n", "x", str(tmp_path)])
+    assert result.exit_code == 2
+    assert "Missing option '--library-version'" in result.stderr
+
+
+def test_library_version_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert "Version of the library the catalog describes." in result.output
 
 
 def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
@@ -569,7 +586,8 @@ def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
         if os.access(locked, os.R_OK):
             pytest.skip("permissions are not enforced (running as root?)")
         result = CliRunner().invoke(
-            main, ["build", "-l", "cpp", "-n", "a", str(tmp_path)]
+            main,
+            ["build", "-l", "cpp", "-n", "a", "--library-version", "1", str(tmp_path)],
         )
     finally:
         locked.chmod(0o755)

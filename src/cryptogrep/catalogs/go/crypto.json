@@ -3,16 +3,19 @@
     "version": 3,
     "modules": {
         "crypto": {
+            "version": "unknown",
             "symbols": [
                 "RegisterHash"
             ]
         },
         "crypto/aes": {
+            "version": "unknown",
             "symbols": [
                 "NewCipher"
             ]
         },
         "crypto/cipher": {
+            "version": "unknown",
             "symbols": [
                 "NewCBCDecrypter",
                 "NewCBCEncrypter",
@@ -26,12 +29,14 @@
             ]
         },
         "crypto/des": {
+            "version": "unknown",
             "symbols": [
                 "NewCipher",
                 "NewTripleDESCipher"
             ]
         },
         "crypto/dsa": {
+            "version": "unknown",
             "symbols": [
                 "GenerateKey",
                 "GenerateParameters",
@@ -40,6 +45,7 @@
             ]
         },
         "crypto/ecdsa": {
+            "version": "unknown",
             "symbols": [
                 "GenerateKey",
                 "Sign",
@@ -49,6 +55,7 @@
             ]
         },
         "crypto/ed25519": {
+            "version": "unknown",
             "symbols": [
                 "GenerateKey",
                 "NewKeyFromSeed",
@@ -57,6 +64,7 @@
             ]
         },
         "crypto/edwards25519": {
+            "version": "unknown",
             "symbols": [
                 "FeAdd",
                 "FeCMove",
@@ -83,6 +91,7 @@
             ]
         },
         "crypto/elliptic": {
+            "version": "unknown",
             "symbols": [
                 "GenerateKey",
                 "Marshal",
@@ -96,12 +105,14 @@
             ]
         },
         "crypto/hmac": {
+            "version": "unknown",
             "symbols": [
                 "Equal",
                 "New"
             ]
         },
         "crypto/macOS": {
+            "version": "unknown",
             "symbols": [
                 "CFArrayGetCount",
                 "CFArrayGetValueAtIndex",
@@ -120,12 +131,14 @@
             ]
         },
         "crypto/md5": {
+            "version": "unknown",
             "symbols": [
                 "New",
                 "Sum"
             ]
         },
         "crypto/rand": {
+            "version": "unknown",
             "symbols": [
                 "Int",
                 "Prime",
@@ -133,16 +146,19 @@
             ]
         },
         "crypto/randutil": {
+            "version": "unknown",
             "symbols": [
                 "MaybeReadByte"
             ]
         },
         "crypto/rc4": {
+            "version": "unknown",
             "symbols": [
                 "NewCipher"
             ]
         },
         "crypto/rsa": {
+            "version": "unknown",
             "symbols": [
                 "DecryptOAEP",
                 "DecryptPKCS1v15",
@@ -158,12 +174,14 @@
             ]
         },
         "crypto/sha1": {
+            "version": "unknown",
             "symbols": [
                 "New",
                 "Sum"
             ]
         },
         "crypto/sha256": {
+            "version": "unknown",
             "symbols": [
                 "New",
                 "New224",
@@ -172,6 +190,7 @@
             ]
         },
         "crypto/sha512": {
+            "version": "unknown",
             "symbols": [
                 "New",
                 "New384",
@@ -184,6 +203,7 @@
             ]
         },
         "crypto/subtle": {
+            "version": "unknown",
             "symbols": [
                 "AnyOverlap",
                 "ConstantTimeByteEq",
@@ -196,6 +216,7 @@
             ]
         },
         "crypto/tls": {
+            "version": "unknown",
             "symbols": [
                 "CipherSuiteName",
                 "CipherSuites",
@@ -212,6 +233,7 @@
             ]
         },
         "crypto/x509": {
+            "version": "unknown",
             "symbols": [
                 "CreateCertificate",
                 "CreateCertificateRequest",

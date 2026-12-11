@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "sodium/core.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/core.h",
                 "sodium.h"
@@ -14,6 +15,7 @@
             ]
         },
         "sodium/crypto_aead_aes256gcm.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_aead_aes256gcm.h",
                 "sodium.h"
@@ -39,6 +41,7 @@
             ]
         },
         "sodium/crypto_aead_chacha20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_aead_chacha20poly1305.h",
                 "sodium.h"
@@ -67,6 +70,7 @@
             ]
         },
         "sodium/crypto_aead_xchacha20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_aead_xchacha20poly1305.h",
                 "sodium.h"
@@ -85,6 +89,7 @@
             ]
         },
         "sodium/crypto_auth.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_auth.h",
                 "sodium.h"
@@ -99,6 +104,7 @@
             ]
         },
         "sodium/crypto_auth_hmacsha256.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_auth_hmacsha256.h",
                 "sodium.h"
@@ -116,6 +122,7 @@
             ]
         },
         "sodium/crypto_auth_hmacsha512.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_auth_hmacsha512.h",
                 "sodium.h"
@@ -133,6 +140,7 @@
             ]
         },
         "sodium/crypto_auth_hmacsha512256.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_auth_hmacsha512256.h",
                 "sodium.h"
@@ -150,6 +158,7 @@
             ]
         },
         "sodium/crypto_box.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_box.h",
                 "sodium.h"
@@ -186,6 +195,7 @@
             ]
         },
         "sodium/crypto_box_curve25519xchacha20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_box_curve25519xchacha20poly1305.h",
                 "sodium.h"
@@ -215,6 +225,7 @@
             ]
         },
         "sodium/crypto_box_curve25519xsalsa20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_box_curve25519xsalsa20poly1305.h",
                 "sodium.h"
@@ -239,6 +250,7 @@
             ]
         },
         "sodium/crypto_core_ed25519.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_ed25519.h",
                 "sodium.h"
@@ -266,6 +278,7 @@
             ]
         },
         "sodium/crypto_core_hchacha20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_hchacha20.h",
                 "sodium.h"
@@ -279,6 +292,7 @@
             ]
         },
         "sodium/crypto_core_hsalsa20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_hsalsa20.h",
                 "sodium.h"
@@ -292,6 +306,7 @@
             ]
         },
         "sodium/crypto_core_ristretto255.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_ristretto255.h",
                 "sodium.h"
@@ -317,6 +332,7 @@
             ]
         },
         "sodium/crypto_core_salsa20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_salsa20.h",
                 "sodium.h"
@@ -330,6 +346,7 @@
             ]
         },
         "sodium/crypto_core_salsa2012.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_salsa2012.h",
                 "sodium.h"
@@ -343,6 +360,7 @@
             ]
         },
         "sodium/crypto_core_salsa208.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_core_salsa208.h",
                 "sodium.h"
@@ -356,6 +374,7 @@
             ]
         },
         "sodium/crypto_generichash.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_generichash.h",
                 "sodium.h"
@@ -377,6 +396,7 @@
             ]
         },
         "sodium/crypto_generichash_blake2b.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_generichash_blake2b.h",
                 "sodium.h"
@@ -401,6 +421,7 @@
             ]
         },
         "sodium/crypto_hash.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_hash.h",
                 "sodium.h"
@@ -412,6 +433,7 @@
             ]
         },
         "sodium/crypto_hash_sha256.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_hash_sha256.h",
                 "sodium.h"
@@ -426,6 +448,7 @@
             ]
         },
         "sodium/crypto_hash_sha512.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_hash_sha512.h",
                 "sodium.h"
@@ -440,6 +463,7 @@
             ]
         },
         "sodium/crypto_kdf.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_kdf.h",
                 "sodium.h"
@@ -455,6 +479,7 @@
             ]
         },
         "sodium/crypto_kdf_blake2b.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_kdf_blake2b.h",
                 "sodium.h"
@@ -468,6 +493,7 @@
             ]
         },
         "sodium/crypto_kx.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_kx.h",
                 "sodium.h"
@@ -485,6 +511,7 @@
             ]
         },
         "sodium/crypto_onetimeauth.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_onetimeauth.h",
                 "sodium.h"
@@ -503,6 +530,7 @@
             ]
         },
         "sodium/crypto_onetimeauth_poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_onetimeauth_poly1305.h",
                 "sodium.h"
@@ -520,6 +548,7 @@
             ]
         },
         "sodium/crypto_pwhash.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_pwhash.h",
                 "sodium.h"
@@ -554,6 +583,7 @@
             ]
         },
         "sodium/crypto_pwhash_argon2i.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_pwhash_argon2i.h",
                 "sodium.h"
@@ -584,6 +614,7 @@
             ]
         },
         "sodium/crypto_pwhash_argon2id.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_pwhash_argon2id.h",
                 "sodium.h"
@@ -614,6 +645,7 @@
             ]
         },
         "sodium/crypto_pwhash_scryptsalsa208sha256.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_pwhash_scryptsalsa208sha256.h",
                 "sodium.h"
@@ -642,6 +674,7 @@
             ]
         },
         "sodium/crypto_scalarmult.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_scalarmult.h",
                 "sodium.h"
@@ -655,6 +688,7 @@
             ]
         },
         "sodium/crypto_scalarmult_curve25519.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_scalarmult_curve25519.h",
                 "sodium.h"
@@ -667,6 +701,7 @@
             ]
         },
         "sodium/crypto_scalarmult_ed25519.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_scalarmult_ed25519.h",
                 "sodium.h"
@@ -681,6 +716,7 @@
             ]
         },
         "sodium/crypto_scalarmult_ristretto255.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_scalarmult_ristretto255.h",
                 "sodium.h"
@@ -693,6 +729,7 @@
             ]
         },
         "sodium/crypto_secretbox.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_secretbox.h",
                 "sodium.h"
@@ -715,6 +752,7 @@
             ]
         },
         "sodium/crypto_secretbox_xchacha20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_secretbox_xchacha20poly1305.h",
                 "sodium.h"
@@ -731,6 +769,7 @@
             ]
         },
         "sodium/crypto_secretbox_xsalsa20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_secretbox_xsalsa20poly1305.h",
                 "sodium.h"
@@ -748,6 +787,7 @@
             ]
         },
         "sodium/crypto_secretstream_xchacha20poly1305.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_secretstream_xchacha20poly1305.h",
                 "sodium.h"
@@ -771,6 +811,7 @@
             ]
         },
         "sodium/crypto_shorthash.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_shorthash.h",
                 "sodium.h"
@@ -784,6 +825,7 @@
             ]
         },
         "sodium/crypto_shorthash_siphash24.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_shorthash_siphash24.h",
                 "sodium.h"
@@ -798,6 +840,7 @@
             ]
         },
         "sodium/crypto_sign.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_sign.h",
                 "sodium.h"
@@ -823,6 +866,7 @@
             ]
         },
         "sodium/crypto_sign_ed25519.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_sign_ed25519.h",
                 "sodium.h"
@@ -851,6 +895,7 @@
             ]
         },
         "sodium/crypto_sign_edwards25519sha512batch.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_sign_edwards25519sha512batch.h",
                 "sodium.h"
@@ -862,6 +907,7 @@
             ]
         },
         "sodium/crypto_stream.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream.h",
                 "sodium.h"
@@ -877,6 +923,7 @@
             ]
         },
         "sodium/crypto_stream_chacha20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_chacha20.h",
                 "sodium.h"
@@ -899,6 +946,7 @@
             ]
         },
         "sodium/crypto_stream_salsa20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_salsa20.h",
                 "sodium.h"
@@ -914,6 +962,7 @@
             ]
         },
         "sodium/crypto_stream_salsa2012.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_salsa2012.h",
                 "sodium.h"
@@ -928,6 +977,7 @@
             ]
         },
         "sodium/crypto_stream_salsa208.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_salsa208.h",
                 "sodium.h"
@@ -942,6 +992,7 @@
             ]
         },
         "sodium/crypto_stream_xchacha20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_xchacha20.h",
                 "sodium.h"
@@ -957,6 +1008,7 @@
             ]
         },
         "sodium/crypto_stream_xsalsa20.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_stream_xsalsa20.h",
                 "sodium.h"
@@ -972,6 +1024,7 @@
             ]
         },
         "sodium/crypto_verify_16.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_verify_16.h",
                 "sodium.h"
@@ -982,6 +1035,7 @@
             ]
         },
         "sodium/crypto_verify_32.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_verify_32.h",
                 "sodium.h"
@@ -992,6 +1046,7 @@
             ]
         },
         "sodium/crypto_verify_64.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/crypto_verify_64.h",
                 "sodium.h"
@@ -1002,6 +1057,7 @@
             ]
         },
         "sodium/randombytes.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/randombytes.h",
                 "sodium.h"
@@ -1020,6 +1076,7 @@
             ]
         },
         "sodium/runtime.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/runtime.h",
                 "sodium.h"
@@ -1040,6 +1097,7 @@
             ]
         },
         "sodium/utils.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/utils.h",
                 "sodium.h"
@@ -1072,6 +1130,7 @@
             ]
         },
         "sodium/version.h": {
+            "version": "unknown",
             "paths": [
                 "sodium/version.h",
                 "sodium.h"

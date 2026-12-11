@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "mbedtls/aes.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_aes_crypt_cbc",
                 "mbedtls_aes_crypt_cfb128",
@@ -27,6 +28,7 @@
             ]
         },
         "mbedtls/aesni.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_aesni_crypt_ecb",
                 "mbedtls_aesni_gcm_mult",
@@ -36,6 +38,7 @@
             ]
         },
         "mbedtls/arc4.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_arc4_crypt",
                 "mbedtls_arc4_free",
@@ -45,6 +48,7 @@
             ]
         },
         "mbedtls/aria.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_aria_crypt_cbc",
                 "mbedtls_aria_crypt_cfb128",
@@ -58,6 +62,7 @@
             ]
         },
         "mbedtls/asn1.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_asn1_find_named_data",
                 "mbedtls_asn1_free_named_data",
@@ -78,6 +83,7 @@
             ]
         },
         "mbedtls/asn1write.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_asn1_store_named_data",
                 "mbedtls_asn1_write_algorithm_identifier",
@@ -100,6 +106,7 @@
             ]
         },
         "mbedtls/base64.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_base64_decode",
                 "mbedtls_base64_encode",
@@ -107,6 +114,7 @@
             ]
         },
         "mbedtls/bignum.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_mpi_add_abs",
                 "mbedtls_mpi_add_int",
@@ -159,6 +167,7 @@
             ]
         },
         "mbedtls/blowfish.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_blowfish_crypt_cbc",
                 "mbedtls_blowfish_crypt_cfb64",
@@ -170,6 +179,7 @@
             ]
         },
         "mbedtls/camellia.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_camellia_crypt_cbc",
                 "mbedtls_camellia_crypt_cfb128",
@@ -183,6 +193,7 @@
             ]
         },
         "mbedtls/ccm.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ccm_auth_decrypt",
                 "mbedtls_ccm_encrypt_and_tag",
@@ -195,6 +206,7 @@
             ]
         },
         "mbedtls/chacha20.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_chacha20_crypt",
                 "mbedtls_chacha20_free",
@@ -206,6 +218,7 @@
             ]
         },
         "mbedtls/chachapoly.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_chachapoly_auth_decrypt",
                 "mbedtls_chachapoly_encrypt_and_tag",
@@ -220,6 +233,7 @@
             ]
         },
         "mbedtls/cipher.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_cipher_auth_decrypt",
                 "mbedtls_cipher_auth_decrypt_ext",
@@ -253,6 +267,7 @@
             ]
         },
         "mbedtls/cmac.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_aes_cmac_prf_128",
                 "mbedtls_cipher_cmac",
@@ -264,6 +279,7 @@
             ]
         },
         "mbedtls/ctr_drbg.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ctr_drbg_free",
                 "mbedtls_ctr_drbg_init",
@@ -283,6 +299,7 @@
             ]
         },
         "mbedtls/debug.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_debug_print_buf",
                 "mbedtls_debug_print_crt",
@@ -295,6 +312,7 @@
             ]
         },
         "mbedtls/des.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_des3_crypt_cbc",
                 "mbedtls_des3_crypt_ecb",
@@ -318,6 +336,7 @@
             ]
         },
         "mbedtls/dhm.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_dhm_calc_secret",
                 "mbedtls_dhm_free",
@@ -333,6 +352,7 @@
             ]
         },
         "mbedtls/ecdh.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ecdh_calc_secret",
                 "mbedtls_ecdh_can_do",
@@ -350,6 +370,7 @@
             ]
         },
         "mbedtls/ecdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ecdsa_can_do",
                 "mbedtls_ecdsa_free",
@@ -370,6 +391,7 @@
             ]
         },
         "mbedtls/ecjpake.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ecjpake_check",
                 "mbedtls_ecjpake_derive_secret",
@@ -384,6 +406,7 @@
             ]
         },
         "mbedtls/ecp.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ecp_check_budget",
                 "mbedtls_ecp_check_privkey",
@@ -433,6 +456,7 @@
             ]
         },
         "mbedtls/ecp_internal.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_ecp_add_mixed",
                 "mbedtls_internal_ecp_double_add_mxz",
@@ -448,6 +472,7 @@
             ]
         },
         "mbedtls/entropy.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_entropy_add_source",
                 "mbedtls_entropy_free",
@@ -463,6 +488,7 @@
             ]
         },
         "mbedtls/entropy_poll.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_hardclock_poll",
                 "mbedtls_hardware_poll",
@@ -473,6 +499,7 @@
             ]
         },
         "mbedtls/error.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_high_level_strerr",
                 "mbedtls_low_level_strerr",
@@ -480,6 +507,7 @@
             ]
         },
         "mbedtls/gcm.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_gcm_auth_decrypt",
                 "mbedtls_gcm_crypt_and_tag",
@@ -493,6 +521,7 @@
             ]
         },
         "mbedtls/havege.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_havege_free",
                 "mbedtls_havege_init",
@@ -500,6 +529,7 @@
             ]
         },
         "mbedtls/hkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_hkdf",
                 "mbedtls_hkdf_expand",
@@ -507,6 +537,7 @@
             ]
         },
         "mbedtls/hmac_drbg.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_hmac_drbg_free",
                 "mbedtls_hmac_drbg_init",
@@ -526,6 +557,7 @@
             ]
         },
         "mbedtls/md.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_md",
                 "mbedtls_md_clone",
@@ -552,6 +584,7 @@
             ]
         },
         "mbedtls/md2.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_md2_process",
                 "mbedtls_md2",
@@ -570,6 +603,7 @@
             ]
         },
         "mbedtls/md4.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_md4_process",
                 "mbedtls_md4",
@@ -588,6 +622,7 @@
             ]
         },
         "mbedtls/md5.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_md5_process",
                 "mbedtls_md5",
@@ -606,6 +641,7 @@
             ]
         },
         "mbedtls/memory_buffer_alloc.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_memory_buffer_alloc_cur_get",
                 "mbedtls_memory_buffer_alloc_free",
@@ -619,6 +655,7 @@
             ]
         },
         "mbedtls/net_sockets.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_net_accept",
                 "mbedtls_net_bind",
@@ -636,6 +673,7 @@
             ]
         },
         "mbedtls/nist_kw.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_nist_kw_free",
                 "mbedtls_nist_kw_init",
@@ -646,6 +684,7 @@
             ]
         },
         "mbedtls/oid.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_oid_get_attr_short_name",
                 "mbedtls_oid_get_certificate_policies",
@@ -667,6 +706,7 @@
             ]
         },
         "mbedtls/padlock.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_padlock_has_support",
                 "mbedtls_padlock_xcryptcbc",
@@ -674,6 +714,7 @@
             ]
         },
         "mbedtls/pem.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_pem_free",
                 "mbedtls_pem_init",
@@ -682,6 +723,7 @@
             ]
         },
         "mbedtls/pk.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_pk_can_do",
                 "mbedtls_pk_check_pair",
@@ -722,6 +764,7 @@
             ]
         },
         "mbedtls/pkcs11.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_pkcs11_decrypt",
                 "mbedtls_pkcs11_init",
@@ -735,6 +778,7 @@
             ]
         },
         "mbedtls/pkcs12.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_pkcs12_derivation",
                 "mbedtls_pkcs12_pbe",
@@ -742,6 +786,7 @@
             ]
         },
         "mbedtls/pkcs5.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_pkcs5_pbes2",
                 "mbedtls_pkcs5_pbkdf2_hmac",
@@ -749,6 +794,7 @@
             ]
         },
         "mbedtls/platform.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_calloc",
                 "mbedtls_free",
@@ -768,6 +814,7 @@
             ]
         },
         "mbedtls/platform_util.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_param_failed",
                 "mbedtls_platform_gmtime_r",
@@ -775,6 +822,7 @@
             ]
         },
         "mbedtls/poly1305.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_poly1305_finish",
                 "mbedtls_poly1305_free",
@@ -786,6 +834,7 @@
             ]
         },
         "mbedtls/psa_util.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_psa_err_translate_pk",
                 "mbedtls_psa_get_ecc_oid_from_id",
@@ -800,6 +849,7 @@
             ]
         },
         "mbedtls/ripemd160.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_ripemd160_process",
                 "mbedtls_ripemd160",
@@ -818,6 +868,7 @@
             ]
         },
         "mbedtls/rsa.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_rsa_check_privkey",
                 "mbedtls_rsa_check_pub_priv",
@@ -853,6 +904,7 @@
             ]
         },
         "mbedtls/rsa_internal.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_rsa_deduce_crt",
                 "mbedtls_rsa_deduce_primes",
@@ -862,6 +914,7 @@
             ]
         },
         "mbedtls/sha1.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_sha1_process",
                 "mbedtls_sha1",
@@ -880,6 +933,7 @@
             ]
         },
         "mbedtls/sha256.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_sha256_process",
                 "mbedtls_sha256",
@@ -898,6 +952,7 @@
             ]
         },
         "mbedtls/sha512.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_internal_sha512_process",
                 "mbedtls_sha512",
@@ -916,6 +971,7 @@
             ]
         },
         "mbedtls/ssl.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_check_pending",
                 "mbedtls_ssl_check_record",
@@ -1031,6 +1087,7 @@
             ]
         },
         "mbedtls/ssl_cache.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_cache_free",
                 "mbedtls_ssl_cache_get",
@@ -1041,6 +1098,7 @@
             ]
         },
         "mbedtls/ssl_ciphersuites.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_ciphersuite_cert_req_allowed",
                 "mbedtls_ssl_ciphersuite_from_id",
@@ -1060,6 +1118,7 @@
             ]
         },
         "mbedtls/ssl_cookie.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_cookie_free",
                 "mbedtls_ssl_cookie_init",
@@ -1068,6 +1127,7 @@
             ]
         },
         "mbedtls/ssl_internal.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_buffering_free",
                 "mbedtls_ssl_check_cert_usage",
@@ -1150,6 +1210,7 @@
             ]
         },
         "mbedtls/ssl_ticket.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ssl_ticket_free",
                 "mbedtls_ssl_ticket_init",
@@ -1157,12 +1218,14 @@
             ]
         },
         "mbedtls/threading.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_threading_free_alt",
                 "mbedtls_threading_set_alt"
             ]
         },
         "mbedtls/timing.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_set_alarm",
                 "mbedtls_timing_get_delay",
@@ -1173,6 +1236,7 @@
             ]
         },
         "mbedtls/version.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_version_check_feature",
                 "mbedtls_version_get_number",
@@ -1181,6 +1245,7 @@
             ]
         },
         "mbedtls/x509.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_x509_dn_gets",
                 "mbedtls_x509_get_alg",
@@ -1206,6 +1271,7 @@
             ]
         },
         "mbedtls/x509_crl.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_x509_crl_free",
                 "mbedtls_x509_crl_info",
@@ -1216,6 +1282,7 @@
             ]
         },
         "mbedtls/x509_crt.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_x509_crt_check_extended_key_usage",
                 "mbedtls_x509_crt_check_key_usage",
@@ -1258,6 +1325,7 @@
             ]
         },
         "mbedtls/x509_csr.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_x509_csr_free",
                 "mbedtls_x509_csr_info",
@@ -1278,6 +1346,7 @@
             ]
         },
         "mbedtls/xtea.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_xtea_crypt_cbc",
                 "mbedtls_xtea_crypt_ecb",
@@ -1288,6 +1357,7 @@
             ]
         },
         "psa/crypto.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_set_key_owner_id",
                 "psa_aead_abort",
@@ -1373,6 +1443,7 @@
             ]
         },
         "psa/crypto_compat.h": {
+            "version": "unknown",
             "symbols": [
                 "psa_asymmetric_sign",
                 "psa_asymmetric_verify",
@@ -1382,6 +1453,7 @@
             ]
         },
         "psa/crypto_extra.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_ecc_group_of_psa",
                 "mbedtls_ecc_group_to_psa",
@@ -1400,16 +1472,19 @@
             ]
         },
         "psa/crypto_platform.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_key_owner_id_equal"
             ]
         },
         "psa/crypto_se_driver.h": {
+            "version": "unknown",
             "symbols": [
                 "psa_register_se_driver"
             ]
         },
         "psa/crypto_struct.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_set_key_owner_id",
                 "psa_aead_operation_init",
@@ -1435,6 +1510,7 @@
             ]
         },
         "psa/crypto_values.h": {
+            "version": "unknown",
             "symbols": [
                 "mbedtls_svc_key_id_equal",
                 "mbedtls_svc_key_id_is_null",

@@ -215,6 +215,8 @@ The catalog lists the symbols by module (Go import path or C/C++ header):
     "version": 3,
     "modules": {
         "example.com/crypto/aead": {
+            "version": "v2.1.0",
+            "commit": "4c3f9a2e8b1d7f60a5e2c9b8d4f1a3e7c6b5d2f0",
             "paths": ["example.com/crypto/aead", "example.com/crypto/v2/aead"],
             "symbols": ["NewAESGCM", "Open", "Seal"]
         }
@@ -222,6 +224,8 @@ The catalog lists the symbols by module (Go import path or C/C++ header):
 }
 ```
 
+`version` is the version of the library that the module was taken from, and
+`commit` the commit of the library's Git checkout, if it was built from one.
 `paths` is optional and lists the import paths or header names under which
 the module can be imported, if there are several (for example, a library's v1
 and v2 import paths, or an umbrella header that includes the module's
@@ -233,9 +237,12 @@ lists the library's exported Go functions, or the functions declared in its
 C/C++ headers:
 
 ```
-cryptogrep build -l go -n Example path/to/library \
+cryptogrep build -l go -n Example --library-version v2.1.0 path/to/library \
     --library-prefix example.com/crypto > example.json
 ```
+
+Every module records `--library-version`, and the commit checked out in the
+Git repository that contains the library's path, if there is one.
 
 For Go, `--library-prefix` is the module path, which is joined to each
 package directory with a slash. Code the go tool ignores (`testdata` and
@@ -257,7 +264,8 @@ The classification file is written by hand. For each module, it gives a
 `default` classification, classifications by symbol prefix, and
 classifications of single symbols. A symbol gets its own entry if it has
 one, else the entry of the longest prefix it starts with, else the default;
-entries are not merged.
+entries are not merged. A module's `version` is the catalog version of the
+module that its classifications were reviewed against.
 
 ```json
 {
@@ -265,6 +273,7 @@ entries are not merged.
     "version": 3,
     "modules": {
         "example.com/crypto/aead": {
+            "version": "v2.1.0",
             "default": {"note": "buffer helpers"},
             "prefixes": {
                 "New": {

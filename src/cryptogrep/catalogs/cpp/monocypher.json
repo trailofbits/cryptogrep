@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "monocypher.h": {
+            "version": "unknown",
             "symbols": [
                 "crypto_argon2i",
                 "crypto_argon2i_general",

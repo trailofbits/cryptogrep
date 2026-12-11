@@ -3,11 +3,13 @@
     "version": 3,
     "modules": {
         "crypto": {
+            "version": "unknown",
             "default": {
                 "note": "registers a hash implementation"
             }
         },
         "crypto/aes": {
+            "version": "unknown",
             "default": {
                 "algorithm": "AES",
                 "primitive": "block-cipher",
@@ -17,6 +19,7 @@
             }
         },
         "crypto/cipher": {
+            "version": "unknown",
             "prefixes": {
                 "NewCTR": {
                     "primitive": "block-cipher",
@@ -83,6 +86,7 @@
             }
         },
         "crypto/des": {
+            "version": "unknown",
             "symbols": {
                 "NewCipher": {
                     "algorithm": "DES"
@@ -97,6 +101,7 @@
             }
         },
         "crypto/dsa": {
+            "version": "unknown",
             "default": {
                 "algorithm": "DSA",
                 "key_bits": {
@@ -142,6 +147,7 @@
             }
         },
         "crypto/ecdsa": {
+            "version": "unknown",
             "prefixes": {
                 "Sign": {
                     "algorithm": "ECDSA",
@@ -176,6 +182,7 @@
             }
         },
         "crypto/ed25519": {
+            "version": "unknown",
             "symbols": {
                 "GenerateKey": {
                     "algorithm": "Ed25519",
@@ -196,11 +203,13 @@
             }
         },
         "crypto/edwards25519": {
+            "version": "unknown",
             "default": {
                 "note": "field and group arithmetic used by Ed25519"
             }
         },
         "crypto/elliptic": {
+            "version": "unknown",
             "symbols": {
                 "P224": {
                     "asset_type": "related-crypto-material",
@@ -270,6 +279,7 @@
             }
         },
         "crypto/hmac": {
+            "version": "unknown",
             "symbols": {
                 "New": {
                     "algorithm": "HMAC",
@@ -286,17 +296,20 @@
             }
         },
         "crypto/macOS": {
+            "version": "unknown",
             "default": {
                 "note": "bindings to the macOS Security framework"
             }
         },
         "crypto/md5": {
+            "version": "unknown",
             "default": {
                 "algorithm": "MD5",
                 "operation": "hash"
             }
         },
         "crypto/rand": {
+            "version": "unknown",
             "symbols": {
                 "Read": {
                     "algorithm": "OS-RNG",
@@ -321,16 +334,19 @@
             }
         },
         "crypto/randutil": {
+            "version": "unknown",
             "default": {
                 "note": "makes the bytes read from a random source nondeterministic"
             }
         },
         "crypto/rc4": {
+            "version": "unknown",
             "default": {
                 "algorithm": "RC4"
             }
         },
         "crypto/rsa": {
+            "version": "unknown",
             "symbols": {
                 "DecryptOAEP": {
                     "algorithm": "RSAES-OAEP",
@@ -438,12 +454,14 @@
             }
         },
         "crypto/sha1": {
+            "version": "unknown",
             "default": {
                 "algorithm": "SHA-1",
                 "operation": "hash"
             }
         },
         "crypto/sha256": {
+            "version": "unknown",
             "default": {
                 "algorithm": "SHA-256",
                 "operation": "hash"
@@ -460,6 +478,7 @@
             }
         },
         "crypto/sha512": {
+            "version": "unknown",
             "default": {
                 "algorithm": "SHA-512",
                 "operation": "hash"
@@ -492,6 +511,7 @@
             }
         },
         "crypto/subtle": {
+            "version": "unknown",
             "symbols": {
                 "AnyOverlap": {
                     "note": "checks whether two slices overlap"
@@ -526,6 +546,7 @@
             }
         },
         "crypto/tls": {
+            "version": "unknown",
             "default": {
                 "asset_type": "protocol",
                 "protocol": "tls",
@@ -570,6 +591,7 @@
             }
         },
         "crypto/x509": {
+            "version": "unknown",
             "symbols": {
                 "CreateCertificate": {
                     "asset_type": "certificate",

@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "tweetnacl.h": {
+            "version": "unknown",
             "symbols": [
                 "crypto_auth_hmacsha512256_tweet",
                 "crypto_auth_hmacsha512256_tweet_verify",

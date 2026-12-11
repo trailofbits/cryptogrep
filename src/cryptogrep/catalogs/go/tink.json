@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go-awskms/v2/integration/awskms",
                 "github.com/google/tink/go/integration/awskms"
@@ -14,6 +15,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms",
                 "github.com/google/tink/go/integration/gcpkms"
@@ -24,6 +26,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go-hcvault/v2/integration/hcvault",
                 "github.com/google/tink/go/integration/hcvault"
@@ -33,6 +36,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/aead": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/aead",
                 "github.com/google/tink/go/aead"
@@ -53,6 +57,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/core/cryptofmt": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/core/cryptofmt",
                 "github.com/google/tink/go/core/cryptofmt"
@@ -62,6 +67,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/core/primitiveset": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/core/primitiveset",
                 "github.com/google/tink/go/core/primitiveset"
@@ -71,6 +77,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/core/registry": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/core/registry",
                 "github.com/google/tink/go/core/registry"
@@ -88,6 +95,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/daead": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/daead",
                 "github.com/google/tink/go/daead"
@@ -99,6 +107,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/hybrid": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/hybrid",
                 "github.com/google/tink/go/hybrid"
@@ -113,6 +122,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/insecurecleartextkeyset",
                 "github.com/google/tink/go/insecurecleartextkeyset"
@@ -123,6 +133,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/keyset": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/keyset",
                 "github.com/google/tink/go/keyset"
@@ -143,6 +154,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/mac": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/mac",
                 "github.com/google/tink/go/mac"
@@ -158,6 +170,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/prf": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/prf",
                 "github.com/google/tink/go/prf"
@@ -172,6 +185,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/signature": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/signature",
                 "github.com/google/tink/go/signature"
@@ -192,6 +206,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/streamingaead": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/streamingaead",
                 "github.com/google/tink/go/streamingaead"
@@ -210,6 +225,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased",
                 "github.com/google/tink/go/streamingaead/subtle/noncebased"
@@ -220,6 +236,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/subtle": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/subtle",
                 "github.com/google/tink/go/subtle"
@@ -277,6 +294,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/subtle/random": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/subtle/random",
                 "github.com/google/tink/go/subtle/random"
@@ -287,6 +305,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/testing/fakekms": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/testing/fakekms",
                 "github.com/google/tink/go/testing/fakekms"
@@ -297,6 +316,7 @@
             ]
         },
         "github.com/tink-crypto/tink-go/v2/testutil": {
+            "version": "unknown",
             "paths": [
                 "github.com/tink-crypto/tink-go/v2/testutil",
                 "github.com/google/tink/go/testutil"

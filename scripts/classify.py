@@ -50,7 +50,9 @@ class Library:
     stem: str  # the catalog's file name without `.json`
     name: str
     symbols: dict[str, list[str]]
+    versions: dict[str, str]  # module -> the catalog's version
     rules: dict[str, Rules]
+    reviewed: dict[str, str | None]  # module -> the version its rules classify
     notes: dict[tuple[str, str], str]  # (module, rule) -> note
     errors: list[str]
     registry: Registry
@@ -74,9 +76,12 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
     data = json.loads((directory / f"{library}.json").read_text())
     path = file or directory / f"{library}{CLASSIFICATION_SUFFIX}"
     registry = default_registry()
-    result = Library(language, library, data["library"], {}, {}, {}, [], registry)
+    result = Library(
+        language, library, data["library"], {}, {}, {}, {}, {}, [], registry
+    )
     for module, entry in data["modules"].items():
         result.symbols[module] = list(entry["symbols"])
+        result.versions[module] = entry["version"]
     if not path.exists():
         return result
     catalog = Catalog(registry)
@@ -90,6 +95,7 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
         return result
     for module, entry in json.loads(path.read_text())["modules"].items():
         result.rules[module] = Rules.from_data(entry)
+        result.reviewed[module] = entry.get("version")
         for kind, name, facts in _entries(entry):
             if "note" in facts:
                 result.notes[(module, _rule_key(kind, name))] = facts["note"]
@@ -295,6 +301,21 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
     return problems
 
 
+def version_problems(library: Library) -> list[str]:
+    """Modules whose rules were reviewed against another catalog version."""
+    problems = []
+    for module in sorted(library.reviewed):
+        reviewed, version = library.reviewed[module], library.versions.get(module)
+        if reviewed is None:
+            problems.append(f"version: {module}: no version recorded")
+        elif version is not None and reviewed != version:
+            problems.append(
+                f"version: {module}: reviewed against {reviewed}, "
+                f"the catalog has {version}"
+            )
+    return problems
+
+
 def unclassified(library: Library) -> list[tuple[str, str]]:
     return [
         (module, symbol)
@@ -315,6 +336,7 @@ def snapshot(library: Library) -> int:
 def check(library: Library, acceptance: Path) -> int:
     problems = list(library.errors)
     if not problems:
+        problems += version_problems(library)
         for module, symbol, rule, missing in lint(library):
             problems.append(
                 f"lint: {module}.{symbol}: names {', '.join(missing)}, which "
@@ -509,11 +531,13 @@ def packet(library: Library) -> int:
     print("## Format\n")
     print(
         "A JSON object with `library`, `version` (3) and `modules`. Each module "
-        "has a `default` classification, `prefixes` and `symbols` (objects of "
-        "classifications). A symbol's classification is its `symbols` entry, "
-        "else the longest matching prefix, else the default; entries are not "
-        "merged. A classification is an object of facts; `primitive`, "
-        "`algorithm` and `operation` can be a list of two or more values, and "
+        "has `version`, the catalog version of the module that it classifies "
+        "(given with each module below), a `default` classification, "
+        "`prefixes` and `symbols` (objects of classifications). A symbol's "
+        "classification is its `symbols` entry, else the longest matching "
+        "prefix, else the default; entries are not merged. A classification "
+        "is an object of facts; `primitive`, `algorithm` and `operation` can "
+        "be a list of two or more values, and "
         'any fact can be `{"unknown": "<reason>"}` (plus `"argument": <n>` for '
         "the selected-by-*argument reasons). `asset_type` defaults to "
         "`algorithm` when an algorithm fact is given. `note` is free text.\n"
@@ -560,7 +584,7 @@ def packet(library: Library) -> int:
     )
     hints = load_hints(library)
     for module in sorted(library.symbols):
-        print(f"### `{module}`\n")
+        print(f"### `{module}` (version {library.versions[module]})\n")
         for prefix, names in prefix_groups(library.symbols[module]):
             if prefix:
                 print(f"Prefix `{prefix}`:\n")

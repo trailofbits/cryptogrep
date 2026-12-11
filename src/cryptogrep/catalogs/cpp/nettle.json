@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "nettle/aes.h": {
+            "version": "unknown",
             "symbols": [
                 "aes128_decrypt",
                 "aes128_encrypt",
@@ -27,6 +28,7 @@
             ]
         },
         "nettle/arcfour.h": {
+            "version": "unknown",
             "symbols": [
                 "arcfour128_set_key",
                 "arcfour_crypt",
@@ -34,6 +36,7 @@
             ]
         },
         "nettle/arctwo.h": {
+            "version": "unknown",
             "symbols": [
                 "arctwo128_set_key",
                 "arctwo128_set_key_gutmann",
@@ -47,6 +50,7 @@
             ]
         },
         "nettle/asn1.h": {
+            "version": "unknown",
             "symbols": [
                 "asn1_der_decode_bitstring",
                 "asn1_der_decode_bitstring_last",
@@ -58,6 +62,7 @@
             ]
         },
         "nettle/base16.h": {
+            "version": "unknown",
             "symbols": [
                 "base16_decode_final",
                 "base16_decode_init",
@@ -68,6 +73,7 @@
             ]
         },
         "nettle/base64.h": {
+            "version": "unknown",
             "symbols": [
                 "base64_decode_final",
                 "base64_decode_init",
@@ -84,6 +90,7 @@
             ]
         },
         "nettle/bignum.h": {
+            "version": "unknown",
             "symbols": [
                 "nettle_asn1_der_get_bignum",
                 "nettle_mpz_get_str_256",
@@ -100,6 +107,7 @@
             ]
         },
         "nettle/blowfish.h": {
+            "version": "unknown",
             "symbols": [
                 "blowfish128_set_key",
                 "blowfish_bcrypt_hash",
@@ -110,6 +118,7 @@
             ]
         },
         "nettle/buffer.h": {
+            "version": "unknown",
             "symbols": [
                 "nettle_buffer_clear",
                 "nettle_buffer_copy",
@@ -123,6 +132,7 @@
             ]
         },
         "nettle/camellia.h": {
+            "version": "unknown",
             "symbols": [
                 "camellia128_crypt",
                 "camellia128_invert_key",
@@ -137,6 +147,7 @@
             ]
         },
         "nettle/cast128.h": {
+            "version": "unknown",
             "symbols": [
                 "cast128_decrypt",
                 "cast128_encrypt",
@@ -145,12 +156,14 @@
             ]
         },
         "nettle/cbc.h": {
+            "version": "unknown",
             "symbols": [
                 "cbc_decrypt",
                 "cbc_encrypt"
             ]
         },
         "nettle/ccm.h": {
+            "version": "unknown",
             "symbols": [
                 "ccm_aes128_decrypt",
                 "ccm_aes128_decrypt_message",
@@ -186,6 +199,7 @@
             ]
         },
         "nettle/cfb.h": {
+            "version": "unknown",
             "symbols": [
                 "cfb8_decrypt",
                 "cfb8_encrypt",
@@ -194,6 +208,7 @@
             ]
         },
         "nettle/chacha-poly1305.h": {
+            "version": "unknown",
             "symbols": [
                 "chacha_poly1305_decrypt",
                 "chacha_poly1305_digest",
@@ -204,6 +219,7 @@
             ]
         },
         "nettle/chacha.h": {
+            "version": "unknown",
             "symbols": [
                 "chacha_crypt",
                 "chacha_crypt32",
@@ -215,6 +231,7 @@
             ]
         },
         "nettle/cmac.h": {
+            "version": "unknown",
             "symbols": [
                 "CMAC128_CTX",
                 "CMAC64_CTX",
@@ -238,23 +255,27 @@
             ]
         },
         "nettle/ctr.h": {
+            "version": "unknown",
             "symbols": [
                 "ctr_crypt"
             ]
         },
         "nettle/curve25519.h": {
+            "version": "unknown",
             "symbols": [
                 "curve25519_mul",
                 "curve25519_mul_g"
             ]
         },
         "nettle/curve448.h": {
+            "version": "unknown",
             "symbols": [
                 "curve448_mul",
                 "curve448_mul_g"
             ]
         },
         "nettle/des.h": {
+            "version": "unknown",
             "symbols": [
                 "des3_decrypt",
                 "des3_encrypt",
@@ -267,6 +288,7 @@
             ]
         },
         "nettle/dsa-compat.h": {
+            "version": "unknown",
             "symbols": [
                 "dsa_generate_keypair",
                 "dsa_private_key_clear",
@@ -284,6 +306,7 @@
             ]
         },
         "nettle/dsa.h": {
+            "version": "unknown",
             "symbols": [
                 "dsa_generate_keypair",
                 "dsa_generate_params",
@@ -305,6 +328,7 @@
             ]
         },
         "nettle/eax.h": {
+            "version": "unknown",
             "symbols": [
                 "EAX_CTX",
                 "eax_aes128_decrypt",
@@ -322,6 +346,7 @@
             ]
         },
         "nettle/ecc.h": {
+            "version": "unknown",
             "symbols": [
                 "ecc_bit_size",
                 "ecc_point_clear",
@@ -341,6 +366,7 @@
             ]
         },
         "nettle/ecdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ecc_ecdsa_sign",
                 "ecc_ecdsa_sign_itch",
@@ -352,6 +378,7 @@
             ]
         },
         "nettle/eddsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ed25519_sha512_public_key",
                 "ed25519_sha512_sign",
@@ -362,6 +389,7 @@
             ]
         },
         "nettle/gcm.h": {
+            "version": "unknown",
             "symbols": [
                 "GCM_CTX",
                 "gcm_aes128_decrypt",
@@ -409,6 +437,7 @@
             ]
         },
         "nettle/gostdsa.h": {
+            "version": "unknown",
             "symbols": [
                 "ecc_gostdsa_sign",
                 "ecc_gostdsa_sign_itch",
@@ -420,6 +449,7 @@
             ]
         },
         "nettle/gosthash94.h": {
+            "version": "unknown",
             "symbols": [
                 "gosthash94_digest",
                 "gosthash94_init",
@@ -429,12 +459,14 @@
             ]
         },
         "nettle/hkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "hkdf_expand",
                 "hkdf_extract"
             ]
         },
         "nettle/hmac.h": {
+            "version": "unknown",
             "symbols": [
                 "HMAC_CTX",
                 "hmac_digest",
@@ -473,6 +505,7 @@
             ]
         },
         "nettle/knuth-lfib.h": {
+            "version": "unknown",
             "symbols": [
                 "knuth_lfib_get",
                 "knuth_lfib_get_array",
@@ -481,6 +514,7 @@
             ]
         },
         "nettle/md2.h": {
+            "version": "unknown",
             "symbols": [
                 "md2_digest",
                 "md2_init",
@@ -488,6 +522,7 @@
             ]
         },
         "nettle/md4.h": {
+            "version": "unknown",
             "symbols": [
                 "md4_digest",
                 "md4_init",
@@ -495,6 +530,7 @@
             ]
         },
         "nettle/md5-compat.h": {
+            "version": "unknown",
             "symbols": [
                 "MD5Final",
                 "MD5Init",
@@ -502,6 +538,7 @@
             ]
         },
         "nettle/md5.h": {
+            "version": "unknown",
             "symbols": [
                 "md5_digest",
                 "md5_init",
@@ -510,23 +547,27 @@
             ]
         },
         "nettle/memops.h": {
+            "version": "unknown",
             "symbols": [
                 "cnd_memcpy",
                 "memeql_sec"
             ]
         },
         "nettle/memxor.h": {
+            "version": "unknown",
             "symbols": [
                 "memxor",
                 "memxor3"
             ]
         },
         "nettle/nettle-meta.h": {
+            "version": "unknown",
             "symbols": [
                 "nettle_lookup_hash"
             ]
         },
         "nettle/pbkdf2.h": {
+            "version": "unknown",
             "symbols": [
                 "pbkdf2",
                 "pbkdf2_hmac_gosthash94cp",
@@ -537,6 +578,7 @@
             ]
         },
         "nettle/pgp.h": {
+            "version": "unknown",
             "symbols": [
                 "pgp_armor",
                 "pgp_crc24",
@@ -556,6 +598,7 @@
             ]
         },
         "nettle/pkcs1.h": {
+            "version": "unknown",
             "symbols": [
                 "pkcs1_decrypt",
                 "pkcs1_encrypt",
@@ -571,6 +614,7 @@
             ]
         },
         "nettle/poly1305.h": {
+            "version": "unknown",
             "symbols": [
                 "poly1305_aes_digest",
                 "poly1305_aes_set_key",
@@ -579,17 +623,20 @@
             ]
         },
         "nettle/pss-mgf1.h": {
+            "version": "unknown",
             "symbols": [
                 "pss_mgf1"
             ]
         },
         "nettle/pss.h": {
+            "version": "unknown",
             "symbols": [
                 "pss_encode_mgf1",
                 "pss_verify_mgf1"
             ]
         },
         "nettle/ripemd160.h": {
+            "version": "unknown",
             "symbols": [
                 "ripemd160_digest",
                 "ripemd160_init",
@@ -597,6 +644,7 @@
             ]
         },
         "nettle/rsa.h": {
+            "version": "unknown",
             "symbols": [
                 "rsa_compute_root",
                 "rsa_compute_root_tr",
@@ -654,6 +702,7 @@
             ]
         },
         "nettle/salsa20.h": {
+            "version": "unknown",
             "symbols": [
                 "salsa20_128_set_key",
                 "salsa20_256_set_key",
@@ -664,6 +713,7 @@
             ]
         },
         "nettle/serpent.h": {
+            "version": "unknown",
             "symbols": [
                 "serpent128_set_key",
                 "serpent192_set_key",
@@ -674,6 +724,7 @@
             ]
         },
         "nettle/sexp.h": {
+            "version": "unknown",
             "symbols": [
                 "sexp_format",
                 "sexp_iterator_assoc",
@@ -693,6 +744,7 @@
             ]
         },
         "nettle/sha1.h": {
+            "version": "unknown",
             "symbols": [
                 "nettle_sha1_compress",
                 "sha1_digest",
@@ -701,6 +753,7 @@
             ]
         },
         "nettle/sha2.h": {
+            "version": "unknown",
             "symbols": [
                 "sha224_digest",
                 "sha224_init",
@@ -719,6 +772,7 @@
             ]
         },
         "nettle/sha3.h": {
+            "version": "unknown",
             "symbols": [
                 "sha3_224_digest",
                 "sha3_224_init",
@@ -737,6 +791,7 @@
             ]
         },
         "nettle/siv-cmac.h": {
+            "version": "unknown",
             "symbols": [
                 "SIV_CMAC_CTX",
                 "siv_cmac_aes128_decrypt_message",
@@ -751,6 +806,7 @@
             ]
         },
         "nettle/streebog.h": {
+            "version": "unknown",
             "symbols": [
                 "streebog256_digest",
                 "streebog256_init",
@@ -760,6 +816,7 @@
             ]
         },
         "nettle/twofish.h": {
+            "version": "unknown",
             "symbols": [
                 "twofish128_set_key",
                 "twofish192_set_key",
@@ -770,6 +827,7 @@
             ]
         },
         "nettle/umac.h": {
+            "version": "unknown",
             "symbols": [
                 "umac128_digest",
                 "umac128_set_key",
@@ -790,12 +848,14 @@
             ]
         },
         "nettle/version.h": {
+            "version": "unknown",
             "symbols": [
                 "nettle_version_major",
                 "nettle_version_minor"
             ]
         },
         "nettle/xts.h": {
+            "version": "unknown",
             "symbols": [
                 "xts_aes128_decrypt_message",
                 "xts_aes128_encrypt_message",
@@ -810,6 +870,7 @@
             ]
         },
         "nettle/yarrow.h": {
+            "version": "unknown",
             "symbols": [
                 "yarrow256_fast_reseed",
                 "yarrow256_init",

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+import subprocess
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -25,15 +27,40 @@ def join_module(prefix: str, module: str) -> str:
     return "/".join(part for part in (prefix.rstrip("/"), module) if part)
 
 
+def library_commit(root: Path) -> str | None:
+    """
+    The commit checked out in the Git repository that contains `root`, or
+    None if there is none (no repository, no commit or no Git).
+    """
+    directory = root if root.is_dir() else root.parent
+    # Variables such as GIT_DIR would name another repository than root's.
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    environment["GIT_TERMINAL_PROMPT"] = "0"
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(directory), "rev-parse", "--verify", "-q", "HEAD"],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            env=environment,
+        )
+    except OSError:
+        return None
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
 def build_catalog(
     plugin: LanguagePlugin,
     root: Path,
     library: str,
+    version: str,
     prefix: str = "",
     excludes: Sequence[str] = (),
 ) -> BuildResult:
     """
-    Builds a catalog of the symbols of the library source under `root`.
+    Builds a catalog of the symbols of the library source under `root`, in
+    version `version` of the library. Every module records the version and,
+    if `root` is in a Git checkout, its commit.
     `prefix` is joined to every module name with a slash, e.g. a Go module
     path. Paths matching the plugin's `library_excludes` or `excludes` are
     skipped. Files that cannot be read are logged, skipped and listed in the
@@ -58,7 +85,11 @@ def build_catalog(
             continue
         for definition in definitions:
             symbols[join_module(prefix, definition.module)].add(definition.name)
-    modules = {
-        module: ModuleEntry(symbols=sorted(names)) for module, names in symbols.items()
-    }
+    commit = library_commit(root)
+    modules: dict[str, ModuleEntry] = {}
+    for module, names in symbols.items():
+        entry = ModuleEntry(version=version, symbols=sorted(names))
+        if commit is not None:
+            entry["commit"] = commit
+        modules[module] = entry
     return BuildResult(dump_catalog(library, modules), unreadable)

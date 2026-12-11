@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "sb_hkdf.h": {
+            "version": "unknown",
             "symbols": [
                 "sb_hkdf_expand",
                 "sb_hkdf_extract",
@@ -13,6 +14,7 @@
             ]
         },
         "sb_hmac_drbg.h": {
+            "version": "unknown",
             "symbols": [
                 "sb_hmac_drbg_generate",
                 "sb_hmac_drbg_generate_additional_dummy",
@@ -23,6 +25,7 @@
             ]
         },
         "sb_hmac_sha256.h": {
+            "version": "unknown",
             "symbols": [
                 "sb_hmac_sha256",
                 "sb_hmac_sha256_finish",
@@ -32,6 +35,7 @@
             ]
         },
         "sb_sha256.h": {
+            "version": "unknown",
             "symbols": [
                 "sb_sha256_finish",
                 "sb_sha256_init",
@@ -40,6 +44,7 @@
             ]
         },
         "sb_sw_lib.h": {
+            "version": "unknown",
             "symbols": [
                 "sb_sw_composite_sign_unwrap_signature",
                 "sb_sw_composite_sign_wrap_message_digest",

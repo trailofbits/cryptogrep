@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -39,15 +40,18 @@ def test_build_go_catalog(tmp_path: Path) -> None:
     write(tmp_path / "aead" / "more.go", "package aead\nfunc Open() {}\n")
     write(tmp_path / "lib.go", "package lib\nfunc Seal() {}\n")
     result = build_catalog(
-        load_plugin("go"), tmp_path, "example", prefix="example.com/lib/"
+        load_plugin("go"), tmp_path, "example", "v1.2.0", prefix="example.com/lib/"
     )
     assert result.unreadable == []
     assert json.loads(result.catalog) == {
         "library": "example",
         "version": 3,
         "modules": {
-            "example.com/lib": {"symbols": ["Seal"]},
-            "example.com/lib/aead": {"symbols": ["NewAES256GCM", "Open"]},
+            "example.com/lib": {"version": "v1.2.0", "symbols": ["Seal"]},
+            "example.com/lib/aead": {
+                "version": "v1.2.0",
+                "symbols": ["NewAES256GCM", "Open"],
+            },
         },
     }
 
@@ -55,16 +59,46 @@ def test_build_go_catalog(tmp_path: Path) -> None:
 def test_build_cpp_catalog(tmp_path: Path) -> None:
     write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(const char *in);\n")
     write(tmp_path / "src" / "hash.c", "int lib_sha256(const char *in) { return 0; }\n")
-    result = build_catalog(load_plugin("cpp"), tmp_path, "lib")
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
     assert json.loads(result.catalog)["modules"] == {
-        "lib/hash.h": {"symbols": ["lib_sha256"]}
+        "lib/hash.h": {"version": "1.0", "symbols": ["lib_sha256"]}
     }
+
+
+def git(directory: Path, *arguments: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(directory), *arguments],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def test_build_records_the_commit_of_the_library_checkout(tmp_path: Path) -> None:
+    write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(void);\n")
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")
+    commit = git(tmp_path, "rev-parse", "HEAD")
+    for root in (tmp_path, tmp_path / "include", tmp_path / "include/lib/hash.h"):
+        result = build_catalog(load_plugin("cpp"), root, "lib", "1.0")
+        [entry] = json.loads(result.catalog)["modules"].values()
+        assert entry == {"version": "1.0", "commit": commit, "symbols": ["lib_sha256"]}
+
+
+def test_build_records_no_commit_outside_a_git_repository(tmp_path: Path) -> None:
+    write(tmp_path / "hash.h", "int lib_sha256(void);\n")
+    git(tmp_path, "init", "-q")  # a repository without commits has no HEAD
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0")
+    assert "commit" not in json.loads(result.catalog)["modules"]["hash.h"]
 
 
 def test_build_skips_excluded_paths(tmp_path: Path) -> None:
     write(tmp_path / "include" / "lib.h", "int lib_sha256(const char *in);\n")
     write(tmp_path / "test" / "include" / "t.h", "int test_md5(void);\n")
-    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", excludes=["test/"])
+    result = build_catalog(
+        load_plugin("cpp"), tmp_path, "lib", "1.0", excludes=["test/"]
+    )
     assert list(json.loads(result.catalog)["modules"]) == ["lib.h"]
 
 
@@ -82,7 +116,7 @@ def test_build_lists_unreadable_files(
         return definitions(path, root)
 
     monkeypatch.setattr(plugin, "definitions", failing_definitions)
-    result = build_catalog(plugin, tmp_path, "lib")
+    result = build_catalog(plugin, tmp_path, "lib", "1.0")
     assert result.unreadable == [bad]
     assert f"cannot read '{bad}'\n" in log_sink.getvalue()
     assert f"parsing '{good}'\n" in log_sink.getvalue()
@@ -103,7 +137,9 @@ def test_build_go_skips_code_the_go_tool_ignores(tmp_path: Path) -> None:
     ]:
         write(tmp_path / path, "package x\nfunc Hidden() {}\n")
     write(tmp_path / "pkg" / "p.go", "package pkg\nfunc Seal() {}\n")
-    result = build_catalog(load_plugin("go"), tmp_path, "example", prefix="ex.com/m")
+    result = build_catalog(
+        load_plugin("go"), tmp_path, "example", "1.0", prefix="ex.com/m"
+    )
     modules = json.loads(result.catalog)["modules"]
     assert list(modules) == ["ex.com/m/pkg"]
     assert list(modules["ex.com/m/pkg"]["symbols"]) == ["Seal"]
@@ -123,7 +159,7 @@ def test_go_definitions_keep_hidden_directory_names(tmp_path: Path) -> None:
 def test_build_go_joins_the_prefix_with_one_slash(tmp_path: Path, prefix: str) -> None:
     write(tmp_path / "lib.go", "package lib\nfunc Seal() {}\n")
     write(tmp_path / "aead" / "aead.go", "package aead\nfunc Open() {}\n")
-    result = build_catalog(load_plugin("go"), tmp_path, "example", prefix=prefix)
+    result = build_catalog(load_plugin("go"), tmp_path, "example", "1.0", prefix=prefix)
     modules = json.loads(result.catalog)["modules"]
     assert sorted(modules) == ["example.com/lib", "example.com/lib/aead"]
 
@@ -140,14 +176,14 @@ def test_build_cpp_joins_the_prefix_with_one_slash(
     tmp_path: Path, prefix: str, module: str
 ) -> None:
     write(tmp_path / "include" / "lib" / "hash.h", "int lib_sha256(const char *in);\n")
-    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", prefix=prefix)
+    result = build_catalog(load_plugin("cpp"), tmp_path, "lib", "1.0", prefix=prefix)
     assert list(json.loads(result.catalog)["modules"]) == [module]
 
 
 def test_a_built_catalog_finds_uses_of_the_library(tmp_path: Path) -> None:
     write(tmp_path / "lib" / "aead" / "aead.go", "package aead\nfunc Seal() {}\n")
     result = build_catalog(
-        load_plugin("go"), tmp_path / "lib", "Example", prefix="example.com/lib"
+        load_plugin("go"), tmp_path / "lib", "Example", "1.0", prefix="example.com/lib"
     )
     catalogs = tmp_path / "catalogs" / "go"
     write(catalogs / "example.json", result.catalog)

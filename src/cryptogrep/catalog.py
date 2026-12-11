@@ -27,8 +27,14 @@ CLASSIFICATION_SUFFIX = ".classification.json"
 
 
 class ModuleEntry(TypedDict):
-    """A module in a catalog: its symbols and, optionally, alternative paths."""
+    """
+    A module in a catalog: the version of the library it describes, the
+    commit of the library's Git checkout if there was one, its symbols and,
+    optionally, alternative paths.
+    """
 
+    version: str
+    commit: NotRequired[str]
     symbols: list[str]
     paths: NotRequired[list[str]]
 
@@ -59,7 +65,7 @@ class Catalog:
     symbols of a library's modules:
 
         {"library": "OpenSSL", "version": 3, "modules": {
-            "openssl/evp.h": {"paths": ["openssl/evp.h"], "symbols": ["EVP_rc4"]}}}
+            "openssl/evp.h": {"version": "3.4.0", "symbols": ["EVP_rc4"]}}}
 
     A classification file (`<library>.classification.json`, curated) says
     what the symbols are and do, by module default, prefix or exact symbol:
@@ -239,6 +245,8 @@ def dump_catalog(library: str, modules: Mapping[str, ModuleEntry]) -> str:
         "version": FORMAT_VERSION,
         "modules": {
             module: {
+                "version": entry["version"],
+                **({"commit": entry["commit"]} if "commit" in entry else {}),
                 **({"paths": list(entry["paths"])} if "paths" in entry else {}),
                 "symbols": sorted(set(entry["symbols"])),
             }

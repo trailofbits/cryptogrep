@@ -3,6 +3,7 @@
     "version": 3,
     "modules": {
         "openssl/evp.h": {
+            "version": "unknown",
             "symbols": {
                 "EVP_CIPHER_CTX_new": {
                     "primitive": [
@@ -32,6 +33,7 @@
             }
         },
         "openssl/rand.h": {
+            "version": "unknown",
             "symbols": {
                 "RAND_bytes": {
                     "primitive": "rng",
@@ -44,6 +46,7 @@
             }
         },
         "openssl/sha.h": {
+            "version": "unknown",
             "symbols": {
                 "SHA256": {
                     "algorithm": "SHA-256",

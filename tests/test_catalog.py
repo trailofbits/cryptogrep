@@ -13,9 +13,10 @@ from cryptogrep.model import Symbol
 from cryptogrep.validate import validate
 
 MODULES: dict[str, ModuleEntry] = {
-    "crypto/sha512": {"symbols": ["New", "Sum512"]},
-    "crypto/hmac": {"symbols": ["New"]},
+    "crypto/sha512": {"version": "1.0", "symbols": ["New", "Sum512"]},
+    "crypto/hmac": {"version": "1.0", "commit": "abc123", "symbols": ["New"]},
     "example.com/v2/aead": {
+        "version": "2.0",
         "paths": ["example.com/v2/aead", "example.com/aead"],
         "symbols": ["New"],
     },
@@ -96,7 +97,7 @@ def test_unclassified_symbols() -> None:
 
 def test_a_symbol_of_two_libraries_gives_two_hits() -> None:
     both = catalog()
-    modules = {"crypto/hmac": {"symbols": ["New"]}}
+    modules = {"crypto/hmac": {"version": "1.0", "symbols": ["New"]}}
     both.add_symbols({"library": "other", "version": 3, "modules": modules}, "'o'")
     assert [h.library for h in both.lookup(symbol("New", "crypto/hmac"))] == [
         "crypto",
@@ -122,7 +123,7 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     builtin, extra = tmp_path / "builtin", tmp_path / "extra"
     write(builtin / "crypto.json", CATALOG)
     write(builtin / "crypto.classification.json", CLASSIFICATION)
-    modules = {"crypto/sha512": {"symbols": ["Sum384"]}}
+    modules = {"crypto/sha512": {"version": "1.0", "symbols": ["Sum384"]}}
     write(extra / "more.json", {"library": "crypto", "version": 3, "modules": modules})
     loaded = Catalog()
     loaded.add_dirs([builtin, extra, tmp_path / "missing"])
@@ -143,8 +144,10 @@ def test_dump_catalog_validates_and_round_trips() -> None:
 
 
 def test_dump_catalog_sorts_symbols_and_drops_duplicates() -> None:
-    text = dump_catalog("x", {"m": {"symbols": ["b", "a", "b"]}})
-    assert json.loads(text)["modules"] == {"m": {"symbols": ["a", "b"]}}
+    text = dump_catalog("x", {"m": {"version": "1.0", "symbols": ["b", "a", "b"]}})
+    assert json.loads(text)["modules"] == {
+        "m": {"version": "1.0", "symbols": ["a", "b"]}
+    }
 
 
 def error(add: Callable[[Any, str], None], data: object) -> str:

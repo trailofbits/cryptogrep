@@ -407,6 +407,12 @@ def operation(options: ScanOptions, operation: str) -> None:
     metavar="NAME",
     help="Name of the library.",
 )
+@click.option(
+    "--library-version",
+    required=True,
+    metavar="VERSION",
+    help="Version of the library the catalog describes.",
+)
 @click.argument(
     "path",
     default=Path("."),
@@ -422,6 +428,7 @@ def operation(options: ScanOptions, operation: str) -> None:
 def build(
     language: str,
     library_name: str,
+    library_version: str,
     path: Path,
     library_prefix: str,
     excludes: tuple[str, ...],
@@ -435,6 +442,7 @@ def build(
             load_plugin(language),
             path,
             library_name,
+            library_version,
             library_prefix,
             excludes,
         )

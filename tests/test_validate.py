@@ -23,13 +23,46 @@ def classification(**default: object) -> dict[str, Any]:
 def test_valid_documents_pass() -> None:
     validate(
         "catalog",
-        {"library": "x", "version": 3, "modules": {"m": {"symbols": ["New"]}}},
+        {
+            "library": "x",
+            "version": 3,
+            "modules": {"m": {"version": "1.0", "symbols": ["New"]}},
+        },
         SOURCE,
     )
     validate(
         "classification",
         classification(algorithm="AES", key_bits={"unknown": "runtime-value"}),
         SOURCE,
+    )
+
+
+def test_catalog_modules_record_a_version_and_optionally_a_commit() -> None:
+    def catalog(**module: object) -> dict[str, Any]:
+        return {"library": "x", "version": 3, "modules": {"m": module}}
+
+    validate("catalog", catalog(version="v1.0", commit="abc", symbols=["N"]), SOURCE)
+    assert message("catalog", catalog(symbols=["N"])) == (
+        "'f.json': modules.m: missing 'version'"
+    )
+    assert message("catalog", catalog(version="", symbols=["N"])) == (
+        "'f.json': modules.m.version: must be a non-empty string"
+    )
+    assert message("catalog", catalog(version="1", commit=7, symbols=["N"])) == (
+        "'f.json': modules.m.commit: must be a non-empty string"
+    )
+
+
+def test_classification_modules_may_record_the_version_they_classify() -> None:
+    def data(**module: object) -> dict[str, Any]:
+        return {"library": "x", "version": 3, "modules": {"m": module}}
+
+    validate("classification", data(version="v1.0", default={}), SOURCE)
+    assert message("classification", data(version=1, default={})) == (
+        "'f.json': modules.m.version: must be a non-empty string"
+    )
+    assert message("classification", data(version="v1.0")) == (
+        "'f.json': modules.m: must have 'default', 'prefixes' or 'symbols'"
     )
 
 

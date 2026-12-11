@@ -37,11 +37,11 @@ func Hashes(data []byte) {
 }
 
 func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey, ecPriv *ecdsa.PrivateKey, edPriv ed25519.PrivateKey, der, digest []byte) {
-	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | encrypt |
-	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: RSASSA-PSS | sign |
-	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | sign |
+	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | encrypt |, OS-RNG | generate-random |
+	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: RSASSA-PSS | sign |, OS-RNG | generate-random |, SHA-256 | |
+	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | sign |, OS-RNG | generate-random |
 	ed25519.Sign(edPriv, digest)  // expect: Ed25519 | sign | 128
-	ecdsa.Sign(rand.Reader, ecPriv, digest)  // expect: ECDSA | sign |
+	ecdsa.Sign(rand.Reader, ecPriv, digest)  // expect: ECDSA | sign |, OS-RNG | generate-random |
 	elliptic.P224()  // expect: domain parameters (P-224) | | 112
 	elliptic.P256()  // expect: domain parameters (P-256) | | 128
 	x509.ParsePKCS1PrivateKey(der)  // expect: private key (RSA) | parse |

@@ -3,23 +3,302 @@
     "version": 3,
     "modules": {
         "crypto": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "note": "registers a hash implementation"
+            },
+            "symbols": {
+                "BLAKE2b_256": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 256-bit digest"
+                },
+                "BLAKE2b_384": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 384-bit digest"
+                },
+                "BLAKE2b_512": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 512-bit digest"
+                },
+                "BLAKE2s_256": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 256-bit digest"
+                },
+                "MD4": {
+                    "algorithm": "MD4",
+                    "note": "identifies the hash function"
+                },
+                "MD5": {
+                    "algorithm": "MD5",
+                    "note": "identifies the hash function"
+                },
+                "MD5SHA1": {
+                    "algorithm": "MD5-SHA1",
+                    "note": "identifies the hash function"
+                },
+                "RIPEMD160": {
+                    "algorithm": "RIPEMD-160",
+                    "note": "identifies the hash function"
+                },
+                "SHA1": {
+                    "algorithm": "SHA-1",
+                    "note": "identifies the hash function"
+                },
+                "SHA224": {
+                    "algorithm": "SHA-224",
+                    "note": "identifies the hash function"
+                },
+                "SHA256": {
+                    "algorithm": "SHA-256",
+                    "note": "identifies the hash function"
+                },
+                "SHA384": {
+                    "algorithm": "SHA-384",
+                    "note": "identifies the hash function"
+                },
+                "SHA512": {
+                    "algorithm": "SHA-512",
+                    "note": "identifies the hash function"
+                },
+                "SHA512_224": {
+                    "algorithm": "SHA-512-224",
+                    "note": "identifies the hash function"
+                },
+                "SHA512_256": {
+                    "algorithm": "SHA-512-256",
+                    "note": "identifies the hash function"
+                },
+                "SHA3_224": {
+                    "algorithm": "SHA3-224",
+                    "note": "identifies the hash function"
+                },
+                "SHA3_256": {
+                    "algorithm": "SHA3-256",
+                    "note": "identifies the hash function"
+                },
+                "SHA3_384": {
+                    "algorithm": "SHA3-384",
+                    "note": "identifies the hash function"
+                },
+                "SHA3_512": {
+                    "algorithm": "SHA3-512",
+                    "note": "identifies the hash function"
+                },
+                "MLDSAMu": {
+                    "algorithm": "ML-DSA",
+                    "note": "marks a message that is ML-DSA's external mu (FIPS 204), not a hash function"
+                },
+                "Hash": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "identifies a hash function; a conversion names one by its number"
+                },
+                "Hash.Available": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash.HashFunc": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash.New": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash.Size": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash.String": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Decapsulator": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Decapsulator.Decapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decapsulate"
+                },
+                "Decapsulator.Encapsulator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Encapsulator": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Encapsulator.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize"
+                },
+                "Encapsulator.Encapsulate": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encapsulate"
+                },
+                "Decrypter": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Decrypter.Decrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "Decrypter.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DecrypterOpts": {
+                    "note": "options for Decrypter.Decrypt, of any type"
+                },
+                "MessageSigner": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "MessageSigner.SignMessage": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "sign"
+                },
+                "Signer": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Signer.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Signer.Sign": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "sign"
+                },
+                "SignMessage": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "sign"
+                },
+                "SignerOpts": {
+                    "note": "options for Signer.Sign; HashFunc gives the hash"
+                },
+                "SignerOpts.HashFunc": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a private key of any type"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a public key of any type"
+                }
             }
         },
         "crypto/aes": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "AES",
                 "primitive": "block-cipher",
                 "key_bits": {
                     "unknown": "runtime-value"
                 }
+            },
+            "symbols": {
+                "BlockSize": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "KeySizeError": {
+                    "note": "an error value or type"
+                },
+                "KeySizeError.Error": {
+                    "note": "an error value or type"
+                }
             }
         },
         "crypto/cipher": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "prefixes": {
                 "NewCTR": {
                     "primitive": "block-cipher",
@@ -82,11 +361,179 @@
                         "argument": 1
                     },
                     "operation": "encrypt"
+                },
+                "AEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "AEAD.NonceSize": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "AEAD.Open": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AEAD.Overhead": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "AEAD.Seal": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "Block": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Block.BlockSize": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Block.Decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "Block.Encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "BlockMode": {
+                    "primitive": "block-cipher",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "BlockMode.BlockSize": {
+                    "primitive": "block-cipher",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "BlockMode.CryptBlocks": {
+                    "primitive": "block-cipher",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "Stream": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a stream cipher, or a block cipher in CTR, OFB or CFB mode"
+                },
+                "Stream.XORKeyStream": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a stream cipher, or a block cipher in CTR, OFB or CFB mode",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "StreamReader": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "wraps a Stream (field S)"
+                },
+                "StreamReader.Read": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "wraps a Stream (field S)",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "StreamWriter": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "wraps a Stream (field S)"
+                },
+                "StreamWriter.Close": {
+                    "note": "closes the underlying writer"
+                },
+                "StreamWriter.Write": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "wraps a Stream (field S)",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
                 }
             }
         },
         "crypto/des": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "NewCipher": {
                     "algorithm": "DES"
@@ -97,11 +544,25 @@
                         "unknown": "runtime-value"
                     },
                     "note": "2TDEA or 3TDEA, by the key's value"
+                },
+                "BlockSize": {
+                    "algorithm": [
+                        "DES",
+                        "3DES"
+                    ],
+                    "primitive": "block-cipher",
+                    "operation": "inspect"
+                },
+                "KeySizeError": {
+                    "note": "an error value or type"
+                },
+                "KeySizeError.Error": {
+                    "note": "an error value or type"
                 }
             }
         },
         "crypto/dsa": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "DSA",
                 "key_bits": {
@@ -143,11 +604,58 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "verify"
+                },
+                "ErrInvalidPublicKey": {
+                    "note": "an error value or type"
+                },
+                "L1024N160": {
+                    "algorithm": "DSA",
+                    "key_bits": 1024,
+                    "note": "parameter sizes L=1024, N=160"
+                },
+                "L2048N224": {
+                    "algorithm": "DSA",
+                    "key_bits": 2048,
+                    "note": "parameter sizes L=2048, N=224"
+                },
+                "L2048N256": {
+                    "algorithm": "DSA",
+                    "key_bits": 2048,
+                    "note": "parameter sizes L=2048, N=256"
+                },
+                "L3072N256": {
+                    "algorithm": "DSA",
+                    "key_bits": 3072,
+                    "note": "parameter sizes L=3072, N=256"
+                },
+                "Parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
                 }
             }
         },
         "crypto/ecdsa": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "prefixes": {
                 "Sign": {
                     "algorithm": "ECDSA",
@@ -178,11 +686,136 @@
                         "argument": 1
                     },
                     "operation": "generate-key"
+                },
+                "ParseRawPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "ParseUncompressedPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "material_format": "sec1"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PrivateKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "PrivateKey.D": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.ECDH": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "converts the key to a crypto/ecdh key"
+                },
+                "PrivateKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
+                },
+                "PrivateKey.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.Sign": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "sign"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PublicKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "material_format": "sec1"
+                },
+                "PublicKey.ECDH": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse",
+                    "note": "converts the key to a crypto/ecdh key"
+                },
+                "PublicKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
                 }
             }
         },
         "crypto/ed25519": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "GenerateKey": {
                     "algorithm": "Ed25519",
@@ -199,17 +832,77 @@
                 "Verify": {
                     "algorithm": "Ed25519",
                     "operation": "verify"
+                },
+                "Options": {
+                    "algorithm": "Ed25519",
+                    "note": "selects Ed25519, Ed25519ph or Ed25519ctx and a context"
+                },
+                "Options.HashFunc": {
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519"
+                },
+                "PrivateKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "compare"
+                },
+                "PrivateKey.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "PrivateKey.Seed": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize"
+                },
+                "PrivateKey.Sign": {
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "PrivateKeySize": {
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519"
+                },
+                "PublicKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "compare"
+                },
+                "PublicKeySize": {
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "SeedSize": {
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "SignatureSize": {
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "VerifyWithOptions": {
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
                 }
             }
         },
-        "crypto/edwards25519": {
-            "version": "unknown",
-            "default": {
-                "note": "field and group arithmetic used by Ed25519"
-            }
-        },
         "crypto/elliptic": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "P224": {
                     "asset_type": "related-crypto-material",
@@ -275,11 +968,121 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     }
+                },
+                "Curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Curve.Add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "Curve.Double": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "Curve.ScalarBaseMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "Curve.ScalarMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "Curve.IsOnCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "validate"
+                },
+                "Curve.Params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "CurveParams": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "CurveParams.Add": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "CurveParams.Double": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "CurveParams.ScalarBaseMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "CurveParams.ScalarMult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "low-level curve arithmetic (deprecated)"
+                },
+                "CurveParams.IsOnCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "CurveParams.Params": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
                 }
             }
         },
         "crypto/hmac": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "New": {
                     "algorithm": "HMAC",
@@ -295,21 +1098,25 @@
                 }
             }
         },
-        "crypto/macOS": {
-            "version": "unknown",
-            "default": {
-                "note": "bindings to the macOS Security framework"
-            }
-        },
         "crypto/md5": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "MD5",
                 "operation": "hash"
+            },
+            "symbols": {
+                "BlockSize": {
+                    "algorithm": "MD5",
+                    "operation": "inspect"
+                },
+                "Size": {
+                    "algorithm": "MD5",
+                    "operation": "inspect"
+                }
             }
         },
         "crypto/rand": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "Read": {
                     "algorithm": "OS-RNG",
@@ -330,23 +1137,45 @@
                         "argument": 1
                     },
                     "operation": "generate-random"
+                },
+                "Reader": {
+                    "algorithm": "OS-RNG",
+                    "operation": "generate-random"
+                },
+                "Text": {
+                    "algorithm": "OS-RNG",
+                    "operation": "generate-random"
                 }
             }
         },
-        "crypto/randutil": {
-            "version": "unknown",
-            "default": {
-                "note": "makes the bytes read from a random source nondeterministic"
-            }
-        },
         "crypto/rc4": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "RC4"
+            },
+            "symbols": {
+                "Cipher.Reset": {
+                    "asset_type": "utility",
+                    "operation": "zeroize",
+                    "note": "zeroes the RC4 key data"
+                },
+                "Cipher.XORKeyStream": {
+                    "algorithm": "RC4",
+                    "operation": [
+                        "encrypt",
+                        "decrypt"
+                    ]
+                },
+                "KeySizeError": {
+                    "note": "an error value or type"
+                },
+                "KeySizeError.Error": {
+                    "note": "an error value or type"
+                }
             }
         },
         "crypto/rsa": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "DecryptOAEP": {
                     "algorithm": "RSAES-OAEP",
@@ -450,18 +1279,306 @@
                         "argument": 2
                     },
                     "operation": "verify"
+                },
+                "CRTValue": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "CRT values of a multi-prime key"
+                },
+                "EncryptOAEPWithOptions": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "encrypt"
+                },
+                "ErrDecryption": {
+                    "note": "an error value or type"
+                },
+                "ErrMessageTooLong": {
+                    "note": "an error value or type"
+                },
+                "ErrVerification": {
+                    "note": "an error value or type"
+                },
+                "OAEPOptions": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "options for OAEP decryption and EncryptOAEPWithOptions"
+                },
+                "OAEPOptions.Hash": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "OAEPOptions.Label": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure"
+                },
+                "OAEPOptions.MGFHash": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the MGF1 hash"
+                },
+                "PKCS1v15DecryptOptions": {
+                    "algorithm": "RSAES-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "options for PKCS #1 v1.5 decryption"
+                },
+                "PSSOptions": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "options for PSS signing and verification"
+                },
+                "PSSOptions.Hash": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PSSOptions.HashFunc": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PSSOptions.SaltLength": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure"
+                },
+                "PSSSaltLengthAuto": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "salt length setting"
+                },
+                "PSSSaltLengthEqualsHash": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "salt length setting"
+                },
+                "PrecomputedValues": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "precomputed CRT values of a private key"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PrivateKey.D": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.Decrypt": {
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSAES-PKCS1"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "note": "argument 3 (opts) selects OAEP or PKCS #1 v1.5"
+                },
+                "PrivateKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
+                },
+                "PrivateKey.Precompute": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "precomputes CRT values"
+                },
+                "PrivateKey.Primes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.Sign": {
+                    "algorithm": [
+                        "RSASSA-PKCS1",
+                        "RSASSA-PSS"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "sign",
+                    "note": "argument 3 (opts) selects PSS or PKCS #1 v1.5 and the hash"
+                },
+                "PrivateKey.Validate": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "validate"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PublicKey.E": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
+                },
+                "PublicKey.N": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey.Size": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
                 }
             }
         },
         "crypto/sha1": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "SHA-1",
                 "operation": "hash"
+            },
+            "symbols": {
+                "BlockSize": {
+                    "algorithm": "SHA-1",
+                    "operation": "inspect"
+                },
+                "Size": {
+                    "algorithm": "SHA-1",
+                    "operation": "inspect"
+                }
             }
         },
         "crypto/sha256": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "SHA-256",
                 "operation": "hash"
@@ -475,10 +1592,24 @@
                     "algorithm": "SHA-224",
                     "operation": "hash"
                 }
+            },
+            "symbols": {
+                "BlockSize": {
+                    "algorithm": "SHA-256",
+                    "operation": "inspect"
+                },
+                "Size": {
+                    "algorithm": "SHA-256",
+                    "operation": "inspect"
+                },
+                "Size224": {
+                    "algorithm": "SHA-224",
+                    "operation": "inspect"
+                }
             }
         },
         "crypto/sha512": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "algorithm": "SHA-512",
                 "operation": "hash"
@@ -508,17 +1639,33 @@
                     "algorithm": "SHA-512-256",
                     "operation": "hash"
                 }
+            },
+            "symbols": {
+                "BlockSize": {
+                    "algorithm": "SHA-512",
+                    "operation": "inspect"
+                },
+                "Size": {
+                    "algorithm": "SHA-512",
+                    "operation": "inspect"
+                },
+                "Size224": {
+                    "algorithm": "SHA-512-224",
+                    "operation": "inspect"
+                },
+                "Size256": {
+                    "algorithm": "SHA-512-256",
+                    "operation": "inspect"
+                },
+                "Size384": {
+                    "algorithm": "SHA-384",
+                    "operation": "inspect"
+                }
             }
         },
         "crypto/subtle": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
-                "AnyOverlap": {
-                    "note": "checks whether two slices overlap"
-                },
-                "InexactOverlap": {
-                    "note": "checks whether two slices overlap"
-                },
                 "ConstantTimeByteEq": {
                     "asset_type": "utility",
                     "operation": "compare"
@@ -542,11 +1689,19 @@
                 "ConstantTimeSelect": {
                     "asset_type": "utility",
                     "note": "constant-time conditional select"
+                },
+                "WithDataIndependentTiming": {
+                    "asset_type": "utility",
+                    "note": "runs a function with data-independent timing enabled"
+                },
+                "XORBytes": {
+                    "asset_type": "utility",
+                    "note": "XORs byte slices"
                 }
             }
         },
         "crypto/tls": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "default": {
                 "asset_type": "protocol",
                 "protocol": "tls",
@@ -593,11 +1748,1330 @@
                     },
                     "operation": "parse",
                     "material_format": "pem"
+                },
+                "TLS_AES_128_GCM_SHA256": [
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_256_GCM_SHA384": [
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_CHACHA20_POLY1305_SHA256": [
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-256",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": "ECDSA",
+                        "curve": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: ECDSA signature"
+                    },
+                    {
+                        "algorithm": "RC4",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-256",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_ECDHE_RSA_WITH_RC4_128_SHA": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS key exchange: ephemeral ECDH"
+                    },
+                    {
+                        "algorithm": [
+                            "RSASSA-PKCS1",
+                            "RSASSA-PSS"
+                        ],
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "hash": {
+                            "unknown": "negotiated"
+                        },
+                        "note": "TLS authentication: RSA signature"
+                    },
+                    {
+                        "algorithm": "RC4",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_RSA_WITH_3DES_EDE_CBC_SHA": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_RSA_WITH_AES_128_CBC_SHA": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_RSA_WITH_AES_128_CBC_SHA256": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-256",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_RSA_WITH_AES_128_GCM_SHA256": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_RSA_WITH_AES_256_CBC_SHA": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "AES-CBC",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_RSA_WITH_AES_256_GCM_SHA384": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "TLS-PRF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.2 PRF"
+                    }
+                ],
+                "TLS_RSA_WITH_RC4_128_SHA": [
+                    {
+                        "algorithm": "RSAES-PKCS1",
+                        "key_bits": {
+                            "unknown": "set-elsewhere"
+                        },
+                        "note": "TLS key exchange: RSA key transport"
+                    },
+                    {
+                        "algorithm": "RC4",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-1",
+                        "note": "TLS record MAC"
+                    }
+                ],
+                "TLS_FALLBACK_SCSV": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a signalling value against version downgrades, not a cipher suite"
+                },
+                "AlertError": {
+                    "note": "an error value or type"
+                },
+                "AlertError.Error": {
+                    "note": "an error value or type"
+                },
+                "CertificateVerificationError": {
+                    "note": "an error value or type"
+                },
+                "CertificateVerificationError.Error": {
+                    "note": "an error value or type"
+                },
+                "CertificateVerificationError.Unwrap": {
+                    "note": "an error value or type"
+                },
+                "ECHRejectionError": {
+                    "note": "an error value or type"
+                },
+                "ECHRejectionError.Error": {
+                    "note": "an error value or type"
+                },
+                "RecordHeaderError": {
+                    "note": "an error value or type"
+                },
+                "RecordHeaderError.Error": {
+                    "note": "an error value or type"
+                },
+                "Certificate": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a certificate chain and its private key"
+                },
+                "Certificate.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertificateRequestInfo": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "CertificateRequestInfo.Context": {
+                    "note": "the handshake's context"
+                },
+                "CertificateRequestInfo.SupportsCertificate": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientHelloInfo": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientHelloInfo.Context": {
+                    "note": "the handshake's context"
+                },
+                "ClientHelloInfo.SupportsCertificate": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "CipherSuite": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientAuthType.String": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientSessionState.ResumptionState": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "Config.DecryptTicket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "decrypt"
+                },
+                "Config.EncryptTicket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "encrypt"
+                },
+                "Conn.Close": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.CloseWrite": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.LocalAddr": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.NetConn": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.RemoteAddr": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.SetDeadline": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.SetReadDeadline": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.SetWriteDeadline": {
+                    "note": "network connection plumbing"
+                },
+                "Conn.ConnectionState": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "Conn.OCSPResponse": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "Conn.Read": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    }
+                },
+                "Conn.Write": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    }
+                },
+                "Conn.VerifyHostname": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate"
+                },
+                "ConnectionState": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ConnectionState.ExportKeyingMaterial": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "derive-key"
+                },
+                "CurveID.String": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SignatureScheme.String": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "VersionName": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SessionState.Bytes": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "serialize"
+                },
+                "ParseSessionState": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "parse"
+                },
+                "CurveP256": {
+                    "algorithm": "ECDH",
+                    "curve": "P-256",
+                    "note": "TLS key exchange group"
+                },
+                "CurveP384": {
+                    "algorithm": "ECDH",
+                    "curve": "P-384",
+                    "note": "TLS key exchange group"
+                },
+                "CurveP521": {
+                    "algorithm": "ECDH",
+                    "curve": "P-521",
+                    "note": "TLS key exchange group"
+                },
+                "X25519": {
+                    "algorithm": "X25519",
+                    "note": "TLS key exchange group"
+                },
+                "MLKEM1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "note": "TLS key exchange group"
+                },
+                "SecP256r1MLKEM768": {
+                    "algorithm": "SecP256r1MLKEM768",
+                    "note": "TLS key exchange group"
+                },
+                "SecP384r1MLKEM1024": {
+                    "algorithm": "SecP384r1MLKEM1024",
+                    "note": "TLS key exchange group"
+                },
+                "X25519MLKEM768": {
+                    "algorithm": "X25519MLKEM768",
+                    "note": "TLS key exchange group"
+                },
+                "ECDSAWithP256AndSHA256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256",
+                    "note": "TLS signature scheme"
+                },
+                "ECDSAWithP384AndSHA384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "TLS signature scheme"
+                },
+                "ECDSAWithP521AndSHA512": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512",
+                    "note": "TLS signature scheme"
+                },
+                "ECDSAWithSHA1": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "TLS 1.2 signature scheme"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519",
+                    "note": "TLS signature scheme"
+                },
+                "MLDSA44": {
+                    "algorithm": "ML-DSA-44",
+                    "note": "TLS signature scheme"
+                },
+                "MLDSA65": {
+                    "algorithm": "ML-DSA-65",
+                    "note": "TLS signature scheme"
+                },
+                "MLDSA87": {
+                    "algorithm": "ML-DSA-87",
+                    "note": "TLS signature scheme"
+                },
+                "PKCS1WithSHA1": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "TLS signature scheme"
+                },
+                "PKCS1WithSHA256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "TLS signature scheme"
+                },
+                "PKCS1WithSHA384": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "TLS signature scheme"
+                },
+                "PKCS1WithSHA512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "TLS signature scheme"
+                },
+                "PSSWithSHA256": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "TLS signature scheme"
+                },
+                "PSSWithSHA384": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "TLS signature scheme"
+                },
+                "PSSWithSHA512": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "TLS signature scheme"
+                },
+                "EncryptedClientHelloKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "an Encrypted Client Hello key: its configuration and HPKE private key"
+                },
+                "VersionSSL30": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl3"
+                },
+                "VersionTLS10": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.0"
+                },
+                "VersionTLS11": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.1"
+                },
+                "VersionTLS12": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.2"
+                },
+                "VersionTLS13": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3"
+                },
+                "QUICClient": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConfig": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.Close": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.ConnectionState": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "inspect",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.HandleData": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.NextEvent": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "inspect",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.SendSessionTicket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.SetTransportParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.Start": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICConn.StoreSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevel": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevel.String": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "inspect",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevelApplication": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevelEarly": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevelHandshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEncryptionLevelInitial": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICErrorEvent": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEvent": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICEventKind": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICHandshakeDone": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICNoEvent": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICRejectedEarlyData": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICResumeSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICServer": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICSessionTicketOptions": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICSetReadSecret": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICSetWriteSecret": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICStoreSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICTransportParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICTransportParametersRequired": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
+                },
+                "QUICWriteData": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "operation": "configure",
+                    "note": "TLS 1.3 for QUIC (RFC 9001)"
                 }
             }
         },
         "crypto/x509": {
-            "version": "unknown",
+            "version": "go1.27.5",
             "symbols": {
                 "CreateCertificate": {
                     "asset_type": "certificate",
@@ -773,7 +3247,1932 @@
                     },
                     "operation": "parse",
                     "material_format": "spki"
+                },
+                "CertPool": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a set of certificates, e.g. trusted roots"
+                },
+                "CertPool.AddCert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "CertPool.AddCertWithConstraint": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "CertPool.AppendCertsFromPEM": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "reads PEM certificates"
+                },
+                "CertPool.Clone": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "copies the pool"
+                },
+                "CertPool.Equal": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "CertPool.Subjects": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "Certificate.CheckCRLSignature": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "Certificate.CheckSignature": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "Certificate.CheckSignatureFrom": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "Certificate.CreateCRL": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "Certificate.Equal": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "Certificate.IsCA": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.KeyUsage": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.PublicKeyAlgorithm": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.SignatureAlgorithm": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.Verify": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate"
+                },
+                "Certificate.VerifyHostname": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate"
+                },
+                "CertificateRequest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-signing-request",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "CertificateRequest.CheckSignature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-signing-request",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "CertificateRequest.SignatureAlgorithm": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-signing-request",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "ParseRevocationList": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "RevocationList": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "RevocationList.CheckSignatureFrom": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "RevocationListEntry": {
+                    "note": "an entry of a certificate revocation list"
+                },
+                "SetFallbackRoots": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "options for Certificate.Verify"
+                },
+                "PEMCipher": {
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "PEMCipher3DES": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cbc",
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "PEMCipherAES128": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 128,
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "PEMCipherAES192": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 192,
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "PEMCipherAES256": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 256,
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "PEMCipherDES": {
+                    "algorithm": "DES",
+                    "mode": "cbc",
+                    "note": "RFC 1423 PEM encryption cipher"
+                },
+                "DSA": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "certificate public key algorithm"
+                },
+                "ECDSA": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "certificate public key algorithm"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519",
+                    "note": "certificate public key algorithm"
+                },
+                "MLDSA": {
+                    "algorithm": "ML-DSA",
+                    "note": "certificate public key algorithm"
+                },
+                "RSA": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "certificate public key algorithm"
+                },
+                "UnknownPublicKeyAlgorithm": {
+                    "note": "an unknown certificate public key algorithm"
+                },
+                "PublicKeyAlgorithm": {
+                    "note": "the type of the certificate public key algorithm constants"
+                },
+                "PublicKeyAlgorithm.String": {
+                    "note": "the name of a certificate public key algorithm"
+                },
+                "SignatureAlgorithm": {
+                    "note": "the type of the certificate signature algorithm constants"
+                },
+                "SignatureAlgorithm.String": {
+                    "note": "the name of a certificate signature algorithm"
+                },
+                "UnknownSignatureAlgorithm": {
+                    "note": "an unknown certificate signature algorithm"
+                },
+                "PureEd25519": {
+                    "algorithm": "Ed25519",
+                    "note": "certificate signature algorithm"
+                },
+                "MLDSA44": {
+                    "algorithm": "ML-DSA-44",
+                    "note": "certificate signature algorithm"
+                },
+                "MLDSA65": {
+                    "algorithm": "ML-DSA-65",
+                    "note": "certificate signature algorithm"
+                },
+                "MLDSA87": {
+                    "algorithm": "ML-DSA-87",
+                    "note": "certificate signature algorithm"
+                },
+                "DSAWithSHA1": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "certificate signature algorithm"
+                },
+                "DSAWithSHA256": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "certificate signature algorithm"
+                },
+                "ECDSAWithSHA1": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "certificate signature algorithm"
+                },
+                "ECDSAWithSHA256": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "certificate signature algorithm"
+                },
+                "ECDSAWithSHA384": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "certificate signature algorithm"
+                },
+                "ECDSAWithSHA512": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "certificate signature algorithm"
+                },
+                "MD2WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD2",
+                    "note": "certificate signature algorithm"
+                },
+                "MD5WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD5",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA1WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA256WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA384WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA512WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA256WithRSAPSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA384WithRSAPSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "certificate signature algorithm"
+                },
+                "SHA512WithRSAPSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "certificate signature algorithm"
+                },
+                "ErrUnsupportedAlgorithm": {
+                    "note": "an error value or type"
+                },
+                "IncorrectPasswordError": {
+                    "note": "an error value or type"
+                },
+                "OIDFromASN1OID": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OIDFromInts": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "ParseOID": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "PolicyMapping": {
+                    "note": "a certificate policy mapping"
+                },
+                "InvalidReason": {
+                    "note": "why a certificate is invalid"
+                },
+                "KeyUsage": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsage.String": {
+                    "note": "certificate key usage bits"
+                },
+                "ExtKeyUsage": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsage.OID": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsage.String": {
+                    "note": "certificate extended key usage"
+                },
+                "CertificateInvalidError": {
+                    "note": "an error value or type"
+                },
+                "CertificateInvalidError.Error": {
+                    "note": "an error value or type"
+                },
+                "ConstraintViolationError": {
+                    "note": "an error value or type"
+                },
+                "ConstraintViolationError.Error": {
+                    "note": "an error value or type"
+                },
+                "ExtKeyUsageAny": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageClientAuth": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageCodeSigning": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageEmailProtection": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageIPSECEndSystem": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageIPSECTunnel": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageIPSECUser": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageMicrosoftCommercialCodeSigning": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageMicrosoftKernelCodeSigning": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageMicrosoftServerGatedCrypto": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageNetscapeServerGatedCrypto": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageOCSPSigning": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageServerAuth": {
+                    "note": "certificate extended key usage"
+                },
+                "ExtKeyUsageTimeStamping": {
+                    "note": "certificate extended key usage"
+                },
+                "HostnameError": {
+                    "note": "an error value or type"
+                },
+                "HostnameError.Error": {
+                    "note": "an error value or type"
+                },
+                "InsecureAlgorithmError": {
+                    "note": "an error value or type"
+                },
+                "InsecureAlgorithmError.Error": {
+                    "note": "an error value or type"
+                },
+                "KeyUsageCRLSign": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageCertSign": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageContentCommitment": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageDataEncipherment": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageDecipherOnly": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageDigitalSignature": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageEncipherOnly": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageKeyAgreement": {
+                    "note": "certificate key usage bits"
+                },
+                "KeyUsageKeyEncipherment": {
+                    "note": "certificate key usage bits"
+                },
+                "OID": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.AppendBinary": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.AppendText": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.Equal": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.EqualASN1OID": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.MarshalBinary": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.MarshalText": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.String": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.UnmarshalBinary": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "OID.UnmarshalText": {
+                    "note": "an ASN.1 object identifier"
+                },
+                "SystemRootsError": {
+                    "note": "an error value or type"
+                },
+                "SystemRootsError.Error": {
+                    "note": "an error value or type"
+                },
+                "SystemRootsError.Unwrap": {
+                    "note": "an error value or type"
+                },
+                "UnhandledCriticalExtension": {
+                    "note": "an error value or type"
+                },
+                "UnhandledCriticalExtension.Error": {
+                    "note": "an error value or type"
+                },
+                "UnknownAuthorityError": {
+                    "note": "an error value or type"
+                },
+                "UnknownAuthorityError.Error": {
+                    "note": "an error value or type"
+                },
+                "VerifyOptions.CertificatePolicies": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.CurrentTime": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.DNSName": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.Intermediates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.KeyUsages": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.MaxConstraintComparisions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "VerifyOptions.Roots": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "CANotAuthorizedForExtKeyUsage": {
+                    "note": "why a certificate is invalid"
+                },
+                "CANotAuthorizedForThisName": {
+                    "note": "why a certificate is invalid"
+                },
+                "Expired": {
+                    "note": "why a certificate is invalid"
+                },
+                "IncompatibleUsage": {
+                    "note": "why a certificate is invalid"
+                },
+                "NameConstraintsWithoutSANs": {
+                    "note": "why a certificate is invalid"
+                },
+                "NameMismatch": {
+                    "note": "why a certificate is invalid"
+                },
+                "NoValidChains": {
+                    "note": "why a certificate is invalid"
+                },
+                "NotAuthorizedToSign": {
+                    "note": "why a certificate is invalid"
+                },
+                "TooManyConstraints": {
+                    "note": "why a certificate is invalid"
+                },
+                "TooManyIntermediates": {
+                    "note": "why a certificate is invalid"
+                },
+                "UnconstrainedName": {
+                    "note": "why a certificate is invalid"
                 }
+            }
+        },
+        "crypto/boring": {
+            "version": "go1.27.5",
+            "symbols": {
+                "Enabled": {
+                    "note": "reports whether BoringCrypto is in use"
+                }
+            }
+        },
+        "crypto/fips140": {
+            "version": "go1.27.5",
+            "default": {
+                "note": "reports or changes whether the FIPS 140-3 mode is enabled or enforced"
+            }
+        },
+        "crypto/ecdh": {
+            "version": "go1.27.5",
+            "symbols": {
+                "Curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Curve.GenerateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "Curve.NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "Curve.NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "KeyExchanger": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "KeyExchanger.Curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyExchanger.ECDH": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "KeyExchanger.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "P256": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": "P-256"
+                },
+                "P384": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": "P-384"
+                },
+                "P521": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": "P-521"
+                },
+                "X25519": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "X25519",
+                    "curve": "Curve25519"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PrivateKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "PrivateKey.Curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.ECDH": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "PrivateKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
+                },
+                "PrivateKey.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PublicKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "PublicKey.Curve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "compare"
+                }
+            }
+        },
+        "crypto/hkdf": {
+            "version": "go1.27.5",
+            "symbols": {
+                "Expand": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key"
+                },
+                "Extract": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key"
+                },
+                "Key": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key"
+                }
+            }
+        },
+        "crypto/pbkdf2": {
+            "version": "go1.27.5",
+            "symbols": {
+                "Key": {
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key"
+                }
+            }
+        },
+        "crypto/hpke": {
+            "version": "go1.27.5",
+            "symbols": {
+                "AEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "an HPKE AEAD"
+                },
+                "AEAD.ID": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "AES128GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "HPKE AEAD"
+                },
+                "AES256GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "HPKE AEAD"
+                },
+                "ChaCha20Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "note": "HPKE AEAD"
+                },
+                "ExportOnly": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the export-only HPKE AEAD: no encryption, only exported secrets"
+                },
+                "KDF": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "an HPKE KDF"
+                },
+                "KDF.ID": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "HKDFSHA256": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "note": "HPKE KDF"
+                },
+                "HKDFSHA384": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-384",
+                    "note": "HPKE KDF"
+                },
+                "HKDFSHA512": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "note": "HPKE KDF"
+                },
+                "SHAKE128": {
+                    "algorithm": "SHAKE128",
+                    "note": "HPKE KDF"
+                },
+                "SHAKE256": {
+                    "algorithm": "SHAKE256",
+                    "note": "HPKE KDF"
+                },
+                "KEM": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "an HPKE KEM"
+                },
+                "KEM.DeriveKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key",
+                    "note": "derives a key pair from input keying material"
+                },
+                "KEM.GenerateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "KEM.ID": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KEM.NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse"
+                },
+                "KEM.NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse"
+                },
+                "DHKEM": {
+                    "algorithm": "DHKEM",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "HPKE KEM"
+                },
+                "MLKEM768": {
+                    "algorithm": "ML-KEM-768",
+                    "note": "HPKE KEM"
+                },
+                "MLKEM1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "note": "HPKE KEM"
+                },
+                "MLKEM768P256": {
+                    "algorithm": "SecP256r1MLKEM768",
+                    "note": "HPKE KEM"
+                },
+                "MLKEM768X25519": {
+                    "algorithm": "X25519MLKEM768",
+                    "note": "HPKE KEM"
+                },
+                "MLKEM1024P384": {
+                    "algorithm": "SecP384r1MLKEM1024",
+                    "note": "HPKE KEM"
+                },
+                "NewAEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE AEAD with the given ID"
+                },
+                "NewKDF": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE KDF with the given ID"
+                },
+                "NewKEM": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE KEM with the given ID"
+                },
+                "NewDHKEMPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DHKEM",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse"
+                },
+                "NewDHKEMPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DHKEM",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "parse"
+                },
+                "NewHybridPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDH-MLKEM",
+                    "operation": "parse"
+                },
+                "NewHybridPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ECDH-MLKEM",
+                    "operation": "parse"
+                },
+                "NewMLKEMPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM",
+                    "operation": "parse"
+                },
+                "NewMLKEMPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM",
+                    "operation": "parse"
+                },
+                "NewRecipient": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decapsulate"
+                },
+                "NewSender": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encapsulate"
+                },
+                "Open": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt"
+                },
+                "Seal": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PrivateKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize"
+                },
+                "PrivateKey.KEM": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "PrivateKey.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "PublicKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "serialize"
+                },
+                "PublicKey.KEM": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Recipient": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "Recipient.Export": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "Recipient.Open": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt"
+                },
+                "Sender": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "Sender.Export": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "derive-key"
+                },
+                "Sender.Seal": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt"
+                }
+            }
+        },
+        "crypto/mldsa": {
+            "version": "go1.27.5",
+            "symbols": {
+                "GenerateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "generate-key",
+                    "note": "argument 1 gives the parameter set"
+                },
+                "NewPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "argument 1 gives the parameter set"
+                },
+                "NewPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "parse",
+                    "note": "argument 1 gives the parameter set"
+                },
+                "Options": {
+                    "algorithm": "ML-DSA",
+                    "note": "signing options: a context string"
+                },
+                "Options.HashFunc": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "Parameters": {
+                    "algorithm": "ML-DSA",
+                    "note": "an ML-DSA parameter set"
+                },
+                "Parameters.PublicKeySize": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "Parameters.SignatureSize": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "Parameters.String": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA"
+                },
+                "PrivateKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-DSA",
+                    "operation": "serialize"
+                },
+                "PrivateKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "compare"
+                },
+                "PrivateKey.Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "PrivateKey.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "PrivateKey.Sign": {
+                    "algorithm": "ML-DSA",
+                    "operation": "sign"
+                },
+                "PrivateKey.SignDeterministic": {
+                    "algorithm": "ML-DSA",
+                    "operation": "sign"
+                },
+                "PrivateKeySize": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA"
+                },
+                "PublicKey.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "serialize"
+                },
+                "PublicKey.Equal": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA",
+                    "operation": "compare"
+                },
+                "PublicKey.Parameters": {
+                    "algorithm": "ML-DSA",
+                    "operation": "inspect"
+                },
+                "Verify": {
+                    "algorithm": "ML-DSA",
+                    "operation": "verify"
+                },
+                "MLDSA44": {
+                    "algorithm": "ML-DSA-44"
+                },
+                "MLDSA44PublicKeySize": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "inspect"
+                },
+                "MLDSA44SignatureSize": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "inspect"
+                },
+                "MLDSA65": {
+                    "algorithm": "ML-DSA-65"
+                },
+                "MLDSA65PublicKeySize": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "inspect"
+                },
+                "MLDSA65SignatureSize": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "inspect"
+                },
+                "MLDSA87": {
+                    "algorithm": "ML-DSA-87"
+                },
+                "MLDSA87PublicKeySize": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "inspect"
+                },
+                "MLDSA87SignatureSize": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "inspect"
+                }
+            }
+        },
+        "crypto/mlkem": {
+            "version": "go1.27.5",
+            "symbols": {
+                "SeedSize": {
+                    "algorithm": "ML-KEM",
+                    "operation": "inspect"
+                },
+                "SharedKeySize": {
+                    "algorithm": "ML-KEM",
+                    "operation": "inspect"
+                },
+                "CiphertextSize768": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "inspect"
+                },
+                "EncapsulationKeySize768": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "inspect"
+                },
+                "DecapsulationKey768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768"
+                },
+                "DecapsulationKey768.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize"
+                },
+                "DecapsulationKey768.Decapsulate": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "decapsulate"
+                },
+                "DecapsulationKey768.EncapsulationKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "inspect"
+                },
+                "DecapsulationKey768.Encapsulator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "inspect"
+                },
+                "EncapsulationKey768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768"
+                },
+                "EncapsulationKey768.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize"
+                },
+                "EncapsulationKey768.Encapsulate": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "encapsulate"
+                },
+                "GenerateKey768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "generate-key"
+                },
+                "NewDecapsulationKey768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "parse",
+                    "note": "from a seed"
+                },
+                "NewEncapsulationKey768": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "parse"
+                },
+                "CiphertextSize1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "inspect"
+                },
+                "EncapsulationKeySize1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "inspect"
+                },
+                "DecapsulationKey1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024"
+                },
+                "DecapsulationKey1024.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize"
+                },
+                "DecapsulationKey1024.Decapsulate": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "decapsulate"
+                },
+                "DecapsulationKey1024.EncapsulationKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "inspect"
+                },
+                "DecapsulationKey1024.Encapsulator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "inspect"
+                },
+                "EncapsulationKey1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024"
+                },
+                "EncapsulationKey1024.Bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize"
+                },
+                "EncapsulationKey1024.Encapsulate": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "encapsulate"
+                },
+                "GenerateKey1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "generate-key"
+                },
+                "NewDecapsulationKey1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "parse",
+                    "note": "from a seed"
+                },
+                "NewEncapsulationKey1024": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "parse"
+                }
+            }
+        },
+        "crypto/sha3": {
+            "version": "go1.27.5",
+            "symbols": {
+                "SHA3": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ]
+                },
+                "SHA3.Clone": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "note": "copies the hash state"
+                },
+                "SHA3.Size": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "inspect"
+                },
+                "SHA3.Sum": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "hash"
+                },
+                "SHAKE": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ]
+                },
+                "SHAKE.Read": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "hash"
+                },
+                "SHA3.AppendBinary": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "serialize"
+                },
+                "SHA3.MarshalBinary": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "serialize"
+                },
+                "SHA3.UnmarshalBinary": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "parse"
+                },
+                "SHA3.BlockSize": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "inspect"
+                },
+                "SHA3.Reset": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "hash"
+                },
+                "SHA3.Write": {
+                    "algorithm": [
+                        "SHA3-224",
+                        "SHA3-256",
+                        "SHA3-384",
+                        "SHA3-512"
+                    ],
+                    "operation": "hash"
+                },
+                "SHAKE.AppendBinary": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "serialize"
+                },
+                "SHAKE.MarshalBinary": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "serialize"
+                },
+                "SHAKE.UnmarshalBinary": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "parse"
+                },
+                "SHAKE.BlockSize": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "inspect"
+                },
+                "SHAKE.Reset": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "hash"
+                },
+                "SHAKE.Write": {
+                    "algorithm": [
+                        "SHAKE128",
+                        "SHAKE256",
+                        "cSHAKE128",
+                        "cSHAKE256"
+                    ],
+                    "operation": "hash"
+                },
+                "New224": {
+                    "algorithm": "SHA3-224",
+                    "operation": "hash"
+                },
+                "Sum224": {
+                    "algorithm": "SHA3-224",
+                    "operation": "hash"
+                },
+                "New256": {
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "Sum256": {
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "New384": {
+                    "algorithm": "SHA3-384",
+                    "operation": "hash"
+                },
+                "Sum384": {
+                    "algorithm": "SHA3-384",
+                    "operation": "hash"
+                },
+                "New512": {
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "Sum512": {
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "NewSHAKE128": {
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "SumSHAKE128": {
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "NewCSHAKE128": {
+                    "algorithm": "cSHAKE128",
+                    "operation": "hash"
+                },
+                "NewSHAKE256": {
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                },
+                "SumSHAKE256": {
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                },
+                "NewCSHAKE256": {
+                    "algorithm": "cSHAKE256",
+                    "operation": "hash"
+                }
+            }
+        },
+        "hash": {
+            "version": "go1.27.5",
+            "symbols": {
+                "Hash": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Hash.BlockSize": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash.Reset": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash.Size": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "Hash.Sum": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash.Write": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Cloner": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "Cloner.Clone": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "copies the hash state"
+                },
+                "Hash32": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a 32-bit checksum such as CRC-32, Adler-32 or FNV"
+                },
+                "Hash32.Sum32": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash64": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a 64-bit checksum such as CRC-64 or FNV"
+                },
+                "Hash64.Sum64": {
+                    "primitive": "non-cryptographic-hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "XOF": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "XOF.BlockSize": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "XOF.Read": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "XOF.Reset": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "XOF.Write": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                }
+            }
+        },
+        "crypto/x509/pkix": {
+            "version": "go1.27.5",
+            "default": {
+                "note": "ASN.1 structures of X.509 names, extensions and revocation lists"
             }
         }
     }

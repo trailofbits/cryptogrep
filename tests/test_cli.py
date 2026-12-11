@@ -20,8 +20,12 @@ from cryptogrep.cli import exiting_on_termination, main
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
 # The fixtures without go/policies.go, whose many policy results
-# test_acceptance_policies.py pins.
-OTHER_FIXTURES = ("--exclude", "policies.go", str(FIXTURES))
+# test_acceptance_policies.py pins, and go/methods.go, whose TLS settings
+# violate the legacy policy.
+OTHER_FIXTURES = (
+    *("--exclude", "policies.go", "--exclude", "methods.go"),
+    str(FIXTURES),
+)
 
 
 @pytest.fixture(autouse=True)
@@ -1206,8 +1210,10 @@ def test_fail_on_unknown_summary() -> None:
         str(FIXTURE),
     )
     assert code == 3
+    # NewGCM, and NonceSize, Seal and Write on values whose algorithm the
+    # receiver selects.
     assert stderr.endswith(
-        "1 finding violates policies\n1 finding has an unknown policy status\n"
+        "1 finding violates policies\n4 findings have an unknown policy status\n"
     )
 
 

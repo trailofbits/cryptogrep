@@ -38,13 +38,19 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     # SHA1-SIGNATURE is about signatures only.
     (36, "sha1.Sum"): (OK, OK, OK),
     (40, "rsa.EncryptPKCS1v15"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
+    # The random source and the hash ID are uses too.
+    (40, "rand.Reader"): (OK, OK, OK),
     # The hash and the key length are not known: no SHA1-SIGNATURE or
     # LOW-STRENGTH.
     (41, "rsa.SignPSS"): (OK, OK, QV),
+    (41, "rand.Reader"): (OK, OK, OK),
+    (41, "crypto.SHA256"): (OK, OK, OK),
     (42, "dsa.Sign"): ("DSA", OK, QV),
+    (42, "rand.Reader"): (OK, OK, OK),
     (43, "ed25519.Sign"): (OK, "ECC-128", QV),
     # The curve is set elsewhere, so ECC-128 does not hold.
     (44, "ecdsa.Sign"): (OK, OK, QV),
+    (44, "rand.Reader"): (OK, OK, OK),
     (45, "elliptic.P224"): (OK, "ECC-128", QV),
     (46, "elliptic.P256"): (OK, "ECC-128", QV),
     (47, "x509.ParsePKCS1PrivateKey"): (OK, OK, QV),

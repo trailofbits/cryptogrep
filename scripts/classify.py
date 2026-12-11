@@ -177,8 +177,7 @@ def reflects(c: Classification, id: str, registry: Registry) -> bool:
 
 
 def cells(c: Classification | None, registry: Registry) -> tuple[str, str, str]:
-    found = c.as_found() if c else None
-    shown = columns(found, registry)
+    shown = columns(c, registry)
     return shown.algorithm, shown.operation, shown.bits
 
 
@@ -511,7 +510,7 @@ def review(library: Library, changed_since: str | None) -> int:
             algorithm, operation, bits = cells(c, library.registry)
             facts = ", ".join(
                 f"{k}: {_value(v, '{reason} (argument {argument})')}"
-                for k, v in other_facts(c.as_found())
+                for k, v in other_facts(c)
             )
             examples = "" if rule[0] == "symbol" else _examples(covered)
             note = library.notes.get((module, _rule_key(*rule)), "")
@@ -649,9 +648,7 @@ def packet(library: Library) -> int:
         "protocol": vocabulary.PROTOCOLS,
         "related_material": vocabulary.RELATED_MATERIALS,
         "material_format": vocabulary.MATERIAL_FORMATS,
-        "unknown reasons": tuple(
-            r for r in vocabulary.UNKNOWN_REASONS if r != "not-captured-yet"
-        ),
+        "unknown reasons": vocabulary.UNKNOWN_REASONS,
     }
     for name, values in dimensions.items():
         print(f"- {name}: {', '.join(values)}")

@@ -1,0 +1,341 @@
+"""
+Resolution of argument values: the facts that a classification marks as
+selected by an argument or by the receiver, filled in from the values that
+a language plugin captured on the usage sites of one file.
+
+A value fills a fact only exactly: a literal or constant that the
+classification's argument rules list, an integer literal that is a key
+length of the algorithm, or the value of another site (a library call or
+constant), whose own resolved facts carry over.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+
+from .catalog import Catalog, Hit
+from .classification import (
+    Classification,
+    Columns,
+    Facts,
+    Outcome,
+    Unknown,
+    ValueTable,
+    columns,
+)
+from .model import Argument, Evidence, Literal, UsageSite
+from .registry import Registry
+
+# The facts a value of another site carries over, as they are; `hash` also
+# comes from the algorithm of a site that hashes.
+TRANSFERRED = (
+    "primitive",
+    "algorithm",
+    "operation",
+    "key_bits",
+    "curve",
+    "group",
+    "mode",
+    "padding",
+    "protocol",
+    "version",
+    "material_format",
+    "hash",
+)
+# Facts that a classification may give as a set, which a value can narrow.
+NARROWED = ("primitive", "algorithm", "operation")
+# Unknowns that say only where a value would come from: a source fact that
+# is still one of these says nothing.
+UNRESOLVED = ("selected-by-argument", "selected-by-receiver")
+
+# A fact value that leaves the classification's fact as it is.
+KEEP = object()
+
+# What an argument does to a classification: the classifications it becomes.
+Effect = Callable[[Classification], list[Classification]]
+
+
+@dataclass(frozen=True)
+class Resolved:
+    """A hit of a site, with its classification resolved."""
+
+    hit: Hit
+    classification: Classification | None
+    columns: Columns
+    evidence: tuple[Evidence, ...]
+
+
+def resolve(catalog: Catalog, sites: Sequence[UsageSite]) -> list[list[Resolved]]:
+    """
+    The hits of each of `sites`, the usage sites of one file scan, with
+    their classifications resolved from the sites' argument values.
+    """
+    resolver = _Resolver(catalog, sites)
+    return [resolver.site(index) for index in range(len(sites))]
+
+
+class _Resolver:
+    def __init__(self, catalog: Catalog, sites: Sequence[UsageSite]) -> None:
+        self.catalog = catalog
+        self.registry: Registry = catalog.registry
+        self.sites = sites
+        self.hits: dict[int, list[Hit]] = {}
+        self.done: dict[int, list[Resolved]] = {}
+        self.active: set[int] = set()
+
+    def hits_of(self, index: int) -> list[Hit]:
+        if index not in self.hits:
+            self.hits[index] = self.catalog.lookup(self.sites[index].target)
+        return self.hits[index]
+
+    def site(self, index: int) -> list[Resolved]:
+        """
+        The resolved hits of site `index`. A site that is reached again
+        while it is being resolved resolves without arguments.
+        """
+        if index in self.done:
+            return self.done[index]
+        if index in self.active:
+            return [self.unresolved(hit) for hit in self.hits_of(index)]
+        self.active.add(index)
+        found = [r for hit in self.hits_of(index) for r in self.hit(index, hit)]
+        self.active.discard(index)
+        self.done[index] = found
+        return found
+
+    def unresolved(self, hit: Hit) -> Resolved:
+        c = hit.classification
+        return Resolved(hit, c, columns(c, self.registry), ())
+
+    def hit(self, index: int, hit: Hit) -> list[Resolved]:
+        c = hit.classification
+        if c is None:
+            return [self.unresolved(hit)]
+        positions = sorted(
+            {
+                value.argument
+                for value in _facts(c).values()
+                if isinstance(value, Unknown)
+                and value.reason == "selected-by-argument"
+                and value.argument is not None
+            }
+        )
+        by_receiver = _selected(c, "selected-by-receiver", None)
+        if not positions and not by_receiver:
+            return [self.unresolved(hit)]
+        site = self.sites[index]
+        effects: list[Effect] = []
+        evidence: list[Evidence] = []
+        for position in positions:
+            index = position - 1
+            argument = site.arguments[index] if index < len(site.arguments) else None
+            if argument is None:
+                continue
+            effect = self.argument(hit, c, position, argument)
+            if effect is not None:
+                effects.append(effect)
+                evidence.append(self.evidence(position, argument))
+            elif isinstance(argument, Literal):
+                evidence.append(Evidence(position, argument.value, None, None))
+        if by_receiver and site.receiver is not None:
+            effect = self.transfer(by_receiver, site.receiver.site)
+            if effect is not None:
+                effects.append(effect)
+                evidence.append(self.evidence(None, site.receiver))
+        found = [c]
+        for effect in effects:
+            found = [result for one in found for result in effect(one)]
+        shown = tuple(evidence)
+        return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
+
+    def argument(
+        self, hit: Hit, c: Classification, position: int, argument: Argument
+    ) -> Effect | None:
+        """What `argument` at `position` does to `c`, or None if nothing."""
+        selected = _selected(c, "selected-by-argument", position)
+        table = hit.arguments.get(position)
+        if isinstance(argument, Literal):
+            if table is None:
+                return None
+            if isinstance(argument.value, str):
+                return _strings(table, argument.value, position)
+            return self.integer(c, table, argument.value, position)
+        if table is not None:
+            for other in self.hits_of(argument.site):
+                if other.library == hit.library and other.symbol in table.constants:
+                    return _outcome(table.constants[other.symbol], position)
+        return self.transfer(selected, argument.site)
+
+    def integer(
+        self, c: Classification, table: ValueTable, value: int, position: int
+    ) -> Effect | None:
+        """An integer literal: a listed value, else a key length."""
+        if value in table.integers:
+            return _outcome(table.integers[value], position)
+        if table.key_bits_unit is None:
+            return None
+        bits = value * table.key_bits_unit
+        algorithms = (
+            [c.algorithm]
+            if isinstance(c.algorithm, str)
+            else sorted(c.algorithm)
+            if isinstance(c.algorithm, frozenset)
+            else []
+        )
+        if not algorithms or not all(
+            self.registry.is_key_length(id, bits) for id in algorithms
+        ):
+            return None
+        return lambda c: [dataclasses.replace(c, key_bits=bits)]
+
+    def transfer(self, selected: list[str], index: int) -> Effect | None:
+        """
+        Takes the `selected` facts from the resolved classifications of site
+        `index`, where they agree on them, and narrows the sets of
+        primitives and operations to theirs. None if they give none.
+        """
+        sources = [
+            r.classification for r in self.site(index) if r.classification is not None
+        ]
+        changes: dict[str, object] = {}
+        for name in selected:
+            if name in TRANSFERRED:
+                value = self.agreed(sources, name)
+                if value is not None:
+                    changes[name] = value
+        if not changes:
+            return None
+        narrowed = {
+            name: value
+            for name in ("primitive", "operation")
+            if isinstance(value := self.agreed(sources, name), str)
+        }
+
+        def effect(c: Classification) -> list[Classification]:
+            more = {
+                name: value
+                for name, value in narrowed.items()
+                if isinstance(current := getattr(c, name), frozenset)
+                and value in current
+            }
+            return [dataclasses.replace(c, **changes, **more)]
+
+        return effect
+
+    def agreed(self, sources: list[Classification], name: str) -> object | None:
+        """
+        The value of fact `name` that every source gives, None if one does
+        not or they disagree. `hash` is a source's hash, or its algorithm if
+        that is a hash function. A source's fact that is itself still
+        selected by an argument or receiver is no value.
+        """
+        values = []
+        for source in sources:
+            value = getattr(source, name)
+            if name == "hash" and value is None:
+                value = self.hash_algorithm(source)
+            if value is None or (
+                isinstance(value, Unknown) and value.reason in UNRESOLVED
+            ):
+                return None
+            values.append(value)
+        if not values or any(value != values[0] for value in values):
+            return None
+        return values[0]
+
+    def hash_algorithm(self, source: Classification) -> str | None:
+        """The algorithm of a source that hashes: `crypto.SHA256`, `sha256.New`."""
+        algorithm = source.algorithm
+        if not isinstance(algorithm, str):
+            return None
+        primitives = self.registry.algorithm(algorithm).primitives
+        return algorithm if primitives and primitives <= {"hash", "xof"} else None
+
+    def evidence(self, position: int | None, argument: Argument) -> Evidence:
+        if isinstance(argument, Literal):
+            return Evidence(position, argument.value, None, None)
+        site = self.sites[argument.site]
+        return Evidence(position, None, site.location, site.text)
+
+
+def _facts(c: Classification) -> dict[str, object]:
+    return {field.name: getattr(c, field.name) for field in dataclasses.fields(c)}
+
+
+def _selected(c: Classification, reason: str, position: int | None) -> list[str]:
+    """The facts of `c` that are unknown for `reason` (and `position`)."""
+    return [
+        name
+        for name, value in _facts(c).items()
+        if isinstance(value, Unknown)
+        and value.reason == reason
+        and value.argument == position
+    ]
+
+
+def _strings(table: ValueTable, text: str, position: int) -> Effect | None:
+    """A string literal: one listed name, or a list of them."""
+    if table.separator is None:
+        outcome = table.string(text)
+        return None if outcome is None else _outcome(outcome, position)
+    parts = [table.string(part) for part in text.split(table.separator)]
+    found = [part for part in parts if part is not None]
+    if len(found) < len(parts):
+        return None
+    if table.merge:
+        if not all(isinstance(part, Facts) for part in found):
+            return None
+        return _outcome(_merged([p for p in found if isinstance(p, Facts)]), position)
+    effects = [_outcome(part, position) for part in found]
+    return lambda c: [result for effect in effects for result in effect(c)]
+
+
+def _merged(parts: list[Facts]) -> Facts:
+    """
+    The facts of the parts of one value together. A fact that two parts
+    give different values is left out, and stays as the classification has
+    it.
+    """
+    values: dict[str, object] = {}
+    conflicting: set[str] = set()
+    for part in parts:
+        for name, value in part.facts:
+            if name in values and values[name] != value:
+                conflicting.add(name)
+            values.setdefault(name, value)
+    return Facts(
+        tuple(
+            (name, value) for name, value in values.items() if name not in conflicting
+        )
+        + tuple((name, KEEP) for name in sorted(conflicting))
+    )
+
+
+def _outcome(outcome: Outcome, position: int) -> Effect:
+    if isinstance(outcome, tuple):
+        return lambda c: list(outcome)
+    return lambda c: [_fill(c, position, outcome)]
+
+
+def _fill(c: Classification, position: int, facts: Facts) -> Classification:
+    """
+    `c` with the facts that argument `position` selects taken from `facts`
+    (left out if `facts` does not give them), and its sets narrowed.
+    """
+    given = dict(facts.facts)
+    changes: dict[str, object] = {}
+    for name in _selected(c, "selected-by-argument", position):
+        value = given.get(name)
+        if value is not KEEP:
+            changes[name] = value
+    for name in NARROWED:
+        current = getattr(c, name)
+        value = given.get(name)
+        if isinstance(current, frozenset) and value is not None and value is not KEEP:
+            changes[name] = value
+    return dataclasses.replace(c, **changes)
+
+
+__all__ = ["Resolved", "resolve"]

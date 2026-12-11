@@ -120,19 +120,33 @@ status 1.
 ### Unknown values
 
 A call often does not fix everything about the cryptography it uses. A fact
-that applies to a finding but cannot be read from the call is *unknown*, for
-one of eight reasons:
+that applies to a finding but cannot be read from the code is *unknown*, for
+one of seven reasons:
 
 | Reason | Example |
 |---|---|
-| `selected-by-argument` | `cipher.NewGCM(block)` uses whatever block cipher `block` is. |
-| `selected-by-receiver` | A method such as `gcm.Seal` uses the algorithm that `gcm` was created with. |
+| `selected-by-argument` | `cipher.NewGCM(block)` uses whatever block cipher `block` is. cryptogrep reads the argument when it is a literal, a constant, or a value that a library call in the same function returned and that is not reassigned; otherwise the fact stays unknown, with the argument's position. |
+| `selected-by-receiver` | A method such as `gcm.Seal` uses the algorithm that `gcm` was created with. cryptogrep follows `gcm` back to the call that created it when that call is in the same function and `gcm` is not reassigned. |
 | `set-elsewhere` | `ecdsa.Sign` uses a key whose curve was chosen when the key was made, and a Tink keyset holds keys whose algorithms were chosen when the keyset was made. |
 | `runtime-value` | `aes.NewCipher(key)` is AES-128, AES-192 or AES-256 depending on the length of `key`. |
 | `selected-by-type-argument` | A generic function or template uses the algorithm given as a type argument. |
 | `library-default` | The library chooses a default, such as a mode or padding, when the caller does not name one. |
 | `negotiated` | The TLS version of a `crypto/tls` connection is agreed in the handshake. |
-| `not-captured-yet` | cryptogrep does not read argument values yet, so a fact selected by an argument is reported as `not-captured-yet`, with the argument's position. |
+
+Arguments decide many facts: `rsa.GenerateKey(rand.Reader, 1024)` makes a
+1024-bit key, `EVP_get_cipherbyname("des-ede3-cbc")` selects three-key
+Triple DES in CBC mode, and `ecdsa.GenerateKey(elliptic.P224(),
+rand.Reader)` uses the curve P-224. cryptogrep reads string and integer
+literals, constants (also `const` and `#define` constants of the scanned
+file), and values returned by library calls, and fills in the facts that a
+library's classification says the argument selects. A value fills a fact
+only if the classification lists it exactly (names that the library compares
+without regard to case, such as OpenSSL's algorithm names, are compared that
+way), or if it is the result of a library call or a library constant whose
+own facts give it. Values do not flow through struct fields, function
+parameters, other files or objects that a call configures: after
+`EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`, `EVP_EncryptUpdate(ctx,
+...)` still uses a cipher set elsewhere.
 
 Reports show an unknown value as an empty cell, just like a fact that does
 not apply: `cipher.NewGCM` reads `aead` with empty Operation and Bits cells,
@@ -298,13 +312,16 @@ of the findings it cannot decide, with the facts it could not decide
     "classification": {
         "asset_type": "algorithm",
         "primitive": "aead",
-        "algorithm": {"unknown": "not-captured-yet", "argument": 1},
-        "family": {"unknown": "not-captured-yet", "argument": 1},
+        "algorithm": "AES",
+        "family": "AES",
         "mode": "gcm",
-        "security_bits": {"unknown": "not-captured-yet", "argument": 1},
-        "basis": {"unknown": "not-captured-yet", "argument": 1},
-        "quantum_safe": {"unknown": "not-captured-yet", "argument": 1}
-    }
+        "security_bits": {"unknown": "runtime-value"},
+        "basis": "symmetric",
+        "quantum_safe": true
+    },
+    "arguments": [
+        {"position": 1, "uri": "file:///src/main.go#L14-L14", "text": "aes.NewCipher"}
+    ]
 }
 ```
 
@@ -315,15 +332,24 @@ from the classification file and those derived from cryptogrep's algorithm
 registry (`family`, `security_bits`, `basis`, `quantum_safe`). Facts that do
 not apply are left out. A fact that applies but is not known is
 `{"unknown": "<reason>"}`, with one of the reasons under [Unknown
-values](#unknown-values). For `not-captured-yet` and
-`selected-by-type-argument` it also has `"argument"`, the 1-based position of
-the argument or type argument that selects the fact. `classification` is `{}`
-for a call that is not a cryptographic asset, and left out for an
+values](#unknown-values). For `selected-by-argument` and
+`selected-by-type-argument` it also has `"argument"`, the 1-based position
+of the argument or type argument that selects the fact. `classification` is
+`{}` for a call that is not a cryptographic asset, and left out for an
 unclassified one.
 
+`arguments` lists the arguments whose values cryptogrep read for the
+finding: `position` (1-based, not counting a method's receiver), and either
+`value`, the literal or constant's value as written, or `uri` and `text`,
+the library call or constant it came from. A literal that the classification
+does not list is included too, so you can see what was passed. `receiver`
+gives the `uri` and `text` of the call that created a method's receiver,
+when a fact came from it. Both are left out when empty.
+
 With `--policy`, each finding also has `policies`, one result per policy in
-the order given. For the finding above, with `--policy
-policies/ecc-128.json --policy policies/quantum-vulnerable.json`:
+the order given. For a `cipher.NewGCM(block)` whose `block` is a parameter,
+with `--policy policies/ecc-128.json --policy
+policies/quantum-vulnerable.json`:
 
 ```json
 "policies": [
@@ -334,7 +360,7 @@ policies/ecc-128.json --policy policies/quantum-vulnerable.json`:
         "rules": [
             {
                 "id": "QUANTUM-VULNERABLE",
-                "unknown": {"quantum_safe": {"unknown": "not-captured-yet", "argument": 1}}
+                "unknown": {"quantum_safe": {"unknown": "selected-by-argument", "argument": 1}}
             }
         ]
     }
@@ -544,13 +570,27 @@ registry in `src/cryptogrep/data/algorithms.json`), `operation`, `mode`,
 `primitive`, `algorithm` and `operation` can be a list of two or more
 values. Leave out facts that do not apply; give a fact that applies but is
 not fixed by the symbol as unknown with one of the reasons listed under
-[Unknown values](#unknown-values) except `not-captured-yet`, adding
-`"argument"` (1-based) for `selected-by-argument` and
-`selected-by-type-argument`. `{}` means the symbol is not a cryptographic
-asset. The JSON Schemas in
+[Unknown values](#unknown-values), adding `"argument"` (1-based) for
+`selected-by-argument` and `selected-by-type-argument`. `{}` means the
+symbol is not a cryptographic asset. The JSON Schemas in
 `src/cryptogrep/data/` describe both files, and cryptogrep rejects files
 that do not follow them or that name unknown algorithms, curves, groups,
 modules or symbols.
+
+A classification can say how argument values fill the facts it marks
+`selected-by-argument`: `"arguments": {"2": {"integer": "key_bits"}}` reads
+an integer literal as the key length (`{"fact": "key_bits", "unit":
+"bytes"}` for lengths in bytes); `"strings"`, `"integers"` and `"constants"`
+map a string literal, an integer literal or a constant of the same library
+to the facts it selects, or to a list of classifications when the value
+names several algorithms that are each used; `"case": "insensitive"`
+compares strings without regard to case, and `"split": {"separator": ":",
+"join": "list"}` reads a list such as `"X25519:P-256"` part by part
+(`"join": "merge"` combines the parts' facts, as in `"AES/GCM/NoPadding"`).
+A file's `"tables"` hold value tables that several rules use with `{"table":
+"<name>"}`. An argument that is a library call or constant fills a fact from
+that call's or constant's own facts without a rule; a hash function argument
+(`crypto.SHA256`, `sha256.New`) fills `hash`.
 
 To use a library without changing cryptogrep, put its files in
 `<dir>/<language>/` (`<dir>/go/example.json` and

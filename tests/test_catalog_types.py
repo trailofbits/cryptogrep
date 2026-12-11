@@ -124,7 +124,6 @@ def test_fields_need_not_be_symbols() -> None:
 def test_type_information_ignores_ignored_algorithms() -> None:
     catalog = Catalog(ignore_algorithms=re.compile("unclassified"))
     catalog.add_symbols(CATALOG, "test")
-    assert catalog.lookup(symbol("Block.Encrypt", "crypto/cipher")) == []
     assert catalog.declares(symbol("Block.Encrypt", "crypto/cipher"))
     assert catalog.is_type(symbol("Block", "crypto/cipher"))
 

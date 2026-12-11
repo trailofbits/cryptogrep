@@ -11,7 +11,7 @@ import (
 
 func Seal(key, nonce, msg []byte) []byte {
 	aead, _ := chacha20poly1305.New(key)  // expect: ChaCha20-Poly1305 | | 256
-	return aead.Seal(nil, nonce, msg, nil)  // expect: aead | encrypt |
+	return aead.Seal(nil, nonce, msg, nil)  // expect: ChaCha20-Poly1305 | encrypt | 256
 }
 
 func Passwords(password, salt []byte) {
@@ -21,7 +21,7 @@ func Passwords(password, salt []byte) {
 
 func Shake(data []byte) {
 	h := sha3.NewShake256()  // expect: SHAKE256 | hash |
-	h.Write(data)  // expect: hash | hash |
+	h.Write(data)  // expect: SHAKE256 | hash |
 }
 
 func Client(signer ssh.Signer) *ssh.ClientConfig {  // expect: signature | |, SSH 2 | configure |

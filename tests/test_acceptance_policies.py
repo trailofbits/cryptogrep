@@ -34,8 +34,8 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (28, "des.NewTripleDESCipher"): ("TDEA", OK, OK),
     (29, "rc4.NewCipher"): ("BROKEN-CIPHER", OK, OK),
     (30, "aes.NewCipher"): (OK, OK, OK),
-    # The block cipher is an argument: the algorithm is unknown.
-    (31, "cipher.NewGCM"): (UNKNOWN, OK, UNKNOWN),
+    # The block cipher is the argument, the AES block of line 30: AES-GCM.
+    (31, "cipher.NewGCM"): (OK, OK, OK),
     (35, "md5.Sum"): ("BROKEN-HASH", OK, OK),
     # SHA1-SIGNATURE is about signatures only.
     (36, "sha1.Sum"): (OK, OK, OK),
@@ -48,8 +48,8 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (40, "rsa.EncryptPKCS1v15"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
     # The random source and the hash ID are uses too.
     (40, "rand.Reader"): (OK, OK, OK),
-    # The hash and the key length are not known: no SHA1-SIGNATURE or
-    # LOW-STRENGTH.
+    # The hash is the argument crypto.SHA256, not SHA-1; the key length is
+    # not known: no SHA1-SIGNATURE or LOW-STRENGTH.
     (41, "rsa.SignPSS"): (OK, OK, QV),
     (41, "rand.Reader"): (OK, OK, OK),
     (41, "crypto.SHA256"): (OK, OK, OK),
@@ -157,8 +157,6 @@ def test_only_the_algorithm_is_left_undecided() -> None:
     } | {"SMALL-BLOCK": ["algorithm", "family"]}
     quantum = {"QUANTUM-VULNERABLE": ["quantum_safe"]}
     assert undecided == {
-        ("cipher.NewGCM", "legacy"): legacy,
-        ("cipher.NewGCM", "quantum-vulnerable"): quantum,
         ("keyset.NewHandle", "legacy"): legacy,
         ("keyset.NewHandle", "quantum-vulnerable"): quantum,
     }
@@ -176,17 +174,14 @@ def test_only_violations() -> None:
 
 def test_only_unknown() -> None:
     _, findings, _ = scan("--only", "unknown")
-    assert [key(f) for f in findings] == [
-        (31, "cipher.NewGCM"),
-        (52, "keyset.NewHandle"),
-    ]
+    assert [key(f) for f in findings] == [(52, "keyset.NewHandle")]
 
 
 def test_fail_on_counts_each_finding_once() -> None:
     code, _, stderr = scan("--fail-on", "violations", "--fail-on", "unknown")
     assert code == 3
     assert stderr.endswith(
-        "20 findings violate policies\n2 findings have an unknown policy status\n"
+        "20 findings violate policies\n1 finding has an unknown policy status\n"
     )
 
 

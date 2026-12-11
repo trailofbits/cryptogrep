@@ -28,7 +28,7 @@ func Ciphers(key []byte) {
 	des.NewTripleDESCipher(key)  // expect: 3DES | |
 	rc4.NewCipher(key)  // expect: RC4 | |
 	block, _ := aes.NewCipher(key)  // expect: AES | |
-	cipher.NewGCM(block)  // expect: aead | |
+	cipher.NewGCM(block)  // expect: AES-GCM | |
 }
 
 func Hashes(data []byte) {
@@ -38,7 +38,7 @@ func Hashes(data []byte) {
 
 func PublicKey(pub *rsa.PublicKey, priv *rsa.PrivateKey, dsaPriv *dsa.PrivateKey, ecPriv *ecdsa.PrivateKey, edPriv ed25519.PrivateKey, der, digest []byte) {  // expect: public key (RSA) | |, private key (RSA) | |, private key (DSA) | |, private key (ECDSA) | |, private key (Ed25519) | | 128
 	rsa.EncryptPKCS1v15(rand.Reader, pub, digest)  // expect: RSAES-PKCS1 | encrypt |, OS-RNG | generate-random |
-	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: RSASSA-PSS | sign |, OS-RNG | generate-random |, SHA-256 | |
+	rsa.SignPSS(rand.Reader, priv, crypto.SHA256, digest, nil)  // expect: OS-RNG | generate-random |, SHA-256 | |, RSASSA-PSS-SHA-256 | sign |
 	dsa.Sign(rand.Reader, dsaPriv, digest)  // expect: DSA | sign |, OS-RNG | generate-random |
 	ed25519.Sign(edPriv, digest)  // expect: Ed25519 | sign | 128
 	ecdsa.Sign(rand.Reader, ecPriv, digest)  // expect: ECDSA | sign |, OS-RNG | generate-random |

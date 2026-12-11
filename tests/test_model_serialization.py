@@ -5,6 +5,7 @@ from pathlib import Path
 
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import (
+    Evidence,
     Finding,
     Literal,
     LocalOrigin,
@@ -47,60 +48,75 @@ def test_serialized_usage_site_does_not_depend_on_the_file() -> None:
 NEW_GCM = """\
 {
     "uri": "file:///src/main.go#L15-L15",
-    "text": "cipher.NewGCM(block)",
+    "text": "cipher.NewGCM",
     "library": "crypto",
     "module": "crypto/cipher",
     "symbol": "NewGCM",
     "classification": {
         "asset_type": "algorithm",
         "primitive": "aead",
-        "algorithm": {
-            "unknown": "not-captured-yet",
-            "argument": 1
-        },
-        "family": {
-            "unknown": "not-captured-yet",
-            "argument": 1
-        },
+        "algorithm": "AES",
+        "family": "AES",
         "mode": "gcm",
         "security_bits": {
-            "unknown": "not-captured-yet",
-            "argument": 1
+            "unknown": "runtime-value"
         },
-        "basis": {
-            "unknown": "not-captured-yet",
-            "argument": 1
-        },
-        "quantum_safe": {
-            "unknown": "not-captured-yet",
-            "argument": 1
+        "basis": "symmetric",
+        "quantum_safe": true
+    },
+    "arguments": [
+        {
+            "position": 1,
+            "uri": "file:///src/main.go#L14-L14",
+            "text": "aes.NewCipher"
         }
-    }
+    ]
 }"""
 
 
 def test_finding_serialization() -> None:
     registry = default_registry()
     classification = Classification.from_data(
-        {
-            "primitive": "aead",
-            "mode": "gcm",
-            "algorithm": {"unknown": "selected-by-argument", "argument": 1},
-        }
-    ).as_found()
+        {"primitive": "aead", "mode": "gcm", "algorithm": "AES"}
+    )
+    file = SourceFile(Path("/src/main.go"), LocalOrigin())
     finding = Finding(
-        location=Location(
-            SourceFile(Path("/src/main.go"), LocalOrigin()), 15, 11, 15, 31
-        ),
+        location=Location(file, 15, 11, 15, 24),
         root=Path("/src"),
-        text="cipher.NewGCM(block)",
+        text="cipher.NewGCM",
         library="crypto",
         module="crypto/cipher",
         symbol="NewGCM",
         classification=classification,
         columns=columns(classification, registry),
+        evidence=(Evidence(1, None, Location(file, 14, 13, 14, 26), "aes.NewCipher"),),
     )
     assert json.dumps(finding.to_dict(registry), indent=4) == NEW_GCM
+
+
+def test_evidence_serialization() -> None:
+    registry = default_registry()
+    file = SourceFile(Path("/src/k.go"), LocalOrigin())
+    finding = Finding(
+        location=Location(file, 3, 1, 3, 16),
+        root=Path("/src"),
+        text="rsa.GenerateKey",
+        library="crypto",
+        module="crypto/rsa",
+        symbol="GenerateKey",
+        classification=None,
+        columns=columns(None, registry),
+        evidence=(
+            Evidence(2, 1024, None, None),
+            Evidence(None, None, Location(file, 2, 1, 2, 9), "x.New"),
+        ),
+    )
+    data = finding.to_dict(registry)
+    assert data["arguments"] == [{"position": 2, "value": 1024}]
+    assert data["receiver"] == {"uri": "file:///src/k.go#L2-L2", "text": "x.New"}
+    plain = dataclasses.replace(finding, evidence=())
+    assert "arguments" not in plain.to_dict(registry)
+    assert "receiver" not in plain.to_dict(registry)
 
 
 def test_usage_site_arguments_round_trip() -> None:

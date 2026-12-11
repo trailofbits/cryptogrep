@@ -19,7 +19,7 @@ def unknown(reason: str, argument: int | None = None) -> dict[str, Any]:
 
 
 def found(data: dict[str, Any]) -> Classification:
-    return Classification.from_data(data).as_found()
+    return Classification.from_data(data)
 
 
 @pytest.mark.parametrize(
@@ -303,17 +303,6 @@ def test_asset_type_defaults_to_algorithm() -> None:
     assert Classification.from_data({}).asset_type is None
 
 
-def test_as_found() -> None:
-    c = Classification.from_data(
-        {
-            "algorithm": unknown("selected-by-argument", 1),
-            "key_bits": unknown("runtime-value"),
-        }
-    ).as_found()
-    assert c.algorithm == Unknown("not-captured-yet", 1)
-    assert c.key_bits == Unknown("runtime-value")
-
-
 def test_to_dict() -> None:
     registry = default_registry()
     c = found(
@@ -323,7 +312,7 @@ def test_to_dict() -> None:
             "algorithm": unknown("selected-by-argument", 1),
         }
     )
-    nca = {"unknown": "not-captured-yet", "argument": 1}
+    nca = {"unknown": "selected-by-argument", "argument": 1}
     assert c.to_dict(registry) == {
         "asset_type": "algorithm",
         "primitive": "aead",

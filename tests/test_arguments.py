@@ -1,13 +1,24 @@
 """Argument rules in classification files: load-time checks and resolution."""
 
 import time
+from pathlib import Path
 from typing import Any
 
 import pytest
 
+from cryptogrep.arguments import Resolved, resolve
 from cryptogrep.catalog import Catalog, CatalogError
-from cryptogrep.classification import Facts
-from cryptogrep.model import Symbol
+from cryptogrep.classification import Columns, Facts, Unknown
+from cryptogrep.model import (
+    Evidence,
+    Literal,
+    LocalOrigin,
+    Location,
+    SiteValue,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
 
 SYMBOLS = [
     "Get",
@@ -57,7 +68,7 @@ def error(symbols: dict[str, Any], tables: dict[str, Any] | None = None) -> str:
 
 
 CIPHER = {
-    "primitive": ["aead", "block-cipher"],
+    "primitive": ["aead", "block-cipher", "stream-cipher"],
     "algorithm": unknown(1),
     "key_bits": unknown(1),
     "mode": unknown(1),
@@ -145,10 +156,10 @@ def test_a_value_may_not_set_the_asset_type() -> None:
 
 
 def test_narrowing_outside_the_set() -> None:
-    rule = {"strings": {"x": {"primitive": "stream-cipher", "algorithm": "RC4"}}}
+    rule = {"strings": {"x": {"primitive": "hash", "algorithm": "SHA-256"}}}
     assert error({"Get": {**CIPHER, "arguments": {"1": rule}}}) == (
         "'f.json': modules.m.symbols.Get.arguments.1.strings.x.primitive: "
-        "'stream-cipher' is not one of the values of modules.m.symbols.Get"
+        "'hash' is not one of the values of modules.m.symbols.Get"
     )
 
 
@@ -302,3 +313,348 @@ def test_hits_carry_their_argument_rules() -> None:
     assert table.case_insensitive
     assert table.string("aes-128-gcm") == Facts(())
     assert second.arguments == {}
+
+
+# Resolution -----------------------------------------------------------------
+
+RECEIVER = {"unknown": "selected-by-receiver"}
+RESOLUTION_SYMBOLS: dict[str, Any] = {
+    "Get": {**CIPHER, "arguments": {"1": {"table": "ciphers"}}},
+    "Generate": {
+        "algorithm": "RSA",
+        "operation": "generate-key",
+        "key_bits": unknown(2),
+        "arguments": {"2": {"integer": "key_bits"}},
+    },
+    "Wrap": {
+        "algorithm": "AES",
+        "primitive": "block-cipher",
+        "key_bits": unknown(1),
+        "arguments": {"1": {"integer": {"fact": "key_bits", "unit": "bytes"}}},
+    },
+    "Encrypt": {
+        "algorithm": unknown(2),
+        "padding": unknown(2),
+        "operation": "encrypt",
+        "arguments": {
+            "2": {
+                "constants": {
+                    "PAD_PKCS1": {"algorithm": "RSAES-PKCS1", "padding": "pkcs1v15"},
+                    "PAD_OAEP": {"algorithm": "RSAES-OAEP", "padding": "oaep"},
+                }
+            }
+        },
+    },
+    "PAD_PKCS1": {},
+    "PAD_OAEP": {},
+    "Hmac": {"algorithm": "HMAC", "operation": "authenticate", "hash": unknown(1)},
+    "Sha256": {"algorithm": "SHA-256", "operation": "hash"},
+    "Sha1": {"algorithm": "SHA-1"},
+    "NewCipher": {
+        "algorithm": "AES",
+        "primitive": "block-cipher",
+        "key_bits": {"unknown": "runtime-value"},
+    },
+    "NewGCM": {
+        "primitive": "aead",
+        "algorithm": unknown(1),
+        "key_bits": unknown(1),
+        "mode": "gcm",
+    },
+    "Seal": {
+        "primitive": "aead",
+        "operation": "encrypt",
+        "algorithm": RECEIVER,
+        "key_bits": RECEIVER,
+        "mode": RECEIVER,
+    },
+    "P224": {
+        "asset_type": "related-crypto-material",
+        "related_material": "domain-parameters",
+        "curve": "P-224",
+    },
+    "GenKey": {
+        "algorithm": "ECDSA",
+        "operation": "generate-key",
+        "curve": unknown(1),
+    },
+    "Groups": {
+        "asset_type": "protocol",
+        "protocol": "tls",
+        "operation": "configure",
+        "version": unknown(1),
+        "arguments": {
+            "1": {
+                "split": {"separator": ":", "join": "list"},
+                "strings": {
+                    "X25519": [{"algorithm": "X25519"}],
+                    "P-256": [{"algorithm": "ECDH", "curve": "P-256"}],
+                },
+            }
+        },
+    },
+    "Transform": {
+        "primitive": "block-cipher",
+        "algorithm": unknown(1),
+        "mode": unknown(1),
+        "arguments": {
+            "1": {
+                "case": "insensitive",
+                "split": {"separator": "/", "join": "merge"},
+                "strings": {
+                    "AES": {"algorithm": "AES"},
+                    "DES": {"algorithm": "DES"},
+                    "GCM": {"mode": "gcm"},
+                    "CBC": {"mode": "cbc"},
+                },
+            }
+        },
+    },
+    "Template": {
+        "primitive": "aead",
+        "algorithm": "AES-GCM",
+        "key_bits": 256,
+    },
+    "NewHandle": {
+        "asset_type": "related-crypto-material",
+        "related_material": "key",
+        "algorithm": unknown(1),
+        "key_bits": unknown(1),
+    },
+    "NewAead": {
+        "primitive": "aead",
+        "algorithm": unknown(1),
+        "key_bits": unknown(1),
+    },
+    "AeadEncrypt": {
+        "primitive": "aead",
+        "operation": "encrypt",
+        "algorithm": RECEIVER,
+        "key_bits": RECEIVER,
+    },
+}
+CIPHERS = {
+    "ciphers": {
+        "case": "insensitive",
+        "strings": {
+            "des-ede3-cbc": {
+                "primitive": "block-cipher",
+                "algorithm": "3DES",
+                "key_bits": 168,
+                "mode": "cbc",
+            },
+            "aes-128-gcm": {
+                "primitive": "aead",
+                "algorithm": "AES",
+                "key_bits": 128,
+                "mode": "gcm",
+            },
+            "chacha20": {
+                "primitive": "stream-cipher",
+                "algorithm": "ChaCha20",
+                "key_bits": 256,
+            },
+        },
+    }
+}
+
+
+def resolution_catalog() -> Catalog:
+    catalog = Catalog()
+    names = sorted({*RESOLUTION_SYMBOLS, "Dual"})
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {
+                "m": {"version": "1", "symbols": names},
+                "other": {"version": "1", "symbols": ["Dual"]},
+            },
+        },
+        "'lib.json'",
+    )
+    catalog.add_classification(
+        {
+            "library": "lib",
+            "version": 3,
+            "tables": CIPHERS,
+            "modules": {
+                "m": {
+                    "symbols": {**RESOLUTION_SYMBOLS, "Dual": {"algorithm": "SHA-1"}}
+                },
+                "other": {"symbols": {"Dual": {"algorithm": "MD5"}}},
+            },
+        },
+        "'f.json'",
+    )
+    return catalog
+
+
+FILE = SourceFile(Path("/src/main.go"), LocalOrigin())
+
+
+def call(
+    name: str,
+    *arguments: Literal | SiteValue | None,
+    receiver: SiteValue | None = None,
+    module: str = "m",
+) -> UsageSite:
+    return UsageSite(
+        Symbol(name, frozenset({module, "other"} if name == "Dual" else {module})),
+        f"m.{name}",
+        Location(FILE, 1, 1, 1, 2),
+        arguments=tuple(arguments),
+        receiver=receiver,
+    )
+
+
+def resolved(*sites: UsageSite) -> list[list[Resolved]]:
+    return resolve(resolution_catalog(), list(sites))
+
+
+def cells(results: list[Resolved]) -> list[tuple[str, str, str]]:
+    return [(r.columns.algorithm, r.columns.operation, r.columns.bits) for r in results]
+
+
+def last(*sites: UsageSite) -> list[tuple[str, str, str]]:
+    return cells(resolved(*sites)[-1])
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("des-ede3-cbc", ("3DES-168-CBC", "", "112")),
+        ("DES-EDE3-CBC", ("3DES-168-CBC", "", "112")),
+        ("aes-128-gcm", ("AES-128-GCM", "", "128")),
+        ("chacha20", ("ChaCha20", "", "256")),
+        ("nope", ("", "", "")),
+    ],
+)
+def test_strings(name: str, expected: tuple[str, str, str]) -> None:
+    assert last(call("Get", Literal(name))) == [expected]
+
+
+def test_dropped_and_narrowed_facts() -> None:
+    [[found]] = resolved(call("Get", Literal("chacha20")))
+    assert found.classification is not None
+    assert found.classification.mode is None
+    [[found]] = resolved(call("Get", Literal("aes-128-gcm")))
+    assert found.classification is not None
+    assert found.classification.primitive == "aead"
+
+
+def test_case_sensitive_strings() -> None:
+    assert last(call("Groups", Literal("x25519"))) == [("TLS", "configure", "")]
+
+
+def test_unknown_argument_stays_selected() -> None:
+    [[found]] = resolved(call("Get"))
+    assert found.classification is not None
+    assert found.classification.algorithm == Unknown("selected-by-argument", 1)
+    assert found.evidence == ()
+
+
+def test_a_literal_that_matches_nothing_is_evidence() -> None:
+    [[found]] = resolved(call("Get", Literal("nope")))
+    assert found.evidence == (Evidence(1, "nope", None, None),)
+
+
+def test_integer_key_lengths() -> None:
+    assert last(call("Generate", None, Literal(1024))) == [
+        ("RSA-1024", "generate-key", "80")
+    ]
+    assert last(call("Wrap", Literal(32))) == [("AES-256", "", "256")]
+    # Not a key length of AES: stays unknown.
+    assert last(call("Wrap", Literal(7))) == [("AES", "", "")]
+
+
+def test_constants() -> None:
+    assert last(call("PAD_OAEP"), call("Encrypt", None, SiteValue(0))) == [
+        ("RSAES-OAEP", "encrypt", "")
+    ]
+
+
+def test_a_hash_function_argument_fills_the_hash() -> None:
+    assert last(call("Sha256"), call("Hmac", SiteValue(0))) == [
+        ("HMAC-SHA-256", "authenticate", "")
+    ]
+
+
+def test_transfer_from_a_site() -> None:
+    assert last(call("NewCipher"), call("NewGCM", SiteValue(0))) == [
+        ("AES-GCM", "", "")
+    ]
+    [_, [found]] = resolved(call("NewCipher"), call("NewGCM", SiteValue(0)))
+    assert found.classification is not None
+    # An unknown that the source gives is more precise.
+    assert found.classification.key_bits == Unknown("runtime-value")
+    assert found.evidence == (
+        Evidence(1, None, Location(FILE, 1, 1, 1, 2), "m.NewCipher"),
+    )
+
+
+def test_transfer_of_a_curve() -> None:
+    assert last(call("P224"), call("GenKey", SiteValue(0))) == [
+        ("ECDSA-P-224", "generate-key", "112")
+    ]
+
+
+def test_receivers() -> None:
+    sites = [
+        call("NewCipher"),
+        call("NewGCM", SiteValue(0)),
+        call("Seal", receiver=SiteValue(1)),
+    ]
+    assert last(*sites) == [("AES-GCM", "encrypt", "")]
+    found = resolved(*sites)[-1][0]
+    assert found.evidence == (
+        Evidence(None, None, Location(FILE, 1, 1, 1, 2), "m.NewGCM"),
+    )
+
+
+def test_receiver_chains_of_three() -> None:
+    sites = [
+        call("Template"),
+        call("NewHandle", SiteValue(0)),
+        call("NewAead", SiteValue(1)),
+        call("AeadEncrypt", receiver=SiteValue(2)),
+    ]
+    assert last(*sites) == [("AES-256-GCM", "encrypt", "256")]
+
+
+def test_disagreeing_sources_leave_the_fact() -> None:
+    assert last(call("Dual"), call("Hmac", SiteValue(0))) == [
+        ("HMAC", "authenticate", "")
+    ]
+
+
+def test_split_lists_are_uses_of_each_part() -> None:
+    assert last(call("Groups", Literal("X25519:P-256"))) == [
+        ("X25519", "", "128"),
+        ("ECDH-P-256", "", "128"),
+    ]
+    # A part that matches nothing: the whole value matches nothing.
+    assert last(call("Groups", Literal("X25519:nope"))) == [("TLS", "configure", "")]
+
+
+def test_split_merge_combines_the_parts() -> None:
+    assert last(call("Transform", Literal("aes/gcm"))) == [("AES-GCM", "", "")]
+    [[found]] = resolved(call("Transform", Literal("aes/gcm")))
+    assert found.classification is not None
+    assert found.classification.mode == "gcm"
+    # Two parts giving the algorithm different values leave it unknown.
+    [[found]] = resolved(call("Transform", Literal("aes/des/cbc")))
+    assert found.classification is not None
+    assert found.classification.algorithm == Unknown("selected-by-argument", 1)
+    assert found.classification.mode == "cbc"
+
+
+def test_unclassified_and_plain_hits_are_returned_as_they_are() -> None:
+    [[found]] = resolved(call("Sha1"))
+    assert found.columns == Columns("SHA-1", "", "")
+    assert found.evidence == ()
+
+
+def test_a_reference_cycle_resolves_without_arguments() -> None:
+    sites = [call("NewGCM", SiteValue(1)), call("NewGCM", SiteValue(0))]
+    assert cells(resolved(*sites)[0]) == [("aead", "", "")]

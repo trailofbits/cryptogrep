@@ -175,16 +175,12 @@ BASES = (
     "symmetric",
 )
 
-# Why a fact is unknown. `not-captured-yet` is cryptogrep's own limit
-# (argument values are read from phase 8 on), so classification files do not
-# use it: they say `selected-by-argument`, and findings report
-# `not-captured-yet` until cryptogrep reads the argument.
+# Why a fact is unknown.
 UNKNOWN_REASONS = (
     "selected-by-argument",
     "selected-by-receiver",
     "set-elsewhere",
     "runtime-value",
-    "not-captured-yet",
     "selected-by-type-argument",
     "library-default",
     "negotiated",

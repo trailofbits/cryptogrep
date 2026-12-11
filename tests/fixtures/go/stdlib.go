@@ -12,15 +12,20 @@ import (
 
 func Encrypt(key, plaintext []byte) []byte {
 	block, _ := aes.NewCipher(key)  // expect: AES | |
-	gcm, _ := cipher.NewGCM(block)  // expect: aead | |
-	nonce := make([]byte, gcm.NonceSize())  // expect: aead | inspect |
+	gcm, _ := cipher.NewGCM(block)  // expect: AES-GCM | |
+	nonce := make([]byte, gcm.NonceSize())  // expect: AES | inspect |
 	rand.Read(nonce)  // expect: OS-RNG | generate-random |
-	return gcm.Seal(nil, nonce, plaintext, nil)  // expect: aead | encrypt |
+	return gcm.Seal(nil, nonce, plaintext, nil)  // expect: AES | encrypt |
 }
 
 func Hashes(data []byte) {
 	sha.New()  // expect: SHA-512 | hash |
 	Sum(data)  // expect: MD5 | hash |
-	mac := hmac.New(sha256.New, data)  // expect: HMAC | authenticate |, SHA-256 | hash |
-	mac.Write(data)  // expect: hash | hash |
+	mac := hmac.New(sha256.New, data)  // expect: SHA-256 | hash |, HMAC-SHA-256 | authenticate |
+	mac.Write(data)  // expect: HMAC | hash |
+}
+
+func Seal(block cipher.Block, nonce, plaintext []byte) []byte {  // expect: block-cipher | |
+	gcm, _ := cipher.NewGCM(block)  // expect: aead | |
+	return gcm.Seal(nil, nonce, plaintext, nil)  // expect: aead | encrypt |
 }

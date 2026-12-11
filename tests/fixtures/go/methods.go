@@ -21,7 +21,7 @@ func newSealer(key []byte) (*sealer, error) {
 	if err != nil {
 		return nil, err
 	}
-	aead, err := cipher.NewGCM(block)  // expect: aead | |
+	aead, err := cipher.NewGCM(block)  // expect: AES-GCM | |
 	return &sealer{aead: aead, h: sha256.New()}, err  // expect: SHA-256 | hash |
 }
 
@@ -31,9 +31,9 @@ func (s *sealer) seal(nonce, msg []byte) []byte {
 }
 
 func digest(data []byte) []byte {
-	h := crypto.SHA256.New()  // expect: SHA-256 | |, hash | hash |
-	h.Write(data)  // expect: hash | hash |
-	return h.Sum(nil)  // expect: hash | hash |
+	h := crypto.SHA256.New()  // expect: SHA-256 | |, SHA-256 | hash |
+	h.Write(data)  // expect: SHA-256 | hash |
+	return h.Sum(nil)  // expect: SHA-256 | hash |
 }
 
 func checksum(data []byte) uint32 {

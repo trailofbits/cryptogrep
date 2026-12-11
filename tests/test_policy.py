@@ -286,8 +286,6 @@ def make_finding(
     line: int = 1,
 ) -> Finding:
     classification = None if data is None else Classification.from_data(data)
-    if classification is not None:
-        classification = classification.as_found()
     file = SourceFile(Path("/src/a.go"), LocalOrigin())
     return Finding(
         location=Location(file, line, 1, line, 5),
@@ -319,7 +317,7 @@ def go_finding(module: str, symbol: str) -> Finding:
         module=hit.module,
         symbol=hit.symbol,
         classification=hit.classification,
-        columns=hit.columns,
+        columns=columns(hit.classification, REGISTRY),
     )
 
 
@@ -498,7 +496,6 @@ def test_gost_quantum_safety_follows_the_primitive() -> None:
     assert (sign["quantum_safe"], sign["basis"]) == (False, "elliptic-curve")
 
 
-NCY = Unknown("not-captured-yet")
 SET_ELSEWHERE = Unknown("set-elsewhere")
 RUNTIME = Unknown("runtime-value")
 OK = ("ok", {})
@@ -653,11 +650,15 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         21,
         ("crypto/cipher", "NewGCM"),
-        ("unknown", unknown_by_name(Unknown("not-captured-yet", 1))),
+        ("unknown", unknown_by_name(Unknown("selected-by-argument", 1))),
         OK,
         (
             "unknown",
-            {"QUANTUM-VULNERABLE": {"quantum_safe": Unknown("not-captured-yet", 1)}},
+            {
+                "QUANTUM-VULNERABLE": {
+                    "quantum_safe": Unknown("selected-by-argument", 1)
+                }
+            },
         ),
     ),
     (
@@ -720,7 +721,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             "version": {"unknown": "selected-by-argument", "argument": 2},
             "operation": "configure",
         },
-        ("unknown", {"OLD-TLS": {"version": Unknown("not-captured-yet", 2)}}),
+        ("unknown", {"OLD-TLS": {"version": Unknown("selected-by-argument", 2)}}),
         OK,
         OK,
     ),
@@ -855,7 +856,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": cipher}}),
         )
         for symbol, cipher in [
-            ("EncryptPEMBlock", Unknown("not-captured-yet", 5)),
+            ("EncryptPEMBlock", Unknown("selected-by-argument", 5)),
             ("DecryptPEMBlock", RUNTIME),
         ]
     ],
@@ -1104,7 +1105,7 @@ def test_policy_result_json() -> None:
     assert gcm.to_dict()["status"] == "unknown"
     assert gcm.to_dict()["rules"][0] == {
         "id": "TDEA",
-        "unknown": {"family": {"unknown": "not-captured-yet", "argument": 1}},
+        "unknown": {"family": {"unknown": "selected-by-argument", "argument": 1}},
     }
     either = make_finding({"algorithm": ["DES", "AES"]})
     assert {"id": "BROKEN-CIPHER", "unknown": {"family": ["AES", "DES"]}} in (

@@ -111,20 +111,6 @@ class Classification:
             facts["asset_type"] = "algorithm"
         return Classification(**facts)
 
-    def as_found(self) -> Classification:
-        """
-        The classification as a finding reports it: a fact selected by an
-        argument is `not-captured-yet`, because cryptogrep does not read
-        argument values yet.
-        """
-        changes = {
-            field.name: Unknown("not-captured-yet", value.argument)
-            for field in dataclasses.fields(self)
-            if isinstance(value := getattr(self, field.name), Unknown)
-            and value.reason == "selected-by-argument"
-        }
-        return dataclasses.replace(self, **changes)
-
     def family(self, registry: Registry) -> Derived[str]:
         return _over_algorithms(self.algorithm, lambda a: registry.algorithm(a).family)
 

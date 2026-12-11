@@ -281,12 +281,39 @@ class FileScan:
 
 
 @dataclass(frozen=True)
+class Evidence:
+    """
+    An argument value or receiver that a finding's classification was
+    resolved with: the 1-based `position` of an argument (None for the
+    receiver), and either the literal `value`, or the `location` and
+    `text` of the site whose value it is.
+    """
+
+    position: int | None
+    value: str | int | None
+    location: Location | None
+    text: str | None
+
+    def to_dict(self) -> dict[str, Any]:
+        data: dict[str, Any] = {}
+        if self.position is not None:
+            data["position"] = self.position
+        if self.value is not None:
+            data["value"] = self.value
+        if self.location is not None:
+            data["uri"] = str(self.location)
+            data["text"] = self.text
+        return data
+
+
+@dataclass(frozen=True)
 class Finding:
     """
     A usage site that matched a catalog symbol. `root` is the scanned
     directory that contains the file. `classification` is None if no
-    classification file covers the symbol; `columns` is how text reports
-    show it.
+    classification file covers the symbol, else the symbol's classification
+    with the facts that argument values and the receiver select filled in;
+    `evidence` lists those values. `columns` is how text reports show it.
     """
 
     location: Location
@@ -297,6 +324,7 @@ class Finding:
     symbol: str
     classification: Classification | None
     columns: Columns
+    evidence: tuple[Evidence, ...] = ()
 
     @property
     def relative_path(self) -> Path:
@@ -328,4 +356,10 @@ class Finding:
         }
         if self.classification is not None:
             data["classification"] = self.classification.to_dict(registry)
+        arguments = [e.to_dict() for e in self.evidence if e.position is not None]
+        if arguments:
+            data["arguments"] = arguments
+        receiver = next((e for e in self.evidence if e.position is None), None)
+        if receiver is not None:
+            data["receiver"] = receiver.to_dict()
         return data

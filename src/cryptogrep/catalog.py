@@ -18,7 +18,6 @@ from .classification import (
     Rules,
     ValueTable,
     check_rules,
-    columns,
 )
 from .model import Symbol, TypeRef
 from .registry import Registry, default_registry
@@ -55,16 +54,16 @@ class ModuleEntry(TypedDict):
 @dataclass(frozen=True)
 class Hit:
     """
-    A catalog symbol that a usage site names. `classification` is as a
-    finding reports it (`Classification.as_found`), or None if no
-    classification file covers the symbol.
+    A catalog symbol that a usage site names. `classification` is the
+    symbol's, with facts that argument values select still unknown, or None
+    if no classification file covers the symbol; `arguments` says how
+    argument values select them.
     """
 
     library: str
     module: str
     symbol: str
     classification: Classification | None
-    columns: Columns
     # How the classification's facts follow from argument values.
     arguments: ArgumentRules = dataclasses.field(default_factory=dict)
 
@@ -323,27 +322,33 @@ class Catalog:
         paths = self._module_paths.get(ref.module) or {ref.module}
         return Symbol(ref.name, frozenset(paths))
 
+    @property
+    def registry(self) -> Registry:
+        return self._registry
+
+    def ignores(self, columns: Columns) -> bool:
+        """Whether findings shown as `columns` are left out (`ignore_algorithms`)."""
+        ignore = self._ignore_algorithms
+        return ignore is not None and ignore.search(columns.algorithm) is not None
+
     def lookup(self, symbol: Symbol) -> list[Hit]:
         """
         Returns one hit per library module that declares `symbol` under one
         of its module paths and per classification of the symbol there (one
-        if it is unclassified), leaving out those whose algorithm column
-        matches `ignore_algorithms`.
+        if it is unclassified).
         """
         keys: dict[ModuleKey, None] = {}
         for module_path in sorted(symbol.modules):
             for key in self._keys.get(module_path, ()):
                 if symbol.name in self._symbols[key]:
                     keys[key] = None
-        hits = [hit for key in keys for hit in self._hits_of(key, symbol.name)]
-        ignore = self._ignore_algorithms
-        return [h for h in hits if not (ignore and ignore.search(h.columns.algorithm))]
+        return [hit for key in keys for hit in self._hits_of(key, symbol.name)]
 
     def _hits_of(self, key: ModuleKey, name: str) -> list[Hit]:
         hits = self._hits.get((key, name))
         if hits is None:
             rules = self._rules.get(key)
-            found = [c.as_found() for c in rules.resolve(name)] if rules else []
+            found = list(rules.resolve(name)) if rules else []
             arguments = rules.arguments_of(name) if rules else ()
             hits = [
                 Hit(
@@ -351,11 +356,10 @@ class Catalog:
                     module=key[1],
                     symbol=name,
                     classification=classification,
-                    columns=columns(classification, self._registry),
                     arguments=rule,
                 )
                 for classification, rule in zip(found, arguments, strict=True)
-            ] or [Hit(key[0], key[1], name, None, columns(None, self._registry))]
+            ] or [Hit(key[0], key[1], name, None)]
             self._hits[(key, name)] = hits
         return hits
 

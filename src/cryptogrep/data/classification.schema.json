@@ -126,7 +126,7 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
         },
         "unknown": {
-            "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it. 'not-captured-yet' is not used here.",
+            "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it.",
             "type": "object",
             "required": [
                 "unknown"

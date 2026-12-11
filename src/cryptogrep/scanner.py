@@ -8,6 +8,7 @@ from pathlib import Path
 
 from loguru import logger
 
+from .arguments import resolve
 from .cache import Cache
 from .catalog import Catalog
 from .exclude import Excludes
@@ -221,18 +222,21 @@ class Scanner:
             except OSError as e:
                 on_error(path, e)
                 continue
-            for site in sites:
-                for hit in catalog.lookup(site.target):
+            for site, results in zip(sites, resolve(catalog, sites), strict=True):
+                for result in results:
+                    if catalog.ignores(result.columns):
+                        continue
                     findings.append(
                         Finding(
                             location=site.location,
                             root=root,
                             text=site.text,
-                            library=hit.library,
-                            module=hit.module,
-                            symbol=hit.symbol,
-                            classification=hit.classification,
-                            columns=hit.columns,
+                            library=result.hit.library,
+                            module=result.hit.module,
+                            symbol=result.hit.symbol,
+                            classification=result.classification,
+                            columns=result.columns,
+                            evidence=result.evidence,
                         )
                     )
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)

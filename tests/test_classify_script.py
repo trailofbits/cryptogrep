@@ -269,12 +269,12 @@ def test_review(catalogs: Path) -> None:
     )
 
 
-def test_review_shows_facts_as_found() -> None:
+def test_review_shows_facts_selected_by_arguments() -> None:
     result = run("review", "go", "crypto")
     assert result.returncode == 0, result.stderr
     assert (
         "| `crypto/cipher` | prefix `NewGCM` | aead | | "
-        "| primitive: aead, algorithm: not-captured-yet (argument 1), mode: gcm |"
+        "| primitive: aead, algorithm: selected-by-argument (argument 1), mode: gcm |"
     ) in result.stdout
 
 

@@ -8,8 +8,9 @@ from typing import Any
 import pytest
 
 from cryptogrep.catalog import Catalog, CatalogError, Hit, ModuleEntry, dump_catalog
-from cryptogrep.classification import Classification, Columns
+from cryptogrep.classification import Classification, Columns, columns
 from cryptogrep.model import Symbol
+from cryptogrep.registry import default_registry
 from cryptogrep.validate import validate
 
 MODULES: dict[str, ModuleEntry] = {
@@ -50,14 +51,18 @@ def catalog(ignore_algorithms: re.Pattern[str] | None = None) -> Catalog:
     return result
 
 
-def hit(module: str, name: str, data: dict[str, Any] | None, columns: Columns) -> Hit:
+def hit(module: str, name: str, data: dict[str, Any] | None) -> Hit:
     classification = None if data is None else Classification.from_data(data)
-    return Hit("crypto", module, name, classification, columns)
+    return Hit("crypto", module, name, classification)
+
+
+def shown(found: Hit) -> Columns:
+    return columns(found.classification, default_registry())
 
 
 def test_lookup_matches_name_and_module() -> None:
     assert catalog().lookup(symbol("New", "crypto/sha512")) == [
-        hit("crypto/sha512", "New", SHA512, Columns("SHA-512", "hash", ""))
+        hit("crypto/sha512", "New", SHA512)
     ]
     assert catalog().lookup(symbol("New", "crypto/md5")) == []
     assert catalog().lookup(symbol("Missing", "crypto/sha512")) == []
@@ -68,20 +73,20 @@ def test_lookup_classifies_through_a_prefix() -> None:
     assert found.classification == Classification.from_data(SHA512)
 
 
-def test_hits_are_classified_as_found() -> None:
+def test_hits_keep_facts_selected_by_arguments() -> None:
     [found] = catalog().lookup(symbol("New", "crypto/hmac"))
     assert found.classification is not None
     assert (
         found.classification.hash
         == Classification.from_data(
-            {"hash": {"unknown": "not-captured-yet", "argument": 1}}
+            {"hash": {"unknown": "selected-by-argument", "argument": 1}}
         ).hash
     )
-    assert found.columns == Columns("HMAC", "", "")
+    assert shown(found) == Columns("HMAC", "", "")
 
 
 def test_lookup_uses_alternative_paths_without_duplicates() -> None:
-    expected = [hit("example.com/v2/aead", "New", {}, Columns("library", "", ""))]
+    expected = [hit("example.com/v2/aead", "New", {})]
     assert catalog().lookup(symbol("New", "example.com/aead")) == expected
     both = symbol("New", "example.com/aead", "example.com/v2/aead")
     assert catalog().lookup(both) == expected
@@ -91,7 +96,7 @@ def test_unclassified_symbols() -> None:
     plain = Catalog()
     plain.add_symbols(CATALOG, "'crypto.json'")
     assert plain.lookup(symbol("New", "crypto/sha512")) == [
-        hit("crypto/sha512", "New", None, Columns("unclassified", "", ""))
+        hit("crypto/sha512", "New", None)
     ]
 
 
@@ -105,12 +110,11 @@ def test_a_symbol_of_two_libraries_gives_two_hits() -> None:
     ]
 
 
-def test_ignored_algorithms_are_dropped() -> None:
+def test_ignored_algorithms() -> None:
     ignoring = catalog(ignore_algorithms=re.compile("^hash$|SHA", re.IGNORECASE))
-    assert ignoring.lookup(symbol("New", "crypto/sha512")) == []
-    assert len(ignoring.lookup(symbol("New", "crypto/hmac"))) == 1
-    ignoring = catalog(ignore_algorithms=re.compile("^library$"))
-    assert ignoring.lookup(symbol("New", "example.com/aead")) == []
+    assert ignoring.ignores(Columns("SHA-512", "hash", ""))
+    assert not ignoring.ignores(Columns("HMAC", "", ""))
+    assert not catalog().ignores(Columns("SHA-512", "hash", ""))
 
 
 def write(path: Path, data: object) -> Path:
@@ -128,7 +132,7 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     loaded = Catalog()
     loaded.add_dirs([builtin, extra, tmp_path / "missing"])
     [found] = loaded.lookup(symbol("Sum384", "crypto/sha512"))
-    assert found.columns == Columns("SHA-512", "hash", "")
+    assert shown(found) == Columns("SHA-512", "hash", "")
 
 
 def test_add_dirs_checks_schemas_except_in_prevalidated_directories(
@@ -241,10 +245,10 @@ def test_two_files_can_classify_different_rules_of_a_module() -> None:
     ):
         data = {"library": "crypto", "version": 3, "modules": modules}
         loaded.add_classification(data, "'x.json'")
-    assert loaded.lookup(symbol("New", "crypto/sha512"))[0].columns.algorithm == (
+    assert shown(loaded.lookup(symbol("New", "crypto/sha512"))[0]).algorithm == (
         "SHA-512"
     )
-    assert loaded.lookup(symbol("Sum512", "crypto/sha512"))[0].columns.algorithm == (
+    assert shown(loaded.lookup(symbol("Sum512", "crypto/sha512"))[0]).algorithm == (
         "library"
     )
 
@@ -306,12 +310,5 @@ def test_a_symbol_with_several_classifications_has_one_hit_each() -> None:
         {"library": "crypto", "version": 3, "modules": modules}, "'c.json'"
     )
     hits = result.lookup(symbol("Sum512", "crypto/sha512"))
-    assert [h.columns.algorithm for h in hits] == ["RSA", "RC4", "SHA-1"]
+    assert [shown(h).algorithm for h in hits] == ["RSA", "RC4", "SHA-1"]
     assert {(h.module, h.symbol) for h in hits} == {("crypto/sha512", "Sum512")}
-    ignoring = Catalog(ignore_algorithms=re.compile("RC4"))
-    ignoring.add_symbols(CATALOG, "'crypto.json'")
-    ignoring.add_classification(
-        {"library": "crypto", "version": 3, "modules": modules}, "'c.json'"
-    )
-    hits = ignoring.lookup(symbol("Sum512", "crypto/sha512"))
-    assert [h.columns.algorithm for h in hits] == ["RSA", "SHA-1"]

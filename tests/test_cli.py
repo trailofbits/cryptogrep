@@ -104,12 +104,22 @@ def test_scan_prints_json_findings() -> None:
     result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
     assert result.exit_code == 0, result.output
     findings = json.loads(result.stdout)
-    [new_gcm] = [f for f in findings if f["text"] == "cipher.NewGCM"]
-    assert new_gcm["symbol"] == "NewGCM"
-    assert new_gcm["classification"]["algorithm"] == {
-        "unknown": "not-captured-yet",
+    # `block` is AES in Encrypt and a parameter in Seal.
+    aes, parameter = [f for f in findings if f["text"] == "cipher.NewGCM"]
+    assert aes["symbol"] == "NewGCM"
+    assert aes["classification"]["algorithm"] == "AES"
+    assert aes["arguments"] == [
+        {
+            "position": 1,
+            "uri": f"{FIXTURE.as_uri()}#L14-L14",
+            "text": "aes.NewCipher",
+        }
+    ]
+    assert parameter["classification"]["algorithm"] == {
+        "unknown": "selected-by-argument",
         "argument": 1,
     }
+    assert "arguments" not in parameter
     [sha] = [f for f in findings if f["text"] == "sha.New"]
     assert sha["classification"]["algorithm"] == "SHA-512"
 
@@ -120,7 +130,8 @@ def test_scan_json_has_only_uri_locations() -> None:
     findings = json.loads(result.stdout)
     assert findings
     for finding in findings:
-        assert list(finding) == [
+        keys = list(finding)
+        assert keys[:6] == [
             "uri",
             "text",
             "library",
@@ -128,6 +139,7 @@ def test_scan_json_has_only_uri_locations() -> None:
             "symbol",
             "classification",
         ]
+        assert keys[6:] in ([], ["arguments"], ["receiver"], ["arguments", "receiver"])
     assert any(
         f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14-L14"
         for f in findings
@@ -135,12 +147,14 @@ def test_scan_json_has_only_uri_locations() -> None:
 
 
 def test_scan_ignore_algorithms() -> None:
-    arguments = ["scan", str(FIXTURE), "--ignore-algorithms", "^sha|aead"]
+    # The algorithm column with argument values filled in: hmac.New is
+    # HMAC-SHA-256, and cipher.NewGCM is AES-GCM on an AES block.
+    arguments = ["scan", str(FIXTURE), "--ignore-algorithms", "^sha|aead|-SHA-256"]
     result = CliRunner().invoke(main, arguments)
     assert result.exit_code == 0, result.output
     texts = {finding["text"] for finding in json.loads(result.stdout)}
-    assert "aes.NewCipher" in texts
-    assert not texts & {"sha.New", "sha256.New", "cipher.NewGCM"}
+    assert {"aes.NewCipher", "cipher.NewGCM"} <= texts
+    assert not texts & {"sha.New", "sha256.New", "hmac.New"}
 
 
 @pytest.mark.parametrize(
@@ -1246,10 +1260,10 @@ def test_fail_on_unknown_summary() -> None:
         str(FIXTURE),
     )
     assert code == 3
-    # NewGCM, and NonceSize, Seal and Write on values whose algorithm the
-    # receiver selects.
+    # In Seal, where the block is a parameter: NewGCM, Seal on its value,
+    # and the parameter's type.
     assert stderr.endswith(
-        "1 finding violates policies\n4 findings have an unknown policy status\n"
+        "1 finding violates policies\n3 findings have an unknown policy status\n"
     )
 
 
@@ -1395,7 +1409,7 @@ def test_report_policy_on_fixtures() -> None:
     assert "never approved by NIST" not in result.stdout
     assert "| go/stdlib.go#L23-L23      | MD5 " in result.stdout
     assert "\n  legacy (Undecided)\n" in result.stdout
-    assert "family: not-captured-yet" in result.stdout
+    assert "family: selected-by-argument" in result.stdout
     # aes.NewCipher(key): a key length known only at run time is no evidence.
     assert "go/stdlib.go#L14-L14" not in result.stdout
 

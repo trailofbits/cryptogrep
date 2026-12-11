@@ -185,6 +185,16 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.
 
+Plugins also record what they know about argument values:
+`UsageSite.arguments` holds, by position, a `Literal` (a string or integer
+literal, or a constant bound to one) or a `SiteValue` (the value that
+another site of the same scan names or returns), and `UsageSite.receiver`
+the `SiteValue` of a member's receiver. A local name carries its value
+(`Value.known`) only if it is initialised once and never reassigned,
+incremented or has its address taken anywhere in its function.
+Classification files decide what the values mean; plugins capture them for
+every site without reading any rule.
+
 Language knowledge belongs in the plugin and library knowledge in the
 catalogs; the core knows about neither. The Go plugin
 (`languages/go/__init__.py`) shows scopes and type tracking. The C/C++

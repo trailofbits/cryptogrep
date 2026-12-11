@@ -38,6 +38,14 @@
             }
         },
         {
+            "id": "RSA-X931",
+            "message": "RSA signatures with ANSI X9.31 padding are no longer approved for signature generation, and verification is legacy use.",
+            "source": "FIPS 186-5",
+            "when": {
+                "family": "RSA-X931"
+            }
+        },
+        {
             "id": "SHA1-SIGNATURE",
             "message": "SHA-1 is disallowed for signature generation, and verification is legacy use.",
             "source": "SP 800-131A Rev. 2, Table 8",
@@ -65,10 +73,21 @@
             "message": "Broken hash function, never approved by NIST.",
             "source": "RFC 6149 (MD2), RFC 6150 (MD4), RFC 6151 (MD5)",
             "when": {
-                "family": [
-                    "MD2",
-                    "MD4",
-                    "MD5"
+                "any": [
+                    {
+                        "family": [
+                            "MD2",
+                            "MD4",
+                            "MD5"
+                        ]
+                    },
+                    {
+                        "hash": [
+                            "MD2",
+                            "MD4",
+                            "MD5"
+                        ]
+                    }
                 ]
             }
         },
@@ -112,7 +131,7 @@
         {
             "id": "OLD-TLS",
             "message": "TLS 1.1 and earlier, and SSL, are deprecated.",
-            "source": "SP 800-52 Rev. 2, Section 3.1; RFC 8996",
+            "source": "SP 800-52 Rev. 2, Section 3.1; RFC 8996; RFC 6176 (SSL 2.0); RFC 7568 (SSL 3.0)",
             "when": {
                 "protocol": [
                     "tls",

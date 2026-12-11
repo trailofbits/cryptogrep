@@ -113,9 +113,10 @@ three:
 
 - `policies/legacy.json` (`legacy`): what NIST SP 800-131A Rev. 2 and FIPS
   186-5 disallow or keep only for legacy use (less than 112 bits of security,
-  Triple DES, SKIPJACK, DSA, SHA-1 signatures, RSA with PKCS #1 v1.5
-  encryption), broken algorithms NIST never approved (MD2, MD4, MD5, DES,
-  RC2, RC4, A5/1, A5/2, CMEA), 64-bit block ciphers (Sweet32), and TLS 1.1 and
+  Triple DES, SKIPJACK, DSA, RSA signatures with ANSI X9.31 padding, SHA-1
+  signatures, RSA with PKCS #1 v1.5 encryption), broken algorithms NIST
+  never approved (MD2, MD4, MD5, also as a signature's hash, DES, RC2, RC4,
+  A5/1, A5/2, CMEA), 64-bit block ciphers (Sweet32), and TLS 1.1 and
   earlier.
 - `policies/ecc-128.json` (`ecc-128`): elliptic-curve and pairing-based
   cryptography with at most 128 bits of security (NIST SP 800-186, SP 800-57).

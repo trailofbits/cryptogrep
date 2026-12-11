@@ -62,6 +62,7 @@ def test_shipped_policies_load() -> None:
                 "TDEA",
                 "SKIPJACK",
                 "DSA",
+                "RSA-X931",
                 "SHA1-SIGNATURE",
                 "RSA-PKCS1V15-ENCRYPTION",
                 "BROKEN-HASH",
@@ -78,6 +79,12 @@ def test_shipped_policies_load() -> None:
         assert policy.name == name
         assert [rule.id for rule in policy.rules] == ids
         assert not any(rule.flag_unknown for rule in policy.rules)
+
+
+def test_old_tls_cites_the_rfcs_that_deprecate_ssl() -> None:
+    data = json.loads((POLICIES / "legacy.json").read_text())
+    (old_tls,) = [rule for rule in data["rules"] if rule["id"] == "OLD-TLS"]
+    assert "RFC 6176" in old_tls["source"] and "RFC 7568" in old_tls["source"]
 
 
 def test_readme_example_policy_loads(tmp_path: Path) -> None:
@@ -477,6 +484,7 @@ BY_NAME = [
     "TDEA",
     "SKIPJACK",
     "DSA",
+    "RSA-X931",
     "RSA-PKCS1V15-ENCRYPTION",
     "BROKEN-HASH",
     "BROKEN-CIPHER",
@@ -723,6 +731,46 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             "algorithm": "HPKE",
             "curve": {"unknown": "set-elsewhere"},
             "operation": "encrypt",
+        },
+        OK,
+        OK,
+        QV,
+    ),
+    (
+        40,
+        {"algorithm": "RSA-X931", "operation": "sign"},
+        (VIOLATION, ["RSA-X931"]),
+        OK,
+        QV,
+    ),
+    # A signature whose hash is broken (md5WithRSAEncryption).
+    (
+        41,
+        {
+            "algorithm": "RSASSA-PKCS1",
+            "key_bits": 2048,
+            "hash": "MD5",
+            "operation": "sign",
+        },
+        (VIOLATION, ["BROKEN-HASH"]),
+        OK,
+        QV,
+    ),
+    (
+        42,
+        {"algorithm": "ECDSA", "curve": "P-384", "hash": "MD4", "operation": "verify"},
+        (VIOLATION, ["BROKEN-HASH"]),
+        OK,
+        QV,
+    ),
+    # One of several hashes is no evidence.
+    (
+        43,
+        {
+            "algorithm": "RSASSA-PSS",
+            "key_bits": 2048,
+            "hash": {"unknown": "selected-by-argument", "argument": 1},
+            "operation": "sign",
         },
         OK,
         OK,

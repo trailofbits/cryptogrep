@@ -278,7 +278,8 @@ def test_a_symbol_may_have_a_list_of_two_or_more_classifications() -> None:
     validate("classification", symbols([rsa, rc4]), SOURCE)
     for short in ([], [rsa]):
         assert message("classification", symbols(short)) == (
-            "'f.json': modules.m.symbols.S: must be an object of facts"
+            "'f.json': modules.m.symbols.S: "
+            "must be an object of facts or a list of two or more"
         )
     assert message("classification", symbols([rsa, {"x": 1}])) == (
         "'f.json': modules.m.symbols.S.1: unknown key 'x'"

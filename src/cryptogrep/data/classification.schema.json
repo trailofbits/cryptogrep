@@ -102,7 +102,7 @@
                     "items": {
                         "$ref": "#/$defs/classification"
                     },
-                    "x-error": "must be an object of facts"
+                    "x-error": "must be an object of facts or a list of two or more"
                 },
                 "else": {
                     "$ref": "#/$defs/classification"

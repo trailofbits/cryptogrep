@@ -155,12 +155,12 @@ and remote paths can be mixed in one command.
 Each repository is cloned with `git`, which must be installed, into a
 temporary directory that is removed when the scan ends, also when it is
 stopped (see below). All the repositories are cloned before scanning
-starts, so they take up their combined size on disk until the scan ends. A
-repository given more than once is cloned and scanned once. Only the commit to
-scan is fetched, without history. A server cannot fetch an abbreviated
-commit ID on its own, so for one (like `@27282b6`) the whole repository is
-fetched instead, which can take long for a large repository. There is no
-size limit. Files from a remote repository are never cached. Their `uri` in
+starts, so they take up their combined size on disk until the scan ends.
+The same commit of a repository is scanned only once, even if it is given
+more than once. Only the commit to scan is fetched, without history. A
+server cannot fetch an abbreviated commit ID on its own, so for one (like
+`@27282b6`) the whole repository is fetched instead, which can take long for
+a large repository. There is no size limit. Files from a remote repository are never cached. Their `uri` in
 `scan` output is a permalink to the lines at the scanned commit, such as
 `https://github.com/FiloSottile/age/blob/27282b6f4feedd127d810e21e119d1ca61fcbadb/x25519.go#L190-L190`,
 and the reports show paths relative to the repository root.

@@ -577,6 +577,14 @@ def policy(options: ScanOptions) -> None:
     help="Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'.",
 )
 @click.option(
+    "--private",
+    "private",
+    multiple=True,
+    metavar="PATTERN",
+    help="Report uses of private names matching this pattern, e.g. "
+    "'ssl._create_unverified_context'.",
+)
+@click.option(
     "--constant",
     "constants",
     multiple=True,
@@ -599,6 +607,7 @@ def build(
     library_prefix: str,
     type_roots: tuple[Path, ...],
     fields: tuple[str, ...],
+    private: tuple[str, ...],
     constants: tuple[str, ...],
     grammar: str | None,
     excludes: tuple[str, ...],
@@ -626,6 +635,7 @@ def build(
             fields,
             grammar,
             constants,
+            private,
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

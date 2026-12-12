@@ -51,6 +51,8 @@ class ModuleEntry(TypedDict):
     fields: NotRequired[dict[str, TypeRef]]
     # Function -> result types that depend on the value of an argument.
     argument_returns: NotRequired[dict[str, ArgumentReturns]]
+    # Function, method or type -> its parameter names in position order.
+    parameters: NotRequired[dict[str, list[str]]]
 
 
 class ArgumentReturns(TypedDict):
@@ -109,7 +111,7 @@ class Catalog:
                                           "name": "Stream"}}}
 
     Plugins read the type information through `declares`, `is_type`, `bases`,
-    `returns` and `field_type`; members of a type are named
+    `returns`, `field_type` and `parameters`; members of a type are named
     `Type<separator>member` with the language's separator.
 
     A classification file (`<library>.classification.json`, curated) says
@@ -150,6 +152,7 @@ class Catalog:
         self._returns: dict[tuple[str, str], list[TypeRef | None]] = {}
         self._fields: dict[tuple[str, str], TypeRef] = {}
         self._argument_returns: dict[tuple[str, str], _ByArgument] = {}
+        self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
 
@@ -214,6 +217,8 @@ class Catalog:
                 self._argument_returns[(module, name)] = _ByArgument.from_data(
                     module, table
                 )
+            for name, names in entry.get("parameters", {}).items():
+                self._parameters[(module, name)] = tuple(names)
         self._libraries.add(library)
         self._hits.clear()
         self._fingerprint_data.append((library, data["modules"]))
@@ -293,6 +298,7 @@ class Catalog:
                 "returns",
                 "fields",
                 "argument_returns",
+                "parameters",
             )
             data = [
                 [
@@ -307,6 +313,14 @@ class Catalog:
 
     # Type information for plugins. None of these depend on classification
     # files or `ignore_algorithms`.
+
+    def parameters(self, symbol: Symbol) -> tuple[str, ...]:
+        """
+        The parameter names of the function, method or type `symbol` in
+        position order, so that plugins can match keyword arguments to
+        positions; () if no catalog knows them.
+        """
+        return self._first(self._parameters, symbol) or ()
 
     def declares(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol.name` under one of its modules."""
@@ -416,13 +430,14 @@ def _validate(schema_name: str, data: object, source: str) -> None:
 
 def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     """
-    Checks that the types and the functions with result types are symbols of
-    the module, as are the constants that result types depend on. Fields
+    Checks that the types and the functions with result types or parameter
+    names are symbols of the module, as are the constants that result types
+    depend on. Fields
     need not be: a field that is not a symbol has a type, for following
     chains such as `cert.PublicKey.N`, but is not reported.
     """
     symbols = set(entry["symbols"])
-    for table in ("types", "returns", "argument_returns"):
+    for table in ("types", "returns", "argument_returns", "parameters"):
         for name in entry.get(table, {}):
             if name not in symbols:
                 raise CatalogError(
@@ -536,6 +551,8 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
         data["returns"] = {n: [ref(r) for r in rs] for n, rs in sorted(returns.items())}
     if fields := entry.get("fields"):
         data["fields"] = {n: ref(t) for n, t in sorted(fields.items())}
+    if parameters := entry.get("parameters"):
+        data["parameters"] = {n: list(p) for n, p in sorted(parameters.items())}
     if argument_returns := entry.get("argument_returns"):
         data["argument_returns"] = {
             name: {

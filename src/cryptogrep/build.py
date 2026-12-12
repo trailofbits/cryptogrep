@@ -3,9 +3,10 @@ from __future__ import annotations
 import dataclasses
 import fnmatch
 import os
+import re
 import subprocess
 from collections import deque
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -63,6 +64,7 @@ def build_catalog(
     fields: Sequence[str] = (),
     grammar: str | None = None,
     constants: Sequence[str] = (),
+    private: Sequence[str] = (),
 ) -> BuildResult:
     """
     Builds a catalog of the symbols of the library source under `root`, with
@@ -91,6 +93,17 @@ def build_catalog(
     another name) is listed only if the library lists the name it stands
     for. References a plugin writes without a module (C and C++ name types,
     not files) are resolved by the plugin against the library's types.
+
+    A definition that re-exports another is resolved to it: each definition
+    is listed once per name it is exported under, in the module with the
+    shortest path that exports it, whose `paths` then include the other
+    modules. Private definitions are listed only where a public module
+    re-exports them, as types that listed definitions return, or if
+    `<module>.<name>` matches one of the `private` patterns (a pattern that
+    matches none is logged as a warning); members of private base types are
+    copied onto the library's types. Definitions of the same name in one
+    module (overloads, version branches) are merged: a result type that
+    they disagree on becomes their nearest common base type, or unknown.
     """
     unreadable: list[Path] = []
 
@@ -147,10 +160,24 @@ def build_catalog(
             returns=tuple(r and qualify(r) for r in d.returns),
             value_type=d.value_type and qualify(d.value_type),
             defined_from=d.defined_from and qualify(d.defined_from),
+            reexport_of=d.reexport_of and qualify(d.reexport_of),
         )
         for d in found
     ]
     sources = _TypeSources(plugin, type_roots, definitions)
+    unmatched_private = dict.fromkeys(private)
+
+    def chosen(d: Definition) -> bool:
+        name = f"{d.module}.{d.name}"
+        matching = [p for p in private if fnmatch.fnmatchcase(name, p)]
+        for pattern in matching:
+            unmatched_private.pop(pattern, None)
+        return bool(matching)
+
+    resolved = _resolve_reexports(library_definitions, sources, chosen)
+    library_definitions = resolved.definitions
+    for pattern in unmatched_private:
+        logger.warning(f"no private name matches '{pattern}'")
     library_types = {
         TypeRef(d.module, d.name): d for d in library_definitions if d.is_type
     }
@@ -163,7 +190,7 @@ def build_catalog(
         return source and source[0]
 
     library_definitions = [_resolve_defined(d, lookup) for d in library_definitions]
-    library_definitions = _inherit(library_definitions, sources)
+    library_definitions = _inherit(library_definitions, sources, resolved.hidden)
     declared = {TypeRef(d.module, d.name) for d in library_definitions if d.is_type}
     modules_built = {d.module for d in library_definitions}
 
@@ -187,8 +214,9 @@ def build_catalog(
             entry = modules[d.module] = ModuleEntry(version=version, symbols=[])
             if commit is not None:
                 entry["commit"] = commit
-            if len(paths := including.get(d.module, [])) > 1:
-                entry["paths"] = paths
+            paths = {*including.get(d.module, []), *resolved.paths.get(d.module, ())}
+            if len(paths | {d.module}) > 1:
+                entry["paths"] = sorted(paths | {d.module})
         if not d.is_field:
             entry["symbols"].append(d.name)
         elif matching := [
@@ -208,6 +236,9 @@ def build_catalog(
             entry.setdefault("returns", {})[d.name] = returns
         if value_type := known(d.value_type):
             entry.setdefault("fields", {})[d.name] = value_type
+        parameters = [name for name in d.parameters if name != "*"]
+        if parameters and not d.is_field:
+            entry.setdefault("parameters", {})[d.name] = parameters
     for pattern in unmatched:
         logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
@@ -390,15 +421,20 @@ def _resolve_defined(
     )
 
 
-def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Definition]:
+def _inherit(
+    definitions: list[Definition],
+    sources: _TypeSources,
+    hidden: Mapping[TypeRef, tuple[Definition, list[Definition]]],
+) -> list[Definition]:
     """
     Copies the members that types inherit onto the types, nearest base
     first, unless a type has a member of that name already: the fields of
     the type a type is defined from, and the members of bases from the
-    library's own types, whose bases stay, and from type sources, whose
-    bases are dropped. Copies let a classification say what an inherited
-    member does on each type, e.g. that `hash.Hash32.Write` feeds a
-    checksum rather than a cryptographic hash.
+    library's own types, whose bases stay, and from type sources and the
+    library's `hidden` types (private, not listed), whose bases are
+    dropped. Copies let a classification say what an inherited member does
+    on each type, e.g. that `hash.Hash32.Write` feeds a checksum rather than
+    a cryptographic hash.
     """
     names = {(d.module, d.name) for d in definitions}
     modules = {d.module for d in definitions}
@@ -413,6 +449,8 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
     result: list[Definition] = []
 
     def find(ref: TypeRef) -> tuple[Definition, list[Definition]] | None:
+        if ref in hidden:
+            return hidden[ref]
         if ref.module in modules:
             return library_types.get(ref)
         return sources.type(ref) if sources.roots else None
@@ -423,7 +461,9 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
             if (into.module, name) not in names:
                 names.add((into.module, name))
                 result.append(
-                    dataclasses.replace(member, module=into.module, name=name)
+                    dataclasses.replace(
+                        member, module=into.module, name=name, private=False
+                    )
                 )
 
     for d in definitions:
@@ -442,7 +482,8 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
                 continue
             seen.add(base)
             source = find(base)
-            if base in d.bases and (base.module in modules or source is None):
+            listed = base.module in modules and base not in hidden
+            if base in d.bases and (listed or source is None):
                 kept.append(base)
             if source is None:
                 continue
@@ -451,3 +492,305 @@ def _inherit(definitions: list[Definition], sources: _TypeSources) -> list[Defin
             queue.extend(source_type.bases)
         result.append(dataclasses.replace(d, bases=tuple(kept)))
     return result
+
+
+Key = tuple[str, str]
+
+
+@dataclass(frozen=True)
+class _Resolved:
+    """
+    The definitions to list, the library's types that are not listed (with
+    their members) for copying inherited members, and the other modules
+    whose names each module re-exports.
+    """
+
+    definitions: list[Definition]
+    hidden: dict[TypeRef, tuple[Definition, list[Definition]]]
+    paths: dict[str, set[str]]
+
+
+def _segments(module: str) -> int:
+    return len(re.split(r"[./]", module))
+
+
+def _resolve_reexports(
+    definitions: list[Definition],
+    sources: _TypeSources,
+    chosen: Callable[[Definition], bool],
+) -> _Resolved:
+    """
+    Resolves re-exports, merges definitions of the same name in a module and
+    decides where each definition is listed (see `build_catalog`). Type
+    references are rewritten to where the types are listed, and to unknown
+    for private types that are not listed.
+    """
+    separator = sources.separator
+    originals: dict[Key, list[Definition]] = {}
+    reexports: dict[Key, Definition] = {}
+    for d in definitions:
+        if d.reexport_of is not None:
+            reexports.setdefault((d.module, d.name), d)
+        else:
+            originals.setdefault((d.module, d.name), []).append(d)
+    # Definitions from type sources that the library re-exports.
+    external: set[Key] = set()
+
+    def materialise(module: str, name: str) -> None:
+        for d in sources.module(module):
+            if d.reexport_of is None and (
+                d.name == name or d.name.startswith(f"{name}{separator}")
+            ):
+                key = (d.module, d.name)
+                if key not in originals:
+                    originals[key] = [d]
+                    external.add(key)
+
+    def find(
+        ref: TypeRef, from_sources: bool, seen: frozenset[Key] = frozenset()
+    ) -> Key | None:
+        """The original definition that `ref` names, through re-exports."""
+        key = (ref.module, ref.name)
+        if key in seen:
+            return None
+        seen |= {key}
+        if key in originals:
+            return key
+        if key in reexports and (target := reexports[key].reexport_of):
+            return find(target, from_sources, seen)
+        if from_sources and sources.roots:
+            for d in sources.module(ref.module):
+                if d.name != ref.name:
+                    continue
+                if d.reexport_of is not None:
+                    return find(d.reexport_of, from_sources, seen)
+                materialise(ref.module, ref.name)
+                return key
+        # `m.Owner.name`, written as a module path: a member of a type.
+        owner_module, _, owner = ref.module.rpartition(".")
+        if owner_module:
+            found = find(TypeRef(owner_module, owner), from_sources, seen)
+            if found is not None:
+                member = (found[0], f"{found[1]}{separator}{ref.name}")
+                if member in originals:
+                    return member
+        return None
+
+    targets: dict[Key, Key] = {}
+    for key, d in reexports.items():
+        if d.reexport_of is not None and not d.private:
+            if (target := find(d.reexport_of, True)) is not None:
+                targets[key] = target
+
+    def original(ref: TypeRef) -> TypeRef:
+        found = find(ref, False)
+        return ref if found is None else TypeRef(*found)
+
+    def owner_of(key: Key) -> Key | None:
+        owner = key[1].rpartition(separator)[0]
+        return (key[0], owner) if owner and (key[0], owner) in originals else None
+
+    pointed = {
+        key: [
+            dataclasses.replace(
+                d,
+                bases=tuple(map(original, d.bases)),
+                returns=tuple(r and original(r) for r in d.returns),
+                value_type=d.value_type and original(d.value_type),
+                defined_from=d.defined_from and original(d.defined_from),
+            )
+            for d in group
+        ]
+        for key, group in originals.items()
+    }
+
+    def ancestors(ref: TypeRef) -> list[TypeRef]:
+        found: list[TypeRef] = []
+        queue = deque([ref])
+        while queue:
+            current = queue.popleft()
+            if current in found:
+                continue
+            found.append(current)
+            group = pointed.get((current.module, current.name))
+            if group:
+                queue.extend(group[0].bases)
+            elif sources.roots and (source := sources.type(current)):
+                queue.extend(source[0].bases)
+        return found
+
+    merged = {key: _merge(group, ancestors) for key, group in pointed.items()}
+    members: dict[Key, list[Key]] = {}
+    for key in merged:
+        if (owner := owner_of(key)) is not None:
+            members.setdefault(owner, []).append(key)
+    # Where each top-level definition is exported: its own module and name,
+    # unless it is private or from a type source, and every re-export.
+    locations: dict[Key, list[Key]] = {}
+    for key, d in merged.items():
+        if owner_of(key) is None and key not in external:
+            if not d.private or chosen(d):
+                locations.setdefault(key, []).append(key)
+    for key, target in targets.items():
+        locations.setdefault(target, []).append(key)
+    listed: dict[Key, Key] = {}
+    paths: dict[str, set[str]] = {}
+    for target, keys in locations.items():
+        by_name: dict[str, list[str]] = {}
+        for module, name in keys:
+            by_name.setdefault(name, []).append(module)
+        for name, modules in by_name.items():
+            canonical = min(modules, key=lambda m: (_segments(m), m))
+            listed.setdefault((canonical, name), target)
+            others = {m for m in modules if m != canonical}
+            paths.setdefault(canonical, set()).update(others)
+
+    def referenced(key: Key) -> list[Key]:
+        """The types that a definition and its members return or hold."""
+        found: list[Key] = []
+        for current in [key, *_all_members(key, members)]:
+            d = merged[current]
+            for ref in (*d.returns, d.value_type):
+                if ref is not None:
+                    found.append((ref.module, ref.name))
+        return found
+
+    # Private types that listed definitions return or hold are listed too,
+    # at their own module, so that their members can be followed.
+    reached = set(listed.values())
+    pending = list(reached)
+    while pending:
+        for ref in referenced(pending.pop()):
+            if (
+                ref in merged
+                and merged[ref].is_type
+                and ref not in reached
+                and owner_of(ref) is None
+                and ref not in external
+            ):
+                listed[ref] = ref
+                reached.add(ref)
+                pending.append(ref)
+
+    def relocated(member: Key, target: Key, location: Key) -> Key:
+        return (location[0], f"{location[1]}{member[1][len(target[1]) :]}")
+
+    # Where each listed definition is, its members included.
+    location_of: dict[Key, Key] = {}
+    for location, target in listed.items():
+        for current in [target, *_all_members(target, members)]:
+            place = relocated(current, target, location)
+            if current not in location_of or location[1] == target[1]:
+                location_of[current] = place
+
+    def rewrite(ref: TypeRef | None, base: bool = False) -> TypeRef | None:
+        if ref is None:
+            return None
+        key = (ref.module, ref.name)
+        if key in location_of:
+            return TypeRef(*location_of[key])
+        # A library type that is not listed: values of it have no known
+        # type, but types based on it get its members.
+        return ref if base or key not in merged else None
+
+    def rewritten(d: Definition, module: str, name: str) -> Definition:
+        return dataclasses.replace(
+            d,
+            module=module,
+            name=name,
+            bases=tuple(b for b in (rewrite(b, True) for b in d.bases) if b),
+            returns=tuple(map(rewrite, d.returns)),
+            value_type=rewrite(d.value_type),
+            defined_from=rewrite(d.defined_from, True),
+            reexport_of=None,
+        )
+
+    result: list[Definition] = []
+    for location, target in listed.items():
+        for current in [target, *_all_members(target, members)]:
+            place = relocated(current, target, location)
+            d = dataclasses.replace(merged[current], private=False)
+            result.append(rewritten(d, *place))
+    hidden = {
+        TypeRef(*key): (
+            rewritten(d, *key),
+            [rewritten(merged[m], *m) for m in _all_members(key, members)],
+        )
+        for key, d in merged.items()
+        if d.is_type and key not in location_of
+    }
+    return _Resolved(result, hidden, paths)
+
+
+def _all_members(key: Key, members: Mapping[Key, list[Key]]) -> list[Key]:
+    """The members of `key`, and of its nested types."""
+    found: list[Key] = []
+    pending = list(members.get(key, []))
+    while pending:
+        member = pending.pop(0)
+        found.append(member)
+        pending.extend(members.get(member, []))
+    return found
+
+
+def _merge(
+    group: list[Definition], ancestors: Callable[[TypeRef], list[TypeRef]]
+) -> Definition:
+    """
+    Merges the definitions of one name in one module, such as overloads and
+    version branches: a type has the bases of all, in order; a result type,
+    and the type of a value, is kept if all agree and is otherwise their
+    nearest common base type, or unknown.
+    """
+    if len(group) == 1:
+        return group[0]
+    first = next((d for d in group if d.is_type), group[0])
+    length = max(len(d.returns) for d in group)
+    returns = tuple(
+        _common(
+            [d.returns[i] if i < len(d.returns) else None for d in group], ancestors
+        )
+        for i in range(length)
+    )
+    return dataclasses.replace(
+        first,
+        bases=tuple(dict.fromkeys(b for d in group for b in d.bases)),
+        returns=returns,
+        value_type=_common([d.value_type for d in group], ancestors),
+        parameters=_merge_parameters([d.parameters for d in group]),
+    )
+
+
+def _common(
+    types: list[TypeRef | None], ancestors: Callable[[TypeRef], list[TypeRef]]
+) -> TypeRef | None:
+    """
+    The nearest type, breadth-first from the first of `types`, that each of
+    them is or derives from; None if one is unknown or there is none.
+    """
+    first = types[0]
+    if first is None or any(t is None for t in types):
+        return None
+    if all(t == first for t in types):
+        return first
+    others = [set(ancestors(t)) for t in types[1:] if t is not None]
+    return next((a for a in ancestors(first) if all(a in o for o in others)), None)
+
+
+def _merge_parameters(lists: list[tuple[str, ...]]) -> tuple[str, ...]:
+    """
+    The parameter names of overloads, numbered by the overload with the most
+    parameters (names after "*" can only be given by name). A name that
+    another overload has at a different position ends the list there, since
+    the positions from it on are not certain.
+    """
+    longest = max(lists, key=lambda names: len([n for n in names if n != "*"]))
+    names = [name for name in longest if name != "*"]
+    end = len(names)
+    for parameters in lists:
+        if "*" in parameters:
+            parameters = parameters[: parameters.index("*")]
+        for index, name in enumerate(parameters):
+            if name in names and names.index(name) != index:
+                end = min(end, names.index(name))
+    return tuple(names[:end])

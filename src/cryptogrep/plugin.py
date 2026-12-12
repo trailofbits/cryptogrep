@@ -123,7 +123,8 @@ class LanguagePlugin(ABC):
         pass `file` to `Location.from_node`; they never rewrite the path
         (the scanner owns path normalisation). `catalog` is the language's
         catalog; plugins only call its type information queries
-        (`declares`, `is_type`, `bases`, `returns`, `field_type`), and the
+        (`declares`, `is_type`, `bases`, `returns`, `field_type`,
+        `parameters`), and the
         scanner keys its cache on `catalog.fingerprint`.
         """
 

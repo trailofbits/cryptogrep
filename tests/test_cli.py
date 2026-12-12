@@ -620,6 +620,14 @@ def test_grammar_help() -> None:
     )
 
 
+def test_private_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "--private PATTERN Report uses of private names matching this pattern, "
+        "e.g. 'ssl._create_unverified_context'." in " ".join(result.output.split())
+    )
+
+
 def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
     (isolated / "aead.go").write_text("package aead\nfunc Seal() {}\n")
     result = CliRunner().invoke(

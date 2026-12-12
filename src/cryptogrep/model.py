@@ -265,6 +265,20 @@ class Definition:
     # An object-like macro defined as a literal, e.g. `#define NID_sha256
     # 672`: listed only if selected.
     is_constant: bool = False
+    # A name that makes another definition available under this module and
+    # name, e.g. Python's `from .base import Cipher as Cipher`: the library
+    # lists the definition once, under the module with the shortest path
+    # that exports it.
+    reexport_of: TypeRef | None = None
+    # Not part of the library's API where it is defined, e.g. Python's
+    # `_hashlib.openssl_sha256`: listed only where a public module
+    # re-exports it, as a type that listed definitions return, or if
+    # selected.
+    private: bool = False
+    # The names of a function's, method's or type's (constructor's)
+    # parameters in position order; names after a "*" entry can only be
+    # given by name.
+    parameters: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

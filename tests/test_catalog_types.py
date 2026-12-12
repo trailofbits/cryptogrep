@@ -342,3 +342,62 @@ def test_go_calls_take_result_types_by_argument_value(tmp_path: Path) -> None:
         "y.Method",
         "d.Other",
     ]
+
+
+PARAMETERS = "must be a non-empty list of distinct parameter names"
+
+
+@pytest.mark.parametrize(
+    "entry, message",
+    [
+        (
+            {"parameters": {}},
+            "modules.m.parameters: must be a non-empty object of functions and "
+            "their parameter names",
+        ),
+        ({"parameters": {"f": []}}, f"modules.m.parameters.f: {PARAMETERS}"),
+        ({"parameters": {"f": ["a", "a"]}}, f"modules.m.parameters.f: {PARAMETERS}"),
+        ({"parameters": {"f": [""]}}, f"modules.m.parameters.f.0: {PARAMETERS}"),
+        ({"parameters": {"f": [1]}}, f"modules.m.parameters.f.0: {PARAMETERS}"),
+        (
+            {"parameters": {"g": ["a"]}},
+            "modules.m.parameters.g: not a symbol of this module",
+        ),
+    ],
+)
+def test_invalid_parameters_are_rejected(entry: dict[str, Any], message: str) -> None:
+    with pytest.raises(CatalogError) as error:
+        Catalog().add_symbols(module(entry), "'x.json'")
+    assert str(error.value) == f"'x.json': {message}"
+
+
+def test_parameters() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(module({"parameters": {"f": ["key", "msg"], "T": ["x"]}}), "x")
+    assert catalog.parameters(symbol("f", "m")) == ("key", "msg")
+    assert catalog.parameters(symbol("T", "m", "other")) == ("x",)
+    assert catalog.parameters(symbol("g", "m")) == ()
+
+
+def test_the_fingerprint_covers_parameters() -> None:
+    def fingerprint(entry: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(module(entry), "x")
+        return catalog.fingerprint
+
+    assert fingerprint({"parameters": {"f": ["a"]}}) != fingerprint({})
+    assert fingerprint({"parameters": {"f": ["a"]}}) != fingerprint(
+        {"parameters": {"f": ["b"]}}
+    )
+
+
+def test_dump_catalog_sorts_parameters() -> None:
+    modules: dict[str, ModuleEntry] = {
+        "m": {
+            "version": "1",
+            "symbols": ["f", "T"],
+            "parameters": {"f": ["key", "msg"], "T": ["x"]},
+        }
+    }
+    dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
+    assert list(dumped["parameters"].items()) == [("T", ["x"]), ("f", ["key", "msg"])]

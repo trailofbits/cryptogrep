@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -809,3 +810,453 @@ def test_a_pattern_naming_an_alias_of_a_listed_constant_is_used(
     symbols = json.loads(result.catalog)["modules"]["lib/obj.h"]["symbols"]
     assert "EVP_PKEY_SHA" in symbols
     assert "no constant matches" not in log_sink.getvalue()
+
+
+# Building from definitions that re-export, are private, overloaded or have
+# parameters. The Python plugin's own `definitions` are tested elsewhere;
+# here they come from tables, one per file.
+Files = dict[str, list[Definition]]
+
+
+def build_definitions(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    files: Files,
+    types: Files | None = None,
+    private: tuple[str, ...] = (),
+    fields: tuple[str, ...] = (),
+) -> dict[str, dict[str, Any]]:
+    plugin = load_plugin("python")
+    library = tmp_path / "lib"
+    sources = tmp_path / "types"
+    tables = {library: files, sources: types or {}}
+    for root, table in tables.items():
+        for relative in table:
+            write(root / relative, "")
+
+    def definitions(
+        path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
+        return tables[root].get(path.relative_to(root).as_posix(), [])
+
+    def module_files(root: Path, module: str) -> list[Path]:
+        path = root / f"{module.replace('.', '/')}.py"
+        return [path] if path.is_file() else []
+
+    monkeypatch.setattr(plugin, "definitions", definitions)
+    monkeypatch.setattr(plugin, "module_files", module_files)
+    result = build_catalog(
+        plugin,
+        library,
+        "lib",
+        "1",
+        type_roots=[sources] if types else [],
+        fields=fields,
+        private=private,
+    )
+    modules = json.loads(result.catalog)["modules"]
+    for entry in modules.values():
+        del entry["version"]
+    return modules
+
+
+def ref(module: str, name: str) -> dict[str, str]:
+    return {"module": module, "name": name}
+
+
+def test_overloads_agreeing_keep_the_result(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "Key", is_type=True),
+            Definition("m", "load", returns=(TypeRef("m", "Key"),)),
+            Definition("m", "load", returns=(TypeRef("m", "Key"),)),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {
+        "m": {
+            "symbols": ["Key", "load"],
+            "types": {"Key": []},
+            "returns": {"load": [ref("m", "Key")]},
+        }
+    }
+
+
+def test_overloads_disagreeing_take_the_nearest_common_base(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    context = TypeRef("m", "CipherContext")
+    files = {
+        "m.py": [
+            Definition("m", "CipherContext", is_type=True),
+            Definition("m", "AEADContext", is_type=True, bases=(context,)),
+            Definition(
+                "m",
+                "AEADEncryptionContext",
+                is_type=True,
+                bases=(TypeRef("m", "AEADContext"),),
+            ),
+            Definition("m", "Cipher", is_type=True),
+            Definition(
+                "m",
+                "Cipher.encryptor",
+                returns=(TypeRef("m", "AEADEncryptionContext"),),
+            ),
+            Definition("m", "Cipher.encryptor", returns=(context,)),
+            Definition("m", "Other", is_type=True),
+            Definition("m", "new", returns=(TypeRef("m", "Other"),)),
+            Definition("m", "new", returns=(context,)),
+            Definition("m", "Cipher.version", value_type=context, is_field=True),
+            Definition("m", "Cipher.version", value_type=None, is_field=True),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["m"]["returns"] == {"Cipher.encryptor": [ref("m", "CipherContext")]}
+    assert "fields" not in modules["m"]
+
+
+def test_overload_parameters_are_numbered_by_the_longest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "hmac.py": [
+            Definition("hmac", "new", parameters=("key", "msg", "digestmod")),
+            Definition("hmac", "new", parameters=("key", "*", "digestmod")),
+            # `msg` is the second positional parameter here as well, but
+            # `size` is not where the longest overload has it.
+            Definition("hmac", "digest", parameters=("key", "msg", "size")),
+            Definition("hmac", "digest", parameters=("key", "size")),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["hmac"]["parameters"] == {
+        "digest": ["key", "msg"],
+        "new": ["key", "msg", "digestmod"],
+    }
+
+
+def test_parameters_are_written_for_listed_callables(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "Cipher", is_type=True, parameters=("algorithm", "mode")),
+            Definition("m", "Cipher.encryptor"),
+            Definition("m", "generate", parameters=("*", "key_size")),
+            Definition("m", "Cipher.mode", is_field=True, parameters=("x",)),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["m"]["parameters"] == {
+        "Cipher": ["algorithm", "mode"],
+        "generate": ["key_size"],
+    }
+
+
+def test_reexport_lists_the_name_at_the_canonical_module(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "pkg/__init__.py": [
+            Definition("pkg", "Cipher", reexport_of=TypeRef("pkg.base", "Cipher")),
+        ],
+        "pkg/base.py": [
+            Definition("pkg.base", "Cipher", is_type=True),
+            Definition(
+                "pkg.base", "Cipher.encryptor", returns=(TypeRef("pkg.base", "Cipher"),)
+            ),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {
+        "pkg": {
+            "paths": ["pkg", "pkg.base"],
+            "symbols": ["Cipher", "Cipher.encryptor"],
+            "types": {"Cipher": []},
+            "returns": {"Cipher.encryptor": [ref("pkg", "Cipher")]},
+        }
+    }
+
+
+def test_renamed_reexport_of_a_private_original(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hash_type = TypeRef("_hashlib", "HASH")
+    files = {
+        "hashlib.py": [
+            Definition(
+                "hashlib", "sha256", reexport_of=TypeRef("_hashlib", "openssl_sha256")
+            ),
+        ],
+        "_hashlib.py": [
+            Definition(
+                "_hashlib", "openssl_sha256", returns=(hash_type,), private=True
+            ),
+            Definition("_hashlib", "HASH", is_type=True, private=True),
+            Definition("_hashlib", "HASH.hexdigest", private=True),
+            Definition("_hashlib", "Unused", is_type=True, private=True),
+            Definition("_hashlib", "Unused.copy", private=True),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {
+        "_hashlib": {
+            "symbols": ["HASH", "HASH.hexdigest"],
+            "types": {"HASH": []},
+        },
+        "hashlib": {
+            "symbols": ["sha256"],
+            "returns": {"sha256": [ref("_hashlib", "HASH")]},
+        },
+    }
+
+
+def test_reachable_private_types_include_those_of_their_members(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [Definition("m", "new", returns=(TypeRef("_m", "A"),))],
+        "_m.py": [
+            Definition("_m", "A", is_type=True, private=True),
+            Definition("_m", "A.b", returns=(TypeRef("_m", "B"),), private=True),
+            Definition("_m", "B", is_type=True, private=True),
+            Definition(
+                "_m",
+                "B.field",
+                value_type=TypeRef("_m", "C"),
+                is_field=True,
+                private=True,
+            ),
+            Definition("_m", "C", is_type=True, private=True),
+        ],
+    }
+    assert sorted(build_definitions(tmp_path, monkeypatch, files)["_m"]["types"]) == [
+        "A",
+        "B",
+        "C",
+    ]
+
+
+def test_assignment_reexport_into_a_private_module(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rust = "lib._rust.aead"
+    files = {
+        "lib/aead.py": [
+            Definition("lib.aead", "AESGCM", reexport_of=TypeRef(rust, "AESGCM"))
+        ],
+        "lib/_rust/aead.pyi": [
+            Definition(rust, "AESGCM", is_type=True, private=True, parameters=("key",)),
+            Definition(rust, "AESGCM.encrypt", private=True),
+            Definition(
+                rust,
+                "AESGCM.generate_key",
+                returns=(TypeRef(rust, "AESGCM"),),
+                private=True,
+            ),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {
+        "lib.aead": {
+            "symbols": ["AESGCM", "AESGCM.encrypt", "AESGCM.generate_key"],
+            "types": {"AESGCM": []},
+            "returns": {"AESGCM.generate_key": [ref("lib.aead", "AESGCM")]},
+            "parameters": {"AESGCM": ["key"]},
+        }
+    }
+
+
+def test_reexport_of_a_class_attribute_through_a_reexported_owner(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "x509/__init__.py": [
+            Definition(
+                "x509", "ExtensionOID", reexport_of=TypeRef("x509.oid", "ExtensionOID")
+            ),
+            # `OID_KEY_USAGE = ExtensionOID.KEY_USAGE`, with ExtensionOID
+            # imported from x509.oid: written as a module path.
+            Definition(
+                "x509",
+                "OID_KEY_USAGE",
+                reexport_of=TypeRef("x509.oid.ExtensionOID", "KEY_USAGE"),
+            ),
+        ],
+        "x509/oid.py": [
+            Definition(
+                "x509.oid", "ExtensionOID", reexport_of=TypeRef("_oid", "ExtensionOID")
+            ),
+        ],
+        "_oid.py": [
+            Definition("_oid", "ObjectIdentifier", is_type=True, private=True),
+            Definition("_oid", "ExtensionOID", is_type=True, private=True),
+            Definition(
+                "_oid",
+                "ExtensionOID.KEY_USAGE",
+                value_type=TypeRef("_oid", "ObjectIdentifier"),
+                private=True,
+            ),
+        ],
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["x509"]["symbols"] == [
+        "ExtensionOID",
+        "ExtensionOID.KEY_USAGE",
+        "OID_KEY_USAGE",
+    ]
+    assert modules["x509"]["paths"] == ["x509", "x509.oid"]
+    assert modules["x509"]["fields"] == {
+        "ExtensionOID.KEY_USAGE": ref("_oid", "ObjectIdentifier"),
+        "OID_KEY_USAGE": ref("_oid", "ObjectIdentifier"),
+    }
+
+
+def test_reexport_from_a_type_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "secrets.py": [
+            Definition(
+                "secrets",
+                "compare_digest",
+                reexport_of=TypeRef("hmac", "compare_digest"),
+            ),
+            Definition(
+                "secrets", "SystemRandom", reexport_of=TypeRef("random", "SystemRandom")
+            ),
+            Definition("secrets", "token_bytes"),
+        ]
+    }
+    types = {
+        "hmac.py": [Definition("hmac", "compare_digest", parameters=("a", "b"))],
+        "random.py": [
+            Definition("random", "Random", is_type=True),
+            Definition("random", "Random.seed"),
+            Definition(
+                "random",
+                "SystemRandom",
+                is_type=True,
+                bases=(TypeRef("random", "Random"),),
+            ),
+            Definition("random", "SystemRandom.randbytes"),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files, types) == {
+        "secrets": {
+            "symbols": [
+                "SystemRandom",
+                "SystemRandom.randbytes",
+                "SystemRandom.seed",
+                "compare_digest",
+                "token_bytes",
+            ],
+            "types": {"SystemRandom": []},
+            "parameters": {"compare_digest": ["a", "b"]},
+        }
+    }
+
+
+def test_private_base_members_are_copied_and_the_base_dropped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "ssl.py": [
+            Definition(
+                "ssl",
+                "SSLContext",
+                is_type=True,
+                bases=(TypeRef("_ssl", "_SSLContext"),),
+            ),
+            Definition("ssl", "SSLContext.wrap_socket"),
+            Definition("ssl", "VerifyMode", is_type=True),
+        ],
+        "_ssl.py": [
+            Definition("_ssl", "_SSLContext", is_type=True, private=True),
+            Definition("_ssl", "_SSLContext.set_ciphers", private=True),
+            Definition(
+                "_ssl",
+                "_SSLContext.verify_mode",
+                is_field=True,
+                value_type=TypeRef("ssl", "VerifyMode"),
+                private=True,
+            ),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files, fields=("ssl.*",)) == {
+        "ssl": {
+            "symbols": [
+                "SSLContext",
+                "SSLContext.set_ciphers",
+                "SSLContext.verify_mode",
+                "SSLContext.wrap_socket",
+                "VerifyMode",
+            ],
+            "types": {"SSLContext": [], "VerifyMode": []},
+            "fields": {"SSLContext.verify_mode": ref("ssl", "VerifyMode")},
+        }
+    }
+
+
+def test_private_patterns_list_private_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    files = {
+        "ssl.py": [
+            Definition("ssl", "_create_unverified_context", private=True),
+            Definition("ssl", "_other", private=True),
+            Definition("ssl", "create_default_context"),
+        ]
+    }
+    modules = build_definitions(
+        tmp_path,
+        monkeypatch,
+        files,
+        private=("ssl._create_unverified_context", "ssl._missing*"),
+    )
+    assert modules["ssl"]["symbols"] == [
+        "_create_unverified_context",
+        "create_default_context",
+    ]
+    warnings = [line for line in log_sink.getvalue().splitlines() if "WARNING" in line]
+    assert [line.split(" - ", 1)[1] for line in warnings] == [
+        "no private name matches 'ssl._missing*'"
+    ]
+
+
+def test_unresolved_reexports_are_dropped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "a", reexport_of=TypeRef("missing", "a")),
+            Definition("m", "b", reexport_of=TypeRef("m", "c")),
+            Definition("m", "c", reexport_of=TypeRef("m", "b")),
+            Definition("m", "d"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {"m": {"symbols": ["d"]}}
+
+
+def test_references_are_rewritten_to_canonical_locations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    key = TypeRef("lib._rust.rsa", "RSAPrivateKey")
+    files = {
+        "lib/rsa.py": [
+            Definition("lib.rsa", "RSAPrivateKey", reexport_of=key),
+            Definition("lib.rsa", "generate_private_key", returns=(key,)),
+        ],
+        "lib/_rust/rsa.pyi": [
+            Definition("lib._rust.rsa", "RSAPrivateKey", is_type=True, private=True),
+            Definition(
+                "lib._rust.rsa",
+                "RSAPrivateKey.public_key",
+                private=True,
+                returns=(TypeRef("lib._rust.rsa", "RSAPublicKey"),),
+            ),
+            Definition("lib._rust.rsa", "RSAPublicKey", is_type=True, private=True),
+        ],
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["lib.rsa"]["returns"] == {
+        "RSAPrivateKey.public_key": [ref("lib._rust.rsa", "RSAPublicKey")],
+        "generate_private_key": [ref("lib.rsa", "RSAPrivateKey")],
+    }
+    assert modules["lib._rust.rsa"]["symbols"] == ["RSAPublicKey"]

@@ -1,0 +1,327 @@
+{
+    "library": "hashlib",
+    "version": 3,
+    "modules": {
+        "_hashlib": {
+            "version": "3.15",
+            "commit": "31b7fdb7031b86c3889e0f99f3218aa563eadd3e",
+            "symbols": [
+                "HASH",
+                "HASH.copy",
+                "HASH.digest",
+                "HASH.hexdigest",
+                "HASH.update",
+                "HASHXOF",
+                "HASHXOF.copy",
+                "HASHXOF.digest",
+                "HASHXOF.hexdigest",
+                "HASHXOF.update",
+                "_HashObjectWithOptionalLength",
+                "_HashObjectWithOptionalLength.copy",
+                "_HashObjectWithOptionalLength.digest",
+                "_HashObjectWithOptionalLength.hexdigest",
+                "_HashObjectWithOptionalLength.update"
+            ],
+            "types": {
+                "HASH": [
+                    {
+                        "module": "_hashlib",
+                        "name": "_HashObjectWithOptionalLength"
+                    }
+                ],
+                "HASHXOF": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "_HashObjectWithOptionalLength": []
+            },
+            "returns": {
+                "HASH.copy": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "HASHXOF.copy": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "_HashObjectWithOptionalLength.copy": [
+                    {
+                        "module": "_hashlib",
+                        "name": "_HashObjectWithOptionalLength"
+                    }
+                ]
+            },
+            "parameters": {
+                "HASH.update": [
+                    "obj"
+                ],
+                "HASHXOF.digest": [
+                    "length"
+                ],
+                "HASHXOF.hexdigest": [
+                    "length"
+                ],
+                "HASHXOF.update": [
+                    "obj"
+                ],
+                "_HashObjectWithOptionalLength.digest": [
+                    "length"
+                ],
+                "_HashObjectWithOptionalLength.hexdigest": [
+                    "length"
+                ],
+                "_HashObjectWithOptionalLength.update": [
+                    "obj"
+                ]
+            }
+        },
+        "hashlib": {
+            "version": "3.15",
+            "commit": "31b7fdb7031b86c3889e0f99f3218aa563eadd3e",
+            "symbols": [
+                "algorithms_available",
+                "algorithms_guaranteed",
+                "blake2b",
+                "blake2b.copy",
+                "blake2b.digest",
+                "blake2b.hexdigest",
+                "blake2b.update",
+                "blake2s",
+                "blake2s.copy",
+                "blake2s.digest",
+                "blake2s.hexdigest",
+                "blake2s.update",
+                "file_digest",
+                "md5",
+                "new",
+                "pbkdf2_hmac",
+                "scrypt",
+                "sha1",
+                "sha224",
+                "sha256",
+                "sha384",
+                "sha3_224",
+                "sha3_256",
+                "sha3_384",
+                "sha3_512",
+                "sha512",
+                "shake_128",
+                "shake_256"
+            ],
+            "types": {
+                "blake2b": [],
+                "blake2s": []
+            },
+            "returns": {
+                "blake2b.copy": [
+                    {
+                        "module": "hashlib",
+                        "name": "blake2b"
+                    }
+                ],
+                "blake2s.copy": [
+                    {
+                        "module": "hashlib",
+                        "name": "blake2s"
+                    }
+                ],
+                "md5": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "new": [
+                    {
+                        "module": "_hashlib",
+                        "name": "_HashObjectWithOptionalLength"
+                    }
+                ],
+                "sha1": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha224": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha256": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha384": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha3_224": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha3_256": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha3_384": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha3_512": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "sha512": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASH"
+                    }
+                ],
+                "shake_128": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASHXOF"
+                    }
+                ],
+                "shake_256": [
+                    {
+                        "module": "_hashlib",
+                        "name": "HASHXOF"
+                    }
+                ]
+            },
+            "parameters": {
+                "blake2b": [
+                    "data",
+                    "digest_size",
+                    "key",
+                    "salt",
+                    "person",
+                    "fanout",
+                    "depth",
+                    "leaf_size",
+                    "node_offset",
+                    "node_depth",
+                    "inner_size",
+                    "last_node",
+                    "usedforsecurity"
+                ],
+                "blake2b.update": [
+                    "data"
+                ],
+                "blake2s": [
+                    "data",
+                    "digest_size",
+                    "key",
+                    "salt",
+                    "person",
+                    "fanout",
+                    "depth",
+                    "leaf_size",
+                    "node_offset",
+                    "node_depth",
+                    "inner_size",
+                    "last_node",
+                    "usedforsecurity"
+                ],
+                "blake2s.update": [
+                    "data"
+                ],
+                "file_digest": [
+                    "fileobj",
+                    "digest",
+                    "_bufsize"
+                ],
+                "md5": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "new": [
+                    "name",
+                    "data",
+                    "usedforsecurity"
+                ],
+                "pbkdf2_hmac": [
+                    "hash_name",
+                    "password",
+                    "salt",
+                    "iterations",
+                    "dklen"
+                ],
+                "scrypt": [
+                    "password",
+                    "salt",
+                    "n",
+                    "r",
+                    "p",
+                    "maxmem",
+                    "dklen"
+                ],
+                "sha1": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha224": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha256": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha384": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha3_224": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha3_256": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha3_384": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha3_512": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "sha512": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "shake_128": [
+                    "data",
+                    "usedforsecurity"
+                ],
+                "shake_256": [
+                    "data",
+                    "usedforsecurity"
+                ]
+            }
+        }
+    }
+}

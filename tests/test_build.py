@@ -1220,6 +1220,29 @@ def test_private_patterns_list_private_names(
     ]
 
 
+def test_private_patterns_select_private_reexports(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "ssl.py": [
+            Definition("ssl", "create_default_context"),
+            Definition(
+                "ssl",
+                "_create_default_https_context",
+                reexport_of=TypeRef("ssl", "create_default_context"),
+                private=True,
+            ),
+        ]
+    }
+    modules = build_definitions(
+        tmp_path, monkeypatch, files, private=("ssl._create_default_https_context",)
+    )
+    assert modules["ssl"]["symbols"] == [
+        "_create_default_https_context",
+        "create_default_context",
+    ]
+
+
 def test_unresolved_reexports_are_dropped(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

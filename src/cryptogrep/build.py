@@ -578,7 +578,7 @@ def _resolve_reexports(
 
     targets: dict[Key, Key] = {}
     for key, d in reexports.items():
-        if d.reexport_of is not None and not d.private:
+        if d.reexport_of is not None and (not d.private or chosen(d)):
             if (target := find(d.reexport_of, True)) is not None:
                 targets[key] = target
 

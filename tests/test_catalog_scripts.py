@@ -57,6 +57,33 @@ def test_checkout_rejects_another_commit(tmp_path: Path) -> None:
     assert checkout(tmp_path, "v1").returncode != 0
 
 
+def checkout_commit(src: Path, sha: str) -> subprocess.CompletedProcess[str]:
+    """Runs common.sh's `checkout_commit` of the clone `src/lib` at `sha`."""
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\ncheckout_commit unused {sha} lib\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "SRC": str(src)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_checkout_commit_rejects_another_commit(tmp_path: Path) -> None:
+    lib = repository(tmp_path)
+    commit(lib)
+    first = subprocess.run(
+        ["git", "-C", str(lib), "rev-parse", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    commit(lib)
+    assert checkout_commit(tmp_path, first).returncode != 0
+    git(lib, "checkout", "-q", first)
+    result = checkout_commit(tmp_path, first)
+    assert result.returncode == 0, result.stderr
+
+
 NAMES_H = """\
 /*-
  * Symmetric ciphers

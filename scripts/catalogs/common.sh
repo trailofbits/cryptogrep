@@ -1,4 +1,4 @@
-# Shared steps of the Go catalog builds. Source it from a build script after
+# Shared steps of the catalog builds. Source it from a build script after
 # `set -eu`, `tmp=$(mktemp -d)` and `trap 'rm -rf "$tmp"' EXIT`.
 GO=go1.27.5
 
@@ -42,6 +42,23 @@ checkout() {
         git clone -q --depth 1 --branch "$2" "$1" "$src/$3"
     fi
     if [ "$(git -C "$src/$3" rev-parse HEAD)" != "$(git -C "$src/$3" rev-parse "$2^{commit}")" ]; then
+        echo "'$src/$3' is not at $2" >&2
+        exit 1
+    fi
+}
+
+# checkout_commit URL COMMIT DIR: a shallow fetch of COMMIT from URL in
+# $src/DIR, for repositories without release tags (typeshed), unless SRC
+# names a directory that already holds DIR at that commit.
+checkout_commit() {
+    src=${SRC:-$tmp/src}
+    if [ -z "${SRC:-}" ]; then
+        mkdir -p "$src/$3"
+        git -C "$src/$3" init -q
+        git -C "$src/$3" fetch -q --depth 1 "$1" "$2"
+        git -C "$src/$3" checkout -q FETCH_HEAD
+    fi
+    if [ "$(git -C "$src/$3" rev-parse HEAD)" != "$2" ]; then
         echo "'$src/$3' is not at $2" >&2
         exit 1
     fi

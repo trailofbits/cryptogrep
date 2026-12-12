@@ -1,0 +1,1315 @@
+{
+    "library": "ssl",
+    "version": 3,
+    "modules": {
+        "ssl": {
+            "version": "3.15",
+            "commit": "31b7fdb7031b86c3889e0f99f3218aa563eadd3e",
+            "symbols": [
+                "ALERT_DESCRIPTION_ACCESS_DENIED",
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE",
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE",
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE",
+                "ALERT_DESCRIPTION_BAD_RECORD_MAC",
+                "ALERT_DESCRIPTION_CERTIFICATE_EXPIRED",
+                "ALERT_DESCRIPTION_CERTIFICATE_REVOKED",
+                "ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN",
+                "ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE",
+                "ALERT_DESCRIPTION_CLOSE_NOTIFY",
+                "ALERT_DESCRIPTION_DECODE_ERROR",
+                "ALERT_DESCRIPTION_DECOMPRESSION_FAILURE",
+                "ALERT_DESCRIPTION_DECRYPT_ERROR",
+                "ALERT_DESCRIPTION_HANDSHAKE_FAILURE",
+                "ALERT_DESCRIPTION_ILLEGAL_PARAMETER",
+                "ALERT_DESCRIPTION_INSUFFICIENT_SECURITY",
+                "ALERT_DESCRIPTION_INTERNAL_ERROR",
+                "ALERT_DESCRIPTION_NO_RENEGOTIATION",
+                "ALERT_DESCRIPTION_PROTOCOL_VERSION",
+                "ALERT_DESCRIPTION_RECORD_OVERFLOW",
+                "ALERT_DESCRIPTION_UNEXPECTED_MESSAGE",
+                "ALERT_DESCRIPTION_UNKNOWN_CA",
+                "ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY",
+                "ALERT_DESCRIPTION_UNRECOGNIZED_NAME",
+                "ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE",
+                "ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION",
+                "ALERT_DESCRIPTION_USER_CANCELLED",
+                "AlertDescription",
+                "AlertDescription.ALERT_DESCRIPTION_ACCESS_DENIED",
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE",
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE",
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE",
+                "AlertDescription.ALERT_DESCRIPTION_BAD_RECORD_MAC",
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_EXPIRED",
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_REVOKED",
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN",
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE",
+                "AlertDescription.ALERT_DESCRIPTION_CLOSE_NOTIFY",
+                "AlertDescription.ALERT_DESCRIPTION_DECODE_ERROR",
+                "AlertDescription.ALERT_DESCRIPTION_DECOMPRESSION_FAILURE",
+                "AlertDescription.ALERT_DESCRIPTION_DECRYPT_ERROR",
+                "AlertDescription.ALERT_DESCRIPTION_HANDSHAKE_FAILURE",
+                "AlertDescription.ALERT_DESCRIPTION_ILLEGAL_PARAMETER",
+                "AlertDescription.ALERT_DESCRIPTION_INSUFFICIENT_SECURITY",
+                "AlertDescription.ALERT_DESCRIPTION_INTERNAL_ERROR",
+                "AlertDescription.ALERT_DESCRIPTION_NO_RENEGOTIATION",
+                "AlertDescription.ALERT_DESCRIPTION_PROTOCOL_VERSION",
+                "AlertDescription.ALERT_DESCRIPTION_RECORD_OVERFLOW",
+                "AlertDescription.ALERT_DESCRIPTION_UNEXPECTED_MESSAGE",
+                "AlertDescription.ALERT_DESCRIPTION_UNKNOWN_CA",
+                "AlertDescription.ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY",
+                "AlertDescription.ALERT_DESCRIPTION_UNRECOGNIZED_NAME",
+                "AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE",
+                "AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION",
+                "AlertDescription.ALERT_DESCRIPTION_USER_CANCELLED",
+                "CERT_NONE",
+                "CERT_OPTIONAL",
+                "CERT_REQUIRED",
+                "CHANNEL_BINDING_TYPES",
+                "CertificateError",
+                "DER_cert_to_PEM_cert",
+                "DefaultVerifyPaths",
+                "HAS_ALPN",
+                "HAS_ECDH",
+                "HAS_NEVER_CHECK_COMMON_NAME",
+                "HAS_NPN",
+                "HAS_PHA",
+                "HAS_PSK",
+                "HAS_PSK_TLS13",
+                "HAS_SNI",
+                "HAS_SSLv2",
+                "HAS_SSLv3",
+                "HAS_TLSv1",
+                "HAS_TLSv1_1",
+                "HAS_TLSv1_2",
+                "HAS_TLSv1_3",
+                "MemoryBIO",
+                "MemoryBIO.read",
+                "MemoryBIO.write",
+                "MemoryBIO.write_eof",
+                "OPENSSL_VERSION",
+                "OPENSSL_VERSION_INFO",
+                "OPENSSL_VERSION_NUMBER",
+                "OP_ALL",
+                "OP_CIPHER_SERVER_PREFERENCE",
+                "OP_ENABLE_KTLS",
+                "OP_ENABLE_MIDDLEBOX_COMPAT",
+                "OP_IGNORE_UNEXPECTED_EOF",
+                "OP_LEGACY_SERVER_CONNECT",
+                "OP_NO_COMPRESSION",
+                "OP_NO_RENEGOTIATION",
+                "OP_NO_SSLv2",
+                "OP_NO_SSLv3",
+                "OP_NO_TICKET",
+                "OP_NO_TLSv1",
+                "OP_NO_TLSv1_1",
+                "OP_NO_TLSv1_2",
+                "OP_NO_TLSv1_3",
+                "OP_SINGLE_DH_USE",
+                "OP_SINGLE_ECDH_USE",
+                "Options",
+                "Options.OP_ALL",
+                "Options.OP_CIPHER_SERVER_PREFERENCE",
+                "Options.OP_ENABLE_KTLS",
+                "Options.OP_ENABLE_MIDDLEBOX_COMPAT",
+                "Options.OP_IGNORE_UNEXPECTED_EOF",
+                "Options.OP_LEGACY_SERVER_CONNECT",
+                "Options.OP_NO_COMPRESSION",
+                "Options.OP_NO_RENEGOTIATION",
+                "Options.OP_NO_SSLv2",
+                "Options.OP_NO_SSLv3",
+                "Options.OP_NO_TICKET",
+                "Options.OP_NO_TLSv1",
+                "Options.OP_NO_TLSv1_1",
+                "Options.OP_NO_TLSv1_2",
+                "Options.OP_NO_TLSv1_3",
+                "Options.OP_SINGLE_DH_USE",
+                "Options.OP_SINGLE_ECDH_USE",
+                "PEM_FOOTER",
+                "PEM_HEADER",
+                "PEM_cert_to_DER_cert",
+                "PROTOCOL_SSLv2",
+                "PROTOCOL_SSLv23",
+                "PROTOCOL_SSLv3",
+                "PROTOCOL_TLS",
+                "PROTOCOL_TLS_CLIENT",
+                "PROTOCOL_TLS_SERVER",
+                "PROTOCOL_TLSv1",
+                "PROTOCOL_TLSv1_1",
+                "PROTOCOL_TLSv1_2",
+                "Purpose",
+                "Purpose.CLIENT_AUTH",
+                "Purpose.SERVER_AUTH",
+                "Purpose.fromname",
+                "Purpose.fromnid",
+                "RAND_add",
+                "RAND_bytes",
+                "RAND_pseudo_bytes",
+                "RAND_status",
+                "SSLCertVerificationError",
+                "SSLContext",
+                "SSLContext.cert_store_stats",
+                "SSLContext.check_hostname",
+                "SSLContext.get_ca_certs",
+                "SSLContext.get_ciphers",
+                "SSLContext.get_groups",
+                "SSLContext.hostname_checks_common_name",
+                "SSLContext.keylog_filename",
+                "SSLContext.load_cert_chain",
+                "SSLContext.load_default_certs",
+                "SSLContext.load_dh_params",
+                "SSLContext.load_verify_locations",
+                "SSLContext.maximum_version",
+                "SSLContext.minimum_version",
+                "SSLContext.options",
+                "SSLContext.post_handshake_auth",
+                "SSLContext.session_stats",
+                "SSLContext.set_alpn_protocols",
+                "SSLContext.set_ciphers",
+                "SSLContext.set_ciphersuites",
+                "SSLContext.set_client_sigalgs",
+                "SSLContext.set_default_verify_paths",
+                "SSLContext.set_ecdh_curve",
+                "SSLContext.set_groups",
+                "SSLContext.set_npn_protocols",
+                "SSLContext.set_psk_client_callback",
+                "SSLContext.set_psk_server_callback",
+                "SSLContext.set_server_sigalgs",
+                "SSLContext.set_servername_callback",
+                "SSLContext.verify_flags",
+                "SSLContext.verify_mode",
+                "SSLContext.wrap_bio",
+                "SSLContext.wrap_socket",
+                "SSLEOFError",
+                "SSLError",
+                "SSLErrorNumber",
+                "SSLErrorNumber.SSL_ERROR_EOF",
+                "SSLErrorNumber.SSL_ERROR_INVALID_ERROR_CODE",
+                "SSLErrorNumber.SSL_ERROR_SSL",
+                "SSLErrorNumber.SSL_ERROR_SYSCALL",
+                "SSLErrorNumber.SSL_ERROR_WANT_CONNECT",
+                "SSLErrorNumber.SSL_ERROR_WANT_READ",
+                "SSLErrorNumber.SSL_ERROR_WANT_WRITE",
+                "SSLErrorNumber.SSL_ERROR_WANT_X509_LOOKUP",
+                "SSLErrorNumber.SSL_ERROR_ZERO_RETURN",
+                "SSLObject",
+                "SSLObject.cipher",
+                "SSLObject.client_sigalg",
+                "SSLObject.compression",
+                "SSLObject.do_handshake",
+                "SSLObject.get_channel_binding",
+                "SSLObject.get_unverified_chain",
+                "SSLObject.get_verified_chain",
+                "SSLObject.getpeercert",
+                "SSLObject.group",
+                "SSLObject.pending",
+                "SSLObject.read",
+                "SSLObject.selected_alpn_protocol",
+                "SSLObject.selected_npn_protocol",
+                "SSLObject.server_sigalg",
+                "SSLObject.shared_ciphers",
+                "SSLObject.unwrap",
+                "SSLObject.verify_client_post_handshake",
+                "SSLObject.version",
+                "SSLObject.write",
+                "SSLSession",
+                "SSLSocket",
+                "SSLSocket.accept",
+                "SSLSocket.cipher",
+                "SSLSocket.client_sigalg",
+                "SSLSocket.compression",
+                "SSLSocket.connect",
+                "SSLSocket.connect_ex",
+                "SSLSocket.do_handshake",
+                "SSLSocket.get_channel_binding",
+                "SSLSocket.get_unverified_chain",
+                "SSLSocket.get_verified_chain",
+                "SSLSocket.getpeercert",
+                "SSLSocket.group",
+                "SSLSocket.pending",
+                "SSLSocket.read",
+                "SSLSocket.recv",
+                "SSLSocket.recv_into",
+                "SSLSocket.recvfrom",
+                "SSLSocket.recvfrom_into",
+                "SSLSocket.recvmsg",
+                "SSLSocket.recvmsg_into",
+                "SSLSocket.selected_alpn_protocol",
+                "SSLSocket.selected_npn_protocol",
+                "SSLSocket.send",
+                "SSLSocket.sendall",
+                "SSLSocket.sendmsg",
+                "SSLSocket.sendto",
+                "SSLSocket.server_sigalg",
+                "SSLSocket.shared_ciphers",
+                "SSLSocket.shutdown",
+                "SSLSocket.unwrap",
+                "SSLSocket.verify_client_post_handshake",
+                "SSLSocket.version",
+                "SSLSocket.write",
+                "SSLSyscallError",
+                "SSLWantReadError",
+                "SSLWantWriteError",
+                "SSLZeroReturnError",
+                "SSL_ERROR_EOF",
+                "SSL_ERROR_INVALID_ERROR_CODE",
+                "SSL_ERROR_SSL",
+                "SSL_ERROR_SYSCALL",
+                "SSL_ERROR_WANT_CONNECT",
+                "SSL_ERROR_WANT_READ",
+                "SSL_ERROR_WANT_WRITE",
+                "SSL_ERROR_WANT_X509_LOOKUP",
+                "SSL_ERROR_ZERO_RETURN",
+                "TLSVersion",
+                "TLSVersion.MAXIMUM_SUPPORTED",
+                "TLSVersion.MINIMUM_SUPPORTED",
+                "TLSVersion.SSLv3",
+                "TLSVersion.TLSv1",
+                "TLSVersion.TLSv1_1",
+                "TLSVersion.TLSv1_2",
+                "TLSVersion.TLSv1_3",
+                "VERIFY_ALLOW_PROXY_CERTS",
+                "VERIFY_CRL_CHECK_CHAIN",
+                "VERIFY_CRL_CHECK_LEAF",
+                "VERIFY_DEFAULT",
+                "VERIFY_X509_PARTIAL_CHAIN",
+                "VERIFY_X509_STRICT",
+                "VERIFY_X509_TRUSTED_FIRST",
+                "VerifyFlags",
+                "VerifyFlags.VERIFY_ALLOW_PROXY_CERTS",
+                "VerifyFlags.VERIFY_CRL_CHECK_CHAIN",
+                "VerifyFlags.VERIFY_CRL_CHECK_LEAF",
+                "VerifyFlags.VERIFY_DEFAULT",
+                "VerifyFlags.VERIFY_X509_PARTIAL_CHAIN",
+                "VerifyFlags.VERIFY_X509_STRICT",
+                "VerifyFlags.VERIFY_X509_TRUSTED_FIRST",
+                "VerifyMode",
+                "VerifyMode.CERT_NONE",
+                "VerifyMode.CERT_OPTIONAL",
+                "VerifyMode.CERT_REQUIRED",
+                "_SSLMethod",
+                "_SSLMethod.PROTOCOL_SSLv2",
+                "_SSLMethod.PROTOCOL_SSLv23",
+                "_SSLMethod.PROTOCOL_SSLv3",
+                "_SSLMethod.PROTOCOL_TLS",
+                "_SSLMethod.PROTOCOL_TLS_CLIENT",
+                "_SSLMethod.PROTOCOL_TLS_SERVER",
+                "_SSLMethod.PROTOCOL_TLSv1",
+                "_SSLMethod.PROTOCOL_TLSv1_1",
+                "_SSLMethod.PROTOCOL_TLSv1_2",
+                "_create_default_https_context",
+                "_create_unverified_context",
+                "cert_time_to_seconds",
+                "create_default_context",
+                "enum_certificates",
+                "enum_crls",
+                "get_default_verify_paths",
+                "get_protocol_name",
+                "get_server_certificate",
+                "get_sigalgs",
+                "match_hostname",
+                "wrap_socket"
+            ],
+            "types": {
+                "AlertDescription": [],
+                "CertificateError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "DefaultVerifyPaths": [],
+                "MemoryBIO": [],
+                "Options": [],
+                "Purpose": [],
+                "SSLCertVerificationError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "SSLContext": [],
+                "SSLEOFError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "SSLError": [],
+                "SSLErrorNumber": [],
+                "SSLObject": [],
+                "SSLSession": [],
+                "SSLSocket": [
+                    {
+                        "module": "socket",
+                        "name": "socket"
+                    }
+                ],
+                "SSLSyscallError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "SSLWantReadError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "SSLWantWriteError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "SSLZeroReturnError": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLError"
+                    }
+                ],
+                "TLSVersion": [],
+                "VerifyFlags": [],
+                "VerifyMode": [],
+                "_SSLMethod": []
+            },
+            "returns": {
+                "SSLContext.wrap_bio": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLObject"
+                    }
+                ],
+                "SSLContext.wrap_socket": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLSocket"
+                    }
+                ],
+                "SSLSocket.unwrap": [
+                    {
+                        "module": "socket",
+                        "name": "socket"
+                    }
+                ],
+                "_create_default_https_context": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLContext"
+                    }
+                ],
+                "_create_unverified_context": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLContext"
+                    }
+                ],
+                "create_default_context": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLContext"
+                    }
+                ],
+                "get_default_verify_paths": [
+                    {
+                        "module": "ssl",
+                        "name": "DefaultVerifyPaths"
+                    }
+                ],
+                "wrap_socket": [
+                    {
+                        "module": "ssl",
+                        "name": "SSLSocket"
+                    }
+                ]
+            },
+            "fields": {
+                "ALERT_DESCRIPTION_ACCESS_DENIED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_BAD_RECORD_MAC": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_CERTIFICATE_EXPIRED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_CERTIFICATE_REVOKED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_CLOSE_NOTIFY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_DECODE_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_DECOMPRESSION_FAILURE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_DECRYPT_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_HANDSHAKE_FAILURE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_ILLEGAL_PARAMETER": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_INSUFFICIENT_SECURITY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_INTERNAL_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_NO_RENEGOTIATION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_PROTOCOL_VERSION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_RECORD_OVERFLOW": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNEXPECTED_MESSAGE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNKNOWN_CA": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNRECOGNIZED_NAME": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "ALERT_DESCRIPTION_USER_CANCELLED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_ACCESS_DENIED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_BAD_RECORD_MAC": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_EXPIRED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_REVOKED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_CLOSE_NOTIFY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_DECODE_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_DECOMPRESSION_FAILURE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_DECRYPT_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_HANDSHAKE_FAILURE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_ILLEGAL_PARAMETER": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_INSUFFICIENT_SECURITY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_INTERNAL_ERROR": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_NO_RENEGOTIATION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_PROTOCOL_VERSION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_RECORD_OVERFLOW": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNEXPECTED_MESSAGE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNKNOWN_CA": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNRECOGNIZED_NAME": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "AlertDescription.ALERT_DESCRIPTION_USER_CANCELLED": {
+                    "module": "ssl",
+                    "name": "AlertDescription"
+                },
+                "CERT_NONE": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "CERT_OPTIONAL": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "CERT_REQUIRED": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "OP_ALL": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_CIPHER_SERVER_PREFERENCE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_ENABLE_KTLS": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_ENABLE_MIDDLEBOX_COMPAT": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_IGNORE_UNEXPECTED_EOF": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_LEGACY_SERVER_CONNECT": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_COMPRESSION": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_RENEGOTIATION": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_SSLv2": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_SSLv3": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_TICKET": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_TLSv1": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_TLSv1_1": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_TLSv1_2": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_NO_TLSv1_3": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_SINGLE_DH_USE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "OP_SINGLE_ECDH_USE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_ALL": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_CIPHER_SERVER_PREFERENCE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_ENABLE_KTLS": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_ENABLE_MIDDLEBOX_COMPAT": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_IGNORE_UNEXPECTED_EOF": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_LEGACY_SERVER_CONNECT": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_COMPRESSION": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_RENEGOTIATION": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_SSLv2": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_SSLv3": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_TICKET": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_TLSv1": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_TLSv1_1": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_TLSv1_2": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_NO_TLSv1_3": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_SINGLE_DH_USE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "Options.OP_SINGLE_ECDH_USE": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "PROTOCOL_SSLv2": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_SSLv23": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_SSLv3": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLS": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLS_CLIENT": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLS_SERVER": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLSv1": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLSv1_1": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "PROTOCOL_TLSv1_2": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "Purpose.CLIENT_AUTH": {
+                    "module": "ssl",
+                    "name": "Purpose"
+                },
+                "Purpose.SERVER_AUTH": {
+                    "module": "ssl",
+                    "name": "Purpose"
+                },
+                "SSLContext.maximum_version": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "SSLContext.minimum_version": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "SSLContext.options": {
+                    "module": "ssl",
+                    "name": "Options"
+                },
+                "SSLContext.protocol": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "SSLContext.verify_flags": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "SSLContext.verify_mode": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "SSLErrorNumber.SSL_ERROR_EOF": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_INVALID_ERROR_CODE": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_SSL": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_SYSCALL": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_WANT_CONNECT": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_WANT_READ": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_WANT_WRITE": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_WANT_X509_LOOKUP": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLErrorNumber.SSL_ERROR_ZERO_RETURN": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSLObject.context": {
+                    "module": "ssl",
+                    "name": "SSLContext"
+                },
+                "SSLObject.session": {
+                    "module": "ssl",
+                    "name": "SSLSession"
+                },
+                "SSLSocket.context": {
+                    "module": "ssl",
+                    "name": "SSLContext"
+                },
+                "SSLSocket.session": {
+                    "module": "ssl",
+                    "name": "SSLSession"
+                },
+                "SSL_ERROR_EOF": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_INVALID_ERROR_CODE": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_SSL": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_SYSCALL": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_WANT_CONNECT": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_WANT_READ": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_WANT_WRITE": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_WANT_X509_LOOKUP": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "SSL_ERROR_ZERO_RETURN": {
+                    "module": "ssl",
+                    "name": "SSLErrorNumber"
+                },
+                "TLSVersion.MAXIMUM_SUPPORTED": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.MINIMUM_SUPPORTED": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.SSLv3": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.TLSv1": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.TLSv1_1": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.TLSv1_2": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "TLSVersion.TLSv1_3": {
+                    "module": "ssl",
+                    "name": "TLSVersion"
+                },
+                "VERIFY_ALLOW_PROXY_CERTS": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_CRL_CHECK_CHAIN": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_CRL_CHECK_LEAF": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_DEFAULT": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_X509_PARTIAL_CHAIN": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_X509_STRICT": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VERIFY_X509_TRUSTED_FIRST": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_ALLOW_PROXY_CERTS": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_CRL_CHECK_CHAIN": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_CRL_CHECK_LEAF": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_DEFAULT": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_X509_PARTIAL_CHAIN": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_X509_STRICT": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyFlags.VERIFY_X509_TRUSTED_FIRST": {
+                    "module": "ssl",
+                    "name": "VerifyFlags"
+                },
+                "VerifyMode.CERT_NONE": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "VerifyMode.CERT_OPTIONAL": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "VerifyMode.CERT_REQUIRED": {
+                    "module": "ssl",
+                    "name": "VerifyMode"
+                },
+                "_SSLMethod.PROTOCOL_SSLv2": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_SSLv23": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_SSLv3": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLS": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLS_CLIENT": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLS_SERVER": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1_1": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1_2": {
+                    "module": "ssl",
+                    "name": "_SSLMethod"
+                }
+            },
+            "parameters": {
+                "DER_cert_to_PEM_cert": [
+                    "der_cert_bytes"
+                ],
+                "MemoryBIO.read": [
+                    "size"
+                ],
+                "MemoryBIO.write": [
+                    "b"
+                ],
+                "PEM_cert_to_DER_cert": [
+                    "pem_cert_string"
+                ],
+                "Purpose": [
+                    "value"
+                ],
+                "Purpose.fromname": [
+                    "name"
+                ],
+                "Purpose.fromnid": [
+                    "nid"
+                ],
+                "RAND_add": [
+                    "string",
+                    "entropy"
+                ],
+                "RAND_bytes": [
+                    "n"
+                ],
+                "RAND_pseudo_bytes": [
+                    "n"
+                ],
+                "SSLContext": [
+                    "protocol"
+                ],
+                "SSLContext.get_ca_certs": [
+                    "binary_form"
+                ],
+                "SSLContext.get_groups": [
+                    "include_aliases"
+                ],
+                "SSLContext.load_cert_chain": [
+                    "certfile",
+                    "keyfile",
+                    "password"
+                ],
+                "SSLContext.load_default_certs": [
+                    "purpose"
+                ],
+                "SSLContext.load_dh_params": [
+                    "path"
+                ],
+                "SSLContext.load_verify_locations": [
+                    "cafile",
+                    "capath",
+                    "cadata"
+                ],
+                "SSLContext.set_alpn_protocols": [
+                    "alpn_protocols"
+                ],
+                "SSLContext.set_ciphers": [
+                    "cipherlist"
+                ],
+                "SSLContext.set_ciphersuites": [
+                    "ciphersuites"
+                ],
+                "SSLContext.set_client_sigalgs": [
+                    "sigalgs"
+                ],
+                "SSLContext.set_ecdh_curve": [
+                    "name"
+                ],
+                "SSLContext.set_groups": [
+                    "grouplist"
+                ],
+                "SSLContext.set_npn_protocols": [
+                    "npn_protocols"
+                ],
+                "SSLContext.set_psk_client_callback": [
+                    "callback"
+                ],
+                "SSLContext.set_psk_server_callback": [
+                    "callback",
+                    "identity_hint"
+                ],
+                "SSLContext.set_server_sigalgs": [
+                    "sigalgs"
+                ],
+                "SSLContext.set_servername_callback": [
+                    "server_name_callback"
+                ],
+                "SSLContext.wrap_bio": [
+                    "incoming",
+                    "outgoing",
+                    "server_side",
+                    "server_hostname",
+                    "session"
+                ],
+                "SSLContext.wrap_socket": [
+                    "sock",
+                    "server_side",
+                    "do_handshake_on_connect",
+                    "suppress_ragged_eofs",
+                    "server_hostname",
+                    "session"
+                ],
+                "SSLObject.get_channel_binding": [
+                    "cb_type"
+                ],
+                "SSLObject.getpeercert": [
+                    "binary_form"
+                ],
+                "SSLObject.read": [
+                    "len",
+                    "buffer"
+                ],
+                "SSLObject.write": [
+                    "data"
+                ],
+                "SSLSocket.connect": [
+                    "addr"
+                ],
+                "SSLSocket.connect_ex": [
+                    "addr"
+                ],
+                "SSLSocket.do_handshake": [
+                    "block"
+                ],
+                "SSLSocket.get_channel_binding": [
+                    "cb_type"
+                ],
+                "SSLSocket.getpeercert": [
+                    "binary_form"
+                ],
+                "SSLSocket.read": [
+                    "len",
+                    "buffer"
+                ],
+                "SSLSocket.recv": [
+                    "buflen",
+                    "flags"
+                ],
+                "SSLSocket.recv_into": [
+                    "buffer",
+                    "nbytes",
+                    "flags"
+                ],
+                "SSLSocket.recvfrom": [
+                    "buflen",
+                    "flags"
+                ],
+                "SSLSocket.recvfrom_into": [
+                    "buffer",
+                    "nbytes",
+                    "flags"
+                ],
+                "SSLSocket.send": [
+                    "data",
+                    "flags"
+                ],
+                "SSLSocket.sendall": [
+                    "data",
+                    "flags"
+                ],
+                "SSLSocket.sendto": [
+                    "data",
+                    "flags_or_addr",
+                    "addr"
+                ],
+                "SSLSocket.shutdown": [
+                    "how"
+                ],
+                "SSLSocket.write": [
+                    "data"
+                ],
+                "_create_default_https_context": [
+                    "purpose",
+                    "cafile",
+                    "capath",
+                    "cadata"
+                ],
+                "_create_unverified_context": [
+                    "protocol",
+                    "cert_reqs",
+                    "check_hostname",
+                    "purpose",
+                    "certfile",
+                    "keyfile",
+                    "cafile",
+                    "capath",
+                    "cadata"
+                ],
+                "cert_time_to_seconds": [
+                    "cert_time"
+                ],
+                "create_default_context": [
+                    "purpose",
+                    "cafile",
+                    "capath",
+                    "cadata"
+                ],
+                "enum_certificates": [
+                    "store_name"
+                ],
+                "enum_crls": [
+                    "store_name"
+                ],
+                "get_protocol_name": [
+                    "protocol_code"
+                ],
+                "get_server_certificate": [
+                    "addr",
+                    "ssl_version",
+                    "ca_certs",
+                    "timeout"
+                ],
+                "match_hostname": [
+                    "cert",
+                    "hostname"
+                ],
+                "wrap_socket": [
+                    "sock",
+                    "keyfile",
+                    "certfile",
+                    "server_side",
+                    "cert_reqs",
+                    "ssl_version",
+                    "ca_certs",
+                    "do_handshake_on_connect",
+                    "suppress_ragged_eofs",
+                    "ciphers"
+                ]
+            }
+        }
+    }
+}

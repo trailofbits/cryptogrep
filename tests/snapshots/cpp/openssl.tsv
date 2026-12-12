@@ -3582,7 +3582,7 @@ openssl/des.h	DES_set_key	DES	block cipher		56		symbol
 openssl/des.h	DES_set_key_checked	DES	block cipher		56		symbol
 openssl/des.h	DES_set_key_unchecked	DES	block cipher		56		symbol
 openssl/des.h	DES_set_odd_parity	DES	secret key		56	related_material=secret-key	symbol
-openssl/des.h	DES_string_to_2keys	3DES-2KEY	block cipher	derive-key	80		symbol
+openssl/des.h	DES_string_to_2keys	3DES-2KEY	block cipher	derive-key	80	primitive=block-cipher	symbol
 openssl/des.h	DES_string_to_key	DES	block cipher	derive-key	56		symbol
 openssl/des.h	DES_xcbc_encrypt	DESX-CBC	block cipher		80	mode=cbc	symbol
 openssl/des.h	const_DES_cblock	3DES or DES	block cipher			primitive=block-cipher	symbol
@@ -5327,21 +5327,21 @@ openssl/evp.h	EVP_des_cfb1	DES-CFB	block cipher		56	primitive=block-cipher;mode=
 openssl/evp.h	EVP_des_cfb64	DES-CFB	block cipher		56	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_cfb8	DES-CFB	block cipher		56	primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_des_ecb	DES-ECB	block cipher		56	primitive=block-cipher;mode=ecb	symbol
-openssl/evp.h	EVP_des_ede	3DES-2KEY-ECB	block cipher		80	mode=ecb	symbol
-openssl/evp.h	EVP_des_ede3	3DES-3KEY-ECB	block cipher		112	mode=ecb	symbol
-openssl/evp.h	EVP_des_ede3_cbc	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
-openssl/evp.h	EVP_des_ede3_cfb	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede3_cfb1	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	mode=ecb	symbol
-openssl/evp.h	EVP_des_ede3_ofb	3DES-3KEY-OFB	block cipher		112	mode=ofb	symbol
-openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	block cipher	unwrap-key or wrap-key	112		symbol
-openssl/evp.h	EVP_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	mode=cbc	symbol
-openssl/evp.h	EVP_des_ede_cfb	3DES-2KEY-CFB	block cipher		80	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	mode=cfb	symbol
-openssl/evp.h	EVP_des_ede_ecb	3DES-2KEY-ECB	block cipher		80	mode=ecb	symbol
-openssl/evp.h	EVP_des_ede_ofb	3DES-2KEY-OFB	block cipher		80	mode=ofb	symbol
+openssl/evp.h	EVP_des_ede	3DES-2KEY-ECB	block cipher		80	primitive=block-cipher;mode=ecb	symbol
+openssl/evp.h	EVP_des_ede3	3DES-3KEY-ECB	block cipher		112	primitive=block-cipher;mode=ecb	symbol
+openssl/evp.h	EVP_des_ede3_cbc	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+openssl/evp.h	EVP_des_ede3_cfb	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede3_cfb1	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	primitive=block-cipher;mode=ecb	symbol
+openssl/evp.h	EVP_des_ede3_ofb	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
+openssl/evp.h	EVP_des_ede3_wrap	3DES-3KEY	block cipher	unwrap-key or wrap-key	112	primitive=block-cipher	symbol
+openssl/evp.h	EVP_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+openssl/evp.h	EVP_des_ede_cfb	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
+openssl/evp.h	EVP_des_ede_ecb	3DES-2KEY-ECB	block cipher		80	primitive=block-cipher;mode=ecb	symbol
+openssl/evp.h	EVP_des_ede_ofb	3DES-2KEY-OFB	block cipher		80	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	EVP_des_ofb	DES-OFB	block cipher		56	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	EVP_desx_cbc	DESX-CBC	block cipher		80	mode=cbc	symbol
 openssl/evp.h	EVP_enc_null		library				symbol
@@ -5364,8 +5364,8 @@ openssl/evp.h	EVP_md5	MD5	hash				symbol
 openssl/evp.h	EVP_md5_sha1	MD5-SHA1	hash				symbol
 openssl/evp.h	EVP_md_null		library				symbol
 openssl/evp.h	EVP_mdc2	MDC2	hash				symbol
-openssl/evp.h	EVP_rc2_40_cbc	RC2-CBC	block cipher			mode=cbc	symbol
-openssl/evp.h	EVP_rc2_64_cbc	RC2-CBC	block cipher			mode=cbc	symbol
+openssl/evp.h	EVP_rc2_40_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
+openssl/evp.h	EVP_rc2_64_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	EVP_rc2_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	EVP_rc2_cfb	RC2-CFB	block cipher			primitive=block-cipher;mode=cfb	symbol
 openssl/evp.h	EVP_rc2_cfb64	RC2-CFB	block cipher			primitive=block-cipher;mode=cfb	symbol
@@ -5960,16 +5960,16 @@ openssl/obj_mac.h	NID_des_cfb1	DES-CFB	block cipher		56	primitive=block-cipher;m
 openssl/obj_mac.h	NID_des_cfb64	DES-CFB	block cipher		56	primitive=block-cipher;mode=cfb	symbol
 openssl/obj_mac.h	NID_des_cfb8	DES-CFB	block cipher		56	primitive=block-cipher;mode=cfb	symbol
 openssl/obj_mac.h	NID_des_ecb	DES-ECB	block cipher		56	primitive=block-cipher;mode=ecb	symbol
-openssl/obj_mac.h	NID_des_ede3_cbc	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
-openssl/obj_mac.h	NID_des_ede3_cfb1	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/obj_mac.h	NID_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/obj_mac.h	NID_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	mode=cfb	symbol
-openssl/obj_mac.h	NID_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	mode=ecb	symbol
-openssl/obj_mac.h	NID_des_ede3_ofb64	3DES-3KEY-OFB	block cipher		112	mode=ofb	symbol
-openssl/obj_mac.h	NID_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	mode=cbc	symbol
-openssl/obj_mac.h	NID_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	mode=cfb	symbol
-openssl/obj_mac.h	NID_des_ede_ecb	3DES-2KEY-ECB	block cipher		80	mode=ecb	symbol
-openssl/obj_mac.h	NID_des_ede_ofb64	3DES-2KEY-OFB	block cipher		80	mode=ofb	symbol
+openssl/obj_mac.h	NID_des_ede3_cbc	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+openssl/obj_mac.h	NID_des_ede3_cfb1	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/obj_mac.h	NID_des_ede3_cfb64	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/obj_mac.h	NID_des_ede3_cfb8	3DES-3KEY-CFB	block cipher		112	primitive=block-cipher;mode=cfb	symbol
+openssl/obj_mac.h	NID_des_ede3_ecb	3DES-3KEY-ECB	block cipher		112	primitive=block-cipher;mode=ecb	symbol
+openssl/obj_mac.h	NID_des_ede3_ofb64	3DES-3KEY-OFB	block cipher		112	primitive=block-cipher;mode=ofb	symbol
+openssl/obj_mac.h	NID_des_ede_cbc	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+openssl/obj_mac.h	NID_des_ede_cfb64	3DES-2KEY-CFB	block cipher		80	primitive=block-cipher;mode=cfb	symbol
+openssl/obj_mac.h	NID_des_ede_ecb	3DES-2KEY-ECB	block cipher		80	primitive=block-cipher;mode=ecb	symbol
+openssl/obj_mac.h	NID_des_ede_ofb64	3DES-2KEY-OFB	block cipher		80	primitive=block-cipher;mode=ofb	symbol
 openssl/obj_mac.h	NID_des_ofb64	DES-OFB	block cipher		56	primitive=block-cipher;mode=ofb	symbol
 openssl/obj_mac.h	NID_desx_cbc	DESX-CBC	block cipher		80	mode=cbc	symbol
 openssl/obj_mac.h	NID_dhKeyAgreement	FFDH	key agreement			key_bits=set-elsewhere	symbol
@@ -6067,9 +6067,9 @@ openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC2_CBC	RC2-CBC	block cipher			primit
 openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC4	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And128BitRC4	RC4	stream cipher			key_bits=128	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	3DES-2KEY-CBC	block cipher		80	mode=cbc	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And2_Key_TripleDES_CBC	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
-openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
+openssl/obj_mac.h	NID_pbe_WithSHA1And3_Key_TripleDES_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
@@ -6077,8 +6077,8 @@ openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	RC4	stream cipher			key_bits=40	sy
 openssl/obj_mac.h	NID_pbes2	PBES2	block cipher or KDF				symbol
 openssl/obj_mac.h	NID_pbmac1	PBMAC1	MAC				symbol
 openssl/obj_mac.h	NID_poly1305	Poly1305	MAC				symbol
-openssl/obj_mac.h	NID_rc2_40_cbc	RC2-CBC	block cipher			mode=cbc	symbol
-openssl/obj_mac.h	NID_rc2_64_cbc	RC2-CBC	block cipher			mode=cbc	symbol
+openssl/obj_mac.h	NID_rc2_40_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
+openssl/obj_mac.h	NID_rc2_64_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
 openssl/obj_mac.h	NID_rc2_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
 openssl/obj_mac.h	NID_rc2_cfb64	RC2-CFB	block cipher			primitive=block-cipher;mode=cfb	symbol
 openssl/obj_mac.h	NID_rc2_ecb	RC2-ECB	block cipher			primitive=block-cipher;mode=ecb	symbol

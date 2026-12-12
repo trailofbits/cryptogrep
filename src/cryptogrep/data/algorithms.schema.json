@@ -34,7 +34,7 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
         },
         "primitive": {
-            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner", "non-cryptographic-hash"]
+            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner", "non-cryptographic-hash", "secret-sharing"]
         },
         "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr", "xts", "cbc-cts", "ocb", "eax", "siv", "gcm-siv", "kw", "kwp"]},
         "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw", "pss", "none", "iso10126", "ansi-x923", "iso7816-4", "zero"]},

@@ -94,7 +94,7 @@ def found(data: dict[str, Any]) -> Classification:
         ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "MAC", "", "")),
         (
             {"algorithm": "3DES", "key_bits": 112},
-            ("3DES-112", "block cipher", "", "80"),
+            ("3DES-112", "block cipher or key wrap", "", "80"),
         ),
         ({"algorithm": "DES"}, ("DES", "block cipher", "", "56")),
         (
@@ -411,6 +411,7 @@ def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> N
         ("key-wrap", "key wrap"),
         ("combiner", "combiner"),
         ("non-cryptographic-hash", "non-cryptographic hash"),
+        ("secret-sharing", "secret sharing"),
     ],
 )
 def test_primitive_types(primitive: str, expected: str) -> None:
@@ -531,10 +532,11 @@ def test_family_basis_follows_the_primitive() -> None:
     hash = found({"algorithm": "GOST", "primitive": "hash"})
     sign = found({"algorithm": "GOST", "primitive": "signature"})
     assert hash.basis(registry) == "symmetric"
-    assert sign.basis(registry) == "elliptic-curve"
+    # GOST R 34.10-94 is finite-field, the later signatures elliptic-curve.
+    assert sign.basis(registry) == frozenset({"elliptic-curve", "finite-field"})
     # Variants that disagree leave the family's basis.
     assert found({"algorithm": "GOST"}).basis(registry) == frozenset(
-        {"elliptic-curve", "symmetric"}
+        {"elliptic-curve", "finite-field", "symmetric"}
     )
 
 
@@ -567,8 +569,12 @@ def test_unknown_algorithm_with_other_primitives_stays_unknown(
 
 def test_every_algorithm_with_a_symmetric_only_primitive_is_symmetric() -> None:
     # What justifies deriving the basis from the primitive alone.
+    # Dual_EC_DRBG, an elliptic-curve generator NIST withdrew, is the one
+    # exception: an RNG of unknown algorithm is still taken to be symmetric.
     registry = default_registry()
     for algorithm in registry.algorithms():
+        if algorithm.id == "Dual_EC_DRBG":
+            continue
         for primitive in algorithm.primitives & set(SYMMETRIC_ONLY):
             use = found({"primitive": primitive, "algorithm": algorithm.id})
             assert use.basis(registry) == "symmetric", algorithm.id

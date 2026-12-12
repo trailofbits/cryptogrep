@@ -15,16 +15,16 @@ _hashlib	_HashObjectWithOptionalLength.hexdigest		hash or XOF	hash		primitive=ha
 _hashlib	_HashObjectWithOptionalLength.update		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
 hashlib	algorithms_available		library				symbol
 hashlib	algorithms_guaranteed		library				symbol
-hashlib	blake2b	BLAKE2b	hash or MAC	hash			symbol
+hashlib	blake2b	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
 hashlib	blake2b.copy		library				symbol
-hashlib	blake2b.digest	BLAKE2b	hash or MAC	hash			symbol
-hashlib	blake2b.hexdigest	BLAKE2b	hash or MAC	hash			symbol
-hashlib	blake2b.update	BLAKE2b	hash or MAC	hash			symbol
-hashlib	blake2s	BLAKE2s	hash or MAC	hash			symbol
+hashlib	blake2b.digest	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2b.hexdigest	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2b.update	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2s	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
 hashlib	blake2s.copy		library				symbol
-hashlib	blake2s.digest	BLAKE2s	hash or MAC	hash			symbol
-hashlib	blake2s.hexdigest	BLAKE2s	hash or MAC	hash			symbol
-hashlib	blake2s.update	BLAKE2s	hash or MAC	hash			symbol
+hashlib	blake2s.digest	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2s.hexdigest	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2s.update	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
 hashlib	file_digest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 hashlib	md5	MD5	hash	hash			symbol
 hashlib	new		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol

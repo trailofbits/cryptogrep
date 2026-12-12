@@ -666,7 +666,8 @@
                     "key_bits": {
                         "unknown": "runtime-value"
                     },
-                    "note": "2TDEA or 3TDEA, by the key's value"
+                    "note": "2TDEA or 3TDEA, by the key's value",
+                    "primitive": "block-cipher"
                 },
                 "BlockSize": {
                     "algorithm": [
@@ -2351,7 +2352,8 @@
                     {
                         "algorithm": "3DES-3KEY",
                         "mode": "cbc",
-                        "note": "TLS record protection"
+                        "note": "TLS record protection",
+                        "primitive": "block-cipher"
                     },
                     {
                         "algorithm": "HMAC",
@@ -2623,7 +2625,8 @@
                     {
                         "algorithm": "3DES-3KEY",
                         "mode": "cbc",
-                        "note": "TLS record protection"
+                        "note": "TLS record protection",
+                        "primitive": "block-cipher"
                     },
                     {
                         "algorithm": "HMAC",
@@ -3816,7 +3819,8 @@
                 "PEMCipher3DES": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
-                    "note": "RFC 1423 PEM encryption cipher"
+                    "note": "RFC 1423 PEM encryption cipher",
+                    "primitive": "block-cipher"
                 },
                 "PEMCipherAES128": {
                     "algorithm": "AES-CBC",

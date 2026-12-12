@@ -85,7 +85,7 @@ crypto/des	BlockSize	3DES or DES	block cipher	inspect		primitive=block-cipher	sy
 crypto/des	KeySizeError		library				symbol
 crypto/des	KeySizeError.Error		library				symbol
 crypto/des	NewCipher	DES	block cipher		56		symbol
-crypto/des	NewTripleDESCipher	3DES	block cipher			key_bits=runtime-value	symbol
+crypto/des	NewTripleDESCipher	3DES	block cipher			primitive=block-cipher;key_bits=runtime-value	symbol
 crypto/dsa	ErrInvalidPublicKey		library				symbol
 crypto/dsa	GenerateKey	DSA	signature	generate-key		key_bits=set-elsewhere	symbol
 crypto/dsa	GenerateParameters	DSA	signature			key_bits=selected-by-argument:3	symbol
@@ -630,7 +630,7 @@ crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	RC4	stream cipher				symbol
 crypto/tls	TLS_ECDHE_ECDSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
-crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
+crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	ECDH	key agreement			curve=negotiated	symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA	RSASSA-PKCS1 or RSASSA-PSS	signature			key_bits=set-elsewhere;hash=negotiated	symbol
@@ -666,7 +666,7 @@ crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	RC4	stream cipher				symbol
 crypto/tls	TLS_ECDHE_RSA_WITH_RC4_128_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
 crypto/tls	TLS_FALLBACK_SCSV	TLS	protocol			protocol=tls;version=negotiated	symbol
 crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
-crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
+crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 crypto/tls	TLS_RSA_WITH_3DES_EDE_CBC_SHA	HMAC-SHA-1	MAC			hash=SHA-1	symbol
 crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	RSAES-PKCS1	public-key encryption			key_bits=set-elsewhere	symbol
 crypto/tls	TLS_RSA_WITH_AES_128_CBC_SHA	AES-128-CBC	block cipher		128	key_bits=128	symbol
@@ -806,7 +806,7 @@ crypto/x509	OID.UnmarshalText		library				symbol
 crypto/x509	OIDFromASN1OID		library				symbol
 crypto/x509	OIDFromInts		library				symbol
 crypto/x509	PEMCipher		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
-crypto/x509	PEMCipher3DES	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
+crypto/x509	PEMCipher3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 crypto/x509	PEMCipherAES128	AES-128-CBC	block cipher		128	key_bits=128	symbol
 crypto/x509	PEMCipherAES192	AES-192-CBC	block cipher		192	key_bits=192	symbol
 crypto/x509	PEMCipherAES256	AES-256-CBC	block cipher		256	key_bits=256	symbol

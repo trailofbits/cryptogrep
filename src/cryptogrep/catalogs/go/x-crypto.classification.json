@@ -670,49 +670,89 @@
             "symbols": {
                 "BlockSize": {
                     "algorithm": "BLAKE2b",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "New": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                    "note": "a keyed hash (MAC) when the key argument is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "New256": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                    "note": "a keyed hash (MAC) when the key argument is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "New384": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                    "note": "a keyed hash (MAC) when the key argument is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "New512": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                    "note": "a keyed hash (MAC) when the key argument is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "NewXOF": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "UNSURE: BLAKE2Xb (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty"
+                    "note": "UNSURE: BLAKE2Xb (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "OutputLengthUnknown": {
                     "algorithm": "BLAKE2b",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Size": {
                     "algorithm": "BLAKE2b",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Size256": {
                     "algorithm": "BLAKE2b",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Size384": {
                     "algorithm": "BLAKE2b",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Sum256": {
                     "primitive": "hash",
@@ -731,26 +771,46 @@
                 },
                 "XOF": {
                     "algorithm": "BLAKE2b",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash"
+                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Clone": {
                     "algorithm": "BLAKE2b",
-                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash"
+                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Read": {
                     "algorithm": "BLAKE2b",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Reset": {
                     "algorithm": "BLAKE2b",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Write": {
                     "algorithm": "BLAKE2b",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2b); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 }
             }
         },
@@ -759,7 +819,11 @@
             "symbols": {
                 "BlockSize": {
                     "algorithm": "BLAKE2s",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "New128": {
                     "algorithm": "BLAKE2s",
@@ -770,25 +834,45 @@
                 "New256": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "a keyed hash (MAC) when the key argument is not empty"
+                    "note": "a keyed hash (MAC) when the key argument is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "NewXOF": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "UNSURE: BLAKE2Xs (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty"
+                    "note": "UNSURE: BLAKE2Xs (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash; keyed when argument 2 is not empty",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "OutputLengthUnknown": {
                     "algorithm": "BLAKE2s",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Size": {
                     "algorithm": "BLAKE2s",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Size128": {
                     "algorithm": "BLAKE2s",
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "Sum256": {
                     "primitive": "hash",
@@ -797,26 +881,46 @@
                 },
                 "XOF": {
                     "algorithm": "BLAKE2s",
-                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash"
+                    "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Clone": {
                     "algorithm": "BLAKE2s",
-                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash"
+                    "note": "copies the XOF state; UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Read": {
                     "algorithm": "BLAKE2s",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Reset": {
                     "algorithm": "BLAKE2s",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "XOF.Write": {
                     "algorithm": "BLAKE2s",
                     "note": "UNSURE: BLAKE2X (an XOF built on BLAKE2s); the registry has no BLAKE2X, so it shows the underlying hash",
-                    "operation": "hash"
+                    "operation": "hash",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 }
             }
         },
@@ -3182,7 +3286,8 @@
                 "InsecureCipherTripleDESCBC": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
-                    "note": "SSH packet protection 3des-cbc (RFC 4253 6.3)"
+                    "note": "SSH packet protection 3des-cbc (RFC 4253 6.3)",
+                    "primitive": "block-cipher"
                 },
                 "InsecureHMACSHA196": {
                     "algorithm": "HMAC",

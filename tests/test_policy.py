@@ -494,7 +494,11 @@ def test_gost_quantum_safety_follows_the_primitive() -> None:
         make_finding({"algorithm": "GOST", "primitive": "signature"}), REGISTRY
     )
     assert (hash["quantum_safe"], hash["basis"]) == (True, "symmetric")
-    assert (sign["quantum_safe"], sign["basis"]) == (False, "elliptic-curve")
+    # GOST R 34.10-94 is finite-field, the later signatures elliptic-curve.
+    assert (sign["quantum_safe"], sign["basis"]) == (
+        False,
+        frozenset({"elliptic-curve", "finite-field"}),
+    )
 
 
 SET_ELSEWHERE = Unknown("set-elsewhere")

@@ -637,7 +637,7 @@ FAMILY_STRENGTHS = {
 
 # (strength, curve, key_bits, security_bits) of every algorithm that has one
 # of them; every other algorithm has none.
-STRENGTH_FACTS = {
+STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]] = {
     "RSASSA-PKCS1": ("modulus", None, None, None),
     "RSASSA-PSS": ("modulus", None, None, None),
     "RSA-X931": ("modulus", None, None, None),
@@ -839,6 +839,57 @@ NIST_QUANTUM_LEVELS = {
 }
 
 
+# Added for Bouncy Castle (phase 10, gate F).
+QUANTUM_VULNERABLE |= {
+    "Cramer-Shoup", "DHIES", "DSTU4145", "Dual_EC_DRBG", "EC-ElGamal",
+    "ECCSI", "ECNR", "GOSTR3410-94", "ISO9796-2", "Naccache-Stern", "Owl",
+    "RSABSSA", "SAKKE",
+}  # fmt: skip
+CURVE_BASED |= {
+    "DSTU4145", "Dual_EC_DRBG", "EC-ElGamal", "ECCSI", "ECNR", "Owl", "SAKKE",
+}  # fmt: skip
+CURVE_STRENGTHS |= {"secp192k1": 80, "secp224k1": 112, "FRP256v1": 128}
+FAMILY_STRENGTHS["modulus"] |= {"Cramer-Shoup", "DHIES", "ISO9796-2", "Naccache-Stern"}
+FAMILY_STRENGTHS["curve"] |= {"DSTU4145", "EC-ElGamal", "ECCSI", "ECNR", "Owl"}
+FAMILY_STRENGTHS["symmetric"] |= {
+    "Kalyna", "LEA", "Noekeon", "Rijndael", "SHACAL-2", "Threefish",
+}  # fmt: skip
+STRENGTH_FACTS |= {
+    "GOSTR3410-94": ("modulus", None, None, None),
+    "GOST28147-KW": ("symmetric", None, 256, None),
+    "Ascon-128": (None, None, 128, None),
+    "Ascon-128a": (None, None, 128, None),
+    "Ascon-80pq": (None, None, 160, None),
+    "RSABSSA": ("modulus", None, None, None),
+    "Kalyna": ("symmetric", None, None, None),
+    "LEA": ("symmetric", None, None, None),
+    "Noekeon": ("symmetric", None, 128, None),
+    "SHACAL-2": ("symmetric", None, None, None),
+    "Threefish": ("symmetric", None, None, None),
+    "Rijndael": ("symmetric", None, None, None),
+    "Grain-v1": (None, None, 80, None),
+    "Grain-128": (None, None, 128, None),
+    "Grain-128AEAD": (None, None, 128, None),
+    "GIFT-COFB": (None, None, 128, None),
+    "Naccache-Stern": ("modulus", None, None, None),
+    "Cramer-Shoup": ("modulus", None, None, None),
+    "DHIES": ("modulus", None, None, None),
+    "Owl": ("curve", None, None, None),
+    "ECCSI": ("curve", None, None, None),
+    "DSTU4145": ("curve", None, None, None),
+    "ECNR": ("curve", None, None, None),
+    "EC-ElGamal": ("curve", None, None, None),
+    "ISO9796-2": ("modulus", None, None, None),
+}
+KEY_LENGTHS |= {
+    "Kalyna": ((128, 256, 512), None),
+    "LEA": ((128, 192, 256), None),
+    "SHACAL-2": ((), 512),
+    "Threefish": ((256, 512, 1024), None),
+    "Rijndael": ((128, 160, 192, 224, 256), None),
+}
+
+
 def test_quantum_vulnerable_algorithms() -> None:
     registry = default_registry()
     vulnerable = {a.id for a in registry.algorithms() if not a.quantum_safe}
@@ -942,3 +993,80 @@ def test_openssl_registry_additions() -> None:
         "X9.42-KDF",
         "CRMF-PBM",
     )
+
+
+def test_java_registry_additions() -> None:
+    registry = default_registry()
+    families = {
+        "SHA1PRNG": {"rng"},
+        "Kalyna": {"aead", "block-cipher", "key-wrap", "mac"},
+        "LEA": {"block-cipher"},
+        "Noekeon": {"block-cipher"},
+        "SHACAL-2": {"block-cipher"},
+        "Threefish": {"block-cipher"},
+        "Rijndael": {"block-cipher"},
+        "FPE": {"block-cipher"},
+        "Grain": {"aead", "stream-cipher"},
+        "ISAAC": {"stream-cipher"},
+        "VMPC": {"mac", "rng", "stream-cipher"},
+        "Elephant": {"aead"},
+        "GIFT-COFB": {"aead"},
+        "ISAP": {"aead", "hash"},
+        "PHOTON-Beetle": {"aead", "hash"},
+        "Romulus": {"aead", "hash"},
+        "Sparkle": {"aead", "hash"},
+        "Xoodyak": {"aead", "hash"},
+        "Kupyna": {"hash", "mac"},
+        "Skein": {"hash", "mac"},
+        "Haraka": {"hash"},
+        "Cramer-Shoup": {"public-key-encryption"},
+        "Naccache-Stern": {"public-key-encryption"},
+        "DHIES": {"public-key-encryption"},
+        "ECCSI": {"signature"},
+        "SAKKE": {"kem"},
+        "DSTU4145": {"signature"},
+        "ECNR": {"signature"},
+        "EC-ElGamal": {"public-key-encryption"},
+        "ISO9796-2": {"signature"},
+        "Owl": {"key-agreement"},
+        "MGF1": {"kdf"},
+        "ISO18033-KDF1": {"kdf"},
+        "EVP_BytesToKey": {"kdf", "password-hash"},
+        "BSI-KDF": {"kdf"},
+        "Dual_EC_DRBG": {"rng"},
+        "ANSI-X9.31-RNG": {"rng"},
+        "SPHINCS+": {"signature"},
+        "SPHINCS-256": {"signature"},
+        "Picnic": {"signature"},
+        "Shamir-SSS": {"secret-sharing"},
+    }
+    for id, primitives in families.items():
+        algorithm = registry.algorithm(id)
+        assert (algorithm.is_family, algorithm.primitives) == (True, primitives), id
+    variants = {
+        "FF1": "FPE",
+        "FF3-1": "FPE",
+        "Grain-128AEAD": "Grain",
+        "Schwaemm": "Sparkle",
+        "BLAKE2Xs": "BLAKE2",
+        "Keccak-288": "Keccak",
+        "MarsupilamiFourteen": "KangarooTwelve",
+        "Ascon-CXOF128": "Ascon",
+        "Ascon-128": "Ascon",
+        "Ascon-128a": "Ascon",
+        "Ascon-80pq": "Ascon",
+        "GOSTR3410-94": "GOST",
+        "GOST28147-KW": "GOST",
+        "RSABSSA": "RSA",
+        "XMSS-MT": "XMSS",
+    }
+    for id, family in variants.items():
+        assert registry.algorithm(id).family == family, id
+    for id in ("CAMELLIA", "SEED", "3DES", "RC2"):
+        assert "key-wrap" in registry.algorithm(id).primitives, id
+    assert "key-wrap" not in registry.algorithm("ARIA").primitives
+    assert {"mac", "xof"} <= registry.algorithm("BLAKE3").primitives
+    assert "xof" in registry.algorithm("BLAKE2").primitives
+    assert not registry.algorithm("Dual_EC_DRBG").quantum_safe
+    for curve, bits in (("secp192k1", 80), ("secp224k1", 112), ("FRP256v1", 128)):
+        assert registry.curve(curve).security_bits == bits

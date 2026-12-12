@@ -124,37 +124,37 @@ golang.org/x/crypto/bcrypt	InvalidHashPrefixError		library				symbol
 golang.org/x/crypto/bcrypt	InvalidHashPrefixError.Error		library				symbol
 golang.org/x/crypto/bcrypt	MaxCost	bcrypt	password hash	inspect		primitive=password-hash	symbol
 golang.org/x/crypto/bcrypt	MinCost	bcrypt	password hash	inspect		primitive=password-hash	symbol
-golang.org/x/crypto/blake2b	BlockSize	BLAKE2b	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2b	New	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	New256	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	New384	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	New512	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	NewXOF	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	OutputLengthUnknown	BLAKE2b	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2b	Size	BLAKE2b	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2b	Size256	BLAKE2b	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2b	Size384	BLAKE2b	hash or MAC	inspect			symbol
+golang.org/x/crypto/blake2b	BlockSize	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New256	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New384	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New512	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	NewXOF	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	OutputLengthUnknown	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size256	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size384	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2b	Sum256	BLAKE2b	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/blake2b	Sum384	BLAKE2b	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/blake2b	Sum512	BLAKE2b	hash	hash		primitive=hash	symbol
-golang.org/x/crypto/blake2b	XOF	BLAKE2b	hash or MAC				symbol
-golang.org/x/crypto/blake2b	XOF.Clone	BLAKE2b	hash or MAC				symbol
-golang.org/x/crypto/blake2b	XOF.Read	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	XOF.Reset	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2b	XOF.Write	BLAKE2b	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2s	BlockSize	BLAKE2s	hash or MAC	inspect			symbol
+golang.org/x/crypto/blake2b	XOF	BLAKE2b	hash or MAC			primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Clone	BLAKE2b	hash or MAC			primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Read	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Reset	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Write	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	BlockSize	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2s	New128	BLAKE2s	MAC	authenticate		primitive=mac	symbol
-golang.org/x/crypto/blake2s	New256	BLAKE2s	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2s	NewXOF	BLAKE2s	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2s	OutputLengthUnknown	BLAKE2s	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2s	Size	BLAKE2s	hash or MAC	inspect			symbol
-golang.org/x/crypto/blake2s	Size128	BLAKE2s	hash or MAC	inspect			symbol
+golang.org/x/crypto/blake2s	New256	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	NewXOF	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	OutputLengthUnknown	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	Size	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	Size128	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2s	Sum256	BLAKE2s	hash	hash		primitive=hash	symbol
-golang.org/x/crypto/blake2s	XOF	BLAKE2s	hash or MAC				symbol
-golang.org/x/crypto/blake2s	XOF.Clone	BLAKE2s	hash or MAC				symbol
-golang.org/x/crypto/blake2s	XOF.Read	BLAKE2s	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s	hash or MAC	hash			symbol
-golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s	hash or MAC	hash			symbol
+golang.org/x/crypto/blake2s	XOF	BLAKE2s	hash or MAC			primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Clone	BLAKE2s	hash or MAC			primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Read	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
 golang.org/x/crypto/blowfish	BlockSize	Blowfish	block cipher	inspect		key_bits=set-elsewhere	symbol
 golang.org/x/crypto/blowfish	Cipher	Blowfish	block cipher			key_bits=set-elsewhere	symbol
 golang.org/x/crypto/blowfish	Cipher.BlockSize	Blowfish	block cipher	inspect		key_bits=selected-by-receiver	symbol
@@ -673,7 +673,7 @@ golang.org/x/crypto/ssh	InsecureCipherAES128CBC	AES-128-CBC	block cipher		128	ke
 golang.org/x/crypto/ssh	InsecureCipherRC4	RC4	stream cipher			key_bits=128	symbol
 golang.org/x/crypto/ssh	InsecureCipherRC4128	RC4	stream cipher			key_bits=128	symbol
 golang.org/x/crypto/ssh	InsecureCipherRC4256	RC4	stream cipher			key_bits=256	symbol
-golang.org/x/crypto/ssh	InsecureCipherTripleDESCBC	3DES-3KEY-CBC	block cipher		112	mode=cbc	symbol
+golang.org/x/crypto/ssh	InsecureCipherTripleDESCBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 golang.org/x/crypto/ssh	InsecureHMACSHA196	HMAC-SHA-1	MAC			hash=SHA-1	symbol
 golang.org/x/crypto/ssh	InsecureIgnoreHostKey	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	InsecureKeyAlgoDSA	DSA-SHA-1	signature			key_bits=set-elsewhere;hash=SHA-1	symbol

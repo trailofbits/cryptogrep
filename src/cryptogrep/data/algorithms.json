@@ -644,7 +644,8 @@
         },
         "3DES": {
             "primitives": [
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "quantum_safe": true,
             "strength": "tdea",
@@ -708,7 +709,8 @@
         },
         "RC2": {
             "primitives": [
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "quantum_safe": true,
             "source": "RFC 2268",
@@ -847,7 +849,12 @@
             ],
             "quantum_safe": true,
             "source": "SP 800-208",
-            "basis": "hash-based"
+            "basis": "hash-based",
+            "variants": {
+                "XMSS-MT": {
+                    "source": "RFC 8391; SP 800-208"
+                }
+            }
         },
         "LMS": {
             "primitives": [
@@ -965,6 +972,7 @@
                 "block-cipher",
                 "hash",
                 "key-agreement",
+                "key-wrap",
                 "mac",
                 "signature"
             ],
@@ -1058,10 +1066,29 @@
                     "quantum_safe": false,
                     "strength": "curve",
                     "source": "RFC 7836, Section 4.3"
+                },
+                "GOSTR3410-94": {
+                    "primitive": "signature",
+                    "strength": "modulus",
+                    "basis": "finite-field",
+                    "quantum_safe": false,
+                    "source": "GOST R 34.10-94; RFC 4491",
+                    "aliases": [
+                        "GOST R 34.10-94"
+                    ]
+                },
+                "GOST28147-KW": {
+                    "primitive": "key-wrap",
+                    "strength": "symmetric",
+                    "key_bits": 256,
+                    "basis": "symmetric",
+                    "quantum_safe": true,
+                    "source": "RFC 4357, Section 6 (GOST 28147-89 key wrap)"
                 }
             },
             "basis": [
                 "elliptic-curve",
+                "finite-field",
                 "symmetric"
             ],
             "source": "RFC 5830; RFC 5831; RFC 6986; RFC 7091; RFC 7836"
@@ -1113,7 +1140,8 @@
         "SEED": {
             "primitives": [
                 "aead",
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1139,7 +1167,8 @@
         "CAMELLIA": {
             "primitives": [
                 "aead",
-                "block-cipher"
+                "block-cipher",
+                "key-wrap"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1204,7 +1233,8 @@
         "BLAKE2": {
             "primitives": [
                 "hash",
-                "mac"
+                "mac",
+                "xof"
             ],
             "quantum_safe": true,
             "source": "RFC 7693",
@@ -1218,13 +1248,19 @@
                 "BLAKE2sp": {
                     "primitive": "hash",
                     "source": "RFC 7693 (BLAKE2); BLAKE2 paper, Section 2.10"
+                },
+                "BLAKE2Xs": {
+                    "primitive": "xof",
+                    "source": "Aumasson, Neves, Wilcox-O'Hearn and Winnerlein, BLAKE2X (2016)"
                 }
             },
             "basis": "symmetric"
         },
         "BLAKE3": {
             "primitives": [
-                "hash"
+                "hash",
+                "mac",
+                "xof"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1491,6 +1527,25 @@
                 },
                 "Ascon-XOF128": {
                     "primitive": "xof"
+                },
+                "Ascon-CXOF128": {
+                    "primitive": "xof",
+                    "source": "SP 800-232"
+                },
+                "Ascon-128": {
+                    "primitive": "aead",
+                    "key_bits": 128,
+                    "source": "Dobraunig, Eichlseder, Mendel and Schlaeffer, Ascon v1.2 (NIST Lightweight Cryptography submission, 2021)"
+                },
+                "Ascon-128a": {
+                    "primitive": "aead",
+                    "key_bits": 128,
+                    "source": "Ascon v1.2 (NIST Lightweight Cryptography submission, 2021)"
+                },
+                "Ascon-80pq": {
+                    "primitive": "aead",
+                    "key_bits": 160,
+                    "source": "Ascon v1.2 (NIST Lightweight Cryptography submission, 2021)"
                 }
             },
             "basis": "symmetric"
@@ -1657,6 +1712,10 @@
                 "RSA-KEM": {
                     "primitive": "kem",
                     "source": "RFC 9690"
+                },
+                "RSABSSA": {
+                    "primitive": "signature",
+                    "source": "RFC 9474"
                 }
             }
         },
@@ -1769,7 +1828,11 @@
                 "Keccak-224": {},
                 "Keccak-256": {},
                 "Keccak-384": {},
-                "Keccak-512": {}
+                "Keccak-512": {},
+                "Keccak-288": {
+                    "primitive": "hash",
+                    "source": "Bertoni et al., The Keccak reference, version 3.0 (2011); Bouncy Castle KeccakDigest(288)"
+                }
             }
         },
         "KangarooTwelve": {
@@ -1788,7 +1851,10 @@
                 },
                 "KT256": {},
                 "TurboSHAKE128": {},
-                "TurboSHAKE256": {}
+                "TurboSHAKE256": {},
+                "MarsupilamiFourteen": {
+                    "source": "Bertoni et al., KangarooTwelve: fast hashing based on Keccak-p (ACNS 2018; IACR ePrint 2016/770), Section 6"
+                }
             }
         },
         "TEA": {
@@ -2003,6 +2069,472 @@
             "quantum_safe": true,
             "source": "RFC 6238",
             "basis": "symmetric"
+        },
+        "Kalyna": {
+            "primitives": [
+                "aead",
+                "block-cipher",
+                "key-wrap",
+                "mac"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                256,
+                512
+            ],
+            "basis": "symmetric",
+            "aliases": [
+                "DSTU7624"
+            ],
+            "source": "DSTU 7624:2014; Oliynykov et al., A New Encryption Standard of Ukraine: The Kalyna Block Cipher (IACR ePrint 2015/650)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Kupyna": {
+            "primitives": [
+                "hash",
+                "mac"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "aliases": [
+                "DSTU7564"
+            ],
+            "source": "DSTU 7564:2014; Oliynykov et al., A New Standard of Ukraine: The Kupyna Hash Function (IACR ePrint 2015/885)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "LEA": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                192,
+                256
+            ],
+            "basis": "symmetric",
+            "source": "ISO/IEC 29192-2:2019; KS X 3246",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Noekeon": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_bits": 128,
+            "basis": "symmetric",
+            "source": "Daemen, Peeters, Van Assche and Rijmen, Nessie Proposal: NOEKEON (2000)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "SHACAL-2": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "max_key_bits": 512,
+            "basis": "symmetric",
+            "source": "Handschuh and Naccache, SHACAL (NESSIE submission, 2000)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Threefish": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                256,
+                512,
+                1024
+            ],
+            "basis": "symmetric",
+            "source": "Ferguson et al., The Skein Hash Function Family, version 1.3 (2010)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Skein": {
+            "primitives": [
+                "hash",
+                "mac"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Ferguson et al., The Skein Hash Function Family, version 1.3 (2010)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Rijndael": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "strength": "symmetric",
+            "key_sizes": [
+                128,
+                160,
+                192,
+                224,
+                256
+            ],
+            "basis": "symmetric",
+            "source": "Daemen and Rijmen, AES Proposal: Rijndael (1999); AES is Rijndael with 128-bit blocks",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Grain": {
+            "primitives": [
+                "aead",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Hell, Johansson and Meier, Grain: a stream cipher for constrained environments (eSTREAM, 2008)",
+            "variants": {
+                "Grain-v1": {
+                    "primitive": "stream-cipher",
+                    "key_bits": 80,
+                    "source": "Hell, Johansson and Meier, Grain (eSTREAM portfolio, 2008)"
+                },
+                "Grain-128": {
+                    "primitive": "stream-cipher",
+                    "key_bits": 128,
+                    "source": "Hell, Johansson, Maximov and Meier, A Stream Cipher Proposal: Grain-128 (ISIT 2006)"
+                },
+                "Grain-128AEAD": {
+                    "primitive": "aead",
+                    "key_bits": 128,
+                    "source": "Hell et al., Grain-128AEAD (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454"
+                }
+            },
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ISAAC": {
+            "primitives": [
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Jenkins, ISAAC (Fast Software Encryption 1996)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "VMPC": {
+            "primitives": [
+                "mac",
+                "rng",
+                "stream-cipher"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Zoltak, VMPC One-Way Function and Stream Cipher (Fast Software Encryption 2004)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Elephant": {
+            "primitives": [
+                "aead"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Beyne et al., Elephant v2 (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "GIFT-COFB": {
+            "primitives": [
+                "aead"
+            ],
+            "quantum_safe": true,
+            "key_bits": 128,
+            "basis": "symmetric",
+            "source": "Banik et al., GIFT-COFB (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ISAP": {
+            "primitives": [
+                "aead",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Dobraunig et al., ISAP v2.0 (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "PHOTON-Beetle": {
+            "primitives": [
+                "aead",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Bao et al., PHOTON-Beetle (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Romulus": {
+            "primitives": [
+                "aead",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Guo et al., Romulus v1.3 (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Sparkle": {
+            "primitives": [
+                "aead",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Beierle et al., Schwaemm and Esch (Sparkle, NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "variants": {
+                "Schwaemm": {
+                    "primitive": "aead"
+                },
+                "Esch": {
+                    "primitive": "hash"
+                }
+            },
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Xoodyak": {
+            "primitives": [
+                "aead",
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Daemen et al., Xoodyak (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Haraka": {
+            "primitives": [
+                "hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Koelbl, Lauridsen, Mendel and Rechberger, Haraka v2 (IACR ToSC 2016; ePrint 2016/098)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "FPE": {
+            "primitives": [
+                "block-cipher"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "SP 800-38G Rev. 1 (format-preserving encryption)",
+            "variants": {
+                "FF1": {
+                    "source": "SP 800-38G"
+                },
+                "FF3-1": {
+                    "source": "SP 800-38G Rev. 1"
+                }
+            },
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Naccache-Stern": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "basis": "integer-factorization",
+            "source": "Naccache and Stern, A New Public Key Cryptosystem Based on Higher Residues (ACM CCS 1998)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Cramer-Shoup": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "basis": "finite-field",
+            "source": "Cramer and Shoup, A Practical Public Key Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack (CRYPTO 1998)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "DHIES": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "basis": "finite-field",
+            "source": "Abdalla, Bellare and Rogaway, The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES (CT-RSA 2001)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Dual_EC_DRBG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": false,
+            "basis": "elliptic-curve",
+            "source": "SP 800-90A (2012), Appendix A; removed in SP 800-90A Rev. 1 (2015)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ANSI-X9.31-RNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "ANSI X9.31-1998, Appendix A.2.4; NIST, Recommended Random Number Generator Based on ANSI X9.31 Appendix A.2.4 Using the 3-Key Triple DES and AES Algorithms (2005)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Owl": {
+            "primitives": [
+                "key-agreement"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "source": "Hao, Bag, Chen, van Oorschot: Owl: An Augmented Password-Authenticated Key Exchange Scheme, FC 2024 (IACR ePrint 2023/768)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ECCSI": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "source": "RFC 6507",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "SAKKE": {
+            "primitives": [
+                "kem"
+            ],
+            "quantum_safe": false,
+            "basis": "pairing",
+            "source": "RFC 6508",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "DSTU4145": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "source": "DSTU 4145-2002 (Ukrainian national standard)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ECNR": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "source": "IEEE 1363-2000, ECSSA with ECSP-NR/ECVP-NR",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "EC-ElGamal": {
+            "primitives": [
+                "public-key-encryption"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "source": "Koblitz, Elliptic curve cryptosystems, Math. Comp. 48 (1987)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "MGF1": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "RFC 8017, Appendix B.2.1",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ISO18033-KDF1": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "ISO/IEC 18033-2:2006, 6.2.2 (KDF1)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "EVP_BytesToKey": {
+            "primitives": [
+                "kdf",
+                "password-hash"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "OpenSSL documentation, EVP_BytesToKey(3)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "BSI-KDF": {
+            "primitives": [
+                "kdf"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "BSI TR-03111 v2.10, 4.3.3",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "ISO9796-2": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": false,
+            "strength": "modulus",
+            "basis": "integer-factorization",
+            "source": "ISO/IEC 9796-2:2010",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "SPHINCS+": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "basis": "hash-based",
+            "aliases": [
+                "SPHINCSPlus",
+                "SPHINCS+ round 3"
+            ],
+            "source": "Aumasson et al., SPHINCS+ submission to the NIST post-quantum project, round 3 (v3.1, 2022); differs from FIPS 205 SLH-DSA in details of its hashing, so it is not an SLH-DSA variant",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Picnic": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Chase et al., The Picnic Signature Scheme, design document and specification v3.0 (NIST post-quantum project, round 3 alternate candidate, 2020)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "Shamir-SSS": {
+            "primitives": [
+                "secret-sharing"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Shamir, How to share a secret, Commun. ACM 22(11), 1979",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "SHA1PRNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "addition": "the SUN provider's SecureRandom built on SHA-1, the JDK's SecureRandom.getInstance(\"SHA1PRNG\")",
+            "source": "Java Security Standard Algorithm Names, SecureRandom Number Generation Algorithms: \"SHA1PRNG: ... This algorithm uses SHA-1 as the foundation of the PRNG.\""
+        },
+        "SPHINCS-256": {
+            "primitives": [
+                "signature"
+            ],
+            "quantum_safe": true,
+            "basis": "hash-based",
+            "source": "Bernstein et al., SPHINCS: practical stateless hash-based signatures (EUROCRYPT 2015)",
+            "addition": "in Bouncy Castle 1.87"
         }
     },
     "curves": {
@@ -2408,6 +2940,24 @@
                 "sm9bn256v1"
             ],
             "source": "GM/T 0044-2016; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+        },
+        "secp192k1": {
+            "security_bits": 80,
+            "source": "SEC 2 v2.0, 2.2.1",
+            "field_bits": 192,
+            "basis": "elliptic-curve"
+        },
+        "secp224k1": {
+            "security_bits": 112,
+            "source": "SEC 2 v2.0, 2.3.1",
+            "field_bits": 224,
+            "basis": "elliptic-curve"
+        },
+        "FRP256v1": {
+            "security_bits": 128,
+            "source": "ANSSI, JORF n°241 du 16 octobre 2011",
+            "field_bits": 256,
+            "basis": "elliptic-curve"
         }
     },
     "groups": {

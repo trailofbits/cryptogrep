@@ -36,6 +36,7 @@ PRIMITIVES = (
     "key-wrap",
     "combiner",
     "non-cryptographic-hash",
+    "secret-sharing",
 )
 
 # What a use does.

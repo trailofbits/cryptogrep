@@ -521,7 +521,11 @@
                 "blake2b": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2b.copy": {
                     "note": "copies the hash state; the object it copies is the use"
@@ -529,22 +533,38 @@
                 "blake2b.digest": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2b.hexdigest": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2b.update": {
                     "algorithm": "BLAKE2b",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2s": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2s.copy": {
                     "note": "copies the hash state; the object it copies is the use"
@@ -552,17 +572,29 @@
                 "blake2s.digest": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2s.hexdigest": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "blake2s.update": {
                     "algorithm": "BLAKE2s",
                     "operation": "hash",
-                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell",
+                    "primitive": [
+                        "hash",
+                        "mac"
+                    ]
                 },
                 "file_digest": {
                     "primitive": [

@@ -60,6 +60,7 @@ PRIMITIVE_NAMES = {
     "key-wrap": "key wrap",
     "combiner": "combiner",
     "non-cryptographic-hash": "non-cryptographic hash",
+    "secret-sharing": "secret sharing",
 }
 MATERIAL_NAMES = {
     "private-key": "private key",
@@ -171,12 +172,18 @@ class Classification:
     def _basis_of(self, registry: Registry, id: str) -> str | frozenset[str]:
         """
         A family used with one primitive has the basis of its variants with
-        that primitive, when they agree: hashing with the GOST family is
-        symmetric, although its signatures are on elliptic curves.
+        that primitive, or one of their bases when they disagree: hashing
+        with the GOST family is symmetric, although its signatures are on
+        elliptic curves or, with GOST R 34.10-94, finite fields.
         """
         bases = self._of_variants(registry, id, lambda a: _single(a.basis))
-        if isinstance(self.primitive, str) and len(bases) == 1:
-            return bases.pop()
+        if isinstance(self.primitive, str) and bases:
+            found = frozenset(
+                b
+                for basis in bases
+                for b in ([basis] if isinstance(basis, str) else basis)
+            )
+            return _single(found)
         return _single(registry.algorithm(id).basis)
 
     def quantum_safe(self, registry: Registry) -> Derived[bool]:

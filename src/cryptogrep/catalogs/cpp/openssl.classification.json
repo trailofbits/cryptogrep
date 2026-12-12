@@ -4309,7 +4309,8 @@
                 "DES_string_to_2keys": {
                     "algorithm": "3DES-2KEY",
                     "operation": "derive-key",
-                    "note": "derives a two-key 3DES key from a password (DES-CBC checksum)"
+                    "note": "derives a two-key 3DES key from a password (DES-CBC checksum)",
+                    "primitive": "block-cipher"
                 },
                 "DES_string_to_key": {
                     "algorithm": "DES",
@@ -10848,40 +10849,49 @@
                 },
                 "EVP_des_ede": {
                     "algorithm": "3DES-2KEY",
-                    "mode": "ecb"
+                    "mode": "ecb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "ecb"
+                    "mode": "ecb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_cbc": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "cbc"
+                    "mode": "cbc",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_cfb": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cfb",
-                    "note": "alias of EVP_des_ede3_cfb64"
+                    "note": "alias of EVP_des_ede3_cfb64",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_cfb1": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "cfb"
+                    "mode": "cfb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_cfb64": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "cfb"
+                    "mode": "cfb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_cfb8": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "cfb"
+                    "mode": "cfb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_ecb": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "ecb"
+                    "mode": "ecb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_ofb": {
                     "algorithm": "3DES-3KEY",
-                    "mode": "ofb"
+                    "mode": "ofb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede3_wrap": {
                     "algorithm": "3DES-3KEY",
@@ -10889,28 +10899,34 @@
                         "unwrap-key",
                         "wrap-key"
                     ],
-                    "note": "the CMS Triple-DES key wrap (RFC 3217)"
+                    "note": "the CMS Triple-DES key wrap (RFC 3217)",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede_cbc": {
                     "algorithm": "3DES-2KEY",
-                    "mode": "cbc"
+                    "mode": "cbc",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede_cfb": {
                     "algorithm": "3DES-2KEY",
                     "mode": "cfb",
-                    "note": "alias of EVP_des_ede_cfb64"
+                    "note": "alias of EVP_des_ede_cfb64",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede_cfb64": {
                     "algorithm": "3DES-2KEY",
-                    "mode": "cfb"
+                    "mode": "cfb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede_ecb": {
                     "algorithm": "3DES-2KEY",
-                    "mode": "ecb"
+                    "mode": "ecb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ede_ofb": {
                     "algorithm": "3DES-2KEY",
-                    "mode": "ofb"
+                    "mode": "ofb",
+                    "primitive": "block-cipher"
                 },
                 "EVP_des_ofb": {
                     "algorithm": "DES",
@@ -11054,12 +11070,14 @@
                 "EVP_rc2_40_cbc": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "note": "40-bit key"
+                    "note": "40-bit key",
+                    "primitive": "block-cipher"
                 },
                 "EVP_rc2_64_cbc": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "note": "64-bit key"
+                    "note": "64-bit key",
+                    "primitive": "block-cipher"
                 },
                 "EVP_rc2_cbc": {
                     "algorithm": "RC2",
@@ -13898,52 +13916,62 @@
                 "NID_des_ede3_cbc": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cbc",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede3_cfb1": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cfb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede3_cfb64": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cfb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede3_cfb8": {
                     "algorithm": "3DES-3KEY",
                     "mode": "cfb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede3_ecb": {
                     "algorithm": "3DES-3KEY",
                     "mode": "ecb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede3_ofb64": {
                     "algorithm": "3DES-3KEY",
                     "mode": "ofb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede_cbc": {
                     "algorithm": "3DES-2KEY",
                     "mode": "cbc",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede_cfb64": {
                     "algorithm": "3DES-2KEY",
                     "mode": "cfb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede_ecb": {
                     "algorithm": "3DES-2KEY",
                     "mode": "ecb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ede_ofb64": {
                     "algorithm": "3DES-2KEY",
                     "mode": "ofb",
-                    "note": "identifies the cipher"
+                    "note": "identifies the cipher",
+                    "primitive": "block-cipher"
                 },
                 "NID_des_ofb64": {
                     "algorithm": "DES",
@@ -14563,7 +14591,8 @@
                     {
                         "algorithm": "3DES-2KEY",
                         "mode": "cbc",
-                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                        "note": "identifies the password-based encryption scheme (PKCS #12)",
+                        "primitive": "block-cipher"
                     }
                 ],
                 "NID_pbe_WithSHA1And3_Key_TripleDES_CBC": [
@@ -14575,7 +14604,8 @@
                     {
                         "algorithm": "3DES-3KEY",
                         "mode": "cbc",
-                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                        "note": "identifies the password-based encryption scheme (PKCS #12)",
+                        "primitive": "block-cipher"
                     }
                 ],
                 "NID_pbe_WithSHA1And40BitRC2_CBC": [
@@ -14619,12 +14649,14 @@
                 "NID_rc2_40_cbc": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "note": "identifies the cipher; 40-bit key"
+                    "note": "identifies the cipher; 40-bit key",
+                    "primitive": "block-cipher"
                 },
                 "NID_rc2_64_cbc": {
                     "algorithm": "RC2",
                     "mode": "cbc",
-                    "note": "identifies the cipher; 64-bit key"
+                    "note": "identifies the cipher; 64-bit key",
+                    "primitive": "block-cipher"
                 },
                 "NID_rc2_cbc": {
                     "algorithm": "RC2",

@@ -1568,7 +1568,13 @@
             ],
             "quantum_safe": true,
             "basis": "symmetric",
-            "source": "Provos and Mazieres, A Future-Adaptable Password Scheme (1999)"
+            "source": "Provos and Mazieres, A Future-Adaptable Password Scheme (1999)",
+            "variants": {
+                "bcrypt-pbkdf": {
+                    "primitive": "kdf",
+                    "source": "OpenBSD lib/libutil/bcrypt_pbkdf.c; OpenSSH PROTOCOL.key"
+                }
+            }
         },
         "scrypt": {
             "primitives": [
@@ -1981,6 +1987,22 @@
                 "SHA256-crypt": {},
                 "SHA512-crypt": {}
             }
+        },
+        "HOTP": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 4226",
+            "basis": "symmetric"
+        },
+        "TOTP": {
+            "primitives": [
+                "mac"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 6238",
+            "basis": "symmetric"
         }
     },
     "curves": {

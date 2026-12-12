@@ -518,9 +518,23 @@ def test_families_cryptogrep_adds() -> None:
         "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
         "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
         "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
+        "HOTP", "TOTP",
     )  # fmt: skip
     for id in added:
         assert registry.algorithm(id).is_family, id
+
+
+def test_one_time_passwords() -> None:
+    registry = default_registry()
+    for id in ("HOTP", "TOTP"):
+        algorithm = registry.algorithm(id)
+        assert (algorithm.primitives, algorithm.basis) == ({"mac"}, {"symmetric"})
+        assert algorithm.quantum_safe
+
+
+def test_bcrypt_pbkdf_is_a_kdf_of_the_bcrypt_family() -> None:
+    algorithm = default_registry().algorithm("bcrypt-pbkdf")
+    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"kdf"})
 
 
 def test_find_curve_resolves_aliases() -> None:

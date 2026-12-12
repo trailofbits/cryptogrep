@@ -7500,10 +7500,10 @@ openssl/rsa.h	RSA_padding_check_none	RSA	KEM or public-key encryption or signatu
 openssl/rsa.h	RSA_pkey_ctx_ctrl	RSA	KEM or public-key encryption or signature	configure			symbol
 openssl/rsa.h	RSA_print	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_print_fp	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt			decrypt		algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt			decrypt		primitive=selected-by-argument:5;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_encrypt	RSA	signature	sign		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_decrypt	RSA	signature	verify		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt			encrypt		algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt			encrypt		primitive=selected-by-argument:5;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_security_bits	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_set0_crt_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_set0_factors	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
@@ -12716,20 +12716,20 @@ openssl/rsa.h	RSA_X931_generate_key_ex #2 integer → key_bits	RSA	KEM or public
 openssl/rsa.h	RSA_generate_key #1 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:1	symbol
 openssl/rsa.h	RSA_generate_key_ex #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
 openssl/rsa.h	RSA_generate_multi_prime_key #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	RSA_private_decrypt #5 RSA_NO_PADDING	RSA	KEM or public-key encryption or signature	decrypt		padding=none;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSAES-PKCS1	public-key encryption	decrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_OAEP_PADDING	RSAES-OAEP	public-key encryption	decrypt		padding=oaep;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_PADDING	RSAES-PKCS1	public-key encryption	decrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_WITH_TLS_PADDING	RSAES-PKCS1	public-key encryption	decrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt #5 RSA_NO_PADDING	RSA	public-key encryption	decrypt		primitive=public-key-encryption;padding=none;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_OAEP_PADDING	RSAES-OAEP	public-key encryption	decrypt		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_PADDING	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_WITH_TLS_PADDING	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_encrypt #5 RSA_NO_PADDING	RSA	signature	sign		primitive=signature;padding=none;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_encrypt #5 RSA_PKCS1_PADDING	RSA	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_decrypt #5 RSA_NO_PADDING	RSA	signature	verify		primitive=signature;padding=none;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_decrypt #5 RSA_PKCS1_PADDING	RSA	signature	verify		primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt #5 RSA_NO_PADDING	RSA	KEM or public-key encryption or signature	encrypt		padding=none;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSAES-PKCS1	public-key encryption	encrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_OAEP_PADDING	RSAES-OAEP	public-key encryption	encrypt		padding=oaep;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_PADDING	RSAES-PKCS1	public-key encryption	encrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_WITH_TLS_PADDING	RSAES-PKCS1	public-key encryption	encrypt		padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt #5 RSA_NO_PADDING	RSA	public-key encryption	encrypt		primitive=public-key-encryption;padding=none;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSAES-PKCS1	public-key encryption	encrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_OAEP_PADDING	RSAES-OAEP	public-key encryption	encrypt		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_PADDING	RSAES-PKCS1	public-key encryption	encrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt #5 RSA_PKCS1_WITH_TLS_PADDING	RSAES-PKCS1	public-key encryption	encrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
 openssl/seed.h	SEED_cbc_encrypt #6 0	SEED-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc	symbol
 openssl/seed.h	SEED_cbc_encrypt #6 1	SEED-CBC	block cipher	encrypt	128	primitive=block-cipher;mode=cbc	symbol
 openssl/seed.h	SEED_cfb128_encrypt #7 0	SEED-CFB	block cipher	decrypt	128	primitive=block-cipher;mode=cfb	symbol

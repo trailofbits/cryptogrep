@@ -171,4 +171,5 @@ uv run cryptogrep build -l cpp -n OpenSSL --library-version 3.6.5 --grammar c \
     --constant 'openssl/rc2.h.RC2_*CRYPT' \
     --constant 'openssl/rc5.h.RC5_*CRYPT' \
     --constant 'openssl/evp.h.EVP_CIPH_*_MODE' \
-    "$stage" >src/cryptogrep/catalogs/cpp/openssl.json
+    "$stage" >"$tmp/openssl.json"
+mv "$tmp/openssl.json" src/cryptogrep/catalogs/cpp/openssl.json

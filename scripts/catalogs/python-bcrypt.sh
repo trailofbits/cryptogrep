@@ -9,4 +9,5 @@ trap 'rm -rf "$tmp"' EXIT
 . scripts/catalogs/common.sh
 checkout https://github.com/pyca/bcrypt 5.1.0 bcrypt
 uv run cryptogrep build -l python -n bcrypt --library-version 5.1.0 \
-    "$src/bcrypt/src" > src/cryptogrep/catalogs/python/bcrypt.json
+    "$src/bcrypt/src" > "$tmp/bcrypt.json"
+mv "$tmp/bcrypt.json" src/cryptogrep/catalogs/python/bcrypt.json

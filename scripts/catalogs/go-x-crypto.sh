@@ -48,4 +48,5 @@ uv run cryptogrep build -l go -n x/crypto \
     --types-from "$types" \
     "$src/crypto/x509roots/fallback" > "$tmp/fallback.json"
 uv run scripts/catalogs/merge.py x/crypto "$tmp/x-crypto.json" "$tmp/fallback.json" \
-    > src/cryptogrep/catalogs/go/x-crypto.json
+    > "$tmp/catalog.json"
+mv "$tmp/catalog.json" src/cryptogrep/catalogs/go/x-crypto.json

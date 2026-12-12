@@ -40,4 +40,5 @@ uv run cryptogrep build -l java -n JDK --library-version 25.0.1 \
     --types-from "$types" "$@" \
     --exclude '*Exception.java' --exclude 'javax/net/*.java' \
     --exclude javax/security/auth/ \
-    "$classes" > src/cryptogrep/catalogs/java/jdk.json
+    "$classes" > "$tmp/jdk.json"
+mv "$tmp/jdk.json" src/cryptogrep/catalogs/java/jdk.json

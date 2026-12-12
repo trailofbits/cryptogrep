@@ -42,4 +42,5 @@ uv run cryptogrep build -l java -n "Bouncy Castle" --library-version $VERSION \
     "$@" --exclude "$bc/*.java" --exclude "$bc/jcajce/*.java" \
     --exclude "$bc/jcajce/provider/*.java" --exclude "$bc/crypto/constraints/" \
     --exclude '*Exception.java' \
-    "$root" > src/cryptogrep/catalogs/java/bouncycastle.json
+    "$root" > "$tmp/bouncycastle.json"
+mv "$tmp/bouncycastle.json" src/cryptogrep/catalogs/java/bouncycastle.json

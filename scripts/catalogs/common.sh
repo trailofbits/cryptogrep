@@ -1,5 +1,7 @@
 # Shared steps of the catalog builds. Source it from a build script after
-# `set -eu`, `tmp=$(mktemp -d)` and `trap 'rm -rf "$tmp"' EXIT`.
+# `set -eu`, `tmp=$(mktemp -d)` and `trap 'rm -rf "$tmp"' EXIT`. A build
+# writes its catalogs to $tmp and moves them into place at the end, so a
+# failed build leaves the shipped catalogs as they were.
 GO=go1.27.5
 
 # Sets gosrc to the 'src' directory of the Go source release, downloading it
@@ -36,8 +38,10 @@ go_types() {
 # checkout URL TAG DIR: a shallow clone of URL at TAG in $src/DIR, unless SRC
 # names a directory that already holds DIR at that tag's commit.
 checkout() {
-    src=${SRC:-$tmp/src}
-    if [ -z "${SRC:-}" ]; then
+    if [ -n "${SRC:-}" ]; then
+        src=$(cd "$SRC" && pwd -P)
+    else
+        src=$tmp/src
         mkdir -p "$src"
         git clone -q --depth 1 --branch "$2" "$1" "$src/$3"
     fi
@@ -51,8 +55,10 @@ checkout() {
 # $src/DIR, for repositories without release tags (typeshed), unless SRC
 # names a directory that already holds DIR at that commit.
 checkout_commit() {
-    src=${SRC:-$tmp/src}
-    if [ -z "${SRC:-}" ]; then
+    if [ -n "${SRC:-}" ]; then
+        src=$(cd "$SRC" && pwd -P)
+    else
+        src=$tmp/src
         mkdir -p "$src/$3"
         git -C "$src/$3" init -q
         git -C "$src/$3" fetch -q --depth 1 "$1" "$2"

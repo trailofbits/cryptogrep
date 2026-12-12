@@ -13,7 +13,8 @@ TYPESHED=31b7fdb7031b86c3889e0f99f3218aa563eadd3e
 PY=3.15
 checkout_commit https://github.com/python/typeshed "$TYPESHED" typeshed
 stdlib=$src/typeshed/stdlib
-out=src/cryptogrep/catalogs/python
+out=$tmp/out
+mkdir "$out"
 # Each library's root holds its stub and the private modules it re-exports
 # from; types from other modules come from --types-from. The roots are
 # inside the checkout, so that build records its commit.
@@ -44,3 +45,4 @@ uv run cryptogrep build -l python -n ssl --library-version "$PY" \
     --field 'ssl.SSLContext.keylog_filename' \
     "$lib/ssl" > "$out/ssl.json"
 rm -rf "$lib"
+mv "$out"/*.json src/cryptogrep/catalogs/python/

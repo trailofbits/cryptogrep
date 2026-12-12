@@ -53,4 +53,5 @@ uv run cryptogrep build -l go -n crypto --library-version "$GO" \
     --field 'crypto/x509.Certificate.IsCA' \
     --field 'crypto/x509.CertificateRequest.SignatureAlgorithm' \
     --field 'crypto/x509.VerifyOptions.*' \
-    "$tmp/lib" > src/cryptogrep/catalogs/go/crypto.json
+    "$tmp/lib" > "$tmp/crypto.json"
+mv "$tmp/crypto.json" src/cryptogrep/catalogs/go/crypto.json

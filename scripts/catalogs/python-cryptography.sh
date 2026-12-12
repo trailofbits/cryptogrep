@@ -14,4 +14,5 @@ checkout https://github.com/pyca/cryptography 51.0.1 cryptography
 uv run cryptogrep build -l python -n cryptography --library-version 51.0.1 \
     --field 'cryptography.x509.SignatureAlgorithmOID.*' \
     --field 'cryptography.x509.PublicKeyAlgorithmOID.*' \
-    "$src/cryptography/src" > src/cryptogrep/catalogs/python/cryptography.json
+    "$src/cryptography/src" > "$tmp/cryptography.json"
+mv "$tmp/cryptography.json" src/cryptogrep/catalogs/python/cryptography.json

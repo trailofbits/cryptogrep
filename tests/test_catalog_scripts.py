@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -57,6 +58,39 @@ def test_checkout_rejects_another_commit(tmp_path: Path) -> None:
     commit(lib, "v2")
     assert checkout(tmp_path, "v2").returncode == 0
     assert checkout(tmp_path, "v1").returncode != 0
+
+
+def test_checkouts_make_a_relative_src_absolute(tmp_path: Path) -> None:
+    # Recipes link files of the checkout from elsewhere, so a relative SRC
+    # would make broken links.
+    lib = repository(tmp_path)
+    commit(lib, "v1")
+    sha = subprocess.run(
+        ["git", "-C", str(lib), "rev-parse", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
+    for call in ("checkout unused v1 lib", f"checkout_commit unused {sha} lib"):
+        script = (
+            "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+            f'. "{COMMON}"\n{call}\necho "$src"\n'
+        )
+        result = subprocess.run(
+            ["sh", "-c", script],
+            env={**os.environ, "SRC": "."},
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == str(tmp_path.resolve())
+
+
+def test_recipes_replace_catalogs_only_after_a_build() -> None:
+    # A recipe writes its catalogs to $tmp and moves them into place when
+    # every build has succeeded, so a failed build leaves them as they were.
+    for recipe in COMMON.parent.glob("*.sh"):
+        text = recipe.read_text()
+        assert not re.search(r">\s*\"?src/", text), recipe.name
+        assert "out=src/" not in text, recipe.name
 
 
 def checkout_commit(src: Path, sha: str) -> subprocess.CompletedProcess[str]:

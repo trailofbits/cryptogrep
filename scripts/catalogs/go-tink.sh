@@ -32,4 +32,5 @@ uv run cryptogrep build -l go -n Tink --library-version v2.5.0 \
     --types-from "$types" \
     "$src/tink-go-hcvault" > "$tmp/hcvault.json"
 uv run scripts/catalogs/merge.py Tink "$tmp/tink-go.json" "$tmp/awskms.json" \
-    "$tmp/gcpkms.json" "$tmp/hcvault.json" > src/cryptogrep/catalogs/go/tink.json
+    "$tmp/gcpkms.json" "$tmp/hcvault.json" > "$tmp/tink.json"
+mv "$tmp/tink.json" src/cryptogrep/catalogs/go/tink.json

@@ -2617,6 +2617,7 @@
                     "note": "an enumeration value"
                 },
                 "X_WING": {
+                    "primitive": "kem",
                     "algorithm": "X-Wing",
                     "note": "HPKE KEM"
                 }

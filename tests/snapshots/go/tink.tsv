@@ -438,7 +438,7 @@ github.com/tink-crypto/tink-go/v2/hybrid/hpke	VariantCrunchy		library				symbol
 github.com/tink-crypto/tink-go/v2/hybrid/hpke	VariantNoPrefix		library				symbol
 github.com/tink-crypto/tink-go/v2/hybrid/hpke	VariantTink		library				symbol
 github.com/tink-crypto/tink-go/v2/hybrid/hpke	VariantUnknown		library				symbol
-github.com/tink-crypto/tink-go/v2/hybrid/hpke	X_WING	X-Wing	combiner or KEM				symbol
+github.com/tink-crypto/tink-go/v2/hybrid/hpke	X_WING	X-Wing	KEM			primitive=kem	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ComputeSharedSecret	ECDH	key agreement	derive-key		curve=selected-by-argument:2	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECIESAEADHKDFHybridDecrypt	ECIES	public-key encryption			curve=set-elsewhere;hash=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	ECIESAEADHKDFHybridDecrypt.Decrypt	ECIES	public-key encryption	decrypt		curve=selected-by-receiver;hash=selected-by-receiver	symbol

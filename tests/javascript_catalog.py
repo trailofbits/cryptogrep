@@ -102,6 +102,10 @@ NODE: dict[str, Any] = {
             "fields": {
                 "ConnectionOptions.secureContext": ref("tls", "SecureContextOptions"),
             },
+            "parameter_types": {
+                "connect": {"1": ref("tls", "ConnectionOptions")},
+                "createSecureContext": {"1": ref("tls", "SecureContextOptions")},
+            },
         },
         "globalThis": {
             "version": "1",
@@ -144,6 +148,9 @@ NODE: dict[str, Any] = {
             "returns": {
                 "SignJWT.setProtectedHeader": [ref("jose", "SignJWT")],
                 "SignJWT.setIssuer": [ref("jose", "SignJWT")],
+            },
+            "parameter_types": {
+                "SignJWT.setProtectedHeader": {"1": ref("jose", "JWTHeaderParameters")},
             },
         },
         "jsonwebtoken": {

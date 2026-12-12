@@ -197,7 +197,9 @@ class UsageSite:
 
     `arguments` holds the known values of a call's arguments by position
     (index 0 is argument 1, a method's receiver not counted), None where a
-    value is not known, without trailing Nones. `receiver` is the value of
+    value is not known, without trailing Nones. A field that is written
+    (`opts.minVersion = "TLSv1"`, or a key of an object literal of the
+    field's type) carries the written value as argument 1. `receiver` is the value of
     the receiver of a member (`gcm` in `gcm.Seal`), if known.
     `construction` is set when the site constructs a value of the type it
     names, like a call (`new T(...)`, `T x(...)` in C++), rather than only

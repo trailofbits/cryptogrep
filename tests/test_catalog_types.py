@@ -463,3 +463,87 @@ def test_dump_catalog_sorts_parameters() -> None:
     }
     dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
     assert list(dumped["parameters"].items()) == [("T", ["x"]), ("f", ["key", "msg"])]
+
+
+PARAMETER_TYPES = "must be an object of positions (1, 2, …) and types"
+
+
+@pytest.mark.parametrize(
+    "entry, message",
+    [
+        (
+            {"parameter_types": {}},
+            "modules.m.parameter_types: must be a non-empty object of functions and "
+            "the types of their object parameters by position",
+        ),
+        (
+            {"parameter_types": {"f": []}},
+            f"modules.m.parameter_types.f: {PARAMETER_TYPES}",
+        ),
+        (
+            {"parameter_types": {"f": {"0": ref("m", "T")}}},
+            f"modules.m.parameter_types.f: {PARAMETER_TYPES}",
+        ),
+        (
+            {"parameter_types": {"f": {"x": ref("m", "T")}}},
+            f"modules.m.parameter_types.f: {PARAMETER_TYPES}",
+        ),
+        (
+            {"parameter_types": {"f": {"1": "T"}}},
+            f"modules.m.parameter_types.f.1: {TYPE}",
+        ),
+        (
+            {"parameter_types": {"g": {"1": ref("m", "T")}}},
+            "modules.m.parameter_types.g: not a symbol of this module",
+        ),
+    ],
+)
+def test_invalid_parameter_types_are_rejected(
+    entry: dict[str, Any], message: str
+) -> None:
+    with pytest.raises(CatalogError) as error:
+        Catalog().add_symbols(module(entry), "'x.json'")
+    assert str(error.value) == f"'x.json': {message}"
+
+
+def test_parameter_type_query() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(
+        module({"types": {"T": []}, "parameter_types": {"f": {"1": ref("m", "T")}}}),
+        "x",
+    )
+    assert catalog.parameter_type(symbol("f", "m"), 1) == symbol("T", "m")
+    assert catalog.parameter_type(symbol("f", "m"), 2) is None
+    assert catalog.parameter_type(symbol("g", "m"), 1) is None
+
+
+def test_the_fingerprint_covers_parameter_types() -> None:
+    def fingerprint(entry: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(module(entry), "x")
+        return catalog.fingerprint
+
+    assert fingerprint({"parameter_types": {"f": {"1": ref("m", "T")}}}) != fingerprint(
+        {}
+    )
+
+
+def test_dump_catalog_writes_parameter_types() -> None:
+    modules: dict[str, ModuleEntry] = {
+        "m": {
+            "version": "1",
+            "symbols": ["f", "T"],
+            "parameter_types": {
+                "f": {2: TypeRef("m", "T"), 1: TypeRef("m", "T")},
+                "T": {1: TypeRef("m", "T")},
+            },
+        }
+    }
+    dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
+    assert dumped["parameter_types"] == {
+        "T": {"1": ref("m", "T")},
+        "f": {"1": ref("m", "T"), "2": ref("m", "T")},
+    }
+    assert list(dumped["parameter_types"]["f"]) == ["1", "2"]
+    catalog = Catalog()
+    catalog.add_symbols(json.loads(dump_catalog("x", modules)), "x")

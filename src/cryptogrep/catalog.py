@@ -53,6 +53,9 @@ class ModuleEntry(TypedDict):
     argument_returns: NotRequired[dict[str, ArgumentReturns]]
     # Function, method or type -> its parameter names in position order.
     parameters: NotRequired[dict[str, list[str]]]
+    # Function, method or type -> the one type an object passed at a
+    # position (1-based) has.
+    parameter_types: NotRequired[dict[str, dict[int, TypeRef]]]
 
 
 class ArgumentReturns(TypedDict):
@@ -113,8 +116,8 @@ class Catalog:
                                           "name": "Stream"}}}
 
     Plugins read the type information through `declares`, `is_type`, `bases`,
-    `returns`, `field_type` and `parameters`; members of a type are named
-    `Type<separator>member` with the language's separator.
+    `returns`, `field_type`, `parameters` and `parameter_type`; members of a
+    type are named `Type<separator>member` with the language's separator.
 
     A classification file (`<library>.classification.json`, curated) says
     what the symbols are and do, by module default, prefix or exact symbol:
@@ -155,6 +158,7 @@ class Catalog:
         self._fields: dict[tuple[str, str], TypeRef] = {}
         self._argument_returns: dict[tuple[str, str], _ByArgument] = {}
         self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
+        self._parameter_types: dict[tuple[str, str], dict[int, TypeRef]] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
         # The names that two or more modules of a library declare, by
@@ -224,6 +228,10 @@ class Catalog:
                 )
             for name, names in entry.get("parameters", {}).items():
                 self._parameters[(module, name)] = tuple(names)
+            for name, types in entry.get("parameter_types", {}).items():
+                self._parameter_types[(module, name)] = {
+                    int(position): _ref(ref) for position, ref in types.items()
+                }
         self._libraries.add(library)
         self._hits.clear()
         self._shared.pop(library, None)
@@ -303,6 +311,7 @@ class Catalog:
                 "fields",
                 "argument_returns",
                 "parameters",
+                "parameter_types",
             )
             data = [
                 [
@@ -325,6 +334,15 @@ class Catalog:
         positions; () if no catalog knows them.
         """
         return self._first(self._parameters, symbol) or ()
+
+    def parameter_type(self, symbol: Symbol, position: int) -> Symbol | None:
+        """
+        The one catalog type that an object passed as argument `position`
+        (1-based) of the function, method or type (constructor) `symbol`
+        has, if the catalog records one.
+        """
+        ref = (self._first(self._parameter_types, symbol) or {}).get(position)
+        return None if ref is None else self._symbol(ref)
 
     def declares(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol.name` under one of its modules."""
@@ -462,7 +480,13 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     chains such as `cert.PublicKey.N`, but is not reported.
     """
     symbols = set(entry["symbols"])
-    for table in ("types", "returns", "argument_returns", "parameters"):
+    for table in (
+        "types",
+        "returns",
+        "argument_returns",
+        "parameters",
+        "parameter_types",
+    ):
         for name in entry.get(table, {}):
             if name not in symbols:
                 raise CatalogError(
@@ -583,6 +607,11 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
         data["fields"] = {n: ref(t) for n, t in sorted(fields.items())}
     if parameters := entry.get("parameters"):
         data["parameters"] = {n: list(p) for n, p in sorted(parameters.items())}
+    if parameter_types := entry.get("parameter_types"):
+        data["parameter_types"] = {
+            name: {str(p): ref(t) for p, t in sorted(types.items())}
+            for name, types in sorted(parameter_types.items())
+        }
     if argument_returns := entry.get("argument_returns"):
         data["argument_returns"] = {
             name: {

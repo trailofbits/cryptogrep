@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "cryptogrep catalog: the symbols of a library",
-    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers, Python modules, Java packages); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants; 'parameters' gives the parameter names of functions, methods and types, in the order of their positions; 'argument_returns' gives result types that depend on an argument's value: for a function, the argument's position and, per string, integer or constant value, the result types, or 'named_type' when the result is of the type that the argument names (a Java class literal).",
+    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers, Python modules, Java packages, JavaScript module specifiers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants; 'parameters' gives the parameter names of functions, methods and types, in the order of their positions; 'argument_returns' gives result types that depend on an argument's value: for a function, the argument's position and, per string, integer or constant value, the result types, or 'named_type' when the result is of the type that the argument names (a Java class literal). 'parameter_types' gives, for a function, method or type, the one catalog type that an object passed at a position has, so that the object's keys are read as fields of that type (JavaScript options objects).",
     "type": "object",
     "required": [
         "library",
@@ -146,6 +146,25 @@
                         "x-error": "must be a non-empty list of distinct parameter names"
                     },
                     "x-error": "must be a non-empty object of functions and their parameter names"
+                },
+                "parameter_types": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "propertyNames": {
+                            "pattern": "^[1-9][0-9]*$"
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/type"
+                        },
+                        "x-error": "must be an object of positions (1, 2, …) and types"
+                    },
+                    "x-error": "must be a non-empty object of functions and the types of their object parameters by position"
                 },
                 "argument_returns": {
                     "type": "object",

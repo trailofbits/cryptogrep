@@ -1,6 +1,7 @@
+import json
 from pathlib import Path
 
-from javascript_catalog import scan_js, scanned_sites
+from javascript_catalog import NODE, scan_js, scanned_sites
 
 from cryptogrep.cache import Cache
 from cryptogrep.model import (
@@ -14,6 +15,7 @@ from cryptogrep.model import (
     SiteValue,
     SourceFile,
 )
+from cryptogrep.scanner import create_scanner
 
 IMPORT = (
     'import * as crypto from "crypto";\n'
@@ -275,3 +277,149 @@ def test_object_values_round_trip_the_cache(tmp_path: Path) -> None:
         cache.put(source, "key", result)
     with Cache(tmp_path / "cache.db") as cache:
         assert cache.get(source, "key") == result.sites
+
+
+TLS_IMPORT = 'import * as tls from "node:tls";\n'
+
+
+def field_sites(
+    tmp_path: Path, code: str, file: str = "a.ts"
+) -> list[tuple[str, str, tuple[Argument | None, ...]]]:
+    return [
+        (s.text, s.target.name, s.arguments)
+        for s in scanned_sites(tmp_path, TLS_IMPORT + code, name=file)
+    ]
+
+
+def test_typed_object_literal_keys_are_field_sites(tmp_path: Path) -> None:
+    code = 'tls.connect({ host, minVersion: "TLSv1", ciphers: c, port: 443 });\n'
+    options = ObjectValue(
+        (
+            ("host", None),
+            ("minVersion", Literal("TLSv1")),
+            ("ciphers", None),
+            ("port", Literal(443)),
+        )
+    )
+    assert field_sites(tmp_path, code) == [
+        ("tls.connect", "connect", (options,)),
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1"),)),
+        ("ciphers", "ConnectionOptions.ciphers", ()),
+    ]
+
+
+def test_shorthand_typed_key(tmp_path: Path) -> None:
+    code = 'const minVersion = "TLSv1.2";\ntls.connect({ minVersion });\n'
+    assert field_sites(tmp_path, code)[1:] == [
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1.2"),))
+    ]
+
+
+def test_annotated_literal(tmp_path: Path) -> None:
+    code = (
+        'const o: tls.ConnectionOptions = { minVersion: "TLSv1.2" };\n'
+        'const p = { minVersion: "TLSv1.3" } satisfies tls.ConnectionOptions;\n'
+        'const q = { minVersion: "TLSv1" } as tls.ConnectionOptions;\n'
+    )
+    assert [(t, n, a) for t, n, a in field_sites(tmp_path, code) if "." in n] == [
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1.2"),)),
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1.3"),)),
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1"),)),
+    ]
+
+
+def test_nested_typed_literal(tmp_path: Path) -> None:
+    code = 'tls.connect({ secureContext: { minVersion: "TLSv1.1" } });\n'
+    assert [(t, n, a) for t, n, a in field_sites(tmp_path, code)][1:] == [
+        (
+            "secureContext",
+            "ConnectionOptions.secureContext",
+            (ObjectValue((("minVersion", Literal("TLSv1.1")),)),),
+        ),
+        ("minVersion", "SecureContextOptions.minVersion", (Literal("TLSv1.1"),)),
+    ]
+
+
+def test_typed_literal_of_a_method_parameter(tmp_path: Path) -> None:
+    code = (
+        'import { SignJWT } from "jose";\n'
+        'new SignJWT(c).setProtectedHeader({ alg: "ES256", typ: "JWT" });\n'
+    )
+    names = [n for _, n, _ in field_sites(tmp_path, code)]
+    assert names == ["SignJWT", "SignJWT.setProtectedHeader", "JWTHeaderParameters.alg"]
+
+
+def test_field_write_carries_value(tmp_path: Path) -> None:
+    code = (
+        "let o: tls.ConnectionOptions;\n"
+        'o.minVersion = "TLSv1";\n'
+        'tls.DEFAULT_MIN_VERSION = "TLSv1";\n'
+        "const x = o.minVersion;\n"
+        'o.minVersion += "x";\n'
+        "o.minVersion = other();\n"
+    )
+    assert field_sites(tmp_path, code)[1:] == [
+        ("o.minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1"),)),
+        ("tls.DEFAULT_MIN_VERSION", "DEFAULT_MIN_VERSION", (Literal("TLSv1"),)),
+        ("o.minVersion", "ConnectionOptions.minVersion", ()),
+        ("o.minVersion", "ConnectionOptions.minVersion", ()),
+        ("o.minVersion", "ConnectionOptions.minVersion", ()),
+    ]
+
+
+def test_untyped_parameter_gives_no_field_sites(tmp_path: Path) -> None:
+    code = 'tls.createSecureContext(x, { minVersion: "TLSv1" });\n'
+    assert [n for _, n, _ in field_sites(tmp_path, code)] == ["createSecureContext"]
+
+
+def test_field_rule_resolves(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "javascript"
+    catalogs.mkdir(parents=True)
+    (catalogs / "node.json").write_text(json.dumps(NODE), encoding="utf-8")
+    version = {
+        "asset_type": "protocol",
+        "protocol": "tls",
+        "operation": "configure",
+        "version": {"unknown": "selected-by-argument", "argument": 1},
+        "arguments": {
+            "1": {
+                "strings": {
+                    "TLSv1": {"version": "1.0"},
+                    "TLSv1.2": {"version": "1.2"},
+                }
+            }
+        },
+    }
+    classification = {
+        "library": "Node.js",
+        "version": 3,
+        "modules": {
+            "tls": {
+                "symbols": {
+                    "ConnectionOptions.minVersion": version,
+                    "DEFAULT_MIN_VERSION": version,
+                }
+            }
+        },
+    }
+    (catalogs / "node.classification.json").write_text(
+        json.dumps(classification), encoding="utf-8"
+    )
+    source = tmp_path / "a.mjs"
+    source.write_text(
+        'import tls from "node:tls";\n'
+        'tls.connect({ minVersion: "TLSv1" });\n'
+        'tls.DEFAULT_MIN_VERSION = "TLSv1.2";\n'
+        "const v = tls.DEFAULT_MIN_VERSION;\n",
+        encoding="utf-8",
+    )
+    scanner = create_scanner(["javascript"], [tmp_path / "catalogs"])
+    findings = scanner.scan([source]).findings
+    assert [
+        (f.location.start_line, f.symbol, f.columns.algorithm) for f in findings
+    ] == [
+        (2, "connect", ""),
+        (2, "ConnectionOptions.minVersion", "TLS 1.0"),
+        (3, "DEFAULT_MIN_VERSION", "TLS 1.2"),
+        (4, "DEFAULT_MIN_VERSION", "TLS"),
+    ]

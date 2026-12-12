@@ -706,7 +706,7 @@ class Walker:
                     # Undefined, which no library code can be used as.
                     self.unbind(self.text(target), scope)
                 continue
-            evaluated = yield from self.evaluate(value, scope)
+            evaluated = yield from self.evaluate_as(value, scope, declared)
             if annotation is not None:
                 evaluated = Evaluated(None, declared, evaluated.known)
             if not constant and target.type == "identifier":
@@ -872,7 +872,20 @@ class Walker:
         local = self.collecting
         if local is not None and owner.type is local and operand.type == "this":
             self.assigned_fields.setdefault(name, []).append(value.type)
-        return self.member(owner, name, target)
+        if self.leads(owner, self.catalog_member(owner, name)):
+            owner = dataclasses.replace(owner, known=None)
+        member = self.member(owner, name, target)
+        # A field that is written carries the value it is given.
+        self.carry(member, value.known)
+        return member
+
+    def carry(self, field: Evaluated, value: Argument | None) -> None:
+        """Gives the site of a field the value written to it, as argument 1."""
+        site = field.known
+        if isinstance(site, SiteValue) and value is not None:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site], arguments=(value,)
+            )
 
     def member_name(self, node: tree_sitter.Node, scope: Scope) -> Steps[str | None]:
         """The name of the member `x.name` or `x["name"]` names, if known."""
@@ -1735,10 +1748,15 @@ class Walker:
         yield from self.walk(node, scope)
         return NOTHING
 
-    def object(self, node: tree_sitter.Node, scope: Scope) -> Steps[ObjectValue | None]:
+    def object(
+        self, node: tree_sitter.Node, scope: Scope, owner: Symbol | None = None
+    ) -> Steps[ObjectValue | None]:
         """
         Walks an object literal, its keys, values and methods; returns its
         value (see `ObjectValue`), None if it is too large or nested too deep.
+        An object literal of the catalog type `owner` sets its fields: each
+        key that names a field the catalogs list is a site, which carries
+        the key's value.
         """
         properties: dict[str, Argument | None] = {}
         children = [c for c in node.named_children if c.type != "comment"]
@@ -1752,14 +1770,22 @@ class Walker:
                     yield from self.walk(key, scope)
                 elif key is not None:
                     name = self.property_name(key)
+                field = NOTHING
+                if owner is not None and name is not None and key is not None:
+                    field = self.typed_key(owner, name, key)
                 if (inner := _field(child, "value")) is not None:
-                    value = yield from self.evaluate(inner, scope)
+                    value = yield from self.evaluate_as(inner, scope, field.type)
+                self.carry(field, value.known)
             elif child.type == "method_definition":
                 yield from self.define_function(child, scope)
                 continue
             elif child.type == "shorthand_property_identifier":
                 name = self.text(child)
+                field = NOTHING
+                if owner is not None:
+                    field = self.typed_key(owner, name, child)
                 value = self.identifier(child, scope)
+                self.carry(field, value.known)
             elif child.type == "spread_element":
                 yield from self.walk(child, scope)
                 # The spread may replace any property written before it.
@@ -1775,6 +1801,13 @@ class Walker:
         if len(children) > MAX_PROPERTIES or self.depth >= MAX_DEPTH:
             return None
         return ObjectValue(tuple(properties.items()))
+
+    def typed_key(self, owner: Symbol, name: str, key: tree_sitter.Node) -> Evaluated:
+        """The field `name` of the catalog type `owner` that an object key sets."""
+        found = find_member(self.catalog, owner, name, SEPARATOR)
+        if found is None:
+            return NOTHING
+        return self.named(found, key)
 
     def array(self, node: tree_sitter.Node, scope: Scope) -> Steps[ArrayValue | None]:
         """
@@ -1797,10 +1830,14 @@ class Walker:
         return ArrayValue(tuple(items))
 
     def assertion(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
-        """`e as T`, `<T>e` and `e satisfies T`: a value of type T."""
+        """
+        `e as T`, `<T>e` and `e satisfies T`: a value of type T. An object
+        literal `e` has the type's fields.
+        """
         value = NOTHING
         asserted: Type | None = None
         constant = False
+        operands: list[tree_sitter.Node] = []
         for child in node.named_children:
             if child.type in _TYPES:
                 asserted = yield from self.annotation(child, scope)
@@ -1809,11 +1846,25 @@ class Walker:
                     asserted = yield from self.annotation(argument, scope)
             elif child.type == "const":
                 constant = True
-            else:
-                value = yield from self.evaluate(child, scope)
+            elif child.type != "comment":
+                operands.append(child)
+        for operand in operands:
+            value = yield from self.evaluate_as(operand, scope, asserted)
         if constant or (node.type == "satisfies_expression" and asserted is None):
             return value
         return Evaluated(None, asserted, value.known)
+
+    def evaluate_as(
+        self, node: tree_sitter.Node, scope: Scope, expected: Type | None
+    ) -> Steps[Evaluated]:
+        """
+        Walks the expression `node`, whose value has the type `expected`: an
+        object literal of a catalog type has its fields, which are sites.
+        """
+        inner = _unwrap(node)
+        if inner.type == "object" and isinstance(expected, Symbol):
+            return Evaluated(known=(yield from self.object(inner, scope, expected)))
+        return (yield from self.evaluate(node, scope))
 
     def binary(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """
@@ -2149,6 +2200,7 @@ class Walker:
             return []
         values: list[Argument | None] = []
         spread = False
+        referent = callee.referent
         for child in node.named_children:
             if child.type == "comment":
                 continue
@@ -2156,7 +2208,10 @@ class Walker:
                 yield from self.walk(child, scope)
                 spread = True
                 continue
-            value = yield from self.evaluate(child, scope)
+            expected = None
+            if isinstance(referent, Symbol) and not spread:
+                expected = self.catalog.parameter_type(referent, len(values) + 1)
+            value = yield from self.evaluate_as(child, scope, expected)
             values.append(None if spread else value.known)
         while values and values[-1] is None:
             values.pop()

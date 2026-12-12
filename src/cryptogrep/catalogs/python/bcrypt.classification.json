@@ -1,0 +1,33 @@
+{
+    "library": "bcrypt",
+    "version": 3,
+    "modules": {
+        "bcrypt": {
+            "version": "5.1.0",
+            "symbols": {
+                "checkpw": {
+                    "algorithm": "bcrypt",
+                    "primitive": "password-hash",
+                    "operation": "verify"
+                },
+                "gensalt": {
+                    "algorithm": "bcrypt",
+                    "primitive": "password-hash",
+                    "operation": "generate-random",
+                    "note": "makes a random salt with the cost (argument 1) and version prefix (argument 2) for hashpw"
+                },
+                "hashpw": {
+                    "algorithm": "bcrypt",
+                    "primitive": "password-hash",
+                    "operation": "hash"
+                },
+                "kdf": {
+                    "algorithm": "bcrypt-pbkdf",
+                    "primitive": "kdf",
+                    "operation": "derive-key",
+                    "note": "bcrypt_pbkdf from OpenSSH (used for encrypted OpenSSH keys), not bcrypt password hashing"
+                }
+            }
+        }
+    }
+}

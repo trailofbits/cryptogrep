@@ -1,0 +1,668 @@
+{
+    "library": "hashlib",
+    "version": 3,
+    "tables": {
+        "hashlib-names": {
+            "case": "insensitive",
+            "strings": {
+                "md5": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
+                "sha1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "sha224": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
+                "sha256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "sha384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "sha512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "sha512_224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "sha512_256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha3_224": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash"
+                },
+                "sha3_256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "sha3_384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "sha3_512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
+                "shake_128": {
+                    "algorithm": "SHAKE128",
+                    "primitive": "xof"
+                },
+                "shake_256": {
+                    "algorithm": "SHAKE256",
+                    "primitive": "xof"
+                },
+                "blake2b": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash"
+                },
+                "blake2s": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash"
+                },
+                "ssl3-md5": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
+                "sha-1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "ssl3-sha1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "sha-224": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
+                "sha2-224": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
+                "sha-256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "sha2-256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "sha-384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "sha2-384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "sha-512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "sha2-512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "sha512-224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "sha-512/224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "sha2-512/224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "sha512-256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha-512/256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha2-512/256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha3-224": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash"
+                },
+                "sha3-256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "sha3-384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "sha3-512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
+                "shake128": {
+                    "algorithm": "SHAKE128",
+                    "primitive": "xof"
+                },
+                "shake-128": {
+                    "algorithm": "SHAKE128",
+                    "primitive": "xof"
+                },
+                "shake256": {
+                    "algorithm": "SHAKE256",
+                    "primitive": "xof"
+                },
+                "shake-256": {
+                    "algorithm": "SHAKE256",
+                    "primitive": "xof"
+                },
+                "keccak-224": {
+                    "algorithm": "Keccak-224",
+                    "primitive": "hash"
+                },
+                "keccak-256": {
+                    "algorithm": "Keccak-256",
+                    "primitive": "hash"
+                },
+                "keccak-384": {
+                    "algorithm": "Keccak-384",
+                    "primitive": "hash"
+                },
+                "keccak-512": {
+                    "algorithm": "Keccak-512",
+                    "primitive": "hash"
+                },
+                "blake2b512": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash"
+                },
+                "blake2b-512": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash"
+                },
+                "blake2s256": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash"
+                },
+                "blake2s-256": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash"
+                },
+                "md5-sha1": {
+                    "algorithm": "MD5-SHA1",
+                    "primitive": "hash"
+                },
+                "sm3": {
+                    "algorithm": "SM3",
+                    "primitive": "hash"
+                },
+                "ripemd160": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "ripemd-160": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "ripemd": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "rmd160": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "md4": {
+                    "algorithm": "MD4",
+                    "primitive": "hash"
+                },
+                "mdc2": {
+                    "algorithm": "MDC2",
+                    "primitive": "hash"
+                },
+                "whirlpool": {
+                    "algorithm": "Whirlpool",
+                    "primitive": "hash"
+                }
+            }
+        },
+        "hashlib-hash-names": {
+            "case": "insensitive",
+            "strings": {
+                "md5": {
+                    "hash": "MD5"
+                },
+                "sha1": {
+                    "hash": "SHA-1"
+                },
+                "sha224": {
+                    "hash": "SHA-224"
+                },
+                "sha256": {
+                    "hash": "SHA-256"
+                },
+                "sha384": {
+                    "hash": "SHA-384"
+                },
+                "sha512": {
+                    "hash": "SHA-512"
+                },
+                "sha512_224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha512_256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha3_224": {
+                    "hash": "SHA3-224"
+                },
+                "sha3_256": {
+                    "hash": "SHA3-256"
+                },
+                "sha3_384": {
+                    "hash": "SHA3-384"
+                },
+                "sha3_512": {
+                    "hash": "SHA3-512"
+                },
+                "blake2b": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2s": {
+                    "hash": "BLAKE2s"
+                },
+                "ssl3-md5": {
+                    "hash": "MD5"
+                },
+                "sha-1": {
+                    "hash": "SHA-1"
+                },
+                "ssl3-sha1": {
+                    "hash": "SHA-1"
+                },
+                "sha-224": {
+                    "hash": "SHA-224"
+                },
+                "sha2-224": {
+                    "hash": "SHA-224"
+                },
+                "sha-256": {
+                    "hash": "SHA-256"
+                },
+                "sha2-256": {
+                    "hash": "SHA-256"
+                },
+                "sha-384": {
+                    "hash": "SHA-384"
+                },
+                "sha2-384": {
+                    "hash": "SHA-384"
+                },
+                "sha-512": {
+                    "hash": "SHA-512"
+                },
+                "sha2-512": {
+                    "hash": "SHA-512"
+                },
+                "sha512-224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha-512/224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha2-512/224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha512-256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha-512/256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha2-512/256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha3-224": {
+                    "hash": "SHA3-224"
+                },
+                "sha3-256": {
+                    "hash": "SHA3-256"
+                },
+                "sha3-384": {
+                    "hash": "SHA3-384"
+                },
+                "sha3-512": {
+                    "hash": "SHA3-512"
+                },
+                "keccak-224": {
+                    "hash": "Keccak-224"
+                },
+                "keccak-256": {
+                    "hash": "Keccak-256"
+                },
+                "keccak-384": {
+                    "hash": "Keccak-384"
+                },
+                "keccak-512": {
+                    "hash": "Keccak-512"
+                },
+                "blake2b512": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2b-512": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2s256": {
+                    "hash": "BLAKE2s"
+                },
+                "blake2s-256": {
+                    "hash": "BLAKE2s"
+                },
+                "md5-sha1": {
+                    "hash": "MD5-SHA1"
+                },
+                "sm3": {
+                    "hash": "SM3"
+                },
+                "ripemd160": {
+                    "hash": "RIPEMD-160"
+                },
+                "ripemd-160": {
+                    "hash": "RIPEMD-160"
+                },
+                "ripemd": {
+                    "hash": "RIPEMD-160"
+                },
+                "rmd160": {
+                    "hash": "RIPEMD-160"
+                },
+                "md4": {
+                    "hash": "MD4"
+                },
+                "mdc2": {
+                    "hash": "MDC2"
+                },
+                "whirlpool": {
+                    "hash": "Whirlpool"
+                }
+            }
+        }
+    },
+    "modules": {
+        "_hashlib": {
+            "version": "3.15",
+            "symbols": {
+                "HASH": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "HASH.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "HASH.digest": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HASH.hexdigest": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HASH.update": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HASHXOF": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "HASHXOF.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "HASHXOF.digest": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HASHXOF.hexdigest": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HASHXOF.update": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "_HashObjectWithOptionalLength": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "_HashObjectWithOptionalLength.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "_HashObjectWithOptionalLength.digest": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "_HashObjectWithOptionalLength.hexdigest": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "_HashObjectWithOptionalLength.update": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                }
+            }
+        },
+        "hashlib": {
+            "version": "3.15",
+            "symbols": {
+                "algorithms_available": {
+                    "note": "a set of hash names"
+                },
+                "algorithms_guaranteed": {
+                    "note": "a set of hash names"
+                },
+                "blake2b": {
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2b.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "blake2b.digest": {
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2b.hexdigest": {
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2b.update": {
+                    "algorithm": "BLAKE2b",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2s": {
+                    "algorithm": "BLAKE2s",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2s.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "blake2s.digest": {
+                    "algorithm": "BLAKE2s",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2s.hexdigest": {
+                    "algorithm": "BLAKE2s",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "blake2s.update": {
+                    "algorithm": "BLAKE2s",
+                    "operation": "hash",
+                    "note": "with key= it is a keyed hash (a MAC); the catalog cannot tell"
+                },
+                "file_digest": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "hash",
+                    "note": "argument 2 is a hash name or a constructor such as hashlib.sha256",
+                    "arguments": {
+                        "2": {
+                            "table": "hashlib-names"
+                        }
+                    }
+                },
+                "md5": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "new": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "hash",
+                    "arguments": {
+                        "1": {
+                            "table": "hashlib-names"
+                        }
+                    }
+                },
+                "pbkdf2_hmac": {
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "arguments": {
+                        "1": {
+                            "table": "hashlib-hash-names"
+                        }
+                    }
+                },
+                "scrypt": {
+                    "algorithm": "scrypt",
+                    "operation": "derive-key"
+                },
+                "sha1": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "sha224": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "sha256": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "sha384": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "sha3_224": {
+                    "algorithm": "SHA3-224",
+                    "operation": "hash"
+                },
+                "sha3_256": {
+                    "algorithm": "SHA3-256",
+                    "operation": "hash"
+                },
+                "sha3_384": {
+                    "algorithm": "SHA3-384",
+                    "operation": "hash"
+                },
+                "sha3_512": {
+                    "algorithm": "SHA3-512",
+                    "operation": "hash"
+                },
+                "sha512": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "shake_128": {
+                    "algorithm": "SHAKE128",
+                    "operation": "hash"
+                },
+                "shake_256": {
+                    "algorithm": "SHAKE256",
+                    "operation": "hash"
+                }
+            }
+        }
+    }
+}

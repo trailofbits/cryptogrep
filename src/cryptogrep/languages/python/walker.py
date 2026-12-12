@@ -10,7 +10,7 @@ import bisect
 import codecs
 import dataclasses
 import re
-from collections.abc import Callable, Generator, Iterator
+from collections.abc import Callable, Generator, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Generic, TypeVar
@@ -283,6 +283,8 @@ class Walker:
         self.collecting: LocalType | None = None
         self.assigned_fields: dict[str, list[Type | None]] = {}
         self.annotated_fields: dict[str, Type | None] = {}
+        # The walks of the functions nested in those methods.
+        self.nested_bodies: list[Callable[[], None]] = []
         # The `isinstance(name, T)` calls walked: the name and the type.
         self.checks: dict[tuple[int, int], tuple[str, Type]] = {}
         # The narrowings of the conditions found since a check last changed:
@@ -298,8 +300,16 @@ class Walker:
         self.final = False
         self.inferred: dict[tuple[int, int], Type | None] = {}
         self.inferring: set[tuple[int, int]] = set()
-        # The classes whose fields' types are known.
+        # The classes whose fields' types are known; for each, the types it
+        # gives its fields itself and the fields it annotates. And the
+        # classes waiting for their fields to be collected, with the walks
+        # of their methods and their annotations.
         self.collected: set[LocalType] = set()
+        self.own_fields: dict[LocalType, dict[str, Type | None]] = {}
+        self.annotated_names: dict[LocalType, set[str]] = {}
+        self.uncollected: list[
+            tuple[LocalType, list[Callable[[], None]], dict[str, Type | None]]
+        ] = []
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -335,7 +345,12 @@ class Walker:
         self.complete(self.body(root.named_children, scope, declared))
         self.final = True
         index = 0
-        while index < len(self.deferred):
+        while True:
+            # The classes defined so far know their fields' types before
+            # any more code runs.
+            self.collect_classes()
+            if index == len(self.deferred):
+                break
             self.deferred[index]()
             index += 1
         self.deferred.clear()
@@ -895,13 +910,15 @@ class Walker:
             # `self`, or `cls` of a class method.
             first = names[0][0]
             names[0] = (first, owner if "classmethod" in decorators else Value(owner))
-        if not self.recording:
-            return
 
         def walk_body() -> None:
             self.complete(self.function_body(nodes, parent, names, owner))
 
-        (self.methods if owner is not None else self.deferred).append(walk_body)
+        if self.recording:
+            (self.methods if owner is not None else self.deferred).append(walk_body)
+        elif self.collecting is not None and owner is None:
+            # A function nested in a method can assign the fields too.
+            self.nested_bodies.append(walk_body)
 
     def parameters(
         self, node: tree_sitter.Node, scope: Scope
@@ -1022,20 +1039,44 @@ class Walker:
         if name is not None:
             scope.bind(self.text(name), local)
         if self.recording:
-            self.deferred.append(
-                lambda: self.class_methods(local, methods, annotations)
-            )
+            self.uncollected.append((local, methods, annotations))
+            self.deferred.extend(methods)
 
-    def class_methods(
-        self,
-        local: LocalType,
-        methods: list[Callable[[], None]],
-        annotations: dict[str, Type | None],
-    ) -> None:
-        """Walks the methods of a class, once they know its fields' types."""
-        self.collect_fields(local, methods, annotations)
-        for method in methods:
-            method()
+    def collect_classes(self) -> None:
+        """
+        Collects the types of the fields of the classes defined since the
+        last collection, then gives each class's fields the join of the
+        types that it, its bases and its subclasses give them: a method of
+        a base class can run on an object of a subclass, and the other way
+        round. A class keeps the types of the fields it or a base annotates.
+        """
+        if not self.uncollected:
+            return
+        uncollected, self.uncollected = self.uncollected, []
+        for local, methods, annotated in uncollected:
+            self.collect_fields(local, methods, annotated)
+        subclasses: dict[LocalType, list[LocalType]] = {}
+        for local in self.own_fields:
+            for base in local.embedded:
+                if isinstance(base, LocalType):
+                    subclasses.setdefault(base, []).append(local)
+        for local, own in self.own_fields.items():
+            bases = _related(local, lambda t: t.embedded)
+            related = [*bases, *_related(local, lambda t: subclasses.get(t, []))]
+            kept = self.annotated_names[local].union(
+                *(self.annotated_names.get(base, set()) for base in bases)
+            )
+            types: dict[str, list[Type | None]] = {}
+            for other in related:
+                for name, value_type in self.own_fields.get(other, {}).items():
+                    types.setdefault(name, []).append(value_type)
+            for name, others in types.items():
+                if name in kept:
+                    continue
+                joined = own[name] if name in own else others[0]
+                for value_type in others:
+                    joined = join_types(joined, value_type)
+                local.fields[name] = joined
 
     def collect_fields(
         self,
@@ -1044,16 +1085,24 @@ class Walker:
         annotations: dict[str, Type | None],
     ) -> None:
         """
-        Walks the methods of a class without recording sites, for the types
-        of the fields they assign: the annotated type, else the join of every
-        assignment and the class body's binding. Assignments of `None` do
-        not count, since a library value cannot be used as `None`.
+        Walks the methods of a class, and the functions nested in them,
+        without recording sites, for the types of the fields they assign:
+        the annotated type, else the join of every assignment and the class
+        body's binding. Assignments of `None` do not count, since a library
+        value cannot be used as `None`.
         """
         saved = self.collecting, self.assigned_fields, self.annotated_fields
+        nested = self.nested_bodies
         self.collecting, self.assigned_fields, self.annotated_fields = local, {}, {}
+        self.nested_bodies = []
         with self.dry_run():
             for method in methods:
                 method()
+            # Nested functions run after the code around them.
+            index = 0
+            while index < len(self.nested_bodies):
+                self.nested_bodies[index]()
+                index += 1
         for name, types in self.assigned_fields.items():
             if name in local.fields:
                 types = [local.fields[name], *types]
@@ -1064,7 +1113,10 @@ class Walker:
         local.fields.update(annotations)
         local.fields.update(self.annotated_fields)
         self.collected.add(local)
+        self.own_fields[local] = dict(local.fields)
+        self.annotated_names[local] = {*annotations, *self.annotated_fields}
         self.collecting, self.assigned_fields, self.annotated_fields = saved
+        self.nested_bodies = nested
 
     # Expressions.
 
@@ -1944,6 +1996,27 @@ def _bound_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
         elif kind == "case_pattern":
             names.update(_captures(node, data))
     return names
+
+
+def _related(
+    local: LocalType, neighbours: Callable[[LocalType], Sequence[Type]]
+) -> list[LocalType]:
+    """
+    The classes of the file reached from `local` through `neighbours` (its
+    bases or its subclasses), transitively, without `local` itself.
+    """
+    found: list[LocalType] = []
+    pending = [local]
+    while pending:
+        for other in neighbours(pending.pop()):
+            if (
+                isinstance(other, LocalType)
+                and other is not local
+                and other not in found
+            ):
+                found.append(other)
+                pending.append(other)
+    return found
 
 
 def _within(node: tree_sitter.Node, ancestor: tree_sitter.Node) -> bool:

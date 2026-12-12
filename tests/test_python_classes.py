@@ -96,6 +96,61 @@ def test_self_field_assigned_in_two_methods_disagreeing(tmp_path: Path) -> None:
     assert sites(tmp_path, code) == []
 
 
+def test_self_field_assigned_in_a_nested_function(tmp_path: Path) -> None:
+    code = (
+        "class A:\n"
+        "    def __init__(self, k):\n"
+        "        self.c = Cipher(k)\n"
+        "        def reset():\n"
+        "            def clear():\n"
+        "                self.c = hashlib.sha256()\n"
+        "            clear()\n"
+        "        reset()\n"
+        "    def run(self):\n"
+        "        self.c.encryptor()\n"
+    )
+    assert sites(tmp_path, code) == []
+    # A nested function's own `self` is another object.
+    code = (
+        "class A:\n"
+        "    def __init__(self, k):\n"
+        "        self.c = Cipher(k)\n"
+        "        def reset(self):\n"
+        "            self.c = hashlib.sha256()\n"
+        "    def run(self):\n"
+        "        self.c.encryptor()\n"
+    )
+    assert sites(tmp_path, code) == ["self.c.encryptor Cipher.encryptor"]
+
+
+def test_fields_join_with_bases_and_subclasses(tmp_path: Path) -> None:
+    # A method of a base class can run on a subclass's object, and the
+    # other way round; a sibling's assignments do not reach the class.
+    code = (
+        "class A:\n"
+        "    def __init__(self, k):\n"
+        "        self.c = Cipher(k)\n"
+        "    def run(self):\n"
+        "        self.c.encryptor()\n"
+        "class B(A):\n"
+        "    def reset(self):\n"
+        "        self.c = hashlib.sha256()\n"
+        "    def go(self):\n"
+        "        self.c.encryptor()\n"
+        "class C(A):\n"
+        "    def go(self):\n"
+        "        self.c.encryptor()\n"
+        "class D(C):\n"
+        "    pass\n"
+        "def use(d: D):\n"
+        "    d.c.encryptor()\n"
+    )
+    assert sites(tmp_path, code) == [
+        "self.c.encryptor Cipher.encryptor",
+        "d.c.encryptor Cipher.encryptor",
+    ]
+
+
 def test_assignments_of_none_do_not_count(tmp_path: Path) -> None:
     code = (
         "class A:\n"

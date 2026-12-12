@@ -123,7 +123,7 @@
         },
         "id": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*( [A-Za-z0-9_.+-]+)*$"
         },
         "unknown": {
             "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it.",

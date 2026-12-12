@@ -479,6 +479,21 @@ def test_names_include_aliases() -> None:
     assert names[normalise("A128CBC-HS256")] == "AES-128-CBC-HMAC-SHA-256"
 
 
+@pytest.mark.parametrize(
+    ("id", "valid"),
+    [
+        ("fixed-output RNG", True),
+        (" RNG", False),
+        ("RNG ", False),
+        ("fixed  RNG", False),
+        ("A5/1", False),
+    ],
+)
+def test_registry_ids_may_have_single_spaces(id: str, valid: bool) -> None:
+    family = {"primitives": ["rng"], "basis": "symmetric", "quantum_safe": True}
+    assert (check(registry_data(**{id: family})) == []) == valid
+
+
 def test_registry_ids_have_no_slash() -> None:
     registry = default_registry()
     assert all("/" not in a.id for a in registry.algorithms())
@@ -1038,6 +1053,7 @@ def test_java_registry_additions() -> None:
         "ANSI-X9.31-RNG": {"rng"},
         "BC-DigestRandom": {"rng"},
         "BC-ThreadedSeed": {"rng"},
+        "fixed-output RNG": {"rng"},
         "SPHINCS+": {"signature"},
         "SPHINCS-256": {"signature"},
         "Picnic": {"signature"},

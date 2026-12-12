@@ -29,9 +29,9 @@
     },
     "$defs": {
         "id": {
-            "description": "Registry IDs never contain '/', so that a label has at most two parts.",
+            "description": "Registry IDs never contain '/', so that a label has at most two parts. Words are separated by single spaces.",
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*$"
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*( [A-Za-z0-9_.+-]+)*$"
         },
         "primitive": {
             "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner", "non-cryptographic-hash", "secret-sharing"]

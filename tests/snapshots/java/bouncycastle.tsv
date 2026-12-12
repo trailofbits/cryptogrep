@@ -6312,12 +6312,12 @@ org.bouncycastle.crypto.prng	EntropySourceProvider		RNG			primitive=rng;algorith
 org.bouncycastle.crypto.prng	EntropySourceProvider.get		RNG			primitive=rng;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.prng	EntropyUtil		library				symbol
 org.bouncycastle.crypto.prng	EntropyUtil.generateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom		library				symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom.generateSeed		library				symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom.isExhausted		library				symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom.nextBytes		library				symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom.nextInt		library				symbol
-org.bouncycastle.crypto.prng	FixedSecureRandom.nextLong		library				symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom	fixed-output RNG	RNG			primitive=rng	symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom.generateSeed	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom.isExhausted	fixed-output RNG	RNG	inspect		primitive=rng	symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom.nextBytes	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom.nextInt	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
+org.bouncycastle.crypto.prng	FixedSecureRandom.nextLong	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
 org.bouncycastle.crypto.prng	RandomGenerator		RNG			primitive=rng;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.prng	RandomGenerator.addSeedMaterial		RNG	configure		primitive=rng;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.prng	RandomGenerator.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver	symbol

@@ -7,6 +7,7 @@ import org.bouncycastle.crypto.modes.GCMModeCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.LMOtsParameters;
 import org.bouncycastle.crypto.params.LMSigParameters;
+import org.bouncycastle.crypto.prng.FixedSecureRandom;
 import org.bouncycastle.crypto.signers.ECDSASigner;
 import org.bouncycastle.crypto.signers.HMacDSAKCalculator;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -36,5 +37,12 @@ class BouncyCastle {
         var tree = LMSigParameters.lms_sha256_n24_h5;  // expect: LMS-SHA-256-192 | signature |  |
         var ots = LMOtsParameters.sha256_n24_w8;  // expect: LMS-SHA-256-192 | signature |  |
         var full = LMSigParameters.lms_sha256_n32_h5;  // expect: LMS-SHA-256 | signature |  |
+    }
+
+    byte[] fixed(byte[] seed) {
+        var random = new FixedSecureRandom(seed);  // expect: fixed-output RNG | RNG |  |
+        byte[] out = new byte[16];
+        random.nextBytes(out);  // expect: fixed-output RNG | RNG | generate-random |
+        return out;
     }
 }

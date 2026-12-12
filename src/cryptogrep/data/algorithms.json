@@ -2551,6 +2551,15 @@
             "source": "Bouncy Castle documentation: org.bouncycastle.crypto.prng.DigestRandomGenerator (a digest-based generator of Bouncy Castle's own design)",
             "addition": "in Bouncy Castle 1.87"
         },
+        "fixed-output RNG": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Bouncy Castle documentation: org.bouncycastle.crypto.prng.FixedSecureRandom (returns the bytes it was given, not random ones)",
+            "addition": "in Bouncy Castle 1.87"
+        },
         "BC-ThreadedSeed": {
             "primitives": [
                 "rng"

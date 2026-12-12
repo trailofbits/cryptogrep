@@ -31314,6 +31314,8 @@
                     "note": "provides entropy sources; the implementation picks them"
                 },
                 "FixedSecureRandom.": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "RandomGenerator.": {
@@ -31458,21 +31460,38 @@
                     "note": "argument 1 is the entropy source"
                 },
                 "FixedSecureRandom": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "FixedSecureRandom.generateSeed": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
+                    "operation": "generate-random",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "FixedSecureRandom.isExhausted": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
+                    "operation": "inspect",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "FixedSecureRandom.nextBytes": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
+                    "operation": "generate-random",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "FixedSecureRandom.nextInt": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
+                    "operation": "generate-random",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "FixedSecureRandom.nextLong": {
+                    "primitive": "rng",
+                    "algorithm": "fixed-output RNG",
+                    "operation": "generate-random",
                     "note": "not random: returns the bytes it was given (for tests)"
                 },
                 "RandomGenerator": {

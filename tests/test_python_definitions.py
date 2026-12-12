@@ -303,7 +303,8 @@ def test_parameters(tmp_path: Path) -> None:
     assert build(tmp_path, {"m.pyi": code})["m"]["parameters"] == {
         "C": ["a", "b", "c"],
         "C.make": ["size"],
-        "C.method": ["x", "y", "z"],
+        # Keyword-only parameters after `*args` have no position.
+        "C.method": ["x", "y"],
         "C.static": ["x", "y"],
         "f": ["a", "key_size"],
     }

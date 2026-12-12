@@ -404,18 +404,22 @@ class Definitions:
         """
         A function's parameter names in position order; those that can only
         be given by name follow a "*". A method's first parameter (`self`,
-        `cls`) is left out, unless it is a static method.
+        `cls`) is left out, unless it is a static method. Parameters after
+        `*args` are left out: extra arguments take their positions.
         """
         names: list[str] = []
+        variadic = False
         parameters = _field(node, "parameters")
         for parameter in parameters.named_children if parameters else []:
             kind = parameter.type
-            if kind in ("list_splat_pattern", "keyword_separator") or (
+            splat = kind == "list_splat_pattern" or (
                 kind == "typed_parameter"
                 and any(
                     c.type == "list_splat_pattern" for c in parameter.named_children
                 )
-            ):
+            )
+            if splat or kind == "keyword_separator":
+                variadic = variadic or ("*" not in names and splat)
                 names.append("*")
                 continue
             if (
@@ -443,7 +447,8 @@ class Definitions:
         if "*" in names:
             # Only the first `*` (or `*args`) separates.
             index = names.index("*")
-            names = [*names[: index + 1], *(n for n in names[index + 1 :] if n != "*")]
+            after = [] if variadic else [n for n in names[index + 1 :] if n != "*"]
+            names = [*names[: index + 1], *after]
         while names and names[-1] == "*":
             names.pop()
         return tuple(names)

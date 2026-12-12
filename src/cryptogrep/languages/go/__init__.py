@@ -203,14 +203,17 @@ def _element_type(node: tree_sitter.Node) -> tree_sitter.Node | None:
 def _assigned(data: bytes, captures: list[Captures]) -> list[tuple[int, str]]:
     """
     The names that are assigned, incremented, decremented or have their
-    address taken, and those declared with `:=` again in the same block,
-    with where that happens, sorted by position.
+    address taken, also in parentheses, and those declared with `:=` again
+    in the same block, with where that happens, sorted by position.
     """
     found: list[tuple[int, str]] = []
     declared: set[tuple[int, str]] = set()
     for capture in captures:
         for node in capture.get("assigned", []):
-            found.append((node.start_byte, node_text(data, node)))
+            while node.type == "parenthesized_expression" and node.named_child_count:
+                node = node.named_children[0]
+            if node.type == "identifier":
+                found.append((node.start_byte, node_text(data, node)))
         for node in capture.get("declared", []):
             name = node_text(data, node)
             declaration = node.parent.parent if node.parent else None

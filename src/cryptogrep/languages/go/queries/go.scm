@@ -8,19 +8,20 @@
   (package_identifier) @package)
 
 ; Names that are assigned, incremented or decremented, or whose address is
-; taken: locals with these names carry no known value in their function.
+; taken, also in parentheses: locals with these names carry no known value in
+; their function.
 (assignment_statement
-  left: (expression_list (identifier) @assigned))
-(inc_statement (identifier) @assigned)
-(dec_statement (identifier) @assigned)
+  left: (expression_list (_) @assigned))
+(inc_statement (_) @assigned)
+(dec_statement (_) @assigned)
 (unary_expression
   operator: "&"
-  operand: (identifier) @assigned)
+  operand: (_) @assigned)
 (range_clause
-  left: (expression_list (identifier) @assigned)
+  left: (expression_list (_) @assigned)
   "=")
 (receive_statement
-  left: (expression_list (identifier) @assigned)
+  left: (expression_list (_) @assigned)
   "=")
 
 ; Names declared with `:=`: declaring a name again in the same block assigns it.

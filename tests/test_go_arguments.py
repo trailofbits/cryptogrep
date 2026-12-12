@@ -301,6 +301,14 @@ def test_incremented_locals_are_not_known(tmp_path: Path) -> None:
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ()
 
 
+@pytest.mark.parametrize(
+    "change", ["(n) = 5", "((n)) = 5", "(n)++", "(n)--", "p := &(n); *p = 5"]
+)
+def test_parenthesized_names_are_changed(tmp_path: Path, change: str) -> None:
+    body = f"func f() {{\n  n := 2048\n  {change}\n  rsa.GenerateKey(nil, n)\n}}\n"
+    assert arguments_of(tmp_path, body, "rsa.GenerateKey") == ()
+
+
 def test_locals_initialised_once_carry_literals(tmp_path: Path) -> None:
     body = "func f() {\n  n := 2048\n  var m = 4096\n  rsa.GenerateKey(n, m)\n}\n"
     assert arguments_of(tmp_path, body, "rsa.GenerateKey") == (2048, 4096)

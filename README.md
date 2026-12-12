@@ -19,8 +19,8 @@ of known cryptographic libraries. It comes with catalogs for:
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
-strength in bits. OpenSSL, the Go catalogs and the Python catalogs are
-classified completely. The
+strength in bits. OpenSSL, the Go catalogs, the Python catalogs and the
+Java catalogs are classified completely. The
 other libraries are classified only for a few symbols so far; their other uses
 are reported as `unclassified`.
 
@@ -178,15 +178,20 @@ literals, constants (also `const` and `#define` constants of the scanned
 file), and values returned by library calls, and fills in the facts that a
 library's classification says the argument selects. A value fills a fact
 only if the classification lists it exactly (names that the library compares
-without regard to case, such as OpenSSL's algorithm names, are compared that
-way), or if it is the result of a library call or a library constant whose
+without regard to case, such as OpenSSL's algorithm names and the JDK's
+`getInstance` names, are compared that way), or if it is the result of a library call or a library constant whose
 own facts give it. Values do not flow through struct fields, function
 parameters, other files or objects that a call configures: after
 `EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`, `EVP_EncryptUpdate(ctx,
 ...)` still uses a cipher set elsewhere. In Python, keyword arguments count
 as the argument they name (`rsa.generate_private_key(public_exponent=65537,
 key_size=2048)`), and a name bound to a literal or a library value carries
-it only where every path to its use agrees.
+it only where every path to its use agrees. In Java, `static final` fields
+and other `final` fields initialised with a literal, and strings joined from
+such values with `+`, count as known values:
+`Cipher.getInstance(TRANSFORMATION)` reads `TRANSFORMATION`'s value.
+`Cipher.getInstance("AES")` is AES in ECB mode, as the JDK's providers make
+it.
 
 Reports show an unknown value as an empty cell, just like a fact that does
 not apply: `cipher.NewGCM` reads an empty Algorithm cell with the type

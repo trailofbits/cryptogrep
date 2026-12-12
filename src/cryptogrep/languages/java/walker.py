@@ -1394,20 +1394,25 @@ class Walker:
         return node
 
     def concatenation(self, node: tree_sitter.Node) -> list[tree_sitter.Node] | None:
-        """The operands of a `+` chain, or None if `node` is not one."""
-        node = self.unwrap(node)
-        if node.type != "binary_expression" or not self.adds(node):
+        """
+        The operands of a `+` chain, or None if `node` is not one. `+` groups
+        from the left, so brackets around a left operand change nothing, but
+        a bracketed right operand is one operand: in `"AES_" + (BITS + 8)`
+        the numbers are added, not joined.
+        """
+        current = self.unwrap(node)
+        if current.type != "binary_expression" or not self.adds(current):
             return None
         found: list[tree_sitter.Node] = []
-        stack = [node]
-        while stack:
-            current = self.unwrap(stack.pop())
-            if current.type == "binary_expression" and self.adds(current):
-                left = current.child_by_field_name("left")
-                right = current.child_by_field_name("right")
-                stack.extend(c for c in (right, left) if c is not None)
-            else:
-                found.append(current)
+        while current.type == "binary_expression" and self.adds(current):
+            left = current.child_by_field_name("left")
+            right = current.child_by_field_name("right")
+            if left is None or right is None:
+                return None
+            found.append(right)
+            current = self.unwrap(left)
+        found.append(current)
+        found.reverse()
         return found
 
     def adds(self, node: tree_sitter.Node) -> bool:

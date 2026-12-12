@@ -68,6 +68,30 @@ def test_constant_concatenation(tmp_path: Path) -> None:
     ]
 
 
+def test_bracketed_numbers_are_not_joined_as_text(tmp_path: Path) -> None:
+    # Java adds the numbers in brackets ("AES_20/GCM/NoPadding"); joining them
+    # as text would give "AES_128/GCM/NoPadding".
+    code = (
+        "class A {\n"
+        "  static final int BITS = 12;\n"
+        '  static final String T = "AES_" + (BITS + 8) + "/GCM/NoPadding";\n'
+        '  static final String H = "SHA-" + (100 + 156);\n'
+        '  void f() { Cipher.getInstance("AES_" + (BITS + 8) + "/GCM/NoPadding");\n'
+        '    MessageDigest.getInstance("SHA-" + (100 + 156));\n'
+        "    Cipher.getInstance(T); MessageDigest.getInstance(H);\n"
+        '    Cipher.getInstance("AES/" + ("GCM" + "/NoPadding")); }\n'
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, IMPORTS + code)
+    assert [s.arguments for s in sites] == [
+        (),
+        (),
+        (),
+        (),
+        (Literal("AES/GCM/NoPadding"),),
+    ]
+
+
 def test_non_final_field_is_unknown(tmp_path: Path) -> None:
     code = 'class A { String alg = "AES"; void f() { Cipher.getInstance(alg); } }'
     assert arguments(tmp_path, code, "Cipher.getInstance") == ()

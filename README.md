@@ -161,7 +161,9 @@ mode, padding or hash that is unknown never makes a rule hold, so
 `aes.NewCipher(key)` passes a rule against keys below 112 bits of security
 and `ecdsa.Sign` passes `policies/ecc-128.json`. An unknown algorithm leaves
 the rules that ask about it undecided, so `cipher.NewGCM`'s status under
-`policies/legacy.json` is unknown (see [Policies](#policies)).
+`policies/legacy.json` is unknown (see [Policies](#policies)). A key length,
+curve, hash or protocol version written in the code, such as the `1024` in
+`rsa.GenerateKey(rand.Reader, 1024)`, is evidence.
 
 ### Policies
 
@@ -531,8 +533,11 @@ For C/C++, the module is the header's path after an `include/` directory, or
 its path relative to the library root. Headers are parsed with the C++
 grammar unless `--grammar c` says they are C. Object-like macros that are
 constants (`#define SHA256_DIGEST_LENGTH 32`) are listed only if they match
-a `--constant` pattern. Headers generated at build time or that declare
-functions through macros should be generated and preprocessed first;
+a `--constant` pattern; `scripts/catalogs/cpp-openssl.sh` selects the
+protocol versions, the identifiers of hashes, curves, groups, key types and
+signature schemes, padding and direction selectors, and cipher modes.
+Headers generated at build time or that declare functions through macros
+should be generated and preprocessed first;
 `scripts/catalogs/cpp-openssl.sh` shows how (it needs perl, make and a C
 compiler).
 

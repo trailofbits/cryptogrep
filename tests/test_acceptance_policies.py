@@ -219,7 +219,7 @@ def test_only_the_algorithm_is_left_undecided() -> None:
             "BROKEN-CIPHER",
             "WITHDRAWN-RNG",
         )
-    } | {"SMALL-BLOCK": ["algorithm", "family"]}
+    } | {"SMALL-BLOCK": ["algorithm", "family"], "UNSIGNED-JWT": ["family"]}
     quantum = {"QUANTUM-VULNERABLE": ["quantum_safe"]}
     assert undecided == {
         ("keyset.NewHandle", "legacy"): legacy,

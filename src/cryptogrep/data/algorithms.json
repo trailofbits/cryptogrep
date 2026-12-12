@@ -1725,6 +1725,16 @@
                 }
             }
         },
+        "none": {
+            "primitives": [
+                "mac",
+                "signature"
+            ],
+            "quantum_safe": true,
+            "source": "RFC 7518, section 3.6",
+            "addition": "the JWS algorithm 'none' of unsecured JSON Web Tokens, which have neither a signature nor a MAC",
+            "basis": "symmetric"
+        },
         "OS-RNG": {
             "primitives": [
                 "rng"

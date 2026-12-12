@@ -71,6 +71,7 @@ def test_shipped_policies_load() -> None:
                 "WITHDRAWN-RNG",
                 "SMALL-BLOCK",
                 "OLD-TLS",
+                "UNSIGNED-JWT",
             ],
         ),
         "ecc-128.json": ("ecc-128", ["ECC-128"]),
@@ -530,6 +531,7 @@ def unknown_by_name(fact: Fact) -> dict[str, dict[str, Fact]]:
     return {
         **{rule: {"family": fact} for rule in BY_NAME},
         "SMALL-BLOCK": {"family": fact, "algorithm": fact},
+        "UNSIGNED-JWT": {"family": fact},
     }
 
 
@@ -649,6 +651,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             {
                 **{rule: {"family": SET_ELSEWHERE} for rule in BY_NAME},
                 "SMALL-BLOCK": {"family": SET_ELSEWHERE, "algorithm": SET_ELSEWHERE},
+                "UNSIGNED-JWT": {"family": SET_ELSEWHERE},
             },
         ),
         ECC,
@@ -753,8 +756,13 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         (
             "unknown",
             {
-                **unknown_by_name(UNCLASSIFIED),
+                **{
+                    rule: facts
+                    for rule, facts in unknown_by_name(UNCLASSIFIED).items()
+                    if rule != "UNSIGNED-JWT"
+                },
                 "OLD-TLS": {"protocol": UNCLASSIFIED, "version": UNCLASSIFIED},
+                "UNSIGNED-JWT": {"family": UNCLASSIFIED},
             },
         ),
         OK,
@@ -1181,3 +1189,15 @@ def test_the_checker_reads_type_references() -> None:
     named = dataclasses.replace(make_finding(block), type_reference=True)
     assert [r.status for r in checker.results(make_finding(block))] == [Status.UNKNOWN]
     assert [r.status for r in checker.results(named)] == [Status.OK]
+
+
+def test_unsigned_jwt_is_legacy() -> None:
+    found = make_finding({"algorithm": "none", "operation": "verify"})
+    fact = facts(found, REGISTRY)
+    legacy = evaluate(shipped()["legacy"], fact)
+    assert outcome(legacy) == (VIOLATION, ["UNSIGNED-JWT"])
+    (result,) = legacy.rules
+    assert result.rule.message == (
+        "JSON Web Tokens with algorithm 'none' have no signature, "
+        "so anyone can forge them."
+    )

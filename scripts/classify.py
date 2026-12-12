@@ -156,6 +156,10 @@ def tokens(name: str) -> list[str]:
     return [t for part in re.split(r"::|[_.]", name) for t in TOKEN.findall(part)]
 
 
+# Registry names that are also ordinary words in symbols (`Capability.NONE`).
+WORDS = frozenset({normalise("none")})
+
+
 def named_algorithms(name: str, registry: Registry) -> list[str]:
     """The registry algorithms and curves that tokens of `name` name."""
     names = registry.names()
@@ -165,6 +169,8 @@ def named_algorithms(name: str, registry: Registry) -> list[str]:
     found: dict[str, None] = {}
     for candidate in candidates:
         key = normalise(candidate)
+        if key in WORDS:
+            continue
         if key in names:
             found[names[key]] = None
         elif key in curves:

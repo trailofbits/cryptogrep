@@ -534,7 +534,7 @@ def test_families_cryptogrep_adds() -> None:
         "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
         "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
         "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
-        "HOTP", "TOTP",
+        "HOTP", "TOTP", "none",
     )  # fmt: skip
     for id in added:
         assert registry.algorithm(id).is_family, id

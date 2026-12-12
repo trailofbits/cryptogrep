@@ -97,4 +97,4 @@ explain why in a comment when you do.
   of the catalog files in its key.
 - Write tests first. New language or library support needs fixtures under
   `tests/fixtures/<language>/` with
-  `// expect: <algorithm> | <operation> | <bits>` annotations.
+  `// expect: <algorithm> | <type> | <operation> | <bits>` annotations.

@@ -147,10 +147,10 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    tests/snapshots/<language>/<library>.tsv`.
 5. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
    library's functions. End each line that should match with
-   `// expect: <algorithm> | <operation> | <bits>, ...`, the report cells of
-   each finding (empty cells, including unknown values, stay empty, as in
-   `SHA-256 | hash |` and `AES | |`). Lines without an annotation must not
-   match.
+   `// expect: <algorithm> | <type> | <operation> | <bits>, ...`, the report
+   cells of each finding (empty cells, including unknown values, stay empty,
+   as in `SHA-256 | hash | hash |` and `AES | block cipher | |`). Lines
+   without an annotation must not match.
 6. Run `uv run pytest tests/test_fixtures.py`.
 
 ## Adding a language

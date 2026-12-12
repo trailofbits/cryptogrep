@@ -70,8 +70,12 @@ def check(data: Mapping[str, Any]) -> list[str]:
                 problems.append(f"{where}: unknown component '{component}'")
         if algorithm.is_family:
             problems += _mixed_quantum_safety(registry, algorithm)
-        if algorithm.key_bits is not None and not registry.is_key_length(
-            family.id, algorithm.key_bits
+        # A variant that states its own strength may have a key its family
+        # does not: DESX adds 128 whitening bits to DES's 56.
+        if (
+            algorithm.key_bits is not None
+            and algorithm.security_bits is None
+            and not registry.is_key_length(family.id, algorithm.key_bits)
         ):
             problems.append(f"{where}: key size not one of its family's")
     return problems
@@ -209,8 +213,8 @@ def test_variants_inherit_family_facts() -> None:
         ("AES", 128, None, 128),
         ("AES-256", None, None, 256),
         ("DES", None, None, 56),
-        # DESX whitens DES; its strength is the DES key's (no NIST figure).
-        ("DESX", None, None, 56),
+        # DESX: 184-bit keys with 80 bits of security, as two-key TDEA.
+        ("DESX", None, None, 80),
         ("AES", 512, None, None),
         ("XSalsa20", None, None, 256),
         ("Salsa20", None, None, None),
@@ -683,7 +687,7 @@ STRENGTH_FACTS = {
     "3DES-2KEY": ("tdea", None, 112, 80),
     "3DES-3KEY": ("tdea", None, 168, 112),
     "DES": ("symmetric", None, 56, None),
-    "DESX": ("symmetric", None, 56, None),
+    "DESX": ("symmetric", None, 184, 80),
     "IDEA": ("symmetric", None, 128, None),
     "ML-DSA-44": (None, None, None, 128),
     "ML-DSA-65": (None, None, None, 192),

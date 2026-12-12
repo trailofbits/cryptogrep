@@ -3584,7 +3584,7 @@ openssl/des.h	DES_set_key_unchecked	DES		56		symbol
 openssl/des.h	DES_set_odd_parity	secret key (DES)		56	related_material=secret-key	symbol
 openssl/des.h	DES_string_to_2keys	3DES-2KEY	derive-key	80		symbol
 openssl/des.h	DES_string_to_key	DES	derive-key	56		symbol
-openssl/des.h	DES_xcbc_encrypt	DESX-CBC		56	mode=cbc	symbol
+openssl/des.h	DES_xcbc_encrypt	DESX-CBC		80	mode=cbc	symbol
 openssl/des.h	const_DES_cblock	3DES or DES			primitive=block-cipher	symbol
 openssl/dh.h	DH_KDF_X9_42	X9.42-KDF	derive-key		hash=selected-by-argument:9	symbol
 openssl/dh.h	DH_OpenSSL	FFDH			key_bits=set-elsewhere	default
@@ -5343,7 +5343,7 @@ openssl/evp.h	EVP_des_ede_cfb64	3DES-2KEY-CFB		80	mode=cfb	symbol
 openssl/evp.h	EVP_des_ede_ecb	3DES-2KEY-ECB		80	mode=ecb	symbol
 openssl/evp.h	EVP_des_ede_ofb	3DES-2KEY-OFB		80	mode=ofb	symbol
 openssl/evp.h	EVP_des_ofb	DES-OFB		56	primitive=block-cipher;mode=ofb	symbol
-openssl/evp.h	EVP_desx_cbc	DESX-CBC		56	mode=cbc	symbol
+openssl/evp.h	EVP_desx_cbc	DESX-CBC		80	mode=cbc	symbol
 openssl/evp.h	EVP_enc_null	library				symbol
 openssl/evp.h	EVP_get1_default_properties	library				symbol
 openssl/evp.h	EVP_get_cipherbyname				primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
@@ -5971,7 +5971,7 @@ openssl/obj_mac.h	NID_des_ede_cfb64	3DES-2KEY-CFB		80	mode=cfb	symbol
 openssl/obj_mac.h	NID_des_ede_ecb	3DES-2KEY-ECB		80	mode=ecb	symbol
 openssl/obj_mac.h	NID_des_ede_ofb64	3DES-2KEY-OFB		80	mode=ofb	symbol
 openssl/obj_mac.h	NID_des_ofb64	DES-OFB		56	primitive=block-cipher;mode=ofb	symbol
-openssl/obj_mac.h	NID_desx_cbc	DESX-CBC		56	mode=cbc	symbol
+openssl/obj_mac.h	NID_desx_cbc	DESX-CBC		80	mode=cbc	symbol
 openssl/obj_mac.h	NID_dhKeyAgreement	FFDH			key_bits=set-elsewhere	symbol
 openssl/obj_mac.h	NID_dhpublicnumber	FFDH			key_bits=set-elsewhere	symbol
 openssl/obj_mac.h	NID_dsa	DSA			key_bits=set-elsewhere	symbol
@@ -12604,10 +12604,10 @@ openssl/des.h	DES_pcbc_encrypt #6 0	DES	decrypt	56	primitive=block-cipher	symbol
 openssl/des.h	DES_pcbc_encrypt #6 1	DES	encrypt	56	primitive=block-cipher	symbol
 openssl/des.h	DES_pcbc_encrypt #6 DES_DECRYPT	DES	decrypt	56	primitive=block-cipher	symbol
 openssl/des.h	DES_pcbc_encrypt #6 DES_ENCRYPT	DES	encrypt	56	primitive=block-cipher	symbol
-openssl/des.h	DES_xcbc_encrypt #8 0	DESX-CBC	decrypt	56	mode=cbc	symbol
-openssl/des.h	DES_xcbc_encrypt #8 1	DESX-CBC	encrypt	56	mode=cbc	symbol
-openssl/des.h	DES_xcbc_encrypt #8 DES_DECRYPT	DESX-CBC	decrypt	56	mode=cbc	symbol
-openssl/des.h	DES_xcbc_encrypt #8 DES_ENCRYPT	DESX-CBC	encrypt	56	mode=cbc	symbol
+openssl/des.h	DES_xcbc_encrypt #8 0	DESX-CBC	decrypt	80	mode=cbc	symbol
+openssl/des.h	DES_xcbc_encrypt #8 1	DESX-CBC	encrypt	80	mode=cbc	symbol
+openssl/des.h	DES_xcbc_encrypt #8 DES_DECRYPT	DESX-CBC	decrypt	80	mode=cbc	symbol
+openssl/des.h	DES_xcbc_encrypt #8 DES_ENCRYPT	DESX-CBC	encrypt	80	mode=cbc	symbol
 openssl/dh.h	DH_generate_parameters #1 integer → key_bits	domain parameters (FFDH)	generate-key		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 openssl/dh.h	DH_generate_parameters_ex #2 integer → key_bits	domain parameters (FFDH)	generate-key		key_bits=selected-by-argument:2;related_material=domain-parameters	symbol
 openssl/dh.h	EVP_PKEY_CTX_set_dh_paramgen_prime_len #2 integer → key_bits	FFDH	configure		key_bits=selected-by-argument:2	symbol
@@ -12998,8 +12998,8 @@ openssl/evp.h	table evp-ciphers: 'des-ede3-ofb'	3DES-3KEY-OFB		112	primitive=blo
 openssl/evp.h	table evp-ciphers: 'des-ofb'	DES-OFB		56	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'des3'	3DES-3KEY-CBC		112	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'des3-wrap'	3DES-3KEY		112	primitive=block-cipher;mode=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'desx'	DESX-CBC		56	primitive=block-cipher;mode=cbc	symbol
-openssl/evp.h	table evp-ciphers: 'desx-cbc'	DESX-CBC		56	primitive=block-cipher;mode=cbc	symbol
+openssl/evp.h	table evp-ciphers: 'desx'	DESX-CBC		80	primitive=block-cipher;mode=cbc	symbol
+openssl/evp.h	table evp-ciphers: 'desx-cbc'	DESX-CBC		80	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes128-ccm'	AES-128-CCM		128	primitive=aead;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes128-gcm'	AES-128-GCM		128	primitive=aead;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'id-aes128-wrap'	AES-128-KW		128	primitive=key-wrap;key_bits=128	symbol

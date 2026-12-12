@@ -687,10 +687,12 @@
             "basis": "symmetric",
             "variants": {
                 "DESX": {
+                    "key_bits": 184,
+                    "security_bits": 80,
                     "aliases": [
                         "DES-X"
                     ],
-                    "source": "Rivest's DESX: DES with 64-bit pre- and post-whitening keys (Kilian and Rogaway, J. Cryptology 14 (2001)); OpenSSL DES_xcbc_encrypt(3). The strength stays that of the 56-bit DES key: whitening adds at most 64 bits less the logarithm of the known plaintexts."
+                    "source": "Rivest's DESX: DES with 64-bit pre- and post-whitening keys (184 key bits; OpenSSL DES_xcbc_encrypt(3)). Kilian and Rogaway, J. Cryptology 14 (2001): a key search needs 2^(119 - lg m) operations with m known plaintexts; Biryukov and Wagner, EUROCRYPT 2000: a slide attack in 2^87.5 time with 2^32.5 known plaintexts. 80 bits, the strength NIST gives two-key TDEA for the same time-data tradeoff (SP 800-57 Part 1 Rev. 5, Table 2)."
                 }
             }
         },

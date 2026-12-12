@@ -43,9 +43,15 @@ class Plugin(LanguagePlugin):
         # scan (None if it could not be read). They depend only on the
         # file's contents, so they can be shared between scanned files.
         self._direct: dict[Path, tuple[str, list[Include]] | None] = {}
+        # Whether a catalog declares each name under a set of modules, for
+        # the catalog of the scan: files that include the same headers
+        # share it.
+        self._declared: tuple[Catalog, dict[frozenset[str], dict[str, bool]]] | None
+        self._declared = None
 
     def start_scan(self) -> None:
         self._direct.clear()
+        self._declared = None
 
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         path = file.path.resolve()
@@ -59,7 +65,10 @@ class Plugin(LanguagePlugin):
         # No catalog symbol can match without an include.
         if modules:
             parser = self.grammars[parsed.grammar]
-            walker = Walker(file, parsed, catalog, modules, parser)
+            if self._declared is None or self._declared[0] is not catalog:
+                self._declared = catalog, {}
+            declared = self._declared[1].setdefault(modules, {})
+            walker = Walker(file, parsed, catalog, modules, parser, declared)
             walker.translation_unit(parsed.tree.root_node, captures)
             sites = walker.sites
         return FileScan(sites, {file.path: digest, **headers})

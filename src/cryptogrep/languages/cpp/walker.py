@@ -172,6 +172,7 @@ class Walker:
         catalog: Catalog,
         modules: frozenset[str],
         parser: Grammar,
+        declared: dict[str, bool] | None = None,
     ) -> None:
         self.file = file
         self.data = parsed.data
@@ -192,8 +193,9 @@ class Walker:
         self.directives: dict[Scope, list[str]] = {}
         # The classes declared in the file, by full name.
         self.classes: dict[str, LocalType] = {}
-        # Whether the catalog declares a name under `modules`, by name.
-        self._declared: dict[str, bool] = {}
+        # Whether the catalog declares a name under `modules`, by name; it
+        # can be shared by walkers with the same catalog and modules.
+        self._declared: dict[str, bool] = {} if declared is None else declared
         # The site whose value each expression of this walker's tree is.
         self.produced: dict[NodeKey, SiteValue] = {}
         # Where names are assigned in the file, by position; macros that
@@ -383,9 +385,9 @@ class Walker:
             self.catalog,
             self.modules,
             self.parser,
+            self._declared,
         )
         walker.sites = self.sites
-        walker._declared = self._declared
         walker.file_scope = self.file_scope
         walker.namespaces = self.namespaces
         walker.directives = self.directives
@@ -1013,8 +1015,11 @@ class Walker:
         Generated code nests calls, operators and initializer lists deeper
         than recursion allows, so each subexpression is evaluated by a
         generator (`expression`) that yields the subexpressions it needs the
-        types of, and the generators are run from a stack.
+        types of, and the generators are run from a stack. Names and
+        skipped nodes, most of the nodes, need no generator.
         """
+        if node.type == "identifier":
+            return self.name(node, scope)[1]
         stack = [self.expression(node, scope)]
         found: Type | None = None
         while stack:
@@ -1024,8 +1029,14 @@ class Walker:
                 stack.pop()
                 found = stop.value
             else:
-                stack.append(self.expression(child, scope))
-                found = None
+                kind = child.type
+                if kind == "identifier":
+                    found = self.name(child, scope)[1]
+                elif kind in SKIPPED:
+                    found = None
+                else:
+                    stack.append(self.expression(child, scope))
+                    found = None
         return found
 
     def expression(self, node: tree_sitter.Node, scope: Scope) -> Expression:

@@ -137,6 +137,11 @@ class Scope:
         self._names: dict[str, Binding] = {}
         self._history: dict[str, Binding] = {}
         self._trace: dict[str, Binding] | None = None
+        # Whether no scope from this one outward is a closure or has local
+        # names: names are then looked up on the current path only.
+        self._plain = (
+            not closure and not local_names and (parent is None or parent._plain)
+        )
 
     def bind(self, name: str, binding: Binding) -> None:
         self._names[name] = binding
@@ -169,6 +174,12 @@ class Scope:
 
     def lookup(self, name: str) -> Binding | None:
         scope: Scope | None = self
+        if self._plain:
+            while scope is not None:
+                if name in scope._names:
+                    return scope._names[name]
+                scope = scope.parent
+            return None
         # Whether the code runs after the code of the scopes being searched.
         later = False
         while scope is not None:

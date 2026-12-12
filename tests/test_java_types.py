@@ -67,6 +67,76 @@ def test_negated_instanceof_pattern(tmp_path: Path) -> None:
     assert names(tmp_path, body) == ["Mac", "Mac.doFinal"]
 
 
+def field_and_method(tmp_path: Path, body: str) -> list[str]:
+    """The sites of a method of a class with a field `Mac c`."""
+    code = f"{JCA_IMPORTS}\nclass P {{ Mac c;\n  void f(Object o) {{ {body} }} }}\n"
+    return [name for _, name, _ in sites_of(tmp_path, code) if "." in name]
+
+
+def test_pattern_variable_ends_with_its_if(tmp_path: Path) -> None:
+    body = "if (o instanceof Cipher c) { c.getIV(); } c.doFinal();"
+    assert field_and_method(tmp_path, body) == ["Cipher.getIV", "Mac.doFinal"]
+
+
+def test_pattern_variable_ends_with_its_statement(tmp_path: Path) -> None:
+    body = (
+        "boolean b = o instanceof Cipher c && c.getIV() != null; c.doFinal();\n"
+        "System.out.println(o instanceof Cipher c && c.getIV() != null);\n"
+        "c.doFinal();"
+    )
+    assert field_and_method(tmp_path, body) == [
+        "Cipher.getIV",
+        "Mac.doFinal",
+        "Cipher.getIV",
+        "Mac.doFinal",
+    ]
+
+
+def test_pattern_variable_in_else(tmp_path: Path) -> None:
+    body = (
+        "if (!(o instanceof Cipher c)) { c.doFinal(); } else { c.getIV(); }\n"
+        "if (o instanceof Cipher c) { c.getIV(); } else { c.doFinal(); }\n"
+        "if (o instanceof Cipher c || o == null) { c.doFinal(); }"
+    )
+    assert field_and_method(tmp_path, body) == [
+        "Mac.doFinal",
+        "Cipher.getIV",
+        "Cipher.getIV",
+        "Mac.doFinal",
+        "Mac.doFinal",
+    ]
+
+
+def test_negated_pattern_after_an_if_that_completes(tmp_path: Path) -> None:
+    # The pattern variable is in scope after the `if` only when its branch
+    # cannot complete normally.
+    body = (
+        "if (!(o instanceof Cipher c)) { log(); } c.doFinal();\n"
+        "if (!(o instanceof Cipher c)) { log(); throw new E(); } c.getIV();"
+    )
+    assert field_and_method(tmp_path, body) == ["Mac.doFinal", "Cipher.getIV"]
+
+
+def test_negated_pattern_after_a_loop(tmp_path: Path) -> None:
+    body = (
+        "{ while (!(o instanceof Cipher c)) { o = next(); } c.getIV(); }\n"
+        "{ while (!(o instanceof Cipher c)) { if (x) break; } c.doFinal(); }\n"
+        "{ do { o = next(); } while (!(o instanceof Cipher c)); c.getIV(); }\n"
+        "{ while (!(o instanceof Cipher c)) { for (;;) { break; } } c.getIV(); }"
+    )
+    assert field_and_method(tmp_path, body) == [
+        "Cipher.getIV",
+        "Mac.doFinal",
+        "Cipher.getIV",
+        "Cipher.getIV",
+    ]
+
+
+def test_switch_pattern_ends_with_its_case(tmp_path: Path) -> None:
+    body = "switch (o) { case Cipher c -> c.getIV(); default -> {} } c.doFinal();"
+    assert field_and_method(tmp_path, body) == ["Cipher.getIV", "Mac.doFinal"]
+
+
 def test_record_pattern(tmp_path: Path) -> None:
     body = "if (o instanceof P(Cipher q)) q.getIV();"
     assert names(tmp_path, body) == ["Cipher", "Cipher.getIV"]

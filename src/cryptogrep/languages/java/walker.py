@@ -558,7 +558,7 @@ class Walker:
         for declarator in node.children_by_field_name("declarator"):
             value = declarator.child_by_field_name("value")
             if value is not None:
-                self.evaluate(value, scope)
+                self.evaluate(value, Scope(scope))
 
     def method(self, node: tree_sitter.Node, parent: Scope) -> None:
         scope = Scope(parent)
@@ -677,15 +677,10 @@ class Walker:
             self.catch(node, scope)
         elif kind == "explicit_constructor_invocation":
             self.constructor_call(node, scope)
-        elif kind in ("if_statement", "while_statement", "do_statement"):
-            # Pattern variables of the condition are bound in `scope`, from
-            # the pattern on: the compiler lets code use them only where
-            # the match held.
-            for child in _named(node):
-                if child.type in STATEMENTS:
-                    self.statement(child, Scope(scope))
-                else:
-                    self.evaluate(child, scope)
+        elif kind == "if_statement":
+            self.if_statement(node, scope)
+        elif kind in ("while_statement", "do_statement"):
+            self.loop(node, scope)
         elif kind in STATEMENTS or kind in (
             "finally_clause",
             "switch_block",
@@ -694,9 +689,119 @@ class Walker:
                 self.statement(child, scope)
         elif kind in ("expression_statement", "parenthesized_expression"):
             for child in _named(node):
-                self.evaluate(child, scope)
+                self.evaluate(child, Scope(scope))
         else:
-            self.evaluate(node, scope)
+            # The pattern variables of an expression end with it.
+            self.evaluate(node, Scope(scope))
+
+    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        `if`: the pattern variables of the condition are in scope in the
+        branch where the match held, and after the `if` when the other
+        branch cannot complete normally (`if (!(o instanceof Mac m))
+        return;`). A chain of `else if` is walked in a loop.
+        """
+        current: tree_sitter.Node | None = node
+        outer = scope
+        first: tuple[Scope, frozenset[str], frozenset[str]] | None = None
+        while current is not None:
+            condition = current.child_by_field_name("condition")
+            consequence = current.child_by_field_name("consequence")
+            alternative = current.child_by_field_name("alternative")
+            tested = Scope(outer)
+            if condition is not None:
+                self.evaluate(condition, tested)
+            when_true, when_false = self.introduced(condition)
+            if first is None:
+                first = (tested, when_true, when_false)
+            if consequence is not None:
+                self.statement(consequence, _narrowed(outer, tested, when_true))
+            current = None
+            if alternative is not None:
+                inner = _narrowed(outer, tested, when_false)
+                if alternative.type == "if_statement":
+                    # What the inner `if` binds after itself ends with
+                    # this branch.
+                    current, outer = alternative, inner
+                else:
+                    self.statement(alternative, inner)
+        assert first is not None
+        tested, when_true, when_false = first
+        consequence = node.child_by_field_name("consequence")
+        alternative = node.child_by_field_name("alternative")
+        if consequence is not None and not _completes(consequence):
+            _copy(tested, scope, when_false)
+        elif alternative is not None and not _completes(alternative):
+            _copy(tested, scope, when_true)
+
+    def loop(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        `while` and `do`: the body of `while` sees the pattern variables
+        of a match that held, and the code after the loop those of a match
+        that failed, unless a `break` may leave the loop.
+        """
+        condition = node.child_by_field_name("condition")
+        body = node.child_by_field_name("body")
+        tested = Scope(scope)
+        when_true, when_false = self.introduced(condition)
+        if node.type == "do_statement":
+            if body is not None:
+                self.statement(body, Scope(scope))
+            if condition is not None:
+                self.evaluate(condition, tested)
+        else:
+            if condition is not None:
+                self.evaluate(condition, tested)
+            if body is not None:
+                self.statement(body, _narrowed(scope, tested, when_true))
+        if body is None or not _breaks(body):
+            _copy(tested, scope, when_false)
+
+    def introduced(
+        self, node: tree_sitter.Node | None
+    ) -> tuple[frozenset[str], frozenset[str]]:
+        """
+        The pattern variables that the condition `node` introduces when it
+        is true and when it is false (JLS 6.3.1).
+        """
+        if node is None:
+            return frozenset(), frozenset()
+        kind = node.type
+        if kind == "parenthesized_expression":
+            children = _named(node)
+            if len(children) == 1:
+                return self.introduced(children[0])
+        elif kind == "unary_expression":
+            operator = node.child_by_field_name("operator")
+            if operator is not None and operator.type == "!":
+                when_true, when_false = self.introduced(
+                    node.child_by_field_name("operand")
+                )
+                return when_false, when_true
+        elif kind == "binary_expression":
+            operator = node.child_by_field_name("operator")
+            left = self.introduced(node.child_by_field_name("left"))
+            right = self.introduced(node.child_by_field_name("right"))
+            if operator is not None and operator.type == "&&":
+                return left[0] | right[0], frozenset()
+            if operator is not None and operator.type == "||":
+                return frozenset(), left[1] | right[1]
+        elif kind == "instanceof_expression":
+            names: set[str] = set()
+            name = node.child_by_field_name("name")
+            if name is not None:
+                names.add(self.text(name))
+            stack = [c for c in (node.child_by_field_name("pattern"),) if c]
+            while stack:
+                current = stack.pop()
+                children = _named(current)
+                if current.type in ("type_pattern", "record_pattern_component"):
+                    if len(children) > 1 and children[-1].type == "identifier":
+                        names.add(self.text(children[-1]))
+                else:
+                    stack.extend(children)
+            return frozenset(names), frozenset()
+        return frozenset(), frozenset()
 
     def declaration(self, node: tree_sitter.Node, scope: Scope) -> None:
         """A local variable declaration: `Cipher c = …`, `var c = …`."""
@@ -717,7 +822,9 @@ class Walker:
     ) -> None:
         name = node.child_by_field_name("name")
         value = node.child_by_field_name("value")
-        found = self.evaluate(value, scope) if value is not None else None
+        # The pattern variables of the initialiser end with it.
+        inner = Scope(scope)
+        found = self.evaluate(value, inner) if value is not None else None
         if node.child_by_field_name("dimensions") is not None:
             declared, found = None, None
         if name is None:
@@ -725,7 +832,7 @@ class Walker:
         text = self.text(name)
         known = None
         if value is not None and text not in self.assigned:
-            known = self.known(value, scope)
+            known = self.known(value, inner)
         scope.bind(text, Value(found if inferred else declared, known))
 
     def enhanced_for(self, node: tree_sitter.Node, scope: Scope) -> None:
@@ -733,7 +840,7 @@ class Walker:
         inner = Scope(scope)
         value = node.child_by_field_name("value")
         if value is not None:
-            self.evaluate(value, scope)
+            self.evaluate(value, Scope(scope))
         type_node = node.child_by_field_name("type")
         found = None
         if type_node is not None and self.text(type_node) != "var":
@@ -759,8 +866,9 @@ class Walker:
         if type_node is not None and not inferred:
             declared = self.type_of(type_node, scope)
         value = node.child_by_field_name("value")
-        found = self.evaluate(value, scope) if value is not None else None
-        known = self.known(value, scope) if value is not None else None
+        inner = Scope(scope)
+        found = self.evaluate(value, inner) if value is not None else None
+        known = self.known(value, inner) if value is not None else None
         scope.bind(self.text(name), Value(found if inferred else declared, known))
 
     def catch(self, node: tree_sitter.Node, scope: Scope) -> None:
@@ -818,7 +926,7 @@ class Walker:
         """A switch statement or expression: each case has a scope of its own."""
         condition = node.child_by_field_name("condition")
         if condition is not None:
-            self.evaluate(condition, scope)
+            self.evaluate(condition, Scope(scope))
         for case in _named(node.child_by_field_name("body")):
             inner = Scope(scope)
             for child in _named(case):
@@ -1428,6 +1536,89 @@ class Walker:
             number = integer_value(self.text(node))
             return None if number is None else Literal(number)
         return None
+
+
+def _narrowed(scope: Scope, tested: Scope, names: frozenset[str]) -> Scope:
+    """A scope inside `scope` with the pattern variables `names` of `tested`."""
+    inner = Scope(scope)
+    _copy(tested, inner, names)
+    return inner
+
+
+def _copy(source: Scope, target: Scope, names: frozenset[str]) -> None:
+    bound = source.names()
+    for name in names:
+        if name in bound:
+            target.bind(name, bound[name])
+
+
+ABRUPT = frozenset(
+    {
+        "return_statement",
+        "throw_statement",
+        "break_statement",
+        "continue_statement",
+        "yield_statement",
+    }
+)
+
+
+def _completes(node: tree_sitter.Node) -> bool:
+    """
+    Whether the statement `node` may complete normally. Only plain cases
+    are recognised as not completing: `return`, `throw`, `break`,
+    `continue` and `yield`, a block that ends in one, and an `if` whose
+    branches both end so.
+    """
+    current = node
+    while True:
+        if current.type in ABRUPT:
+            return False
+        if current.type == "block":
+            statements = [c for c in _named(current) if c.type not in SKIPPED]
+            if not statements:
+                return True
+            current = statements[-1]
+        elif current.type == "if_statement":
+            consequence = current.child_by_field_name("consequence")
+            alternative = current.child_by_field_name("alternative")
+            if consequence is None or alternative is None or _completes(consequence):
+                return True
+            current = alternative
+        else:
+            return True
+
+
+LOOPS = frozenset(
+    {
+        "while_statement",
+        "do_statement",
+        "for_statement",
+        "enhanced_for_statement",
+        "switch_expression",
+        "switch_statement",
+    }
+)
+
+
+def _breaks(body: tree_sitter.Node) -> bool:
+    """
+    Whether the loop body `body` may contain a `break` that leaves the
+    loop: an unlabelled one outside nested loops and switches, or any
+    labelled one.
+    """
+    stack = [(body, False)]
+    while stack:
+        current, nested = stack.pop()
+        if current.type == "break_statement":
+            if not nested or _named(current):
+                return True
+            continue
+        if current.type in ("lambda_expression", "class_body"):
+            continue
+        inner = nested or current.type in LOOPS
+        stack.extend((c, inner) for c in _named(current))
+    return False
 
 
 def _joined(values: list[Literal | None]) -> Literal | None:

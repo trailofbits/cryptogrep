@@ -173,6 +173,13 @@ def test_deep_concatenation_and_chains(tmp_path: Path) -> None:
     assert len(sites) == 3001
 
 
+def test_long_else_if_chain(tmp_path: Path) -> None:
+    chain = " else ".join(f"if (x == {i}) {{ c.doFinal(); }}" for i in range(3000))
+    code = in_method(f"Cipher c = null;\n{chain}", "import javax.crypto.*;")
+    sites = sites_of(tmp_path, code)
+    assert len(sites) == 3001
+
+
 def test_scan_file_reads_the_file(tmp_path: Path) -> None:
     source = tmp_path / "A.java"
     source.write_text("class A {}\n")

@@ -171,7 +171,13 @@ class _Resolver:
             return None
         if table is not None:
             for other in self.hits_of(argument.site):
-                if other.library == hit.library and other.symbol in table.constants:
+                # Rules name constants without their module: a name that two
+                # modules of the library declare selects nothing.
+                if (
+                    other.library == hit.library
+                    and other.symbol in table.constants
+                    and not self.catalog.shared(other.library, other.symbol)
+                ):
                     return _outcome(
                         table.constants[other.symbol], position, self.registry
                     )

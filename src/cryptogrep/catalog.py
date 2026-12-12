@@ -4,7 +4,7 @@ import dataclasses
 import hashlib
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -155,6 +155,9 @@ class Catalog:
         self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
+        # The names that two or more modules of a library declare, by
+        # library, computed when first needed.
+        self._shared: dict[str, frozenset[str]] = {}
 
     def add_dirs(
         self, directories: Iterable[Path], prevalidated: Collection[Path] = ()
@@ -221,6 +224,7 @@ class Catalog:
                 self._parameters[(module, name)] = tuple(names)
         self._libraries.add(library)
         self._hits.clear()
+        self._shared.pop(library, None)
         self._fingerprint_data.append((library, data["modules"]))
         self._fingerprint = None
 
@@ -329,6 +333,21 @@ class Catalog:
             for path in symbol.modules
             for key in self._keys.get(path, ())
         )
+
+    def shared(self, library: str, name: str) -> bool:
+        """
+        Whether two modules of `library` declare a symbol named `name`, so
+        that the name alone does not say which of them it is.
+        """
+        if library not in self._shared:
+            counts = Counter(
+                symbol
+                for (owner, _), names in self._symbols.items()
+                if owner == library
+                for symbol in names
+            )
+            self._shared[library] = frozenset(n for n, c in counts.items() if c > 1)
+        return name in self._shared[library]
 
     def is_type(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol` as a type."""

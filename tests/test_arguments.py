@@ -576,6 +576,33 @@ def test_constants() -> None:
     ]
 
 
+def test_a_constant_name_that_two_modules_declare_selects_nothing() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {
+                "m": {"version": "1", "symbols": ["Encrypt", "PAD_OAEP", "PAD_PKCS1"]},
+                "siv": {"version": "1", "symbols": ["PAD_OAEP"]},
+            },
+        },
+        "'lib.json'",
+    )
+    encrypt = RESOLUTION_SYMBOLS["Encrypt"]
+    catalog.add_classification(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"symbols": {"Encrypt": encrypt, "PAD_OAEP": {}}}},
+        },
+        "'f.json'",
+    )
+    for module in ("m", "siv"):
+        sites = [call("PAD_OAEP", module=module), call("Encrypt", None, SiteValue(0))]
+        assert cells(resolve(catalog, sites)[-1]) == [("", "encrypt", "")]
+
+
 def test_a_hash_function_argument_fills_the_hash() -> None:
     assert last(call("Sha256"), call("Hmac", SiteValue(0))) == [
         ("HMAC-SHA-256", "authenticate", "")

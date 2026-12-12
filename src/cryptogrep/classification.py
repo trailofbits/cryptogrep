@@ -818,18 +818,26 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
 
 def _type_column(c: Classification, registry: Registry) -> str:
     """
-    What kind of thing the finding uses: an algorithm's primitive, given or
-    else those of its algorithms, the kind of related material, or the
-    asset type.
+    What kind of thing the finding uses: an algorithm's primitive, the kind
+    of related material, or the asset type. An algorithm's primitive is the
+    one given; of a set given, those that its known algorithms can be; with
+    none given, those of its algorithms.
     """
     match c.asset_type:
         case "algorithm":
+            possible = _over_algorithms(
+                c.algorithm,
+                lambda a: _single(frozenset(registry.algorithm(a).primitives)),
+            )
             primitive = c.primitive
             if primitive is None:
-                primitive = _over_algorithms(
-                    c.algorithm,
-                    lambda a: _single(frozenset(registry.algorithm(a).primitives)),
-                )
+                primitive = possible
+            elif isinstance(primitive, frozenset) and isinstance(
+                possible, str | frozenset
+            ):
+                narrowed = primitive & _as_set(possible)
+                if narrowed:
+                    primitive = _single(narrowed)
             if isinstance(primitive, str):
                 return PRIMITIVE_NAMES[primitive]
             if isinstance(primitive, frozenset):
@@ -923,6 +931,10 @@ def _flatten(values: Iterable[T | frozenset[T]]) -> Iterator[T]:
             yield from value
         else:
             yield value
+
+
+def _as_set(value: T | frozenset[T]) -> frozenset[T]:
+    return value if isinstance(value, frozenset) else frozenset({value})
 
 
 def _single(values: frozenset[T]) -> T | frozenset[T]:

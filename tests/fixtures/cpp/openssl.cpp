@@ -13,7 +13,7 @@ class Sealer {
 };
 
 void Sealer::seal(const unsigned char *k, const unsigned char *iv) {
-  EVP_EncryptInit_ex(ctx_.get(), EVP_aes_128_gcm(), nullptr, k, iv);  // expect: AES-128-GCM | AEAD | | 128, AES-128-GCM | AEAD or block cipher or stream cipher | encrypt | 128
+  EVP_EncryptInit_ex(ctx_.get(), EVP_aes_128_gcm(), nullptr, k, iv);  // expect: AES-128-GCM | AEAD | | 128, AES-128-GCM | AEAD | encrypt | 128
   auto md = EVP_get_digestbyname("SHA256");  // expect: SHA-256 | hash | |
   auto fill = [](unsigned char *b, int n) { return RAND_bytes(b, n); };  // expect: | RNG | generate-random |
   (void)md;

@@ -37,7 +37,7 @@ void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, EVP_CIPHER_CTX *cctx, EVP_PKEY_CTX *p
   EVP_DigestSignInit(ctx, NULL, md, NULL, NULL);  // expect: | signature | sign |
   X509_sign(x, k, EVP_sha1());  // expect: SHA-1 | hash | |, | certificate | sign |
   EVP_EncryptInit_ex(cctx, EVP_get_cipherbyname("aes-128-cbc"), NULL, NULL, NULL);  // expect: AES-128-CBC | block cipher | | 128, AES-128-CBC | block cipher | encrypt | 128
-  EVP_CipherInit_ex(cctx, EVP_aes_256_gcm(), NULL, NULL, NULL, 0);  // expect: AES-256-GCM | AEAD | | 256, AES-256-GCM | AEAD or block cipher or stream cipher | decrypt | 256
+  EVP_CipherInit_ex(cctx, EVP_aes_256_gcm(), NULL, NULL, NULL, 0);  // expect: AES-256-GCM | AEAD | | 256, AES-256-GCM | AEAD | decrypt | 256
   EVP_CIPHER_CTX_set_padding(cctx, 0);  // expect: | AEAD or block cipher or stream cipher | configure |
   SSL_CTX_set_min_proto_version(s, TLS1_VERSION);  // expect: TLS 1.0 | protocol | |, TLS 1.0 | protocol | configure |
   SSL_CTX_new(TLSv1_method());  // expect: TLS 1.0 | protocol | configure |, TLS 1.0 | protocol | configure |

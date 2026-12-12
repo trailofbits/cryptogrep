@@ -148,6 +148,27 @@ def found(data: dict[str, Any]) -> Classification:
             },
             ("", "AEAD or block cipher", "", ""),
         ),
+        # A known algorithm keeps only the primitives of the set it can be.
+        (
+            {
+                "primitive": ["aead", "block-cipher", "stream-cipher"],
+                "algorithm": "AES-GCM",
+                "key_bits": 256,
+                "operation": "encrypt",
+            },
+            ("AES-256-GCM", "AEAD", "encrypt", "256"),
+        ),
+        (
+            {
+                "primitive": ["aead", "block-cipher", "stream-cipher"],
+                "algorithm": ["AES-GCM", "ChaCha20"],
+            },
+            ("AES-GCM or ChaCha20", "AEAD or stream cipher", "", ""),
+        ),
+        (
+            {"primitive": ["kdf", "password-hash"], "algorithm": "HKDF"},
+            ("HKDF", "KDF", "", ""),
+        ),
         # Kinds that are not algorithms.
         (
             {

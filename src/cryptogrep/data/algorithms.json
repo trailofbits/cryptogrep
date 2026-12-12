@@ -2535,6 +2535,24 @@
             "basis": "hash-based",
             "source": "Bernstein et al., SPHINCS: practical stateless hash-based signatures (EUROCRYPT 2015)",
             "addition": "in Bouncy Castle 1.87"
+        },
+        "BC-DigestRandom": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Bouncy Castle documentation: org.bouncycastle.crypto.prng.DigestRandomGenerator (a digest-based generator of Bouncy Castle's own design)",
+            "addition": "in Bouncy Castle 1.87"
+        },
+        "BC-ThreadedSeed": {
+            "primitives": [
+                "rng"
+            ],
+            "quantum_safe": true,
+            "basis": "symmetric",
+            "source": "Bouncy Castle documentation: org.bouncycastle.crypto.prng.ThreadedSeedGenerator (seed bits from thread scheduling jitter)",
+            "addition": "in Bouncy Castle 1.87"
         }
     },
     "curves": {

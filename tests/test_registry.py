@@ -1035,6 +1035,8 @@ def test_java_registry_additions() -> None:
         "BSI-KDF": {"kdf"},
         "Dual_EC_DRBG": {"rng"},
         "ANSI-X9.31-RNG": {"rng"},
+        "BC-DigestRandom": {"rng"},
+        "BC-ThreadedSeed": {"rng"},
         "SPHINCS+": {"signature"},
         "SPHINCS-256": {"signature"},
         "Picnic": {"signature"},

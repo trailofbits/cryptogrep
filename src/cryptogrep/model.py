@@ -300,6 +300,9 @@ class Definition:
     # parameters in position order; names after a "*" entry can only be
     # given by name.
     parameters: tuple[str, ...] = ()
+    # The 1-based position of a parameter whose value names the type of
+    # the result, e.g. Java's `<T> T getKeySpec(Key key, Class<T> spec)`.
+    named_type: int | None = None
 
 
 @dataclass(frozen=True)

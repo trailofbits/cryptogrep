@@ -517,7 +517,10 @@ arguments can be matched to positions, e.g. `"new": ["key", "msg",
 "digestmod"]`.
 `argument_returns` gives result types that depend on an argument's value:
 for a function, the argument's position and, per string, integer or constant
-value, the result types.
+value, the result types. With `"named_type": true` instead of values, the
+result is of the type that the argument names, as in Java's
+`kf.getKeySpec(key, RSAPublicKeySpec.class)`; `build` writes it for generic
+Java methods that return the type of a `Class<T>` parameter.
 
 ```json
 "crypto/cipher": {

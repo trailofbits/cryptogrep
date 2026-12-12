@@ -256,7 +256,7 @@ def test_argument_returns_checks(table: dict[str, Any], message: str) -> None:
 
 ARGUMENT_RETURNS_ERROR = (
     'must be an object of {"argument": <n>, "strings" / "integers" / "constants": '
-    "{<value>: [<type>, …]}}"
+    '{<value>: [<type>, …]}} or {"argument": <n>, "named_type": true}'
 )
 
 
@@ -268,6 +268,8 @@ ARGUMENT_RETURNS_ERROR = (
         {"New": {"argument": 1}},
         {"New": {"argument": 1, "integers": {"ten": [ref(PKG, "X")]}}},
         {"New": {"argument": 1, "strings": {"a": []}}},
+        {"New": {"argument": 1, "named_type": False}},
+        {"New": {"argument": 1, "named_type": True, "strings": {"a": [ref(PKG, "X")]}}},
     ],
 )
 def test_argument_returns_schema(table: object) -> None:
@@ -318,6 +320,66 @@ def test_dump_catalog_keeps_argument_returns() -> None:
     assert dumped["argument_returns"] == {
         "New": {"argument": 2, "constants": {"ModeX": [ref(PKG, "X"), None]}}
     }
+
+
+NAMED_TYPE: dict[str, Any] = {
+    "library": "jdk",
+    "version": 3,
+    "modules": {
+        "java.security": {
+            "version": "1",
+            "symbols": ["KeyFactory", "KeyFactory.getKeySpec", "KeyFactory.ALG"],
+            "types": {"KeyFactory": []},
+            "argument_returns": {
+                "KeyFactory.getKeySpec": {"argument": 2, "named_type": True}
+            },
+        },
+        "java.security.spec": {
+            "version": "1",
+            "symbols": ["RSAPublicKeySpec"],
+            "types": {"RSAPublicKeySpec": []},
+        },
+    },
+}
+
+
+def test_named_type_result() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(NAMED_TYPE, "test")
+    get_key_spec = symbol("KeyFactory.getKeySpec", "java.security")
+    spec = symbol("RSAPublicKeySpec", "java.security.spec")
+    assert catalog.returns(get_key_spec, [None, spec]) == (spec,)
+    # A symbol that is not a type, or a literal, names no type.
+    assert (
+        catalog.returns(get_key_spec, [None, symbol("KeyFactory.ALG", "java.security")])
+        == ()
+    )
+    assert catalog.returns(get_key_spec, [None, "RSAPublicKeySpec"]) == ()
+    assert catalog.returns(get_key_spec, [spec]) == ()
+
+
+def test_the_fingerprint_covers_named_type() -> None:
+    def fingerprint(data: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(data, "test")
+        return catalog.fingerprint
+
+    changed = json.loads(json.dumps(NAMED_TYPE))
+    module = changed["modules"]["java.security"]
+    module["argument_returns"]["KeyFactory.getKeySpec"]["argument"] = 1
+    assert fingerprint(NAMED_TYPE) != fingerprint(changed)
+
+
+def test_dump_catalog_keeps_named_type() -> None:
+    modules: dict[str, ModuleEntry] = {
+        "m": {
+            "version": "1",
+            "symbols": ["get"],
+            "argument_returns": {"get": {"argument": 2, "named_type": True}},
+        }
+    }
+    dumped = json.loads(dump_catalog("pkg", modules))["modules"]["m"]
+    assert dumped["argument_returns"] == {"get": {"argument": 2, "named_type": True}}
 
 
 def test_go_calls_take_result_types_by_argument_value(tmp_path: Path) -> None:

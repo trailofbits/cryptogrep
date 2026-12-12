@@ -59,13 +59,15 @@ class ArgumentReturns(TypedDict):
     """
     The result types of a function by the value of argument `argument`
     (1-based): a string literal, an integer literal or a constant of the
-    module. Integer keys are written in decimal.
+    module. Integer keys are written in decimal. With `named_type`, the
+    result is of the type that the argument names (a Java class literal).
     """
 
     argument: int
     strings: NotRequired[dict[str, list[TypeRef | None]]]
     integers: NotRequired[dict[str, list[TypeRef | None]]]
     constants: NotRequired[dict[str, list[TypeRef | None]]]
+    named_type: NotRequired[bool]
 
 
 @dataclass(frozen=True)
@@ -366,11 +368,17 @@ class Catalog:
         The result types of the function or method `symbol` by position, None
         where unknown; () if no catalog knows them. `arguments` are the
         values of a call's arguments where known (a literal, or the symbol
-        of a constant), which some functions' result types depend on.
+        of a constant or a type), which some functions' result types depend
+        on.
         """
         results = self._first(self._returns, symbol) or []
         by_argument = self._first(self._argument_returns, symbol)
-        if by_argument is not None:
+        if by_argument is not None and by_argument.named_type:
+            index = by_argument.position - 1
+            value = arguments[index] if index < len(arguments) else None
+            if isinstance(value, Symbol) and self.is_type(value):
+                return (value,)
+        elif by_argument is not None:
             results = by_argument.results(arguments, self._module_paths) or results
         return tuple(None if r is None else self._symbol(r) for r in results)
 
@@ -482,13 +490,17 @@ def _refs(results: list[Any]) -> list[TypeRef | None]:
 
 @dataclass(frozen=True)
 class _ByArgument:
-    """Result types of a function of `module` by the value of one argument."""
+    """
+    Result types of a function of `module` by the value of one argument, or
+    with `named_type`, the type that the argument names.
+    """
 
     module: str
     position: int
     strings: dict[str, list[TypeRef | None]]
     integers: dict[int, list[TypeRef | None]]
     constants: dict[str, list[TypeRef | None]]
+    named_type: bool = False
 
     @staticmethod
     def from_data(module: str, data: Mapping[str, Any]) -> _ByArgument:
@@ -498,6 +510,7 @@ class _ByArgument:
             strings={k: _refs(v) for k, v in data.get("strings", {}).items()},
             integers={int(k): _refs(v) for k, v in data.get("integers", {}).items()},
             constants={k: _refs(v) for k, v in data.get("constants", {}).items()},
+            named_type=data.get("named_type", False),
         )
 
     def results(
@@ -584,6 +597,7 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
                     for kind in ("strings", "integers", "constants")
                     if kind in table
                 },
+                **({"named_type": True} if table.get("named_type") else {}),
             }
             for name, table in sorted(argument_returns.items())
         }

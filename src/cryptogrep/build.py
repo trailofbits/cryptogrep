@@ -239,6 +239,11 @@ def build_catalog(
         parameters = [name for name in d.parameters if name != "*"]
         if parameters and not d.is_field:
             entry.setdefault("parameters", {})[d.name] = parameters
+        if d.named_type is not None:
+            entry.setdefault("argument_returns", {})[d.name] = {
+                "argument": d.named_type,
+                "named_type": True,
+            }
     for pattern in unmatched:
         logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
@@ -740,11 +745,14 @@ def _merge(
     Merges the definitions of one name in one module, such as overloads and
     version branches: a type has the bases of all, in order; a result type,
     and the type of a value, is kept if all agree and is otherwise their
-    nearest common base type, or unknown.
+    nearest common base type, or unknown. The position of an argument that
+    names the result's type is kept if every definition that has one
+    agrees: `decode(String)` keeps `<S> S decode(String, Class<S>)`'s.
     """
     if len(group) == 1:
         return group[0]
     first = next((d for d in group if d.is_type), group[0])
+    named = {d.named_type for d in group if d.named_type is not None}
     length = max(len(d.returns) for d in group)
     returns = tuple(
         _common(
@@ -758,6 +766,7 @@ def _merge(
         returns=returns,
         value_type=_common([d.value_type for d in group], ancestors),
         parameters=_merge_parameters([d.parameters for d in group]),
+        named_type=named.pop() if len(named) == 1 else None,
     )
 
 

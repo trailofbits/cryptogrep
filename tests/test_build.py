@@ -917,6 +917,43 @@ def test_overloads_disagreeing_take_the_nearest_common_base(
     assert "fields" not in modules["m"]
 
 
+def test_build_writes_named_type(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "Factory", is_type=True),
+            Definition("m", "Factory.spec", named_type=2),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["m"] == {
+        "symbols": ["Factory", "Factory.spec"],
+        "types": {"Factory": []},
+        "argument_returns": {"Factory.spec": {"argument": 2, "named_type": True}},
+    }
+
+
+def test_overload_merge_keeps_named_type(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            # `decode(String)` and `<S> S decode(String, Class<S>)`.
+            Definition("m", "decode", returns=(TypeRef("m", "Key"),)),
+            Definition("m", "decode", named_type=2),
+            # Two overloads that take the class at different positions.
+            Definition("m", "spec", named_type=1),
+            Definition("m", "spec", named_type=2),
+            Definition("m", "Key", is_type=True),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["m"]["argument_returns"] == {
+        "decode": {"argument": 2, "named_type": True}
+    }
+    assert "returns" not in modules["m"]
+
+
 def test_overload_parameters_are_numbered_by_the_longest(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

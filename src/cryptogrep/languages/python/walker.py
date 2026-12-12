@@ -7,6 +7,8 @@ each expression that names a catalog symbol.
 from __future__ import annotations
 
 import bisect
+import codecs
+import dataclasses
 import re
 from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
@@ -15,7 +17,16 @@ from dataclasses import dataclass, field
 import tree_sitter
 
 from ...catalog import Catalog
-from ...model import Location, SourceFile, Symbol, UsageSite
+from ...model import (
+    MAX_LITERAL,
+    Argument,
+    Literal,
+    Location,
+    SiteValue,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
 from ...scopes import (
     UNKNOWN,
     Binding,
@@ -134,13 +145,15 @@ class Function(LocalFunction):
 @dataclass(frozen=True)
 class Evaluated:
     """
-    What an expression names, if anything, the type of its value, and the
-    type of the result of awaiting it.
+    What an expression names, if anything, the type of its value, the type
+    of the result of awaiting it, and its value where known: a literal, or
+    the value of a site.
     """
 
     referent: Referent = None
     type: Type | None = None
     awaited: Type | None = None
+    known: Argument | None = None
 
 
 NOTHING = Evaluated()
@@ -524,7 +537,7 @@ class Walker:
         ):
             # A function or class named without calling it: an alias.
             return referent
-        return Value(value.type)
+        return Value(value.type, value.known)
 
     def augmented_assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
         if (right := _field(node, "right")) is not None:
@@ -1007,6 +1020,9 @@ class Walker:
             if (value := _field(node, "value")) is not None:
                 self.evaluate(value, scope)
             return NOTHING
+        if kind in ("string", "concatenated_string", "integer"):
+            self.walk(node, scope)
+            return Evaluated(known=self.literal(node))
         if kind == "lambda":
             self.lambda_expression(node, scope)
             return NOTHING
@@ -1169,16 +1185,23 @@ class Walker:
         if isinstance(binding, Symbol):
             return self.named(binding, node)
         if isinstance(binding, Value):
-            return Evaluated(None, binding.type)
+            return Evaluated(None, binding.type, known=binding.known)
         if isinstance(binding, (Module, LocalType, LocalFunction)):
             return Evaluated(binding)
         return NOTHING
 
-    def named(self, symbol: Symbol, node: tree_sitter.Node) -> Evaluated:
-        """`node` names the catalog symbol `symbol`."""
+    def named(
+        self, symbol: Symbol, node: tree_sitter.Node, receiver: SiteValue | None = None
+    ) -> Evaluated:
+        """
+        `node` names the catalog symbol `symbol`, a member of the value
+        `receiver` if known; its value is the site's.
+        """
+        site = None
         if self.catalog.declares(symbol):
-            self.record(symbol, node)
-        return Evaluated(symbol, self.catalog.field_type(symbol))
+            site = self.record(symbol, node, receiver)
+        known = None if site is None else SiteValue(site)
+        return Evaluated(symbol, self.catalog.field_type(symbol), known=known)
 
     def chain(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
         """
@@ -1216,7 +1239,8 @@ class Walker:
         if isinstance(referent, LocalType):
             return self.local_member(referent, name, node)
         if isinstance(owner.type, Symbol):
-            return self.catalog_member(owner.type, name, node)
+            receiver = owner.known if isinstance(owner.known, SiteValue) else None
+            return self.catalog_member(owner.type, name, node, receiver)
         if isinstance(owner.type, LocalType):
             return self.local_member(owner.type, name, node)
         return NOTHING
@@ -1247,10 +1271,14 @@ class Walker:
         return NOTHING
 
     def catalog_member(
-        self, owner: Symbol, name: str, node: tree_sitter.Node
+        self,
+        owner: Symbol,
+        name: str,
+        node: tree_sitter.Node,
+        receiver: SiteValue | None = None,
     ) -> Evaluated:
         found = find_member(self.catalog, owner, name, SEPARATOR)
-        return NOTHING if found is None else self.named(found, node)
+        return NOTHING if found is None else self.named(found, node, receiver)
 
     def call(
         self, node: tree_sitter.Node, callee: Evaluated, scope: Scope
@@ -1270,18 +1298,25 @@ class Walker:
         if _single_path(referent) in CASTS and values:
             # `cast(T, x)`: a value of type T.
             cast = self.annotation(values[0], scope)
-            for value in values[1:]:
-                self.evaluate(value, scope)
-            return Evaluated(None, cast)
-        if arguments is not None:
-            self.walk(arguments, scope)
+            rest = [self.evaluate(value, scope) for value in values[1:]]
+            return Evaluated(None, cast, known=rest[0].known if rest else None)
+        known = self.arguments(arguments, callee, scope) if arguments else []
         if _single_path(referent) == "importlib.import_module":
             return self.imported(values, top=False)
         results: tuple[Type | None, ...] = ()
         if isinstance(referent, Symbol):
+            # A call's (or a construction's) value is the callee's site.
+            site = callee.known if isinstance(callee.known, SiteValue) else None
+            if site is not None and known:
+                self.sites[site.site] = dataclasses.replace(
+                    self.sites[site.site], arguments=tuple(known)
+                )
             if self.catalog.is_type(referent):
-                return Evaluated(None, referent)
-            results = self.catalog.returns(referent)
+                return Evaluated(None, referent, known=site)
+            results = self.catalog.returns(referent, self.hints(known))
+            if len(results) == 1:
+                return Evaluated(None, results[0], known=site)
+            return Evaluated(known=site)
         elif isinstance(referent, LocalType):
             return Evaluated(None, referent)
         elif isinstance(referent, Function) and referent.infer is not None:
@@ -1293,6 +1328,108 @@ class Walker:
         if isinstance(referent, Function) and referent.coroutine:
             return Evaluated(None, None, result)
         return Evaluated(None, result)
+
+    def arguments(
+        self, node: tree_sitter.Node, callee: Evaluated, scope: Scope
+    ) -> list[Argument | None]:
+        """
+        Walks a call's arguments and returns their known values by position,
+        without trailing unknowns. Keyword arguments count as the position
+        of the parameter they name, if the catalog knows the callee's
+        parameters; positional arguments after `*args` are unknown.
+        """
+        if node.type != "argument_list":
+            # `f(x for x in y)`.
+            self.evaluate(node, scope)
+            return []
+        values: list[Argument | None] = []
+        keywords: dict[str, Argument | None] = {}
+        splat = False
+        for child in node.named_children:
+            if child.type == "keyword_argument":
+                name = _field(child, "name")
+                value = _field(child, "value")
+                known = self.evaluate(value, scope).known if value else None
+                if name is not None:
+                    keywords[self.text(name)] = known
+            elif child.type in ("list_splat", "dictionary_splat"):
+                self.walk(child, scope)
+                splat = splat or child.type == "list_splat"
+            elif child.type != "comment":
+                known = self.evaluate(child, scope).known
+                values.append(None if splat else known)
+        referent = callee.referent
+        if keywords and isinstance(referent, Symbol):
+            names = self.catalog.parameters(referent)
+            for name, known in keywords.items():
+                if name in names:
+                    index = names.index(name)
+                    values += [None] * (index + 1 - len(values))
+                    values[index] = values[index] or known
+        while values and values[-1] is None:
+            values.pop()
+        return values
+
+    def hints(self, values: list[Argument | None]) -> list[str | int | Symbol | None]:
+        """
+        The argument values that result types can depend on: literals, and
+        the symbols of sites (constants).
+        """
+        hints: list[str | int | Symbol | None] = []
+        for value in values:
+            if isinstance(value, Literal):
+                hints.append(value.value)
+            elif isinstance(value, SiteValue):
+                hints.append(self.sites[value.site].target)
+            else:
+                hints.append(None)
+        return hints
+
+    def literal(self, node: tree_sitter.Node) -> Literal | None:
+        """
+        The value of a string or integer literal: strings without `f` or `b`
+        prefix, escapes decoded (not `\\N{...}`), concatenated strings joined,
+        up to `MAX_LITERAL` characters; decimal, hexadecimal, octal and
+        binary integers.
+        """
+        if node.type == "integer":
+            try:
+                return Literal(int(self.text(node).replace("_", ""), 0))
+            except ValueError:
+                return None
+        parts = node.named_children if node.type == "concatenated_string" else [node]
+        text = ""
+        for part in parts:
+            value = self.string_value(part)
+            if value is None:
+                return None
+            text += value
+        return Literal(text) if len(text) <= MAX_LITERAL else None
+
+    def string_value(self, node: tree_sitter.Node) -> str | None:
+        if node.type != "string" or not node.named_children:
+            return None
+        start = node.named_children[0]
+        prefix = self.text(start).rstrip("'\"").lower()
+        if "f" in prefix or "b" in prefix:
+            return None
+        value = ""
+        for child in node.named_children[1:-1]:
+            if child.type != "string_content":
+                return None
+            position = child.start_byte
+            for escape in child.named_children:
+                value += self.data[position : escape.start_byte].decode("utf-8")
+                sequence = self.text(escape)
+                if "r" in prefix:
+                    value += sequence
+                elif sequence.startswith("\\N"):
+                    return None
+                else:
+                    value += codecs.decode(sequence.encode("ascii"), "unicode_escape")
+                position = escape.end_byte
+            value += self.data[position : child.end_byte].decode("utf-8")
+        return value
 
     def builtin(
         self,
@@ -1493,8 +1630,13 @@ class Walker:
             self._newlines = [m.start() for m in re.finditer(b"\n", self.data)]
         return bisect.bisect_left(self._newlines, offset)
 
-    def record(self, symbol: Symbol, node: tree_sitter.Node) -> int | None:
-        """Records a site at `node` unless in a dry run; returns its index."""
+    def record(
+        self, symbol: Symbol, node: tree_sitter.Node, receiver: SiteValue | None = None
+    ) -> int | None:
+        """
+        Records a site at `node`, a member of the value `receiver` if known,
+        unless in a dry run; returns its index.
+        """
         if not self.recording:
             return None
         self.sites.append(
@@ -1504,6 +1646,7 @@ class Walker:
                 location=Location.from_node(
                     self.file, self.file_data, node, self.offset
                 ),
+                receiver=receiver,
             )
         )
         return len(self.sites) - 1

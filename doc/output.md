@@ -134,6 +134,12 @@ Per language:
   value.
 - Java: `Cipher.getInstance("AES")` is AES in ECB mode, because that is
   what the JDK's providers make.
+- JavaScript: objects and arrays written in place count, as in
+  `subtle.generateKey({ name: "AES-GCM", length: 256 }, ...)`. Properties
+  written before a `...spread` do not, since the spread may replace them. An
+  object held in a `const` counts if the function never changes it. A `const`
+  or `let` holding a literal counts where every path to its use agrees, and
+  strings joined from such values with `+` count too.
 
 ### Unknown values in reports
 
@@ -274,8 +280,9 @@ highlighted:
   - `classification` is `{}` for a call that is not a cryptographic asset.
     It is left out for an unclassified one.
 - `arguments`: the arguments whose values cryptogrep read for the finding.
-  Each has `position` (1-based, not counting a method's receiver) and
-  either:
+  Each has `position` (1-based, not counting a method's receiver),
+  `property` when the value was a property of an object argument (with dots
+  for nested objects: `hash.name`), and either:
   - `value`: the literal or constant's value as written, or
   - `uri` and `text`: the library call or constant it came from.
 

@@ -78,6 +78,14 @@ follow values through method calls and fields.
     `kf.getKeySpec(key, RSAPublicKeySpec.class)`.
   - `build` writes this for generic Java methods that return the type of a
     `Class<T>` parameter.
+  - For JavaScript, `build` writes it for overloads that take fixed strings:
+    `createCipheriv("aes-256-gcm", key, iv)` returns a `CipherGCM`.
+- `parameter_types`: for a function, method or type (its constructor), the
+  one type that an object passed at a position has, by position. Example:
+  `"connect": {"1": {"module": "node:tls", "name": "ConnectionOptions"}}`.
+  The keys of an object literal passed there are read as fields of that
+  type: `tls.connect({ minVersion: "TLSv1" })` sets
+  `ConnectionOptions.minVersion`.
 
 ## Building a catalog
 
@@ -175,6 +183,29 @@ Options for every language:
   `package-info.java`.
 - The commands in `scripts/catalogs/java-*.sh` build the shipped catalogs
   from the OpenJDK sources and Maven Central sources jars.
+
+### JavaScript and TypeScript
+
+- `build` reads TypeScript declaration files (`.d.ts`, `.d.mts`, `.d.cts`).
+  It reads no other files.
+- The module of a declaration:
+  - a `declare module "node:crypto" { … }` block declares `node:crypto`;
+  - another file with imports or exports declares the module that the
+    package's `package.json` maps it to (`exports`, `types`). Example: jose's
+    `dist/types/jwt/sign.d.ts` is `jose/jwt/sign`. `@types/a__b` declares
+    `@a/b`;
+  - a file that nothing maps is private: its names are listed where a public
+    module re-exports them;
+  - a file without imports or exports declares global names. Catalogs list
+    them under the module `globalThis`. Example: `crypto` and `CryptoKey`.
+- `export * from "m"` lists every name of `m`, once, under the module with
+  the shortest path.
+- Namespaces are types, and their declarations members: `webcrypto.Crypto`.
+- `Promise<T>` results are recorded as `T`, and `T | undefined` as `T`. A
+  method that returns `this` returns the type it is called on, also when a
+  subtype inherits it.
+- The commands in `scripts/catalogs/javascript-*.sh` build the catalogs
+  from npm packages, each checked against the registry's integrity hash.
 
 ## The classification file
 
@@ -282,6 +313,29 @@ The rules:
   mode.
 - A file's `"tables"` hold value tables that several rules share. A rule
   uses one with `{"table": "<name>"}`.
+- `"properties"`: read an object argument. Each listed property's value is
+  looked up with its own rule, and the results together fill the facts. A
+  property's rule may name the table it is in, since Web Crypto accepts
+  `"SHA-256"` and `{ name: "SHA-256" }` alike:
+
+  ```json
+  "webcrypto-hash": {
+      "strings": {"SHA-256": {"hash": "SHA-256"}},
+      "properties": {"name": {"table": "webcrypto-hash"}}
+  }
+  ```
+
+  If two properties give a fact different values, the fact stays unknown.
+- `"items"`: read an array argument. Each element is looked up with the
+  rule, and each one found is a use of its own. Example:
+  `jwt.verify(t, k, { algorithms: ["HS256", "RS256"] })` gives two
+  findings.
+
+A field that code writes carries the written value as its argument 1. So
+does a key of an object literal whose type the catalog knows. Example: in
+`tls.connect({ minVersion: "TLSv1" })` and
+`tls.DEFAULT_MIN_VERSION = "TLSv1"`, a rule for argument 1 of the field reads
+`"TLSv1"`. A field that is only read has no argument.
 
 Some arguments need no rule:
 

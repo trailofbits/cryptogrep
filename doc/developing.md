@@ -186,6 +186,26 @@ use:
 - A method of a value whose type is unknown is not reported. Examples: an
   untyped lambda parameter, or an element of a collection.
 
+### JavaScript and TypeScript
+
+- One plugin, `javascript`, reads `.js`, `.mjs`, `.cjs` and `.jsx` files with
+  the JavaScript grammar, `.ts`, `.mts` and `.cts` with the TypeScript
+  grammar, and `.tsx` with the TSX grammar. Declaration files (`.d.ts`) are
+  not scanned.
+- Imports are resolved where they run: `import`, `require("…")` and
+  `import("…")` with a literal name, TypeScript's `import x = require("…")`,
+  and named re-exports.
+- A name that no scope declares is looked up as a global, so `crypto`,
+  `window.crypto` and `globalThis.crypto` find the Web Crypto catalog.
+- The plugin tracks types through assignments, TypeScript annotations, `as`
+  and `satisfies`, `await`, destructuring, branches, `switch`, loops and
+  `try`, and the file's own classes (fields set in methods and
+  constructors, `extends` and `implements`).
+- A catalog name that only leads to a member is not a finding of its own:
+  `crypto.subtle.digest(...)` is one finding, `digest`.
+- A name that a nested function assigns is unknown in the function that
+  declares it, since the nested function may run at any time.
+
 ## The cache
 
 Cryptogrep caches results per file in `./cryptogrep.db`.
@@ -372,6 +392,14 @@ C++ name lookup and re-parsing macro bodies.
   library.
 - Assignments to a field from outside its class (`obj.x = v`) do not change
   the field's type.
+- JavaScript: names defined in another file of the project (barrels,
+  globals of other scripts), bundler and `tsconfig.json` path aliases,
+  prototype changes and `Object.assign` mixins, computed property names
+  (`obj[name]`), JSX props, Vue and Svelte files, untyped callback
+  parameters (`.then(k => k.export())`), element types of arrays and
+  `export = Class` typings are not followed. An object passed to another
+  function is assumed unchanged. The result of a function without a result
+  annotation is known only where it is called in a function body.
 - Java: overloads of a method are one symbol, and their result types
   merge; generic types are not inferred beyond type-parameter bounds and
   `Class<T>` arguments; elements of arrays and collections, untyped lambda

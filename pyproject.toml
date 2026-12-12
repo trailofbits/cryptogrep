@@ -45,6 +45,12 @@ filterwarnings = [
 
 [tool.ruff]
 line-length = 88
+# Fixtures are code to scan, written for what they exercise, not project code.
+extend-exclude = ["tests/fixtures"]
+force-exclude = true
+
+[tool.ty.src]
+exclude = ["tests/fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ANN"]

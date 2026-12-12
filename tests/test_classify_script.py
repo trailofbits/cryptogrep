@@ -568,7 +568,11 @@ def test_snapshot_lists_argument_rules_and_table_values(
         "x/evp\tGenerate #2 integer → key_bits\tRSA\tgenerate-key\t"
         "\tkey_bits=selected-by-argument:2\tsymbol"
     ) in lines
-    assert "x/evp\tGenerate #2 0\tRSA\tgenerate-key\t\t\tsymbol" in lines
+    # A value that says nothing about the key length leaves it unknown.
+    assert (
+        "x/evp\tGenerate #2 0\tRSA\tgenerate-key\t"
+        "\tkey_bits=selected-by-argument:2\tsymbol"
+    ) in lines
     assert (
         "x/evp\ttable ciphers: 'des-ede3-cbc'\t3DES-168-CBC\t\t112"
         "\tprimitive=block-cipher;mode=cbc;key_bits=168\tsymbol"

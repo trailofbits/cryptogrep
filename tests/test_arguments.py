@@ -426,6 +426,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "algorithm": unknown(1),
         "key_bits": unknown(1),
     },
+    "ChaCha": {"primitive": "aead", "algorithm": "ChaCha20-Poly1305"},
     "AeadEncrypt": {
         "primitive": "aead",
         "operation": "encrypt",
@@ -449,6 +450,7 @@ CIPHERS = {
                 "key_bits": 128,
                 "mode": "gcm",
             },
+            "aes": {"primitive": "block-cipher", "algorithm": "AES"},
             "chacha20": {
                 "primitive": "stream-cipher",
                 "algorithm": "ChaCha20",
@@ -729,3 +731,27 @@ def test_a_rule_with_facts_still_needs_a_selected_fact() -> None:
         "'f.json': modules.m.symbols.Get.arguments.1: "
         "argument 1 selects no fact of this classification"
     )
+
+
+def test_a_fact_the_algorithm_cannot_have_does_not_apply() -> None:
+    # ChaCha20 has no mode: the value need not say so.
+    [[found]] = resolved(call("Get", Literal("chacha20")))
+    assert found.classification is not None
+    assert found.classification.mode is None
+    # ChaCha20-Poly1305 has no mode either, from the receiver.
+    [_, [seal]] = resolved(call("ChaCha"), call("Seal", receiver=SiteValue(0)))
+    assert seal.classification is not None
+    assert seal.classification.mode is None
+
+
+def test_a_fact_the_algorithm_could_have_stays_unknown() -> None:
+    # AES has modes and key lengths; "aes" says neither.
+    [[found]] = resolved(call("Get", Literal("aes")))
+    assert found.classification is not None
+    assert found.classification.algorithm == "AES"
+    assert found.classification.mode == Unknown("selected-by-argument", 1)
+    assert found.classification.key_bits == Unknown("selected-by-argument", 1)
+    # An AES block gives no mode to an AEAD method.
+    [_, [seal]] = resolved(call("NewCipher"), call("Seal", receiver=SiteValue(0)))
+    assert seal.classification is not None
+    assert seal.classification.mode == Unknown("selected-by-receiver")

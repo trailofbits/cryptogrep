@@ -165,14 +165,16 @@ class _Resolver:
             if table is None:
                 return None
             if isinstance(argument.value, str):
-                return _strings(table, argument.value, position)
+                return _strings(table, argument.value, position, self.registry)
             if argument.value in table.integers:
-                return _outcome(table.integers[argument.value], position)
+                return _outcome(table.integers[argument.value], position, self.registry)
             return None
         if table is not None:
             for other in self.hits_of(argument.site):
                 if other.library == hit.library and other.symbol in table.constants:
-                    return _outcome(table.constants[other.symbol], position)
+                    return _outcome(
+                        table.constants[other.symbol], position, self.registry
+                    )
         return self.transfer(selected, argument.site)
 
     def key_length(self, hit: Hit, position: int, argument: Argument) -> Effect | None:
@@ -226,6 +228,15 @@ class _Resolver:
                     changes[name] = value
         if not changes:
             return None
+        # Selected facts the sources do not give, which their algorithm
+        # cannot have, do not apply.
+        for name in selected:
+            if name not in changes:
+                given = {n: v for n, v in changes.items() if n in _FIELDS}
+                if _cannot_have(
+                    self.registry, dataclasses.replace(Classification(), **given), name
+                ):
+                    changes[name] = None
         narrowed = {
             name: value
             for name in ("primitive", "operation")
@@ -294,11 +305,13 @@ def _selected(c: Classification, reason: str, position: int | None) -> list[str]
     ]
 
 
-def _strings(table: ValueTable, text: str, position: int) -> Effect | None:
+def _strings(
+    table: ValueTable, text: str, position: int, registry: Registry
+) -> Effect | None:
     """A string literal: one listed name, or a list of them."""
     if table.separator is None:
         outcome = table.string(text)
-        return None if outcome is None else _outcome(outcome, position)
+        return None if outcome is None else _outcome(outcome, position, registry)
     parts = [table.string(part) for part in text.split(table.separator)]
     found = [part for part in parts if part is not None]
     if len(found) < len(parts):
@@ -306,8 +319,9 @@ def _strings(table: ValueTable, text: str, position: int) -> Effect | None:
     if table.merge:
         if not all(isinstance(part, Facts) for part in found):
             return None
-        return _outcome(_merged([p for p in found if isinstance(p, Facts)]), position)
-    effects = [_outcome(part, position) for part in found]
+        merged = _merged([p for p in found if isinstance(p, Facts)])
+        return _outcome(merged, position, registry)
+    effects = [_outcome(part, position, registry) for part in found]
     return lambda c: [result for effect in effects for result in effect(c)]
 
 
@@ -332,26 +346,37 @@ def _merged(parts: list[Facts]) -> Facts:
     )
 
 
-def apply(outcome: Outcome, c: Classification, position: int) -> list[Classification]:
+def apply(
+    outcome: Outcome, c: Classification, position: int, registry: Registry
+) -> list[Classification]:
     """The classifications that `c` becomes when argument `position` has `outcome`."""
-    return _outcome(outcome, position)(c)
+    return _outcome(outcome, position, registry)(c)
 
 
-def _outcome(outcome: Outcome, position: int) -> Effect:
+def _outcome(outcome: Outcome, position: int, registry: Registry) -> Effect:
     if isinstance(outcome, tuple):
         return lambda c: list(outcome)
-    return lambda c: [_fill(c, position, outcome)]
+    return lambda c: [_fill(c, position, outcome, registry)]
 
 
-def _fill(c: Classification, position: int, facts: Facts) -> Classification:
+def _fill(
+    c: Classification, position: int, facts: Facts, registry: Registry
+) -> Classification:
     """
-    `c` with the facts that argument `position` selects taken from `facts`
-    (left out if `facts` does not give them), and its sets narrowed.
+    `c` with the facts that argument `position` selects taken from `facts`,
+    and its sets narrowed. A selected fact that `facts` does not give does
+    not apply if the resulting algorithm cannot have it, and stays unknown
+    otherwise.
     """
     given = dict(facts.facts)
+    result = dataclasses.replace(
+        c, **{n: v for n, v in given.items() if n in _FIELDS and v is not KEEP}
+    )
     changes: dict[str, object] = {}
     for name in _selected(c, "selected-by-argument", position):
         value = given.get(name)
+        if value is None and not _cannot_have(registry, result, name):
+            continue
         if value is not KEEP:
             changes[name] = value
     for name in NARROWED:
@@ -361,5 +386,61 @@ def _fill(c: Classification, position: int, facts: Facts) -> Classification:
             changes[name] = value
     return dataclasses.replace(c, **changes)
 
+
+def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
+    """
+    Whether `fact` does not apply to the classification `c` that values
+    resolved: its key length is fixed by a known curve or group, a known
+    group leaves no curve (and a curve no group), or the
+    registry says that its algorithm has no use for the fact, because it
+    fixes the fact itself (AES-GCM's mode) or the fact does not apply to its
+    kind (a mode of ChaCha20-Poly1305, a curve of RSA, a hash of AES).
+    """
+    if fact == "key_bits" and (isinstance(c.curve, str) or isinstance(c.group, str)):
+        return True
+    # A curve and a finite-field group exclude each other.
+    if (fact, isinstance(c.group, str), isinstance(c.curve, str)) in (
+        ("curve", True, False),
+        ("group", False, True),
+    ):
+        return True
+    algorithm = c.algorithm
+    if not isinstance(algorithm, str) or algorithm not in registry:
+        return False
+    a = registry.algorithm(algorithm)
+    primitives = a.primitives
+    match fact:
+        case "mode":
+            return a.mode is not None or "block-cipher" not in primitives
+        case "padding":
+            return a.padding is not None or not primitives & {
+                "block-cipher",
+                "public-key-encryption",
+                "signature",
+            }
+        case "key_bits":
+            return (
+                a.key_bits is not None
+                or a.strength == "curve"
+                or primitives <= {"hash", "xof", "rng"}
+            )
+        case "curve":
+            return a.curve is not None or a.strength != "curve"
+        case "group":
+            return "finite-field" not in a.basis
+        case "hash":
+            return a.hash is not None or primitives <= {
+                "block-cipher",
+                "stream-cipher",
+                "aead",
+                "key-wrap",
+                "hash",
+                "xof",
+                "rng",
+            }
+    return False
+
+
+_FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))
 
 __all__ = ["Resolved", "apply", "resolve"]

@@ -281,30 +281,34 @@ def argument_rows(library: Library) -> list[ArgumentRow]:
                             ArgumentRow(module, f"{label} table {name}", (c,), rule)
                         )
                         continue
-                    for value, found in _table_rows(table, c, position):
+                    for value, found in _table_rows(
+                        table, c, position, library.registry
+                    ):
                         rows.append(
                             ArgumentRow(module, f"{label} {value}", found, rule)
                         )
     for name in sorted(users):
         module, rule, c, position = users[name]
-        for value, found in _table_rows(library.tables[name], c, position):
+        for value, found in _table_rows(
+            library.tables[name], c, position, library.registry
+        ):
             rows.append(ArgumentRow(module, f"table {name}: {value}", found, rule))
     return rows
 
 
 def _table_rows(
-    table: ValueTable, c: Classification, position: int
+    table: ValueTable, c: Classification, position: int, registry: Registry
 ) -> list[tuple[str, tuple[Classification, ...]]]:
     rows = [
-        (f"'{key}'", tuple(apply(outcome, c, position)))
+        (f"'{key}'", tuple(apply(outcome, c, position, registry)))
         for key, outcome in sorted(table.strings.items())
     ]
     rows += [
-        (str(key), tuple(apply(outcome, c, position)))
+        (str(key), tuple(apply(outcome, c, position, registry)))
         for key, outcome in sorted(table.integers.items())
     ]
     rows += [
-        (key, tuple(apply(outcome, c, position)))
+        (key, tuple(apply(outcome, c, position, registry)))
         for key, outcome in sorted(table.constants.items())
     ]
     if table.key_bits_unit is not None:

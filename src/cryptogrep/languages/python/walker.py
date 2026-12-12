@@ -1,13 +1,14 @@
 """
 The Python walker: walks one file in the order its code runs, tracking what
-names refer to, and records a usage site for each expression that names a
-catalog symbol.
+names refer to on each path of control flow, and records a usage site for
+each expression that names a catalog symbol.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Generator, Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
 
 import tree_sitter
 
@@ -15,12 +16,14 @@ from ...catalog import Catalog
 from ...model import Location, SourceFile, Symbol, UsageSite
 from ...scopes import (
     UNKNOWN,
+    Binding,
     LocalFunction,
     LocalType,
     Module,
     Scope,
     Type,
     Value,
+    find_member,
 )
 from ...treesitter import node_text
 
@@ -30,6 +33,49 @@ SEPARATOR = "."
 # What an expression names: a catalog symbol, a module, or a function or
 # class of the scanned file.
 Referent = Symbol | Module | LocalType | LocalFunction | None
+
+# Targets that bind each name in them, e.g. `a, (b, *c) = v`.
+PATTERNS = {
+    "pattern_list",
+    "tuple_pattern",
+    "list_pattern",
+    "tuple",
+    "list",
+    "expression_list",
+    "parenthesized_expression",
+    "list_splat_pattern",
+    "list_splat",
+}
+# Expressions whose operands are walked from a stack: data files nest
+# containers deeper than recursion allows.
+CONTAINERS = {
+    "list",
+    "tuple",
+    "set",
+    "dictionary",
+    "pair",
+    "expression_list",
+    "argument_list",
+    "list_splat",
+    "dictionary_splat",
+    "subscript",
+    "slice",
+    "comparison_operator",
+    "not_operator",
+    "unary_operator",
+    "string",
+    "concatenated_string",
+    "interpolation",
+    "docstring",
+}
+COMPREHENSIONS = {
+    "list_comprehension",
+    "set_comprehension",
+    "dictionary_comprehension",
+    "generator_expression",
+}
+# Code that runs in scopes of its own.
+FUNCTIONS = {"function_definition", "lambda", "class_definition"}
 
 
 @dataclass(frozen=True)
@@ -43,12 +89,32 @@ class Evaluated:
 NOTHING = Evaluated()
 
 
+@dataclass
+class _Loop:
+    """The states of control flow in which a loop's body ends early."""
+
+    breaks: list[Scope] = field(default_factory=list)
+    continues: list[Scope] = field(default_factory=list)
+
+
 def _field(node: tree_sitter.Node, name: str) -> tree_sitter.Node | None:
     return node.child_by_field_name(name)
 
 
 def _fields(node: tree_sitter.Node, name: str) -> list[tree_sitter.Node]:
     return node.children_by_field_name(name)
+
+
+def _statements(node: tree_sitter.Node | None) -> list[tree_sitter.Node]:
+    """The statements of a block, or of a clause's block (`except E: ...`)."""
+    if node is None:
+        return []
+    if node.type == "block":
+        return node.named_children
+    for child in reversed(node.named_children):
+        if child.type == "block":
+            return child.named_children
+    return []
 
 
 def _single_path(binding: object) -> str | None:
@@ -60,9 +126,11 @@ def _single_path(binding: object) -> str | None:
 
 class Walker:
     """
-    Walks one Python file. Statements are walked in the order they run;
-    function bodies run later than the code around them, so they are walked
-    after it, in scopes that see the enclosing scopes' history.
+    Walks one Python file. Statements are walked in the order they run, each
+    path of control flow in a fork of the scope, and the scope continues
+    with the join of the paths that reach the end of the statement.
+    Function bodies run later than the code around them, so they are walked
+    after it, in scopes that see what the enclosing scopes ever bound.
     """
 
     def __init__(self, file: SourceFile, data: bytes, catalog: Catalog) -> None:
@@ -74,30 +142,90 @@ class Walker:
         self.star_modules: frozenset[str] = frozenset()
         # Function bodies waiting to be walked, in the order they were defined.
         self.deferred: list[Callable[[], None]] = []
+        # Whether sites are recorded: not while a walk only collects types.
+        self.recording = True
+        self.loops: list[_Loop] = []
+        # The scopes of comprehensions, which `:=` binds through.
+        self.comprehensions: set[Scope] = set()
+        # Set while a class body is walked: functions defined in it do not
+        # see the names it binds.
+        self.class_body = False
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
 
-    # Statements.
+    @contextmanager
+    def dry_run(self) -> Generator[None]:
+        """Walks code only for what it binds, recording no sites."""
+        recording = self.recording
+        self.recording = False
+        try:
+            yield
+        finally:
+            self.recording = recording
+
+    # Module and function bodies.
 
     def module(self, root: tree_sitter.Node) -> None:
         scope = Scope()
-        self.block(root.named_children, scope)
-        self.drain()
-
-    def drain(self) -> None:
-        """Walks the deferred function bodies, and those they define."""
+        declared = _first_declarations([root], {"global_statement"}, self.data)
+        self.body(root.named_children, scope, declared)
         index = 0
         while index < len(self.deferred):
             self.deferred[index]()
             index += 1
         self.deferred.clear()
 
-    def block(self, nodes: list[tree_sitter.Node], scope: Scope) -> None:
-        for node in nodes:
-            self.statement(node, scope)
+    def body(
+        self,
+        nodes: list[tree_sitter.Node],
+        scope: Scope,
+        declared: dict[str, int],
+    ) -> bool:
+        """
+        Walks a module or function body. `declared` maps names it binds that
+        other functions declare `global` or `nonlocal` to the position of
+        the first declaration: those functions may rebind them whenever they
+        run, so the names are unknown to closures, and in the body from the
+        declaration on.
+        """
+        for name in declared:
+            scope.bind(name, UNKNOWN)
+            scope.unbind(name)
+        marks = sorted((position, name) for name, position in declared.items())
+        return self.block(nodes, scope, marks)
 
-    def statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def block(
+        self,
+        nodes: list[tree_sitter.Node],
+        scope: Scope,
+        marks: list[tuple[int, str]] | None = None,
+    ) -> bool:
+        """
+        Walks statements in `scope`; returns whether the path ended (in a
+        `return`, `raise`, `break` or `continue`). Statements after the end
+        are still walked for sites, in a copy of the scope. Names in `marks`
+        become unknown before the statement that contains their position.
+        """
+        pending = list(marks or [])
+        ended = False
+        dead: Scope | None = None
+        for node in nodes:
+            while pending and pending[0][0] < node.end_byte:
+                scope.bind(pending.pop(0)[1], UNKNOWN)
+            if not ended:
+                ended = self.statement(node, scope)
+                continue
+            if dead is None:
+                dead = scope.fork()
+            loops = self.loops
+            self.loops = [_Loop()]
+            self.statement(node, dead)
+            self.loops = loops
+        return ended
+
+    def statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        """Walks a statement; returns whether the path ends in it."""
         kind = node.type
         if kind == "import_statement":
             self.import_statement(node, scope)
@@ -105,14 +233,50 @@ class Walker:
             self.import_from(node, scope)
         elif kind == "assignment":
             self.assignment(node, scope)
+        elif kind == "augmented_assignment":
+            self.augmented_assignment(node, scope)
+        elif kind == "if_statement":
+            return self.if_statement(node, scope)
+        elif kind == "for_statement":
+            return self.for_statement(node, scope)
+        elif kind == "while_statement":
+            return self.while_statement(node, scope)
+        elif kind == "try_statement":
+            return self.try_statement(node, scope)
+        elif kind == "with_statement":
+            return self.with_statement(node, scope)
+        elif kind == "match_statement":
+            return self.match_statement(node, scope)
         elif kind == "function_definition":
             self.function_definition(node, scope)
+        elif kind == "class_definition":
+            self.class_definition(node, scope)
+        elif kind == "decorated_definition":
+            self.decorated_definition(node, scope)
+        elif kind == "delete_statement":
+            self.delete_statement(node, scope)
+        elif kind in ("return_statement", "raise_statement"):
+            self.walk(node, scope)
+            return True
+        elif kind in ("break_statement", "continue_statement"):
+            if self.loops:
+                loop = self.loops[-1]
+                exits = loop.breaks if kind == "break_statement" else loop.continues
+                exits.append(scope.fork())
+            return True
         elif kind == "block":
-            self.block(node.named_children, scope)
-        elif kind in ("comment", "future_import_statement"):
-            pass
-        else:
+            return self.block(node.named_children, scope)
+        elif kind not in (
+            "comment",
+            "future_import_statement",
+            "global_statement",
+            "nonlocal_statement",
+            "pass_statement",
+        ):
             self.evaluate(node, scope)
+        return False
+
+    # Imports.
 
     def import_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
         for name in _fields(node, "name"):
@@ -144,9 +308,8 @@ class Walker:
                 # A module of the scanned project.
                 scope.bind(self.text(bound), UNKNOWN)
                 continue
-            scope.bind(
-                self.text(bound), self.module_member(module, self.text(imported))
-            )
+            member = self.module_member(module, self.text(imported))
+            scope.bind(self.text(bound), member)
 
     def module_member(self, module: str, name: str) -> Symbol | Module:
         """
@@ -158,21 +321,59 @@ class Walker:
             return symbol
         return Module(frozenset({f"{module}.{name}"}))
 
-    def assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
-        left = _field(node, "left")
-        right = _field(node, "right")
-        value = self.evaluate(right, scope) if right is not None else NOTHING
-        if left is None:
-            return
-        if left.type == "identifier":
-            scope.bind(self.text(left), self.binding(value))
-        else:
-            self.walk(left, scope)
+    # Assignments.
 
-    def binding(self, value: Evaluated) -> Module | Symbol | Value:
+    def assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
+        # `a = b = v` nests assignments on the right.
+        targets: list[tree_sitter.Node] = []
+        annotation = _field(node, "type")
+        right: tree_sitter.Node | None = node
+        while right is not None and right.type == "assignment":
+            if (left := _field(right, "left")) is not None:
+                targets.append(left)
+            right = _field(right, "right")
+        declared = self.annotation(annotation, scope) if annotation else None
+        if right is None:
+            # `a: T` binds nothing, but says what `a` holds.
+            if declared is not None and targets and targets[0].type == "identifier":
+                scope.bind(self.text(targets[0]), Value(declared))
+            return
+        value = self.evaluate(right, scope)
+        for target in targets:
+            if declared is not None:
+                self.assign(target, Evaluated(None, declared), scope)
+            elif right.type == "none" and target.type == "identifier":
+                # Using `None` as a library value fails, so no code that runs
+                # does: where the name is used, other paths' bindings hold.
+                scope.unbind(self.text(target))
+            else:
+                self.assign(target, value, scope)
+
+    def assign(self, target: tree_sitter.Node, value: Evaluated, scope: Scope) -> None:
+        """Binds the names in `target` to `value`, or to unknown values in patterns."""
+        while target.type == "parenthesized_expression" and target.named_children:
+            target = target.named_children[0]
+        if target.type == "identifier":
+            scope.bind(self.text(target), self.binding(value))
+            return
+        if target.type not in PATTERNS:
+            self.evaluate(target, scope)
+            return
+        pending = [target]
+        while pending:
+            current = pending.pop()
+            for child in current.named_children:
+                if child.type == "identifier":
+                    scope.bind(self.text(child), UNKNOWN)
+                elif child.type in PATTERNS:
+                    pending.append(child)
+                else:
+                    self.evaluate(child, scope)
+
+    def binding(self, value: Evaluated) -> Binding:
         """What a name assigned `value` refers to."""
         referent = value.referent
-        if isinstance(referent, Module):
+        if isinstance(referent, (Module, LocalType, LocalFunction)):
             return referent
         if isinstance(referent, Symbol) and (
             self.catalog.is_type(referent) or self.catalog.field_type(referent) is None
@@ -181,31 +382,381 @@ class Walker:
             return referent
         return Value(value.type)
 
-    def function_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
-        name = _field(node, "name")
-        if name is not None:
-            scope.bind(self.text(name), UNKNOWN)
+    def augmented_assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
+        if (right := _field(node, "right")) is not None:
+            self.evaluate(right, scope)
+        left = _field(node, "left")
+        if left is not None and left.type == "identifier":
+            scope.bind(self.text(left), UNKNOWN)
+        elif left is not None:
+            self.evaluate(left, scope)
+
+    def delete_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        pending = list(node.named_children)
+        while pending:
+            target = pending.pop()
+            if target.type == "identifier":
+                scope.unbind(self.text(target))
+            elif target.type in PATTERNS:
+                pending.extend(target.named_children)
+            else:
+                self.evaluate(target, scope)
+
+    # Compound statements.
+
+    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        branches: list[Scope] = []
+        # The state in which no condition so far held.
+        rest: Scope | None = scope.fork()
+        for clause in [node, *_fields(node, "alternative")]:
+            assert rest is not None
+            if clause.type == "else_clause":
+                if not self.block(_statements(_field(clause, "body")), rest):
+                    branches.append(rest)
+                rest = None
+                break
+            if (condition := _field(clause, "condition")) is not None:
+                self.evaluate(condition, rest)
+            taken = rest.fork()
+            if not self.block(_statements(_field(clause, "consequence")), taken):
+                branches.append(taken)
+        if rest is not None:
+            branches.append(rest)
+        scope.join(branches)
+        return not branches
+
+    def entry(self, scope: Scope, nodes: list[tree_sitter.Node]) -> Scope:
+        """
+        A fork of `scope` in which the names that `nodes` bind are unknown:
+        the state at the start of a loop's iteration, which sees what earlier
+        iterations bound, or of an `except` clause, whose exception may come
+        from any point of the `try` body.
+        """
+        entry = scope.fork()
+        for name in sorted(_bound_names(nodes, self.data)):
+            entry.forget(name)
+        return entry
+
+    def loop(
+        self, node: tree_sitter.Node, scope: Scope, entry: Scope, exits: list[Scope]
+    ) -> bool:
+        """
+        Walks a loop's body from `entry`, then its `else` clause. `exits` are
+        the states in which the loop's condition ends it before an iteration.
+        """
+        loop = _Loop()
+        self.loops.append(loop)
+        ended = self.block(_statements(_field(node, "body")), entry)
+        self.loops.pop()
+        exits = exits + ([] if ended else [entry]) + loop.continues
+        alternative = _field(node, "alternative")
+        if alternative is not None:
+            otherwise = scope.fork()
+            otherwise.join(exits)
+            nodes = _statements(_field(alternative, "body"))
+            exits = [] if self.block(nodes, otherwise) else [otherwise]
+        branches = exits + loop.breaks
+        scope.join(branches)
+        return not branches
+
+    def for_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        if (right := _field(node, "right")) is not None:
+            self.evaluate(right, scope)
+        entry = self.entry(scope, _statements(_field(node, "body")))
+        if (left := _field(node, "left")) is not None:
+            # Element types are not tracked.
+            self.assign(left, NOTHING, entry)
+        return self.loop(node, scope, entry, [scope.fork()])
+
+    def while_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        condition = _field(node, "condition")
+        nodes = _statements(_field(node, "body"))
+        entry = self.entry(scope, [*nodes, *([condition] if condition else [])])
+        if condition is not None:
+            self.evaluate(condition, entry)
+        # `while True:` ends only through `break`.
+        forever = condition is not None and condition.type == "true"
+        return self.loop(node, scope, entry, [] if forever else [entry.fork()])
+
+    def try_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        nodes = _statements(_field(node, "body"))
+        handler_entry = self.entry(scope, nodes)
+        body = scope.fork()
+        body_ended = self.block(nodes, body)
+        normal: list[Scope] = []
+        otherwise: tree_sitter.Node | None = None
+        final: tree_sitter.Node | None = None
+        for clause in node.named_children:
+            if clause.type in ("except_clause", "except_group_clause"):
+                handler = handler_entry.fork()
+                if not self.except_clause(clause, handler):
+                    normal.append(handler)
+            elif clause.type == "else_clause":
+                otherwise = clause
+            elif clause.type == "finally_clause":
+                final = clause
+        if not body_ended and otherwise is not None:
+            body_ended = self.block(_statements(_field(otherwise, "body")), body)
+        if not body_ended:
+            normal.append(body)
+        if final is None:
+            scope.join(normal)
+            return not normal
+        # `finally` also runs when an exception leaves the statement, from
+        # any point of the body; on that path the statement ends there. So
+        # its sites are found in the join of all paths, and the state after
+        # the statement in the join of the paths that continue.
+        everywhere = scope.fork()
+        everywhere.join([*normal, handler_entry])
+        if self.block(_statements(final), everywhere) or not normal:
+            scope.join([])
+            return True
+        after = scope.fork()
+        after.join(normal)
+        with self.dry_run():
+            self.block(_statements(final), after)
+        scope.join([after])
+        return False
+
+    def except_clause(self, clause: tree_sitter.Node, handler: Scope) -> bool:
+        """Walks an `except` clause in `handler`; returns whether its path ends."""
+        value = _field(clause, "value")
+        if value is not None and value.type == "as_pattern":
+            if value.named_children:
+                self.evaluate(value.named_children[0], handler)
+            if (alias := _field(value, "alias")) is not None:
+                for target in alias.named_children:
+                    self.assign(target, NOTHING, handler)
+        elif value is not None:
+            self.evaluate(value, handler)
+        return self.block(_statements(clause), handler)
+
+    def with_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        for clause in node.named_children:
+            if clause.type != "with_clause":
+                continue
+            for item in clause.named_children:
+                value = _field(item, "value")
+                if value is None:
+                    continue
+                if value.type == "as_pattern" and value.named_children:
+                    # `__enter__` is taken to return the object itself.
+                    entered = self.evaluate(value.named_children[0], scope)
+                    if (alias := _field(value, "alias")) is not None:
+                        for target in alias.named_children:
+                            self.assign(target, entered, scope)
+                else:
+                    self.evaluate(value, scope)
+        return self.block(_statements(_field(node, "body")), scope)
+
+    def match_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+        if (subject := _field(node, "subject")) is not None:
+            self.evaluate(subject, scope)
+        # The state in which no case matched.
+        branches = [scope.fork()]
         body = _field(node, "body")
-        if body is not None:
-            self.deferred.append(lambda: self.block(body.named_children, Scope(scope)))
+        for case in _fields(body, "alternative") if body else []:
+            branch = scope.fork()
+            for child in case.named_children:
+                if child.type == "case_pattern":
+                    for name in sorted(_captures(child, self.data)):
+                        branch.bind(name, UNKNOWN)
+                elif child.type == "if_clause":
+                    self.walk(child, branch)
+            if not self.block(_statements(_field(case, "consequence")), branch):
+                branches.append(branch)
+        scope.join(branches)
+        return False
+
+    # Functions and classes.
+
+    def closure_parent(self, scope: Scope) -> Scope:
+        """The scope that a function defined in `scope` sees: not a class body."""
+        if self.class_body and scope.parent is not None:
+            return scope.parent
+        return scope
+
+    def decorated_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        for decorator in node.named_children:
+            if decorator.type == "decorator":
+                self.walk(decorator, scope)
+        definition = _field(node, "definition")
+        if definition is not None and definition.type == "class_definition":
+            self.class_definition(definition, scope)
+        elif definition is not None:
+            self.function_definition(definition, scope)
+
+    def function_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        parameters = _field(node, "parameters")
+        names = self.parameters(parameters, scope) if parameters else []
+        if (result := _field(node, "return_type")) is not None:
+            self.annotation(result, scope)
+        if (name := _field(node, "name")) is not None:
+            scope.bind(self.text(name), UNKNOWN)
+        nodes = _statements(_field(node, "body"))
+        if self.recording:
+            parent = self.closure_parent(scope)
+            self.deferred.append(lambda: self.function_body(nodes, parent, names))
+
+    def parameters(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[str, Binding]]:
+        """
+        Walks the defaults and annotations of a parameter list, which run
+        when the function is defined, and returns its names' bindings.
+        """
+        names: list[tuple[str, Binding]] = []
+        for parameter in node.named_children:
+            binding: Binding = UNKNOWN
+            if (value := _field(parameter, "value")) is not None:
+                self.evaluate(value, scope)
+            if (annotation := _field(parameter, "type")) is not None:
+                declared = self.annotation(annotation, scope)
+                binding = UNKNOWN if declared is None else Value(declared)
+            if (name := _parameter_name(parameter)) is not None:
+                names.append((self.text(name), binding))
+        return names
+
+    def function_body(
+        self,
+        nodes: list[tree_sitter.Node],
+        parent: Scope,
+        parameters: list[tuple[str, Binding]],
+    ) -> None:
+        """Walks a function's body, which runs after the code around it."""
+        outside = _first_declarations(
+            nodes, {"global_statement", "nonlocal_statement"}, self.data, nested=False
+        )
+        local = _bound_names(nodes, self.data) | {name for name, _ in parameters}
+        local -= set(outside)
+        scope = Scope(parent, closure=True, local_names=frozenset(local))
+        for name, binding in parameters:
+            scope.bind(name, binding)
+        declared = _first_declarations(nodes, {"nonlocal_statement"}, self.data)
+        class_body = self.class_body
+        self.class_body = False
+        self.body(nodes, scope, {n: p for n, p in declared.items() if n in local})
+        self.class_body = class_body
+
+    def class_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        if (superclasses := _field(node, "superclasses")) is not None:
+            self.walk(superclasses, scope)
+        # The class body runs now, in a scope of its own.
+        inner = Scope(scope)
+        class_body = self.class_body
+        self.class_body = True
+        self.block(_statements(_field(node, "body")), inner)
+        self.class_body = class_body
+        if (name := _field(node, "name")) is not None:
+            scope.bind(self.text(name), UNKNOWN)
 
     # Expressions.
 
     def walk(self, node: tree_sitter.Node, scope: Scope) -> None:
-        """Walks the expressions in `node` for sites."""
-        for child in node.named_children:
-            self.evaluate(child, scope)
+        """
+        Walks the expressions in `node` for sites. Nested containers are
+        walked from a stack, not recursively.
+        """
+        pending = list(reversed(node.named_children))
+        while pending:
+            child = pending.pop()
+            if child.type in CONTAINERS:
+                pending.extend(reversed(child.named_children))
+            else:
+                self.evaluate(child, scope)
 
     def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+        """Walks the expression `node`; returns what it names and its type."""
         kind = node.type
         if kind == "identifier":
             return self.identifier(node, scope)
-        if kind == "attribute":
-            return self.attribute(node, scope)
-        if kind == "call":
-            return self.call(node, scope)
+        if kind in ("attribute", "call"):
+            return self.chain(node, scope)
+        if kind == "parenthesized_expression":
+            while node.type == "parenthesized_expression" and node.named_children:
+                node = node.named_children[0]
+            return self.evaluate(node, scope)
+        if kind in ("binary_operator", "boolean_operator"):
+            self.operators(node, scope)
+            return NOTHING
+        if kind == "named_expression":
+            return self.named_expression(node, scope)
+        if kind == "keyword_argument":
+            if (value := _field(node, "value")) is not None:
+                self.evaluate(value, scope)
+            return NOTHING
+        if kind == "lambda":
+            self.lambda_expression(node, scope)
+            return NOTHING
+        if kind in COMPREHENSIONS:
+            self.comprehension(node, scope)
+            return NOTHING
         self.walk(node, scope)
         return NOTHING
+
+    def operators(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        Walks a chain of binary or boolean operators. Generated code chains
+        thousands of operands, so the left operands are walked in a loop.
+        """
+        operands: list[tree_sitter.Node] = []
+        left: tree_sitter.Node | None = node
+        while left is not None and left.type == node.type:
+            if (right := _field(left, "right")) is not None:
+                operands.append(right)
+            left = _field(left, "left")
+        if left is not None:
+            self.evaluate(left, scope)
+        for operand in reversed(operands):
+            self.evaluate(operand, scope)
+
+    def named_expression(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+        value = _field(node, "value")
+        result = self.evaluate(value, scope) if value is not None else NOTHING
+        if (name := _field(node, "name")) is not None:
+            # `:=` binds in the enclosing function, also in a comprehension.
+            target = scope
+            while target in self.comprehensions and target.parent is not None:
+                target = target.parent
+            target.bind(self.text(name), self.binding(result))
+        return result
+
+    def lambda_expression(self, node: tree_sitter.Node, scope: Scope) -> None:
+        parameters = _field(node, "parameters")
+        names = self.parameters(parameters, scope) if parameters else []
+        body = _field(node, "body")
+        if body is None or not self.recording:
+            return
+        parent = self.closure_parent(scope)
+
+        def walk_body() -> None:
+            local = {name for name, _ in names} | _bound_names([body], self.data)
+            inner = Scope(parent, closure=True, local_names=frozenset(local))
+            for name, binding in names:
+                inner.bind(name, binding)
+            self.evaluate(body, inner)
+
+        self.deferred.append(walk_body)
+
+    def comprehension(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        A comprehension runs at once, in a scope of its own; its first
+        iterable is evaluated in the enclosing scope.
+        """
+        inner = Scope(scope)
+        self.comprehensions.add(inner)
+        first = True
+        for clause in node.named_children:
+            if clause.type == "for_in_clause":
+                if (right := _field(clause, "right")) is not None:
+                    self.evaluate(right, scope if first else inner)
+                first = False
+                for left in _fields(clause, "left"):
+                    self.assign(left, NOTHING, inner)
+            elif clause.type == "if_clause":
+                self.walk(clause, inner)
+        if (body := _field(node, "body")) is not None:
+            self.evaluate(body, inner)
 
     def identifier(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
         name = self.text(node)
@@ -228,38 +779,74 @@ class Walker:
             self.record(symbol, node)
         return Evaluated(symbol, self.catalog.field_type(symbol))
 
-    def attribute(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
-        operand = _field(node, "object")
-        name = _field(node, "attribute")
-        if operand is None or name is None:
-            return NOTHING
-        return self.member(self.evaluate(operand, scope), self.text(name), node)
+    def chain(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+        """
+        Walks a call `f(...)` or attribute `x.name` and the calls and
+        attributes it is applied to, as in `a.b().c.d()`. Generated code
+        chains them deeper than recursion allows, so the chain is walked in
+        a loop, innermost first.
+        """
+        links: list[tree_sitter.Node] = []
+        inner: tree_sitter.Node | None = node
+        while inner is not None and inner.type in ("attribute", "call"):
+            links.append(inner)
+            inner = _field(inner, "object" if inner.type == "attribute" else "function")
+        result = self.evaluate(inner, scope) if inner is not None else NOTHING
+        for link in reversed(links):
+            if link.type == "call":
+                result = self.call(link, result, scope)
+            elif (name := _field(link, "attribute")) is not None:
+                result = self.member(result, self.text(name), link)
+            else:
+                result = NOTHING
+        return result
 
     def member(self, owner: Evaluated, name: str, node: tree_sitter.Node) -> Evaluated:
-        """The attribute `name` of `owner`; `node` names it."""
-        if isinstance(owner.referent, Module):
-            paths = owner.referent.paths
-            symbol = Symbol(name, paths)
+        """The attribute `name` of `owner`, which `node` names."""
+        referent = owner.referent
+        if isinstance(referent, Module):
+            symbol = Symbol(name, referent.paths)
             if self.catalog.declares(symbol) or self.catalog.field_type(symbol):
                 return self.named(symbol, node)
-            return Evaluated(Module(frozenset(f"{p}.{name}" for p in paths)))
+            return Evaluated(Module(frozenset(f"{p}.{name}" for p in referent.paths)))
+        if isinstance(referent, Symbol) and self.catalog.is_type(referent):
+            # A static method, class attribute or enum member.
+            return self.catalog_member(referent, name, node)
+        if isinstance(owner.type, Symbol):
+            return self.catalog_member(owner.type, name, node)
         return NOTHING
 
-    def call(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+    def catalog_member(
+        self, owner: Symbol, name: str, node: tree_sitter.Node
+    ) -> Evaluated:
+        found = find_member(self.catalog, owner, name, SEPARATOR)
+        return NOTHING if found is None else self.named(found, node)
+
+    def call(
+        self, node: tree_sitter.Node, callee: Evaluated, scope: Scope
+    ) -> Evaluated:
+        """A call of `callee`, which is walked already."""
         function = _field(node, "function")
         arguments = _field(node, "arguments")
         values = [] if arguments is None else arguments.named_children
-        if function is None:
-            return NOTHING
-        if function.type == "identifier" and scope.lookup(self.text(function)) is None:
-            builtin = self.builtin(self.text(function), node, values, scope)
-            if builtin is not None:
-                return builtin
-        callee = self.evaluate(function, scope)
-        for value in values:
-            self.evaluate(value, scope)
-        if _single_path(callee.referent) == "importlib.import_module":
+        if (
+            function is not None
+            and function.type == "identifier"
+            and scope.lookup(self.text(function)) is None
+            and (builtin := self.builtin(self.text(function), node, values, scope))
+        ):
+            return builtin
+        if arguments is not None:
+            self.walk(arguments, scope)
+        referent = callee.referent
+        if _single_path(referent) == "importlib.import_module":
             return self.imported(values, top=False)
+        if isinstance(referent, Symbol):
+            if self.catalog.is_type(referent):
+                return Evaluated(None, referent)
+            # Python returns one value; a tuple of several is not tracked.
+            results = self.catalog.returns(referent)
+            return Evaluated(None, results[0] if len(results) == 1 else None)
         return NOTHING
 
     def builtin(
@@ -297,7 +884,7 @@ class Walker:
         """The value of a plain string literal without escapes, e.g. `"md5"`."""
         if node.type != "string" or len(node.named_children) != 3:
             return None
-        start, content, end = node.named_children
+        start, content, _ = node.named_children
         prefix = self.text(start).lower()
         if content.type != "string_content" or content.named_children:
             return None
@@ -305,8 +892,23 @@ class Walker:
             return None
         return self.text(content)
 
-    def record(self, symbol: Symbol, node: tree_sitter.Node) -> int:
-        """Records a site at `node`; returns its index."""
+    # Annotations.
+
+    def annotation(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """Walks a type annotation; returns the type it gives a value."""
+        while node.type == "type" and node.named_children:
+            node = node.named_children[0]
+        referent = self.evaluate(node, scope).referent
+        if isinstance(referent, LocalType):
+            return referent
+        if isinstance(referent, Symbol) and self.catalog.is_type(referent):
+            return referent
+        return None
+
+    def record(self, symbol: Symbol, node: tree_sitter.Node) -> int | None:
+        """Records a site at `node` unless in a dry run; returns its index."""
+        if not self.recording:
+            return None
         self.sites.append(
             UsageSite(
                 target=symbol,
@@ -315,3 +917,140 @@ class Walker:
             )
         )
         return len(self.sites) - 1
+
+
+def _parameter_name(node: tree_sitter.Node) -> tree_sitter.Node | None:
+    """The name a parameter binds: `a` in `a`, `a: T = v`, `*a` and `**a: T`."""
+    while node.type != "identifier":
+        name = _field(node, "name")
+        if name is not None:
+            node = name
+            continue
+        children = [
+            child
+            for child in node.named_children
+            if child.type
+            in ("identifier", "list_splat_pattern", "dictionary_splat_pattern")
+        ]
+        if not children:
+            return None
+        node = children[0]
+    return node
+
+
+def _walk_scope(nodes: list[tree_sitter.Node]) -> Iterator[tree_sitter.Node]:
+    """
+    The nodes under `nodes` that run in their scope: not those of nested
+    functions, lambdas and classes, apart from a function's or class's name.
+    """
+    pending = list(reversed(nodes))
+    while pending:
+        node = pending.pop()
+        yield node
+        if node.type in FUNCTIONS:
+            if (name := _field(node, "name")) is not None:
+                yield name
+            continue
+        pending.extend(reversed(node.named_children))
+
+
+def _bound_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
+    """
+    The names that `nodes` bind in their scope: assignment, loop, `with`,
+    `except` and `case` targets, imports, functions and classes, `del` and
+    `:=` targets (also inside comprehensions, which bind nothing else in
+    it).
+    """
+    names: set[str] = set()
+
+    def targets(node: tree_sitter.Node | None) -> None:
+        pending = [] if node is None else [node]
+        while pending:
+            current = pending.pop()
+            if current.type == "identifier":
+                names.add(node_text(data, current))
+            elif current.type in PATTERNS or current.type == "as_pattern_target":
+                pending.extend(current.named_children)
+
+    comprehension_depth: list[tree_sitter.Node] = []
+    for node in _walk_scope(nodes):
+        kind = node.type
+        while comprehension_depth and not _within(node, comprehension_depth[-1]):
+            comprehension_depth.pop()
+        if kind in COMPREHENSIONS:
+            comprehension_depth.append(node)
+        if kind == "named_expression":
+            targets(_field(node, "name"))
+        if comprehension_depth:
+            continue
+        if kind in FUNCTIONS:
+            targets(_field(node, "name"))
+        elif kind in ("assignment", "augmented_assignment", "for_statement"):
+            targets(_field(node, "left"))
+        elif kind == "as_pattern":
+            targets(_field(node, "alias"))
+        elif kind == "delete_statement":
+            for child in node.named_children:
+                targets(child)
+        elif kind == "import_statement":
+            for name in _fields(node, "name"):
+                if name.type == "aliased_import":
+                    targets(_field(name, "alias"))
+                else:
+                    names.add(node_text(data, name).split(".")[0])
+        elif kind == "import_from_statement":
+            for name in _fields(node, "name"):
+                alias = _field(name, "alias") if name.type == "aliased_import" else None
+                names.add(node_text(data, alias or name))
+        elif kind == "case_pattern":
+            names.update(_captures(node, data))
+    return names
+
+
+def _within(node: tree_sitter.Node, ancestor: tree_sitter.Node) -> bool:
+    return ancestor.start_byte <= node.start_byte and node.end_byte <= ancestor.end_byte
+
+
+def _captures(pattern: tree_sitter.Node, data: bytes) -> set[str]:
+    """The names a `case` pattern binds."""
+    names: set[str] = set()
+    pending = [pattern]
+    while pending:
+        node = pending.pop()
+        children = node.named_children
+        if node.type in ("class_pattern", "keyword_pattern") and children:
+            # A class pattern's class and a keyword pattern's attribute name
+            # are not bound.
+            children = children[1:]
+        elif node.type == "dotted_name":
+            # A value pattern (`Color.RED`) unless it is a single name.
+            if len(children) == 1 and node_text(data, children[0]) != "_":
+                names.add(node_text(data, children[0]))
+            continue
+        elif node.type == "identifier":
+            names.add(node_text(data, node))
+            continue
+        pending.extend(children)
+    return names
+
+
+def _first_declarations(
+    nodes: list[tree_sitter.Node], kinds: set[str], data: bytes, nested: bool = True
+) -> dict[str, int]:
+    """
+    The names that statements of `kinds` (`global_statement`,
+    `nonlocal_statement`) under `nodes` declare, with the position of the
+    first declaration; only those in the scope of `nodes` unless `nested`.
+    """
+    first: dict[str, int] = {}
+    pending = list(nodes)
+    while pending:
+        node = pending.pop()
+        if node.type in kinds:
+            for child in node.named_children:
+                if child.type == "identifier":
+                    name = node_text(data, child)
+                    first[name] = min(first.get(name, node.start_byte), node.start_byte)
+        elif nested or node.type not in FUNCTIONS:
+            pending.extend(node.named_children)
+    return first

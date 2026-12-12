@@ -1,0 +1,330 @@
+from pathlib import Path
+from typing import Any
+
+from cryptogrep.catalog import Catalog
+from cryptogrep.languages import load_plugin
+from cryptogrep.model import LocalOrigin, SourceFile
+
+
+def ref(module: str, name: str) -> dict[str, str]:
+    return {"module": module, "name": name}
+
+
+HASH = ref("hashlib", "HASH")
+CONTEXT = ref("ssl", "SSLContext")
+FLOW: dict[str, Any] = {
+    "library": "lib",
+    "version": 3,
+    "modules": {
+        "hashlib": {
+            "version": "1",
+            "symbols": ["HASH", "HASH.update", "md5", "sha256"],
+            "types": {"HASH": []},
+            "returns": {"md5": [HASH], "sha256": [HASH]},
+        },
+        "ssl": {
+            "version": "1",
+            "symbols": ["SSLContext", "SSLContext.wrap_socket", "ctx"],
+            "types": {"SSLContext": []},
+            "returns": {"ctx": [CONTEXT]},
+        },
+        "Crypto.Hash.SHA256": {"version": "1", "symbols": ["new"]},
+        "Cryptodome.Hash.SHA256": {"version": "1", "symbols": ["new"]},
+    },
+}
+IMPORTS = "from hashlib import md5, sha256\nfrom ssl import ctx\n"
+
+
+def sites(tmp_path: Path, code: str) -> list[str]:
+    """The text and target of each site after the imports, in walk order."""
+    source = tmp_path / "main.py"
+    source.write_text(IMPORTS + code)
+    catalog = Catalog()
+    catalog.add_symbols(FLOW, "test")
+    result = load_plugin("python").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    return [
+        f"{site.text} {site.target.name}"
+        for site in result.sites
+        if site.target.name not in ("md5", "sha256", "ctx")
+    ]
+
+
+def test_if_branches_join(tmp_path: Path) -> None:
+    code = (
+        "if c:\n    h = md5()\nelif d:\n    h = sha256()\n"
+        "else:\n    h = md5()\nh.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = "if c:\n    h = md5()\nelse:\n    h = ctx()\nh.update()\nh.wrap_socket()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_if_without_else(tmp_path: Path) -> None:
+    code = "h = ctx()\nif c:\n    h = md5()\nh.update()\nh.wrap_socket()\n"
+    assert sites(tmp_path, code) == []
+    code = "h = md5()\nif c:\n    h.update()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"] * 2
+
+
+def test_name_bound_on_one_path_only(tmp_path: Path) -> None:
+    code = "if c:\n    h = md5()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_conditions_are_walked_before_the_branches(tmp_path: Path) -> None:
+    code = "h = md5()\nif h.update():\n    h = ctx()\nelif h.wrap_socket():\n    pass\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_terminating_branch_is_left_out(tmp_path: Path) -> None:
+    code = (
+        "def f():\n"
+        "    h = md5()\n"
+        "    if c:\n"
+        "        h = ctx()\n"
+        "        return\n"
+        "    elif d:\n"
+        "        h = ctx()\n"
+        "        raise E\n"
+        "    h.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_dead_code_is_walked(tmp_path: Path) -> None:
+    code = "def f():\n    h = md5()\n    return\n    h.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_loop_body_entry(tmp_path: Path) -> None:
+    code = "h = md5()\nfor x in y:\n    h.update(x)\n    h = ctx()\n"
+    assert sites(tmp_path, code) == []
+    code = "h = md5()\nfor x in y:\n    h.update(x)\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"] * 2
+    code = "h = md5()\nwhile c:\n    h.update(x)\n    h = md5()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_loop_targets_are_unknown(tmp_path: Path) -> None:
+    code = "h = md5()\nfor h in y:\n    h.update()\nh.update()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_loop_exit_joins_zero_iterations_and_breaks(tmp_path: Path) -> None:
+    code = "h = md5()\nfor x in y:\n    h = ctx()\nh.update()\n"
+    assert sites(tmp_path, code) == []
+    code = "for x in y:\n    h = md5()\n    break\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = (
+        "h = md5()\nfor x in y:\n    if c:\n"
+        "        h = ctx()\n        break\nh.update()\n"
+    )
+    assert sites(tmp_path, code) == []
+    code = (
+        "h = md5()\nfor x in y:\n    if c:\n"
+        "        h = ctx()\n        continue\nh.update()\n"
+    )
+    assert sites(tmp_path, code) == []
+
+
+def test_while_else(tmp_path: Path) -> None:
+    code = "h = ctx()\nwhile c:\n    pass\nelse:\n    h = md5()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_for_else_break(tmp_path: Path) -> None:
+    # A break skips the else clause; the loop's end joins both.
+    code = (
+        "for x in y:\n"
+        "    if c:\n"
+        "        g = md5()\n"
+        "        break\n"
+        "else:\n"
+        "    g.update()\n"
+        "    g = sha256()\n"
+        "g.update()\n"
+    )
+    assert sites(tmp_path, code) == ["g.update HASH.update"]
+
+
+def test_try_import_fallback(tmp_path: Path) -> None:
+    code = (
+        "try:\n"
+        "    from Cryptodome.Hash import SHA256\n"
+        "except ImportError:\n"
+        "    from Crypto.Hash import SHA256\n"
+        "SHA256.new()\n"
+    )
+    source = tmp_path / "main.py"
+    source.write_text(code)
+    catalog = Catalog()
+    catalog.add_symbols(FLOW, "test")
+    result = load_plugin("python").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    assert [
+        (s.text, s.target.name, sorted(s.target.modules)) for s in result.sites
+    ] == [("SHA256.new", "new", ["Crypto.Hash.SHA256", "Cryptodome.Hash.SHA256"])]
+
+
+def test_none_fallback_keeps_the_import(tmp_path: Path) -> None:
+    code = (
+        "try:\n"
+        "    from hashlib import HASH\n"
+        "except ImportError:\n"
+        "    HASH = None\n"
+        "HASH.update\n"
+        "h: HASH = None\n"
+        "h.update()\n"
+    )
+    assert sites(tmp_path, code) == [
+        "HASH HASH",
+        "HASH.update HASH.update",
+        "HASH HASH",
+        "h.update HASH.update",
+    ]
+
+
+def test_except_entry_forgets_body_bindings(tmp_path: Path) -> None:
+    code = (
+        "h = md5()\n"
+        "try:\n"
+        "    h = ctx()\n"
+        "    h = md5()\n"
+        "except E as h2:\n"
+        "    h.update()\n"
+        "    h2.update()\n"
+        "    h = md5()\n"
+        "h.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = (
+        "try:\n    h = md5()\nexcept E:\n    raise\nelse:\n    h.update()\nh.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"] * 2
+
+
+def test_finally(tmp_path: Path) -> None:
+    code = "h = ctx()\ntry:\n    h = md5()\nfinally:\n    h.update()\nh.update()\n"
+    # In `finally`, `h` may still be the context (an exception in md5()).
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = "try:\n    pass\nfinally:\n    h = md5()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_with_as(tmp_path: Path) -> None:
+    code = "with ctx() as c, open(p) as (f):\n    c.wrap_socket(s)\n    f.update()\n"
+    assert sites(tmp_path, code) == ["c.wrap_socket SSLContext.wrap_socket"]
+
+
+def test_match_cases_join(tmp_path: Path) -> None:
+    code = (
+        "h = md5()\n"
+        "match x:\n"
+        "    case 1:\n"
+        "        h = sha256()\n"
+        "    case [a, h2]:\n"
+        "        h2.update()\n"
+        "h.update()\n"
+        "match x:\n"
+        "    case 1:\n"
+        "        h = ctx()\n"
+        "h.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_closures_see_final_bindings(tmp_path: Path) -> None:
+    code = "h = md5()\ndef f():\n    h.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = "h = md5()\ndef f():\n    h.update()\nh = ctx()\n"
+    assert sites(tmp_path, code) == []
+    code = "def f():\n    h.update()\nh = md5()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = "def f():\n    h = md5()\n    def g():\n        h.update()\n    return g\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_class_bodies_run_now(tmp_path: Path) -> None:
+    code = "h = md5()\nclass A:\n    h.update()\n    h = ctx()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"] * 2
+
+
+def test_function_locals_do_not_fall_through(tmp_path: Path) -> None:
+    code = "h = md5()\ndef f():\n    h.update()\n    h = 1\n"
+    assert sites(tmp_path, code) == []
+    code = "h = md5()\ndef f(h):\n    h.update()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_global_statement_clears(tmp_path: Path) -> None:
+    code = (
+        "h = md5()\n"
+        "h.update()\n"
+        "def f():\n"
+        "    global h\n"
+        "    h = ctx()\n"
+        "def g():\n"
+        "    h.update()\n"
+        "h.update()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]
+    code = (
+        "def f():\n"
+        "    h = md5()\n"
+        "    def g():\n"
+        "        nonlocal h\n"
+        "        h = ctx()\n"
+        "    g()\n"
+        "    h.update()\n"
+        "    def k():\n"
+        "        h.update()\n"
+    )
+    assert sites(tmp_path, code) == []
+
+
+def test_lambda_and_comprehension_scopes(tmp_path: Path) -> None:
+    code = (
+        "[md5(x).update() for x in y]\n"
+        "[h.update() for h in y]\n"
+        "h = md5()\n"
+        "{h.update(): h for x in y}\n"
+        "[x for x in y]\n"
+        "x.update()\n"
+        "f = lambda: h.update()\n"
+        "g = lambda h: h.update()\n"
+        "[(k := md5()) for x in y]\n"
+        "k.update()\n"
+    )
+    assert sites(tmp_path, code) == [
+        "md5(x).update HASH.update",
+        "h.update HASH.update",
+        "k.update HASH.update",
+        "h.update HASH.update",
+    ]
+
+
+def test_walrus(tmp_path: Path) -> None:
+    code = "if (h := md5()):\n    h.update()\nh.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update"] * 2
+
+
+def test_augmented_assignment_and_del_clear(tmp_path: Path) -> None:
+    code = "h = md5()\nh += x\nh.update()\ng = md5()\ndel g\ng.update()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_tuple_targets_are_unknown(tmp_path: Path) -> None:
+    code = "h = md5()\nh, g = md5(), md5()\nh.update()\n[h] = y\nh.update()\n"
+    assert sites(tmp_path, code) == []
+
+
+def test_chained_assignment(tmp_path: Path) -> None:
+    code = "h = g = md5()\nh.update()\ng.update()\n"
+    assert sites(tmp_path, code) == ["h.update HASH.update", "g.update HASH.update"]
+
+
+def test_long_chains_do_not_recurse(tmp_path: Path) -> None:
+    operands = " + ".join(['"x"'] * 5000)
+    chain = "a" + ".b()" * 2000
+    booleans = " and ".join(["c"] * 5000)
+    code = f"x = {operands}\ny = {chain}\nz = {booleans}\nmd5().update()\n"
+    assert sites(tmp_path, code) == ["md5().update HASH.update"]

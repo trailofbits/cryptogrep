@@ -211,3 +211,12 @@ def test_forks_keep_closure_and_local_names() -> None:
     assert branch.lookup("h") is None
     module.bind("g", Value(HASH))
     assert branch.lookup("g") == Value(HASH)
+
+
+def test_forget_keeps_the_history() -> None:
+    # A loop's entry: the name may hold any value it was given.
+    module = Scope()
+    module.bind("h", Value(HASH))
+    module.forget("h")
+    assert module.lookup("h") == UNKNOWN
+    assert Scope(module, closure=True).lookup("h") == Value(HASH)

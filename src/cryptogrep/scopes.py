@@ -142,6 +142,13 @@ class Scope:
         old = self._history.get(name)
         self._history[name] = binding if old is None else join_bindings(old, binding)
 
+    def forget(self, name: str) -> None:
+        """
+        Makes `name` unknown on the current path without giving it a new
+        value, e.g. where a loop's iterations meet: its history is kept.
+        """
+        self._names[name] = UNKNOWN
+
     def unbind(self, name: str) -> None:
         """Removes `name` from the current path; its history is kept."""
         self._names.pop(name, None)

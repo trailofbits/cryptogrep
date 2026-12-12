@@ -58,7 +58,8 @@ class Library:
     name: str
     symbols: dict[str, list[str]]
     versions: dict[str, str]  # module -> the catalog's version
-    # module -> the catalog's type information: `types`, `returns`, `fields`
+    # module -> the catalog's type information: `types`, `returns`, `fields`,
+    # `parameters`
     types: dict[str, dict[str, Any]]
     rules: dict[str, Rules]
     reviewed: dict[str, str | None]  # module -> the version its rules classify
@@ -96,7 +97,7 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
         result.versions[module] = entry["version"]
         result.types[module] = {
             table: entry[table]
-            for table in ("types", "returns", "fields")
+            for table in ("types", "returns", "fields", "parameters")
             if table in entry
         }
     if not path.exists():
@@ -864,6 +865,9 @@ def packet(library: Library) -> int:
                     notes.append(f"0.2: {', '.join(hints[(module, name)])}")
                 if kind := symbol_kind(library.types[module], name):
                     notes.append(kind)
+                if parameters := library.types[module].get("parameters", {}).get(name):
+                    numbered = (f"{n} `{p}`" for n, p in enumerate(parameters, 1))
+                    notes.append(f"parameters {', '.join(numbered)}")
                 print(f"- `{name}`" + (f": {'; '.join(notes)}" if notes else ""))
             print()
     return 0

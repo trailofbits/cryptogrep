@@ -133,8 +133,8 @@ class _Resolver:
         key_lengths: list[Effect] = []
         evidence: list[Evidence] = []
         for position in positions:
-            index = position - 1
-            argument = site.arguments[index] if index < len(site.arguments) else None
+            offset = position - 1
+            argument = site.arguments[offset] if offset < len(site.arguments) else None
             if argument is None:
                 continue
             key_length = self.key_length(hit, position, argument)

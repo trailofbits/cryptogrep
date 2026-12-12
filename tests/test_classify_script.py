@@ -293,6 +293,15 @@ def test_packet(catalogs: Path) -> None:
     assert "- `NewDES`: names DES" in packet
 
 
+def test_packet_numbers_the_parameters_that_the_catalog_names(catalogs: Path) -> None:
+    symbols = json.loads(json.dumps(SYMBOLS))
+    symbols["modules"]["x/cipher"]["parameters"] = {"NewAES": ["key", "size"]}
+    (catalogs / "go" / "x.json").write_text(json.dumps(symbols))
+    result = run("packet", "go", "x", "--catalogs", catalogs)
+    assert result.returncode == 0, result.stderr
+    assert "- `NewAES`: names AES; parameters 1 `key`, 2 `size`" in result.stdout
+
+
 SNAPSHOTTED = [
     ("cpp", "openssl"),
     ("go", "crypto"),

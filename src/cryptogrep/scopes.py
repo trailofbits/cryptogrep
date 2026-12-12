@@ -153,6 +153,10 @@ class Scope:
         """Removes `name` from the current path; its history is kept."""
         self._names.pop(name, None)
 
+    def names(self) -> dict[str, Binding]:
+        """The names bound in this scope on the current path, e.g. a class body's."""
+        return dict(self._names)
+
     def lookup(self, name: str) -> Binding | None:
         scope: Scope | None = self
         # Whether the code runs after the code of the scopes being searched.

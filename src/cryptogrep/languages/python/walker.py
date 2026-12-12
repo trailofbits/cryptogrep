@@ -93,6 +93,26 @@ TRANSPARENT = {
 }
 TYPING = ("typing", "typing_extensions")
 CASTS = {f"{module}.cast" for module in TYPING}
+# Decorators that return the function they decorate (or a property, whose
+# value has the function's result type); others hide what a function is.
+# Accessors of a property (`@key.setter`) are written `.setter`.
+KEEP = {
+    "staticmethod",
+    "classmethod",
+    "property",
+    "abc.abstractmethod",
+    "functools.cache",
+    "functools.cached_property",
+    "functools.lru_cache",
+    "functools.wraps",
+    *(
+        f"{module}.{name}"
+        for module in TYPING
+        for name in ("overload", "override", "final")
+    ),
+}
+PROPERTIES = {"property", "functools.cached_property"}
+ACCESSORS = {".setter", ".deleter", ".getter"}
 
 
 @dataclass(frozen=True)
@@ -186,9 +206,21 @@ class Walker:
         self.loops: list[_Loop] = []
         # The scopes of comprehensions, which `:=` binds through.
         self.comprehensions: set[Scope] = set()
-        # Set while a class body is walked: functions defined in it do not
-        # see the names it binds.
-        self.class_body = False
+        # The class whose body is being walked, if any: functions defined
+        # in it are its methods, and do not see the names it binds.
+        self.owner: LocalType | None = None
+        # The walks of the methods of `owner`'s body, and the types its
+        # annotations give its fields.
+        self.methods: list[Callable[[], None]] = []
+        self.class_annotations: dict[str, Type | None] = {}
+        # The class whose method is being walked, for `super()`.
+        self.current_class: LocalType | None = None
+        # While the methods of a class are walked for the types of the
+        # fields they assign (`self.x = v`): the class, the types assigned
+        # to each field, and the annotated types of fields.
+        self.collecting: LocalType | None = None
+        self.assigned_fields: dict[str, list[Type | None]] = {}
+        self.annotated_fields: dict[str, Type | None] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -372,6 +404,14 @@ class Walker:
                 targets.append(left)
             right = _field(right, "right")
         declared = self.annotation(annotation, scope) if annotation else None
+        if (
+            annotation is not None
+            and self.owner is not None
+            and targets
+            and targets[0].type == "identifier"
+        ):
+            # An annotated class attribute gives the type of the field.
+            self.class_annotations[self.text(targets[0])] = declared
         if right is None:
             # `a: T` binds nothing, but says what `a` holds.
             if declared is not None and targets and targets[0].type == "identifier":
@@ -380,20 +420,33 @@ class Walker:
         value = self.evaluate(right, scope)
         for target in targets:
             if declared is not None:
-                self.assign(target, Evaluated(None, declared), scope)
+                self.assign(target, Evaluated(None, declared), scope, annotated=True)
             elif right.type == "none" and target.type == "identifier":
                 # Using `None` as a library value fails, so no code that runs
                 # does: where the name is used, other paths' bindings hold.
                 scope.unbind(self.text(target))
             else:
-                self.assign(target, value, scope)
+                self.assign(target, value, scope, none=right.type == "none")
 
-    def assign(self, target: tree_sitter.Node, value: Evaluated, scope: Scope) -> None:
-        """Binds the names in `target` to `value`, or to unknown values in patterns."""
+    def assign(
+        self,
+        target: tree_sitter.Node,
+        value: Evaluated,
+        scope: Scope,
+        annotated: bool = False,
+        none: bool = False,
+    ) -> None:
+        """
+        Binds the names in `target` to `value`, or to unknown values in
+        patterns. `value` is an annotated type, or `None`.
+        """
         while target.type == "parenthesized_expression" and target.named_children:
             target = target.named_children[0]
         if target.type == "identifier":
             scope.bind(self.text(target), self.binding(value))
+            return
+        if target.type == "attribute":
+            self.assign_attribute(target, value, scope, annotated, none)
             return
         if target.type not in PATTERNS:
             self.evaluate(target, scope)
@@ -408,6 +461,29 @@ class Walker:
                     pending.append(child)
                 else:
                     self.evaluate(child, scope)
+
+    def assign_attribute(
+        self,
+        target: tree_sitter.Node,
+        value: Evaluated,
+        scope: Scope,
+        annotated: bool,
+        none: bool,
+    ) -> None:
+        """`x.name = value`: a site for the field, and a field of a class."""
+        operand = _field(target, "object")
+        name = _field(target, "attribute")
+        if operand is None or name is None:
+            return
+        owner = self.evaluate(operand, scope)
+        local = self.collecting
+        if local is not None and local in (owner.type, owner.referent):
+            # `self.name = value` or `cls.name = value` in a method.
+            if annotated:
+                self.annotated_fields[self.text(name)] = value.type
+            elif not none:
+                self.assigned_fields.setdefault(self.text(name), []).append(value.type)
+        self.member(owner, self.text(name), target)
 
     def binding(self, value: Evaluated) -> Binding:
         """What a name assigned `value` refers to."""
@@ -611,33 +687,79 @@ class Walker:
 
     def closure_parent(self, scope: Scope) -> Scope:
         """The scope that a function defined in `scope` sees: not a class body."""
-        if self.class_body and scope.parent is not None:
+        if self.owner is not None and scope.parent is not None:
             return scope.parent
         return scope
 
     def decorated_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        decorators: list[str | None] = []
         for decorator in node.named_children:
             if decorator.type == "decorator":
                 self.walk(decorator, scope)
+                decorators.append(self.decorator_name(decorator, scope))
         definition = _field(node, "definition")
         if definition is not None and definition.type == "class_definition":
             self.class_definition(definition, scope)
         elif definition is not None:
-            self.function_definition(definition, scope)
+            self.function_definition(definition, scope, decorators)
 
-    def function_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def decorator_name(self, node: tree_sitter.Node, scope: Scope) -> str | None:
+        """
+        The name of the function a decorator calls: a built-in function's
+        name, a module path (`functools.cache`), or `.setter` and the like
+        for property accessors.
+        """
+        expression = node.named_children[0] if node.named_children else None
+        if expression is not None and expression.type == "call":
+            # `@functools.lru_cache(maxsize=2)`.
+            expression = _field(expression, "function")
+        if expression is None:
+            return None
+        text = self.text(expression)
+        if expression.type == "identifier" and scope.lookup(text) is None:
+            return text
+        if expression.type == "attribute" and (name := _field(expression, "attribute")):
+            if f".{self.text(name)}" in ACCESSORS:
+                return f".{self.text(name)}"
+        with self.dry_run():
+            return _single_path(self.evaluate(expression, scope).referent)
+
+    def function_definition(
+        self,
+        node: tree_sitter.Node,
+        scope: Scope,
+        decorators: list[str | None] | None = None,
+    ) -> None:
+        decorators = decorators or []
         parameters = _field(node, "parameters")
         names = self.parameters(parameters, scope) if parameters else []
         returns: tuple[Type | None, ...] = ()
         if (result := _field(node, "return_type")) is not None:
             returns = (self.annotation(result, scope),)
         coroutine = any(child.type == "async" for child in node.children)
-        if (name := _field(node, "name")) is not None:
-            scope.bind(self.text(name), Function(returns, coroutine))
+        owner = self.owner
+        if (name := _field(node, "name")) is not None and not (
+            ACCESSORS & set(decorators)
+        ):
+            binding: Binding = Function(returns, coroutine)
+            if not all(decorator in KEEP for decorator in decorators):
+                binding = UNKNOWN
+            elif owner is not None and PROPERTIES & set(decorators):
+                binding = Value(returns[0] if returns else None)
+            scope.bind(self.text(name), binding)
+        if owner is not None and names and "staticmethod" not in decorators:
+            # `self`, or `cls` of a class method.
+            first = names[0][0]
+            names[0] = (first, owner if "classmethod" in decorators else Value(owner))
         nodes = _statements(_field(node, "body"))
-        if self.recording:
-            parent = self.closure_parent(scope)
-            self.deferred.append(lambda: self.function_body(nodes, parent, names))
+        if not self.recording:
+            return
+        parent = self.closure_parent(scope)
+
+        def walk_body() -> None:
+            self.function_body(nodes, parent, names, owner)
+
+        (self.methods if owner is not None else self.deferred).append(walk_body)
 
     def parameters(
         self, node: tree_sitter.Node, scope: Scope
@@ -663,8 +785,12 @@ class Walker:
         nodes: list[tree_sitter.Node],
         parent: Scope,
         parameters: list[tuple[str, Binding]],
+        owner: LocalType | None = None,
     ) -> None:
-        """Walks a function's body, which runs after the code around it."""
+        """
+        Walks a function's body, which runs after the code around it; `owner`
+        is the class of a method.
+        """
         outside = _first_declarations(
             nodes, {"global_statement", "nonlocal_statement"}, self.data, nested=False
         )
@@ -674,22 +800,78 @@ class Walker:
         for name, binding in parameters:
             scope.bind(name, binding)
         declared = _first_declarations(nodes, {"nonlocal_statement"}, self.data)
-        class_body = self.class_body
-        self.class_body = False
+        saved = self.owner, self.current_class
+        self.owner, self.current_class = None, owner
         self.body(nodes, scope, {n: p for n, p in declared.items() if n in local})
-        self.class_body = class_body
+        self.owner, self.current_class = saved
 
     def class_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+        name = _field(node, "name")
+        local = LocalType(self.text(name) if name is not None else "")
         if (superclasses := _field(node, "superclasses")) is not None:
-            self.walk(superclasses, scope)
+            for argument in superclasses.named_children:
+                base = self.evaluate(argument, scope).referent
+                if isinstance(base, LocalType) or (
+                    isinstance(base, Symbol) and self.catalog.is_type(base)
+                ):
+                    local.embedded.append(base)
         # The class body runs now, in a scope of its own.
         inner = Scope(scope)
-        class_body = self.class_body
-        self.class_body = True
+        saved = self.owner, self.methods, self.class_annotations
+        self.owner, self.methods, self.class_annotations = local, [], {}
         self.block(_statements(_field(node, "body")), inner)
-        self.class_body = class_body
-        if (name := _field(node, "name")) is not None:
-            scope.bind(self.text(name), UNKNOWN)
+        methods, annotations = self.methods, self.class_annotations
+        self.owner, self.methods, self.class_annotations = saved
+        for member, binding in inner.names().items():
+            if isinstance(binding, LocalFunction):
+                local.methods[member] = binding
+            elif isinstance(binding, Value):
+                local.fields[member] = binding.type
+        if name is not None:
+            scope.bind(self.text(name), local)
+        if self.recording:
+            self.deferred.append(
+                lambda: self.class_methods(local, methods, annotations)
+            )
+
+    def class_methods(
+        self,
+        local: LocalType,
+        methods: list[Callable[[], None]],
+        annotations: dict[str, Type | None],
+    ) -> None:
+        """Walks the methods of a class, once they know its fields' types."""
+        self.collect_fields(local, methods, annotations)
+        for method in methods:
+            method()
+
+    def collect_fields(
+        self,
+        local: LocalType,
+        methods: list[Callable[[], None]],
+        annotations: dict[str, Type | None],
+    ) -> None:
+        """
+        Walks the methods of a class without recording sites, for the types
+        of the fields they assign: the annotated type, else the join of every
+        assignment and the class body's binding. Assignments of `None` do
+        not count, since a library value cannot be used as `None`.
+        """
+        saved = self.collecting, self.assigned_fields, self.annotated_fields
+        self.collecting, self.assigned_fields, self.annotated_fields = local, {}, {}
+        with self.dry_run():
+            for method in methods:
+                method()
+        for name, types in self.assigned_fields.items():
+            if name in local.fields:
+                types = [local.fields[name], *types]
+            joined = types[0]
+            for value_type in types[1:]:
+                joined = join_types(joined, value_type)
+            local.fields[name] = joined
+        local.fields.update(annotations)
+        local.fields.update(self.annotated_fields)
+        self.collecting, self.assigned_fields, self.annotated_fields = saved
 
     # Expressions.
 
@@ -866,8 +1048,37 @@ class Walker:
         if isinstance(referent, Symbol) and self.catalog.is_type(referent):
             # A static method, class attribute or enum member.
             return self.catalog_member(referent, name, node)
+        if isinstance(referent, LocalType):
+            return self.local_member(referent, name, node)
         if isinstance(owner.type, Symbol):
             return self.catalog_member(owner.type, name, node)
+        if isinstance(owner.type, LocalType):
+            return self.local_member(owner.type, name, node)
+        return NOTHING
+
+    def local_member(
+        self, owner: LocalType, name: str, node: tree_sitter.Node
+    ) -> Evaluated:
+        """
+        The member `name` of a class of the file: its own methods and fields,
+        then those of its bases, breadth-first (Python's order for single
+        inheritance).
+        """
+        queue: list[Type] = [owner]
+        seen: set[LocalType] = set()
+        while queue:
+            current = queue.pop(0)
+            if isinstance(current, Symbol):
+                found = find_member(self.catalog, current, name, SEPARATOR)
+                if found is not None:
+                    return self.named(found, node)
+            elif current not in seen:
+                seen.add(current)
+                if name in current.methods:
+                    return Evaluated(current.methods[name])
+                if name in current.fields:
+                    return Evaluated(None, current.fields[name])
+                queue.extend(current.embedded)
         return NOTHING
 
     def catalog_member(
@@ -906,6 +1117,8 @@ class Walker:
             if self.catalog.is_type(referent):
                 return Evaluated(None, referent)
             results = self.catalog.returns(referent)
+        elif isinstance(referent, LocalType):
+            return Evaluated(None, referent)
         elif isinstance(referent, LocalFunction):
             results = referent.returns
         # A function returns one value; the parts of a tuple are not tracked.
@@ -926,6 +1139,21 @@ class Walker:
             for argument in arguments:
                 self.evaluate(argument, scope)
             return self.imported(arguments, top=True)
+        if name == "super":
+            # `super()` in a method, or `super(C, self)`: the members of the
+            # class's bases.
+            owner = self.current_class
+            for argument in arguments:
+                value = self.evaluate(argument, scope)
+                if argument is arguments[0]:
+                    owner = (
+                        value.referent
+                        if isinstance(value.referent, LocalType)
+                        else None
+                    )
+            if owner is None:
+                return NOTHING
+            return Evaluated(None, LocalType("super", embedded=list(owner.embedded)))
         if name == "getattr" and len(arguments) >= 2:
             owner = self.evaluate(arguments[0], scope)
             for argument in arguments[1:]:

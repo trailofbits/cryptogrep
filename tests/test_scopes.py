@@ -220,3 +220,13 @@ def test_forget_keeps_the_history() -> None:
     module.forget("h")
     assert module.lookup("h") == UNKNOWN
     assert Scope(module, closure=True).lookup("h") == Value(HASH)
+
+
+def test_names_are_those_of_the_current_path() -> None:
+    outer = Scope()
+    outer.bind("g", Value(HASH))
+    scope = Scope(outer)
+    scope.bind("h", Value(HASH))
+    scope.bind("i", Value(HASH))
+    scope.unbind("i")
+    assert scope.names() == {"h": Value(HASH)}

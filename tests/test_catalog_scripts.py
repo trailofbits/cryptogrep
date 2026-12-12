@@ -1,7 +1,9 @@
+import hashlib
 import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 COMMON = Path(__file__).parent.parent / "scripts" / "catalogs" / "common.sh"
@@ -82,6 +84,37 @@ def test_checkout_commit_rejects_another_commit(tmp_path: Path) -> None:
     git(lib, "checkout", "-q", first)
     result = checkout_commit(tmp_path, first)
     assert result.returncode == 0, result.stderr
+
+
+def maven_sources(src: Path, digest: str) -> subprocess.CompletedProcess[str]:
+    """
+    Runs common.sh's `maven_sources` of `lib-1.0-sources.jar` in `src`, and
+    lists the unpacked files.
+    """
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\nmaven_sources org.example lib 1.0 {digest} lib\n'
+        'cd "$src/lib" && find . -type f | sort\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "SRC": str(src)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_maven_sources_checks_the_digest(tmp_path: Path) -> None:
+    jar = tmp_path / "lib-1.0-sources.jar"
+    with zipfile.ZipFile(jar, "w") as archive:
+        archive.writestr("org/example/A.java", "class A {}\n")
+    digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+    result = maven_sources(tmp_path, digest)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "./org/example/A.java\n"
+    result = maven_sources(tmp_path, "0" * 64)
+    assert result.returncode != 0
+    assert result.stdout == ""
 
 
 NAMES_H = """\

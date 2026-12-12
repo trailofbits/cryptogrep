@@ -63,3 +63,22 @@ checkout_commit() {
         exit 1
     fi
 }
+
+# maven_sources GROUP ARTIFACT VERSION SHA256 DIR: the sources jar of a Maven
+# Central artifact unpacked in $src/DIR, with src a temporary directory. The
+# jar is downloaded, or taken from SRC if SRC names a directory that holds
+# it, and its SHA-256 is checked either way: sources jars have no commit to
+# pin them.
+maven_sources() {
+    jar=$2-$3-sources.jar
+    if [ -n "${SRC:-}" ]; then
+        cp "$SRC/$jar" "$tmp/$jar"
+    else
+        group=$(echo "$1" | tr . /)
+        curl -sSfL "https://repo1.maven.org/maven2/$group/$2/$3/$jar" -o "$tmp/$jar"
+    fi
+    echo "$4  $tmp/$jar" | shasum -a 256 -c - >&2
+    src=$tmp/src
+    mkdir -p "$src/$5"
+    (cd "$src/$5" && unzip -q -o "$tmp/$jar")
+}

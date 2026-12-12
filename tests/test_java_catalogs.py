@@ -5,6 +5,7 @@ from pathlib import Path
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.model import Symbol
+from cryptogrep.scopes import find_member
 
 JAVA = Path(__file__).parent.parent / "src" / "cryptogrep" / "catalogs" / "java"
 JDK = JAVA / "jdk.json"
@@ -100,4 +101,55 @@ def test_jdk_excludes() -> None:
     assert not any(s.endswith("serialVersionUID") for s in symbols)
     assert not any(
         m.startswith(("java.util", "javax.security.auth")) for m in data["modules"]
+    )
+
+
+BOUNCY_CASTLE = JAVA / "bouncycastle.json"
+BC = "org.bouncycastle"
+
+
+def ancestors(catalog: Catalog, start: Symbol) -> list[Symbol]:
+    found: list[Symbol] = []
+    queue = [start]
+    while queue:
+        current = queue.pop(0)
+        for base in catalog.bases(current):
+            if base not in found:
+                found.append(base)
+                queue.append(base)
+    return found
+
+
+def test_bouncy_castle_catalog_loads() -> None:
+    data = json.loads(BOUNCY_CASTLE.read_text())
+    assert data["library"] == "Bouncy Castle"
+    assert {e["version"] for e in data["modules"].values()} == {"1.87"}
+    modules = set(data["modules"])
+    assert f"{BC}.crypto.engines" in modules
+    assert f"{BC}.operator.jcajce" in modules
+    assert not any(
+        m.startswith((f"{BC}.asn1", f"{BC}.pqc", f"{BC}.math", f"{BC}.cms"))
+        for m in modules
+    )
+    assert BC not in modules
+
+
+def test_bouncy_castle_types_and_returns() -> None:
+    catalog = java_catalog()
+    modes = f"{BC}.crypto.modes"
+    assert catalog.returns(symbol("GCMBlockCipher.newInstance", modes)) == (
+        symbol("GCMModeCipher", modes),
+    )
+    engine = symbol("AESEngine", f"{BC}.crypto.engines")
+    assert symbol("BlockCipher", f"{BC}.crypto") in ancestors(catalog, engine)
+    builder = symbol("JcaContentSignerBuilder.build", f"{BC}.operator.jcajce")
+    assert catalog.returns(builder) == (symbol("ContentSigner", f"{BC}.operator"),)
+
+
+def test_bouncy_castle_bases_in_the_jdk_resolve_through_its_catalog() -> None:
+    catalog = java_catalog()
+    provider = symbol("BouncyCastleProvider", f"{BC}.jce.provider")
+    assert symbol("Provider", "java.security") in catalog.bases(provider)
+    assert find_member(catalog, provider, "getName", ".") == symbol(
+        "Provider.getName", "java.security"
     )

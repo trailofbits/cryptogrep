@@ -13022,16 +13022,16 @@ openssl/evp.h	table evp-ciphers: 'idea-ofb'	IDEA-OFB		128	primitive=block-cipher
 openssl/evp.h	table evp-ciphers: 'idea-ofb64'	IDEA-OFB		128	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'rc2'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc2-128'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'rc2-40'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'rc2-40-cbc'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'rc2-64'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'rc2-64-cbc'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'rc2-40'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=40	symbol
+openssl/evp.h	table evp-ciphers: 'rc2-40-cbc'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=40	symbol
+openssl/evp.h	table evp-ciphers: 'rc2-64'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=64	symbol
+openssl/evp.h	table evp-ciphers: 'rc2-64-cbc'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=64	symbol
 openssl/evp.h	table evp-ciphers: 'rc2-cbc'	RC2-CBC			primitive=block-cipher;mode=cbc;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc2-cfb'	RC2-CFB			primitive=block-cipher;mode=cfb;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc2-ecb'	RC2-ECB			primitive=block-cipher;mode=ecb;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc2-ofb'	RC2-OFB			primitive=block-cipher;mode=ofb;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc4'	RC4			primitive=stream-cipher;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	table evp-ciphers: 'rc4-40'	RC4			primitive=stream-cipher;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	table evp-ciphers: 'rc4-40'	RC4			primitive=stream-cipher;key_bits=40	symbol
 openssl/evp.h	table evp-ciphers: 'rc4-hmac-md5'	RC4			primitive=stream-cipher;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: 'rc5'	RC5-CBC			primitive=block-cipher;mode=cbc;key_bits=library-default	symbol
 openssl/evp.h	table evp-ciphers: 'rc5-cbc'	RC5-CBC			primitive=block-cipher;mode=cbc;key_bits=library-default	symbol

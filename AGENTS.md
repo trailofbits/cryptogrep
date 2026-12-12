@@ -49,6 +49,14 @@ summaries, report output) must be approved by the user before it is
 committed; approved wording is recorded in .claude/plans/ui-strings.md
 (local). Paths in user-visible text are quoted with single quotes.
 
+## README
+
+The README holds only high-level information: how to install and run the
+tool; what is covered for each language (the libraries, and briefly which
+language constructs are and are not supported); how to write policies and
+what the included policies check; and an overview of how to add support for
+another library. Formats, internals and other details belong in `doc/`.
+
 ## Tooling
 
 The project uses uv, ruff, ty and prek. All are dev dependencies locked in

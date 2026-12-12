@@ -551,3 +551,23 @@ def test_a_site_gives_one_finding_per_classification(tmp_path: Path) -> None:
     for algorithm in ("RSA", "RC4", "SHA-1"):
         assert f"  {algorithm} (Matches by location)" in report
     assert report.count("| main.go#L3-L3 ") == 3
+
+
+def test_constructions_are_not_type_references(tmp_path: Path) -> None:
+    catalog = Catalog()
+    modules = {"botan/c.h": {"version": "1.0", "symbols": ["Botan::C"], "types": {}}}
+    modules["botan/c.h"]["types"] = {"Botan::C": []}
+    catalog.add_symbols({"library": "botan", "version": 3, "modules": modules}, "")
+    c = {"symbols": {"Botan::C": {"algorithm": "AES"}}}
+    classification = {"library": "botan", "version": 3, "modules": {"botan/c.h": c}}
+    catalog.add_classification(classification, "")
+    write(
+        tmp_path / "a.cpp",
+        "#include <botan/c.h>\nvoid f(Botan::C *p) {\n  Botan::C c(1);\n}\n",
+    )
+    scanner = Scanner([load_plugin("cpp")], {"cpp": catalog})
+    findings = scanner.scan([tmp_path]).findings
+    assert [(f.location.start_line, f.type_reference) for f in findings] == [
+        (2, True),
+        (3, False),
+    ]

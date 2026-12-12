@@ -417,3 +417,29 @@ def test_cpp_smart_pointer_get_keeps_its_object(tmp_path: Path) -> None:
     )
     sites = show(scan(tmp_path, text, CPP_CATALOG, "cpp"))
     assert ("h->update", (), "@Botan::HashFunction::create") in sites
+
+
+def test_cpp_constructions_are_marked(tmp_path: Path) -> None:
+    text = (
+        "void f(Botan::Cipher *q) {\n"
+        "  Botan::Cipher a(32);\n"
+        "  Botan::Cipher b;\n"
+        "  auto p = new Botan::Cipher(16);\n"
+        "  auto n = new Botan::Cipher;\n"
+        "  Botan::Cipher(8);\n"
+        "  Botan::Cipher e{1};\n"
+        "  Botan::Cipher g(q, true, new Botan::HashFunction());\n"
+        "}\n"
+    )
+    sites = scan(tmp_path, text, CPP_CATALOG, "cpp")
+    assert [(s.text, s.location.start_line, s.construction) for s in sites] == [
+        ("Botan::Cipher", 2, False),
+        ("Botan::Cipher", 3, True),
+        ("Botan::Cipher", 4, False),
+        ("Botan::Cipher", 5, True),
+        ("Botan::Cipher", 6, True),
+        ("Botan::Cipher", 7, True),
+        ("Botan::Cipher", 8, True),
+        ("Botan::Cipher", 9, True),
+        ("Botan::HashFunction", 9, True),
+    ]

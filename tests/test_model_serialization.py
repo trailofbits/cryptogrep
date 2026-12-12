@@ -137,6 +137,15 @@ def test_usage_site_arguments_round_trip() -> None:
     assert UsageSite.from_dict(json.loads(json.dumps(data)), file) == with_arguments
 
 
+def test_usage_site_constructions_round_trip() -> None:
+    file = SourceFile(Path("/src/main.cpp"), LocalOrigin())
+    construction = dataclasses.replace(site(file), construction=True)
+    data = construction.to_dict()
+    assert data["construction"] is True
+    assert "construction" not in site(file).to_dict()
+    assert UsageSite.from_dict(json.loads(json.dumps(data)), file) == construction
+
+
 def test_integer_and_string_literals_stay_distinct() -> None:
     file = SourceFile(Path("/src/main.go"), LocalOrigin())
     one = dataclasses.replace(site(file), arguments=(Literal(1),))

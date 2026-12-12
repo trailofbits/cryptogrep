@@ -809,6 +809,7 @@ class Walker:
                         if child.type != "comment"
                     ]
                     self.arguments(constructed.site, values)
+                    self.construct(constructed.site)
                 name = declared_name(declarator)
                 if name is not None:
                     known = self.stable(
@@ -871,6 +872,7 @@ class Walker:
         values = [child for child in value.named_children if child.type != "comment"]
         if constructed is not None:
             self.arguments(constructed.site, [self.known(v, scope) for v in values])
+            self.construct(constructed.site)
             return constructed
         if isinstance(declared, Pointer) and len(values) == 1:
             return self.known(values[0], scope)
@@ -1103,6 +1105,7 @@ class Walker:
                     if child.type != "comment"
                 ]
                 self.arguments(site.site, values)
+                self.construct(site.site)
                 self.produced[_key(node)] = site
             return self.type_of(type_node, scope)
         if kind in ("cast_expression", "compound_literal_expression"):
@@ -1205,6 +1208,8 @@ class Walker:
         site = self.produced.get(_key(function)) if function is not None else None
         if site is not None:
             self.arguments(site.site, [self.known(v, scope) for v in values])
+            if self.catalog.is_type(self.sites[site.site].target):
+                self.construct(site.site)
             self.produced[_key(node)] = site
         elif (
             function is not None
@@ -1578,6 +1583,10 @@ class Walker:
             self.sites[site] = dataclasses.replace(
                 self.sites[site], arguments=tuple(values)
             )
+
+    def construct(self, site: int) -> None:
+        """Marks site number `site` as a construction of the type it names."""
+        self.sites[site] = dataclasses.replace(self.sites[site], construction=True)
 
     def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
         """

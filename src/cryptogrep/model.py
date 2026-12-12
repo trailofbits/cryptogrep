@@ -158,6 +158,9 @@ class UsageSite:
     (index 0 is argument 1, a method's receiver not counted), None where a
     value is not known, without trailing Nones. `receiver` is the value of
     the receiver of a member (`gcm` in `gcm.Seal`), if known.
+    `construction` is set when the site constructs a value of the type it
+    names, like a call (`new T(...)`, `T x(...)` in C++), rather than only
+    naming the type.
     """
 
     target: Symbol
@@ -165,6 +168,7 @@ class UsageSite:
     location: Location
     arguments: tuple[Argument | None, ...] = ()
     receiver: SiteValue | None = None
+    construction: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         """
@@ -188,6 +192,8 @@ class UsageSite:
             data["arguments"] = [_argument_data(a) for a in self.arguments]
         if self.receiver is not None:
             data["receiver"] = self.receiver.site
+        if self.construction:
+            data["construction"] = True
         return data
 
     @staticmethod
@@ -206,6 +212,7 @@ class UsageSite:
             ),
             arguments=tuple(map(_argument, data.get("arguments", ()))),
             receiver=SiteValue(data["receiver"]) if "receiver" in data else None,
+            construction=data.get("construction", False),
         )
 
 
@@ -331,8 +338,9 @@ class Finding:
     classification file covers the symbol, else the symbol's classification
     with the facts that argument values and the receiver select filled in;
     `evidence` lists those values. `columns` is how text reports show it.
-    `type_reference` is set when the symbol is a type that the site names
-    (in a declaration, a parameter, a conversion or a literal).
+    `type_reference` is set when the symbol is a type that the site only
+    names (in a declaration, a parameter, a conversion or a literal),
+    without constructing a value.
     """
 
     location: Location

@@ -237,7 +237,8 @@ class Scanner:
                             classification=result.classification,
                             columns=result.columns,
                             evidence=result.evidence,
-                            type_reference=catalog.is_type(site.target),
+                            type_reference=catalog.is_type(site.target)
+                            and not site.construction,
                         )
                     )
         return ScanResult(sorted(findings, key=Finding.sort_key), unreadable)

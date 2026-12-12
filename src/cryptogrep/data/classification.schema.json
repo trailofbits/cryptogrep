@@ -534,7 +534,7 @@
             }
         },
         "value_table": {
-            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names; 'whole' lists names that are looked up as a whole before a string is split.",
+            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names, with 'parts' the allowed numbers of names; 'whole' lists names that are looked up as a whole before a string is split.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -704,6 +704,15 @@
                         },
                         "join": {
                             "const": "list"
+                        },
+                        "parts": {
+                            "type": "array",
+                            "minItems": 1,
+                            "uniqueItems": true,
+                            "items": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
                         }
                     }
                 },
@@ -721,6 +730,15 @@
                         },
                         "join": {
                             "const": "merge"
+                        },
+                        "parts": {
+                            "type": "array",
+                            "minItems": 1,
+                            "uniqueItems": true,
+                            "items": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
                         }
                     }
                 }

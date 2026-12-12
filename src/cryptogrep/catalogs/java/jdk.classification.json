@@ -3696,7 +3696,11 @@
             "case": "insensitive",
             "split": {
                 "separator": "/",
-                "join": "merge"
+                "join": "merge",
+                "parts": [
+                    1,
+                    3
+                ]
             },
             "whole": {
                 "PBEWithMD5AndDES": [

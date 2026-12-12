@@ -459,7 +459,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "arguments": {
             "1": {
                 "case": "insensitive",
-                "split": {"separator": "/", "join": "merge"},
+                "split": {"separator": "/", "join": "merge", "parts": [1, 3]},
                 "whole": {
                     "AES": {
                         "primitive": "block-cipher",
@@ -783,6 +783,19 @@ def test_whole_entry_wins_over_split() -> None:
         "algorithm": "AES",
         "mode": "gcm",
         "padding": "none",
+        "hash": Unknown("selected-by-argument", 1),
+    }
+
+
+def test_split_parts_limits_how_many_parts_a_name_has() -> None:
+    assert jca("RSA")["algorithm"] == "RSAES-PKCS1"
+    assert jca("AES/ECB/NoPadding")["mode"] == "ecb"
+    # Two parts are not allowed: the name selects nothing.
+    assert jca("AES/ECB") == {
+        "primitive": frozenset({"aead", "block-cipher", "public-key-encryption"}),
+        "algorithm": Unknown("selected-by-argument", 1),
+        "mode": Unknown("selected-by-argument", 1),
+        "padding": Unknown("selected-by-argument", 1),
         "hash": Unknown("selected-by-argument", 1),
     }
 

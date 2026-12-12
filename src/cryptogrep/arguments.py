@@ -337,7 +337,10 @@ def _strings(
     whole = table.whole_string(text)
     if whole is not None:
         return _outcome(whole, position, registry)
-    parts = [table.string(part) for part in text.split(table.separator)]
+    names = text.split(table.separator)
+    if table.parts is not None and len(names) not in table.parts:
+        return None
+    parts = [table.string(name) for name in names]
     found = [part for part in parts if part is not None]
     if len(found) < len(parts):
         return None

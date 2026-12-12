@@ -314,6 +314,10 @@ VALID_RULES: list[object] = [
     {"split": {"separator": ":", "join": "list"}, "strings": {"aes": {}}},
     {"split": {"separator": "/", "join": "merge"}, "strings": {"aes": {}}},
     {
+        "split": {"separator": "/", "join": "merge", "parts": [1, 3]},
+        "strings": {"aes": {}},
+    },
+    {
         "split": {"separator": "/", "join": "merge"},
         "whole": {"aes": {"mode": "ecb"}},
         "strings": {"aes": {}},
@@ -361,6 +365,50 @@ RULE_ERROR = (
         ),
         (
             {"1": {"split": {"separator": ":"}, "strings": {"a": {}}}},
+            f"{ARGUMENTS}.1.split: must be "
+            '{"separator": "<text>", "join": "list"} or '
+            '{"separator": "<text>", "join": "merge"}',
+        ),
+        (
+            {
+                "1": {
+                    "split": {"separator": ":", "join": "list", "parts": []},
+                    "strings": {"a": {}},
+                }
+            },
+            f"{ARGUMENTS}.1.split: must be "
+            '{"separator": "<text>", "join": "list"} or '
+            '{"separator": "<text>", "join": "merge"}',
+        ),
+        (
+            {
+                "1": {
+                    "split": {"separator": ":", "join": "list", "parts": [0]},
+                    "strings": {"a": {}},
+                }
+            },
+            f"{ARGUMENTS}.1.split: must be "
+            '{"separator": "<text>", "join": "list"} or '
+            '{"separator": "<text>", "join": "merge"}',
+        ),
+        (
+            {
+                "1": {
+                    "split": {"separator": ":", "join": "list", "parts": [1, 1]},
+                    "strings": {"a": {}},
+                }
+            },
+            f"{ARGUMENTS}.1.split: must be "
+            '{"separator": "<text>", "join": "list"} or '
+            '{"separator": "<text>", "join": "merge"}',
+        ),
+        (
+            {
+                "1": {
+                    "split": {"separator": ":", "join": "list", "parts": ["1"]},
+                    "strings": {"a": {}},
+                }
+            },
             f"{ARGUMENTS}.1.split: must be "
             '{"separator": "<text>", "join": "list"} or '
             '{"separator": "<text>", "join": "merge"}',

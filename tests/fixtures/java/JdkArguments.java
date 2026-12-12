@@ -21,6 +21,7 @@ class JdkArguments {
         Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");  // expect: RSAES-OAEP-SHA-256 | public-key encryption |  |
         Cipher.getInstance("AES_256/GCM/NoPadding");  // expect: AES-256-GCM | AEAD |  | 256
         Cipher.getInstance(DESEDE);  // expect: 3DES-CBC | block cipher |  |
+        Cipher.getInstance("AES/CBC");  // expect:  |  |  |
         Signature.getInstance("SHA1withRSA");  // expect: RSASSA-PKCS1-SHA-1 | signature |  |
         Mac.getInstance("HmacSHA256");  // expect: HMAC-SHA-256 | MAC |  |
         KeyGenerator.getInstance("AES").init(128);  // expect: AES | AEAD or block cipher or key wrap or MAC |  |, AES-128 | AEAD or block cipher or key wrap or MAC | configure | 128

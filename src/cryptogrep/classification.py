@@ -373,7 +373,8 @@ class ValueTable:
     literals read as key lengths (`key_bits_unit` bits per unit). With
     `case_insensitive`, strings are compared after `str.casefold()`; with
     `separator`, a string is a list of names, each looked up, which are each
-    a use (`merge` false) or together one (`merge` true). A string listed
+    a use (`merge` false) or together one (`merge` true); with `parts`, a
+    list of any other number of names selects nothing. A string listed
     in `whole` is looked up as a whole before it is split: names whose parts
     do not add up to their meaning.
     """
@@ -385,6 +386,7 @@ class ValueTable:
     case_insensitive: bool = False
     separator: str | None = None
     merge: bool = False
+    parts: frozenset[int] | None = None
     whole: Mapping[str, Outcome] = dataclasses.field(default_factory=dict)
 
     @staticmethod
@@ -412,6 +414,9 @@ class ValueTable:
             case_insensitive=insensitive,
             separator=None if split is None else split["separator"],
             merge=split is not None and split["join"] == "merge",
+            parts=None
+            if split is None or "parts" not in split
+            else frozenset(split["parts"]),
             whole={
                 key.casefold() if insensitive else key: _outcome(value)
                 for key, value in data.get("whole", {}).items()

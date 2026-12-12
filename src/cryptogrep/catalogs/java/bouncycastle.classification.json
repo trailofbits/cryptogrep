@@ -29651,19 +29651,19 @@
                 },
                 "LMOtsParameters.sha256_n24_w1": {
                     "algorithm": "LMS",
-                    "hash": "SHA-256"
+                    "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w2": {
                     "algorithm": "LMS",
-                    "hash": "SHA-256"
+                    "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w4": {
                     "algorithm": "LMS",
-                    "hash": "SHA-256"
+                    "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n24_w8": {
                     "algorithm": "LMS",
-                    "hash": "SHA-256"
+                    "hash": "SHA-256-192"
                 },
                 "LMOtsParameters.sha256_n32_w1": {
                     "algorithm": "LMS",
@@ -29847,6 +29847,26 @@
                     "algorithm": "LMS",
                     "note": "an LMS tree parameter set",
                     "operation": "inspect"
+                },
+                "LMSigParameters.lms_sha256_n24_h10": {
+                    "algorithm": "LMS",
+                    "hash": "SHA-256-192"
+                },
+                "LMSigParameters.lms_sha256_n24_h15": {
+                    "algorithm": "LMS",
+                    "hash": "SHA-256-192"
+                },
+                "LMSigParameters.lms_sha256_n24_h20": {
+                    "algorithm": "LMS",
+                    "hash": "SHA-256-192"
+                },
+                "LMSigParameters.lms_sha256_n24_h25": {
+                    "algorithm": "LMS",
+                    "hash": "SHA-256-192"
+                },
+                "LMSigParameters.lms_sha256_n24_h5": {
+                    "algorithm": "LMS",
+                    "hash": "SHA-256-192"
                 },
                 "LMSigParameters.lms_shake256_n24_h10": {
                     "algorithm": "LMS",

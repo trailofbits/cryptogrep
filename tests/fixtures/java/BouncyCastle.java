@@ -5,6 +5,8 @@ import org.bouncycastle.crypto.macs.HMac;
 import org.bouncycastle.crypto.modes.GCMBlockCipher;
 import org.bouncycastle.crypto.modes.GCMModeCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
+import org.bouncycastle.crypto.params.LMOtsParameters;
+import org.bouncycastle.crypto.params.LMSigParameters;
 import org.bouncycastle.crypto.signers.ECDSASigner;
 import org.bouncycastle.crypto.signers.HMacDSAKCalculator;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -28,5 +30,11 @@ class BouncyCastle {
 
     ECDSASigner signer() {  // expect: ECDSA | signature |  |
         return new ECDSASigner(new HMacDSAKCalculator(new SHA256Digest()));  // expect: ECDSA | signature |  |,  | nonce |  |, SHA-256 | hash |  |
+    }
+
+    void lms() {
+        var tree = LMSigParameters.lms_sha256_n24_h5;  // expect: LMS-SHA-256-192 | signature |  |
+        var ots = LMOtsParameters.sha256_n24_w8;  // expect: LMS-SHA-256-192 | signature |  |
+        var full = LMSigParameters.lms_sha256_n32_h5;  // expect: LMS-SHA-256 | signature |  |
     }
 }

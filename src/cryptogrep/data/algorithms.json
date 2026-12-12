@@ -226,6 +226,12 @@
             "variants": {
                 "SHA-224": {},
                 "SHA-256": {},
+                "SHA-256-192": {
+                    "aliases": [
+                        "SHA-256/192"
+                    ],
+                    "source": "SP 800-208 (SHA-256 truncated to 192 bits)"
+                },
                 "SHA-384": {},
                 "SHA-512": {},
                 "SHA-512-224": {

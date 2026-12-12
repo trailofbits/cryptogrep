@@ -7,7 +7,14 @@ import pytest
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
-from cryptogrep.model import Literal, LocalOrigin, SiteValue, SourceFile, UsageSite
+from cryptogrep.model import (
+    Argument,
+    Literal,
+    LocalOrigin,
+    SiteValue,
+    SourceFile,
+    UsageSite,
+)
 
 
 def ref(module: str, name: str) -> dict[str, str]:
@@ -111,10 +118,10 @@ def scan(tmp_path: Path, body: str, imports: str = IMPORTS) -> list[UsageSite]:
 def show(sites: list[UsageSite]) -> list[Shown]:
     """Each site's text, its arguments and its receiver, sites shown as `@text`."""
 
-    def value(argument: Literal | SiteValue | None) -> object:
+    def value(argument: Argument | None) -> object:
         if isinstance(argument, SiteValue):
             return f"@{sites[argument.site].text}"
-        return None if argument is None else argument.value
+        return argument.value if isinstance(argument, Literal) else argument
 
     return [
         (

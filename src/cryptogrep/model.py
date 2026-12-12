@@ -137,6 +137,10 @@ class Symbol:
 # String literals longer than this are not captured as argument values
 # (they are data, such as PEM blocks, not names of algorithms).
 MAX_LITERAL = 256
+# Object literals with more properties, and array literals with more
+# elements, are not captured: they are data, not options.
+MAX_PROPERTIES = 32
+MAX_ITEMS = 32
 
 
 @dataclass(frozen=True)
@@ -157,7 +161,30 @@ class SiteValue:
     site: int
 
 
-Argument = Literal | SiteValue
+@dataclass(frozen=True)
+class ObjectValue:
+    """
+    An object literal argument (`{ name: "AES-GCM", iv }`): the known
+    values of its properties by name, in source order, None where a
+    property's value is not known. Properties written before a spread
+    (`{ name: "x", ...rest }`), which the spread may replace, are left out,
+    as are properties with computed names and methods.
+    """
+
+    properties: tuple[tuple[str, Argument | None], ...]
+
+
+@dataclass(frozen=True)
+class ArrayValue:
+    """
+    An array literal argument (`["HS256", "RS256"]`): its elements' known
+    values, None where not known (also for a spread element).
+    """
+
+    items: tuple[Argument | None, ...]
+
+
+Argument = Literal | SiteValue | ObjectValue | ArrayValue
 
 
 @dataclass(frozen=True)
@@ -236,6 +263,12 @@ def _argument_data(argument: Argument | None) -> dict[str, Any] | None:
             return {"literal": value}
         case SiteValue(site):
             return {"site": site}
+        case ObjectValue(properties):
+            return {
+                "object": [[name, _argument_data(value)] for name, value in properties]
+            }
+        case ArrayValue(items):
+            return {"array": [_argument_data(item) for item in items]}
     return None
 
 
@@ -244,6 +277,12 @@ def _argument(data: dict[str, Any] | None) -> Argument | None:
         return None
     if "literal" in data:
         return Literal(data["literal"])
+    if "object" in data:
+        return ObjectValue(
+            tuple((name, _argument(value)) for name, value in data["object"])
+        )
+    if "array" in data:
+        return ArrayValue(tuple(_argument(item) for item in data["array"]))
     return SiteValue(data["site"])
 
 

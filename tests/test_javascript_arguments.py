@@ -3,7 +3,17 @@ from pathlib import Path
 from javascript_catalog import scan_js, scanned_sites
 
 from cryptogrep.cache import Cache
-from cryptogrep.model import Argument, Literal, LocalOrigin, SiteValue, SourceFile
+from cryptogrep.model import (
+    MAX_ITEMS,
+    MAX_PROPERTIES,
+    Argument,
+    ArrayValue,
+    Literal,
+    LocalOrigin,
+    ObjectValue,
+    SiteValue,
+    SourceFile,
+)
 
 IMPORT = (
     'import * as crypto from "crypto";\n'
@@ -129,3 +139,139 @@ def test_arguments_round_trip_the_cache(tmp_path: Path) -> None:
         assert cache.get(source, "key") == result.sites
     assert any(s.arguments for s in result.sites)
     assert any(s.receiver for s in result.sites)
+
+
+def test_object_literal_argument(tmp_path: Path) -> None:
+    code = (
+        "crypto.subtle.generateKey("
+        '{ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);\n'
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.generateKey") == [
+        (
+            ObjectValue((("name", Literal("AES-GCM")), ("length", Literal(256)))),
+            None,
+            ArrayValue((Literal("encrypt"), Literal("decrypt"))),
+        )
+    ]
+
+
+def test_nested_object(tmp_path: Path) -> None:
+    code = (
+        'crypto.subtle.importKey("raw", k, '
+        '{ name: "HMAC", hash: { name: "SHA-256" } });\n'
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.importKey") == [
+        (
+            Literal("raw"),
+            None,
+            ObjectValue(
+                (
+                    ("name", Literal("HMAC")),
+                    ("hash", ObjectValue((("name", Literal("SHA-256")),))),
+                )
+            ),
+        )
+    ]
+
+
+def test_shorthand_and_unknown_values(tmp_path: Path) -> None:
+    code = (
+        'const tag = 128;\ncrypto.subtle.encrypt({ name: "AES-GCM", iv, tagLength: tag'
+        ", additionalData: f() }, k, d);\n"
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.encrypt") == [
+        (
+            ObjectValue(
+                (
+                    ("name", Literal("AES-GCM")),
+                    ("iv", None),
+                    ("tagLength", Literal(128)),
+                    ("additionalData", None),
+                )
+            ),
+        )
+    ]
+
+
+def test_spread_drops_earlier_properties(tmp_path: Path) -> None:
+    code = 'crypto.subtle.generateKey({ name: "A", ...o, length: 128 }, true, u);\n'
+    assert arguments(tmp_path, code, "SubtleCrypto.generateKey") == [
+        (ObjectValue((("length", Literal(128)),)),)
+    ]
+
+
+def test_computed_keys_and_methods_are_left_out(tmp_path: Path) -> None:
+    code = (
+        'crypto.subtle.generateKey({ [k]: "A", m() {}, get g() { return 1; }, '
+        '"name": "x", 1: "y", 0x10: "z" }, true, u);\n'
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.generateKey") == [
+        (
+            ObjectValue(
+                (("name", Literal("x")), ("1", Literal("y")), ("16", Literal("z")))
+            ),
+        )
+    ]
+
+
+def test_repeated_property_keeps_the_last(tmp_path: Path) -> None:
+    code = 'crypto.subtle.digest({ name: "SHA-1", name: "SHA-256" }, d);\n'
+    assert arguments(tmp_path, code, "SubtleCrypto.digest") == [
+        (ObjectValue((("name", Literal("SHA-256")),)),)
+    ]
+
+
+def test_const_object_carried(tmp_path: Path) -> None:
+    code = (
+        'const alg = { name: "RSA-PSS", saltLength: 32 };\n'
+        "crypto.subtle.sign(alg, k, d);\n"
+        "function f() {\n"
+        '  const b = { name: "RSA-PSS" };\n'
+        "  crypto.subtle.sign(b, k, d);\n"
+        "  b.saltLength = 64;\n"
+        "}\n"
+        "function g() {\n"
+        '  const c = { name: "RSA-PSS" };\n'
+        "  Object.assign(c, x);\n"
+        "  crypto.subtle.sign(c, k, d);\n"
+        '  const u = ["sign"];\n'
+        '  u.push("verify");\n'
+        "  crypto.subtle.sign(u, k, d);\n"
+        "}\n"
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.sign") == [
+        (ObjectValue((("name", Literal("RSA-PSS")), ("saltLength", Literal(32)))),),
+        (),
+        (),
+        (),
+    ]
+
+
+def test_array_with_spread_keeps_known_items(tmp_path: Path) -> None:
+    code = 'crypto.subtle.digest(["HS256", ...more, x, "RS256"], d);\n'
+    assert arguments(tmp_path, code, "SubtleCrypto.digest") == [
+        (ArrayValue((Literal("HS256"), None, None, Literal("RS256"))),)
+    ]
+
+
+def test_large_literals_are_not_captured(tmp_path: Path) -> None:
+    properties = ", ".join(f"p{i}: {i}" for i in range(MAX_PROPERTIES + 1))
+    items = ", ".join(str(i) for i in range(MAX_ITEMS + 1))
+    code = (
+        f"crypto.subtle.digest({{ {properties} }}, d);\n"
+        f"crypto.subtle.digest([{items}], d);\n"
+    )
+    assert arguments(tmp_path, code, "SubtleCrypto.digest") == [(), ()]
+
+
+def test_object_values_round_trip_the_cache(tmp_path: Path) -> None:
+    code = IMPORT + (
+        'crypto.subtle.generateKey({ name: "HMAC", hash: { name: "SHA-1" } }, '
+        'true, ["sign"]);\n'
+    )
+    result = scan_js(tmp_path, code)
+    source = SourceFile(tmp_path / "a.ts", LocalOrigin())
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(source, "key", result)
+    with Cache(tmp_path / "cache.db") as cache:
+        assert cache.get(source, "key") == result.sites

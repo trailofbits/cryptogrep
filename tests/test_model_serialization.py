@@ -5,11 +5,13 @@ from pathlib import Path
 
 from cryptogrep.classification import Classification, columns
 from cryptogrep.model import (
+    ArrayValue,
     Evidence,
     Finding,
     Literal,
     LocalOrigin,
     Location,
+    ObjectValue,
     SiteValue,
     SourceFile,
     Symbol,
@@ -35,6 +37,33 @@ def site(file: SourceFile) -> UsageSite:
 def test_usage_site_round_trips() -> None:
     file = SourceFile(Path("/src/main.go"), LocalOrigin())
     assert UsageSite.from_dict(site(file).to_dict(), file) == site(file)
+
+
+def test_object_and_array_values_round_trip() -> None:
+    file = SourceFile(Path("/src/a.ts"), LocalOrigin())
+    value = ObjectValue(
+        (
+            ("name", Literal("RSA-OAEP")),
+            ("hash", ObjectValue((("name", Literal("SHA-256")),))),
+            ("label", SiteValue(0)),
+            ("iv", None),
+            ("usages", ArrayValue((Literal("encrypt"), None, ArrayValue(())))),
+        )
+    )
+    with_values = dataclasses.replace(
+        site(file), arguments=(value, None, ArrayValue(()))
+    )
+    data = with_values.to_dict()
+    assert data["arguments"][0] == {
+        "object": [
+            ["name", {"literal": "RSA-OAEP"}],
+            ["hash", {"object": [["name", {"literal": "SHA-256"}]]}],
+            ["label", {"site": 0}],
+            ["iv", None],
+            ["usages", {"array": [{"literal": "encrypt"}, None, {"array": []}]}],
+        ]
+    }
+    assert UsageSite.from_dict(json.loads(json.dumps(data)), file) == with_values
 
 
 def test_serialized_usage_site_does_not_depend_on_the_file() -> None:

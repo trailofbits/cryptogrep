@@ -20,10 +20,12 @@ from cryptogrep.cache import Cache, CacheError
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
+    ArrayValue,
     FileScan,
     Literal,
     LocalOrigin,
     Location,
+    ObjectValue,
     SiteValue,
     SourceFile,
     Symbol,
@@ -448,6 +450,28 @@ def test_cache_round_trips_arguments(tmp_path: Path) -> None:
             arguments=(None, Literal("x")),
             receiver=SiteValue(1),
         ),
+    ]
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))
+        assert cache.get(file, "v1") == sites
+
+
+def test_cache_stores_object_values(tmp_path: Path) -> None:
+    file = write(tmp_path / "a.ts", "")
+    algorithm = ObjectValue(
+        (
+            ("name", Literal("HMAC")),
+            ("hash", ObjectValue((("name", Literal("SHA-256")),))),
+            ("length", None),
+        )
+    )
+    sites = [
+        UsageSite(
+            Symbol("SubtleCrypto.generateKey", frozenset({"globalThis"})),
+            "subtle.generateKey",
+            Location(file, 1, 1, 1, 19),
+            arguments=(algorithm, None, ArrayValue((Literal("sign"), None))),
+        )
     ]
     with Cache(tmp_path / "cache.db") as cache:
         cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))

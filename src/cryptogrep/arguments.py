@@ -25,7 +25,7 @@ from .classification import (
     ValueTable,
     columns,
 )
-from .model import Argument, Evidence, Literal, UsageSite
+from .model import Argument, Evidence, Literal, SiteValue, UsageSite
 from .registry import Registry
 
 # The facts a value of another site carries over, as they are; `hash` also
@@ -169,6 +169,8 @@ class _Resolver:
             if argument.value in table.integers:
                 return _outcome(table.integers[argument.value], position, self.registry)
             return None
+        if not isinstance(argument, SiteValue):
+            return None
         if table is not None:
             for other in self.hits_of(argument.site):
                 # Rules name constants without their module: a name that two
@@ -308,6 +310,8 @@ class _Resolver:
     def evidence(self, position: int | None, argument: Argument) -> Evidence:
         if isinstance(argument, Literal):
             return Evidence(position, argument.value, None, None)
+        if not isinstance(argument, SiteValue):
+            return Evidence(position, None, None, None)
         site = self.sites[argument.site]
         return Evidence(position, None, site.location, site.text)
 

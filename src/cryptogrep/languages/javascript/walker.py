@@ -23,9 +23,13 @@ import tree_sitter
 
 from ...catalog import Catalog
 from ...model import (
+    MAX_ITEMS,
+    MAX_PROPERTIES,
     Argument,
+    ArrayValue,
     Literal,
     Location,
+    ObjectValue,
     SiteValue,
     SourceFile,
     Symbol,
@@ -80,8 +84,8 @@ TRANSPARENT = frozenset(
 NULLISH = frozenset({"null", "undefined", "void", "never"})
 # Expressions that only pass on the value of the expression they hold.
 WRAPPERS = frozenset({"parenthesized_expression", "non_null_expression"})
-# Statements that end every path through them.
-JUMPS = frozenset({"return_statement", "throw_statement"})
+# Object and array literals nested deeper than this have no known value.
+MAX_DEPTH = 8
 
 # What an expression names: a catalog symbol, a module, or a function or
 # class of the scanned file.
@@ -255,6 +259,9 @@ class Walker:
         self.uncollected: list[tuple[LocalType, list[Callable[[], None]]]] = []
         self.collected: set[LocalType] = set()
         self.annotated_names: dict[LocalType, set[str]] = {}
+        # How many object and array literals the expression being walked is
+        # nested in.
+        self.depth = 0
         self.own_fields: dict[LocalType, dict[str, Type | None]] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
@@ -726,10 +733,19 @@ class Walker:
         target = _unwrap(target)
         kind = target.type
         if kind in ("identifier", "shorthand_property_identifier_pattern"):
+            name = self.text(target)
             if source is not None and _unwrap(source).type in ("null", "undefined"):
-                self.unbind(self.text(target), scope)
-            else:
-                self.bind(self.text(target), self.binding(value), scope)
+                self.unbind(name, scope)
+                return
+            frame = self.frame_of(name)
+            if (
+                isinstance(value.known, (ObjectValue, ArrayValue))
+                and frame is not None
+                and name in frame.mutated
+            ):
+                # Code may change the object, so its value is not known.
+                value = dataclasses.replace(value, known=None)
+            self.bind(name, self.binding(value), scope)
             return
         if kind in ("member_expression", "subscript_expression"):
             yield from self.assign_member(target, value, scope)
@@ -1693,8 +1709,9 @@ class Walker:
             local = yield from self.class_declaration(node, scope)
             return Evaluated(local)
         if kind == "object":
-            yield from self.object(node, scope)
-            return NOTHING
+            return Evaluated(known=(yield from self.object(node, scope)))
+        if kind == "array":
+            return Evaluated(known=(yield from self.array(node, scope)))
         if kind in ("jsx_opening_element", "jsx_self_closing_element"):
             for child in node.named_children:
                 if child is not _field(node, "name"):
@@ -1718,26 +1735,66 @@ class Walker:
         yield from self.walk(node, scope)
         return NOTHING
 
-    def object(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
-        """Walks an object literal: its keys, values and methods."""
-        for child in node.named_children:
+    def object(self, node: tree_sitter.Node, scope: Scope) -> Steps[ObjectValue | None]:
+        """
+        Walks an object literal, its keys, values and methods; returns its
+        value (see `ObjectValue`), None if it is too large or nested too deep.
+        """
+        properties: dict[str, Argument | None] = {}
+        children = [c for c in node.named_children if c.type != "comment"]
+        self.depth += 1
+        for child in children:
+            name: str | None = None
+            value = NOTHING
             if child.type == "pair":
                 key = _field(child, "key")
                 if key is not None and key.type == "computed_property_name":
                     yield from self.walk(key, scope)
-                if (value := _field(child, "value")) is not None:
-                    yield from self.evaluate(value, scope)
+                elif key is not None:
+                    name = self.property_name(key)
+                if (inner := _field(child, "value")) is not None:
+                    value = yield from self.evaluate(inner, scope)
             elif child.type == "method_definition":
                 yield from self.define_function(child, scope)
+                continue
             elif child.type == "shorthand_property_identifier":
-                yield from self.evaluate_name(child, scope)
-            elif child.type != "comment":
+                name = self.text(child)
+                value = self.identifier(child, scope)
+            elif child.type == "spread_element":
+                yield from self.walk(child, scope)
+                # The spread may replace any property written before it.
+                properties.clear()
+                continue
+            else:
                 yield from self.evaluate(child, scope)
+                continue
+            if name is not None:
+                properties.pop(name, None)
+                properties[name] = value.known
+        self.depth -= 1
+        if len(children) > MAX_PROPERTIES or self.depth >= MAX_DEPTH:
+            return None
+        return ObjectValue(tuple(properties.items()))
 
-    def evaluate_name(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
-        """A name written on its own, also as `{ name }`."""
-        return self.identifier(node, scope)
-        yield
+    def array(self, node: tree_sitter.Node, scope: Scope) -> Steps[ArrayValue | None]:
+        """
+        Walks an array literal; returns its value (see `ArrayValue`), None if
+        it is too large or nested too deep.
+        """
+        items: list[Argument | None] = []
+        self.depth += 1
+        for child in node.named_children:
+            if child.type == "comment":
+                continue
+            if child.type == "spread_element":
+                yield from self.walk(child, scope)
+                items.append(None)
+                continue
+            items.append((yield from self.evaluate(child, scope)).known)
+        self.depth -= 1
+        if len(items) > MAX_ITEMS or self.depth >= MAX_DEPTH:
+            return None
+        return ArrayValue(tuple(items))
 
     def assertion(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """`e as T`, `<T>e` and `e satisfies T`: a value of type T."""

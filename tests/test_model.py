@@ -37,13 +37,14 @@ def test_local_uri_encodes_special_characters(path: str, uri: str) -> None:
     assert location.uri == f"{uri}#L1-L2"
 
 
-def test_single_line_uri_repeats_the_line() -> None:
+def test_single_line_uri_names_the_line_once() -> None:
     location = Location(local("/src/main.go"), 7, 2, 7, 9)
-    assert location.uri == "file:///src/main.go#L7-L7"
+    assert location.uri == "file:///src/main.go#L7"
 
 
 def test_fragment_names_lines() -> None:
     assert Location(local("/src/main.go"), 3, 5, 4, 15).fragment == "L3-L4"
+    assert Location(local("/src/main.go"), 7, 2, 7, 9).fragment == "L7"
 
 
 def test_str_is_the_uri() -> None:
@@ -90,7 +91,7 @@ def test_finding_to_dict() -> None:
     sha512 = Classification.from_data({"algorithm": "SHA-512", "operation": "hash"})
     assert finding(sha512).relative_path == Path("pkg/main.go")
     assert finding(sha512).to_dict(default_registry()) == {
-        "uri": "file:///src/pkg/main.go#L3-L3",
+        "uri": "file:///src/pkg/main.go#L3",
         "text": "sha512.New",
         "library": "crypto",
         "module": "crypto/sha512",

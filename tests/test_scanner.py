@@ -482,7 +482,7 @@ def test_scan_gives_files_under_a_root_its_origin(
     assert finding.location.file == SourceFile(tmp_path / "pkg" / "main.go", origin)
     assert finding.relative_path == Path("pkg/main.go")
     assert str(finding.location) == (
-        f"https://github.com/o/r/blob/{SHA}/pkg/main.go#L3-L3"
+        f"https://github.com/o/r/blob/{SHA}/pkg/main.go#L3"
     )
 
 
@@ -492,8 +492,8 @@ def test_scan_mixes_local_and_remote_roots(scanner: Scanner, tmp_path: Path) -> 
     remote = ScanRoot(tmp_path / "checkout", git_origin(tmp_path / "checkout"))
     findings = scanner.scan([tmp_path / "local", remote]).findings
     assert [str(f.location) for f in findings] == [
-        f"https://github.com/o/r/blob/{SHA}/b.go#L3-L3",
-        f"{(tmp_path / 'local' / 'a.go').as_uri()}#L3-L3",
+        f"https://github.com/o/r/blob/{SHA}/b.go#L3",
+        f"{(tmp_path / 'local' / 'a.go').as_uri()}#L3",
     ]
 
 
@@ -550,7 +550,7 @@ def test_a_site_gives_one_finding_per_classification(tmp_path: Path) -> None:
     report = click.unstyle(algorithm_report(findings))
     for algorithm in ("RSA", "RC4", "SHA-1"):
         assert f"  {algorithm} (Matches by location)" in report
-    assert report.count("| main.go#L3-L3 ") == 3
+    assert report.count("| main.go#L3 ") == 3
 
 
 def test_constructions_are_not_type_references(tmp_path: Path) -> None:

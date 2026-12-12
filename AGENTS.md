@@ -85,7 +85,8 @@ explain why in a comment when you do.
   file's origin: `file:///path/to/file#L12-L14` for local files, and a
   permalink at the scanned commit for files from a remote Git repository.
   JSON output identifies a location by this URI alone; text reports show
-  `relative/path#L12-L14`. Columns are never shown to users.
+  `relative/path#L12-L14`. A single line is `#L12` in both (each host's
+  single-line form in permalinks). Columns are never shown to users.
 - Every usage site targets a `Symbol`: a name relative to its module plus
   the modules that may export it. Do not add other kinds of targets.
 - Method calls (planned) are resolved by the language plugin: it tracks the

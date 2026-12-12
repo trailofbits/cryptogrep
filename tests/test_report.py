@@ -131,7 +131,7 @@ def test_algorithm_report() -> None:
         border,
         "| Location                  | Operation       |    Bits |",
         border,
-        "| b.go#L1-L1                |                 |         |",
+        "| b.go#L1                   |                 |         |",
         border,
     ]
 
@@ -139,8 +139,8 @@ def test_algorithm_report() -> None:
 def test_algorithm_report_filters_by_pattern() -> None:
     report = click.unstyle(algorithm_report(FINDINGS, "MD?"))
     assert "AES" not in report
-    assert "| a.go#L3-L3                | hash            |         |" in report
-    assert "| a.go#L4-L4 " in report
+    assert "| a.go#L3                   | hash            |         |" in report
+    assert "| a.go#L4    " in report
 
 
 def test_default_glob_selects_every_algorithm() -> None:
@@ -172,7 +172,7 @@ def test_unknown_cells_are_empty() -> None:
         "| AES                            |                 |         |     1 |",
     ]
     operation = click.unstyle(operation_report(findings))
-    assert "| a.go#L1-L1                |                 |         |\n" in operation
+    assert "| a.go#L1                   |                 |         |\n" in operation
 
 
 def test_unknown_algorithm_titles_read_unknown() -> None:
@@ -182,7 +182,7 @@ def test_unknown_algorithm_titles_read_unknown() -> None:
     for pattern in ("*", "unknown"):
         report = click.unstyle(algorithm_report(findings, pattern))
         assert report.startswith("\n  unknown (Matches by location)\n")
-        assert "| a.go#L1-L1                |                 |         |\n" in report
+        assert "| a.go#L1                   |                 |         |\n" in report
 
 
 def test_empty_report() -> None:
@@ -197,8 +197,8 @@ def test_operation_report() -> None:
         border,
         "| Location                  | Algorithm       |    Bits |",
         border,
-        "| a.go#L3-L3                | MD5             |         |",
-        "| a.go#L4-L4                | MD5             |         |",
+        "| a.go#L3                   | MD5             |         |",
+        "| a.go#L4                   | MD5             |         |",
         border,
     ]
 
@@ -222,7 +222,7 @@ def test_operation_report_orders_operations_as_the_vocabulary() -> None:
 def test_operation_report_lists_uses_under_each_possible_operation() -> None:
     signs = {"algorithm": "Ed25519", "operation": ["sign", "verify"]}
     report = click.unstyle(operation_report([finding("b.go", 7, signs)]))
-    row = "| b.go#L7-L7                | Ed25519         |     128 |"
+    row = "| b.go#L7                   | Ed25519         |     128 |"
     assert report.count(row) == 2
     assert "\n  sign (Matches by location)\n" in report
     assert "\n  verify (Matches by location)\n" in report
@@ -245,7 +245,7 @@ def test_operation_report_sorts_rows_by_location() -> None:
     ]
     report = click.unstyle(operation_report(findings))
     locations = [line.split()[1] for line in report.split("\n") if ".go#" in line]
-    assert locations == ["a.go#L2-L2", "a.go#L9-L9", "b.go#L1-L1"]
+    assert locations == ["a.go#L2", "a.go#L9", "b.go#L1"]
 
 
 def test_operation_report_filters_by_pattern() -> None:
@@ -264,7 +264,7 @@ def test_operation_report_flags_titles_and_rows() -> None:
     findings = [finding("a.go", 3, MD5), finding("a.go", 4, MD5, library="other")]
     report = operation_report(findings, flagged=lambda f: f.library == "other")
     assert report.startswith("\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n")
-    assert "| a.go#L3-L3                | MD5             |         |\n" in report
+    assert "| a.go#L3                   | MD5             |         |\n" in report
     assert "| \x1b[31mMD5            \x1b[0m | \x1b[31m       \x1b[0m | 💥\n" in report
 
 
@@ -273,7 +273,7 @@ def test_operation_and_algorithm_reports_share_column_widths() -> None:
     findings = [finding("a/very/long/path/to/the/file.go", 1, wide)]
     operation = click.unstyle(operation_report(findings)).split("\n")
     algorithm = click.unstyle(algorithm_report(findings)).split("\n")
-    assert len(operation[2]) == len(algorithm[2]) == 69
+    assert len(operation[2]) == len(algorithm[2]) == 66
 
 
 def test_algorithm_report_marks_flagged_rows() -> None:
@@ -285,8 +285,8 @@ def test_algorithm_report_marks_flagged_rows() -> None:
         "| \x1b[33mLocation                 \x1b[0m | \x1b[33mOperation      \x1b[0m"
         " | \x1b[33m   Bits\x1b[0m |\n"
         "+-------------------------------------------------------+\n"
-        "| a.go#L3-L3                | hash            |         |\n"
-        "| \x1b[31ma.go#L4-L4               \x1b[0m | \x1b[31mhash           \x1b[0m"
+        "| a.go#L3                   | hash            |         |\n"
+        "| \x1b[31ma.go#L4                  \x1b[0m | \x1b[31mhash           \x1b[0m"
         " | \x1b[31m       \x1b[0m | 💥\n"
         "+-------------------------------------------------------+"
     )
@@ -301,8 +301,8 @@ def test_operation_report_marks_flagged_rows() -> None:
         "| \x1b[33mLocation                 \x1b[0m | \x1b[33mAlgorithm      \x1b[0m"
         " | \x1b[33m   Bits\x1b[0m |\n"
         "+-------------------------------------------------------+\n"
-        "| a.go#L3-L3                | MD5             |         |\n"
-        "| \x1b[31ma.go#L4-L4               \x1b[0m | \x1b[31mMD5            \x1b[0m"
+        "| a.go#L3                   | MD5             |         |\n"
+        "| \x1b[31ma.go#L4                  \x1b[0m | \x1b[31mMD5            \x1b[0m"
         " | \x1b[31m       \x1b[0m | 💥\n"
         "+-------------------------------------------------------+"
     )
@@ -415,7 +415,7 @@ POLICY_REPORT = (
     + "+"
     + "-" * 88
     + "+\n"
-    + "| a.go#L3-L3                | MD5                            | hash   "
+    + "| a.go#L3                   | MD5                            | hash   "
     + "         |         |\n"
     + "+"
     + "-" * 88
@@ -430,7 +430,7 @@ POLICY_REPORT = (
     + "+"
     + "-" * 88
     + "+\n"
-    + "| a.go#L3-L3                | MD5                            | hash   "
+    + "| a.go#L3                   | MD5                            | hash   "
     + "         |         |\n"
     + "+"
     + "-" * 88
@@ -445,7 +445,7 @@ POLICY_REPORT = (
     + "+"
     + "-" * 88
     + "+\n"
-    + "| b.go#L1-L1                | DES                            | encrypt"
+    + "| b.go#L1                   | DES                            | encrypt"
     + "         |      56 |\n"
     + "+"
     + "-" * 88
@@ -460,7 +460,7 @@ POLICY_REPORT = (
     + "+"
     + "-" * 88
     + "+\n"
-    + "| b.go#L1-L1                | DES                            | encrypt"
+    + "| b.go#L1                   | DES                            | encrypt"
     + "         |      56 |\n"
     + "+"
     + "-" * 88
@@ -475,7 +475,7 @@ POLICY_REPORT = (
     + "+"
     + "-" * 137
     + "+\n"
-    + "| e.go#L9-L9                | unclassified                   |        "
+    + "| e.go#L9                   | unclassified                   |        "
     + "         |         | family: unclassified, algorithm: unclassified  |\n"
     + "+"
     + "-" * 137
@@ -491,9 +491,9 @@ POLICY_REPORT = (
     + "+"
     + "-" * 137
     + "+\n"
-    + "| d.go#L5-L5                | ECDSA or RSA                   | sign   "
+    + "| d.go#L5                   | ECDSA or RSA                   | sign   "
     + "         |         | basis: elliptic-curve or integer-factorization |\n"
-    + "| e.go#L9-L9                | unclassified                   |        "
+    + "| e.go#L9                   | unclassified                   |        "
     + "         |         | basis: unclassified                            |\n"
     + "+"
     + "-" * 137

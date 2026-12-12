@@ -113,7 +113,7 @@ def test_scan_prints_json_findings() -> None:
     assert aes["arguments"] == [
         {
             "position": 1,
-            "uri": f"{FIXTURE.as_uri()}#L14-L14",
+            "uri": f"{FIXTURE.as_uri()}#L14",
             "text": "aes.NewCipher",
         }
     ]
@@ -143,7 +143,7 @@ def test_scan_json_has_only_uri_locations() -> None:
         ]
         assert keys[6:] in ([], ["arguments"], ["receiver"], ["arguments", "receiver"])
     assert any(
-        f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14-L14"
+        f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14"
         for f in findings
     )
 
@@ -432,9 +432,9 @@ def test_scan_continues_without_a_cache_that_is_busy(
         (["libraries"], "OpenSSL (API use by library)"),
         (["libraries"], "| Algorithm "),
         (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
-        (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5-L5"),
+        (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
         (["operation"], "hash (Matches by location)\n"),
-        (["operation"], "| Location                     | Algorithm "),
+        (["operation"], "| Location                  | Algorithm "),
         (["operation", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )
@@ -807,7 +807,7 @@ def test_scan_a_remote_repository_with_permalinks(github: Path, spec: str) -> No
     assert result.exit_code == 0, result.output
     sha = commit(github)
     assert [(f["uri"], f["text"]) for f in json.loads(result.stdout)] == [
-        (f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3-L3", "md5.Sum")
+        (f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3", "md5.Sum")
     ]
 
 
@@ -861,8 +861,8 @@ def test_scan_mixes_local_and_remote_paths(github: Path, tmp_path: Path) -> None
     )
     assert result.exit_code == 0, result.output
     assert sorted(f["uri"] for f in json.loads(result.stdout)) == [
-        f"{local.as_uri()}#L3-L3",
-        f"https://github.com/o/r/blob/{commit(github)}/pkg/main.go#L3-L3",
+        f"{local.as_uri()}#L3",
+        f"https://github.com/o/r/blob/{commit(github)}/pkg/main.go#L3",
     ]
 
 
@@ -881,7 +881,7 @@ def test_a_remote_repository_is_scanned_once(github: Path, temporary: Path) -> N
     assert result.exit_code == 0, result.output
     sha = commit(github)
     assert [f["uri"] for f in json.loads(result.stdout)] == [
-        f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3-L3"
+        f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3"
     ]
     assert result.stderr.count("cloning ") == 2
     assert result.stderr.count(f"scanning 'https://github.com/o/r' at {sha}\n") == 1
@@ -913,7 +913,7 @@ def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
         main, ["report", "algorithm", "-a", "MD5", "https://github.com/o/r"]
     )
     assert result.exit_code == 0, result.output
-    assert "pkg/main.go#L3-L3" in result.stdout
+    assert "pkg/main.go#L3" in result.stdout
     assert "/pkg/main.go" not in result.stdout
 
 
@@ -1422,11 +1422,11 @@ def test_report_policy_on_fixtures() -> None:
     assert result.exit_code == 0, result.output
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
     assert "never approved by NIST" not in result.stdout
-    assert "| go/stdlib.go#L23-L23      | MD5 " in result.stdout
+    assert "| go/stdlib.go#L23          | MD5 " in result.stdout
     assert "\n  legacy (Undecided)\n" in result.stdout
     assert "family: selected-by-argument" in result.stdout
     # aes.NewCipher(key): a key length known only at run time is no evidence.
-    assert "go/stdlib.go#L14-L14" not in result.stdout
+    assert "go/stdlib.go#L14" not in result.stdout
 
 
 def test_report_policy_only_violations_with_several_policies() -> None:

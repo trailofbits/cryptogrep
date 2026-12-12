@@ -16,6 +16,8 @@ from urllib.parse import quote
 
 from loguru import logger
 
+from .model import lines
+
 # A full commit ID: SHA-1, or SHA-256 in repositories that use it.
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
@@ -138,7 +140,8 @@ class GitOrigin:
     repository's page (`https://github.com/owner/repo`), `commit` the full ID
     of the checked out commit, and `root` the checkout's directory. URIs are
     permalinks to the file at that commit, with lines formatted as `host`
-    expects, e.g. `https://github.com/owner/repo/blob/<commit>/a.go#L3-L4`.
+    expects, e.g. `https://github.com/owner/repo/blob/<commit>/a.go#L3-L4`,
+    and a single line once, `.../a.go#L7`.
     """
 
     web_url: str
@@ -166,15 +169,19 @@ class GitOrigin:
             raise ValueError(f"'{path}' is the checkout itself, not a file in it")
         quoted = "/".join(quote(part, safe="") for part in parts)
         base, commit = self.web_url, self.commit
+        one = start_line == end_line
         match self.host:
             case Host.GITHUB:
-                return f"{base}/blob/{commit}/{quoted}#L{start_line}-L{end_line}"
+                return f"{base}/blob/{commit}/{quoted}#{lines(start_line, end_line)}"
             case Host.GITLAB:
-                return f"{base}/-/blob/{commit}/{quoted}#L{start_line}-{end_line}"
+                fragment = f"L{start_line}" if one else f"L{start_line}-{end_line}"
+                return f"{base}/-/blob/{commit}/{quoted}#{fragment}"
             case Host.BITBUCKET:
-                return f"{base}/src/{commit}/{quoted}#lines-{start_line}:{end_line}"
+                fragment = f"{start_line}" if one else f"{start_line}:{end_line}"
+                return f"{base}/src/{commit}/{quoted}#lines-{fragment}"
             case Host.FORGEJO:
-                return f"{base}/src/commit/{commit}/{quoted}#L{start_line}-L{end_line}"
+                fragment = lines(start_line, end_line)
+                return f"{base}/src/commit/{commit}/{quoted}#{fragment}"
 
 
 class GitNotFoundError(Exception):

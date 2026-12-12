@@ -327,7 +327,7 @@ of the findings it cannot decide, with the facts it could not decide
 
 ```json
 {
-    "uri": "file:///src/main.go#L15-L15",
+    "uri": "file:///src/main.go#L15",
     "text": "cipher.NewGCM",
     "library": "crypto",
     "module": "crypto/cipher",
@@ -343,7 +343,7 @@ of the findings it cannot decide, with the facts it could not decide
         "quantum_safe": true
     },
     "arguments": [
-        {"position": 1, "uri": "file:///src/main.go#L14-L14", "text": "aes.NewCipher"}
+        {"position": 1, "uri": "file:///src/main.go#L14", "text": "aes.NewCipher"}
     ]
 }
 ```
@@ -424,7 +424,7 @@ server cannot fetch an abbreviated commit ID on its own, so for one (like
 a large repository. There is no size limit. Files from a remote repository
 are never cached. Their `uri` in `scan` output is a permalink to the lines
 at the scanned commit, such as
-`https://github.com/FiloSottile/age/blob/27282b6f4feedd127d810e21e119d1ca61fcbadb/x25519.go#L190-L190`,
+`https://github.com/FiloSottile/age/blob/27282b6f4feedd127d810e21e119d1ca61fcbadb/x25519.go#L190`,
 and the reports show paths relative to the repository root.
 
 git runs without prompting: it does not ask for credentials in the

@@ -19,7 +19,8 @@ each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
    is `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
    `/`, which algorithm cells never contain; both are given `*`.
 5. The location column of the algorithm report: 0.2 showed
-   `path:line:column`, cryptogrep shows `path#L12-L14`.
+   `path:line:column`, cryptogrep shows `path#L12-L14` (`path#L12` for one
+   line).
 6. Nothing is highlighted: 0.2's reporters get a deny list that matches
    nothing, since policies decide what is flagged. With flagged findings,
    0.2's reporters get a deny list matching exactly their rows or titles.
@@ -95,7 +96,9 @@ SUBSTITUTIONS = [
         'location = f"{evd.source_path.relative_to(evd.root_path)}"  # type: ignore\n'
         '            location += f":{evd.start_line}:{evd.start_column}"\n',
         'location = f"{evd.source_path.relative_to(evd.root_path)}"\n'
-        '            location += f"#L{evd.start_line}-L{evd.end_line}"\n',
+        '            location += f"#L{evd.start_line}"\n'
+        "            if evd.end_line != evd.start_line:\n"
+        '                location += f"-L{evd.end_line}"\n',
         1,
     ),
 ]

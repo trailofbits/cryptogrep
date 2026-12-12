@@ -64,13 +64,13 @@ def test_uri_is_a_permalink_with_lines(host: Host, web_url: str, expected: str) 
 @pytest.mark.parametrize(
     ("host", "fragment"),
     [
-        (Host.GITHUB, "#L7-L7"),
-        (Host.GITLAB, "#L7-7"),
-        (Host.BITBUCKET, "#lines-7:7"),
-        (Host.FORGEJO, "#L7-L7"),
+        (Host.GITHUB, "#L7"),
+        (Host.GITLAB, "#L7"),
+        (Host.BITBUCKET, "#lines-7"),
+        (Host.FORGEJO, "#L7"),
     ],
 )
-def test_single_line_uri_repeats_the_line(host: Host, fragment: str) -> None:
+def test_single_line_uri_names_the_line_once(host: Host, fragment: str) -> None:
     uri = origin(host, "https://example.org/o/r").uri(ROOT / "a.go", 7, 7)
     assert uri.endswith(f"/a.go{fragment}")
 
@@ -352,7 +352,7 @@ def test_a_cloned_checkout_scans_with_permalinks(tmp_path: Path) -> None:
     md5 = [f for f in findings if f.text == "md5.Sum"]
     assert [(str(f.location), f.relative_path) for f in md5] == [
         (
-            f"https://github.com/o/r/blob/{checkout.commit}/pkg/main.go#L3-L3",
+            f"https://github.com/o/r/blob/{checkout.commit}/pkg/main.go#L3",
             Path("pkg/main.go"),
         )
     ]

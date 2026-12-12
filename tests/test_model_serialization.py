@@ -47,7 +47,7 @@ def test_serialized_usage_site_does_not_depend_on_the_file() -> None:
 
 NEW_GCM = """\
 {
-    "uri": "file:///src/main.go#L15-L15",
+    "uri": "file:///src/main.go#L15",
     "text": "cipher.NewGCM",
     "library": "crypto",
     "module": "crypto/cipher",
@@ -67,7 +67,7 @@ NEW_GCM = """\
     "arguments": [
         {
             "position": 1,
-            "uri": "file:///src/main.go#L14-L14",
+            "uri": "file:///src/main.go#L14",
             "text": "aes.NewCipher"
         }
     ]
@@ -113,7 +113,7 @@ def test_evidence_serialization() -> None:
     )
     data = finding.to_dict(registry)
     assert data["arguments"] == [{"position": 2, "value": 1024}]
-    assert data["receiver"] == {"uri": "file:///src/k.go#L2-L2", "text": "x.New"}
+    assert data["receiver"] == {"uri": "file:///src/k.go#L2", "text": "x.New"}
     plain = dataclasses.replace(finding, evidence=())
     assert "arguments" not in plain.to_dict(registry)
     assert "receiver" not in plain.to_dict(registry)

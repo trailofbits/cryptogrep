@@ -14,7 +14,8 @@ if TYPE_CHECKING:
 
 class Origin(Protocol):
     """
-    Where scanned files come from. Turns a file location into a URI.
+    Where scanned files come from. Turns a file location into a URI, which
+    names a single line once (`#L7`, not `#L7-L7`).
     Implementations must be immutable and hashable (frozen dataclasses), so
     that `Location` and `SourceFile` stay hashable.
     """
@@ -24,10 +25,20 @@ class Origin(Protocol):
 
 @dataclass(frozen=True)
 class LocalOrigin:
-    """Files on the local file system: `file:///src/main.go#L3-L4`."""
+    """
+    Files on the local file system: `file:///src/main.go#L3-L4`, and
+    `file:///src/main.go#L7` for a single line.
+    """
 
     def uri(self, path: Path, start_line: int, end_line: int) -> str:
-        return f"{path.as_uri()}#L{start_line}-L{end_line}"
+        return f"{path.as_uri()}#{lines(start_line, end_line)}"
+
+
+def lines(start_line: int, end_line: int) -> str:
+    """Lines as a URI fragment names them: `L3-L4`, or `L7` for one line."""
+    if start_line == end_line:
+        return f"L{start_line}"
+    return f"L{start_line}-L{end_line}"
 
 
 @dataclass(frozen=True)
@@ -95,8 +106,11 @@ class Location:
 
     @property
     def fragment(self) -> str:
-        """The host-independent display form used by text reports: `L3-L4`."""
-        return f"L{self.start_line}-L{self.end_line}"
+        """
+        The host-independent display form used by text reports: `L3-L4`, or
+        `L7` for a single line.
+        """
+        return lines(self.start_line, self.end_line)
 
     @property
     def uri(self) -> str:

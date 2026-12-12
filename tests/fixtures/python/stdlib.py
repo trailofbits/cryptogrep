@@ -23,7 +23,7 @@ def insecure_client() -> ssl.SSLContext:  # expect: TLS | protocol | configure |
     ctx = ssl.create_default_context()  # expect: TLS | protocol | configure |
     ctx.check_hostname = False  # expect: TLS | protocol | configure |
     ctx.verify_mode = ssl.CERT_NONE  # expect: TLS | protocol | configure |, TLS | protocol | configure |
-    ctx.minimum_version = ssl.TLSVersion.TLSv1  # expect: TLS | protocol | configure |, | library | |, TLS 1.0 | protocol | |
+    ctx.minimum_version = ssl.TLSVersion.TLSv1  # expect: TLS | protocol | configure |, TLS 1.0 | protocol | |
     old = ssl.SSLContext(ssl.PROTOCOL_TLSv1)  # expect: TLS 1.0 | protocol | configure |, TLS 1.0 | protocol | |
     old.set_ciphers("RC4-SHA")  # expect: TLS | protocol | configure |
     with ssl.create_default_context() as c:  # expect: TLS | protocol | configure |

@@ -1420,9 +1420,7 @@ class Walker:
             if link.type == "call":
                 result = yield from self.call(link, result, scope)
             elif (name := _field(link, "attribute")) is not None:
-                called = index > 0 and links[index - 1].type == "call"
-                if called:
-                    self.unqualify(result, self.text(name))
+                self.unqualify(result, self.text(name))
                 result = self.member(result, self.text(name), link)
             else:
                 result = NOTHING
@@ -1430,10 +1428,11 @@ class Walker:
 
     def unqualify(self, owner: Evaluated, name: str) -> None:
         """
-        Removes the site of a catalog class that only qualifies a call of its
-        static or class method (`AESGCM.generate_key(256)`): the class is
-        not used as a value, so the call is the only use. The class's site
-        is the last one recorded, so no other site refers to it.
+        Removes the site of a catalog class that only qualifies a member it
+        names: a class attribute or enum member (`hpke.KEM.X25519`), or a
+        static or class method, called or not (`AESGCM.generate_key(256)`).
+        The class is not used as a value, so the member is the only use. The
+        class's site is the last one recorded, so no other site refers to it.
         """
         referent = owner.referent
         site = owner.known

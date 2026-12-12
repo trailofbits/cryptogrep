@@ -179,7 +179,6 @@ def test_none_fallback_keeps_the_import(tmp_path: Path) -> None:
         "h.update()\n"
     )
     assert sites(tmp_path, code) == [
-        "HASH HASH",
         "HASH.update HASH.update",
         "HASH HASH",
         "h.update HASH.update",

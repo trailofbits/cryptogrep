@@ -173,3 +173,17 @@ def test_python_files_are_found(tmp_path: Path) -> None:
     scanner = create_scanner(["python"])
     files = {path.name for _, path, _ in scanner.walk([tmp_path], print)}
     assert files == {"a.py", "b.pyi", "c.pyw"}
+
+
+def test_classes_that_only_qualify_a_member_are_not_reported(tmp_path: Path) -> None:
+    (tmp_path / "a.py").write_text(
+        "from cryptography.hazmat.primitives import hpke\n"
+        "from cryptography.x509.oid import SignatureAlgorithmOID\n"
+        "kem = hpke.KEM.X25519\n"
+        "oid = SignatureAlgorithmOID.RSA_WITH_SHA1\n"
+    )
+    result = create_scanner(["python"]).scan([tmp_path])
+    assert [(f.text, f.symbol) for f in result.findings] == [
+        ("hpke.KEM.X25519", "KEM.X25519"),
+        ("SignatureAlgorithmOID.RSA_WITH_SHA1", "SignatureAlgorithmOID.RSA_WITH_SHA1"),
+    ]

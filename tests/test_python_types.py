@@ -128,21 +128,22 @@ def test_tuple_results_are_unknown(tmp_path: Path) -> None:
 
 
 def test_static_member_on_type(tmp_path: Path) -> None:
-    # A class that only qualifies a static method call is not a use of the
-    # class; read as a value or for another member, it is.
+    # A class that only qualifies a member it names, called or not, is not a
+    # use of the class; read as a value or for another attribute, it is.
     code = (
         "AESGCM.generate_key(256)\n"
         "aead.AESGCM.generate_key(256)\n"
         "f = AESGCM.generate_key\n"
         "AESGCM(AESGCM.generate_key(128))\n"
+        "AESGCM.__name__\n"
     )
     assert sites(tmp_path, code) == [
         ("AESGCM.generate_key", "AESGCM.generate_key"),
         ("aead.AESGCM.generate_key", "AESGCM.generate_key"),
-        ("AESGCM", "AESGCM"),
         ("AESGCM.generate_key", "AESGCM.generate_key"),
         ("AESGCM", "AESGCM"),
         ("AESGCM.generate_key", "AESGCM.generate_key"),
+        ("AESGCM", "AESGCM"),
     ]
 
 
@@ -167,10 +168,12 @@ def test_constants_are_values_not_aliases(tmp_path: Path) -> None:
 
 
 def test_enum_member(tmp_path: Path) -> None:
-    code = "v = ssl.TLSVersion.TLSv1\n"
+    # The class only qualifies the member, so only the member is a use.
+    code = "v = ssl.TLSVersion.TLSv1\nssl.TLSVersion.TLSv1.name\nssl.TLSVersion\n"
     assert sites(tmp_path, code) == [
-        ("ssl.TLSVersion", "TLSVersion"),
         ("ssl.TLSVersion.TLSv1", "TLSVersion.TLSv1"),
+        ("ssl.TLSVersion.TLSv1", "TLSVersion.TLSv1"),
+        ("ssl.TLSVersion", "TLSVersion"),
     ]
 
 

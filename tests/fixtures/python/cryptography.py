@@ -41,14 +41,14 @@ def certificate(pem: bytes) -> x509.Certificate:  # expect: | certificate | |
 
 def export(key: ec.EllipticCurvePrivateKey) -> bytes:  # expect: EC | private key | |
     return key.private_bytes(  # expect: EC | private key | serialize |
-        serialization.Encoding.PEM,  # expect: | library | |, | library | |
-        serialization.PrivateFormat.PKCS8,  # expect: | library | |, | library | |
+        serialization.Encoding.PEM,  # expect: | library | |
+        serialization.PrivateFormat.PKCS8,  # expect: | library | |
         serialization.NoEncryption(),  # expect: | library | |
     )
 
 
 def weak_signature(cert: x509.Certificate) -> bool:  # expect: | certificate | |
-    return cert.signature_algorithm_oid == SignatureAlgorithmOID.RSA_WITH_SHA1  # expect: | library | |, RSASSA-PKCS1-SHA-1 | signature | |
+    return cert.signature_algorithm_oid == SignatureAlgorithmOID.RSA_WITH_SHA1  # expect: RSASSA-PKCS1-SHA-1 | signature | |
 
 
 def one_time_password(key: bytes, now: int) -> bytes:
@@ -56,5 +56,5 @@ def one_time_password(key: bytes, now: int) -> bytes:
 
 
 def seal(public_key: object, data: bytes) -> bytes:
-    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE | public-key encryption | |, | KEM | |, DHKEM-X25519 | KEM | | 128, | KDF | |, HKDF-SHA-256 | KDF | |, | AEAD | |, AES-128-GCM | AEAD | | 128
+    suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)  # expect: HPKE | public-key encryption | |, DHKEM-X25519 | KEM | | 128, HKDF-SHA-256 | KDF | |, AES-128-GCM | AEAD | | 128
     return suite.encrypt(data, public_key)  # expect: HPKE | public-key encryption | encrypt |

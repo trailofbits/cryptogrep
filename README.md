@@ -478,15 +478,16 @@ the headers that include the module's header). C++ symbols are listed by their f
 A module can also say what types its symbols have, so that cryptogrep can
 follow values through method calls and fields: `types` lists each type with
 its base types (in Go, the interfaces it embeds), `returns` gives the result
-types of functions and methods by position (`null` where the type is not one a
-catalog describes), and `fields` the types of fields, variables and constants.
-A type is written `{"module": "crypto/cipher", "name": "AEAD"}`. Members of a
-type are named `Type.member` (`AEAD.Seal`). A field that has a type in
+types of functions and methods by position (`null` where the type is not one
+a catalog describes), and `fields` the types of fields, variables and
+constants. A type is written `{"module": "crypto/cipher", "name": "AEAD"}`.
+Members of a type are named `Type.member` (`AEAD.Seal`), and in C++
+`Type::member` (`Botan::HashFunction::update`). A field that has a type in
 `fields` but is not one of the module's `symbols` is followed, as in
 `cert.PublicKey.N`, but reading or setting it is not reported.
 `argument_returns` gives result types that depend on an argument's value:
-for a function, the argument's position and, per string, integer or
-constant value, the result types.
+for a function, the argument's position and, per string, integer or constant
+value, the result types.
 
 ```json
 "crypto/cipher": {

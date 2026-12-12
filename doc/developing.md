@@ -179,9 +179,10 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      `is_type`, `bases`, `returns`, `field_type`); the scanner keys its
      cache on `catalog.fingerprint`. `scopes.py` has shared building blocks
      for tracking the types of local names.
-     Implement `definitions(path, root)` to support `build`, returning
-     `Definition`s with their type facts, and `module_files(root, module)`
-     to support `build --types-from`.
+     Implement `definitions(path, root, grammar)` to support `build`,
+     returning `Definition`s with their type facts, and `module_files(root,
+     module)` to support `build --types-from`. A plugin can also implement
+     `reexports` and `resolve_type`; the Go and C/C++ plugins show both.
 3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
    `tests/fixtures/<name>/`.
 

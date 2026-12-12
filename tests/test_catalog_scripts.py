@@ -6,6 +6,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 COMMON = Path(__file__).parent.parent / "scripts" / "catalogs" / "common.sh"
 
@@ -377,3 +378,61 @@ def test_retarget_uses_the_types_of_another_module(tmp_path: Path) -> None:
         },
     }
     assert result.stderr == "'globalThis' declares no type 'CryptoKey'\n"
+
+
+def test_members_adds_and_removes_members(tmp_path: Path) -> None:
+    def catalog(symbols: list[str], returns: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "library": "Node.js",
+            "version": 3,
+            "modules": {
+                "m": {
+                    "version": "1",
+                    "symbols": symbols,
+                    "types": {"Hash": [], "Socket": []},
+                    "returns": returns,
+                }
+            },
+        }
+
+    hash_type = {"module": "m", "name": "Hash"}
+    base = tmp_path / "base.json"
+    base.write_text(
+        json.dumps(
+            catalog(
+                ["Hash", "Hash.update", "Socket", "Socket.on", "Socket.getCipher"],
+                {"Hash.update": [hash_type], "Socket.on": [hash_type]},
+            )
+        )
+    )
+    full = tmp_path / "full.json"
+    full.write_text(
+        json.dumps(
+            catalog(
+                ["Hash", "Hash.update", "Hash.end", "Hash.destroy", "Socket"],
+                {"Hash.update": [hash_type], "Hash.end": [hash_type]},
+            )
+        )
+    )
+    result = run_script(
+        "members.py",
+        str(base),
+        "--from",
+        str(full),
+        "--module",
+        "m",
+        "--add",
+        "end",
+        "--remove",
+        "on",
+    )
+    assert result.returncode == 0, result.stderr
+    module = json.loads(result.stdout)["modules"]["m"]
+    assert module["symbols"] == [
+        "Hash",
+        "Hash.end",
+        "Hash.update",
+        "Socket",
+        "Socket.getCipher",
+    ]
+    assert module["returns"] == {"Hash.end": [hash_type], "Hash.update": [hash_type]}

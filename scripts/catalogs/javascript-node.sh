@@ -30,8 +30,13 @@ uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
     --field 'node:tls.ConnectionOptions.*' \
     --field 'node:tls.TlsOptions.*' \
     "$tmp/lib" > "$tmp/built.json"
+# TLS sockets and servers declare their event methods themselves; they
+# handle connections, not cryptography.
+uv run scripts/catalogs/members.py "$tmp/built.json" --module node:tls \
+    --remove addListener --remove emit --remove on --remove once \
+    --remove prependListener --remove prependOnceListener > "$tmp/pruned.json"
 # Node's webcrypto namespace is the Web Crypto API: its types are the Web
 # Crypto catalog's, so node:crypto's 'webcrypto' and 'subtle' have them.
-uv run scripts/catalogs/retarget.py "$tmp/built.json" \
+uv run scripts/catalogs/retarget.py "$tmp/pruned.json" \
     crypto 'webcrypto.' globalThis > "$tmp/node.json"
 mv "$tmp/node.json" src/cryptogrep/catalogs/javascript/node.json

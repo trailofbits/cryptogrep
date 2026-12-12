@@ -87,8 +87,8 @@ C_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (8, "BIGNUM"): (OK, OK, OK),
     (9, "MD5"): ("BROKEN-HASH", OK, OK),
     (10, "EVP_des_ede3_cbc"): ("TDEA", OK, OK),
-    # The modulus length is an argument, not captured: no LOW-STRENGTH.
-    (11, "RSA_generate_key_ex"): (OK, OK, QV),
+    # The literal modulus length 1024 is evidence: LOW-STRENGTH.
+    (11, "RSA_generate_key_ex"): ("LOW-STRENGTH", OK, QV),
     (12, "EVP_aes_128_ecb"): (OK, OK, OK),
     (13, "SSLv3_method"): ("OLD-TLS", OK, OK),
     # The curve comes from the NID_secp224r1 constant, a site of its own.

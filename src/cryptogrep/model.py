@@ -344,6 +344,18 @@ class Definition:
     # The 1-based position of a parameter whose value names the type of
     # the result, e.g. Java's `<T> T getKeySpec(Key key, Class<T> spec)`.
     named_type: int | None = None
+    # A method that returns the object it is called on (TypeScript's
+    # `this`): its result is its owner, and on a subtype that inherits it,
+    # the subtype.
+    returns_this: bool = False
+    # The strings that a parameter of this overload is declared to take,
+    # with the result type the overload gives for each: (1-based position,
+    # string, result), e.g. `createCipheriv(algorithm: "aes-256-gcm", …):
+    # CipherGCM`.
+    literal_parameters: tuple[tuple[int, str, TypeRef | None], ...] = ()
+    # The object types each parameter accepts, by position: none for a
+    # parameter that takes no object (a string), None where unknown.
+    parameter_types: tuple[frozenset[TypeRef] | None, ...] = ()
 
 
 @dataclass(frozen=True)

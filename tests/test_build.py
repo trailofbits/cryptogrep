@@ -1321,3 +1321,157 @@ def test_references_are_rewritten_to_canonical_locations(
         "generate_private_key": [ref("lib.rsa", "RSAPrivateKey")],
     }
     assert modules["lib._rust.rsa"]["symbols"] == ["RSAPublicKey"]
+
+
+def test_star_reexport_expands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {
+        "crypto.py": [
+            Definition("crypto", "*", reexport_of=TypeRef("node:crypto", "*")),
+            # A name the module declares itself is not replaced.
+            Definition("crypto", "getHashes"),
+        ],
+        "node.py": [
+            Definition("node:crypto", "Hash", is_type=True),
+            Definition(
+                "node:crypto", "Hash.update", returns=(TypeRef("node:crypto", "Hash"),)
+            ),
+            Definition(
+                "node:crypto", "createHash", returns=(TypeRef("node:crypto", "Hash"),)
+            ),
+            Definition("node:crypto", "getHashes"),
+        ],
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {
+        "crypto": {
+            "paths": ["crypto", "node:crypto"],
+            "symbols": ["Hash", "Hash.update", "createHash", "getHashes"],
+            "types": {"Hash": []},
+            "returns": {
+                "Hash.update": [ref("crypto", "Hash")],
+                "createHash": [ref("crypto", "Hash")],
+            },
+        },
+        "node:crypto": {"symbols": ["getHashes"]},
+    }
+
+
+def test_star_reexports_chain(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {
+        "a.py": [Definition("a", "*", reexport_of=TypeRef("b", "*"))],
+        "b.py": [Definition("b", "*", reexport_of=TypeRef("c.d", "*"))],
+        "c.py": [Definition("c.d", "f")],
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules == {"a": {"paths": ["a", "b", "c.d"], "symbols": ["f"]}}
+
+
+def test_star_reexport_of_unknown_module_is_ignored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "a.py": [
+            Definition("a", "*", reexport_of=TypeRef("missing", "*")),
+            Definition("a", "f"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files) == {"a": {"symbols": ["f"]}}
+
+
+def test_this_results_copied_to_subtypes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    produce = TypeRef("jose", "ProduceJWT")
+    files = {
+        "jose.py": [
+            Definition("jose", "ProduceJWT", is_type=True),
+            Definition("jose", "ProduceJWT.setIssuer", returns_this=True),
+            Definition("jose", "ProduceJWT.toString"),
+            Definition("jose", "SignJWT", is_type=True, bases=(produce,)),
+            Definition("jose", "SignJWT.sign"),
+            Definition("jose", "EncryptJWT", is_type=True, bases=(produce,)),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["jose"]["returns"] == {
+        "EncryptJWT.setIssuer": [ref("jose", "EncryptJWT")],
+        "ProduceJWT.setIssuer": [ref("jose", "ProduceJWT")],
+        "SignJWT.setIssuer": [ref("jose", "SignJWT")],
+    }
+    assert "SignJWT.toString" in modules["jose"]["symbols"]
+
+
+def test_literal_overloads_make_argument_returns(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cipher = TypeRef("c", "Cipheriv")
+    gcm = TypeRef("c", "CipherGCM")
+    ccm = TypeRef("c", "CipherCCM")
+    files = {
+        "c.py": [
+            Definition("c", "Cipheriv", is_type=True),
+            Definition("c", "CipherGCM", is_type=True, bases=(cipher,)),
+            Definition("c", "CipherCCM", is_type=True, bases=(cipher,)),
+            Definition(
+                "c",
+                "createCipheriv",
+                returns=(gcm,),
+                literal_parameters=((1, "aes-128-gcm", gcm), (1, "aes-256-gcm", gcm)),
+            ),
+            Definition(
+                "c",
+                "createCipheriv",
+                returns=(ccm,),
+                literal_parameters=((1, "aes-256-ccm", ccm), (1, "aes-256-gcm", ccm)),
+            ),
+            Definition("c", "createCipheriv", returns=(cipher,)),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["c"]["argument_returns"] == {
+        "createCipheriv": {
+            "argument": 1,
+            "strings": {
+                "aes-128-gcm": [ref("c", "CipherGCM")],
+                "aes-256-ccm": [ref("c", "CipherCCM")],
+            },
+        }
+    }
+    assert modules["c"]["returns"] == {"createCipheriv": [ref("c", "Cipheriv")]}
+
+
+def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    options = TypeRef("t", "ConnectionOptions")
+    other = TypeRef("t", "Other")
+    files = {
+        "t.py": [
+            Definition("t", "ConnectionOptions", is_type=True),
+            Definition("t", "Other", is_type=True),
+            # connect(options), connect(port, options), connect(port, host, options)
+            Definition("t", "connect", parameter_types=(frozenset({options}),)),
+            Definition(
+                "t", "connect", parameter_types=(frozenset(), frozenset({options}))
+            ),
+            Definition(
+                "t",
+                "connect",
+                parameter_types=(frozenset(), frozenset(), frozenset({options})),
+            ),
+            # Two types at position 1, an unknown one at position 2.
+            Definition("t", "f", parameter_types=(frozenset({options, other}), None)),
+            Definition(
+                "t", "g", parameter_types=(frozenset({options}), frozenset({options}))
+            ),
+            Definition("t", "g", parameter_types=(frozenset({options}), None)),
+            # A type that is not listed.
+            Definition("t", "h", parameter_types=(frozenset({TypeRef("x", "Y")}),)),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["t"]["parameter_types"] == {
+        "connect": {
+            "1": ref("t", "ConnectionOptions"),
+            "2": ref("t", "ConnectionOptions"),
+            "3": ref("t", "ConnectionOptions"),
+        },
+        "g": {"1": ref("t", "ConnectionOptions")},
+    }

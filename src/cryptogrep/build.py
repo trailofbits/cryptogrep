@@ -104,6 +104,14 @@ def build_catalog(
     copied onto the library's types. Definitions of the same name in one
     module (overloads, version branches) are merged: a result type that
     they disagree on becomes their nearest common base type, or unknown.
+
+    A definition named `*` re-exports every top-level name of a module. A
+    method that returns `this` returns its owner, and the copy a subtype
+    inherits returns the subtype. Strings that overloads declare a
+    parameter to take give result types by argument value (`argument_returns`),
+    unless two overloads give a string different results. A position at
+    which every overload accepts objects of one listed type only is that
+    callable's `parameter_types` entry.
     """
     unreadable: list[Path] = []
 
@@ -153,17 +161,28 @@ def build_catalog(
         return ref
 
     library_definitions = [
-        dataclasses.replace(
-            d,
-            module=join_module(prefix, d.module),
-            bases=tuple(map(qualify, d.bases)),
-            returns=tuple(r and qualify(r) for r in d.returns),
-            value_type=d.value_type and qualify(d.value_type),
-            defined_from=d.defined_from and qualify(d.defined_from),
-            reexport_of=d.reexport_of and qualify(d.reexport_of),
+        _this_result(
+            dataclasses.replace(
+                d,
+                module=join_module(prefix, d.module),
+                bases=tuple(map(qualify, d.bases)),
+                returns=tuple(r and qualify(r) for r in d.returns),
+                value_type=d.value_type and qualify(d.value_type),
+                defined_from=d.defined_from and qualify(d.defined_from),
+                reexport_of=d.reexport_of and qualify(d.reexport_of),
+                literal_parameters=tuple(
+                    (p, v, r and qualify(r)) for p, v, r in d.literal_parameters
+                ),
+                parameter_types=tuple(
+                    None if t is None else frozenset(map(qualify, t))
+                    for t in d.parameter_types
+                ),
+            ),
+            plugin.separator,
         )
         for d in found
     ]
+    library_definitions = _expand_stars(library_definitions, plugin.separator)
     sources = _TypeSources(plugin, type_roots, definitions)
     unmatched_private = dict.fromkeys(private)
 
@@ -244,9 +263,102 @@ def build_catalog(
                 "argument": d.named_type,
                 "named_type": True,
             }
+        elif by_string := _string_results(d.literal_parameters, known):
+            position, strings = by_string
+            entry.setdefault("argument_returns", {})[d.name] = {
+                "argument": position,
+                "strings": {value: [result] for value, result in strings.items()},
+            }
+        parameter_types = {
+            position: next(iter(types))
+            for position, types in enumerate(d.parameter_types, 1)
+            if types is not None and len(types) == 1 and next(iter(types)) in declared
+        }
+        if parameter_types and not d.is_field:
+            entry.setdefault("parameter_types", {})[d.name] = parameter_types
     for pattern in unmatched:
         logger.warning(f"no field matches '{pattern}'")
     return BuildResult(dump_catalog(library, modules), unreadable)
+
+
+def _this_result(definition: Definition, separator: str) -> Definition:
+    """A method that returns `this` returns its owner."""
+    owner = definition.name.rpartition(separator)[0]
+    if not definition.returns_this or not owner:
+        return definition
+    return dataclasses.replace(definition, returns=(TypeRef(definition.module, owner),))
+
+
+def _expand_stars(definitions: list[Definition], separator: str) -> list[Definition]:
+    """
+    Replaces each re-export of every name of a module (a definition named
+    `*`, as TypeScript's `export * from "m"`) by a re-export of each of that
+    module's top-level names, its own and those it re-exports, apart from
+    names the re-exporting module declares itself. Members follow their
+    owners. A module that the library does not define gives no names.
+    """
+    names: dict[str, set[str]] = {}
+    stars: dict[str, list[Definition]] = {}
+    kept: list[Definition] = []
+    for d in definitions:
+        if d.name == "*" and d.reexport_of is not None:
+            stars.setdefault(d.module, []).append(d)
+            continue
+        kept.append(d)
+        if separator not in d.name:
+            names.setdefault(d.module, set()).add(d.name)
+
+    def exported(module: str, seen: frozenset[str]) -> set[str]:
+        found = set(names.get(module, ()))
+        for star in stars.get(module, []):
+            assert star.reexport_of is not None
+            source = star.reexport_of.module
+            if source not in seen:
+                found |= exported(source, seen | {source})
+        return found
+
+    for module, reexports in stars.items():
+        own = names.get(module, set())
+        added: set[str] = set()
+        for star in reexports:
+            assert star.reexport_of is not None
+            source = star.reexport_of.module
+            for name in sorted(exported(source, frozenset({module, source}))):
+                if name in own or name in added:
+                    continue
+                added.add(name)
+                kept.append(
+                    Definition(
+                        module,
+                        name,
+                        reexport_of=TypeRef(source, name),
+                        private=star.private,
+                    )
+                )
+    return kept
+
+
+def _string_results(
+    literal_parameters: Sequence[tuple[int, str, TypeRef | None]],
+    known: Callable[[TypeRef | None], TypeRef | None],
+) -> tuple[int, dict[str, TypeRef]] | None:
+    """
+    The result types of a function by the string passed at one position:
+    that of most overloads with strings, the first if they tie. Strings
+    whose result is unknown are left out.
+    """
+    if not literal_parameters:
+        return None
+    counts: dict[int, int] = {}
+    for position, _, _ in literal_parameters:
+        counts[position] = counts.get(position, 0) + 1
+    position = max(sorted(counts), key=lambda p: counts[p])
+    strings: dict[str, TypeRef] = {}
+    for p, value, result in literal_parameters:
+        listed = known(result)
+        if p == position and listed is not None:
+            strings[value] = listed
+    return (position, dict(sorted(strings.items()))) if strings else None
 
 
 def _including(includes: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -465,11 +577,15 @@ def _inherit(
             name = f"{into.name}{member.name[len(owner.name) :]}"
             if (into.module, name) not in names:
                 names.add((into.module, name))
-                result.append(
-                    dataclasses.replace(
-                        member, module=into.module, name=name, private=False
-                    )
+                copied = dataclasses.replace(
+                    member, module=into.module, name=name, private=False
                 )
+                if member.returns_this:
+                    # `this` is the subtype the member is called on.
+                    copied = dataclasses.replace(
+                        copied, returns=(TypeRef(into.module, into.name),)
+                    )
+                result.append(copied)
 
     for d in definitions:
         if not d.is_type:
@@ -603,6 +719,13 @@ def _resolve_reexports(
                 returns=tuple(r and original(r) for r in d.returns),
                 value_type=d.value_type and original(d.value_type),
                 defined_from=d.defined_from and original(d.defined_from),
+                literal_parameters=tuple(
+                    (p, v, r and original(r)) for p, v, r in d.literal_parameters
+                ),
+                parameter_types=tuple(
+                    None if t is None else frozenset(map(original, t))
+                    for t in d.parameter_types
+                ),
             )
             for d in group
         ]
@@ -708,6 +831,13 @@ def _resolve_reexports(
             value_type=rewrite(d.value_type),
             defined_from=rewrite(d.defined_from, True),
             reexport_of=None,
+            literal_parameters=tuple(
+                (p, v, rewrite(r)) for p, v, r in d.literal_parameters
+            ),
+            parameter_types=tuple(
+                None if t is None else frozenset(filter(None, map(rewrite, t)))
+                for t in d.parameter_types
+            ),
         )
 
     result: list[Definition] = []
@@ -767,7 +897,48 @@ def _merge(
         value_type=_common([d.value_type for d in group], ancestors),
         parameters=_merge_parameters([d.parameters for d in group]),
         named_type=named.pop() if len(named) == 1 else None,
+        returns_this=all(d.returns_this for d in group),
+        literal_parameters=_merge_literals([d.literal_parameters for d in group]),
+        parameter_types=_merge_parameter_types([d.parameter_types for d in group]),
     )
+
+
+def _merge_literals(
+    overloads: list[tuple[tuple[int, str, TypeRef | None], ...]],
+) -> tuple[tuple[int, str, TypeRef | None], ...]:
+    """
+    The strings that overloads take, with their results: a string that two
+    overloads give different results is left out.
+    """
+    results: dict[tuple[int, str], set[TypeRef | None]] = {}
+    for literals in overloads:
+        for position, value, result in literals:
+            results.setdefault((position, value), set()).add(result)
+    return tuple(
+        (position, value, next(iter(found)))
+        for (position, value), found in results.items()
+        if len(found) == 1
+    )
+
+
+def _merge_parameter_types(
+    overloads: list[tuple[frozenset[TypeRef] | None, ...]],
+) -> tuple[frozenset[TypeRef] | None, ...]:
+    """
+    The object types each parameter accepts in any overload: an overload
+    that does not know them makes them unknown.
+    """
+    length = max((len(types) for types in overloads), default=0)
+    merged: list[frozenset[TypeRef] | None] = []
+    for index in range(length):
+        found: frozenset[TypeRef] | None = frozenset()
+        for types in overloads:
+            if index >= len(types):
+                continue
+            accepted = types[index]
+            found = None if found is None or accepted is None else found | accepted
+        merged.append(found)
+    return tuple(merged)
 
 
 def _common(

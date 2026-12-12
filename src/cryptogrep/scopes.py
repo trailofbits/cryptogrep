@@ -6,6 +6,7 @@ catalogs' base types.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from .catalog import Catalog
@@ -72,23 +73,113 @@ class Value:
 Binding = Module | Namespace | Value | LocalType | LocalFunction | Symbol
 
 
-class Scope:
-    """A lexical scope: names bound in it, and the enclosing scope."""
+UNKNOWN = Value(None)
 
-    def __init__(self, parent: Scope | None = None) -> None:
+
+def join_types(a: Type | None, b: Type | None) -> Type | None:
+    """
+    The type a value has where control flow from two paths meets: the type
+    if both agree; for two catalog types of the same name, that name under
+    the modules of both (a library imported under one of two names,
+    whichever is installed); otherwise unknown.
+    """
+    if a == b:
+        return a
+    if isinstance(a, Symbol) and isinstance(b, Symbol) and a.name == b.name:
+        return Symbol(a.name, a.modules | b.modules)
+    return None
+
+
+def join_bindings(a: Binding, b: Binding) -> Binding:
+    """
+    What a name refers to where two paths meet: the binding if both agree,
+    the union of two module bindings, and for two values the join of their
+    types, with a known value only if both have the same one. Bindings that
+    disagree otherwise give `UNKNOWN`.
+    """
+    if a == b:
+        return a
+    if isinstance(a, Symbol) and isinstance(b, Symbol):
+        joined = join_types(a, b)
+        return joined if isinstance(joined, Symbol) else UNKNOWN
+    if isinstance(a, Module) and isinstance(b, Module):
+        return Module(a.paths | b.paths)
+    if isinstance(a, Value) and isinstance(b, Value):
+        known = a.known if a.known == b.known else None
+        return Value(join_types(a.type, b.type), known)
+    return UNKNOWN
+
+
+class Scope:
+    """
+    A lexical scope: the names bound in it on the current path of control
+    flow, and the enclosing scope.
+
+    Languages whose names can be rebound use the rest. `fork` and `join`
+    follow branches of control flow. A `closure` scope's code runs later
+    than the code around it (a function body), so the names of enclosing
+    scopes are looked up in their history: the join of every binding they
+    were ever given. `local_names` are local to the scope wherever they are
+    bound: looking one up before it is bound on the current path gives None
+    instead of an enclosing scope's binding.
+    """
+
+    def __init__(
+        self,
+        parent: Scope | None = None,
+        *,
+        closure: bool = False,
+        local_names: frozenset[str] = frozenset(),
+    ) -> None:
         self.parent = parent
+        self.closure = closure
+        self.local_names = local_names
         self._names: dict[str, Binding] = {}
+        self._history: dict[str, Binding] = {}
 
     def bind(self, name: str, binding: Binding) -> None:
         self._names[name] = binding
+        old = self._history.get(name)
+        self._history[name] = binding if old is None else join_bindings(old, binding)
+
+    def unbind(self, name: str) -> None:
+        """Removes `name` from the current path; its history is kept."""
+        self._names.pop(name, None)
 
     def lookup(self, name: str) -> Binding | None:
         scope: Scope | None = self
+        # Whether the code runs after the code of the scopes being searched.
+        later = False
         while scope is not None:
-            if name in scope._names:
-                return scope._names[name]
+            names = scope._history if later else scope._names
+            if name in names:
+                return names[name]
+            if not later and name in scope.local_names:
+                return None
+            later = later or scope.closure
             scope = scope.parent
         return None
+
+    def fork(self) -> Scope:
+        """A copy for one path of control flow, sharing parent and history."""
+        branch = Scope(self.parent, closure=self.closure, local_names=self.local_names)
+        branch._names = dict(self._names)
+        branch._history = self._history
+        return branch
+
+    def join(self, branches: Sequence[Scope]) -> None:
+        """
+        Sets this scope's names to what holds where `branches`, forks of it,
+        meet. A name bound on only some paths keeps the join of those
+        bindings, since using it on the other paths would fail.
+        """
+        names: dict[str, Binding] = {}
+        for branch in branches:
+            for name, binding in branch._names.items():
+                names[name] = (
+                    join_bindings(names[name], binding) if name in names else binding
+                )
+        self._names = names
 
 
 def find_member(

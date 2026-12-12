@@ -370,7 +370,13 @@ def test_class_variables_of_the_class_itself_are_constants(tmp_path: Path) -> No
         "    other: Encoding\n"
     )
     modules = build(tmp_path, {"m.pyi": code})
-    assert modules["m"]["symbols"] == ["Encoding", "Encoding.DER", "Encoding.PEM"]
+    # Also without `ClassVar` (cryptography's `hpke.KEM.X25519: KEM`).
+    assert modules["m"]["symbols"] == [
+        "Encoding",
+        "Encoding.DER",
+        "Encoding.PEM",
+        "Encoding.other",
+    ]
     assert modules["m"]["fields"] == {
         "Encoding.DER": ref("m", "Encoding"),
         "Encoding.PEM": ref("m", "Encoding"),

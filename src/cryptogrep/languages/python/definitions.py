@@ -476,12 +476,10 @@ class Definitions:
         if prefix:
             if declared is None and right is not None:
                 declared = self.constructed(right)
-            # `PEM: ClassVar[Encoding]` in `class Encoding`: a named instance
-            # of the class, like an enum member.
-            member = (
-                annotation is not None
-                and self.head(annotation) == "ClassVar"
-                and declared == TypeRef(self.module, owner or "")
+            # `PEM: ClassVar[Encoding]` or `X25519: KEM` in `class KEM`: a
+            # named instance of the class, like an enum member.
+            member = annotation is not None and declared == TypeRef(
+                self.module, owner or ""
             )
             self.add(name, private=private, value_type=declared, is_field=not member)
             return {name}

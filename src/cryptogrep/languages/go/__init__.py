@@ -5,7 +5,7 @@ import dataclasses
 import functools
 import re
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Generator
 from pathlib import Path
 
 import tree_sitter
@@ -759,10 +759,35 @@ class _Walker:
 
     def chain(self, node: tree_sitter.Node, scope: Scope) -> Results:
         """
+        Walks a call `f(...)` or selector `x.name` and returns the types of
+        its values. Generated code nests calls as arguments, `f(f(f(...)))`,
+        deeper than recursion allows, so each chain is a generator that
+        yields the calls in its arguments, and the chains run from a stack.
+        """
+        stack = [self.links(node, scope)]
+        sent: Results | None = None
+        while True:
+            try:
+                inner = stack[-1].send(sent) if sent is not None else next(stack[-1])
+            except StopIteration as done:
+                stack.pop()
+                if not stack:
+                    return done.value
+                sent = done.value
+                continue
+            stack.append(self.links(inner, scope))
+            sent = None
+
+    def links(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> Generator[tree_sitter.Node, Results, Results]:
+        """
         Walks a call `f(...)` or selector `x.name` and the calls and
         selectors it is applied to, as in `b.X().Y.Z()`, and returns the
         types of its values. Generated builders chain calls deeper than
         recursion allows, so the chain is walked in a loop, innermost first.
+        Yields each call or selector in an argument, also in parentheses or
+        behind an operator, to be walked by `chain`.
         """
         links: list[tree_sitter.Node] = []
         inner: tree_sitter.Node | None = node
@@ -803,7 +828,17 @@ class _Walker:
             if type_arguments := _field(link, "type_arguments"):
                 self.reference(type_arguments, scope)
             if arguments := _field(link, "arguments"):
-                self.evaluate(arguments, scope)
+                for argument in arguments.named_children:
+                    inner = argument
+                    while inner.type in (
+                        "parenthesized_expression",
+                        "unary_expression",
+                    ):
+                        inner = _field(inner, "operand") or inner.named_children[0]
+                    if inner.type in ("call_expression", "selector_expression"):
+                        yield inner
+                    else:
+                        self.evaluate(argument, scope)
             values = [
                 child
                 for child in (arguments.named_children if arguments else [])

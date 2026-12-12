@@ -207,6 +207,18 @@ def test_deeply_nested_parentheses_and_operators(tmp_path: Path) -> None:
     assert deeply_nested(tmp_path, "-^" * 750 + "md5.Size") == ["md5.Size"]
 
 
+def test_deeply_nested_calls(tmp_path: Path) -> None:
+    # Generated code nests calls as arguments: `f(f(f(...)))`.
+    assert deeply_nested(tmp_path, "f(" * 3000 + "md5.Sum(nil)" + ")" * 3000) == [
+        "md5.Sum"
+    ]
+    assert deeply_nested(tmp_path, "f(&(" * 3000 + "md5.Size" + "))" * 3000) == [
+        "md5.Size"
+    ]
+    nested = "md5.Sum(" * 3000 + "nil" + ")" * 3000
+    assert deeply_nested(tmp_path, nested) == ["md5.Sum"] * 3000
+
+
 def test_deeply_nested_composite_literals(tmp_path: Path) -> None:
     # Generated tables nest literals deeply.
     nested = "[]any{&t{" * 350 + "md5.Sum(nil)" + "}}" * 350

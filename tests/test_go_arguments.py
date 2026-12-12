@@ -257,6 +257,14 @@ def test_receivers_through_chains(tmp_path: Path) -> None:
     assert receiver_of(tmp_path, body, "sha256.New().Sum") == "@sha256.New"
 
 
+def test_a_conversion_of_a_literal_to_a_catalog_type_is_its_site(
+    tmp_path: Path,
+) -> None:
+    body = "func f() {\n  crypto.Hash(2).New()\n  h := crypto.Hash(5)\n  h.New()\n}\n"
+    assert receiver_of(tmp_path, body, "crypto.Hash(2).New") == "@crypto.Hash"
+    assert receiver_of(tmp_path, body, "h.New") == "@crypto.Hash"
+
+
 def test_conversions_and_assertions_keep_the_value(tmp_path: Path) -> None:
     body = (
         "func f(k []byte, x interface{}) {\n"

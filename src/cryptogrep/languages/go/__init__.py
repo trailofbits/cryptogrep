@@ -1026,7 +1026,8 @@ class _Walker:
         `call` calls or converts to the symbol of site number `site` with
         `arguments`, already walked: records their known values on the
         site. A call's value is the site's; a conversion to a catalog type,
-        `cipher.AEAD(x)`, has the value of `x`.
+        `cipher.AEAD(x)`, has the value of `x`, or its own if `x` is a
+        literal, `crypto.Hash(2)`.
         """
         values = [self.known(argument, scope) for argument in arguments]
         while values and values[-1] is None:
@@ -1039,6 +1040,8 @@ class _Walker:
         if not is_call and len(arguments) == 1:
             known = self.known(arguments[0], scope)
             value = known if isinstance(known, SiteValue) else None
+            if isinstance(known, Literal):
+                value = SiteValue(site)
         if value is not None:
             self.produced[_key(call)] = value
 

@@ -260,3 +260,5 @@ C++ name lookup and re-parsing macro bodies.
   or `isinstance` check gives one. A module of the scanned project with the
   same name as a library module (a local `secrets.py`) is taken for the
   library.
+- Assignments to a field from outside its class (`obj.x = v`) do not change
+  the field's type.

@@ -1,6 +1,56 @@
 {
     "library": "cryptography",
     "version": 3,
+    "tables": {
+        "encodings": {
+            "constants": {
+                "Encoding.PEM": {
+                    "material_format": "pem"
+                },
+                "Encoding.DER": {
+                    "material_format": "der"
+                }
+            }
+        },
+        "private-formats": {
+            "constants": {
+                "PrivateFormat.PKCS8": {
+                    "material_format": "pkcs8"
+                },
+                "PrivateFormat.PKCS12": {
+                    "material_format": "pkcs12"
+                },
+                "PrivateFormat.OpenSSH": {
+                    "material_format": "openssh"
+                },
+                "PrivateFormat.Raw": {
+                    "material_format": "raw"
+                }
+            }
+        },
+        "public-formats": {
+            "constants": {
+                "PublicFormat.SubjectPublicKeyInfo": {
+                    "material_format": "spki"
+                },
+                "PublicFormat.PKCS1": {
+                    "material_format": "pkcs1"
+                },
+                "PublicFormat.OpenSSH": {
+                    "material_format": "openssh"
+                },
+                "PublicFormat.Raw": {
+                    "material_format": "raw"
+                },
+                "PublicFormat.CompressedPoint": {
+                    "material_format": "sec1"
+                },
+                "PublicFormat.UncompressedPoint": {
+                    "material_format": "sec1"
+                }
+            }
+        }
+    },
     "modules": {
         "cryptography.cobblestone": {
             "version": "51.0.1",
@@ -273,6 +323,2724 @@
                         "unknown": "set-elsewhere"
                     },
                     "mode": "ofb"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives._serialization": {
+            "version": "51.0.1",
+            "symbols": {
+                "KeySerializationEncryptionBuilder": {
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "configures the encryption of a private key serialized as PKCS #12 or OpenSSH"
+                },
+                "KeySerializationEncryptionBuilder.build": {
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "UNSURE: the password and settings for encrypting a serialized private key; the scheme is set on the builder (key_cert_algorithm) or left to the library"
+                },
+                "KeySerializationEncryptionBuilder.hmac_hash": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "the hash of the PKCS #12 MAC"
+                },
+                "KeySerializationEncryptionBuilder.kdf_rounds": {
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "configures the encryption of a private key serialized as PKCS #12 or OpenSSH"
+                },
+                "KeySerializationEncryptionBuilder.key_cert_algorithm": {
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 (pkcs12.PBES) is the PKCS #12 encryption scheme"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.dh": {
+            "version": "51.0.1",
+            "symbols": {
+                "DHParameterNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "DH parameters as Python integers"
+                },
+                "DHParameterNumbers.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a parameters object from its numbers"
+                },
+                "DHParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHParameters.generate_private_key": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "DHParameters.parameter_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "encodings"
+                        }
+                    },
+                    "note": "argument 1 (Encoding) is PEM or DER; the format is always PKCS #3"
+                },
+                "DHParameters.parameter_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHParametersWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHParametersWithSerialization.generate_private_key": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "DHParametersWithSerialization.parameter_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "encodings"
+                        }
+                    },
+                    "note": "argument 1 (Encoding) is PEM or DER; the format is always PKCS #3"
+                },
+                "DHParametersWithSerialization.parameter_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHPrivateKey.exchange": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "DHPrivateKey.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "DHPrivateKey.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHPrivateKeyWithSerialization.exchange": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "DHPrivateKeyWithSerialization.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKeyWithSerialization.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "DHPrivateKeyWithSerialization.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateKeyWithSerialization.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPrivateNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "DHPrivateNumbers.private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "DHPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHPublicKey.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "DHPublicKey.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPublicKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DHPublicKeyWithSerialization.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPublicKeyWithSerialization.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "DHPublicKeyWithSerialization.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DHPublicNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "DHPublicNumbers.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "generate_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "2": {
+                            "integer": "key_bits"
+                        }
+                    },
+                    "note": "generates a new group; argument 1 is the generator (2 or 5)"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.dsa": {
+            "version": "51.0.1",
+            "symbols": {
+                "DSAParameterNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "DSA parameters as Python integers"
+                },
+                "DSAParameterNumbers.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a parameters object from its numbers"
+                },
+                "DSAParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAParameters.generate_private_key": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "DSAParameters.parameter_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAParametersWithNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAParametersWithNumbers.generate_private_key": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "generate-key"
+                },
+                "DSAParametersWithNumbers.parameter_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAPrivateKey.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "DSAPrivateKey.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKey.sign": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "sign"
+                },
+                "DSAPrivateKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAPrivateKeyWithSerialization.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKeyWithSerialization.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "DSAPrivateKeyWithSerialization.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKeyWithSerialization.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPrivateKeyWithSerialization.sign": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "sign"
+                },
+                "DSAPrivateNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "DSAPrivateNumbers.private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "DSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAPublicKey.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "DSAPublicKey.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPublicKey.verify": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "DSAPublicKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DSAPublicKeyWithSerialization.parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPublicKeyWithSerialization.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "DSAPublicKeyWithSerialization.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "DSAPublicKeyWithSerialization.verify": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "DSAPublicNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "DSAPublicNumbers.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "generate_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    },
+                    "note": "generates domain parameters"
+                },
+                "generate_private_key": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.ec": {
+            "version": "51.0.1",
+            "symbols": {
+                "BrainpoolP224R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP224r1"
+                },
+                "BrainpoolP256R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256r1"
+                },
+                "BrainpoolP320R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP320r1"
+                },
+                "BrainpoolP384R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384r1"
+                },
+                "BrainpoolP512R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512r1"
+                },
+                "ECDH": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "names ECDH for EllipticCurvePrivateKey.exchange"
+                },
+                "ECDSA": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "UNSURE: argument 2 (deterministic_signing=True) selects deterministic ECDSA (RFC 6979); a boolean has no rule"
+                },
+                "EllipticCurve": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of the curves"
+                },
+                "EllipticCurveOID": {
+                    "note": "a namespace of curve OIDs"
+                },
+                "EllipticCurvePrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EllipticCurvePrivateKey.exchange": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "EllipticCurvePrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "EllipticCurvePrivateKey.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePrivateKey.sign": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "sign"
+                },
+                "EllipticCurvePrivateKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EllipticCurvePrivateKeyWithSerialization.exchange": {
+                    "algorithm": "ECDH",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "EllipticCurvePrivateKeyWithSerialization.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "EllipticCurvePrivateKeyWithSerialization.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePrivateKeyWithSerialization.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePrivateKeyWithSerialization.sign": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "sign"
+                },
+                "EllipticCurvePrivateNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "EllipticCurvePrivateNumbers.private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "EllipticCurvePublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EllipticCurvePublicKey.from_encoded_point": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "material_format": "sec1"
+                },
+                "EllipticCurvePublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "EllipticCurvePublicKey.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePublicKey.verify": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "EllipticCurvePublicKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EllipticCurvePublicKeyWithSerialization.from_encoded_point": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "parse",
+                    "material_format": "sec1"
+                },
+                "EllipticCurvePublicKeyWithSerialization.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "EllipticCurvePublicKeyWithSerialization.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "EllipticCurvePublicKeyWithSerialization.verify": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify"
+                },
+                "EllipticCurvePublicNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "EllipticCurvePublicNumbers.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "EllipticCurveSignatureAlgorithm": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the base type of ec.ECDSA"
+                },
+                "SECP192R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-192"
+                },
+                "SECP224R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-224"
+                },
+                "SECP256K1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp256k1"
+                },
+                "SECP256R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-256"
+                },
+                "SECP384R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-384"
+                },
+                "SECP521R1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-521"
+                },
+                "derive_private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "parse",
+                    "note": "builds a private key from its secret scalar"
+                },
+                "generate_private_key": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key"
+                },
+                "get_curve_for_oid": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the curve class of an EllipticCurveOID"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.ed25519": {
+            "version": "51.0.1",
+            "symbols": {
+                "Ed25519PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519"
+                },
+                "Ed25519PrivateKey.from_private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "Ed25519PrivateKey.generate": {
+                    "algorithm": "Ed25519",
+                    "operation": "generate-key"
+                },
+                "Ed25519PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "Ed25519PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "Ed25519PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "inspect"
+                },
+                "Ed25519PrivateKey.sign": {
+                    "algorithm": "Ed25519",
+                    "operation": "sign"
+                },
+                "Ed25519PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519"
+                },
+                "Ed25519PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "Ed25519PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "Ed25519PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "Ed25519PublicKey.verify": {
+                    "algorithm": "Ed25519",
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.ed448": {
+            "version": "51.0.1",
+            "symbols": {
+                "Ed448PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed448"
+                },
+                "Ed448PrivateKey.from_private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed448",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "Ed448PrivateKey.generate": {
+                    "algorithm": "Ed448",
+                    "operation": "generate-key"
+                },
+                "Ed448PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed448",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "Ed448PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed448",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "Ed448PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed448",
+                    "operation": "inspect"
+                },
+                "Ed448PrivateKey.sign": {
+                    "algorithm": "Ed448",
+                    "operation": "sign"
+                },
+                "Ed448PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed448"
+                },
+                "Ed448PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed448",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "Ed448PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed448",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "Ed448PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed448",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "Ed448PublicKey.verify": {
+                    "algorithm": "Ed448",
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.mldsa": {
+            "version": "51.0.1",
+            "symbols": {
+                "MLDSA44PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-44"
+                },
+                "MLDSA44PrivateKey.from_seed_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "note": "from a seed"
+                },
+                "MLDSA44PrivateKey.generate": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "generate-key"
+                },
+                "MLDSA44PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLDSA44PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA44PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "inspect"
+                },
+                "MLDSA44PrivateKey.sign": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "sign"
+                },
+                "MLDSA44PrivateKey.sign_mu": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "sign",
+                    "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
+                },
+                "MLDSA44PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-44"
+                },
+                "MLDSA44PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "MLDSA44PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "MLDSA44PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-44",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA44PublicKey.verify": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "verify"
+                },
+                "MLDSA44PublicKey.verify_mu": {
+                    "algorithm": "ML-DSA-44",
+                    "operation": "verify",
+                    "note": "verifies a signature over an external mu (FIPS 204)"
+                },
+                "MLDSA65PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-65"
+                },
+                "MLDSA65PrivateKey.from_seed_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "note": "from a seed"
+                },
+                "MLDSA65PrivateKey.generate": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "generate-key"
+                },
+                "MLDSA65PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLDSA65PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA65PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "inspect"
+                },
+                "MLDSA65PrivateKey.sign": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "sign"
+                },
+                "MLDSA65PrivateKey.sign_mu": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "sign",
+                    "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
+                },
+                "MLDSA65PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-65"
+                },
+                "MLDSA65PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "MLDSA65PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "MLDSA65PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-65",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA65PublicKey.verify": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "verify"
+                },
+                "MLDSA65PublicKey.verify_mu": {
+                    "algorithm": "ML-DSA-65",
+                    "operation": "verify",
+                    "note": "verifies a signature over an external mu (FIPS 204)"
+                },
+                "MLDSA87PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-87"
+                },
+                "MLDSA87PrivateKey.from_seed_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "note": "from a seed"
+                },
+                "MLDSA87PrivateKey.generate": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "generate-key"
+                },
+                "MLDSA87PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLDSA87PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA87PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "inspect"
+                },
+                "MLDSA87PrivateKey.sign": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "sign"
+                },
+                "MLDSA87PrivateKey.sign_mu": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "sign",
+                    "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
+                },
+                "MLDSA87PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-87"
+                },
+                "MLDSA87PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "MLDSA87PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "MLDSA87PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-DSA-87",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLDSA87PublicKey.verify": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "verify"
+                },
+                "MLDSA87PublicKey.verify_mu": {
+                    "algorithm": "ML-DSA-87",
+                    "operation": "verify",
+                    "note": "verifies a signature over an external mu (FIPS 204)"
+                },
+                "MLDSAMuHasher": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "UNSURE: computes ML-DSA's external mu (FIPS 204, SHAKE256 over the public key hash, context and message); argument 1 is the public key"
+                },
+                "MLDSAMuHasher.copy": {
+                    "note": "copies the hashing state"
+                },
+                "MLDSAMuHasher.finalize": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash",
+                    "note": "UNSURE: returns the external mu"
+                },
+                "MLDSAMuHasher.update": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash",
+                    "note": "UNSURE: hashes message data into the external mu"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.mlkem": {
+            "version": "51.0.1",
+            "symbols": {
+                "MLKEM1024PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024"
+                },
+                "MLKEM1024PrivateKey.decapsulate": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "decapsulate"
+                },
+                "MLKEM1024PrivateKey.from_seed_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "note": "from a seed"
+                },
+                "MLKEM1024PrivateKey.generate": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "generate-key"
+                },
+                "MLKEM1024PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLKEM1024PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLKEM1024PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "inspect"
+                },
+                "MLKEM1024PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024"
+                },
+                "MLKEM1024PublicKey.encapsulate": {
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "encapsulate"
+                },
+                "MLKEM1024PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "MLKEM1024PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "MLKEM1024PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-1024",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLKEM768PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768"
+                },
+                "MLKEM768PrivateKey.decapsulate": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "decapsulate"
+                },
+                "MLKEM768PrivateKey.from_seed_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "note": "from a seed"
+                },
+                "MLKEM768PrivateKey.generate": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "generate-key"
+                },
+                "MLKEM768PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLKEM768PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "seed",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "MLKEM768PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "inspect"
+                },
+                "MLKEM768PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768"
+                },
+                "MLKEM768PublicKey.encapsulate": {
+                    "algorithm": "ML-KEM-768",
+                    "operation": "encapsulate"
+                },
+                "MLKEM768PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "MLKEM768PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "MLKEM768PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ML-KEM-768",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.padding": {
+            "version": "51.0.1",
+            "symbols": {
+                "AsymmetricPadding": {
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSAES-PKCS1",
+                        "RSASSA-PKCS1",
+                        "RSASSA-PSS"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the base type of the RSA padding objects"
+                },
+                "MGF": {
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSASSA-PSS"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the base type of mask generation functions"
+                },
+                "MGF1": {
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSASSA-PSS"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "UNSURE: MGF1, the mask generation function of OAEP and PSS; argument 1 is its hash"
+                },
+                "OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "argument 2 is the OAEP hash; argument 1 is the MGF"
+                },
+                "PKCS1v15": {
+                    "algorithm": [
+                        "RSAES-PKCS1",
+                        "RSASSA-PKCS1"
+                    ],
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "PKCS #1 v1.5 padding, for encryption or signatures"
+                },
+                "PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "UNSURE: the hash is the MGF1 hash of argument 1; the message hash is the one given to sign or verify"
+                },
+                "_Auto": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "salt length setting (PSS.AUTO)"
+                },
+                "_DigestLength": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "salt length setting (PSS.DIGEST_LENGTH)"
+                },
+                "_MaxLength": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "salt length setting (PSS.MAX_LENGTH)"
+                },
+                "calculate_max_pss_salt_length": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "inspect"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.rsa": {
+            "version": "51.0.1",
+            "symbols": {
+                "RSAPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPrivateKey.decrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt",
+                    "note": "argument 2 (padding.OAEP or padding.PKCS1v15) selects the scheme and, for OAEP, the hash",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSAES-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "RSAPrivateKey.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPrivateKey.sign": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "sign",
+                    "note": "argument 2 (padding.PSS or padding.PKCS1v15) selects the scheme",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPrivateKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPrivateKeyWithSerialization.decrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt",
+                    "note": "argument 2 (padding.OAEP or padding.PKCS1v15) selects the scheme and, for OAEP, the hash",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSAES-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPrivateKeyWithSerialization.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "RSAPrivateKeyWithSerialization.private_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPrivateKeyWithSerialization.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPrivateKeyWithSerialization.sign": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "sign",
+                    "note": "argument 2 (padding.PSS or padding.PKCS1v15) selects the scheme",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPrivateNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "RSAPrivateNumbers.private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "RSAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPublicKey.encrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt",
+                    "note": "argument 2 (padding.OAEP or padding.PKCS1v15) selects the scheme and, for OAEP, the hash",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSAES-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "RSAPublicKey.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPublicKey.recover_data_from_signature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify",
+                    "note": "verifies a signature and returns the signed data; argument 2 selects the scheme",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicKey.verify": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "verify",
+                    "note": "argument 3 (padding.PSS or padding.PKCS1v15) selects the scheme",
+                    "arguments": {
+                        "3": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicKeyWithSerialization": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSAPublicKeyWithSerialization.encrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt",
+                    "note": "argument 2 (padding.OAEP or padding.PKCS1v15) selects the scheme and, for OAEP, the hash",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSAES-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicKeyWithSerialization.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "RSAPublicKeyWithSerialization.public_numbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "RSAPublicKeyWithSerialization.recover_data_from_signature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "verify",
+                    "note": "verifies a signature and returns the signed data; argument 2 selects the scheme",
+                    "arguments": {
+                        "2": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicKeyWithSerialization.verify": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "verify",
+                    "note": "argument 3 (padding.PSS or padding.PKCS1v15) selects the scheme",
+                    "arguments": {
+                        "3": {
+                            "constants": {
+                                "PKCS1v15": {
+                                    "algorithm": "RSASSA-PKCS1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RSAPublicNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key's numbers as Python integers"
+                },
+                "RSAPublicNumbers.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "parse",
+                    "note": "builds a key object from its numbers"
+                },
+                "generate_private_key": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "2": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "rsa_crt_dmp1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "computes a CRT value of a private key from its numbers"
+                },
+                "rsa_crt_dmq1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "computes a CRT value of a private key from its numbers"
+                },
+                "rsa_crt_iqmp": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "computes a CRT value of a private key from its numbers"
+                },
+                "rsa_recover_prime_factors": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "recovers p and q from n, e and d"
+                },
+                "rsa_recover_private_exponent": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "computes d from e, p and q"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.utils": {
+            "version": "51.0.1",
+            "symbols": {
+                "NoDigestInfo": {
+                    "note": "UNSURE: a marker given as the hash of an RSA PKCS #1 v1.5 signature to sign data without a DigestInfo; it names no hash"
+                },
+                "Prehashed": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "marks data as already hashed with the hash of argument 1"
+                },
+                "decode_dss_signature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": [
+                        "DSA",
+                        "ECDSA"
+                    ],
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "encode_dss_signature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": [
+                        "DSA",
+                        "ECDSA"
+                    ],
+                    "operation": "serialize",
+                    "material_format": "der"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.x25519": {
+            "version": "51.0.1",
+            "symbols": {
+                "X25519PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519"
+                },
+                "X25519PrivateKey.exchange": {
+                    "algorithm": "X25519",
+                    "operation": "derive-key"
+                },
+                "X25519PrivateKey.from_private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "X25519PrivateKey.generate": {
+                    "algorithm": "X25519",
+                    "operation": "generate-key"
+                },
+                "X25519PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "X25519PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "X25519PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "inspect"
+                },
+                "X25519PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519"
+                },
+                "X25519PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "X25519PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "X25519PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.asymmetric.x448": {
+            "version": "51.0.1",
+            "symbols": {
+                "X448PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X448"
+                },
+                "X448PrivateKey.exchange": {
+                    "algorithm": "X448",
+                    "operation": "derive-key"
+                },
+                "X448PrivateKey.from_private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X448",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "X448PrivateKey.generate": {
+                    "algorithm": "X448",
+                    "operation": "generate-key"
+                },
+                "X448PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X448",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "X448PrivateKey.private_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X448",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "X448PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X448",
+                    "operation": "inspect"
+                },
+                "X448PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X448"
+                },
+                "X448PublicKey.from_public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X448",
+                    "operation": "parse",
+                    "material_format": "raw"
+                },
+                "X448PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X448",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "X448PublicKey.public_bytes_raw": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X448",
+                    "operation": "serialize",
+                    "material_format": "raw"
                 }
             }
         },
@@ -2209,6 +4977,581 @@
                 "Poly1305.verify_tag": {
                     "algorithm": "Poly1305",
                     "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.serialization": {
+            "version": "51.0.1",
+            "prefixes": {
+                "SSHCertificateBuilder.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure"
+                }
+            },
+            "symbols": {
+                "BestAvailableEncryption": {
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "note": "UNSURE: encrypts a serialized private key with a password; the library picks the scheme (PBES2 with AES-256-CBC for PKCS #8, bcrypt-pbkdf with AES-256-CTR for OpenSSH)"
+                },
+                "Encoding": {
+                    "note": "the enum type of key encodings (PEM, DER, Raw, ...)"
+                },
+                "Encoding.DER": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "Encoding.OpenSSH": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "Encoding.PEM": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "Encoding.Raw": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "Encoding.SMIME": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "Encoding.X962": {
+                    "note": "a key encoding selector; the call it is given to records the format"
+                },
+                "KeySerializationEncryption": {
+                    "note": "the base type of the key serialization encryption choices"
+                },
+                "MLDSA44Ed25519PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "note": "composite ML-DSA-44 with Ed25519"
+                },
+                "MLDSA44Ed25519PrivateKey.private_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "composite ML-DSA-44 with Ed25519",
+                    "arguments": {
+                        "2": {
+                            "table": "private-formats"
+                        }
+                    }
+                },
+                "MLDSA44Ed25519PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "inspect",
+                    "note": "composite ML-DSA-44 with Ed25519"
+                },
+                "MLDSA44Ed25519PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "note": "composite ML-DSA-44 with Ed25519"
+                },
+                "MLDSA44Ed25519PublicKey.public_bytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Composite-ML-DSA",
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "composite ML-DSA-44 with Ed25519",
+                    "arguments": {
+                        "2": {
+                            "table": "public-formats"
+                        }
+                    }
+                },
+                "NoEncryption": {
+                    "note": "UNSURE: selects serializing a private key without encryption; not a cryptographic asset itself"
+                },
+                "ParameterFormat": {
+                    "note": "the enum type of parameter formats"
+                },
+                "ParameterFormat.PKCS3": {
+                    "note": "a parameter format selector (PKCS #3)"
+                },
+                "PrivateFormat": {
+                    "note": "the enum type of private key formats"
+                },
+                "PrivateFormat.OpenSSH": {
+                    "note": "a private key format selector; the call it is given to records the format"
+                },
+                "PrivateFormat.PKCS12": {
+                    "note": "a private key format selector; the call it is given to records the format"
+                },
+                "PrivateFormat.PKCS8": {
+                    "note": "a private key format selector; the call it is given to records the format"
+                },
+                "PrivateFormat.Raw": {
+                    "note": "a private key format selector; the call it is given to records the format"
+                },
+                "PrivateFormat.TraditionalOpenSSL": {
+                    "note": "a private key format selector; the call it is given to records the format"
+                },
+                "PrivateFormat.encryption_builder": {
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "configures the encryption of a private key serialized as PKCS #12 or OpenSSH"
+                },
+                "PublicFormat": {
+                    "note": "the enum type of public key formats"
+                },
+                "PublicFormat.CompressedPoint": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "PublicFormat.OpenSSH": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "PublicFormat.PKCS1": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "PublicFormat.Raw": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "PublicFormat.SubjectPublicKeyInfo": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "PublicFormat.UncompressedPoint": {
+                    "note": "a public key format selector; the call it is given to records the format"
+                },
+                "SSHCertificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": "openssh"
+                },
+                "SSHCertificate.public_bytes": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "openssh"
+                },
+                "SSHCertificate.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the certified key"
+                },
+                "SSHCertificate.signature_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the key of the certificate's signer"
+                },
+                "SSHCertificate.verify_cert_signature": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify"
+                },
+                "SSHCertificateBuilder": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure"
+                },
+                "SSHCertificateBuilder.sign": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "library-default"
+                    },
+                    "operation": "sign",
+                    "note": "signs with the private key of argument 1; the library picks the hash from the key type"
+                },
+                "SSHCertificateType": {
+                    "note": "the enum type of SSH certificate types (user or host)"
+                },
+                "SSHCertificateType.HOST": {
+                    "note": "an SSH certificate type"
+                },
+                "SSHCertificateType.USER": {
+                    "note": "an SSH certificate type"
+                },
+                "load_der_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "load_der_private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "load_der_public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "load_pem_parameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem"
+                },
+                "load_pem_private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem"
+                },
+                "load_pem_public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem"
+                },
+                "load_ssh_private_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "openssh"
+                },
+                "load_ssh_public_identity": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "openssh",
+                    "note": "returns a public key or an SSH certificate"
+                },
+                "load_ssh_public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "openssh"
+                },
+                "ssh_key_fingerprint": {
+                    "primitive": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "hash",
+                    "note": "the fingerprint of an SSH public key, hashed with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.serialization.pkcs12": {
+            "version": "51.0.1",
+            "symbols": {
+                "PBES": {
+                    "note": "the enum type of PKCS #12 encryption schemes"
+                },
+                "PBES.PBESv1SHA1And3KeyTripleDESCBC": {
+                    "algorithm": "PKCS12-KDF",
+                    "hash": "SHA-1",
+                    "note": "UNSURE: PKCS #12 pbeWithSHAAnd3-KeyTripleDES-CBC: the PKCS #12 KDF with SHA-1 and 3DES-CBC; one algorithm fact cannot name both"
+                },
+                "PBES.PBESv2SHA256AndAES256CBC": {
+                    "algorithm": "PBES2",
+                    "hash": "SHA-256",
+                    "note": "PBES2 with PBKDF2-HMAC-SHA-256 and AES-256-CBC"
+                },
+                "PKCS12Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a certificate with a friendly name, in a PKCS #12 file"
+                },
+                "PKCS12KeyAndCertificates": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": "pkcs12",
+                    "note": "the key and certificates of a PKCS #12 file"
+                },
+                "load_key_and_certificates": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": "pkcs12",
+                    "operation": "parse",
+                    "note": "decrypts a PKCS #12 file with a password and returns its key and certificates"
+                },
+                "load_pkcs12": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": "pkcs12",
+                    "operation": "parse",
+                    "note": "decrypts a PKCS #12 file with a password and returns its key and certificates"
+                },
+                "serialize_java_truststore": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs12",
+                    "note": "UNSURE: writes certificates as a PKCS #12 Java truststore; argument 2 sets its encryption"
+                },
+                "serialize_key_and_certificates": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "material_format": "pkcs12",
+                    "operation": "serialize",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "writes a key and certificates as PKCS #12; argument 5 sets the encryption"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.serialization.pkcs7": {
+            "version": "51.0.1",
+            "symbols": {
+                "OpenSSLMimePart": {
+                    "note": "an S/MIME message part"
+                },
+                "PKCS7EnvelopeBuilder": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure",
+                    "note": "builds an enveloped (encrypted) PKCS #7 message"
+                },
+                "PKCS7EnvelopeBuilder.add_recipient": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure"
+                },
+                "PKCS7EnvelopeBuilder.encrypt": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "encrypt",
+                    "note": "encrypts for the recipients' RSA keys (PKCS #1 v1.5) with the content cipher set by set_content_encryption_algorithm (default AES-128-CBC)"
+                },
+                "PKCS7EnvelopeBuilder.set_content_encryption_algorithm": {
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": "cbc",
+                    "operation": "configure",
+                    "note": "argument 1 (algorithms.AES128 or AES256) is the content cipher, used in CBC mode"
+                },
+                "PKCS7EnvelopeBuilder.set_data": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure"
+                },
+                "PKCS7Options": {
+                    "note": "the enum type of PKCS #7 options"
+                },
+                "PKCS7Options.Binary": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7Options.DetachedSignature": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7Options.NoAttributes": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7Options.NoCapabilities": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7Options.NoCerts": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7Options.Text": {
+                    "note": "a PKCS #7 option flag"
+                },
+                "PKCS7SignatureBuilder": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure",
+                    "note": "builds a signed PKCS #7 message"
+                },
+                "PKCS7SignatureBuilder.add_certificate": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure"
+                },
+                "PKCS7SignatureBuilder.add_signer": {
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "configure",
+                    "note": "a signer: argument 2 is its private key, 3 the hash, 4 the RSA padding"
+                },
+                "PKCS7SignatureBuilder.set_data": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "configure"
+                },
+                "PKCS7SignatureBuilder.sign": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "sign",
+                    "note": "signs with the signers added by add_signer"
+                },
+                "load_der_pkcs7_certificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der"
+                },
+                "load_pem_pkcs7_certificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem"
+                },
+                "pkcs7_decrypt_der": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "decrypt",
+                    "note": "a DER message"
+                },
+                "pkcs7_decrypt_pem": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "decrypt",
+                    "note": "a PEM message"
+                },
+                "pkcs7_decrypt_smime": {
+                    "asset_type": "protocol",
+                    "protocol": "cms",
+                    "operation": "decrypt",
+                    "note": "an S/MIME message"
+                },
+                "serialize_certificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "encodings"
+                        }
+                    }
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.serialization.ssh": {
+            "version": "51.0.1",
+            "symbols": {
+                "load_application": {
+                    "note": "reads the application string of a FIDO (sk-) SSH key"
+                },
+                "serialize_ssh_public_key": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "serialize",
+                    "material_format": "openssh",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 }
             }
         },

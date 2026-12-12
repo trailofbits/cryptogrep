@@ -1426,8 +1426,8 @@ def test_report_policy_on_fixtures() -> None:
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
     assert "never approved by NIST" not in result.stdout
     assert "| go/stdlib.go#L23          | MD5 " in result.stdout
-    assert "\n  legacy (Undecided)\n" in result.stdout
-    assert "family: selected-by-argument" in result.stdout
+    assert "\n  legacy (Unknown)\n" in result.stdout
+    assert "family: selected-by-argument" not in result.stdout
     # aes.NewCipher(key): a key length known only at run time is no evidence.
     assert "go/stdlib.go#L14" not in result.stdout
 
@@ -1437,15 +1437,15 @@ def test_report_policy_only_violations_with_several_policies() -> None:
     args += ["--policy", str(QUANTUM), *OTHER_FIXTURES]
     default = CliRunner().invoke(main, args)
     assert default.exit_code == 0, default.output
-    assert "\n  quantum-vulnerable (Undecided)\n" in default.stdout
+    assert "\n  quantum-vulnerable (Unknown)\n" in default.stdout
     assert "(Policy violations)" in default.stdout
     only = CliRunner().invoke(main, [*args[:-1], "--only", "violations", args[-1]])
     assert only.exit_code == 0, only.output
-    assert "Undecided" not in only.stdout
+    assert "(Unknown)" not in only.stdout
     assert "legacy BROKEN-HASH (Policy violations)" in only.stdout
     unknown = CliRunner().invoke(main, [*args[:-1], "--only", "unknown", args[-1]])
     assert unknown.exit_code == 0, unknown.output
-    assert "(Undecided)" in unknown.stdout
+    assert "(Unknown)" in unknown.stdout
     assert "Policy violations" not in unknown.stdout
 
 
@@ -1465,11 +1465,11 @@ def test_report_policy_only_violations_hides_undecided_of_another_policy(
     default = CliRunner().invoke(main, [*args, str(FIXTURE)])
     assert default.exit_code == 0, default.output
     assert "\n  a R (Policy violations) 💥\n" in default.stdout
-    assert "\n  b (Undecided)\n" in default.stdout
+    assert "\n  b (Unknown)\n" in default.stdout
     only = CliRunner().invoke(main, [*args, "--only", "violations", str(FIXTURE)])
     assert only.exit_code == 0, only.output
     assert "\n  a R (Policy violations) 💥\n" in only.stdout
-    assert "Undecided" not in only.stdout
+    assert "(Unknown)" not in only.stdout
 
 
 def test_report_policy_only_violations() -> None:
@@ -1487,5 +1487,5 @@ def test_report_policy_only_violations() -> None:
         ],
     )
     assert result.exit_code == 0, result.output
-    assert "Undecided" not in result.stdout
+    assert "(Unknown)" not in result.stdout
     assert "BROKEN-HASH" in result.stdout

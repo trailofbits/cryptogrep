@@ -377,13 +377,13 @@ def test_policy_report() -> None:
 def test_policy_report_colors() -> None:
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, BETA))
     assert report.startswith("\x1b[31m\n  alpha A1\x1b[0m (Policy violations) 💥\n+")
-    assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
+    assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report
     # Rows are never colored; the title carries the flag.
     assert "\x1b[31m|" not in report and "| \x1b[31m" not in report
     flagging = Policy("beta", tuple(replace(r, flag_unknown=True) for r in BETA.rules))
     report = policy_report(POLICY_FINDINGS, policy_results(ALPHA, flagging))
-    assert "\x1b[31m\n  beta\x1b[0m (Undecided) 💥\n+" in report
-    assert "\x1b[34m\n  alpha\x1b[0m (Undecided)\n+" in report
+    assert "\x1b[31m\n  beta\x1b[0m (Unknown) 💥\n+" in report
+    assert "\x1b[34m\n  alpha\x1b[0m (Unknown)\n+" in report
 
 
 def test_policy_report_shows_only_the_given_statuses() -> None:
@@ -391,11 +391,11 @@ def test_policy_report_shows_only_the_given_statuses() -> None:
     violations = click.unstyle(
         policy_report(POLICY_FINDINGS, results, {Status.VIOLATION})
     )
-    assert "Undecided" not in violations
-    assert violations == POLICY_REPORT[: POLICY_REPORT.index("\n\n  alpha (Undecided)")]
+    assert "(Unknown)" not in violations
+    assert violations == POLICY_REPORT[: POLICY_REPORT.index("\n\n  alpha (Unknown)")]
     unknown = click.unstyle(policy_report(POLICY_FINDINGS, results, {Status.UNKNOWN}))
     assert "Policy violations" not in unknown
-    assert unknown == POLICY_REPORT[POLICY_REPORT.index("\n  alpha (Undecided)") :]
+    assert unknown == POLICY_REPORT[POLICY_REPORT.index("\n  alpha (Unknown)") :]
 
 
 def test_policy_report_empty() -> None:
@@ -466,36 +466,36 @@ POLICY_REPORT = (
     + "-" * 88
     + "+\n"
     + "\n"
-    + "  alpha (Undecided)\n"
+    + "  alpha (Unknown)\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+\n"
     + "| Location                  | Algorithm                      | Operati"
-    + "on       |    Bits | Unknown                                        |\n"
+    + "on       |    Bits |\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+\n"
     + "| e.go#L9                   | unclassified                   |        "
-    + "         |         | family: unclassified, algorithm: unclassified  |\n"
+    + "         |         |\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+\n"
     + "\n"
     # B1 is false for AES, whose bits are unknown: flag only on evidence.
-    + "  beta (Undecided)\n"
+    + "  beta (Unknown)\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+\n"
     + "| Location                  | Algorithm                      | Operati"
-    + "on       |    Bits | Unknown                                        |\n"
+    + "on       |    Bits |\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+\n"
     + "| d.go#L5                   | ECDSA or RSA                   | sign   "
-    + "         |         | basis: elliptic-curve or integer-factorization |\n"
+    + "         |         |\n"
     + "| e.go#L9                   | unclassified                   |        "
-    + "         |         | basis: unclassified                            |\n"
+    + "         |         |\n"
     + "+"
-    + "-" * 137
+    + "-" * 88
     + "+"
 )

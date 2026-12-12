@@ -15,7 +15,7 @@ import click
 from . import vocabulary
 from .classification import Unknown
 from .model import Finding
-from .policy import Fact, PolicyResult, Status
+from .policy import PolicyResult, Status
 
 HOTSPOT_LIMIT = 10
 # The title of the tables of uses whose algorithm or operation is unknown.
@@ -234,10 +234,9 @@ def policy_report(
 ) -> str:
     """
     The findings that violate each rule, one table per (policy, rule) in
-    policy and rule order, then the findings each policy cannot decide, with
-    the facts it could not decide; only the groups of `statuses`. A
-    violation title is flagged; an undecided title only when one of its
-    findings is flagged.
+    policy and rule order, then the findings each policy cannot decide; only
+    the groups of `statuses`. A violation title is flagged; an unknown title
+    only when one of its findings is flagged.
     """
     violations: dict[tuple[int, int], list[Finding]] = defaultdict(list)
     undecided: dict[int, list[tuple[Finding, PolicyResult]]] = defaultdict(list)
@@ -268,52 +267,22 @@ def policy_report(
         for finding in _by_location(violations[(index, rule_index)]):
             table.rows.append((_policy_cells(finding), False))
         violation_tables.append(table)
-    undecided_tables = []
+    unknown_tables = []
     for index in sorted(undecided):
         entries = undecided[index]
         table = Table(
             policies[index].policy.name,
-            "Undecided",
+            "Unknown",
             any(result.flagged for _, result in entries),
-            [*columns, "Unknown"],
+            columns,
             {3},
         )
-        for finding, result in sorted(entries, key=lambda pair: _location_key(pair[0])):
-            cells = [*_policy_cells(finding), _unknown_cell(result)]
-            table.rows.append((cells, False))
-        undecided_tables.append(table)
-    groups = [
-        render(violation_tables, [25, 30, 15, 7]) if violation_tables else "",
-        render(undecided_tables, [25, 30, 15, 7, 25]) if undecided_tables else "",
-    ]
-    return "\n".join(group for group in groups if group)
+        for finding, _ in sorted(entries, key=lambda pair: _location_key(pair[0])):
+            table.rows.append((_policy_cells(finding), False))
+        unknown_tables.append(table)
+    return render([*violation_tables, *unknown_tables], [25, 30, 15, 7])
 
 
 def _policy_cells(finding: Finding) -> list[str]:
     columns = finding.columns
     return [_location(finding), columns.algorithm, columns.operation, columns.bits]
-
-
-def _unknown_cell(result: PolicyResult) -> str:
-    """The facts the policy's undecided rules could not decide, each once."""
-    facts: dict[str, Fact] = {}
-    for rule_result in result.rules:
-        for name, value in rule_result.unknown.items():
-            facts.setdefault(name, value)
-    return ", ".join(f"{name}: {_undecided(value)}" for name, value in facts.items())
-
-
-def _undecided(value: Fact) -> str:
-    if isinstance(value, Unknown):
-        return value.reason
-    if isinstance(value, frozenset):
-        known = sorted(
-            (v for v in value if v is not None), key=lambda v: (isinstance(v, str), v)
-        )
-        return " or ".join(_text(v) for v in known)
-    return _text(value)
-
-
-def _text(value: object) -> str:
-    """A value as JSON writes it: booleans lowercase."""
-    return str(value).lower() if isinstance(value, bool) else str(value)

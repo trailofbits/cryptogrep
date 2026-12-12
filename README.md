@@ -171,8 +171,7 @@ Reports show an unknown value as an empty cell, just like a fact that does
 not apply: `cipher.NewGCM` reads `aead` with empty Operation and Bits cells,
 and `aes.NewCipher(key)` reads `AES` with an empty Bits cell. `scan` keeps
 the two apart: it leaves out facts that do not apply and gives an unknown
-fact with its reason (see [JSON output](#json-output)), and the Undecided
-tables of `report policy` show the unknown facts with their reasons.
+fact with its reason (see [JSON output](#json-output)).
 
 Policies flag findings only on evidence: a primitive is assumed to be used
 securely unless cryptogrep knows otherwise. A key length, curve, group,
@@ -310,13 +309,12 @@ Reports highlight flagged findings in red with 💥: the rows of `report
 libraries`, the titles of `report hotspots`, and the titles and rows of
 `report algorithm` and `report operation`. `report policy` shows one table
 per violated rule, titled by the policy and rule, and one table per policy
-of the findings it cannot decide, with the facts it could not decide
-(`family: set-elsewhere`). `scan` adds each finding's results to the JSON
-(see [JSON output](#json-output)).
+of the findings it cannot decide, titled `<policy> (Unknown)`. `scan` adds
+each finding's results to the JSON (see [JSON output](#json-output)).
 
 - `--only violations` or `--only unknown` (repeatable) keeps only the
   findings with that status under some policy. `report policy` then shows
-  only the violation tables or only the Undecided tables.
+  only the violation tables or only the Unknown tables.
 - `--fail-on violations` or `--fail-on unknown` (repeatable) makes
   cryptogrep exit with status 3 when some finding has that status, counting
   every finding of the scan, also those `--only` leaves out. It prints how

@@ -179,9 +179,10 @@ file), and values returned by library calls, and fills in the facts that a
 library's classification says the argument selects. A value fills a fact
 only if the classification lists it exactly (names that the library compares
 without regard to case, such as OpenSSL's algorithm names and the JDK's
-`getInstance` names, are compared that way), or if it is the result of a library call or a library constant whose
-own facts give it. Values do not flow through struct fields, function
-parameters, other files or objects that a call configures: after
+`getInstance` names, are compared that way), or if it is the result of a
+library call or a library constant whose own facts give it. Values do not
+flow through struct fields, function parameters, other files or objects that
+a call configures: after
 `EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`, `EVP_EncryptUpdate(ctx,
 ...)` still uses a cipher set elsewhere. In Python, keyword arguments count
 as the argument they name (`rsa.generate_private_key(public_exponent=65537,

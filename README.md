@@ -79,7 +79,7 @@ scan the current directory by default. Use `-l LANGUAGE` (repeatable) to
 restrict languages. Run any command with `--help` for all options.
 
 - `cryptogrep report libraries` lists the libraries used and, for each, the
-  algorithms used with their operations and bits, and how often.
+  algorithms used with their types, operations and bits, and how often.
 - `cryptogrep report hotspots` lists, for each algorithm, the files that use
   it the most.
 - `cryptogrep report algorithm -a 'AES*'` lists every use of the algorithms
@@ -97,19 +97,25 @@ restrict languages. Run any command with `--help` for all options.
 - `cryptogrep scan` prints all findings as JSON for further processing (see
   [JSON output](#json-output)).
 
-Reports show each finding in three columns:
+Reports show each finding in four columns:
 
-- **Algorithm**: the most specific thing known. An algorithm is its registry
-  ID with the parameters the call fixes, in the order key length, mode,
-  curve or group, hash: `AES-256-GCM`, `RSA-2048`, `ECDSA-P-256-SHA-256`,
-  `HMAC-SHA-256`. Several possible algorithms read `ECDSA or RSA`. When the
-  algorithm is not known, the column shows the kind of primitive (`aead`,
-  `hash`, `rng`), and is empty if not even that is known; `report hotspots`
-  and `report algorithm` list such uses under `unknown`. Findings that are
-  not algorithms show their kind: `TLS 1.2`, `certificate`, `private key`,
-  `domain parameters (P-256)`, `utility`. A call that is not a cryptographic
+- **Algorithm**: the algorithm, curve or protocol, when known. An algorithm
+  is its registry ID with the parameters the call fixes, in the order key
+  length, mode, curve or group, hash: `AES-256-GCM`, `RSA-2048`,
+  `ECDSA-P-256-SHA-256`, `HMAC-SHA-256`. Several possible algorithms read
+  `ECDSA or RSA`. Keys and domain parameters show their algorithm, or else
+  their curve or group (`P-256`); certificates show the algorithm that signs
+  them; protocols show their name and version (`TLS 1.2`). The cell is empty
+  when none is known.
+- **Type**: what kind of thing the call uses: the primitive of an algorithm
+  (`AEAD`, `block cipher`, `hash`, `signature`), the kind of related
+  material (`private key`, `domain parameters`, `IV`), or `certificate`,
+  `protocol`, `key storage`, `encoding` or `utility`. Several possible
+  values read `KDF or password hash`. A call that is not a cryptographic
   asset (initialisation, a KMS client) shows `library`, and a symbol that no
-  classification file covers shows `unclassified`.
+  classification file covers shows `unclassified`. `report hotspots` and
+  `report algorithm` title a use by its algorithm, or by its type when the
+  algorithm is not known, and list uses with neither under `unknown`.
 - **Operation**: what the call does (`encrypt`, `sign or verify`,
   `generate-key`), or empty when it is not known or does not apply.
 - **Bits**: the security strength in bits, from NIST where NIST gives one
@@ -124,9 +130,9 @@ Other options:
   gitignore-like pattern, relative to each scanned directory. A pattern
   without a slash matches at any depth, so `--exclude vendor` skips every
   `vendor` directory. Excluded directories are never entered.
-- `--ignore-algorithms REGEX` drops findings whose algorithm column matches a
+- `--ignore-algorithms REGEX` drops findings whose Algorithm cell matches a
   regular expression (case-insensitive), e.g.
-  `--ignore-algorithms '^(library|unclassified)$'`.
+  `--ignore-algorithms '^(MD5|SHA-1)$'`.
 - `--catalog PATH` adds a directory of catalogs (see below).
 
 Symlinked directories are not followed. If a file or directory cannot be
@@ -168,8 +174,9 @@ key_size=2048)`), and a name bound to a literal or a library value carries
 it only where every path to its use agrees.
 
 Reports show an unknown value as an empty cell, just like a fact that does
-not apply: `cipher.NewGCM` reads `aead` with empty Operation and Bits cells,
-and `aes.NewCipher(key)` reads `AES` with an empty Bits cell. `scan` keeps
+not apply: `cipher.NewGCM` reads an empty Algorithm cell with the type
+`AEAD` and empty Operation and Bits cells, and `aes.NewCipher(key)` reads
+`AES` with an empty Bits cell. `scan` keeps
 the two apart: it leaves out facts that do not apply and gives an unknown
 fact with its reason (see [JSON output](#json-output)).
 

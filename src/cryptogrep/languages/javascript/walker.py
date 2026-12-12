@@ -841,7 +841,9 @@ class Walker:
         """The catalog member `name` of what `owner` names or holds, if any."""
         referent = owner.referent
         if isinstance(referent, Symbol) and self.catalog.is_type(referent):
-            return find_member(self.catalog, referent, name, SEPARATOR)
+            found = find_member(self.catalog, referent, name, SEPARATOR)
+            if found is not None or not isinstance(owner.type, Symbol):
+                return found
         if isinstance(owner.type, Symbol):
             return find_member(self.catalog, owner.type, name, SEPARATOR)
         return None
@@ -2066,9 +2068,13 @@ class Walker:
                 return self.named(symbol, node)
             return NOTHING
         if isinstance(referent, Symbol) and self.catalog.is_type(referent):
-            # A static member, or an enum member.
+            # A static member, or an enum member; or a member of the value of
+            # the same name (a namespace and a constant may share one).
             found = find_member(self.catalog, referent, name, SEPARATOR)
-            return NOTHING if found is None else self.named(found, node)
+            if found is not None:
+                return self.named(found, node)
+            if not isinstance(owner.type, Symbol):
+                return NOTHING
         if isinstance(referent, LocalType):
             return self.local_member(referent, name, node)
         if isinstance(owner.type, Symbol):

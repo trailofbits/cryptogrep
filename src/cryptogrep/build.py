@@ -263,7 +263,7 @@ def build_catalog(
                 "argument": d.named_type,
                 "named_type": True,
             }
-        elif by_string := _string_results(d.literal_parameters, known):
+        elif by_string := _string_results(d.literal_parameters, known, returns):
             position, strings = by_string
             entry.setdefault("argument_returns", {})[d.name] = {
                 "argument": position,
@@ -341,11 +341,12 @@ def _expand_stars(definitions: list[Definition], separator: str) -> list[Definit
 def _string_results(
     literal_parameters: Sequence[tuple[int, str, TypeRef | None]],
     known: Callable[[TypeRef | None], TypeRef | None],
+    returns: Sequence[TypeRef | None],
 ) -> tuple[int, dict[str, TypeRef]] | None:
     """
     The result types of a function by the string passed at one position:
     that of most overloads with strings, the first if they tie. Strings
-    whose result is unknown are left out.
+    whose result is unknown, or the function's result anyway, are left out.
     """
     if not literal_parameters:
         return None
@@ -356,7 +357,7 @@ def _string_results(
     strings: dict[str, TypeRef] = {}
     for p, value, result in literal_parameters:
         listed = known(result)
-        if p == position and listed is not None:
+        if p == position and listed is not None and list(returns) != [listed]:
             strings[value] = listed
     return (position, dict(sorted(strings.items()))) if strings else None
 
@@ -894,7 +895,13 @@ def _merge(
         first,
         bases=tuple(dict.fromkeys(b for d in group for b in d.bases)),
         returns=returns,
-        value_type=_common([d.value_type for d in group], ancestors),
+        # A type and a value may share a name (TypeScript's namespace and
+        # constant `webcrypto`): the value's type is the name's.
+        value_type=_common(
+            [d.value_type for d in group if not d.is_type]
+            or [d.value_type for d in group],
+            ancestors,
+        ),
         parameters=_merge_parameters([d.parameters for d in group]),
         named_type=named.pop() if len(named) == 1 else None,
         returns_this=all(d.returns_this for d in group),

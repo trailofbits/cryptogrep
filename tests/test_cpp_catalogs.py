@@ -5,8 +5,16 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.arguments import resolve
 from cryptogrep.catalog import Catalog
-from cryptogrep.model import Symbol
+from cryptogrep.model import (
+    Literal,
+    LocalOrigin,
+    Location,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
 
 OPENSSL = (
     Path(__file__).parent.parent
@@ -97,3 +105,27 @@ def test_openssl_modules_record_the_release() -> None:
     assert {(e["version"], e.get("commit")) for e in data["modules"].values()} == {
         ("3.6.5", "c8bd5a57108599ac650bbae77fcabe3109dab2e8")
     }
+
+
+@pytest.mark.parametrize(
+    ("name", "bits"),
+    [
+        ("RC4-40", 40),
+        ("rc2-40-cbc", 40),
+        ("RC2-40", 40),
+        ("rc2-64-cbc", 64),
+        ("RC2-64", 64),
+    ],
+)
+def test_openssl_cipher_names_with_a_fixed_key_length(name: str, bits: int) -> None:
+    catalog = Catalog()
+    catalog.add_dirs([OPENSSL.parent])
+    site = UsageSite(
+        target=symbol("EVP_get_cipherbyname", "openssl/evp.h"),
+        text="EVP_get_cipherbyname",
+        location=Location(SourceFile(Path("/a.c"), LocalOrigin()), 1, 1, 1, 2),
+        arguments=(Literal(name),),
+    )
+    [[found]] = resolve(catalog, [site])
+    assert found.classification is not None
+    assert found.classification.key_bits == bits

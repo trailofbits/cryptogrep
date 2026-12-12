@@ -60,7 +60,7 @@ class Plugin(LanguagePlugin):
         if modules:
             parser = self.grammars[parsed.grammar]
             walker = Walker(file, parsed, catalog, modules, parser)
-            walker.translation_unit(parsed.tree.root_node)
+            walker.translation_unit(parsed.tree.root_node, captures)
             sites = walker.sites
         return FileScan(sites, {file.path: digest, **headers})
 

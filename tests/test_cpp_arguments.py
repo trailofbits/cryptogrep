@@ -240,3 +240,180 @@ def test_a_reference_to_a_local_makes_it_unknown(tmp_path: Path) -> None:
     )
     sites = show(scan(tmp_path, text, CPP_CATALOG, "cpp"))
     assert ("h->update", (), None) in sites
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        'strcpy(name, "aes-256-gcm");',
+        "name[0] = 'x';",
+        "char *p = name; p[0] = 'x';",
+        "",
+    ],
+)
+def test_arrays_that_are_not_const_are_not_known(tmp_path: Path, change: str) -> None:
+    text = in_function(
+        f'char name[] = "des-ede3-cbc";\n{change}\nEVP_get_cipherbyname(name);'
+    )
+    assert arguments_of(tmp_path, text, "EVP_get_cipherbyname") == ()
+
+
+def test_const_arrays_are_known(tmp_path: Path) -> None:
+    text = in_function(
+        'const char name[] = "des-ede3-cbc";\nEVP_get_cipherbyname(name);'
+    )
+    assert arguments_of(tmp_path, text, "EVP_get_cipherbyname") == ("des-ede3-cbc",)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "(bits) = 5;",
+        "((bits)) = 5;",
+        "(bits)++;",
+        "--(bits);",
+        "int *p = &(bits); *p = 5;",
+        "SET(bits);",
+        "g(ADDR(bits));",
+        'asm("mov $5, %0" : "=r"(bits));',
+        'asm volatile("" : "+r"((bits)));',
+    ],
+)
+def test_hidden_changes_are_seen(tmp_path: Path, change: str) -> None:
+    text = "#define SET(v) v = 5\n#define ADDR(v) &v\n" + in_function(
+        f"int bits = 1024;\n{change}\nRSA_generate_key_ex(r, bits, e, NULL);"
+    )
+    assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == ()
+
+
+def test_names_passed_to_other_calls_keep_their_value_in_c(tmp_path: Path) -> None:
+    text = in_function(
+        'int bits = 1024;\nprintf("%d", bits);\nRSA_generate_key_ex(r, bits, e, NULL);'
+    )
+    assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == (None, 1024)
+
+
+@pytest.mark.parametrize(
+    "cast", ["(unsigned char)1024", "(short)65536", "(int)1024", "(long)2048"]
+)
+def test_casts_drop_integer_literals(tmp_path: Path, cast: str) -> None:
+    text = in_function(f"RSA_generate_key_ex(r, {cast}, e, NULL);")
+    assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == ()
+
+
+def test_casts_drop_integer_literals_of_locals(tmp_path: Path) -> None:
+    text = in_function(
+        "int bits = (unsigned char)1024;\nRSA_generate_key_ex(r, bits, e, NULL);"
+    )
+    assert arguments_of(tmp_path, text, "RSA_generate_key_ex") == ()
+
+
+CPP_C_CATALOG = catalog_of(
+    ["RSA_generate_key_ex", "EVP_DigestInit_ex", "EVP_sha256"],
+)
+
+
+def in_cpp_function(body: str) -> str:
+    return (
+        "void set(int &b);\n"
+        "void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, int o) {\n"
+        f"{body}\n"
+        "}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "set(bits);",
+        "(set)(bits);",
+        "set((bits));",
+        "std::swap(bits, o);",
+        "std::cin >> bits;",
+        "bits >> o;",
+        "int &q{bits}; q = 5;",
+        "int &q(bits); q = 5;",
+        "auto g = [&] { set(bits); };",
+        "static_cast<int &>(bits) = 5;",
+        "(int &)bits = 5;",
+    ],
+)
+def test_cpp_calls_and_references_change_locals(tmp_path: Path, change: str) -> None:
+    text = in_cpp_function(
+        f"int bits = 1024;\n{change}\nRSA_generate_key_ex(r, bits, e, NULL);"
+    )
+    found = arguments_of(tmp_path, text, "RSA_generate_key_ex", CPP_C_CATALOG, "cpp")
+    assert found == ()
+
+
+def test_cpp_catalog_calls_do_not_change_locals(tmp_path: Path) -> None:
+    text = in_cpp_function(
+        "const EVP_MD *md = EVP_sha256();\n"
+        "int bits = 1024;\n"
+        "EVP_DigestInit_ex(ctx, md, NULL);\n"
+        "RSA_generate_key_ex(r, bits, e, NULL);\n"
+        "EVP_DigestInit_ex(ctx, md, NULL);"
+    )
+    sites = show(scan(tmp_path, text, CPP_C_CATALOG, "cpp"))
+    assert ("EVP_DigestInit_ex", (None, "@EVP_sha256"), None) in sites
+    assert sites[-1] == ("EVP_DigestInit_ex", (None, "@EVP_sha256"), None)
+    assert ("RSA_generate_key_ex", (None, 1024), None) in sites
+
+
+def test_cpp_member_calls_change_their_object(tmp_path: Path) -> None:
+    text = (
+        "void f(int x) {\n"
+        "  std::unique_ptr<Botan::HashFunction> h ="
+        ' Botan::HashFunction::create("SHA-256");\n'
+        "  h.reset(nullptr);\n"
+        "  h->update(x);\n"
+        "}\n"
+    )
+    sites = show(scan(tmp_path, text, CPP_CATALOG, "cpp"))
+    assert ("h->update", (), None) in sites
+
+
+def test_cpp_catalog_member_calls_keep_their_object(tmp_path: Path) -> None:
+    text = (
+        "void f(int x) {\n"
+        '  auto h = Botan::HashFunction::create("SHA-256");\n'
+        "  h->update(x);\n"
+        "  Botan::Cipher c(32);\n"
+        "  c.f();\n"
+        "  c.f();\n"
+        "  h->update(x);\n"
+        "}\n"
+    )
+    sites = show(scan(tmp_path, text, CPP_CATALOG, "cpp"))
+    assert sites.count(("h->update", (), "@Botan::HashFunction::create")) == 2
+    assert sites.count(("c.f", (), "@Botan::Cipher")) == 2
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "int bits = 1024;\n"
+        "for (int bits : {1, 2}) RSA_generate_key_ex(r, bits, e, NULL);",
+        "int bits = 1024;\n"
+        "for (auto bits : v) { RSA_generate_key_ex(r, bits, e, NULL); }",
+        "try { g(); } catch (int bits) { RSA_generate_key_ex(r, bits, e, NULL); }",
+        "for (auto [bits, o] : m) RSA_generate_key_ex(r, bits, e, NULL);",
+    ],
+)
+def test_cpp_range_for_and_catch_bind_their_names(tmp_path: Path, body: str) -> None:
+    text = "const int bits = 1024;\n" + in_cpp_function(body)
+    found = arguments_of(tmp_path, text, "RSA_generate_key_ex", CPP_C_CATALOG, "cpp")
+    assert found == ()
+
+
+def test_cpp_smart_pointer_get_keeps_its_object(tmp_path: Path) -> None:
+    text = (
+        "void f(int x) {\n"
+        "  std::unique_ptr<Botan::HashFunction> h ="
+        ' Botan::HashFunction::create("SHA-256");\n'
+        "  g(h.get());\n"
+        "  h->update(x);\n"
+        "}\n"
+    )
+    sites = show(scan(tmp_path, text, CPP_CATALOG, "cpp"))
+    assert ("h->update", (), "@Botan::HashFunction::create") in sites

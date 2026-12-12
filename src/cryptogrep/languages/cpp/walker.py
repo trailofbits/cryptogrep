@@ -31,7 +31,7 @@ from ...scopes import (
     Value,
     find_member,
 )
-from ...treesitter import Grammar, matches, node_text
+from ...treesitter import Captures, Grammar, node_text
 from .names import (
     POINTER_FACTORIES,
     SMART_POINTERS,
@@ -85,6 +85,24 @@ SKIPPED = frozenset(
 )
 
 
+@dataclass(frozen=True)
+class Call:
+    """
+    A C++ call that a local is passed to by name, or whose object it is
+    (`object`): it can change the local unless it calls a catalog function
+    or method. `function` is the called function's name, by components
+    (empty if the callee is not a name), `member` the method of a member
+    call `owner.member(...)` or `owner->member(...)`.
+    """
+
+    function: tuple[str, ...] = ()
+    absolute: bool = False
+    owner: str | None = None
+    member: str | None = None
+    arrow: bool = False
+    object: bool = False
+
+
 @dataclass(eq=False)
 class Pointer(LocalType):
     """
@@ -98,30 +116,15 @@ class Pointer(LocalType):
 # Casts whose result has the type of their template argument.
 CASTS = frozenset({"static_cast", "dynamic_cast", "reinterpret_cast", "const_cast"})
 
-# Names that are assigned, incremented or decremented, have their address
-# taken or a reference bound to them, and macros and their `#undef`s: locals
-# with these names carry no known value in their function, and macros
-# defined more than once or undefined carry none at all.
-ASSIGNED = """
-(assignment_expression left: (identifier) @assigned)
-(update_expression argument: (identifier) @assigned)
-(pointer_expression operator: "&" argument: (identifier) @assigned)
-(preproc_def name: (identifier) @macro)
-(preproc_call
-  directive: (preproc_directive) @directive
-  argument: (preproc_arg) @argument)
-"""
-REFERENCES = """
-(init_declarator
-  declarator: (reference_declarator)
-  value: (identifier) @assigned)
-"""
-_ASSIGNED_QUERIES: dict[str, tree_sitter.Query] = {}
+# Members of a smart pointer that do not change it.
+POINTER_READS = frozenset({"get"})
 # The evaluation of an expression: yields subexpressions, receives their
 # types and returns the expression's type (`Walker.evaluate`).
 Expression = Generator[tree_sitter.Node, Type | None, Type | None]
 # A node's identity within one syntax tree.
 NodeKey = tuple[int, int, str]
+# The names assigned in a function and the calls that may change each.
+Changes = tuple[frozenset[str] | None, dict[str, list[Call]]]
 # C's simple escape sequences.
 ESCAPES = {
     "a": 7,
@@ -197,44 +200,167 @@ class Walker:
         # are defined more than once or undefined.
         self.assigned: list[tuple[int, str]] = []
         self.redefined: frozenset[str] = frozenset()
+        # Where names are passed to C++ calls or are their objects, by
+        # position.
+        self.calls: list[tuple[int, str, Call]] = []
         # The names that are assigned in the function being walked (None
-        # outside functions): locals with these names have no known value.
+        # outside functions): locals with these names have no known value;
+        # and the calls in it that may change each name.
         self.unstable: frozenset[str] | None = None
+        self.changing: dict[str, list[Call]] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
 
-    def translation_unit(self, root: tree_sitter.Node) -> None:
+    def translation_unit(
+        self, root: tree_sitter.Node, captures: list[Captures]
+    ) -> None:
+        """Walks the file; `captures` are the matches of the plugin's query."""
         self.file_scope = Scope()
-        self.find_assignments(root)
+        self.find_changes(captures)
         self.walk(root, self.file_scope)
 
-    def find_assignments(self, root: tree_sitter.Node) -> None:
-        query = _ASSIGNED_QUERIES.get(self.grammar)
-        if query is None:
-            source = ASSIGNED + (REFERENCES if self.grammar == "cpp" else "")
-            query = _ASSIGNED_QUERIES[self.grammar] = self.parser.query(source)
+    def find_changes(self, captures: list[Captures]) -> None:
+        """
+        Records where names may be changed: assigned (`assigned` captures),
+        passed to a function-like macro of the file, or, in C++, passed to
+        a call or the object of a member call; and which macros are defined
+        more than once or undefined.
+        """
         macros: dict[str, int] = {}
+        function_macros: set[str] = set()
         redefined: set[str] = set()
-        for capture in matches(query, root):
+        calls: list[tree_sitter.Node] = []
+        for capture in captures:
             for node in capture.get("assigned", []):
-                self.assigned.append((node.start_byte, self.text(node)))
+                if (name := self.changed_name(node)) is not None:
+                    self.assigned.append((node.start_byte, name))
             for node in capture.get("macro", []):
                 name = self.text(node)
                 macros[name] = macros.get(name, 0) + 1
                 if macros[name] > 1:
                     redefined.add(name)
+            for node in capture.get("function_macro", []):
+                function_macros.add(self.text(node))
+            calls.extend(capture.get("call", []))
             if "directive" in capture and "argument" in capture:
                 if self.text(capture["directive"][0]) == "#undef":
                     redefined.add(self.text(capture["argument"][0]).strip())
+        # In C, only a macro can change a name passed to it.
+        cpp = self.grammar == "cpp"
+        for node in calls if cpp or function_macros else []:
+            callee = node.child_by_field_name("function")
+            arguments = node.child_by_field_name("arguments")
+            if callee is None or arguments is None:
+                continue
+            macro = callee.type == "identifier" and self.text(callee) in function_macros
+            if not macro and (not cpp or self.cast_argument(node) is not None):
+                continue
+            call = None if macro else self.call_of(callee)
+            for argument in arguments.named_children:
+                if (name := self.changed_name(argument)) is None:
+                    continue
+                if call is None:
+                    self.assigned.append((argument.start_byte, name))
+                else:
+                    self.calls.append((argument.start_byte, name, call))
+            owner = callee.child_by_field_name("argument")
+            if call is not None and call.member is not None and owner is not None:
+                if (name := self.changed_name(owner)) is not None:
+                    object_call = dataclasses.replace(call, object=True)
+                    self.calls.append((owner.start_byte, name, object_call))
         self.assigned.sort()
+        self.calls.sort(key=lambda call: call[:2])
         self.redefined = frozenset(redefined)
+
+    def changed_name(self, node: tree_sitter.Node) -> str | None:
+        """
+        The name an expression that is changed denotes, also in
+        parentheses or cast: `x`, `(x)`, `(int &)x`, `static_cast<int &>(x)`.
+        In `T &r(x)`, tree-sitter takes `x` for a type.
+        """
+        while True:
+            if node.type == "parenthesized_expression" and node.named_child_count:
+                node = node.named_children[0]
+            elif node.type == "cast_expression" and (
+                value := node.child_by_field_name("value")
+            ):
+                node = value
+            elif (cast := self.cast_argument(node)) is not None:
+                node = cast
+            else:
+                break
+        if node.type in ("identifier", "type_identifier"):
+            return self.text(node)
+        return None
+
+    def cast_argument(self, node: tree_sitter.Node) -> tree_sitter.Node | None:
+        """The argument of a C++ cast `static_cast<T>(x)`."""
+        function = node.child_by_field_name("function")
+        arguments = node.child_by_field_name("arguments")
+        if (
+            node.type != "call_expression"
+            or function is None
+            or function.type != "template_function"
+            or arguments is None
+            or arguments.named_child_count != 1
+            or qualified_name(self.data, function) not in CASTS
+        ):
+            return None
+        return arguments.named_children[0]
+
+    def call_of(self, callee: tree_sitter.Node) -> Call:
+        """What a C++ call with the function expression `callee` calls."""
+        if callee.type == "field_expression":
+            owner = callee.child_by_field_name("argument")
+            field = callee.child_by_field_name("field")
+            return Call(
+                owner=None if owner is None else self.changed_name(owner),
+                member="" if field is None else self.text(field),
+                arrow=self.arrow(callee),
+            )
+        name = callee
+        if name.type == "template_function":
+            name = name.child_by_field_name("name") or name
+        if name.type == "qualified_identifier":
+            parts = qualified_name(self.data, name).split("::")
+            absolute = name.child_by_field_name("scope") is None
+            return Call(tuple(parts), absolute)
+        if name.type == "identifier":
+            return Call((self.text(name),))
+        return Call()
 
     def assigned_in(self, node: tree_sitter.Node) -> frozenset[str]:
         """The names assigned anywhere in `node`, nested lambdas included."""
         start = bisect.bisect_left(self.assigned, (node.start_byte, ""))
         end = bisect.bisect_left(self.assigned, (node.end_byte, ""))
         return frozenset(name for _, name in self.assigned[start:end])
+
+    def calls_in(self, node: tree_sitter.Node) -> dict[str, list[Call]]:
+        """The calls anywhere in `node` that may change each name."""
+        start = bisect.bisect_left(self.calls, node.start_byte, key=_position)
+        end = bisect.bisect_left(self.calls, node.end_byte, key=_position)
+        found: dict[str, list[Call]] = {}
+        for _, name, call in self.calls[start:end]:
+            found.setdefault(name, []).append(call)
+        return found
+
+    def enter(self, body: tree_sitter.Node) -> Changes:
+        """
+        Starts walking the body of a function or lambda: returns what
+        `leave` restores.
+        """
+        outer = self.unstable, self.changing
+        self.unstable = (self.unstable or frozenset()) | self.assigned_in(body)
+        if self.calls:
+            changing = dict(self.changing)
+            for name, calls in self.calls_in(body).items():
+                changing[name] = changing.get(name, []) + calls
+            self.changing = changing
+        return outer
+
+    def leave(self, outer: Changes) -> None:
+        self.unstable, self.changing = outer
 
     def reparse(
         self, start: int, end: int, code: bytes | None = None
@@ -267,6 +393,7 @@ class Walker:
         walker.file_data = self.file_data
         walker.redefined = self.redefined
         walker.unstable = self.unstable
+        walker.changing = self.changing
         shift, rows = self.offset
         walker.offset = (shift + line_start, rows + self.row(start))
         return walker, tree.root_node
@@ -325,6 +452,10 @@ class Walker:
                 self.evaluate(child, scope)
         elif kind == "lambda_expression":
             self.lambda_expression(node, scope)
+        elif kind == "for_range_loop":
+            return self.range_for(node, scope)
+        elif kind == "catch_clause":
+            return self.catch(node, scope)
         elif kind in SCOPES:
             inner_scope = Scope(scope)
             return [(child, inner_scope) for child in node.named_children]
@@ -339,6 +470,66 @@ class Walker:
         else:
             self.evaluate(node, scope)
         return []
+
+    def range_for(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[tree_sitter.Node, Scope]]:
+        """
+        `for (T x : range) body`: `x` is bound in the loop with no known
+        value. Returns the body, to be walked.
+        """
+        inner_scope = Scope(scope)
+        type_node = node.child_by_field_name("type")
+        declarator = node.child_by_field_name("declarator")
+        body = node.child_by_field_name("body")
+        for child in node.named_children:
+            if child not in (type_node, declarator, body):
+                self.walk(child, inner_scope)
+        if type_node is not None:
+            self.reference(type_node, scope)
+        auto = type_node is not None and type_node.type == "placeholder_type_specifier"
+        self.bind_unknown(
+            declarator, None if auto else self.type_of(type_node, scope), inner_scope
+        )
+        return [] if body is None else [(body, inner_scope)]
+
+    def catch(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> list[tuple[tree_sitter.Node, Scope]]:
+        """
+        `catch (T x) body`: `x` is bound in the handler with no known value.
+        Returns the body, to be walked.
+        """
+        inner_scope = Scope(scope)
+        parameters = node.child_by_field_name("parameters")
+        for parameter in parameters.named_children if parameters else []:
+            type_node = parameter.child_by_field_name("type")
+            if type_node is not None:
+                self.reference(type_node, scope)
+            declarator = parameter.child_by_field_name("declarator")
+            self.declarator_types(declarator, scope)
+            self.bind_unknown(declarator, self.type_of(type_node, scope), inner_scope)
+        body = node.child_by_field_name("body")
+        return [] if body is None else [(body, inner_scope)]
+
+    def bind_unknown(
+        self, declarator: tree_sitter.Node | None, name_type: Type | None, scope: Scope
+    ) -> None:
+        """
+        Binds the names `declarator` declares, also those of a structured
+        binding `[a, b]`, as values with no known value.
+        """
+        if (
+            declarator is not None
+            and declarator.type == "structured_binding_declarator"
+        ):
+            for child in declarator.named_children:
+                if child.type == "identifier":
+                    scope.bind(self.text(child), Value(None))
+            return
+        name = declared_name(declarator)
+        if name is not None:
+            scope.bind(self.text(name), Value(name_type))
 
     def namespace(self, node: tree_sitter.Node, scope: Scope) -> None:
         """
@@ -497,10 +688,8 @@ class Walker:
         if name is not None and name.type == "identifier" and owner is None:
             results = self.results(result, declarator, scope)
             self.declare_function(self.text(name), scope, results)
-        outer = self.unstable
         body = node.child_by_field_name("body")
-        if body is not None:
-            self.unstable = (outer or frozenset()) | self.assigned_in(body)
+        outer = self.enter(body) if body is not None else None
         for child in node.named_children:
             if child.type == "declaration":
                 # K&R parameter declarations.
@@ -508,7 +697,8 @@ class Walker:
             elif child == body:
                 for statement in child.named_children:
                     self.walk(statement, body_scope)
-        self.unstable = outer
+        if outer is not None:
+            self.leave(outer)
 
     def method_owner(self, name: tree_sitter.Node, scope: Scope) -> LocalType | None:
         """
@@ -538,11 +728,10 @@ class Walker:
             self.parameters(declarator, body_scope)
         body = node.child_by_field_name("body")
         if body is not None:
-            outer = self.unstable
-            self.unstable = (outer or frozenset()) | self.assigned_in(body)
+            outer = self.enter(body)
             for statement in body.named_children:
                 self.walk(statement, body_scope)
-            self.unstable = outer
+            self.leave(outer)
 
     def declare_function(
         self, name: str, scope: Scope, results: tuple[Type | None, ...] = ()
@@ -620,7 +809,9 @@ class Walker:
                     self.arguments(constructed.site, values)
                 name = declared_name(declarator)
                 if name is not None:
-                    known = self.stable(self.text(name), constructed, False)
+                    known = self.stable(
+                        self.text(name), constructed, False, declared, scope
+                    )
                     scope.bind(self.text(name), Value(declared, known))
                 continue
             self.declarator_types(declarator, scope)
@@ -644,15 +835,20 @@ class Walker:
                 )
                 known = self.initial(value, declared, constructed, scope)
                 # `const char name[] = "..."` is constant; `const T *p` is not.
+                # An array that is not constant can be changed without naming
+                # it, `strcpy(name, ...)`, `char *p = name`.
                 constant_object = (
                     constant
                     and target is not None
                     and (target.type in ("identifier", "array_declarator"))
                 )
-                known = self.stable(self.text(name), known, constant_object)
-                scope.bind(
-                    self.text(name), Value(value_type if auto else declared, known)
+                if not constant and target and target.type == "array_declarator":
+                    known = None
+                name_type = value_type if auto else declared
+                known = self.stable(
+                    self.text(name), known, constant_object, name_type, scope
                 )
+                scope.bind(self.text(name), Value(name_type, known))
 
     def initial(
         self,
@@ -679,16 +875,53 @@ class Walker:
         return None
 
     def stable(
-        self, name: str, known: Argument | None, constant: bool
+        self,
+        name: str,
+        known: Argument | None,
+        constant: bool,
+        name_type: Type | None,
+        scope: Scope,
     ) -> Argument | None:
         """
-        The known value a name declared with `known` keeps: a constant's,
-        or a local's that its function never assigns. Other names outside
-        functions have none.
+        The known value a name of type `name_type` declared with `known`
+        in `scope` keeps: a constant's, or a local's that its function
+        never assigns or passes to a call that can change it. Other names
+        outside functions have none.
         """
-        if constant or (self.unstable is not None and name not in self.unstable):
+        if constant:
             return known
-        return None
+        if self.unstable is None or name in self.unstable:
+            return None
+        if known is not None and any(
+            self.changes(call, name, name_type, scope)
+            for call in self.changing.get(name, ())
+        ):
+            return None
+        return known
+
+    def changes(
+        self, call: Call, name: str, name_type: Type | None, scope: Scope
+    ) -> bool:
+        """
+        Whether a C++ call can change the local `name` of type `name_type`
+        passed to it or whose object it is: a call that is not of a catalog
+        function or method can. A smart pointer's `get` cannot.
+        """
+        if call.member is None:
+            if not call.function:
+                return True
+            return self.resolve_name(list(call.function), scope, call.absolute) is None
+        owner_type: Type | None = None
+        if call.object or call.owner == name:
+            owner_type = name_type
+        elif call.owner is not None:
+            binding = scope.lookup(call.owner)
+            owner_type = binding.type if isinstance(binding, Value) else None
+        if isinstance(owner_type, Pointer):
+            if not call.arrow:
+                return not (call.object and call.member in POINTER_READS)
+            owner_type = owner_type.pointee
+        return not isinstance(self.member_of(owner_type, call.member), Symbol)
 
     def construction(
         self, declarator: tree_sitter.Node, scope: Scope
@@ -1339,7 +1572,7 @@ class Walker:
         """
         The value of the expression `node`, already walked, if it is known:
         a literal, a site's value, or a name bound to a known value, also in
-        parentheses, behind `&` or `*`, or cast.
+        parentheses or behind `&` or `*`, and a site's value cast.
         """
         while True:
             if (site := self.produced.get(_key(node))) is not None:
@@ -1352,10 +1585,13 @@ class Walker:
                     return None
                 node = argument or children[0]
             elif kind == "cast_expression":
+                # A cast can change a number, `(unsigned char)1024`: only
+                # sites keep their value.
                 value = node.child_by_field_name("value")
                 if value is None:
                     return None
-                node = value
+                known = self.known(value, scope)
+                return known if isinstance(known, SiteValue) else None
             else:
                 break
         if kind == "number_literal":
@@ -1491,6 +1727,10 @@ def _blank(match: re.Match[bytes]) -> bytes:
     keeping its newlines, so that what follows stays in place.
     """
     return b"_" + re.sub(rb"[^\n]", b" ", match.group()[1:])
+
+
+def _position(call: tuple[int, str, Call]) -> int:
+    return call[0]
 
 
 def _key(node: tree_sitter.Node) -> NodeKey:

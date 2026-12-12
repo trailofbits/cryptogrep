@@ -881,20 +881,40 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("keyset", "NewJSONReader"),
             ("keyset", "NewBinaryWriter"),
             ("keyset", "NewJSONWriter"),
-            ("keyset", "NewHandle"),
             ("keyset", "NewManager"),
-            ("keyset", "NewManagerFromHandle"),
             ("keyset", "Read"),
             ("keyset", "ReadWithAssociatedData"),
             ("keyset", "ReadWithContext"),
             ("keyset", "Validate"),
             ("insecurecleartextkeyset", "Read"),
-            ("insecurecleartextkeyset", "Write"),
             ("insecurecleartextkeyset", "KeysetHandle"),
-            ("insecurecleartextkeyset", "KeysetMaterial"),
             ("keyset", "ReadWithNoSecrets"),
             ("keyset", "NewHandleWithNoSecrets"),
             ("jwt", "JWKSetToPublicKeysetHandle"),
+        ]
+    ],
+    # A keyset made from a template, key, parameters or handle argument has
+    # that argument's algorithm, unknown while the argument is not read.
+    *[
+        (
+            f"49 ({module}.{symbol})",
+            (f"github.com/tink-crypto/tink-go/v2/{module}", symbol),
+            ("unknown", unknown_by_name(Unknown("selected-by-argument", 1))),
+            OK,
+            (
+                "unknown",
+                {
+                    "QUANTUM-VULNERABLE": {
+                        "quantum_safe": Unknown("selected-by-argument", 1)
+                    }
+                },
+            ),
+        )
+        for module, symbol in [
+            ("keyset", "NewHandle"),
+            ("keyset", "NewManagerFromHandle"),
+            ("insecurecleartextkeyset", "Write"),
+            ("insecurecleartextkeyset", "KeysetMaterial"),
             ("jwt", "JWKSetFromPublicKeysetHandle"),
             ("core/registry", "NewKey"),
             ("core/registry", "NewKeyData"),

@@ -64,8 +64,8 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (46, "elliptic.P256"): (OK, "ECC-128", QV),
     (47, "x509.ParsePKCS1PrivateKey"): (OK, OK, QV),
     (48, "rand.Read"): (OK, OK, OK),
-    # A keyset's algorithms are chosen when the keyset is made.
-    (52, "keyset.NewHandle"): (UNKNOWN, OK, UNKNOWN),
+    # The keyset's algorithm is that of its template argument.
+    (52, "keyset.NewHandle"): (OK, OK, OK),
     (52, "aead.ChaCha20Poly1305KeyTemplate"): (OK, OK, OK),
     (53, "mac.AESCMACTag128KeyTemplate"): (OK, OK, OK),
     (54, "signature.ECDSAP384KeyWithoutPrefixTemplate"): (OK, OK, QV),
@@ -74,6 +74,8 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
         56,
         "hybrid.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
     ): (OK, "ECC-128", QV),
+    # A template that is not read leaves the algorithm undecided.
+    (57, "keyset.NewHandle"): (UNKNOWN, OK, UNKNOWN),
 }
 
 
@@ -236,7 +238,7 @@ def test_only_violations() -> None:
 
 def test_only_unknown() -> None:
     _, findings, _ = scan("--only", "unknown")
-    assert [key(f) for f in findings] == [(52, "keyset.NewHandle")]
+    assert [key(f) for f in findings] == [(57, "keyset.NewHandle")]
 
 
 def test_fail_on_counts_each_finding_once() -> None:

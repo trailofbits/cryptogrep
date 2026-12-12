@@ -157,3 +157,13 @@ def test_bouncy_castle_bases_in_the_jdk_resolve_through_its_catalog() -> None:
     assert find_member(catalog, provider, "getName", ".") == symbol(
         "Provider.getName", "java.security"
     )
+
+
+def test_signature_tables_match() -> None:
+    # Bouncy Castle's JcaContentSignerBuilder reads the JDK's signature
+    # names; the two files keep identical copies of the table.
+    def table(name: str) -> object:
+        path = JAVA / f"{name}.classification.json"
+        return json.loads(path.read_text())["tables"]["jca-signatures"]
+
+    assert table("bouncycastle") == table("jdk")

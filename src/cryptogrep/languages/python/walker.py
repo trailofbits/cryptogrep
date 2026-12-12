@@ -1223,14 +1223,36 @@ class Walker:
             links.append(inner)
             inner = _field(inner, "object" if inner.type == "attribute" else "function")
         result = self.evaluate(inner, scope) if inner is not None else NOTHING
-        for link in reversed(links):
+        for index in reversed(range(len(links))):
+            link = links[index]
             if link.type == "call":
                 result = self.call(link, result, scope)
             elif (name := _field(link, "attribute")) is not None:
+                called = index > 0 and links[index - 1].type == "call"
+                if called:
+                    self.unqualify(result, self.text(name))
                 result = self.member(result, self.text(name), link)
             else:
                 result = NOTHING
         return result
+
+    def unqualify(self, owner: Evaluated, name: str) -> None:
+        """
+        Removes the site of a catalog class that only qualifies a call of its
+        static or class method (`AESGCM.generate_key(256)`): the class is
+        not used as a value, so the call is the only use. The class's site
+        is the last one recorded, so no other site refers to it.
+        """
+        referent = owner.referent
+        site = owner.known
+        if (
+            isinstance(referent, Symbol)
+            and isinstance(site, SiteValue)
+            and site.site == len(self.sites) - 1
+            and self.catalog.is_type(referent)
+            and find_member(self.catalog, referent, name, SEPARATOR) is not None
+        ):
+            self.sites.pop()
 
     def member(self, owner: Evaluated, name: str, node: tree_sitter.Node) -> Evaluated:
         """The attribute `name` of `owner`, which `node` names."""

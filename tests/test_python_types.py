@@ -86,6 +86,7 @@ IMPORTS = (
     "from typing import Optional, Union, cast\n"
     f"from {CIPHERS} import Cipher, algorithms, modes\n"
     f"from {AEAD} import AESGCM\n"
+    "from cryptography.hazmat.primitives.ciphers import aead\n"
     "from cryptography.hazmat.primitives.asymmetric import rsa\n"
 )
 
@@ -127,8 +128,19 @@ def test_tuple_results_are_unknown(tmp_path: Path) -> None:
 
 
 def test_static_member_on_type(tmp_path: Path) -> None:
-    code = "AESGCM.generate_key(256)\n"
+    # A class that only qualifies a static method call is not a use of the
+    # class; read as a value or for another member, it is.
+    code = (
+        "AESGCM.generate_key(256)\n"
+        "aead.AESGCM.generate_key(256)\n"
+        "f = AESGCM.generate_key\n"
+        "AESGCM(AESGCM.generate_key(128))\n"
+    )
     assert sites(tmp_path, code) == [
+        ("AESGCM.generate_key", "AESGCM.generate_key"),
+        ("aead.AESGCM.generate_key", "AESGCM.generate_key"),
+        ("AESGCM", "AESGCM"),
+        ("AESGCM.generate_key", "AESGCM.generate_key"),
         ("AESGCM", "AESGCM"),
         ("AESGCM.generate_key", "AESGCM.generate_key"),
     ]

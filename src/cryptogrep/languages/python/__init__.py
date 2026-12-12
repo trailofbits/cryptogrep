@@ -14,6 +14,6 @@ class Plugin(LanguagePlugin):
         # A file that imports nothing cannot name a catalog symbol.
         if not matches(self.queries["python"], tree.root_node):
             return FileScan([], {file.path: digest})
-        walker = Walker(file, data, catalog)
+        walker = Walker(file, data, catalog, self.grammars["python"])
         walker.module(tree.root_node)
         return FileScan(walker.sites, {file.path: digest})

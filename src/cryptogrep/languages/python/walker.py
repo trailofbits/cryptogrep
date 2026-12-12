@@ -6,6 +6,8 @@ each expression that names a catalog symbol.
 
 from __future__ import annotations
 
+import bisect
+import re
 from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -24,8 +26,9 @@ from ...scopes import (
     Type,
     Value,
     find_member,
+    join_types,
 )
-from ...treesitter import node_text
+from ...treesitter import Grammar, node_text
 
 # Methods and fields are named `Type.member`.
 SEPARATOR = "."
@@ -76,14 +79,42 @@ COMPREHENSIONS = {
 }
 # Code that runs in scopes of its own.
 FUNCTIONS = {"function_definition", "lambda", "class_definition"}
+# Generic types of `typing` (and `typing_extensions`) whose first argument is
+# the type of the value: `Optional[T]` holds a T or None, which a library
+# call cannot be made on.
+TRANSPARENT = {
+    "Optional",
+    "Final",
+    "ClassVar",
+    "Annotated",
+    "Required",
+    "NotRequired",
+    "ReadOnly",
+}
+TYPING = ("typing", "typing_extensions")
+CASTS = {f"{module}.cast" for module in TYPING}
+
+
+@dataclass(frozen=True)
+class Function(LocalFunction):
+    """
+    A function of the scanned file. Calling a coroutine function (`async
+    def`) gives an awaitable, which gives the result when awaited.
+    """
+
+    coroutine: bool = False
 
 
 @dataclass(frozen=True)
 class Evaluated:
-    """What an expression names, if anything, and the type of its value."""
+    """
+    What an expression names, if anything, the type of its value, and the
+    type of the result of awaiting it.
+    """
 
     referent: Referent = None
     type: Type | None = None
+    awaited: Type | None = None
 
 
 NOTHING = Evaluated()
@@ -133,9 +164,17 @@ class Walker:
     after it, in scopes that see what the enclosing scopes ever bound.
     """
 
-    def __init__(self, file: SourceFile, data: bytes, catalog: Catalog) -> None:
+    def __init__(
+        self, file: SourceFile, data: bytes, catalog: Catalog, grammar: Grammar
+    ) -> None:
         self.file = file
+        # The code being walked: the file, or a string annotation in it,
+        # which starts `offset[0]` bytes and `offset[1]` lines into it.
         self.data = data
+        self.offset = (0, 0)
+        self.file_data = data
+        self._newlines: list[int] | None = None
+        self.grammar = grammar
         self.catalog = catalog
         self.sites: list[UsageSite] = []
         # Modules imported with `from m import *`.
@@ -589,10 +628,12 @@ class Walker:
     def function_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
         parameters = _field(node, "parameters")
         names = self.parameters(parameters, scope) if parameters else []
+        returns: tuple[Type | None, ...] = ()
         if (result := _field(node, "return_type")) is not None:
-            self.annotation(result, scope)
+            returns = (self.annotation(result, scope),)
+        coroutine = any(child.type == "async" for child in node.children)
         if (name := _field(node, "name")) is not None:
-            scope.bind(self.text(name), UNKNOWN)
+            scope.bind(self.text(name), Function(returns, coroutine))
         nodes = _statements(_field(node, "body"))
         if self.recording:
             parent = self.closure_parent(scope)
@@ -677,8 +718,17 @@ class Walker:
                 node = node.named_children[0]
             return self.evaluate(node, scope)
         if kind in ("binary_operator", "boolean_operator"):
-            self.operators(node, scope)
-            return NOTHING
+            # `a or b` is one of its operands.
+            joined = self.operators(node, scope)
+            return Evaluated(None, joined) if kind == "boolean_operator" else NOTHING
+        if kind == "conditional_expression":
+            values = [self.evaluate(child, scope) for child in node.named_children]
+            if len(values) != 3:
+                return NOTHING
+            return Evaluated(None, join_types(values[0].type, values[2].type))
+        if kind == "await":
+            awaited = [self.evaluate(child, scope) for child in node.named_children]
+            return Evaluated(None, awaited[0].awaited if len(awaited) == 1 else None)
         if kind == "named_expression":
             return self.named_expression(node, scope)
         if kind == "keyword_argument":
@@ -694,10 +744,11 @@ class Walker:
         self.walk(node, scope)
         return NOTHING
 
-    def operators(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def operators(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
         """
-        Walks a chain of binary or boolean operators. Generated code chains
-        thousands of operands, so the left operands are walked in a loop.
+        Walks a chain of binary or boolean operators and returns the join of
+        the operands' types. Generated code chains thousands of operands, so
+        the left operands are walked in a loop.
         """
         operands: list[tree_sitter.Node] = []
         left: tree_sitter.Node | None = node
@@ -706,9 +757,12 @@ class Walker:
                 operands.append(right)
             left = _field(left, "left")
         if left is not None:
-            self.evaluate(left, scope)
-        for operand in reversed(operands):
-            self.evaluate(operand, scope)
+            operands.append(left)
+        joined: Type | None = None
+        for index, operand in enumerate(reversed(operands)):
+            value = self.evaluate(operand, scope).type
+            joined = value if index == 0 else join_types(joined, value)
+        return joined
 
     def named_expression(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
         value = _field(node, "value")
@@ -836,18 +890,29 @@ class Walker:
             and (builtin := self.builtin(self.text(function), node, values, scope))
         ):
             return builtin
+        referent = callee.referent
+        if _single_path(referent) in CASTS and values:
+            # `cast(T, x)`: a value of type T.
+            cast = self.annotation(values[0], scope)
+            for value in values[1:]:
+                self.evaluate(value, scope)
+            return Evaluated(None, cast)
         if arguments is not None:
             self.walk(arguments, scope)
-        referent = callee.referent
         if _single_path(referent) == "importlib.import_module":
             return self.imported(values, top=False)
+        results: tuple[Type | None, ...] = ()
         if isinstance(referent, Symbol):
             if self.catalog.is_type(referent):
                 return Evaluated(None, referent)
-            # Python returns one value; a tuple of several is not tracked.
             results = self.catalog.returns(referent)
-            return Evaluated(None, results[0] if len(results) == 1 else None)
-        return NOTHING
+        elif isinstance(referent, LocalFunction):
+            results = referent.returns
+        # A function returns one value; the parts of a tuple are not tracked.
+        result = results[0] if len(results) == 1 else None
+        if isinstance(referent, Function) and referent.coroutine:
+            return Evaluated(None, None, result)
+        return Evaluated(None, result)
 
     def builtin(
         self,
@@ -895,15 +960,133 @@ class Walker:
     # Annotations.
 
     def annotation(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
-        """Walks a type annotation; returns the type it gives a value."""
-        while node.type == "type" and node.named_children:
+        """
+        Walks a type annotation, recording the catalog types it names, and
+        returns the type it gives a value: a catalog type or a class of the
+        file, also inside `Optional[...]`, `T | None` and other wrappers that
+        hold a value of the type. Unions of types and generic types give no
+        type.
+        """
+        return self.annotated(node, scope)[0]
+
+    def annotated(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> tuple[Type | None, bool]:
+        """The type an annotation gives, and whether it is `None`."""
+        while node.type in ("type", "parenthesized_expression") and node.named_children:
             node = node.named_children[0]
+        kind = node.type
+        if kind == "none":
+            return None, True
+        if kind == "string":
+            return self.string_annotation(node, scope)
+        if kind in ("generic_type", "subscript"):
+            return self.generic(node, scope), False
+        if _is_union(node):
+            members: list[tree_sitter.Node] = []
+            pending = [node]
+            while pending:
+                current = pending.pop()
+                if current.type == "type" and current.named_children:
+                    pending.append(current.named_children[0])
+                elif _is_union(current):
+                    pending.extend(reversed(current.named_children))
+                else:
+                    members.append(current)
+            return self.union(members, scope), False
+        if kind in ("list", "tuple"):
+            # `Callable[[A, B], C]`.
+            for child in node.named_children:
+                self.annotated(child, scope)
+            return None, False
         referent = self.evaluate(node, scope).referent
         if isinstance(referent, LocalType):
-            return referent
+            return referent, False
         if isinstance(referent, Symbol) and self.catalog.is_type(referent):
-            return referent
-        return None
+            return referent, False
+        return None, False
+
+    def generic(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """`Optional[T]`, `list[T]`, `typing.Union[A, B]` and the like."""
+        if node.type == "generic_type":
+            head = _field(node, "type")
+            parameters = _field(node, "type_parameters")
+            arguments = parameters.named_children if parameters else []
+        else:
+            head = _field(node, "value")
+            arguments = _fields(node, "subscript")
+        name = self.typing_name(head, scope) if head is not None else None
+        if name == "Literal":
+            return None
+        if name == "Union":
+            return self.union(arguments, scope)
+        if name == "Annotated":
+            # The metadata after the type is not a type.
+            for argument in arguments[1:]:
+                self.evaluate(argument, scope)
+            arguments = arguments[:1]
+        types = [self.annotation(argument, scope) for argument in arguments]
+        return types[0] if name in TRANSPARENT and types else None
+
+    def union(self, members: list[tree_sitter.Node], scope: Scope) -> Type | None:
+        """The type a union of `members` gives: the one that is not `None`."""
+        annotated = [self.annotated(member, scope) for member in members]
+        types = [member_type for member_type, none in annotated if not none]
+        return types[0] if len(types) == 1 else None
+
+    def typing_name(self, head: tree_sitter.Node, scope: Scope) -> str | None:
+        """
+        The name of the generic type `head` from `typing`, `typing_extensions`
+        or the built-ins (`list`), if it is one. Records the catalog type it
+        names otherwise.
+        """
+        if head.type == "identifier" and scope.lookup(self.text(head)) is None:
+            return self.text(head)
+        path = _single_path(self.evaluate(head, scope).referent)
+        module, _, name = (path or "").rpartition(".")
+        return name if module in TYPING else None
+
+    def string_annotation(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> tuple[Type | None, bool]:
+        """
+        An annotation written as a string, `"rsa.RSAPrivateKey"`: parsed on
+        its own, with its sites at their places in the file.
+        """
+        children = node.named_children
+        content = children[1] if len(children) == 3 else None
+        prefix = self.text(children[0]).lower() if children else ""
+        if (
+            content is None
+            or content.type != "string_content"
+            or content.named_children
+            or any(letter in prefix for letter in "bf")
+        ):
+            self.walk(node, scope)
+            return None, False
+        line_start = self.data.rfind(b"\n", 0, content.start_byte) + 1
+        column = content.start_byte - line_start
+        code = self.data[content.start_byte : content.end_byte]
+        buffer = b" " * (column - 1) + b"(" + code + b")"
+        tree = self.grammar.parse(buffer)
+        expressions = tree.root_node.named_children
+        if tree.root_node.has_error or len(expressions) != 1:
+            return None, False
+        saved = self.data, self.offset, self._newlines
+        shift, rows = self.offset
+        self.offset = (shift + line_start, rows + self.row(line_start))
+        self.data = buffer
+        self._newlines = None
+        try:
+            return self.annotated(expressions[0], scope)
+        finally:
+            self.data, self.offset, self._newlines = saved
+
+    def row(self, offset: int) -> int:
+        """The line of a byte offset in the code being walked, counting from 0."""
+        if self._newlines is None:
+            self._newlines = [m.start() for m in re.finditer(b"\n", self.data)]
+        return bisect.bisect_left(self._newlines, offset)
 
     def record(self, symbol: Symbol, node: tree_sitter.Node) -> int | None:
         """Records a site at `node` unless in a dry run; returns its index."""
@@ -913,10 +1096,20 @@ class Walker:
             UsageSite(
                 target=symbol,
                 text=self.text(node),
-                location=Location.from_node(self.file, self.data, node),
+                location=Location.from_node(
+                    self.file, self.file_data, node, self.offset
+                ),
             )
         )
         return len(self.sites) - 1
+
+
+def _is_union(node: tree_sitter.Node) -> bool:
+    """Whether an annotation is a union written `A | B`."""
+    if node.type == "union_type":
+        return True
+    operator = _field(node, "operator") if node.type == "binary_operator" else None
+    return operator is not None and operator.type == "|"
 
 
 def _parameter_name(node: tree_sitter.Node) -> tree_sitter.Node | None:

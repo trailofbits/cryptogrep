@@ -14,6 +14,7 @@ of known cryptographic libraries. It comes with catalogs for:
 |---|---|
 | C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
+| Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
@@ -40,6 +41,20 @@ cryptogrep also tracks types, so method calls (`gcm.Seal`), field reads and
 writes (`cfg.InsecureSkipVerify`), function parameters, and package variables
 and constants (`tls.VersionTLS10`) are all reported when they are recognized
 as a cryptographic use.
+
+In Python, imports are resolved where they run, including `from` imports,
+aliases, `from m import *` and `importlib.import_module` with a literal
+name. cryptogrep tracks the types of names through assignments,
+annotations, `with` statements, branches, loops and `try` statements, so
+method calls (`key.sign(...)`), attributes (`ctx.verify_mode =
+ssl.CERT_NONE`), constructions (`Cipher(algorithms.AES(key), mode)`),
+functions used as values (`hmac.new(key, msg, hashlib.sha256)`) and types
+named in annotations and `isinstance` checks are all reported. A name keeps
+a type only if every path that reaches its use agrees on it, and
+`isinstance` checks narrow it. A method of a value whose type is unknown,
+such as a key returned by a function that can return several kinds of key,
+is not reported unless an annotation, `typing.cast` or an `isinstance` check
+gives its type.
 
 Adding libraries and languages is easy (see below).
 
@@ -146,7 +161,10 @@ way), or if it is the result of a library call or a library constant whose
 own facts give it. Values do not flow through struct fields, function
 parameters, other files or objects that a call configures: after
 `EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`, `EVP_EncryptUpdate(ctx,
-...)` still uses a cipher set elsewhere.
+...)` still uses a cipher set elsewhere. In Python, keyword arguments count
+as the argument they name (`rsa.generate_private_key(public_exponent=65537,
+key_size=2048)`), and a name bound to a literal or a library value carries
+it only where every path to its use agrees.
 
 Reports show an unknown value as an empty cell, just like a fact that does
 not apply: `cipher.NewGCM` reads `aead` with empty Operation and Bits cells,
@@ -487,6 +505,10 @@ Members of a type are named `Type.member` (`AEAD.Seal`), and in C++
 `Type::member` (`Botan::HashFunction::update`). A field that has a type in
 `fields` but is not one of the module's `symbols` is followed, as in
 `cert.PublicKey.N`, but reading or setting it is not reported.
+`parameters` gives the parameter names of functions, methods and types (for
+their constructors) in the order of their positions, so that keyword
+arguments can be matched to positions, e.g. `"new": ["key", "msg",
+"digestmod"]`.
 `argument_returns` gives result types that depend on an argument's value:
 for a function, the argument's position and, per string, integer or constant
 value, the result types.
@@ -540,6 +562,20 @@ Headers generated at build time or that declare functions through macros
 should be generated and preprocessed first;
 `scripts/catalogs/cpp-openssl.sh` shows how (it needs perl, make and a C
 compiler).
+
+For Python, the module is the file's dotted path relative to the library
+root (`cryptography/hazmat/primitives/hashes.py` is
+`cryptography.hazmat.primitives.hashes`), and a stub (`.pyi`) is read
+instead of the source next to it. Names a module re-exports (`from m import
+n as n`, names in `__all__`, `X = m.n`) are listed once, in the module with
+the shortest path, whose `paths` then include the other modules. Private
+names and modules (starting with `_`) are not listed, unless a public module
+re-exports them, a listed function returns them or they match a `--private`
+pattern (`'ssl._create_unverified_context'`); members of private base
+classes are copied onto the public classes. Where overloads or version
+branches give different result types, the result is their nearest common
+base class, or unknown. The commands in `scripts/catalogs/python-*.sh` build
+the shipped catalogs from typeshed's stubs and the libraries' source.
 
 The classification file is written by hand. For each module, it gives a
 `default` classification, classifications by symbol prefix, and
@@ -617,8 +653,8 @@ with fixtures (see [`doc/developing.md`](doc/developing.md)).
 
 ## Supported languages
 
-C/C++ and Go. See [`doc/developing.md`](doc/developing.md) for how to add a
-language.
+C/C++, Go and Python. See [`doc/developing.md`](doc/developing.md) for how
+to add a language.
 
 ## Troubleshooting
 

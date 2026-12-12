@@ -128,7 +128,10 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    that the catalog can be rebuilt. C libraries whose headers are templates
    or declare functions through macros are generated and preprocessed before
    `build`, as `scripts/catalogs/cpp-openssl.sh` does with
-   `scripts/catalogs/flatten_headers.py`.
+   `scripts/catalogs/flatten_headers.py`. For Python, build from the
+   library's source tree (or typeshed's stubs for the standard library, see
+   `scripts/catalogs/python-stdlib.sh`); list security-relevant private
+   names with `--private` and attributes with `--field`.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
@@ -176,9 +179,16 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      includes of headers it has read, clears it in `start_scan()`, which the
      scanner calls at the start of each scan. It may read type information
      from `catalog`, but only through its type queries (`declares`,
-     `is_type`, `bases`, `returns`, `field_type`); the scanner keys its
-     cache on `catalog.fingerprint`. `scopes.py` has shared building blocks
-     for tracking the types of local names.
+     `is_type`, `bases`, `returns`, `field_type`, `parameters`); the
+     scanner keys its cache on `catalog.fingerprint`. `scopes.py` has
+     shared building blocks for tracking the types of local names. For
+     languages whose names can be rebound, `Scope.fork` and `Scope.join`
+     merge what branches of control flow bind, a `closure` scope reads the
+     history of its enclosing scopes (function bodies run later), and
+     `local_names` keeps a name local before it is bound. The Python plugin
+     (`languages/python/walker.py`) shows them. For `build`, `Definition`
+     can mark a re-export (`reexport_of`), a private definition (`private`)
+     and parameter names (`parameters`).
      Implement `definitions(path, root, grammar)` to support `build`,
      returning `Definition`s with their type facts, and `module_files(root,
      module)` to support `build --types-from`. A plugin can also implement
@@ -241,4 +251,12 @@ C++ name lookup and re-parsing macro bodies.
 - A library type that aliases or embeds a type of another catalog (x/crypto's
   `ed25519.PrivateKey` is the standard library's `ed25519.PrivateKey`)
   resolves its methods through that catalog, so the findings name the other
+  library.
+- The Python plugin does not track element types of containers, values
+  returned as tuples, values that a decorator other than the common
+  built-in ones wraps, `__getattr__` and monkey-patching, or names defined
+  in another file of the project. A value that is one of several types
+  (`load_pem_private_key`) has no type until an annotation, `typing.cast`
+  or `isinstance` check gives one. A module of the scanned project with the
+  same name as a library module (a local `secrets.py`) is taken for the
   library.

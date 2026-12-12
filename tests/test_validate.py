@@ -128,7 +128,6 @@ def test_any_of_uses_its_x_error() -> None:
     [
         {"unknown": "selected-by-argument"},
         {"unknown": "runtime-value", "argument": 2},
-        {"unknown": "not-captured-yet"},
     ],
 )
 def test_malformed_unknowns(unknown: dict[str, Any]) -> None:
@@ -199,8 +198,9 @@ def test_classification_enums_match_vocabulary() -> None:
     assert defs["protocol"]["enum"] == list(vocabulary.PROTOCOLS)
     assert defs["related_material"]["enum"] == list(vocabulary.RELATED_MATERIALS)
     assert defs["material_format"]["enum"] == list(vocabulary.MATERIAL_FORMATS)
-    reasons = [r for r in vocabulary.UNKNOWN_REASONS if r != "not-captured-yet"]
-    assert defs["unknown"]["properties"]["unknown"]["enum"] == reasons
+    assert defs["unknown"]["properties"]["unknown"]["enum"] == list(
+        vocabulary.UNKNOWN_REASONS
+    )
 
 
 @pytest.mark.parametrize("path", sorted(POLICIES.glob("*.json")), ids=lambda p: p.name)

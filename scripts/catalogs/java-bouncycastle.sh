@@ -19,6 +19,7 @@ maven_sources org.bouncycastle bcpkix-jdk18on $VERSION \
 # provider's digests (jcajce.provider.digest), and bcpkix's certificate,
 # signer, PEM and PKCS builders (cert, operator, openssl, pkcs). The rest
 # (ASN.1, math, post-quantum, CMS, timestamps, ...) is left for later.
+# Exceptions say nothing about the cryptography used.
 root=$src/bc
 bc=org/bouncycastle
 set --
@@ -40,4 +41,5 @@ done
 uv run cryptogrep build -l java -n "Bouncy Castle" --library-version $VERSION \
     "$@" --exclude "$bc/*.java" --exclude "$bc/jcajce/*.java" \
     --exclude "$bc/jcajce/provider/*.java" --exclude "$bc/crypto/constraints/" \
+    --exclude '*Exception.java' \
     "$root" > src/cryptogrep/catalogs/java/bouncycastle.json

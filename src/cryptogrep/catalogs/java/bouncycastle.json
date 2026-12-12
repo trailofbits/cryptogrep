@@ -24,12 +24,6 @@
                 "AttributeCertificateIssuer.getNames",
                 "AttributeCertificateIssuer.hashCode",
                 "AttributeCertificateIssuer.match",
-                "CertException",
-                "CertException.getCause",
-                "CertIOException",
-                "CertIOException.getCause",
-                "CertRuntimeException",
-                "CertRuntimeException.getCause",
                 "DeltaCertificateTool",
                 "DeltaCertificateTool.extractDeltaCertificate",
                 "DeltaCertificateTool.makeDeltaCertificateExtension",
@@ -203,14 +197,6 @@
                         "name": "Selector"
                     }
                 ],
-                "CertException": [],
-                "CertIOException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    }
-                ],
-                "CertRuntimeException": [],
                 "DeltaCertificateTool": [],
                 "RelatedCertificateDescriptorBuilder": [],
                 "RelatedCertificateTool": [],
@@ -1286,12 +1272,6 @@
         "org.bouncycastle.cert.cmp": {
             "version": "1.87",
             "symbols": [
-                "CMPChallengeFailedException",
-                "CMPChallengeFailedException.getCause",
-                "CMPException",
-                "CMPException.getCause",
-                "CMPRuntimeException",
-                "CMPRuntimeException.getCause",
                 "CMSProcessableCMPCertificate",
                 "CMSProcessableCMPCertificate.getContent",
                 "CMSProcessableCMPCertificate.getContentType",
@@ -1362,14 +1342,6 @@
                 "RevocationDetailsBuilder.setSubject"
             ],
             "types": {
-                "CMPChallengeFailedException": [
-                    {
-                        "module": "org.bouncycastle.cert.cmp",
-                        "name": "CMPException"
-                    }
-                ],
-                "CMPException": [],
-                "CMPRuntimeException": [],
                 "CMSProcessableCMPCertificate": [
                     {
                         "module": "org.bouncycastle.cms",
@@ -1651,10 +1623,6 @@
                 "AuthenticatorControl",
                 "AuthenticatorControl.getType",
                 "AuthenticatorControl.getValue",
-                "CRMFException",
-                "CRMFException.getCause",
-                "CRMFRuntimeException",
-                "CRMFRuntimeException.getCause",
                 "CertificateRepMessage",
                 "CertificateRepMessage.fromPKIBody",
                 "CertificateRepMessage.getCMPCertificates",
@@ -1781,8 +1749,6 @@
                         "name": "Control"
                     }
                 ],
-                "CRMFException": [],
-                "CRMFRuntimeException": [],
                 "CertificateRepMessage": [],
                 "CertificateRepMessageBuilder": [],
                 "CertificateReqMessages": [],
@@ -2815,8 +2781,6 @@
                 "DANEEntryStore.toCertificateStore",
                 "DANEEntryStoreBuilder",
                 "DANEEntryStoreBuilder.build",
-                "DANEException",
-                "DANEException.getCause",
                 "TruncatingDigestCalculator",
                 "TruncatingDigestCalculator.SHA_256",
                 "TruncatingDigestCalculator.SHA_512",
@@ -2844,7 +2808,6 @@
                     }
                 ],
                 "DANEEntryStoreBuilder": [],
-                "DANEException": [],
                 "TruncatingDigestCalculator": [
                     {
                         "module": "org.bouncycastle.operator",
@@ -3614,8 +3577,6 @@
                 "CertificateID.toASN1Primitive",
                 "CertificateStatus",
                 "CertificateStatus.GOOD",
-                "OCSPException",
-                "OCSPException.getCause",
                 "OCSPReq",
                 "OCSPReq.getCerts",
                 "OCSPReq.getCriticalExtensionOIDs",
@@ -3699,7 +3660,6 @@
                 "BasicOCSPRespBuilder": [],
                 "CertificateID": [],
                 "CertificateStatus": [],
-                "OCSPException": [],
                 "OCSPReq": [],
                 "OCSPReqBuilder": [],
                 "OCSPResp": [],
@@ -4120,8 +4080,6 @@
                 "CertPathValidationContext.isEndEntity",
                 "CertPathValidationContext.reset",
                 "CertPathValidationContext.setIsEndEntity",
-                "CertPathValidationException",
-                "CertPathValidationException.getCause",
                 "CertPathValidationResult",
                 "CertPathValidationResult.getCause",
                 "CertPathValidationResult.getCauses",
@@ -4147,7 +4105,6 @@
                         "name": "Memoable"
                     }
                 ],
-                "CertPathValidationException": [],
                 "CertPathValidationResult": []
             },
             "returns": {
@@ -4173,12 +4130,6 @@
                     {
                         "module": "java.util",
                         "name": "Set"
-                    }
-                ],
-                "CertPathValidationResult.getCause": [
-                    {
-                        "module": "org.bouncycastle.cert.path",
-                        "name": "CertPathValidationException"
                     }
                 ],
                 "CertPathValidationResult.getUnhandledCriticalExtensionOIDs": [
@@ -4305,7 +4256,6 @@
                 "CosignerRequirement.isSatisfiedBy",
                 "CosignerRequirement.issuingCA",
                 "CosignerRequirement.toString",
-                "InvalidProofException",
                 "LandmarkCertificateManager",
                 "LandmarkCertificateManager.TrustedSubtreeEntry",
                 "LandmarkCertificateManager.TrustedSubtreeEntry.getCheckpointRootHash",
@@ -4505,7 +4455,6 @@
             ],
             "types": {
                 "CosignerRequirement": [],
-                "InvalidProofException": [],
                 "LandmarkCertificateManager": [],
                 "LandmarkCertificateManager.TrustedSubtreeEntry": [],
                 "LandmarkCertificateManager.TrustedSubtreeManager": [],
@@ -5379,9 +5328,6 @@
                 "Committer",
                 "Committer.commit",
                 "Committer.isRevealed",
-                "CryptoException",
-                "CryptoException.getCause",
-                "CryptoServiceConstraintsException",
                 "CryptoServiceProperties",
                 "CryptoServiceProperties.bitsOfSecurity",
                 "CryptoServiceProperties.getParams",
@@ -5439,7 +5385,6 @@
                 "DSAExt.getOrder",
                 "DSAExt.init",
                 "DSAExt.verifySignature",
-                "DataLengthException",
                 "DefaultBufferedBlockCipher",
                 "DefaultBufferedBlockCipher.doFinal",
                 "DefaultBufferedBlockCipher.getBlockSize",
@@ -5482,7 +5427,6 @@
                 "EphemeralKeyPair",
                 "EphemeralKeyPair.getEncodedPublicKey",
                 "EphemeralKeyPair.getKeyPair",
-                "ExhaustedPrivateKeyException",
                 "ExtendedDigest",
                 "ExtendedDigest.doFinal",
                 "ExtendedDigest.getAlgorithmName",
@@ -5490,8 +5434,6 @@
                 "ExtendedDigest.getDigestSize",
                 "ExtendedDigest.reset",
                 "ExtendedDigest.update",
-                "InvalidCipherTextException",
-                "InvalidCipherTextException.getCause",
                 "KEMParameters",
                 "KeyEncapsulation",
                 "KeyEncapsulation.decrypt",
@@ -5515,7 +5457,6 @@
                 "MacDerivationFunction.generateBytes",
                 "MacDerivationFunction.getMac",
                 "MacDerivationFunction.init",
-                "MaxBytesExceededException",
                 "MultiBlockCipher",
                 "MultiBlockCipher.getAlgorithmName",
                 "MultiBlockCipher.getBlockSize",
@@ -5524,7 +5465,6 @@
                 "MultiBlockCipher.processBlock",
                 "MultiBlockCipher.processBlocks",
                 "MultiBlockCipher.reset",
-                "OutputLengthException",
                 "PBEParametersGenerator",
                 "PBEParametersGenerator.PKCS12PasswordToBytes",
                 "PBEParametersGenerator.PKCS5PasswordToBytes",
@@ -5545,7 +5485,6 @@
                 "RawAgreement.calculateAgreement",
                 "RawAgreement.getAgreementSize",
                 "RawAgreement.init",
-                "RuntimeCryptoException",
                 "SavableDigest",
                 "SavableDigest.doFinal",
                 "SavableDigest.getAlgorithmName",
@@ -5638,8 +5577,6 @@
                 "CipherParameters": [],
                 "Commitment": [],
                 "Committer": [],
-                "CryptoException": [],
-                "CryptoServiceConstraintsException": [],
                 "CryptoServiceProperties": [],
                 "CryptoServicePurpose": [],
                 "CryptoServicesConstraints": [],
@@ -5656,12 +5593,6 @@
                     {
                         "module": "org.bouncycastle.crypto",
                         "name": "DSA"
-                    }
-                ],
-                "DataLengthException": [
-                    {
-                        "module": "org.bouncycastle.crypto",
-                        "name": "RuntimeCryptoException"
                     }
                 ],
                 "DefaultBufferedBlockCipher": [
@@ -5689,17 +5620,10 @@
                 "EncapsulatedSecretGenerator": [],
                 "EncodableService": [],
                 "EphemeralKeyPair": [],
-                "ExhaustedPrivateKeyException": [],
                 "ExtendedDigest": [
                     {
                         "module": "org.bouncycastle.crypto",
                         "name": "Digest"
-                    }
-                ],
-                "InvalidCipherTextException": [
-                    {
-                        "module": "org.bouncycastle.crypto",
-                        "name": "CryptoException"
                     }
                 ],
                 "KEMParameters": [
@@ -5719,22 +5643,10 @@
                         "name": "DerivationFunction"
                     }
                 ],
-                "MaxBytesExceededException": [
-                    {
-                        "module": "org.bouncycastle.crypto",
-                        "name": "RuntimeCryptoException"
-                    }
-                ],
                 "MultiBlockCipher": [
                     {
                         "module": "org.bouncycastle.crypto",
                         "name": "BlockCipher"
-                    }
-                ],
-                "OutputLengthException": [
-                    {
-                        "module": "org.bouncycastle.crypto",
-                        "name": "DataLengthException"
                     }
                 ],
                 "PBEParametersGenerator": [],
@@ -5745,7 +5657,6 @@
                     }
                 ],
                 "RawAgreement": [],
-                "RuntimeCryptoException": [],
                 "SavableDigest": [
                     {
                         "module": "org.bouncycastle.crypto",
@@ -13560,8 +13471,6 @@
         "org.bouncycastle.crypto.io": {
             "version": "1.87",
             "symbols": [
-                "CipherIOException",
-                "CipherIOException.getCause",
                 "CipherInputStream",
                 "CipherInputStream.available",
                 "CipherInputStream.close",
@@ -13580,8 +13489,6 @@
                 "DigestOutputStream",
                 "DigestOutputStream.getDigest",
                 "DigestOutputStream.write",
-                "InvalidCipherTextIOException",
-                "InvalidCipherTextIOException.getCause",
                 "MacInputStream",
                 "MacInputStream.getMac",
                 "MacInputStream.read",
@@ -13596,12 +13503,6 @@
                 "SignerOutputStream.write"
             ],
             "types": {
-                "CipherIOException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    }
-                ],
                 "CipherInputStream": [
                     {
                         "module": "java.io",
@@ -13624,12 +13525,6 @@
                     {
                         "module": "java.io",
                         "name": "OutputStream"
-                    }
-                ],
-                "InvalidCipherTextIOException": [
-                    {
-                        "module": "org.bouncycastle.crypto.io",
-                        "name": "CipherIOException"
                     }
                 ],
                 "MacInputStream": [
@@ -27497,64 +27392,6 @@
                 ]
             }
         },
-        "org.bouncycastle.jce.exception": {
-            "version": "1.87",
-            "symbols": [
-                "ExtCertPathBuilderException",
-                "ExtCertPathBuilderException.getCause",
-                "ExtCertPathValidatorException",
-                "ExtCertPathValidatorException.getCause",
-                "ExtCertificateEncodingException",
-                "ExtCertificateEncodingException.getCause",
-                "ExtException",
-                "ExtException.getCause",
-                "ExtIOException",
-                "ExtIOException.getCause"
-            ],
-            "types": {
-                "ExtCertPathBuilderException": [
-                    {
-                        "module": "java.security.cert",
-                        "name": "CertPathBuilderException"
-                    },
-                    {
-                        "module": "org.bouncycastle.jce.exception",
-                        "name": "ExtException"
-                    }
-                ],
-                "ExtCertPathValidatorException": [
-                    {
-                        "module": "java.security.cert",
-                        "name": "CertPathValidatorException"
-                    },
-                    {
-                        "module": "org.bouncycastle.jce.exception",
-                        "name": "ExtException"
-                    }
-                ],
-                "ExtCertificateEncodingException": [
-                    {
-                        "module": "java.security.cert",
-                        "name": "CertificateEncodingException"
-                    },
-                    {
-                        "module": "org.bouncycastle.jce.exception",
-                        "name": "ExtException"
-                    }
-                ],
-                "ExtException": [],
-                "ExtIOException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    },
-                    {
-                        "module": "org.bouncycastle.jce.exception",
-                        "name": "ExtException"
-                    }
-                ]
-            }
-        },
         "org.bouncycastle.jce.interfaces": {
             "version": "1.87",
             "symbols": [
@@ -27907,8 +27744,6 @@
         "org.bouncycastle.jce.provider": {
             "version": "1.87",
             "symbols": [
-                "AnnotatedException",
-                "AnnotatedException.getCause",
                 "BouncyCastleProvider",
                 "BouncyCastleProvider.CONFIGURATION",
                 "BouncyCastleProvider.PROVIDER_NAME",
@@ -28288,8 +28123,6 @@
                 "PKIXNameConstraintValidator.intersectEmptyPermittedSubtree",
                 "PKIXNameConstraintValidator.intersectPermittedSubtree",
                 "PKIXNameConstraintValidator.toString",
-                "PKIXNameConstraintValidatorException",
-                "PKIXNameConstraintValidatorException.getCause",
                 "PKIXPolicyNode",
                 "X509AttrCertParser",
                 "X509AttrCertParser.engineInit",
@@ -28410,7 +28243,6 @@
                 "X509StoreLDAPCerts.engineInit"
             ],
             "types": {
-                "AnnotatedException": [],
                 "BouncyCastleProvider": [
                     {
                         "module": "java.security",
@@ -28847,7 +28679,6 @@
                     }
                 ],
                 "PKIXNameConstraintValidator": [],
-                "PKIXNameConstraintValidatorException": [],
                 "PKIXPolicyNode": [
                     {
                         "module": "org.bouncycastle.jcajce",
@@ -30153,9 +29984,6 @@
                 "CertificateTrustBlock.getAlias",
                 "CertificateTrustBlock.getProhibitions",
                 "CertificateTrustBlock.getUses",
-                "EncryptionException",
-                "EncryptionException.getCause",
-                "EncryptionException.getUnderlyingException",
                 "MiscPEMGenerator",
                 "MiscPEMGenerator.generate",
                 "PEMDecryptor",
@@ -30169,9 +29997,6 @@
                 "PEMEncryptor.encrypt",
                 "PEMEncryptor.getAlgorithm",
                 "PEMEncryptor.getIV",
-                "PEMException",
-                "PEMException.getCause",
-                "PEMException.getUnderlyingException",
                 "PEMKeyPair",
                 "PEMKeyPair.getPrivateKeyInfo",
                 "PEMKeyPair.getPublicKeyInfo",
@@ -30221,9 +30046,6 @@
                 "PKCS8Generator.PRF_HMACSM3",
                 "PKCS8Generator.SM4_CBC",
                 "PKCS8Generator.generate",
-                "PasswordException",
-                "PasswordException.getCause",
-                "PasswordException.getUnderlyingException",
                 "PasswordFinder",
                 "PasswordFinder.getPassword",
                 "X509TrustedCertificateBlock",
@@ -30233,12 +30055,6 @@
             ],
             "types": {
                 "CertificateTrustBlock": [],
-                "EncryptionException": [
-                    {
-                        "module": "org.bouncycastle.openssl",
-                        "name": "PEMException"
-                    }
-                ],
                 "MiscPEMGenerator": [
                     {
                         "module": "org.bouncycastle.util.io.pem",
@@ -30249,12 +30065,6 @@
                 "PEMDecryptorProvider": [],
                 "PEMEncryptedKeyPair": [],
                 "PEMEncryptor": [],
-                "PEMException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    }
-                ],
                 "PEMKeyPair": [],
                 "PEMParser": [
                     {
@@ -30272,12 +30082,6 @@
                     {
                         "module": "org.bouncycastle.util.io.pem",
                         "name": "PemObjectGenerator"
-                    }
-                ],
-                "PasswordException": [
-                    {
-                        "module": "org.bouncycastle.openssl",
-                        "name": "PEMException"
                     }
                 ],
                 "PasswordFinder": [],
@@ -30955,9 +30759,6 @@
                 "OidCatalogue.isCCM",
                 "OidCatalogue.isChaCha20Poly1305",
                 "OidCatalogue.isGCM",
-                "OperatorCreationException",
-                "OperatorException",
-                "OperatorStreamException",
                 "OutputAEADEncryptor",
                 "OutputAEADEncryptor.getAADStream",
                 "OutputAEADEncryptor.getAlgorithmIdentifier",
@@ -30975,7 +30776,6 @@
                 "PBEMacCalculatorProvider.get",
                 "RawContentVerifier",
                 "RawContentVerifier.verify",
-                "RuntimeOperatorException",
                 "SecretKeySizeProvider",
                 "SecretKeySizeProvider.getKeySize",
                 "SignatureAlgorithmIdentifierFinder",
@@ -31126,19 +30926,6 @@
                     }
                 ],
                 "OidCatalogue": [],
-                "OperatorCreationException": [
-                    {
-                        "module": "org.bouncycastle.operator",
-                        "name": "OperatorException"
-                    }
-                ],
-                "OperatorException": [],
-                "OperatorStreamException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    }
-                ],
                 "OutputAEADEncryptor": [
                     {
                         "module": "org.bouncycastle.operator",
@@ -31153,7 +30940,6 @@
                 "OutputEncryptor": [],
                 "PBEMacCalculatorProvider": [],
                 "RawContentVerifier": [],
-                "RuntimeOperatorException": [],
                 "SecretKeySizeProvider": [],
                 "SignatureAlgorithmIdentifierFinder": [
                     {
@@ -32629,11 +32415,7 @@
                 "PKCS8EncryptedPrivateKeyInfo.getEncryptionAlgorithm",
                 "PKCS8EncryptedPrivateKeyInfo.toASN1Structure",
                 "PKCS8EncryptedPrivateKeyInfoBuilder",
-                "PKCS8EncryptedPrivateKeyInfoBuilder.build",
-                "PKCSException",
-                "PKCSException.getCause",
-                "PKCSIOException",
-                "PKCSIOException.getCause"
+                "PKCS8EncryptedPrivateKeyInfoBuilder.build"
             ],
             "types": {
                 "DeltaCertAttributeUtils": [],
@@ -32656,14 +32438,7 @@
                 "PKCS12SecretBag": [],
                 "PKCS12SecretBagBuilder": [],
                 "PKCS8EncryptedPrivateKeyInfo": [],
-                "PKCS8EncryptedPrivateKeyInfoBuilder": [],
-                "PKCSException": [],
-                "PKCSIOException": [
-                    {
-                        "module": "java.io",
-                        "name": "IOException"
-                    }
-                ]
+                "PKCS8EncryptedPrivateKeyInfoBuilder": []
             },
             "returns": {
                 "DeltaCertAttributeUtils.trimDeltaCertificateRequest": [

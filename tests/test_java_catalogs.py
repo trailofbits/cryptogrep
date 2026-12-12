@@ -132,6 +132,10 @@ def test_bouncy_castle_catalog_loads() -> None:
         for m in modules
     )
     assert BC not in modules
+    # Exceptions say nothing about the cryptography used. (The build leaves
+    # out their files; an exception nested in another class stays.)
+    types = {t for entry in data["modules"].values() for t in entry.get("types", {})}
+    assert not any(t.endswith("Exception") for t in types if "." not in t)
 
 
 def test_bouncy_castle_types_and_returns() -> None:

@@ -242,6 +242,45 @@ def test_integer_for_a_fact_other_than_key_bits() -> None:
     )
 
 
+MERGE = {"separator": "/", "join": "merge"}
+
+
+def test_whole_needs_split() -> None:
+    rule = {"whole": {"aes": {"algorithm": "AES"}}, "strings": {"x": {}}}
+    assert error({"Get": {**CIPHER, "arguments": {"1": rule}}}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1.whole: "
+        "only used together with 'split'"
+    )
+
+
+def test_whole_values_are_checked() -> None:
+    rule = {"split": MERGE, "whole": {"x": {"algorithm": "Nope"}}, "strings": {"x": {}}}
+    assert error({"Get": {**CIPHER, "arguments": {"1": rule}}}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1.whole.x.algorithm: "
+        "unknown algorithm 'Nope'"
+    )
+    rule = {"split": MERGE, "whole": {"x": {"padding": "none"}}, "strings": {"x": {}}}
+    assert error({"Get": {**CIPHER, "arguments": {"1": rule}}}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1.whole.x: "
+        "'padding' is not selected by argument 1 of modules.m.symbols.Get"
+    )
+
+
+@pytest.mark.parametrize("kind", ["strings", "whole"])
+def test_names_equal_without_case_are_rejected(kind: str) -> None:
+    names = {"SHA-1": {"algorithm": "SHA-1"}, "sha-1": {"algorithm": "SHA-1"}}
+    rule: dict[str, Any] = {"case": "insensitive", "split": MERGE, "strings": {"x": {}}}
+    rule[kind] = names
+    entry = {"algorithm": unknown(1), "arguments": {"1": rule}}
+    assert error({"Get": entry}) == (
+        f"'f.json': modules.m.symbols.Get.arguments.1.{kind}.sha-1: "
+        "the same name as 'SHA-1' when case is ignored"
+    )
+    # Compared with case, they are two names.
+    del rule["case"]
+    catalog_with({"Get": entry})
+
+
 def large_table_files() -> tuple[dict[str, Any], dict[str, Any]]:
     """A catalog of 20 functions whose argument 1 uses a 1,000-entry table."""
     names = [f"F{index}" for index in range(20)]
@@ -406,6 +445,43 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
                     "DES": {"algorithm": "DES"},
                     "GCM": {"mode": "gcm"},
                     "CBC": {"mode": "cbc"},
+                },
+            }
+        },
+    },
+    "Jca": {
+        "primitive": ["aead", "block-cipher", "public-key-encryption"],
+        "algorithm": unknown(1),
+        "mode": unknown(1),
+        "padding": unknown(1),
+        "hash": unknown(1),
+        "arguments": {
+            "1": {
+                "case": "insensitive",
+                "split": {"separator": "/", "join": "merge"},
+                "whole": {
+                    "AES": {
+                        "primitive": "block-cipher",
+                        "algorithm": "AES",
+                        "mode": "ecb",
+                        "padding": "pkcs5",
+                    },
+                    "RSA/ECB/OAEPWithSHA-256AndMGF1Padding": {
+                        "primitive": "public-key-encryption",
+                        "algorithm": "RSAES-OAEP",
+                        "hash": "SHA-256",
+                        "padding": "oaep",
+                    },
+                },
+                "strings": {
+                    "AES": {"primitive": ["aead", "block-cipher"], "algorithm": "AES"},
+                    "RSA": {
+                        "primitive": "public-key-encryption",
+                        "algorithm": "RSAES-PKCS1",
+                    },
+                    "ECB": {"mode": "ecb"},
+                    "GCM": {"mode": "gcm"},
+                    "NoPadding": {"padding": "none"},
                 },
             }
         },
@@ -676,6 +752,42 @@ def test_split_merge_combines_the_parts() -> None:
     assert found.classification is not None
     assert found.classification.algorithm == Unknown("selected-by-argument", 1)
     assert found.classification.mode == "cbc"
+
+
+def jca(name: str) -> dict[str, object]:
+    [[found]] = resolved(call("Jca", Literal(name)))
+    assert found.classification is not None
+    facts = ("primitive", "algorithm", "mode", "padding", "hash")
+    return {fact: getattr(found.classification, fact) for fact in facts}
+
+
+def test_whole_entry_wins_over_split() -> None:
+    assert jca("AES") == {
+        "primitive": "block-cipher",
+        "algorithm": "AES",
+        "mode": "ecb",
+        "padding": "pkcs5",
+        "hash": Unknown("selected-by-argument", 1),
+    }
+    # The part "AES" of a longer name is looked up alone, without ECB.
+    assert jca("AES/GCM/NoPadding") == {
+        "primitive": frozenset({"aead", "block-cipher"}),
+        "algorithm": "AES",
+        "mode": "gcm",
+        "padding": "none",
+        "hash": Unknown("selected-by-argument", 1),
+    }
+
+
+def test_whole_is_compared_like_strings() -> None:
+    assert jca("aes")["mode"] == "ecb"
+    assert jca("rsa/ecb/oaepwithsha-256andmgf1padding") == {
+        "primitive": "public-key-encryption",
+        "algorithm": "RSAES-OAEP",
+        "mode": None,
+        "padding": "oaep",
+        "hash": "SHA-256",
+    }
 
 
 def test_unclassified_and_plain_hits_are_returned_as_they_are() -> None:

@@ -318,6 +318,9 @@ def _strings(
     if table.separator is None:
         outcome = table.string(text)
         return None if outcome is None else _outcome(outcome, position, registry)
+    whole = table.whole_string(text)
+    if whole is not None:
+        return _outcome(whole, position, registry)
     parts = [table.string(part) for part in text.split(table.separator)]
     found = [part for part in parts if part is not None]
     if len(found) < len(parts):

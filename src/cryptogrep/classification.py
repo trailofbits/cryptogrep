@@ -366,7 +366,9 @@ class ValueTable:
     literals read as key lengths (`key_bits_unit` bits per unit). With
     `case_insensitive`, strings are compared after `str.casefold()`; with
     `separator`, a string is a list of names, each looked up, which are each
-    a use (`merge` false) or together one (`merge` true).
+    a use (`merge` false) or together one (`merge` true). A string listed
+    in `whole` is looked up as a whole before it is split: names whose parts
+    do not add up to their meaning.
     """
 
     strings: Mapping[str, Outcome]
@@ -376,6 +378,7 @@ class ValueTable:
     case_insensitive: bool = False
     separator: str | None = None
     merge: bool = False
+    whole: Mapping[str, Outcome] = dataclasses.field(default_factory=dict)
 
     @staticmethod
     def from_data(data: Mapping[str, Any]) -> ValueTable:
@@ -402,11 +405,19 @@ class ValueTable:
             case_insensitive=insensitive,
             separator=None if split is None else split["separator"],
             merge=split is not None and split["join"] == "merge",
+            whole={
+                key.casefold() if insensitive else key: _outcome(value)
+                for key, value in data.get("whole", {}).items()
+            },
         )
 
     def string(self, text: str) -> Outcome | None:
         """The outcome of one name, not split."""
         return self.strings.get(text.casefold() if self.case_insensitive else text)
+
+    def whole_string(self, text: str) -> Outcome | None:
+        """The outcome of a string as a whole, before it is split."""
+        return self.whole.get(text.casefold() if self.case_insensitive else text)
 
 
 # The argument rules of a classification, by 1-based position.
@@ -634,7 +645,7 @@ class _Arguments:
             # fact to fill.
             replaces = "integer" not in table and all(
                 isinstance(value, list)
-                for kind in ("strings", "integers", "constants")
+                for kind in VALUE_KINDS
                 for value in table.get(kind, {}).values()
             )
             if not selected and not replaces:
@@ -655,7 +666,14 @@ class _Arguments:
                         f"{source}: {path}.integer: '{fact}' is not selected by "
                         f"argument {position} of {rule}"
                     )
-            for kind in ("strings", "integers", "constants"):
+            if "whole" in table and "split" not in table:
+                raise CatalogError(
+                    f"{source}: {path}.whole: only used together with 'split'"
+                )
+            if table.get("case") == "insensitive":
+                for kind in ("strings", "whole"):
+                    _check_folded(table.get(kind, {}), f"{source}: {path}.{kind}")
+            for kind in VALUE_KINDS:
                 for name, value in table.get(kind, {}).items():
                     if kind == "constants" and name not in self.library_symbols:
                         raise CatalogError(
@@ -712,6 +730,21 @@ class _Arguments:
             }
             facts |= {name: fact for name, fact in value.items() if name != "note"}
             _check_facts(facts, self.registry, f"{source}: {path}")
+
+
+# The parts of a value table that map values to facts.
+VALUE_KINDS = ("strings", "whole", "integers", "constants")
+
+
+def _check_folded(names: Mapping[str, Any], where: str) -> None:
+    """Checks that no two of `names` are equal when case is ignored."""
+    seen: dict[str, str] = {}
+    for name in names:
+        other = seen.setdefault(name.casefold(), name)
+        if other != name:
+            raise CatalogError(
+                f"{where}.{name}: the same name as '{other}' when case is ignored"
+            )
 
 
 def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> None:

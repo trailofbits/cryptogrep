@@ -313,6 +313,11 @@ VALID_RULES: list[object] = [
     {"case": "insensitive", "strings": {"aes": {}}},
     {"split": {"separator": ":", "join": "list"}, "strings": {"aes": {}}},
     {"split": {"separator": "/", "join": "merge"}, "strings": {"aes": {}}},
+    {
+        "split": {"separator": "/", "join": "merge"},
+        "whole": {"aes": {"mode": "ecb"}},
+        "strings": {"aes": {}},
+    },
     {"integers": {"1024": {"algorithm": "AES"}, "-1": {}}},
     {"integer": "key_bits"},
     {"integer": {"fact": "key_bits", "unit": "bytes"}},
@@ -332,8 +337,8 @@ def test_argument_rules(rule: object) -> None:
 
 ARGUMENTS = "'f.json': modules.m.symbols.S.arguments"
 RULE_ERROR = (
-    "must be {\"table\": \"<name>\"} or an object with 'strings', 'integers', "
-    "'constants', 'integer', 'case' or 'split'"
+    "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', "
+    "'integers', 'constants', 'integer', 'case' or 'split'"
 )
 
 
@@ -375,6 +380,16 @@ RULE_ERROR = (
             {"1": {"strings": {"a": []}}},
             f"{ARGUMENTS}.1.strings.a: must be a non-empty object of facts or lists "
             "of classifications",
+        ),
+        (
+            {"1": {"whole": {}, "strings": {"a": {}}}},
+            f"{ARGUMENTS}.1.whole: must be a non-empty object of names and the "
+            "facts they select",
+        ),
+        (
+            {"1": {"whole": {"a": []}, "strings": {"a": {}}}},
+            f"{ARGUMENTS}.1.whole.a: must be a non-empty object of names and the "
+            "facts they select",
         ),
         (
             {"1": {"integers": {"ten": {}}}},

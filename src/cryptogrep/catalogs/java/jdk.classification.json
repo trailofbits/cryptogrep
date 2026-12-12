@@ -384,6 +384,33 @@
                 }
             }
         },
+        "jca-cert-paths": {
+            "case": "insensitive",
+            "strings": {
+                "PKIX": [
+                    {
+                        "asset_type": "certificate",
+                        "algorithm": {
+                            "unknown": "runtime-value"
+                        },
+                        "note": "PKIX path validation and building (RFC 5280), the only JDK algorithm"
+                    }
+                ]
+            }
+        },
+        "jca-certificate-factories": {
+            "case": "insensitive",
+            "strings": {
+                "X.509": {
+                    "material_format": "x509",
+                    "note": "X.509 certificates, CRLs and paths, read from DER or PEM"
+                },
+                "X509": {
+                    "material_format": "x509",
+                    "note": "an alias of \"X.509\" (SunEntries.java)"
+                }
+            }
+        },
         "jca-curves": {
             "case": "insensitive",
             "strings": {
@@ -5579,6 +5606,144 @@
                     "note": "a Bouncy Castle provider padding"
                 }
             }
+        },
+        "jsse-managers": {
+            "case": "insensitive",
+            "strings": {
+                "PKIX": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "PKIX: TrustManagerFactory's default, checking paths as RFC 5280 does; for KeyManagerFactory an alias of \"NewSunX509\""
+                    }
+                ],
+                "SunPKIX": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "an alias of the PKIX TrustManagerFactory"
+                    }
+                ],
+                "X509": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "an alias of the PKIX TrustManagerFactory"
+                    }
+                ],
+                "X.509": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "an alias of the PKIX TrustManagerFactory"
+                    }
+                ],
+                "SunX509": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "TrustManagerFactory: a simple trust manager without revocation, name constraint or policy checks; KeyManagerFactory: the default key manager"
+                    }
+                ],
+                "NewSunX509": [
+                    {
+                        "asset_type": "protocol",
+                        "protocol": "tls",
+                        "version": {
+                            "unknown": "negotiated"
+                        },
+                        "operation": "configure",
+                        "note": "a KeyManagerFactory that chooses keys by key usage and validity"
+                    }
+                ]
+            }
+        },
+        "jsse-protocols": {
+            "case": "insensitive",
+            "strings": {
+                "TLS": {
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "TLS 1.3 and 1.2 by default (verified on JDK 25)"
+                },
+                "SSL": {
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "an alias of \"TLS\": TLS 1.3 and 1.2 by default, never SSL (verified on JDK 25)"
+                },
+                "Default": {
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "the default context, already initialised: TLS 1.3 and 1.2 by default (verified on JDK 25)"
+                },
+                "TLSv1.3": {
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "note": "UNSURE: a client also enables TLS 1.2 and a server every enabled version (verified on JDK 25); \"1.3\" is the highest version the client offers"
+                },
+                "TLSv1.2": {
+                    "protocol": "tls",
+                    "version": "1.2",
+                    "note": "a client offers TLS 1.2 only; a server still enables TLS 1.3 (verified on JDK 25)"
+                },
+                "TLSv1.1": {
+                    "protocol": "tls",
+                    "version": "1.1",
+                    "note": "a client offers TLS 1.1 and 1.0, both disabled by default in JDK 25 (jdk.tls.disabledAlgorithms)"
+                },
+                "TLSv1": {
+                    "protocol": "tls",
+                    "version": "1.0",
+                    "note": "a client offers TLS 1.0 only, disabled by default in JDK 25 (jdk.tls.disabledAlgorithms)"
+                },
+                "SSLv3": {
+                    "protocol": "tls",
+                    "version": "1.0",
+                    "note": "UNSURE: an alias of \"TLSv1\" in SunJSSE (SunJSSE.java): the context is the TLS 1.0 context, and SSL 3.0 itself is disabled by default"
+                },
+                "DTLS": {
+                    "protocol": "dtls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "DTLS 1.2 by default (verified on JDK 25)"
+                },
+                "DTLSv1.2": {
+                    "protocol": "dtls",
+                    "version": "1.2"
+                },
+                "DTLSv1.0": {
+                    "protocol": "dtls",
+                    "version": "1.0",
+                    "note": "a client offers DTLS 1.0 only, disabled by default in JDK 25"
+                }
+            }
         }
     },
     "modules": {
@@ -8140,6 +8305,1215 @@
                         "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
+                }
+            }
+        },
+        "java.security.cert": {
+            "version": "25.0.1",
+            "prefixes": {
+                "CRL.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CRLReason.": {
+                    "note": "a reason a certificate is revoked"
+                },
+                "CRLSelector.": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "CertPath.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertPathBuilderResult.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertPathValidatorResult.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertSelector.": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "Certificate.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CollectionCertStoreParameters.": {
+                    "note": "a parameter of where a certificate store finds its certificates"
+                },
+                "Extension.": {
+                    "note": "an X.509 extension (an object identifier, a critical flag and a value)"
+                },
+                "LDAPCertStoreParameters.": {
+                    "note": "a parameter of where a certificate store finds its certificates"
+                },
+                "PKIXBuilderParameters.add": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXBuilderParameters.get": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXBuilderParameters.is": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXBuilderParameters.set": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXCertPathBuilderResult.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXCertPathValidatorResult.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXParameters.add": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXParameters.get": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXParameters.is": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXParameters.set": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXReason.": {
+                    "note": "a reason path validation fails"
+                },
+                "PKIXRevocationChecker.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXRevocationChecker.Option.": {
+                    "note": "an option of revocation checking (a flag); setOptions is the use"
+                },
+                "PolicyNode.": {
+                    "note": "a node of the certificate policy tree"
+                },
+                "PolicyQualifierInfo.": {
+                    "note": "a certificate policy qualifier"
+                },
+                "TrustAnchor.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "URICertStoreParameters.": {
+                    "note": "a parameter of where a certificate store finds its certificates"
+                },
+                "X509CRL.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509CRLEntry.": {
+                    "note": "an entry of a certificate revocation list"
+                },
+                "X509CRLSelector.": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "X509CertSelector.": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "X509Certificate.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509Extension.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "CRL": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a certificate revocation list of any type"
+                },
+                "CRL.isRevoked": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "whether the list revokes a certificate"
+                },
+                "CRL.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CRLReason": {
+                    "note": "the reasons a certificate is revoked"
+                },
+                "CRLSelector": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "CertPath": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a certificate chain"
+                },
+                "CertPath.CertPathRep": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "CertPath.CertPathRep.readResolve": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "CertPath.equals": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "CertPath.getEncoded": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "note": "encodes the path (PkiPath or PKCS #7)"
+                },
+                "CertPath.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertPath.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertPath.writeReplace": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "CertPathBuilder": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "builds and validates a certificate path to a trust anchor"
+                },
+                "CertPathBuilder.build": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "builds and validates a certificate path to a trust anchor"
+                },
+                "CertPathBuilder.getAlgorithm": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertPathBuilder.getDefaultType": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the default algorithm, \"PKIX\" unless the security property changes it"
+                },
+                "CertPathBuilder.getInstance": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "argument 1 names the path algorithm (\"PKIX\"); no fact records it",
+                    "arguments": {
+                        "1": {
+                            "table": "jca-cert-paths"
+                        }
+                    }
+                },
+                "CertPathBuilder.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "CertPathBuilder.getRevocationChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the revocation checker, to configure it"
+                },
+                "CertPathBuilderResult": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the result of path validation or building"
+                },
+                "CertPathBuilderResult.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertPathBuilderSpi": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "a provider's implementation: builds and validates a certificate path to a trust anchor"
+                },
+                "CertPathBuilderSpi.engineBuild": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "builds and validates a certificate path to a trust anchor"
+                },
+                "CertPathBuilderSpi.engineGetRevocationChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the revocation checker, to configure it"
+                },
+                "CertPathChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks each certificate of a path during validation"
+                },
+                "CertPathChecker.check": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate"
+                },
+                "CertPathChecker.init": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "CertPathChecker.isForwardCheckingSupported": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertPathParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the settings of path validation or building"
+                },
+                "CertPathParameters.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertPathValidator": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "validates a certificate path against trust anchors"
+                },
+                "CertPathValidator.getAlgorithm": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertPathValidator.getDefaultType": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the default algorithm, \"PKIX\" unless the security property changes it"
+                },
+                "CertPathValidator.getInstance": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "argument 1 names the path algorithm (\"PKIX\"); no fact records it",
+                    "arguments": {
+                        "1": {
+                            "table": "jca-cert-paths"
+                        }
+                    }
+                },
+                "CertPathValidator.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "CertPathValidator.getRevocationChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the revocation checker, to configure it"
+                },
+                "CertPathValidator.validate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "validates a certificate path against trust anchors"
+                },
+                "CertPathValidatorResult": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the result of path validation or building"
+                },
+                "CertPathValidatorResult.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertPathValidatorSpi": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "a provider's implementation: validates a certificate path against trust anchors"
+                },
+                "CertPathValidatorSpi.engineGetRevocationChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the revocation checker, to configure it"
+                },
+                "CertPathValidatorSpi.engineValidate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "validates a certificate path against trust anchors"
+                },
+                "CertSelector": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "CertStore": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a store of certificates and CRLs to build paths from"
+                },
+                "CertStore.getCRLs": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStore.getCertStoreParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStore.getCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStore.getDefaultType": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStore.getInstance": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "argument 1 names the store type (\"Collection\", \"LDAP\")"
+                },
+                "CertStore.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "CertStore.getType": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStoreParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "where a certificate store finds its certificates"
+                },
+                "CertStoreParameters.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "CertStoreSpi": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a provider's store of certificates and CRLs"
+                },
+                "CertStoreSpi.engineGetCRLs": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CertStoreSpi.engineGetCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a certificate of any type"
+                },
+                "Certificate.CertificateRep": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "Certificate.CertificateRep.readResolve": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "Certificate.equals": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "Certificate.getEncoded": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "Certificate.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "Certificate.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "Certificate.verify": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "checks the certificate's signature with the issuer's public key"
+                },
+                "Certificate.writeReplace": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "CertificateFactory": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "reads certificates, CRLs and certificate paths"
+                },
+                "CertificateFactory.generateCRL": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactory.generateCRLs": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactory.generateCertPath": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "reads a certificate path"
+                },
+                "CertificateFactory.generateCertificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactory.generateCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactory.getCertPathEncodings": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactory.getInstance": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 names the certificate type",
+                    "arguments": {
+                        "1": {
+                            "table": "jca-certificate-factories"
+                        }
+                    }
+                },
+                "CertificateFactory.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "CertificateFactory.getType": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactorySpi": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a provider's certificate reader"
+                },
+                "CertificateFactorySpi.engineGenerateCRL": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactorySpi.engineGenerateCRLs": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactorySpi.engineGenerateCertPath": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "reads a certificate path"
+                },
+                "CertificateFactorySpi.engineGenerateCertificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactorySpi.engineGenerateCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CertificateFactorySpi.engineGetCertPathEncodings": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "CollectionCertStoreParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "where a certificate store finds its certificates"
+                },
+                "CollectionCertStoreParameters.getCollection": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Extension": {
+                    "note": "an X.509 extension (an object identifier, a critical flag and a value)"
+                },
+                "LDAPCertStoreParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "where a certificate store finds its certificates"
+                },
+                "PKIXBuilderParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the trust anchors and settings of path validation"
+                },
+                "PKIXBuilderParameters.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXBuilderParameters.setRevocationEnabled": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "false turns off revocation checking"
+                },
+                "PKIXBuilderParameters.setSigProvider": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the provider that checks signatures"
+                },
+                "PKIXBuilderParameters.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXCertPathBuilderResult": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the result of path validation or building"
+                },
+                "PKIXCertPathBuilderResult.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXCertPathBuilderResult.getPolicyTree": {
+                    "note": "the certificate policy tree"
+                },
+                "PKIXCertPathBuilderResult.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the target certificate's public key"
+                },
+                "PKIXCertPathBuilderResult.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXCertPathChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks each certificate of a path during validation"
+                },
+                "PKIXCertPathChecker.check": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate"
+                },
+                "PKIXCertPathChecker.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXCertPathChecker.getSupportedExtensions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXCertPathChecker.init": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure"
+                },
+                "PKIXCertPathChecker.isForwardCheckingSupported": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXCertPathValidatorResult": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the result of path validation or building"
+                },
+                "PKIXCertPathValidatorResult.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXCertPathValidatorResult.getPolicyTree": {
+                    "note": "the certificate policy tree"
+                },
+                "PKIXCertPathValidatorResult.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the target certificate's public key"
+                },
+                "PKIXCertPathValidatorResult.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the trust anchors and settings of path validation"
+                },
+                "PKIXParameters.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXParameters.setRevocationEnabled": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "false turns off revocation checking"
+                },
+                "PKIXParameters.setSigProvider": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "the provider that checks signatures"
+                },
+                "PKIXParameters.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXReason": {
+                    "note": "the reasons path validation fails"
+                },
+                "PKIXRevocationChecker": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks the revocation status of a path's certificates (OCSP and CRLs)"
+                },
+                "PKIXRevocationChecker.Option": {
+                    "note": "the options of revocation checking; setOptions is the use"
+                },
+                "PKIXRevocationChecker.check": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate"
+                },
+                "PKIXRevocationChecker.clone": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "PKIXRevocationChecker.getOcspExtensions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getOcspResponder": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getOcspResponderCert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getOcspResponses": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getOptions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getSoftFailExceptions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.getSupportedExtensions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.isForwardCheckingSupported": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "PKIXRevocationChecker.setOptions": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "SOFT_FAIL accepts a certificate whose status cannot be found"
+                },
+                "PolicyNode": {
+                    "note": "a node of the certificate policy tree"
+                },
+                "PolicyQualifierInfo": {
+                    "note": "a certificate policy qualifier"
+                },
+                "TrustAnchor": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a trusted root: a certificate, or a CA name and public key"
+                },
+                "TrustAnchor.getCA": {
+                    "note": "the CA's distinguished name"
+                },
+                "TrustAnchor.getCAName": {
+                    "note": "the CA's distinguished name"
+                },
+                "TrustAnchor.getCAPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "TrustAnchor.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "URICertStoreParameters": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "configure",
+                    "note": "where a certificate store finds its certificates"
+                },
+                "X509CRL": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "an X.509 certificate revocation list"
+                },
+                "X509CRL.equals": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "X509CRL.getEncoded": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "X509CRL.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509CRL.isRevoked": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "whether the list revokes a certificate"
+                },
+                "X509CRL.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509CRL.verify": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "checks the list's signature with the issuer's public key"
+                },
+                "X509CRLEntry": {
+                    "note": "an entry of a certificate revocation list"
+                },
+                "X509CRLSelector": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "X509CertSelector": {
+                    "note": "criteria for finding certificates or CRLs in a store, or a path's target; they compare fields and check no signature"
+                },
+                "X509Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "an X.509 certificate"
+                },
+                "X509Certificate.CertificateRep": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "X509Certificate.checkValidity": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks the validity dates only"
+                },
+                "X509Certificate.equals": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "X509Certificate.getEncoded": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "X509Certificate.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509Certificate.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509Certificate.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509Certificate.verify": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "checks the certificate's signature with the issuer's public key"
+                },
+                "X509Certificate.writeReplace": {
+                    "note": "Java object serialization of the certificate object, not an encoding of the certificate"
+                },
+                "X509Extension": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the extensions of a certificate, CRL or CRL entry"
                 }
             }
         },
@@ -12954,6 +14328,1551 @@
                         "unknown": "set-elsewhere"
                     },
                     "operation": "inspect"
+                }
+            }
+        },
+        "javax.net.ssl": {
+            "version": "25.0.1",
+            "prefixes": {
+                "ExtendedSSLSession.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "HandshakeCompletedEvent.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "HttpsURLConnection.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "HttpsURLConnection.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SNIHostName.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SNIServerName.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContextSpi.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLEngine.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLEngine.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLEngineResult.": {
+                    "note": "the result of an SSLEngine call (buffer and handshake states)"
+                },
+                "SSLParameters.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLParameters.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLServerSocket.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLServerSocket.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLSession.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSessionBindingEvent.": {
+                    "note": "events for values bound to a session"
+                },
+                "SSLSessionBindingListener.": {
+                    "note": "events for values bound to a session"
+                },
+                "SSLSessionContext.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSessionContext.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLSocket.get": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.set": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "X509ExtendedKeyManager.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509KeyManager.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "CertPathTrustManagerParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "PKIX settings (trust anchors, revocation) for a trust manager factory"
+                },
+                "CertPathTrustManagerParameters.getParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ExtendedSSLSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "a TLS session: the negotiated version, cipher suite and certificates"
+                },
+                "ExtendedSSLSession.exportKeyingMaterialData": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "derive-key",
+                    "note": "exports keying material (RFC 5705, RFC 8446)"
+                },
+                "ExtendedSSLSession.exportKeyingMaterialKey": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "derive-key",
+                    "note": "exports keying material (RFC 5705, RFC 8446)"
+                },
+                "ExtendedSSLSession.getApplicationBufferSize": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getCreationTime": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getLastAccessedTime": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getLocalCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the certificate chain sent to the peer"
+                },
+                "ExtendedSSLSession.getLocalPrincipal": {
+                    "note": "the local distinguished name"
+                },
+                "ExtendedSSLSession.getPacketBufferSize": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getPeerCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's chain as javax.security.cert certificates; deprecated for removal and throws on JDK 25"
+                },
+                "ExtendedSSLSession.getPeerCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's certificate chain"
+                },
+                "ExtendedSSLSession.getPeerHost": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getPeerPort": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getPeerPrincipal": {
+                    "note": "the peer's distinguished name"
+                },
+                "ExtendedSSLSession.getStatusResponses": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the stapled OCSP responses"
+                },
+                "ExtendedSSLSession.getValue": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.getValueNames": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.invalidate": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "removes the session from the cache"
+                },
+                "ExtendedSSLSession.putValue": {
+                    "note": "session bookkeeping"
+                },
+                "ExtendedSSLSession.removeValue": {
+                    "note": "session bookkeeping"
+                },
+                "HandshakeCompletedEvent": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the session of a finished handshake"
+                },
+                "HandshakeCompletedEvent.getLocalCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the certificate chain sent to the peer"
+                },
+                "HandshakeCompletedEvent.getLocalPrincipal": {
+                    "note": "the local distinguished name"
+                },
+                "HandshakeCompletedEvent.getPeerCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's chain as javax.security.cert certificates; deprecated for removal and throws on JDK 25"
+                },
+                "HandshakeCompletedEvent.getPeerCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's certificate chain"
+                },
+                "HandshakeCompletedEvent.getPeerPrincipal": {
+                    "note": "the peer's distinguished name"
+                },
+                "HandshakeCompletedEvent.getSocket": {
+                    "note": "network connection plumbing"
+                },
+                "HandshakeCompletedListener": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "is told when a handshake finishes"
+                },
+                "HandshakeCompletedListener.handshakeCompleted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "HostnameVerifier": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "decides whether a certificate matches the host name for HttpsURLConnection: one that returns true accepts every host"
+                },
+                "HostnameVerifier.verify": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "returning true accepts the host name"
+                },
+                "HttpsURLConnection": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "an HTTPS connection"
+                },
+                "HttpsURLConnection.getLocalCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the certificate chain sent to the server"
+                },
+                "HttpsURLConnection.getLocalPrincipal": {
+                    "note": "the local distinguished name"
+                },
+                "HttpsURLConnection.getPeerPrincipal": {
+                    "note": "the server's distinguished name"
+                },
+                "HttpsURLConnection.getServerCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the server's certificate chain"
+                },
+                "HttpsURLConnection.setDefaultHostnameVerifier": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "replaces host name checking for every later connection: a verifier that returns true accepts every host"
+                },
+                "HttpsURLConnection.setDefaultSSLSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the TLS settings of every later connection (a factory from an SSLContext with a trust-all manager turns off verification)"
+                },
+                "HttpsURLConnection.setHostnameVerifier": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "replaces host name checking for this connection: a verifier that returns true accepts every host"
+                },
+                "HttpsURLConnection.setSSLSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the TLS settings of this connection (a factory from an SSLContext with a trust-all manager turns off verification)"
+                },
+                "KeyManager": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "chooses the certificate chain and private key to authenticate with"
+                },
+                "KeyManagerFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "makes key managers from a key store"
+                },
+                "KeyManagerFactory.getAlgorithm": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyManagerFactory.getDefaultAlgorithm": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "\"SunX509\" unless the security property changes it"
+                },
+                "KeyManagerFactory.getInstance": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 names the key manager algorithm",
+                    "arguments": {
+                        "1": {
+                            "table": "jsse-managers"
+                        }
+                    }
+                },
+                "KeyManagerFactory.getKeyManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the key managers, for SSLContext.init"
+                },
+                "KeyManagerFactory.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "KeyManagerFactory.init": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the key store and password of the local keys"
+                },
+                "KeyManagerFactorySpi": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a provider's key manager factory"
+                },
+                "KeyManagerFactorySpi.engineGetKeyManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "KeyManagerFactorySpi.engineInit": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the key store of the local keys"
+                },
+                "KeyStoreBuilderParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "key stores for a key manager factory"
+                },
+                "KeyStoreBuilderParameters.getParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ManagerFactoryParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "settings for a key or trust manager factory"
+                },
+                "SNIHostName": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "server name indication (SNI)"
+                },
+                "SNIHostName.createSNIMatcher": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "server name indication (SNI)"
+                },
+                "SNIHostName.equals": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SNIHostName.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SNIHostName.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SNIMatcher": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a server's check of the requested server name indication (SNI)"
+                },
+                "SNIMatcher.getType": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SNIMatcher.matches": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SNIServerName": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "server name indication (SNI)"
+                },
+                "SNIServerName.equals": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SNIServerName.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SNIServerName.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "SSLContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS or DTLS context: protocol versions, key and trust managers"
+                },
+                "SSLContext.createSSLEngine": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "makes a TLS connection over buffers"
+                },
+                "SSLContext.getClientSessionContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect",
+                    "note": "the session cache"
+                },
+                "SSLContext.getDefault": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the default context: TLS 1.3 and 1.2 by default, the default trust store"
+                },
+                "SSLContext.getDefaultSSLParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.getInstance": {
+                    "asset_type": "protocol",
+                    "protocol": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "version": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 names the protocol",
+                    "arguments": {
+                        "1": {
+                            "table": "jsse-protocols"
+                        }
+                    }
+                },
+                "SSLContext.getProtocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "SSLContext.getServerSessionContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect",
+                    "note": "the session cache"
+                },
+                "SSLContext.getServerSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.getSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.getSupportedSSLParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.init": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 sets the key managers and argument 2 the trust managers: a trust manager that accepts every certificate turns off verification; null keeps the defaults"
+                },
+                "SSLContext.setDefault": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "replaces the default context used by HttpsURLConnection and the default socket factories"
+                },
+                "SSLContextSpi": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a provider's TLS context"
+                },
+                "SSLContextSpi.engineCreateSSLEngine": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a TLS connection over buffers"
+                },
+                "SSLContextSpi.engineGetClientSessionContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the session cache"
+                },
+                "SSLContextSpi.engineGetDefaultSSLParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContextSpi.engineGetServerSessionContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the session cache"
+                },
+                "SSLContextSpi.engineGetSupportedSSLParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContextSpi.engineInit": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "argument 2 sets the trust managers"
+                },
+                "SSLEngine": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS or DTLS connection over buffers"
+                },
+                "SSLEngine.beginHandshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "runs the handshake"
+                },
+                "SSLEngine.closeInbound": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.closeOutbound": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.getDelegatedTask": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a handshake step to run"
+                },
+                "SSLEngine.getPeerHost": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.getPeerPort": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.isInboundDone": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.isOutboundDone": {
+                    "note": "network connection plumbing"
+                },
+                "SSLEngine.setEnabledCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the cipher suites (the names are not read)"
+                },
+                "SSLEngine.setEnabledProtocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the protocol versions (the names are not read)"
+                },
+                "SSLEngine.unwrap": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads protected data or handshake messages"
+                },
+                "SSLEngine.wrap": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "protects application data or produces handshake messages"
+                },
+                "SSLEngineResult": {
+                    "note": "the result of an SSLEngine call (buffer and handshake states)"
+                },
+                "SSLParameters": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "protocol versions, cipher suites, groups, signature schemes and host name checking"
+                },
+                "SSLParameters.setCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the cipher suites (the names are not read)"
+                },
+                "SSLParameters.setEndpointIdentificationAlgorithm": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "\"HTTPS\" or \"LDAPS\" turns on host name checking in the trust manager; null, the default, leaves it off"
+                },
+                "SSLParameters.setNamedGroups": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the key exchange groups (the names are not read)"
+                },
+                "SSLParameters.setProtocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the protocol versions (the names are not read)"
+                },
+                "SSLParameters.setSignatureSchemes": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the signature schemes (the names are not read)"
+                },
+                "SSLPermission": {
+                    "note": "a permission of the security manager"
+                },
+                "SSLServerSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a socket that accepts TLS connections"
+                },
+                "SSLServerSocket.setEnabledCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the cipher suites (the names are not read)"
+                },
+                "SSLServerSocket.setEnabledProtocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the protocol versions (the names are not read)"
+                },
+                "SSLServerSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "makes TLS sockets"
+                },
+                "SSLServerSocketFactory.createServerSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a socket that accepts TLS connections"
+                },
+                "SSLServerSocketFactory.getDefault": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the default context's factory"
+                },
+                "SSLServerSocketFactory.getDefaultCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLServerSocketFactory.getSupportedCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "a TLS session: the negotiated version, cipher suite and certificates"
+                },
+                "SSLSession.getApplicationBufferSize": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getCreationTime": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getLastAccessedTime": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getLocalCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the certificate chain sent to the peer"
+                },
+                "SSLSession.getLocalPrincipal": {
+                    "note": "the local distinguished name"
+                },
+                "SSLSession.getPacketBufferSize": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getPeerCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's chain as javax.security.cert certificates; deprecated for removal and throws on JDK 25"
+                },
+                "SSLSession.getPeerCertificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's certificate chain"
+                },
+                "SSLSession.getPeerHost": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getPeerPort": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getPeerPrincipal": {
+                    "note": "the peer's distinguished name"
+                },
+                "SSLSession.getValue": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.getValueNames": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.invalidate": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "removes the session from the cache"
+                },
+                "SSLSession.putValue": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSession.removeValue": {
+                    "note": "session bookkeeping"
+                },
+                "SSLSessionBindingEvent": {
+                    "note": "events for values bound to a session"
+                },
+                "SSLSessionBindingListener": {
+                    "note": "events for values bound to a session"
+                },
+                "SSLSessionContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the session cache"
+                },
+                "SSLSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS connection"
+                },
+                "SSLSocket.addHandshakeCompletedListener": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLSocket.removeHandshakeCompletedListener": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLSocket.setEnabledCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the cipher suites (the names are not read)"
+                },
+                "SSLSocket.setEnabledProtocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the protocol versions (the names are not read)"
+                },
+                "SSLSocket.startHandshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "runs the handshake"
+                },
+                "SSLSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "makes TLS sockets"
+                },
+                "SSLSocketFactory.createSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a TLS connection; the handshake runs on first use or startHandshake"
+                },
+                "SSLSocketFactory.getDefault": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the default context's factory"
+                },
+                "SSLSocketFactory.getDefaultCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocketFactory.getSupportedCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "StandardConstants": {
+                    "note": "constants of the JSSE API"
+                },
+                "StandardConstants.SNI_HOST_NAME": {
+                    "note": "the type code of an SNI host name"
+                },
+                "TrustManager": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "decides which peer certificates to trust: an implementation whose check methods return without throwing trusts every certificate"
+                },
+                "TrustManagerFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "makes trust managers from a trust store"
+                },
+                "TrustManagerFactory.getAlgorithm": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "TrustManagerFactory.getDefaultAlgorithm": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "\"PKIX\" unless the security property changes it"
+                },
+                "TrustManagerFactory.getInstance": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 names the trust manager algorithm",
+                    "arguments": {
+                        "1": {
+                            "table": "jsse-managers"
+                        }
+                    }
+                },
+                "TrustManagerFactory.getProvider": {
+                    "note": "the provider object that implements the service"
+                },
+                "TrustManagerFactory.getTrustManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the trust managers, for SSLContext.init"
+                },
+                "TrustManagerFactory.init": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the trusted certificates: a KeyStore, or null for the default trust store"
+                },
+                "TrustManagerFactorySpi": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a provider's trust manager factory"
+                },
+                "TrustManagerFactorySpi.engineGetTrustManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "TrustManagerFactorySpi.engineInit": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the trusted certificates"
+                },
+                "X509ExtendedKeyManager": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "chooses the certificate chain and private key to authenticate with"
+                },
+                "X509ExtendedKeyManager.getCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509ExtendedKeyManager.getPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509ExtendedTrustManager": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "decides which peer certificates to trust: an implementation whose check methods return without throwing trusts every certificate"
+                },
+                "X509ExtendedTrustManager.checkClientTrusted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "checks the client's certificate chain: returning without throwing trusts it"
+                },
+                "X509ExtendedTrustManager.checkServerTrusted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "checks the server's certificate chain: returning without throwing trusts it"
+                },
+                "X509ExtendedTrustManager.getAcceptedIssuers": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the trusted CA certificates"
+                },
+                "X509KeyManager": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "chooses the certificate chain and private key to authenticate with"
+                },
+                "X509KeyManager.getCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509KeyManager.getPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509TrustManager": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "decides which peer certificates to trust: an implementation whose check methods return without throwing trusts every certificate"
+                },
+                "X509TrustManager.checkClientTrusted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "checks the client's certificate chain: returning without throwing trusts it"
+                },
+                "X509TrustManager.checkServerTrusted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "checks the server's certificate chain: returning without throwing trusts it"
+                },
+                "X509TrustManager.getAcceptedIssuers": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the trusted CA certificates"
+                }
+            }
+        },
+        "javax.security.cert": {
+            "version": "25.0.1",
+            "prefixes": {
+                "Certificate.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509Certificate.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "javax.security.cert, deprecated for removal: a certificate"
+                },
+                "Certificate.equals": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "Certificate.getEncoded": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "Certificate.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "Certificate.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "Certificate.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "Certificate.verify": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "checks the certificate's signature with the issuer's public key"
+                },
+                "X509Certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "javax.security.cert, deprecated for removal: an X.509 certificate"
+                },
+                "X509Certificate.checkValidity": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks the validity dates only"
+                },
+                "X509Certificate.equals": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "compare"
+                },
+                "X509Certificate.getEncoded": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "der"
+                },
+                "X509Certificate.getInstance": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "der",
+                    "note": "reads a DER certificate"
+                },
+                "X509Certificate.getPublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "X509Certificate.hashCode": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509Certificate.toString": {
+                    "note": "a Java object method (equality, hashing, text or copying), not a use of cryptography"
+                },
+                "X509Certificate.verify": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "verify",
+                    "note": "checks the certificate's signature with the issuer's public key"
                 }
             }
         }

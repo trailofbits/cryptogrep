@@ -277,3 +277,28 @@ def test_argument_values_are_evidence() -> None:
     _, findings, _ = scan(fixture=ARGUMENT_FIXTURE)
     actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
     assert actual == ARGUMENT_STATUSES
+
+
+JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
+# The JDK's algorithm names, read from getInstance arguments.
+JAVA_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    (7, "MessageDigest.getInstance"): ("BROKEN-HASH", OK, OK),
+    (8, "SSLContext.getInstance"): ("OLD-TLS", OK, OK),
+    # The bare name "RSA" is PKCS #1 v1.5 encryption.
+    (9, "Cipher.getInstance"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
+    (10, "Cipher.getInstance"): ("TDEA", OK, OK),
+    # A name chosen at run time leaves the algorithm unknown.
+    (11, "Cipher.getInstance"): (UNKNOWN, OK, UNKNOWN),
+    (12, "Cipher.getInstance"): (OK, OK, OK),
+    # "AES" alone is ECB, which no shipped policy flags.
+    (13, "Cipher.getInstance"): (OK, OK, OK),
+    # "SSL" negotiates the version, so OLD-TLS cannot be decided.
+    (14, "SSLContext.getInstance"): (UNKNOWN, OK, OK),
+}
+
+
+def test_legacy_policy_flags_jca_names() -> None:
+    code, findings, _ = scan(fixture=JAVA_FIXTURE)
+    assert code == 0
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == JAVA_STATUSES

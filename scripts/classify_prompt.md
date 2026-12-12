@@ -90,3 +90,40 @@ You classify the symbols of the library below for cryptogrep. Write
   transfer their facts without a rule.
 - Bit masks (`ssl.OP_NO_TLSv1`) are `{}`; the field or call that sets them
   is `configure`. `copy()` is `{}`.
+
+## Java
+
+- A type's classification is what constructing it means (`new
+  SecretKeySpec(key, "AES")`, an anonymous `new X509TrustManager() {...}`,
+  `super(...)` in a subclass) and also what naming it means (`Cipher c`,
+  `implements X509TrustManager`): classify a type by what it is. Members
+  are `Type.member`, nested types `Outer.Inner`.
+- Overloads share one symbol: put an argument rule on a position only
+  where the common overloads agree (`new SecretKeySpec(key, alg)` reads
+  argument 2; the `(key, offset, len, alg)` form then matches nothing).
+- `getInstance` factories name an algorithm without an operation: the
+  engine's primitive set, and algorithm (with mode, padding, key bits,
+  hash or curve where the name carries them) `selected-by-argument` 1,
+  read through a table with `"case": "insensitive"` (every JCA name is
+  compared without case). The provider argument selects nothing.
+- Engine methods (`Cipher.update`/`doFinal`, `Mac.doFinal`,
+  `MessageDigest.digest`, `Signature.sign`/`verify`,
+  `KeyAgreement.generateSecret`) take the algorithm `selected-by-receiver`
+  and their operation; `Cipher.update`/`doFinal` have the operation
+  `set-elsewhere` (`Cipher.init` picks it, with a constants rule for
+  `Cipher.ENCRYPT_MODE` …); the mode constants themselves are `{}`.
+- `Cipher.getInstance` transformations split at `/` and merge their
+  parts; list names whose parts do not add up under `whole` (`"AES"` alone
+  is ECB with PKCS5 padding, `"RSA/ECB/OAEPWithSHA-256AndMGF1Padding"` is
+  RSAES-OAEP with SHA-256).
+- Spec and key classes are related material (`SecretKeySpec` secret key
+  with the algorithm by argument 2, `GCMParameterSpec` nonce,
+  `IvParameterSpec` initialization vector, `PBEKeySpec` password with
+  `key_bits` by argument 4, `ECGenParameterSpec` domain parameters with the
+  curve by argument 1).
+- JSSE: `SSLContext.getInstance` is protocol `tls` with the version by
+  argument 1 (`"TLS"`/`"SSL"`: `negotiated`); trust managers, hostname
+  verifiers and the calls that install them are `tls` with `validate` or
+  `configure`.
+- `Provider`, `Security.addProvider` and similar plumbing are `{}` with a
+  note.

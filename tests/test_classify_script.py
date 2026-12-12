@@ -316,6 +316,7 @@ SNAPSHOTTED = [
     ("go", "crypto"),
     ("go", "tink"),
     ("go", "x-crypto"),
+    ("java", "jdk"),
     ("python", "bcrypt"),
     ("python", "cryptography"),
     ("python", "hashlib"),

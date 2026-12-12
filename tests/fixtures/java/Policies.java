@@ -1,6 +1,8 @@
 import java.security.MessageDigest;
 import javax.crypto.Cipher;
 import javax.net.ssl.SSLContext;
+import org.bouncycastle.crypto.prng.X931SecureRandomBuilder;
+import org.bouncycastle.crypto.prng.drbg.DualECSP800DRBG;
 
 class Policies {
     void f(String name) throws Exception {
@@ -12,5 +14,10 @@ class Policies {
         Cipher.getInstance("AES/GCM/NoPadding");  // expect: AES-GCM | AEAD |  |
         Cipher.getInstance("AES");  // expect: AES-ECB | block cipher |  |
         SSLContext.getInstance("SSL");  // expect: TLS | protocol |  |
+    }
+
+    void rng() {
+        new DualECSP800DRBG(null, 128, null, null, null);  // expect: Dual_EC_DRBG | RNG |  |
+        new X931SecureRandomBuilder();  // expect: ANSI-X9.31-RNG | RNG | configure |
     }
 }

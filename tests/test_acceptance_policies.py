@@ -217,6 +217,7 @@ def test_only_the_algorithm_is_left_undecided() -> None:
             "RSA-PKCS1V15-ENCRYPTION",
             "BROKEN-HASH",
             "BROKEN-CIPHER",
+            "WITHDRAWN-RNG",
         )
     } | {"SMALL-BLOCK": ["algorithm", "family"]}
     quantum = {"QUANTUM-VULNERABLE": ["quantum_safe"]}
@@ -280,20 +281,24 @@ def test_argument_values_are_evidence() -> None:
 
 
 JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
-# The JDK's algorithm names, read from getInstance arguments.
+# The JDK's algorithm names, read from getInstance arguments, and two
+# Bouncy Castle generators.
 JAVA_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
-    (7, "MessageDigest.getInstance"): ("BROKEN-HASH", OK, OK),
-    (8, "SSLContext.getInstance"): ("OLD-TLS", OK, OK),
+    (9, "MessageDigest.getInstance"): ("BROKEN-HASH", OK, OK),
+    (10, "SSLContext.getInstance"): ("OLD-TLS", OK, OK),
     # The bare name "RSA" is PKCS #1 v1.5 encryption.
-    (9, "Cipher.getInstance"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
-    (10, "Cipher.getInstance"): ("TDEA", OK, OK),
+    (11, "Cipher.getInstance"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
+    (12, "Cipher.getInstance"): ("TDEA", OK, OK),
     # A name chosen at run time leaves the algorithm unknown.
-    (11, "Cipher.getInstance"): (UNKNOWN, OK, UNKNOWN),
-    (12, "Cipher.getInstance"): (OK, OK, OK),
+    (13, "Cipher.getInstance"): (UNKNOWN, OK, UNKNOWN),
+    (14, "Cipher.getInstance"): (OK, OK, OK),
     # "AES" alone is ECB, which no shipped policy flags.
-    (13, "Cipher.getInstance"): (OK, OK, OK),
+    (15, "Cipher.getInstance"): (OK, OK, OK),
     # "SSL" negotiates the version, so OLD-TLS cannot be decided.
-    (14, "SSLContext.getInstance"): (UNKNOWN, OK, OK),
+    (16, "SSLContext.getInstance"): (UNKNOWN, OK, OK),
+    # NIST withdrew both generators.
+    (20, "DualECSP800DRBG"): ("WITHDRAWN-RNG", OK, QV),
+    (21, "X931SecureRandomBuilder"): ("WITHDRAWN-RNG", OK, OK),
 }
 
 

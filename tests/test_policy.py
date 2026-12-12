@@ -68,6 +68,7 @@ def test_shipped_policies_load() -> None:
                 "RSA-PKCS1V15-ENCRYPTION",
                 "BROKEN-HASH",
                 "BROKEN-CIPHER",
+                "WITHDRAWN-RNG",
                 "SMALL-BLOCK",
                 "OLD-TLS",
             ],
@@ -517,6 +518,7 @@ BY_NAME = [
     "RSA-PKCS1V15-ENCRYPTION",
     "BROKEN-HASH",
     "BROKEN-CIPHER",
+    "WITHDRAWN-RNG",
 ]
 
 Expected = tuple[str, Any]

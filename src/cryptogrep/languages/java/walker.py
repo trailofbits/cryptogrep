@@ -223,6 +223,8 @@ class Walker:
         self.values: dict[NodeKey, Argument] = {}
         # The classes whose bodies are being walked, innermost last.
         self.classes: list[JavaClass] = []
+        # Each class by the scope of its body.
+        self.class_scopes: dict[int, JavaClass] = {}
         # The names assigned in the method being walked: its locals with
         # these names are not known.
         self.assigned: frozenset[str] = frozenset()
@@ -329,6 +331,7 @@ class Walker:
         if node.type == "annotation_type_declaration":
             body = None
         cls = JavaClass(name=name, scope=Scope(parent), node=node, body=body)
+        self.class_scopes[id(cls.scope)] = cls
         if simple:
             parent.bind(TYPE + simple, cls)
         self.declare_type_parameters(node, cls.scope)
@@ -475,9 +478,9 @@ class Walker:
         if literal is not None:
             return literal
         if node.type == "identifier":
-            binding = cls.scope.lookup(self.text(node))
-            if isinstance(binding, Value) and isinstance(binding.known, Literal):
-                return binding.known
+            found = self.variable(self.text(node), cls.scope)
+            if isinstance(found, Value) and isinstance(found.known, Literal):
+                return found.known
             return None
         if node.type == "field_access":
             owner = node.child_by_field_name("object")
@@ -628,6 +631,7 @@ class Walker:
         """Declares and walks an anonymous class whose base is `base`."""
         outer = self.classes[-1].name if self.classes else ""
         cls = JavaClass(name=outer, scope=Scope(scope), body=body)
+        self.class_scopes[id(cls.scope)] = cls
         cls.superclass = base
         if base is not None:
             cls.embedded.append(base)
@@ -1255,15 +1259,11 @@ class Walker:
         inherited, or statically imported), a type, or else a package.
         """
         name = self.text(node)
-        binding = scope.lookup(name)
-        if isinstance(binding, Value):
-            return binding
-        for cls in reversed(self.classes):
-            found = self.member_of(cls, name, method=False)
-            if isinstance(found, Value):
-                return found
-            if isinstance(found, Symbol):
-                return self.field_read(found, node)
+        found = self.variable(name, scope)
+        if isinstance(found, Value):
+            return found
+        if isinstance(found, Symbol):
+            return self.field_read(found, node)
         imported = self.names.static_member(name)
         if imported is not None and not self.catalog.is_type(imported):
             return self.field_read(imported, node)
@@ -1273,6 +1273,25 @@ class Walker:
         if imported is not None:
             return TypeName(imported)
         return Package(name)
+
+    def variable(self, name: str, scope: Scope) -> Value | Symbol | None:
+        """
+        The variable `name` seen from `scope`, searched as Java does: from
+        the innermost scope outwards, where a class's scope holds its own
+        fields and those it inherits (a catalog field is a Symbol).
+        """
+        current: Scope | None = scope
+        while current is not None:
+            cls = self.class_scopes.get(id(current))
+            if cls is not None:
+                found = self.member_of(cls, name, method=False)
+                if isinstance(found, (Value, Symbol)):
+                    return found
+            binding = current.get(name)
+            if isinstance(binding, Value):
+                return binding
+            current = current.parent
+        return None
 
     def field_read(self, symbol: Symbol, node: tree_sitter.Node) -> Value:
         """Records a read of the catalog field or constant `symbol`."""
@@ -1483,9 +1502,9 @@ class Walker:
         if literal is not None:
             return literal
         if node.type == "identifier":
-            binding = scope.lookup(self.text(node))
-            if isinstance(binding, Value):
-                return binding.known
+            found = self.variable(self.text(node), scope)
+            if isinstance(found, Value):
+                return found.known
         return None
 
     def unwrap(self, node: tree_sitter.Node) -> tree_sitter.Node:

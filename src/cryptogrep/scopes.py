@@ -169,6 +169,10 @@ class Scope:
         """Removes `name` from the current path; its history is kept."""
         self._names.pop(name, None)
 
+    def get(self, name: str) -> Binding | None:
+        """The binding of `name` in this scope itself, on the current path."""
+        return self._names.get(name)
+
     def names(self) -> dict[str, Binding]:
         """The names bound in this scope on the current path, e.g. a class body's."""
         return dict(self._names)

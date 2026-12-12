@@ -92,6 +92,37 @@ def test_bracketed_numbers_are_not_joined_as_text(tmp_path: Path) -> None:
     ]
 
 
+def test_inherited_constant_hides_outer_constant(tmp_path: Path) -> None:
+    # Java looks in a class and its bases before the enclosing class.
+    code = (
+        'class Base { static final String ALG = "SHA-256"; }\n'
+        'class Outer { static final String ALG = "MD5";\n'
+        "  class Inner extends Base {\n"
+        "    static final String COPY = ALG;\n"
+        "    void f() { MessageDigest.getInstance(ALG);\n"
+        "      MessageDigest.getInstance(COPY); } } }\n"
+    )
+    sites = scanned_sites(tmp_path, IMPORTS + code)
+    assert [s.arguments for s in sites] == [
+        (Literal("SHA-256"),),
+        (Literal("SHA-256"),),
+    ]
+
+
+def test_inherited_constant_by_plain_name(tmp_path: Path) -> None:
+    code = (
+        'interface Algs { String T = "AES/GCM/NoPadding"; }\n'
+        "class Impl implements Algs {\n"
+        '  static final String U = T + "!";\n'
+        "  void f() { Cipher.getInstance(T); Cipher.getInstance(U); } }\n"
+    )
+    sites = scanned_sites(tmp_path, IMPORTS + code)
+    assert [s.arguments for s in sites] == [
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES/GCM/NoPadding!"),),
+    ]
+
+
 def test_non_final_field_is_unknown(tmp_path: Path) -> None:
     code = 'class A { String alg = "AES"; void f() { Cipher.getInstance(alg); } }'
     assert arguments(tmp_path, code, "Cipher.getInstance") == ()

@@ -131,7 +131,14 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    `scripts/catalogs/flatten_headers.py`. For Python, build from the
    library's source tree (or typeshed's stubs for the standard library, see
    `scripts/catalogs/python-stdlib.sh`); list security-relevant private
-   names with `--private` and attributes with `--field`.
+   names with `--private` and attributes with `--field`. For Java, build
+   from the library's sources: a Maven Central `-sources.jar`
+   (`maven_sources` in `scripts/catalogs/common.sh` fetches one and checks
+   its SHA-256) or a source checkout. Exclude packages that are not the
+   library's API (`--exclude`), and give `--types-from` only for base types
+   that no shipped catalog describes: a base in another catalog (a Bouncy
+   Castle class extending `java.security.Provider`) is resolved through
+   that catalog at scan time.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
@@ -186,7 +193,13 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
      merge what branches of control flow bind, a `closure` scope reads the
      history of its enclosing scopes (function bodies run later), and
      `local_names` keeps a name local before it is bound. The Python plugin
-     (`languages/python/walker.py`) shows them. For `build`, `Definition`
+     (`languages/python/walker.py`) shows them. The Java plugin is the
+     example of a language whose variables have declared types: it binds
+     each name once per declaration in plain scopes and needs no
+     `fork`/`join`. Names that only the file system can resolve (a class of
+     the file's own package in another file) are checked by path, and every
+     path checked, found or not, is recorded in `FileScan.dependencies`, so
+     the cache notices when it appears. For `build`, `Definition`
      can mark a re-export (`reexport_of`), a private definition (`private`)
      and parameter names (`parameters`).
      Implement `definitions(path, root, grammar)` to support `build`,
@@ -262,3 +275,11 @@ C++ name lookup and re-parsing macro bodies.
   library.
 - Assignments to a field from outside its class (`obj.x = v`) do not change
   the field's type.
+- Java: overloads of a method are one symbol, and their result types
+  merge; generic types are not inferred beyond type-parameter bounds and
+  `Class<T>` arguments; elements of arrays and collections, untyped lambda
+  parameters, enum constructor arguments and values held in non-final
+  fields are unknown; string arrays written in place (`new String[]
+  {"TLSv1"}`) are not read; reflection (`Class.forName`), annotation
+  processors and Lombok-generated members are not seen; Kotlin, Scala and
+  Groovy files are not scanned.

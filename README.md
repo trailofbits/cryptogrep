@@ -14,6 +14,7 @@ of known cryptographic libraries. It comes with catalogs for:
 |---|---|
 | C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
+| Java | Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
 | Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
 
 Each library's catalog lists its symbols, and a classification file says what
@@ -56,6 +57,20 @@ a type only if every path that reaches its use agrees on it, and
 such as a key returned by a function that can return several kinds of key,
 is not reported unless an annotation, `typing.cast` or an `isinstance` check
 gives its type.
+
+In Java, cryptogrep resolves single-type, on-demand (`import
+javax.crypto.*;`) and static imports and fully qualified names
+(`java.security.MessageDigest.getInstance(...)`). A class named by an
+on-demand import counts only if the file's own directory has no class of
+that name. cryptogrep tracks the declared types of variables, parameters and
+fields, and `var`, so method calls (`cipher.doFinal(...)`), constructions
+(`new SecretKeySpec(key, "AES")`, anonymous classes and `super(...)` calls),
+method references, casts and `instanceof` and `switch` patterns are all
+reported, as are types named in declarations, `extends` and `implements`
+clauses, generic arguments, class literals and `catch` clauses. Members of
+the file's own classes and those they inherit from library classes are
+resolved. A method of a value whose type is unknown, such as an untyped
+lambda parameter or an element of a collection, is not reported.
 
 Adding libraries and languages is easy (see below).
 
@@ -586,6 +601,18 @@ branches give different result types, the result is their nearest common
 base class, or unknown. The commands in `scripts/catalogs/python-*.sh` build
 the shipped catalogs from typeshed's stubs and the libraries' source.
 
+For Java, the module is the package that the file declares, and public and
+protected classes, interfaces, enums and records, including nested ones
+(`KeyStore.PrivateKeyEntry`), are listed with their public and protected
+methods, static fields and enum constants. Instance fields are listed only
+if they match a `--field` pattern. Type arguments are left out of type
+names, and a generic method that returns the type of its `Class<T>`
+parameter is recorded with `named_type`. `META-INF` directories (copies of
+classes for other Java versions in multi-release sources jars),
+`module-info.java` and `package-info.java` are skipped. The commands in
+`scripts/catalogs/java-*.sh` build the shipped catalogs from the OpenJDK
+sources and Maven Central sources jars.
+
 The classification file is written by hand. For each module, it gives a
 `default` classification, classifications by symbol prefix, and
 classifications of single symbols. A symbol gets its own entry if it has
@@ -645,6 +672,10 @@ names several algorithms that are each used; `"case": "insensitive"`
 compares strings without regard to case, and `"split": {"separator": ":",
 "join": "list"}` reads a list such as `"X25519:P-256"` part by part
 (`"join": "merge"` combines the parts' facts, as in `"AES/GCM/NoPadding"`).
+`"whole"` lists names that are looked up as a whole before the string is
+split, for names whose parts do not add up to their meaning: in the JDK,
+`"AES"` alone means ECB mode, and `"RSA/ECB/OAEPWithSHA-256AndMGF1Padding"`
+is RSA-OAEP, not RSA in ECB mode.
 A file's `"tables"` hold value tables that several rules use with `{"table":
 "<name>"}`. An argument that is a library call or constant fills a fact from
 that call's or constant's own facts without a rule; a hash function argument
@@ -662,7 +693,7 @@ with fixtures (see [`doc/developing.md`](doc/developing.md)).
 
 ## Supported languages
 
-C/C++, Go and Python. See [`doc/developing.md`](doc/developing.md) for how
+C/C++, Go, Java and Python. See [`doc/developing.md`](doc/developing.md) for how
 to add a language.
 
 ## Troubleshooting

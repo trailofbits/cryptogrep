@@ -1,0 +1,1148 @@
+cryptography.cobblestone	Cobblestone128Decryptor	AES-128-GCM	decrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Decryptor.finalize	AES-128-GCM	decrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Decryptor.update	AES-128-GCM	decrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Decryptor.update_into	AES-128-GCM	decrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Encryptor	AES-128-GCM	encrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Encryptor.finalize	AES-128-GCM	encrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Encryptor.generate_key	AES-128-GCM	generate-key	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Encryptor.update	AES-128-GCM	encrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone128Encryptor.update_into	AES-128-GCM	encrypt	128	key_bits=128	symbol
+cryptography.cobblestone	Cobblestone256Decryptor	AES-256-GCM	decrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Decryptor.finalize	AES-256-GCM	decrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Decryptor.update	AES-256-GCM	decrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Decryptor.update_into	AES-256-GCM	decrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Encryptor	AES-256-GCM	encrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Encryptor.finalize	AES-256-GCM	encrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Encryptor.generate_key	AES-256-GCM	generate-key	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Encryptor.update	AES-256-GCM	encrypt	256	key_bits=256	symbol
+cryptography.cobblestone	Cobblestone256Encryptor.update_into	AES-256-GCM	encrypt	256	key_bits=256	symbol
+cryptography.exceptions	AlreadyFinalized	library				default
+cryptography.exceptions	AlreadyUpdated	library				default
+cryptography.exceptions	InternalError	library				default
+cryptography.exceptions	InvalidKey	library				default
+cryptography.exceptions	InvalidSignature	library				default
+cryptography.exceptions	InvalidTag	library				default
+cryptography.exceptions	NotYetFinalized	library				default
+cryptography.exceptions	UnsupportedAlgorithm	library				default
+cryptography.fernet	Fernet	AES-128-CBC-HMAC-SHA-256		128		symbol
+cryptography.fernet	Fernet.decrypt	AES-128-CBC-HMAC-SHA-256	decrypt	128		symbol
+cryptography.fernet	Fernet.decrypt_at_time	AES-128-CBC-HMAC-SHA-256	decrypt	128		symbol
+cryptography.fernet	Fernet.encrypt	AES-128-CBC-HMAC-SHA-256	encrypt	128		symbol
+cryptography.fernet	Fernet.encrypt_at_time	AES-128-CBC-HMAC-SHA-256	encrypt	128		symbol
+cryptography.fernet	Fernet.extract_timestamp	AES-128-CBC-HMAC-SHA-256	inspect	128		symbol
+cryptography.fernet	Fernet.generate_key	AES-128-CBC-HMAC-SHA-256	generate-key	128		symbol
+cryptography.fernet	InvalidToken	library				symbol
+cryptography.fernet	MultiFernet	AES-128-CBC-HMAC-SHA-256		128		symbol
+cryptography.fernet	MultiFernet.decrypt	AES-128-CBC-HMAC-SHA-256	decrypt	128		symbol
+cryptography.fernet	MultiFernet.decrypt_at_time	AES-128-CBC-HMAC-SHA-256	decrypt	128		symbol
+cryptography.fernet	MultiFernet.encrypt	AES-128-CBC-HMAC-SHA-256	encrypt	128		symbol
+cryptography.fernet	MultiFernet.encrypt_at_time	AES-128-CBC-HMAC-SHA-256	encrypt	128		symbol
+cryptography.fernet	MultiFernet.extract_timestamp	AES-128-CBC-HMAC-SHA-256	inspect	128		symbol
+cryptography.fernet	MultiFernet.rotate	AES-128-CBC-HMAC-SHA-256	decrypt or encrypt	128		symbol
+cryptography.hazmat.asn1	BitString	library				default
+cryptography.hazmat.asn1	BitString.as_bytes	library				default
+cryptography.hazmat.asn1	BitString.padding_bits	library				default
+cryptography.hazmat.asn1	Default	library				default
+cryptography.hazmat.asn1	GeneralizedTime	library				default
+cryptography.hazmat.asn1	GeneralizedTime.as_datetime	library				default
+cryptography.hazmat.asn1	IA5String	library				default
+cryptography.hazmat.asn1	IA5String.as_str	library				default
+cryptography.hazmat.asn1	Null	library				default
+cryptography.hazmat.asn1	PrintableString	library				default
+cryptography.hazmat.asn1	PrintableString.as_str	library				default
+cryptography.hazmat.asn1	SetOf	library				default
+cryptography.hazmat.asn1	SetOf.as_list	library				default
+cryptography.hazmat.asn1	Size	library				default
+cryptography.hazmat.asn1	Size.exact	library				default
+cryptography.hazmat.asn1	TLV	library				default
+cryptography.hazmat.asn1	TLV.parse	library				default
+cryptography.hazmat.asn1	UTCTime	library				default
+cryptography.hazmat.asn1	UTCTime.as_datetime	library				default
+cryptography.hazmat.asn1	Variant	library				default
+cryptography.hazmat.asn1	decode_der	library				default
+cryptography.hazmat.asn1	encode_der	library				default
+cryptography.hazmat.asn1	sequence	library				default
+cryptography.hazmat.asn1	set	library				default
+cryptography.hazmat.asn1	value_set	library				default
+cryptography.hazmat.backends	default_backend	library				default
+cryptography.hazmat.backends.openssl	backend	library				default
+cryptography.hazmat.backends.openssl.backend	Backend	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.argon2_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.cipher_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.cmac_algorithm_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.dh_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.dh_x942_serialization_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.dsa_hash_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.dsa_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.ecdsa_deterministic_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.ed25519_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.ed448_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.elliptic_curve_exchange_algorithm_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.elliptic_curve_signature_algorithm_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.elliptic_curve_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.hash_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.hmac_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.mldsa_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.mlkem_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.openssl_assert	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.openssl_version_number	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.openssl_version_text	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.poly1305_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.rsa_encryption_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.rsa_padding_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.scrypt_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.signature_hash_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.x25519_supported	library				symbol
+cryptography.hazmat.backends.openssl.backend	Backend.x448_supported	library				symbol
+cryptography.hazmat.bindings.openssl.binding	Binding	library				default
+cryptography.hazmat.bindings.openssl.binding	Binding.init_static_locks	library				default
+cryptography.hazmat.bindings.openssl.binding	build_conditional_library	library				default
+cryptography.hazmat.decrepit.ciphers.algorithms	ARC4	RC4			key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	Blowfish	Blowfish			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	CAST5	CAST5			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	Camellia	CAMELLIA			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	IDEA	IDEA		128	primitive=block-cipher	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	RC2	RC2			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	SEED	SEED		128	primitive=block-cipher	symbol
+cryptography.hazmat.decrepit.ciphers.algorithms	TripleDES	3DES			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.decrepit.ciphers.modes	CFB	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=cfb	symbol
+cryptography.hazmat.decrepit.ciphers.modes	CFB8	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=cfb	symbol
+cryptography.hazmat.decrepit.ciphers.modes	OFB	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=ofb	symbol
+cryptography.hazmat.primitives._serialization	KeySerializationEncryptionBuilder		configure		algorithm=set-elsewhere	symbol
+cryptography.hazmat.primitives._serialization	KeySerializationEncryptionBuilder.build		configure		algorithm=set-elsewhere	symbol
+cryptography.hazmat.primitives._serialization	KeySerializationEncryptionBuilder.hmac_hash	HMAC	configure		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives._serialization	KeySerializationEncryptionBuilder.kdf_rounds		configure		algorithm=set-elsewhere	symbol
+cryptography.hazmat.primitives._serialization	KeySerializationEncryptionBuilder.key_cert_algorithm		configure		algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameterNumbers	domain parameters (FFDH)			key_bits=runtime-value;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameterNumbers.parameters	domain parameters (FFDH)	parse		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameters	domain parameters (FFDH)			key_bits=set-elsewhere;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameters.generate_private_key	FFDH	generate-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameters.parameter_bytes	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameters.parameter_numbers	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParametersWithSerialization	domain parameters (FFDH)			key_bits=set-elsewhere;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParametersWithSerialization.generate_private_key	FFDH	generate-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParametersWithSerialization.parameter_bytes	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParametersWithSerialization.parameter_numbers	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey	private key (FFDH)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.exchange	FFDH	derive-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.parameters	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.private_bytes	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.private_numbers	private key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.public_key	public key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization	private key (FFDH)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.exchange	FFDH	derive-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.parameters	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.private_bytes	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.private_numbers	private key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.public_key	public key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateNumbers	private key (FFDH)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateNumbers.private_key	private key (FFDH)	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKey	public key (FFDH)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKey.parameters	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKey.public_bytes	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKey.public_numbers	public key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKeyWithSerialization	public key (FFDH)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKeyWithSerialization.parameters	domain parameters (FFDH)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKeyWithSerialization.public_bytes	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKeyWithSerialization.public_numbers	public key (FFDH)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicNumbers	public key (FFDH)			key_bits=runtime-value;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicNumbers.public_key	public key (FFDH)	parse		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dh	generate_parameters	domain parameters (FFDH)	generate-key		key_bits=selected-by-argument:2;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParameterNumbers	domain parameters (DSA)			key_bits=runtime-value;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParameterNumbers.parameters	domain parameters (DSA)	parse		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParameters	domain parameters (DSA)			key_bits=set-elsewhere;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParameters.generate_private_key	DSA	generate-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParameters.parameter_numbers	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParametersWithNumbers	domain parameters (DSA)			key_bits=set-elsewhere;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParametersWithNumbers.generate_private_key	DSA	generate-key		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAParametersWithNumbers.parameter_numbers	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey	private key (DSA)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.parameters	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.private_bytes	private key (DSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.private_numbers	private key (DSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.public_key	public key (DSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.sign	DSA	sign		key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization	private key (DSA)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.parameters	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.private_bytes	private key (DSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.private_numbers	private key (DSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.public_key	public key (DSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.sign	DSA	sign		key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateNumbers	private key (DSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateNumbers.private_key	private key (DSA)	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey	public key (DSA)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.parameters	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.public_bytes	public key (DSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.public_numbers	public key (DSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.verify	DSA	verify		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization	public key (DSA)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.parameters	domain parameters (DSA)	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.public_bytes	public key (DSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.public_numbers	public key (DSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.verify	DSA	verify		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicNumbers	public key (DSA)			key_bits=runtime-value;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicNumbers.public_key	public key (DSA)	parse		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	generate_parameters	domain parameters (DSA)	generate-key		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	generate_private_key	DSA	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	BrainpoolP224R1	domain parameters (brainpoolP224r1)		112	curve=brainpoolP224r1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	BrainpoolP256R1	domain parameters (brainpoolP256r1)		128	curve=brainpoolP256r1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	BrainpoolP320R1	domain parameters (brainpoolP320r1)		128	curve=brainpoolP320r1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	BrainpoolP384R1	domain parameters (brainpoolP384r1)		192	curve=brainpoolP384r1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	BrainpoolP512R1	domain parameters (brainpoolP512r1)		256	curve=brainpoolP512r1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	ECDH	ECDH			curve=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.ec	ECDSA	ECDSA			curve=set-elsewhere;hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurve	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurveOID	library				symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey	private key (EC)			curve=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.exchange	ECDH	derive-key		curve=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.private_bytes	private key (EC)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.private_numbers	private key (EC)	inspect		curve=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.public_key	public key (EC)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.sign	ECDSA	sign		curve=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization	private key (EC)			curve=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.exchange	ECDH	derive-key		curve=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.private_bytes	private key (EC)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.private_numbers	private key (EC)	inspect		curve=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.public_key	public key (EC)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.sign	ECDSA	sign		curve=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateNumbers	private key (EC)			curve=selected-by-argument:2;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateNumbers.private_key	private key (EC)	parse		curve=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey	public key (EC)			curve=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.from_encoded_point	public key (EC)	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.public_bytes	public key (EC)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.public_numbers	public key (EC)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.verify	ECDSA	verify		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization	public key (EC)			curve=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.from_encoded_point	public key (EC)	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.public_bytes	public key (EC)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.public_numbers	public key (EC)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.verify	ECDSA	verify		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicNumbers	public key (EC)			curve=selected-by-argument:3;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicNumbers.public_key	public key (EC)	parse		curve=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurveSignatureAlgorithm	ECDSA			curve=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP192R1	domain parameters (P-192)		80	curve=P-192;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP224R1	domain parameters (P-224)		112	curve=P-224;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP256K1	domain parameters (secp256k1)		128	curve=secp256k1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP256R1	domain parameters (P-256)		128	curve=P-256;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP384R1	domain parameters (P-384)		192	curve=P-384;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	SECP521R1	domain parameters (P-521)		256	curve=P-521;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ec	derive_private_key	private key (EC)	parse		curve=selected-by-argument:2;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ec	generate_private_key	EC	generate-key		curve=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	get_curve_for_oid	domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey	private key (Ed25519)		128	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.from_private_bytes	private key (Ed25519)	parse	128	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.generate	Ed25519	generate-key	128		symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.private_bytes	private key (Ed25519)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.private_bytes_raw	private key (Ed25519)	serialize	128	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.public_key	public key (Ed25519)	inspect	128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.sign	Ed25519	sign	128		symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey	public key (Ed25519)		128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.from_public_bytes	public key (Ed25519)	parse	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.public_bytes	public key (Ed25519)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.public_bytes_raw	public key (Ed25519)	serialize	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.verify	Ed25519	verify	128		symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey	private key (Ed448)		224	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.from_private_bytes	private key (Ed448)	parse	224	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.generate	Ed448	generate-key	224		symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.private_bytes	private key (Ed448)	serialize	224	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.private_bytes_raw	private key (Ed448)	serialize	224	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.public_key	public key (Ed448)	inspect	224	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.sign	Ed448	sign	224		symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey	public key (Ed448)		224	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.from_public_bytes	public key (Ed448)	parse	224	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.public_bytes	public key (Ed448)	serialize	224	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.public_bytes_raw	public key (Ed448)	serialize	224	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.verify	Ed448	verify	224		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey	private key (ML-DSA-44)		128	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.from_seed_bytes	private key (ML-DSA-44)	parse	128	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.generate	ML-DSA-44	generate-key	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.private_bytes	private key (ML-DSA-44)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.private_bytes_raw	seed (ML-DSA-44)	serialize	128	related_material=seed;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.public_key	public key (ML-DSA-44)	inspect	128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign	ML-DSA-44	sign	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign_mu	ML-DSA-44	sign	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey	public key (ML-DSA-44)		128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.from_public_bytes	public key (ML-DSA-44)	parse	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.public_bytes	public key (ML-DSA-44)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.public_bytes_raw	public key (ML-DSA-44)	serialize	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify	ML-DSA-44	verify	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify_mu	ML-DSA-44	verify	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey	private key (ML-DSA-65)		192	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.from_seed_bytes	private key (ML-DSA-65)	parse	192	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.generate	ML-DSA-65	generate-key	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.private_bytes	private key (ML-DSA-65)	serialize	192	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.private_bytes_raw	seed (ML-DSA-65)	serialize	192	related_material=seed;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.public_key	public key (ML-DSA-65)	inspect	192	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign	ML-DSA-65	sign	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign_mu	ML-DSA-65	sign	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey	public key (ML-DSA-65)		192	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.from_public_bytes	public key (ML-DSA-65)	parse	192	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.public_bytes	public key (ML-DSA-65)	serialize	192	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.public_bytes_raw	public key (ML-DSA-65)	serialize	192	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify	ML-DSA-65	verify	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify_mu	ML-DSA-65	verify	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey	private key (ML-DSA-87)		256	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.from_seed_bytes	private key (ML-DSA-87)	parse	256	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.generate	ML-DSA-87	generate-key	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.private_bytes	private key (ML-DSA-87)	serialize	256	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.private_bytes_raw	seed (ML-DSA-87)	serialize	256	related_material=seed;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.public_key	public key (ML-DSA-87)	inspect	256	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign	ML-DSA-87	sign	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign_mu	ML-DSA-87	sign	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey	public key (ML-DSA-87)		256	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.from_public_bytes	public key (ML-DSA-87)	parse	256	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.public_bytes	public key (ML-DSA-87)	serialize	256	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.public_bytes_raw	public key (ML-DSA-87)	serialize	256	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify	ML-DSA-87	verify	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify_mu	ML-DSA-87	verify	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher	signature			primitive=signature;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher.copy	library				symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher.finalize	signature	hash		primitive=signature;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher.update	signature	hash		primitive=signature;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey	private key (ML-KEM-1024)		256	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.decapsulate	ML-KEM-1024	decapsulate	256		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.from_seed_bytes	private key (ML-KEM-1024)	parse	256	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.generate	ML-KEM-1024	generate-key	256		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.private_bytes	private key (ML-KEM-1024)	serialize	256	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.private_bytes_raw	seed (ML-KEM-1024)	serialize	256	related_material=seed;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.public_key	public key (ML-KEM-1024)	inspect	256	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey	public key (ML-KEM-1024)		256	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey.encapsulate	ML-KEM-1024	encapsulate	256		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey.from_public_bytes	public key (ML-KEM-1024)	parse	256	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey.public_bytes	public key (ML-KEM-1024)	serialize	256	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey.public_bytes_raw	public key (ML-KEM-1024)	serialize	256	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey	private key (ML-KEM-768)		192	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.decapsulate	ML-KEM-768	decapsulate	192		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.from_seed_bytes	private key (ML-KEM-768)	parse	192	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.generate	ML-KEM-768	generate-key	192		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.private_bytes	private key (ML-KEM-768)	serialize	192	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.private_bytes_raw	seed (ML-KEM-768)	serialize	192	related_material=seed;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.public_key	public key (ML-KEM-768)	inspect	192	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey	public key (ML-KEM-768)		192	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey.encapsulate	ML-KEM-768	encapsulate	192		symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey.from_public_bytes	public key (ML-KEM-768)	parse	192	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey.public_bytes	public key (ML-KEM-768)	serialize	192	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey.public_bytes_raw	public key (ML-KEM-768)	serialize	192	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.padding	AsymmetricPadding	RSAES-OAEP or RSAES-PKCS1 or RSASSA-PKCS1 or RSASSA-PSS			key_bits=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	MGF	RSAES-OAEP or RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	MGF1	RSAES-OAEP or RSASSA-PSS			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.padding	OAEP	RSAES-OAEP			key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.padding	PKCS1v15	RSAES-PKCS1 or RSASSA-PKCS1			key_bits=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	PSS	RSASSA-PSS			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.padding	_Auto	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	_DigestLength	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	_MaxLength	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.hazmat.primitives.asymmetric.padding	calculate_max_pss_salt_length	RSASSA-PSS	inspect		key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.decrypt	public-key-encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.private_bytes	private key (RSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.private_numbers	private key (RSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.public_key	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.sign	signature	sign		primitive=signature;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.decrypt	public-key-encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.private_bytes	private key (RSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.private_numbers	private key (RSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.public_key	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.sign	signature	sign		primitive=signature;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateNumbers	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateNumbers.private_key	private key (RSA)	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey	public key (RSA)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.encrypt	public-key-encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.public_bytes	public key (RSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.public_numbers	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.recover_data_from_signature	signature	verify		primitive=signature;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.verify	signature	verify		primitive=signature;algorithm=selected-by-argument:3;key_bits=selected-by-receiver;hash=selected-by-argument:4	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization	public key (RSA)			key_bits=set-elsewhere;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.encrypt	public-key-encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.public_bytes	public key (RSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.public_numbers	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.recover_data_from_signature	signature	verify		primitive=signature;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.verify	signature	verify		primitive=signature;algorithm=selected-by-argument:3;key_bits=selected-by-receiver;hash=selected-by-argument:4	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicNumbers	public key (RSA)			key_bits=runtime-value;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicNumbers.public_key	public key (RSA)	parse		key_bits=selected-by-receiver;related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	generate_private_key	RSA	generate-key		key_bits=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	rsa_crt_dmp1	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	rsa_crt_dmq1	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	rsa_crt_iqmp	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	rsa_recover_prime_factors	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	rsa_recover_private_exponent	private key (RSA)			key_bits=runtime-value;related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.utils	NoDigestInfo	library				symbol
+cryptography.hazmat.primitives.asymmetric.utils	Prehashed	hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.utils	decode_dss_signature	signature (DSA or ECDSA)	parse		related_material=signature;material_format=der	symbol
+cryptography.hazmat.primitives.asymmetric.utils	encode_dss_signature	signature (DSA or ECDSA)	serialize		related_material=signature;material_format=der	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey	private key (X25519)		128	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.exchange	X25519	derive-key	128		symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.from_private_bytes	private key (X25519)	parse	128	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.generate	X25519	generate-key	128		symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.private_bytes	private key (X25519)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.private_bytes_raw	private key (X25519)	serialize	128	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.public_key	public key (X25519)	inspect	128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PublicKey	public key (X25519)		128	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PublicKey.from_public_bytes	public key (X25519)	parse	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PublicKey.public_bytes	public key (X25519)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PublicKey.public_bytes_raw	public key (X25519)	serialize	128	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey	private key (X448)		224	related_material=private-key	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.exchange	X448	derive-key	224		symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.from_private_bytes	private key (X448)	parse	224	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.generate	X448	generate-key	224		symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.private_bytes	private key (X448)	serialize	224	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.private_bytes_raw	private key (X448)	serialize	224	related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.public_key	public key (X448)	inspect	224	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PublicKey	public key (X448)		224	related_material=public-key	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PublicKey.from_public_bytes	public key (X448)	parse	224	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PublicKey.public_bytes	public key (X448)	serialize	224	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PublicKey.public_bytes_raw	public key (X448)	serialize	224	related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext.authenticate_additional_data	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext.finalize	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext.reset_nonce	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext.update	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADCipherContext.update_into	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.authenticate_additional_data	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.finalize	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.finalize_with_tag	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.reset_nonce	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.update	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADDecryptionContext.update_into	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext.authenticate_additional_data	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext.finalize	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext.reset_nonce	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext.update	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	AEADEncryptionContext.update_into	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	BlockCipherAlgorithm	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	Cipher				primitive=block-cipher,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:2;key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers	Cipher.decryptor		decrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	Cipher.encryptor		encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherAlgorithm				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherContext				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherContext.finalize				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherContext.reset_nonce				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherContext.update				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers	CipherContext.update_into				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM	AES-CCM			key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.decrypt	AES-CCM	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.decrypt_into	AES-CCM	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.encrypt	AES-CCM	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.encrypt_into	AES-CCM	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.generate_key	AES-CCM	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM	AES-GCM			key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.decrypt	AES-GCM	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.decrypt_into	AES-GCM	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.encrypt	AES-GCM	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.encrypt_into	AES-GCM	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.generate_key	AES-GCM	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV	AES-GCM-SIV			key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.decrypt	AES-GCM-SIV	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.decrypt_into	AES-GCM-SIV	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.encrypt	AES-GCM-SIV	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.encrypt_into	AES-GCM-SIV	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.generate_key	AES-GCM-SIV	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3	AES-OCB			key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.decrypt	AES-OCB	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.decrypt_into	AES-OCB	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.encrypt	AES-OCB	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.encrypt_into	AES-OCB	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.generate_key	AES-OCB	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV	AES-SIV			key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.decrypt	AES-SIV	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.decrypt_into	AES-SIV	decrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.encrypt	AES-SIV	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.encrypt_into	AES-SIV	encrypt		key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key	AES-SIV	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305	ChaCha20-Poly1305		256		symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.decrypt	ChaCha20-Poly1305	decrypt	256		symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.decrypt_into	ChaCha20-Poly1305	decrypt	256		symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.encrypt	ChaCha20-Poly1305	encrypt	256		symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.encrypt_into	ChaCha20-Poly1305	encrypt	256		symbol
+cryptography.hazmat.primitives.ciphers.aead	ChaCha20Poly1305.generate_key	ChaCha20-Poly1305	generate-key	256		symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES	AES			primitive=block-cipher;key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES128	AES-128		128	primitive=block-cipher	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	AES256	AES-256		256	primitive=block-cipher	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	ChaCha20	ChaCha20		256	primitive=stream-cipher	symbol
+cryptography.hazmat.primitives.ciphers.algorithms	SM4	SM4		128	primitive=block-cipher	symbol
+cryptography.hazmat.primitives.ciphers.modes	CBC	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=cbc	symbol
+cryptography.hazmat.primitives.ciphers.modes	CTR	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=ctr	symbol
+cryptography.hazmat.primitives.ciphers.modes	CTR.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	ECB	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=ecb	symbol
+cryptography.hazmat.primitives.ciphers.modes	GCM	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=gcm	symbol
+cryptography.hazmat.primitives.ciphers.modes	GCM.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	Mode	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.modes	Mode.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithAuthenticationTag	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithAuthenticationTag.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithInitializationVector	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithInitializationVector.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithNonce	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithNonce.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithTweak	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=selected-by-receiver	symbol
+cryptography.hazmat.primitives.ciphers.modes	ModeWithTweak.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.ciphers.modes	XTS	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+cryptography.hazmat.primitives.ciphers.modes	XTS.validate_for_algorithm	library				symbol
+cryptography.hazmat.primitives.cmac	CMAC	mac	authenticate		primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.cmac	CMAC.copy	library				symbol
+cryptography.hazmat.primitives.cmac	CMAC.finalize	mac	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.cmac	CMAC.update	mac	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.cmac	CMAC.verify	mac	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.constant_time	bytes_eq	utility	compare			symbol
+cryptography.hazmat.primitives.hashes	BLAKE2b	BLAKE2b			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	BLAKE2s	BLAKE2s			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	ExtendableOutputFunction	xof			primitive=xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	Hash		hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hashes	Hash.copy	library				symbol
+cryptography.hazmat.primitives.hashes	Hash.finalize		hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	Hash.hash		hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hashes	Hash.update		hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	HashAlgorithm				primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	HashContext				primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	HashContext.copy	library				symbol
+cryptography.hazmat.primitives.hashes	HashContext.finalize		hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	HashContext.update		hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	MD5	MD5			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA1	SHA-1			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA224	SHA-224			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA256	SHA-256			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA384	SHA-384			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA3_224	SHA3-224			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA3_256	SHA3-256			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA3_384	SHA3-384			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA3_512	SHA3-512			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA512	SHA-512			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA512_224	SHA-512-224			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHA512_256	SHA-512-256			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	SHAKE128	SHAKE128			primitive=xof	symbol
+cryptography.hazmat.primitives.hashes	SHAKE128.xof	SHAKE128			primitive=xof	symbol
+cryptography.hazmat.primitives.hashes	SHAKE256	SHAKE256			primitive=xof	symbol
+cryptography.hazmat.primitives.hashes	SHAKE256.xof	SHAKE256			primitive=xof	symbol
+cryptography.hazmat.primitives.hashes	SM3	SM3			primitive=hash	symbol
+cryptography.hazmat.primitives.hashes	XOFHash	xof	hash		primitive=xof;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hashes	XOFHash.copy	library				symbol
+cryptography.hazmat.primitives.hashes	XOFHash.squeeze	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	XOFHash.update	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hmac	HMAC	HMAC	authenticate		hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.hmac	HMAC.copy	library				symbol
+cryptography.hazmat.primitives.hmac	HMAC.finalize	HMAC	authenticate		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hmac	HMAC.update	HMAC	authenticate		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hmac	HMAC.verify	HMAC	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	AEAD	aead			primitive=aead;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	AEAD.AES_128_GCM	AES-128-GCM		128	key_bits=128	symbol
+cryptography.hazmat.primitives.hpke	AEAD.AES_256_GCM	AES-256-GCM		256	key_bits=256	symbol
+cryptography.hazmat.primitives.hpke	AEAD.CHACHA20_POLY1305	ChaCha20-Poly1305		256		symbol
+cryptography.hazmat.primitives.hpke	KDF	kdf			primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA256	HKDF-SHA-256			hash=SHA-256	symbol
+cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA384	HKDF-SHA-384			hash=SHA-384	symbol
+cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA512	HKDF-SHA-512			hash=SHA-512	symbol
+cryptography.hazmat.primitives.hpke	KDF.SHAKE128	SHAKE128				symbol
+cryptography.hazmat.primitives.hpke	KDF.SHAKE256	SHAKE256				symbol
+cryptography.hazmat.primitives.hpke	KEM	kem			primitive=kem;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM1024	ML-KEM-1024		256		symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM1024_P384	ECDH-MLKEM			curve=P-384	symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM768	ML-KEM-768		192		symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM768_X25519	X-Wing				symbol
+cryptography.hazmat.primitives.hpke	KEM.P256	DHKEM-P-256		128		symbol
+cryptography.hazmat.primitives.hpke	KEM.P384	DHKEM-P-384		192		symbol
+cryptography.hazmat.primitives.hpke	KEM.P521	DHKEM-P-521		256		symbol
+cryptography.hazmat.primitives.hpke	KEM.X25519	DHKEM-X25519		128		symbol
+cryptography.hazmat.primitives.hpke	KEM.enc_length	kem	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	MLKEM1024P384PrivateKey	private key (ECDH-MLKEM)			curve=P-384;related_material=private-key	symbol
+cryptography.hazmat.primitives.hpke	MLKEM1024P384PrivateKey.public_key	public key (ECDH-MLKEM)	inspect		curve=P-384;related_material=public-key	symbol
+cryptography.hazmat.primitives.hpke	MLKEM1024P384PublicKey	public key (ECDH-MLKEM)			curve=P-384;related_material=public-key	symbol
+cryptography.hazmat.primitives.hpke	MLKEM768X25519PrivateKey	private key (X-Wing)			related_material=private-key	symbol
+cryptography.hazmat.primitives.hpke	MLKEM768X25519PrivateKey.public_key	public key (X-Wing)	inspect		related_material=public-key	symbol
+cryptography.hazmat.primitives.hpke	MLKEM768X25519PublicKey	public key (X-Wing)			related_material=public-key	symbol
+cryptography.hazmat.primitives.hpke	Suite	HPKE			curve=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hpke	Suite.decrypt	HPKE	decrypt		curve=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	Suite.encrypt	HPKE	encrypt		curve=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction	kdf			primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive	kdf	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive_into	kdf	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.verify	kdf	verify		primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d	Argon2d	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive	Argon2d	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_into	Argon2d	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_phc_encoded	Argon2d	hash		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.verify	Argon2d	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2d.verify_phc_encoded	Argon2d	verify		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i	Argon2i	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive	Argon2i	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive_into	Argon2i	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.derive_phc_encoded	Argon2i	hash		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.verify	Argon2i	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2i.verify_phc_encoded	Argon2i	verify		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id	Argon2id	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive	Argon2id	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive_into	Argon2id	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.derive_phc_encoded	Argon2id	hash		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.verify	Argon2id	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.argon2	Argon2id.verify_phc_encoded	Argon2id	verify		primitive=password-hash	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC	SP800-56C	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC.derive	SP800-56C	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC.derive_into	SP800-56C	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHMAC.verify	SP800-56C	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHash	SP800-56C	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHash.derive	SP800-56C	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHash.derive_into	SP800-56C	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.concatkdf	ConcatKDFHash.verify	SP800-56C	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDF	HKDF	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDF.derive	HKDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDF.derive_into	HKDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDF.extract	HKDF	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDF.verify	HKDF	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDFExpand	HKDF	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDFExpand.derive	HKDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDFExpand.derive_into	HKDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.hkdf	HKDFExpand.verify	HKDF	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.kbkdf	CounterLocation	library				symbol
+cryptography.hazmat.primitives.kdf.kbkdf	CounterLocation.AfterFixed	library				symbol
+cryptography.hazmat.primitives.kdf.kbkdf	CounterLocation.BeforeFixed	library				symbol
+cryptography.hazmat.primitives.kdf.kbkdf	CounterLocation.MiddleFixed	library				symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFCMAC	SP800-108	derive-key			symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFCMAC.derive	SP800-108	derive-key			symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFCMAC.derive_into	SP800-108	derive-key			symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFCMAC.verify	SP800-108	verify			symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC	SP800-108	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC.derive	SP800-108	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC.derive_into	SP800-108	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.kbkdf	KBKDFHMAC.verify	SP800-108	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.kbkdf	Mode	library				symbol
+cryptography.hazmat.primitives.kdf.kbkdf	Mode.CounterMode	library				symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC	PBKDF2	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive	PBKDF2	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.derive_into	PBKDF2	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.pbkdf2	PBKDF2HMAC.verify	PBKDF2	verify		primitive=kdf;hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt	scrypt	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive	scrypt	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.derive_into	scrypt	derive-key		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.scrypt	Scrypt.verify	scrypt	verify		primitive=kdf	symbol
+cryptography.hazmat.primitives.kdf.x963kdf	X963KDF	ANSI-KDF	derive-key		hash=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.kdf.x963kdf	X963KDF.derive	ANSI-KDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.x963kdf	X963KDF.derive_into	ANSI-KDF	derive-key		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf.x963kdf	X963KDF.verify	ANSI-KDF	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.keywrap	InvalidUnwrap	library				symbol
+cryptography.hazmat.primitives.keywrap	aes_key_unwrap	AES-KW	unwrap-key		key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.keywrap	aes_key_unwrap_with_padding	AES-KWP	unwrap-key		key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.keywrap	aes_key_wrap	AES-KW	wrap-key		key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.keywrap	aes_key_wrap_with_padding	AES-KWP	wrap-key		key_bits=runtime-value	symbol
+cryptography.hazmat.primitives.padding	ANSIX923	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=ansi-x923	symbol
+cryptography.hazmat.primitives.padding	ANSIX923.padder	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=ansi-x923	symbol
+cryptography.hazmat.primitives.padding	ANSIX923.unpadder	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=ansi-x923	symbol
+cryptography.hazmat.primitives.padding	PKCS7	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
+cryptography.hazmat.primitives.padding	PKCS7.padder	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
+cryptography.hazmat.primitives.padding	PKCS7.unpadder	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
+cryptography.hazmat.primitives.padding	PaddingContext	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=selected-by-receiver	symbol
+cryptography.hazmat.primitives.padding	PaddingContext.finalize	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=selected-by-receiver	symbol
+cryptography.hazmat.primitives.padding	PaddingContext.update	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=selected-by-receiver	symbol
+cryptography.hazmat.primitives.poly1305	Poly1305	Poly1305	authenticate			symbol
+cryptography.hazmat.primitives.poly1305	Poly1305.finalize	Poly1305	authenticate			symbol
+cryptography.hazmat.primitives.poly1305	Poly1305.generate_tag	Poly1305	authenticate			symbol
+cryptography.hazmat.primitives.poly1305	Poly1305.update	Poly1305	authenticate			symbol
+cryptography.hazmat.primitives.poly1305	Poly1305.verify	Poly1305	verify			symbol
+cryptography.hazmat.primitives.poly1305	Poly1305.verify_tag	Poly1305	verify			symbol
+cryptography.hazmat.primitives.serialization	BestAvailableEncryption				algorithm=library-default	symbol
+cryptography.hazmat.primitives.serialization	Encoding	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.DER	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.OpenSSH	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.PEM	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.Raw	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.SMIME	library				symbol
+cryptography.hazmat.primitives.serialization	Encoding.X962	library				symbol
+cryptography.hazmat.primitives.serialization	KeySerializationEncryption	library				symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey	private key (Composite-ML-DSA)			related_material=private-key	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey.private_bytes	private key (Composite-ML-DSA)	serialize		related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey.public_key	public key (Composite-ML-DSA)	inspect		related_material=public-key	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PublicKey	public key (Composite-ML-DSA)			related_material=public-key	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PublicKey.public_bytes	public key (Composite-ML-DSA)	serialize		related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization	NoEncryption	library				symbol
+cryptography.hazmat.primitives.serialization	ParameterFormat	library				symbol
+cryptography.hazmat.primitives.serialization	ParameterFormat.PKCS3	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.OpenSSH	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.PKCS12	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.PKCS8	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.Raw	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.TraditionalOpenSSL	library				symbol
+cryptography.hazmat.primitives.serialization	PrivateFormat.encryption_builder		configure		algorithm=set-elsewhere	symbol
+cryptography.hazmat.primitives.serialization	PublicFormat	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.CompressedPoint	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.OpenSSH	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.PKCS1	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.Raw	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.SubjectPublicKeyInfo	library				symbol
+cryptography.hazmat.primitives.serialization	PublicFormat.UncompressedPoint	library				symbol
+cryptography.hazmat.primitives.serialization	SSHCertificate	certificate			algorithm=runtime-value;material_format=openssh	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificate.public_bytes	certificate	serialize		algorithm=runtime-value;material_format=openssh	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificate.public_key	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificate.signature_key	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificate.verify_cert_signature	certificate	verify		algorithm=runtime-value	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder	certificate	configure		algorithm=set-elsewhere	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.add_critical_option	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.add_extension	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.key_id	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.public_key	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.serial	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.sign	certificate	sign		algorithm=selected-by-argument:1;hash=library-default	symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.type	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_after	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_before	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_for_all_principals	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateBuilder.valid_principals	certificate	configure		algorithm=set-elsewhere	prefix:SSHCertificateBuilder.
+cryptography.hazmat.primitives.serialization	SSHCertificateType	library				symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateType.HOST	library				symbol
+cryptography.hazmat.primitives.serialization	SSHCertificateType.USER	library				symbol
+cryptography.hazmat.primitives.serialization	load_der_parameters	domain parameters (FFDH)	parse		key_bits=runtime-value;related_material=domain-parameters;material_format=der	symbol
+cryptography.hazmat.primitives.serialization	load_der_private_key	private key	parse		algorithm=runtime-value;related_material=private-key;material_format=der	symbol
+cryptography.hazmat.primitives.serialization	load_der_public_key	public key	parse		algorithm=runtime-value;related_material=public-key;material_format=der	symbol
+cryptography.hazmat.primitives.serialization	load_pem_parameters	domain parameters (FFDH)	parse		key_bits=runtime-value;related_material=domain-parameters;material_format=pem	symbol
+cryptography.hazmat.primitives.serialization	load_pem_private_key	private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pem	symbol
+cryptography.hazmat.primitives.serialization	load_pem_public_key	public key	parse		algorithm=runtime-value;related_material=public-key;material_format=pem	symbol
+cryptography.hazmat.primitives.serialization	load_ssh_private_key	private key	parse		algorithm=runtime-value;related_material=private-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.serialization	load_ssh_public_identity	public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.serialization	load_ssh_public_key	public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.serialization	ssh_key_fingerprint	hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv1SHA1And3KeyTripleDESCBC	PKCS12-KDF-SHA-1			hash=SHA-1	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256			hash=SHA-256	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PKCS12Certificate	certificate			algorithm=runtime-value	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	PKCS12KeyAndCertificates	private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	load_key_and_certificates	private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	load_pkcs12	private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	serialize_java_truststore	certificate	serialize		algorithm=runtime-value;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.serialization.pkcs12	serialize_key_and_certificates	private key	serialize		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=private-key;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	OpenSSLMimePart	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7EnvelopeBuilder	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7EnvelopeBuilder.add_recipient	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7EnvelopeBuilder.encrypt	CMS	encrypt		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7EnvelopeBuilder.set_content_encryption_algorithm		configure		algorithm=selected-by-argument:1;mode=cbc;key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7EnvelopeBuilder.set_data	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.Binary	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.DetachedSignature	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.NoAttributes	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.NoCapabilities	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.NoCerts	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7Options.Text	library				symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7SignatureBuilder	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7SignatureBuilder.add_certificate	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7SignatureBuilder.add_signer		configure		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7SignatureBuilder.set_data	CMS	configure		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	PKCS7SignatureBuilder.sign	CMS	sign		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	load_der_pkcs7_certificates	certificate	parse		algorithm=runtime-value;material_format=der	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	load_pem_pkcs7_certificates	certificate	parse		algorithm=runtime-value;material_format=pem	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	pkcs7_decrypt_der	CMS	decrypt		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	pkcs7_decrypt_pem	CMS	decrypt		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	pkcs7_decrypt_smime	CMS	decrypt		protocol=cms	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	serialize_certificates	certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization.ssh	load_application	library				symbol
+cryptography.hazmat.primitives.serialization.ssh	serialize_ssh_public_key	public key	serialize		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;related_material=public-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.twofactor	InvalidToken	library				symbol
+cryptography.hazmat.primitives.twofactor.hotp	HOTP	HOTP	authenticate		hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.twofactor.hotp	HOTP.generate	HOTP	authenticate		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.twofactor.hotp	HOTP.get_provisioning_uri	secret key (HOTP)	serialize		hash=selected-by-receiver;related_material=secret-key	symbol
+cryptography.hazmat.primitives.twofactor.hotp	HOTP.verify	HOTP	verify		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.twofactor.totp	TOTP	TOTP	authenticate		hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.twofactor.totp	TOTP.generate	TOTP	authenticate		hash=selected-by-receiver	symbol
+cryptography.hazmat.primitives.twofactor.totp	TOTP.get_provisioning_uri	secret key (TOTP)	serialize		hash=selected-by-receiver;related_material=secret-key	symbol
+cryptography.hazmat.primitives.twofactor.totp	TOTP.verify	TOTP	verify		hash=selected-by-receiver	symbol
+cryptography.utils	CryptographyDeprecationWarning	library				default
+cryptography.utils	DeprecatedIn36	library				default
+cryptography.utils	DeprecatedIn40	library				default
+cryptography.utils	DeprecatedIn41	library				default
+cryptography.utils	DeprecatedIn42	library				default
+cryptography.utils	DeprecatedIn43	library				default
+cryptography.utils	DeprecatedIn47	library				default
+cryptography.utils	DeprecatedIn50	library				default
+cryptography.utils	DeprecatedIn51	library				default
+cryptography.utils	Enum	library				default
+cryptography.utils	InterfaceNotImplemented	library				default
+cryptography.utils	_DeprecatedValue	library				default
+cryptography.utils	deprecated	library				default
+cryptography.utils	int_to_bytes	library				default
+cryptography.x509	AccessDescription	library				symbol
+cryptography.x509	Admission	library				symbol
+cryptography.x509	Admissions	library				symbol
+cryptography.x509	Admissions.public_bytes	library				symbol
+cryptography.x509	Attribute	library				symbol
+cryptography.x509	AttributeNotFound	library				symbol
+cryptography.x509	Attributes	library				symbol
+cryptography.x509	Attributes.get_attribute_for_oid	library				symbol
+cryptography.x509	AuthorityInformationAccess	library				symbol
+cryptography.x509	AuthorityInformationAccess.public_bytes	library				symbol
+cryptography.x509	AuthorityKeyIdentifier	library				symbol
+cryptography.x509	AuthorityKeyIdentifier.from_issuer_public_key	SHA-1	hash		primitive=hash	symbol
+cryptography.x509	AuthorityKeyIdentifier.from_issuer_subject_key_identifier	library				symbol
+cryptography.x509	AuthorityKeyIdentifier.public_bytes	library				symbol
+cryptography.x509	BasicConstraints	library				symbol
+cryptography.x509	BasicConstraints.public_bytes	library				symbol
+cryptography.x509	CRLDistributionPoints	library				symbol
+cryptography.x509	CRLDistributionPoints.public_bytes	library				symbol
+cryptography.x509	CRLNumber	library				symbol
+cryptography.x509	CRLNumber.public_bytes	library				symbol
+cryptography.x509	CRLReason	library				symbol
+cryptography.x509	CRLReason.public_bytes	library				symbol
+cryptography.x509	Certificate	certificate			algorithm=runtime-value	symbol
+cryptography.x509	Certificate.fingerprint	hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.x509	Certificate.public_bytes	certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:1	symbol
+cryptography.x509	Certificate.public_key	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+cryptography.x509	Certificate.verify_directly_issued_by	certificate	verify		algorithm=runtime-value	symbol
+cryptography.x509	CertificateBuilder	library				symbol
+cryptography.x509	CertificateBuilder.add_extension	library				symbol
+cryptography.x509	CertificateBuilder.create_unsigned	certificate			algorithm=set-elsewhere	symbol
+cryptography.x509	CertificateBuilder.issuer_name	library				symbol
+cryptography.x509	CertificateBuilder.not_valid_after	library				symbol
+cryptography.x509	CertificateBuilder.not_valid_before	library				symbol
+cryptography.x509	CertificateBuilder.public_key	certificate	configure		algorithm=selected-by-argument:1	symbol
+cryptography.x509	CertificateBuilder.serial_number	library				symbol
+cryptography.x509	CertificateBuilder.sign	certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509	CertificateBuilder.subject_name	library				symbol
+cryptography.x509	CertificateIssuer	library				symbol
+cryptography.x509	CertificateIssuer.get_values_for_type	library				symbol
+cryptography.x509	CertificateIssuer.public_bytes	library				symbol
+cryptography.x509	CertificatePolicies	library				symbol
+cryptography.x509	CertificatePolicies.public_bytes	library				symbol
+cryptography.x509	CertificateRevocationList	certificate revocation list			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateRevocationList.fingerprint	hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.x509	CertificateRevocationList.get_revoked_certificate_by_serial_number	certificate revocation list	inspect		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateRevocationList.is_signature_valid	certificate revocation list	verify		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateRevocationList.public_bytes	certificate revocation list	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=selected-by-argument:1	symbol
+cryptography.x509	CertificateRevocationListBuilder	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.add_extension	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.add_revoked_certificate	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.issuer_name	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.last_update	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.next_update	library				symbol
+cryptography.x509	CertificateRevocationListBuilder.sign	certificate revocation list	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-revocation-list	symbol
+cryptography.x509	CertificateSigningRequest	certificate signing request			algorithm=runtime-value;related_material=certificate-signing-request	symbol
+cryptography.x509	CertificateSigningRequest.public_bytes	certificate signing request	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=selected-by-argument:1	symbol
+cryptography.x509	CertificateSigningRequest.public_key	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
+cryptography.x509	CertificateSigningRequestBuilder	library				symbol
+cryptography.x509	CertificateSigningRequestBuilder.add_attribute	library				symbol
+cryptography.x509	CertificateSigningRequestBuilder.add_extension	library				symbol
+cryptography.x509	CertificateSigningRequestBuilder.sign	certificate signing request	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:2;related_material=certificate-signing-request	symbol
+cryptography.x509	CertificateSigningRequestBuilder.subject_name	library				symbol
+cryptography.x509	CustomExtensionType	library				symbol
+cryptography.x509	CustomExtensionType.public_bytes	library				symbol
+cryptography.x509	DNSName	library				symbol
+cryptography.x509	DeltaCRLIndicator	library				symbol
+cryptography.x509	DeltaCRLIndicator.public_bytes	library				symbol
+cryptography.x509	DirectoryName	library				symbol
+cryptography.x509	DistributionPoint	library				symbol
+cryptography.x509	DuplicateExtension	library				symbol
+cryptography.x509	ExtendedKeyUsage	library				symbol
+cryptography.x509	ExtendedKeyUsage.public_bytes	library				symbol
+cryptography.x509	Extension	library				symbol
+cryptography.x509	ExtensionNotFound	library				symbol
+cryptography.x509	ExtensionType	library				symbol
+cryptography.x509	ExtensionType.public_bytes	library				symbol
+cryptography.x509	Extensions	library				symbol
+cryptography.x509	Extensions.get_extension_for_class	library				symbol
+cryptography.x509	Extensions.get_extension_for_oid	library				symbol
+cryptography.x509	FreshestCRL	library				symbol
+cryptography.x509	FreshestCRL.public_bytes	library				symbol
+cryptography.x509	GeneralName	library				symbol
+cryptography.x509	GeneralNames	library				symbol
+cryptography.x509	GeneralNames.get_values_for_type	library				symbol
+cryptography.x509	IPAddress	library				symbol
+cryptography.x509	InhibitAnyPolicy	library				symbol
+cryptography.x509	InhibitAnyPolicy.public_bytes	library				symbol
+cryptography.x509	InvalidVersion	library				symbol
+cryptography.x509	InvalidityDate	library				symbol
+cryptography.x509	InvalidityDate.public_bytes	library				symbol
+cryptography.x509	IssuerAlternativeName	library				symbol
+cryptography.x509	IssuerAlternativeName.get_values_for_type	library				symbol
+cryptography.x509	IssuerAlternativeName.public_bytes	library				symbol
+cryptography.x509	IssuingDistributionPoint	library				symbol
+cryptography.x509	IssuingDistributionPoint.public_bytes	library				symbol
+cryptography.x509	KeyUsage	library				symbol
+cryptography.x509	KeyUsage.public_bytes	library				symbol
+cryptography.x509	MSCertificateTemplate	library				symbol
+cryptography.x509	MSCertificateTemplate.public_bytes	library				symbol
+cryptography.x509	Name	library				symbol
+cryptography.x509	Name.from_bytes	library				symbol
+cryptography.x509	Name.from_rfc4514_string	library				symbol
+cryptography.x509	Name.get_attributes_for_oid	library				symbol
+cryptography.x509	Name.public_bytes	library				symbol
+cryptography.x509	Name.rfc4514_string	library				symbol
+cryptography.x509	NameAttribute	library				symbol
+cryptography.x509	NameAttribute.rfc4514_string	library				symbol
+cryptography.x509	NameConstraints	library				symbol
+cryptography.x509	NameConstraints.public_bytes	library				symbol
+cryptography.x509	NameOID	library				symbol
+cryptography.x509	NamingAuthority	library				symbol
+cryptography.x509	NoticeReference	library				symbol
+cryptography.x509	OCSPAcceptableResponses	library				symbol
+cryptography.x509	OCSPAcceptableResponses.public_bytes	library				symbol
+cryptography.x509	OCSPNoCheck	library				symbol
+cryptography.x509	OCSPNoCheck.public_bytes	library				symbol
+cryptography.x509	OCSPNonce	library				symbol
+cryptography.x509	OCSPNonce.public_bytes	library				symbol
+cryptography.x509	ObjectIdentifier	library				symbol
+cryptography.x509	OtherName	library				symbol
+cryptography.x509	PolicyConstraints	library				symbol
+cryptography.x509	PolicyConstraints.public_bytes	library				symbol
+cryptography.x509	PolicyInformation	library				symbol
+cryptography.x509	PrecertPoison	library				symbol
+cryptography.x509	PrecertPoison.public_bytes	library				symbol
+cryptography.x509	PrecertificateSignedCertificateTimestamps	library				symbol
+cryptography.x509	PrecertificateSignedCertificateTimestamps.public_bytes	library				symbol
+cryptography.x509	PrivateKeyUsagePeriod	library				symbol
+cryptography.x509	PrivateKeyUsagePeriod.public_bytes	library				symbol
+cryptography.x509	ProfessionInfo	library				symbol
+cryptography.x509	PublicKeyAlgorithmOID	library				symbol
+cryptography.x509	PublicKeyAlgorithmOID.DSA	DSA			key_bits=set-elsewhere	symbol
+cryptography.x509	PublicKeyAlgorithmOID.EC_PUBLIC_KEY	EC			curve=set-elsewhere	symbol
+cryptography.x509	PublicKeyAlgorithmOID.ED25519	Ed25519		128		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ED448	Ed448		224		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ML_DSA_44	ML-DSA-44		128		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ML_DSA_65	ML-DSA-65		192		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ML_DSA_87	ML-DSA-87		256		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ML_KEM_1024	ML-KEM-1024		256		symbol
+cryptography.x509	PublicKeyAlgorithmOID.ML_KEM_768	ML-KEM-768		192		symbol
+cryptography.x509	PublicKeyAlgorithmOID.RSAES_PKCS1_v1_5	RSA			key_bits=set-elsewhere	symbol
+cryptography.x509	PublicKeyAlgorithmOID.RSASSA_PSS	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.x509	PublicKeyAlgorithmOID.X25519	X25519		128		symbol
+cryptography.x509	PublicKeyAlgorithmOID.X448	X448		224		symbol
+cryptography.x509	RFC822Name	library				symbol
+cryptography.x509	ReasonFlags	library				symbol
+cryptography.x509	ReasonFlags.aa_compromise	library				symbol
+cryptography.x509	ReasonFlags.affiliation_changed	library				symbol
+cryptography.x509	ReasonFlags.ca_compromise	library				symbol
+cryptography.x509	ReasonFlags.certificate_hold	library				symbol
+cryptography.x509	ReasonFlags.cessation_of_operation	library				symbol
+cryptography.x509	ReasonFlags.key_compromise	library				symbol
+cryptography.x509	ReasonFlags.privilege_withdrawn	library				symbol
+cryptography.x509	ReasonFlags.remove_from_crl	library				symbol
+cryptography.x509	ReasonFlags.superseded	library				symbol
+cryptography.x509	ReasonFlags.unspecified	library				symbol
+cryptography.x509	RegisteredID	library				symbol
+cryptography.x509	RelativeDistinguishedName	library				symbol
+cryptography.x509	RelativeDistinguishedName.get_attributes_for_oid	library				symbol
+cryptography.x509	RelativeDistinguishedName.rfc4514_string	library				symbol
+cryptography.x509	RevokedCertificate	library				symbol
+cryptography.x509	RevokedCertificateBuilder	library				symbol
+cryptography.x509	RevokedCertificateBuilder.add_extension	library				symbol
+cryptography.x509	RevokedCertificateBuilder.build	library				symbol
+cryptography.x509	RevokedCertificateBuilder.revocation_date	library				symbol
+cryptography.x509	RevokedCertificateBuilder.serial_number	library				symbol
+cryptography.x509	SignatureAlgorithmOID	library				symbol
+cryptography.x509	SignatureAlgorithmOID.DSA_WITH_SHA1	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+cryptography.x509	SignatureAlgorithmOID.DSA_WITH_SHA224	DSA-SHA-224			key_bits=set-elsewhere;hash=SHA-224	symbol
+cryptography.x509	SignatureAlgorithmOID.DSA_WITH_SHA256	DSA-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+cryptography.x509	SignatureAlgorithmOID.DSA_WITH_SHA384	DSA-SHA-384			key_bits=set-elsewhere;hash=SHA-384	symbol
+cryptography.x509	SignatureAlgorithmOID.DSA_WITH_SHA512	DSA-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA1	ECDSA-SHA-1			curve=set-elsewhere;hash=SHA-1	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA224	ECDSA-SHA-224			curve=set-elsewhere;hash=SHA-224	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA256	ECDSA-SHA-256			curve=set-elsewhere;hash=SHA-256	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA384	ECDSA-SHA-384			curve=set-elsewhere;hash=SHA-384	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA3_224	ECDSA-SHA3-224			curve=set-elsewhere;hash=SHA3-224	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA3_256	ECDSA-SHA3-256			curve=set-elsewhere;hash=SHA3-256	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA3_384	ECDSA-SHA3-384			curve=set-elsewhere;hash=SHA3-384	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA3_512	ECDSA-SHA3-512			curve=set-elsewhere;hash=SHA3-512	symbol
+cryptography.x509	SignatureAlgorithmOID.ECDSA_WITH_SHA512	ECDSA-SHA-512			curve=set-elsewhere;hash=SHA-512	symbol
+cryptography.x509	SignatureAlgorithmOID.ED25519	Ed25519		128		symbol
+cryptography.x509	SignatureAlgorithmOID.ED448	Ed448		224		symbol
+cryptography.x509	SignatureAlgorithmOID.GOSTR3410_2012_WITH_3411_2012_256	GOSTR3410-2012-GOSTR3411-2012			hash=GOSTR3411-2012	symbol
+cryptography.x509	SignatureAlgorithmOID.GOSTR3410_2012_WITH_3411_2012_512	GOSTR3410-2012-GOSTR3411-2012			hash=GOSTR3411-2012	symbol
+cryptography.x509	SignatureAlgorithmOID.GOSTR3411_94_WITH_3410_2001	GOSTR3410-2001-GOSTR3411-94			hash=GOSTR3411-94	symbol
+cryptography.x509	SignatureAlgorithmOID.ML_DSA_44	ML-DSA-44		128		symbol
+cryptography.x509	SignatureAlgorithmOID.ML_DSA_65	ML-DSA-65		192		symbol
+cryptography.x509	SignatureAlgorithmOID.ML_DSA_87	ML-DSA-87		256		symbol
+cryptography.x509	SignatureAlgorithmOID.RSASSA_PSS	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_MD5	RSASSA-PKCS1-MD5			key_bits=set-elsewhere;hash=MD5	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA1	RSASSA-PKCS1-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA224	RSASSA-PKCS1-SHA-224			key_bits=set-elsewhere;hash=SHA-224	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA256	RSASSA-PKCS1-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA384	RSASSA-PKCS1-SHA-384			key_bits=set-elsewhere;hash=SHA-384	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA3_224	RSASSA-PKCS1-SHA3-224			key_bits=set-elsewhere;hash=SHA3-224	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA3_256	RSASSA-PKCS1-SHA3-256			key_bits=set-elsewhere;hash=SHA3-256	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA3_384	RSASSA-PKCS1-SHA3-384			key_bits=set-elsewhere;hash=SHA3-384	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA3_512	RSASSA-PKCS1-SHA3-512			key_bits=set-elsewhere;hash=SHA3-512	symbol
+cryptography.x509	SignatureAlgorithmOID.RSA_WITH_SHA512	RSASSA-PKCS1-SHA-512			key_bits=set-elsewhere;hash=SHA-512	symbol
+cryptography.x509	SignatureAlgorithmOID.UNSIGNED	library				symbol
+cryptography.x509	SignedCertificateTimestamps	library				symbol
+cryptography.x509	SignedCertificateTimestamps.public_bytes	library				symbol
+cryptography.x509	SubjectAlternativeName	library				symbol
+cryptography.x509	SubjectAlternativeName.get_values_for_type	library				symbol
+cryptography.x509	SubjectAlternativeName.public_bytes	library				symbol
+cryptography.x509	SubjectInformationAccess	library				symbol
+cryptography.x509	SubjectInformationAccess.public_bytes	library				symbol
+cryptography.x509	SubjectKeyIdentifier	library				symbol
+cryptography.x509	SubjectKeyIdentifier.from_public_key	SHA-1	hash		primitive=hash	symbol
+cryptography.x509	SubjectKeyIdentifier.public_bytes	library				symbol
+cryptography.x509	TLSFeature	library				symbol
+cryptography.x509	TLSFeature.public_bytes	library				symbol
+cryptography.x509	TLSFeatureType	library				symbol
+cryptography.x509	TLSFeatureType.status_request	library				symbol
+cryptography.x509	TLSFeatureType.status_request_v2	library				symbol
+cryptography.x509	UniformResourceIdentifier	library				symbol
+cryptography.x509	UnrecognizedExtension	library				symbol
+cryptography.x509	UnrecognizedExtension.public_bytes	library				symbol
+cryptography.x509	UnsupportedGeneralNameType	library				symbol
+cryptography.x509	UserNotice	library				symbol
+cryptography.x509	Version	library				symbol
+cryptography.x509	Version.v1	library				symbol
+cryptography.x509	Version.v3	library				symbol
+cryptography.x509	load_der_x509_certificate	certificate	parse		algorithm=runtime-value;material_format=der	symbol
+cryptography.x509	load_der_x509_crl	certificate revocation list	parse		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=der	symbol
+cryptography.x509	load_der_x509_csr	certificate signing request	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
+cryptography.x509	load_pem_x509_certificate	certificate	parse		algorithm=runtime-value;material_format=pem	symbol
+cryptography.x509	load_pem_x509_certificates	certificate	parse		algorithm=runtime-value;material_format=pem	symbol
+cryptography.x509	load_pem_x509_crl	certificate revocation list	parse		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=pem	symbol
+cryptography.x509	load_pem_x509_csr	certificate signing request	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=pem	symbol
+cryptography.x509	random_serial_number	OS-RNG	generate-random		primitive=rng	symbol
+cryptography.x509.certificate_transparency	LogEntryType	library				symbol
+cryptography.x509.certificate_transparency	LogEntryType.PRE_CERTIFICATE	library				symbol
+cryptography.x509.certificate_transparency	LogEntryType.X509_CERTIFICATE	library				symbol
+cryptography.x509.certificate_transparency	SignatureAlgorithm	library				symbol
+cryptography.x509.certificate_transparency	SignatureAlgorithm.ANONYMOUS	library				symbol
+cryptography.x509.certificate_transparency	SignatureAlgorithm.DSA	DSA			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.x509.certificate_transparency	SignatureAlgorithm.ECDSA	ECDSA			curve=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.x509.certificate_transparency	SignatureAlgorithm.RSA	RSASSA-PKCS1			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+cryptography.x509.certificate_transparency	SignedCertificateTimestamp	signature			algorithm=runtime-value;related_material=signature	symbol
+cryptography.x509.certificate_transparency	Version	library				symbol
+cryptography.x509.certificate_transparency	Version.v1	library				symbol
+cryptography.x509.ocsp	OCSPCertStatus	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPCertStatus.GOOD	OCSP			protocol=ocsp	prefix:OCSPCertStatus.
+cryptography.x509.ocsp	OCSPCertStatus.REVOKED	OCSP			protocol=ocsp	prefix:OCSPCertStatus.
+cryptography.x509.ocsp	OCSPCertStatus.UNKNOWN	OCSP			protocol=ocsp	prefix:OCSPCertStatus.
+cryptography.x509.ocsp	OCSPRequest	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPRequest.public_bytes	OCSP	serialize		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate	hash	hash		primitive=hash;algorithm=selected-by-argument:3	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate_by_hash	hash	configure		primitive=hash;algorithm=selected-by-argument:4	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.add_extension	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.build	OCSP	serialize		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponderEncoding	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponderEncoding.HASH	OCSP			protocol=ocsp	prefix:OCSPResponderEncoding.
+cryptography.x509.ocsp	OCSPResponderEncoding.NAME	OCSP			protocol=ocsp	prefix:OCSPResponderEncoding.
+cryptography.x509.ocsp	OCSPResponse	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponse.public_bytes	OCSP	serialize		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.add_extension	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.add_response	hash	hash		primitive=hash;algorithm=selected-by-argument:3	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.add_response_by_hash	hash	configure		primitive=hash;algorithm=selected-by-argument:4	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.build_unsuccessful	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.certificates	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.responder_id	OCSP	configure		protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.sign	signature	sign		primitive=signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+cryptography.x509.ocsp	OCSPResponseStatus	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	OCSPResponseStatus.INTERNAL_ERROR	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPResponseStatus.MALFORMED_REQUEST	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPResponseStatus.SIG_REQUIRED	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPResponseStatus.SUCCESSFUL	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPResponseStatus.TRY_LATER	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPResponseStatus.UNAUTHORIZED	OCSP			protocol=ocsp	prefix:OCSPResponseStatus.
+cryptography.x509.ocsp	OCSPSingleResponse	OCSP			protocol=ocsp	symbol
+cryptography.x509.ocsp	load_der_ocsp_request	OCSP	parse		protocol=ocsp	symbol
+cryptography.x509.ocsp	load_der_ocsp_response	OCSP	parse		protocol=ocsp	symbol
+cryptography.x509.oid	AttributeOID	library				symbol
+cryptography.x509.oid	AuthorityInformationAccessOID	library				symbol
+cryptography.x509.oid	CRLEntryExtensionOID	library				symbol
+cryptography.x509.oid	CertificatePoliciesOID	library				symbol
+cryptography.x509.oid	ExtendedKeyUsageOID	library				symbol
+cryptography.x509.oid	ExtensionOID	library				symbol
+cryptography.x509.oid	OCSPExtensionOID	library				symbol
+cryptography.x509.oid	OtherNameFormOID	library				symbol
+cryptography.x509.oid	SubjectInformationAccessOID	library				symbol
+cryptography.x509.verification	ClientVerifier	certificate			algorithm=runtime-value	symbol
+cryptography.x509.verification	ClientVerifier.verify	certificate	validate		algorithm=runtime-value	symbol
+cryptography.x509.verification	Criticality	library				symbol
+cryptography.x509.verification	Criticality.AGNOSTIC	library				symbol
+cryptography.x509.verification	Criticality.CRITICAL	library				symbol
+cryptography.x509.verification	Criticality.NON_CRITICAL	library				symbol
+cryptography.x509.verification	ExtensionPolicy	certificate	configure		algorithm=runtime-value	symbol
+cryptography.x509.verification	ExtensionPolicy.may_be_present	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	ExtensionPolicy.permit_all	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	ExtensionPolicy.require_not_present	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	ExtensionPolicy.require_present	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	ExtensionPolicy.webpki_defaults_ca	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	ExtensionPolicy.webpki_defaults_ee	certificate	configure		algorithm=runtime-value	prefix:ExtensionPolicy.
+cryptography.x509.verification	Policy	library				symbol
+cryptography.x509.verification	PolicyBuilder	certificate	configure		algorithm=runtime-value	symbol
+cryptography.x509.verification	PolicyBuilder.build_client_verifier	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	PolicyBuilder.build_server_verifier	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	PolicyBuilder.extension_policies	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	PolicyBuilder.max_chain_depth	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	PolicyBuilder.store	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	PolicyBuilder.time	certificate	configure		algorithm=runtime-value	prefix:PolicyBuilder.
+cryptography.x509.verification	ServerVerifier	certificate			algorithm=runtime-value	symbol
+cryptography.x509.verification	ServerVerifier.verify	certificate	validate		algorithm=runtime-value	symbol
+cryptography.x509.verification	Store	certificate	configure		algorithm=runtime-value	symbol
+cryptography.x509.verification	VerificationError	library				symbol
+cryptography.x509.verification	VerifiedClient	certificate			algorithm=runtime-value	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParameters.parameter_bytes #1 table encodings	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHParametersWithSerialization.parameter_bytes #1 table encodings	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKey.private_bytes #2 table private-formats	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPrivateKeyWithSerialization.private_bytes #2 table private-formats	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKey.public_bytes #2 table public-formats	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	DHPublicKeyWithSerialization.public_bytes #2 table public-formats	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	generate_parameters #2 integer → key_bits	domain parameters (FFDH)	generate-key		key_bits=selected-by-argument:2;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.private_bytes #2 table private-formats	private key (DSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.private_bytes #2 table private-formats	private key (DSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.public_bytes #2 table public-formats	public key (DSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.public_bytes #2 table public-formats	public key (DSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	generate_parameters #1 integer → key_bits	domain parameters (DSA)	generate-key		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	generate_private_key #1 integer → key_bits	DSA	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.private_bytes #2 table private-formats	private key (EC)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.private_bytes #2 table private-formats	private key (EC)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.public_bytes #2 table public-formats	public key (EC)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.public_bytes #2 table public-formats	public key (EC)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.private_bytes #2 table private-formats	private key (Ed25519)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.public_bytes #2 table public-formats	public key (Ed25519)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.private_bytes #2 table private-formats	private key (Ed448)	serialize	224	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.public_bytes #2 table public-formats	public key (Ed448)	serialize	224	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.private_bytes #2 table private-formats	private key (ML-DSA-44)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.public_bytes #2 table public-formats	public key (ML-DSA-44)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.private_bytes #2 table private-formats	private key (ML-DSA-65)	serialize	192	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.public_bytes #2 table public-formats	public key (ML-DSA-65)	serialize	192	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.private_bytes #2 table private-formats	private key (ML-DSA-87)	serialize	256	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.public_bytes #2 table public-formats	public key (ML-DSA-87)	serialize	256	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PrivateKey.private_bytes #2 table private-formats	private key (ML-KEM-1024)	serialize	256	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM1024PublicKey.public_bytes #2 table public-formats	public key (ML-KEM-1024)	serialize	256	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PrivateKey.private_bytes #2 table private-formats	private key (ML-KEM-768)	serialize	192	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.mlkem	MLKEM768PublicKey.public_bytes #2 table public-formats	public key (ML-KEM-768)	serialize	192	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.decrypt #2 PKCS1v15	RSAES-PKCS1	decrypt		primitive=public-key-encryption;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.private_bytes #2 table private-formats	private key (RSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKey.sign #2 PKCS1v15	RSASSA-PKCS1	sign		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.decrypt #2 PKCS1v15	RSAES-PKCS1	decrypt		primitive=public-key-encryption;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.private_bytes #2 table private-formats	private key (RSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPrivateKeyWithSerialization.sign #2 PKCS1v15	RSASSA-PKCS1	sign		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.encrypt #2 PKCS1v15	RSAES-PKCS1	encrypt		primitive=public-key-encryption;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.public_bytes #2 table public-formats	public key (RSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.recover_data_from_signature #2 PKCS1v15	RSASSA-PKCS1	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKey.verify #3 PKCS1v15	RSASSA-PKCS1	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:4	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.encrypt #2 PKCS1v15	RSAES-PKCS1	encrypt		primitive=public-key-encryption;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.public_bytes #2 table public-formats	public key (RSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.recover_data_from_signature #2 PKCS1v15	RSASSA-PKCS1	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	RSAPublicKeyWithSerialization.verify #3 PKCS1v15	RSASSA-PKCS1	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:4	symbol
+cryptography.hazmat.primitives.asymmetric.rsa	generate_private_key #2 integer → key_bits	RSA	generate-key		key_bits=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey.private_bytes #2 table private-formats	private key (X25519)	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x25519	X25519PublicKey.public_bytes #2 table public-formats	public key (X25519)	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PrivateKey.private_bytes #2 table private-formats	private key (X448)	serialize	224	related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.x448	X448PublicKey.public_bytes #2 table public-formats	public key (X448)	serialize	224	related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESCCM.generate_key #1 integer → key_bits	AES-CCM	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCM.generate_key #1 integer → key_bits	AES-GCM	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.generate_key #1 integer → key_bits	AES-GCM-SIV	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESOCB3.generate_key #1 integer → key_bits	AES-OCB	generate-key		key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 256	AES-128-SIV	generate-key	128	key_bits=128	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 384	AES-192-SIV	generate-key	192	key_bits=192	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 512	AES-256-SIV	generate-key	256	key_bits=256	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES	AES-CMAC	authenticate		primitive=mac;key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES128	AES-128-CMAC	authenticate	128	primitive=mac;key_bits=128	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES256	AES-256-CMAC	authenticate	256	primitive=mac;key_bits=256	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey.private_bytes #2 table private-formats	private key (Composite-ML-DSA)	serialize		related_material=private-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PublicKey.public_bytes #2 table public-formats	public key (Composite-ML-DSA)	serialize		related_material=public-key;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization.pkcs7	serialize_certificates #2 table encodings	certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table encodings: Encoding.DER	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=der	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table encodings: Encoding.PEM	domain parameters (FFDH)	serialize		key_bits=selected-by-receiver;related_material=domain-parameters;material_format=pem	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table private-formats: PrivateFormat.OpenSSH	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table private-formats: PrivateFormat.PKCS12	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs12	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table private-formats: PrivateFormat.PKCS8	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs8	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table private-formats: PrivateFormat.Raw	private key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.CompressedPoint	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=sec1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.OpenSSH	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=openssh	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.PKCS1	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pkcs1	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.Raw	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.SubjectPublicKeyInfo	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=spki	symbol
+cryptography.hazmat.primitives.asymmetric.dh	table public-formats: PublicFormat.UncompressedPoint	public key (FFDH)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=sec1	symbol

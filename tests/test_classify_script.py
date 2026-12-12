@@ -308,6 +308,7 @@ SNAPSHOTTED = [
     ("go", "tink"),
     ("go", "x-crypto"),
     ("python", "bcrypt"),
+    ("python", "cryptography"),
     ("python", "hashlib"),
     ("python", "hmac"),
     ("python", "secrets"),

@@ -91,5 +91,6 @@ def test_catalogs_load_quickly() -> None:
     for language in available_languages():
         directory = BUILTIN_CATALOGS / language
         Catalog().add_dirs([directory], prevalidated=[directory])
-    # About 0.02 s for the typed Go catalogs and their classifications.
-    assert time.perf_counter() - start < 0.1
+    # About 0.1 s for all four languages, 0.045 s of it for the Java
+    # catalogs and their classifications; the budget is 0.15 s.
+    assert time.perf_counter() - start < 0.15

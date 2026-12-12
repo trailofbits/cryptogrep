@@ -10,6 +10,7 @@ A fact is absent (None) when it does not apply, such as the curve of AES, and
 
 from __future__ import annotations
 
+import bisect
 import dataclasses
 from collections.abc import Callable, Hashable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
@@ -147,11 +148,10 @@ class Classification:
         Builds a classification from schema-valid data. `asset_type` defaults
         to `algorithm` when an algorithm fact is given; `note` is dropped.
         """
-        facts: dict[str, Any] = {}
-        for field in dataclasses.fields(Classification):
-            if field.name in data:
-                facts[field.name] = _fact(data[field.name])
-        if "asset_type" not in facts and any(f in facts for f in ALGORITHM_FACTS):
+        facts: dict[str, Any] = {
+            name: _fact(value) for name, value in data.items() if name in _FIELDS
+        }
+        if "asset_type" not in facts and not facts.keys().isdisjoint(ALGORITHM_FACTS):
             facts["asset_type"] = "algorithm"
         return Classification(**facts)
 
@@ -431,6 +431,10 @@ class ValueTable:
 ArgumentRules = Mapping[int, ValueTable]
 
 
+# The facts of a classification.
+_FIELDS = frozenset(f.name for f in dataclasses.fields(Classification))
+
+
 def _outcome(data: Mapping[str, Any] | list[Mapping[str, Any]]) -> Outcome:
     if isinstance(data, list):
         return tuple(map(Classification.from_data, data))
@@ -565,6 +569,7 @@ FACT_ASSET_TYPES = {
     "version": ("protocol",),
     "related_material": ("related-crypto-material",),
 }
+_FACT_ORDER = {fact: index for index, fact in enumerate(FACT_ASSET_TYPES)}
 
 
 def check_rules(
@@ -592,8 +597,10 @@ def check_rules(
             raise CatalogError(
                 f"{source}: {where}.symbols.{symbol}: not a symbol of this module"
             )
+    ordered = sorted(declared)
     for prefix in entry.get("prefixes", {}):
-        if not any(symbol.startswith(prefix) for symbol in declared):
+        index = bisect.bisect_left(ordered, prefix)
+        if index == len(ordered) or not ordered[index].startswith(prefix):
             raise CatalogError(
                 f"{source}: {where}.prefixes.{prefix}: matches no symbol of this module"
             )
@@ -755,9 +762,16 @@ def _check_folded(names: Mapping[str, Any], where: str) -> None:
 
 
 def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> None:
-    asset_type = Classification.from_data(data).asset_type
-    for fact, asset_types in FACT_ASSET_TYPES.items():
-        if fact in data and asset_type not in asset_types:
+    # The asset type as `Classification.from_data` sets it.
+    asset_type = data.get("asset_type")
+    if asset_type is None and not data.keys().isdisjoint(ALGORITHM_FACTS):
+        asset_type = "algorithm"
+    # In the order of FACT_ASSET_TYPES, so that the first problem is reported.
+    for fact in sorted(
+        data.keys() & FACT_ASSET_TYPES.keys(), key=_FACT_ORDER.__getitem__
+    ):
+        asset_types = FACT_ASSET_TYPES[fact]
+        if asset_type not in asset_types:
             raise CatalogError(f"{where}: '{fact}' needs asset_type '{asset_types[0]}'")
     algorithms = _values(data.get("algorithm"))
     for id in algorithms:

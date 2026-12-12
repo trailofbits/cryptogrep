@@ -107,8 +107,7 @@ class Definitions:
         for node in types:
             self.declare(node, "")
         for node in types:
-            if _visible(node, False):
-                self.type(node, "", frozenset())
+            self.type(node, "", frozenset(), not _visible(node, False))
         return self.found
 
     def add_import(self, node: tree_sitter.Node) -> None:
@@ -132,9 +131,17 @@ class Definitions:
                 self.declare(member, name)
 
     def type(
-        self, node: tree_sitter.Node, outer: str, parameters: frozenset[str]
+        self,
+        node: tree_sitter.Node,
+        outer: str,
+        parameters: frozenset[str],
+        private: bool,
     ) -> None:
-        """A public or protected type and its members."""
+        """
+        A type and its public and protected members. A top-level type that
+        is not public is `private`: not listed, but public types that extend
+        it get its members (`build` copies them).
+        """
         name_node = node.child_by_field_name("name")
         if name_node is None:
             return
@@ -155,6 +162,7 @@ class Definitions:
                 is_type=True,
                 bases=tuple(bases),
                 is_interface=interface,
+                private=private,
             )
         )
         if node.type == "record_declaration":
@@ -163,7 +171,11 @@ class Definitions:
                 type_node = component.child_by_field_name("type")
                 if component_name is not None:
                     result = self.resolve(type_node, name, parameters)
-                    self.add(f"{name}.{self.text(component_name)}", returns=(result,))
+                    self.add(
+                        f"{name}.{self.text(component_name)}",
+                        private,
+                        returns=(result,),
+                    )
         for member in _members(node):
             kind = member.type
             if kind == "enum_constant":
@@ -171,20 +183,28 @@ class Definitions:
                 if constant is not None:
                     self.add(
                         f"{name}.{self.text(constant)}",
+                        private,
                         value_type=TypeRef(self.package, name),
                     )
                 continue
             if not _visible(member, interface):
                 continue
             if kind in TYPE_DECLARATIONS:
-                self.type(member, name, parameters)
+                # Copied onto the types that extend a private type, its
+                # nested types would be internals under public names.
+                if not private:
+                    self.type(member, name, parameters, private)
             elif kind == "method_declaration":
-                self.method(member, name, parameters)
+                self.method(member, name, parameters, private)
             elif kind in ("field_declaration", "constant_declaration"):
-                self.field(member, name, parameters, interface)
+                self.field(member, name, parameters, interface, private)
 
     def method(
-        self, node: tree_sitter.Node, owner: str, parameters: frozenset[str]
+        self,
+        node: tree_sitter.Node,
+        owner: str,
+        parameters: frozenset[str],
+        private: bool,
     ) -> None:
         name = node.child_by_field_name("name")
         if name is None:
@@ -195,7 +215,12 @@ class Definitions:
         named_type = None
         if type_node is not None and self.text(type_node) in own:
             named_type = self.class_parameter(node, self.text(type_node))
-        self.add(f"{owner}.{self.text(name)}", returns=(result,), named_type=named_type)
+        self.add(
+            f"{owner}.{self.text(name)}",
+            private,
+            returns=(result,),
+            named_type=named_type,
+        )
 
     def class_parameter(self, node: tree_sitter.Node, parameter: str) -> int | None:
         """The position of the method's parameter of type `Class<parameter>`."""
@@ -214,6 +239,7 @@ class Definitions:
         owner: str,
         parameters: frozenset[str],
         interface: bool,
+        private: bool,
     ) -> None:
         static = interface or "static" in _modifiers(node)
         found = self.resolve(node.child_by_field_name("type"), owner, parameters)
@@ -225,6 +251,7 @@ class Definitions:
             array = declarator.child_by_field_name("dimensions") is not None
             self.add(
                 f"{owner}.{self.text(name)}",
+                private,
                 value_type=None if array else found,
                 is_field=not static,
             )
@@ -232,6 +259,7 @@ class Definitions:
     def add(
         self,
         name: str,
+        private: bool,
         returns: tuple[TypeRef | None, ...] = (),
         value_type: TypeRef | None = None,
         is_field: bool = False,
@@ -245,6 +273,7 @@ class Definitions:
                 value_type=value_type,
                 is_field=is_field,
                 named_type=named_type,
+                private=private,
             )
         )
 

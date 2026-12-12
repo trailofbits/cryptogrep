@@ -150,6 +150,36 @@ def test_fully_qualified_and_nested_names(tmp_path: Path) -> None:
     assert modules["p"]["returns"] == {"A.f": [ref("q", "B.Inner")]}
 
 
+def test_members_of_package_private_bases_are_copied(tmp_path: Path) -> None:
+    files = {
+        "p/Digest.java": (
+            "package p;\npublic interface Digest { void update(byte b); }\n"
+        ),
+        "p/BaseDigest.java": (
+            "package p;\n"
+            "abstract class BaseDigest implements Digest {\n"
+            "  public void update(byte b) {}\n"
+            "  public int doFinal(byte[] out, int off) { return 0; }\n"
+            "  void internal() {}\n"
+            "  protected static class Buffer { public void put() {} }\n"
+            "}\n"
+        ),
+        "p/Hash256.java": (
+            "package p;\npublic class Hash256 extends BaseDigest {\n"
+            "  public String getAlgorithmName() { return null; }\n}\n"
+        ),
+    }
+    module = build(tmp_path, files)["p"]
+    assert module["symbols"] == [
+        "Digest",
+        "Digest.update",
+        "Hash256",
+        "Hash256.doFinal",
+        "Hash256.getAlgorithmName",
+        "Hash256.update",
+    ]
+
+
 def test_result_types(tmp_path: Path) -> None:
     code = (
         "package javax.crypto;\n"

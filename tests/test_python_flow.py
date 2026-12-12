@@ -475,3 +475,14 @@ def test_except_entry_joins_what_the_body_bound(tmp_path: Path) -> None:
         "    g.wrap_socket()\n"
     )
     assert sites(tmp_path, code) == ["h.update HASH.update"]
+
+
+def test_deeply_nested_expressions(tmp_path: Path) -> None:
+    # Containers and parentheses are walked from a stack; nested calls
+    # recurse, and are walked to this depth.
+    lists = "[" * 1000 + "1" + "]" * 1000
+    dicts = '{"a": ' * 1000 + "1" + "}" * 1000
+    parens = "(" * 900 + "1" + ")" * 900
+    calls = "f(" * 150 + "1" + ")" * 150
+    code = f"a = {lists}\nb = {dicts}\nc = {parens}\nd = {calls}\nmd5().update()\n"
+    assert sites(tmp_path, code) == ["md5().update HASH.update"]

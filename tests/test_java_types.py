@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 from java_catalog import (
-    CERT,
     CRYPTO,
     INTERFACES,
     JCA,
@@ -258,25 +257,6 @@ def test_finding_type_reference_flag(tmp_path: Path) -> None:
     catalogs = tmp_path / "catalogs" / "java"
     catalogs.mkdir(parents=True)
     (catalogs / "jca.json").write_text(json.dumps(JCA))
-    (catalogs / "jca.classification.json").write_text(
-        json.dumps(
-            {
-                "library": "JDK",
-                "version": 3,
-                "modules": {
-                    "javax.crypto.spec": {
-                        "symbols": {
-                            "SecretKeySpec": {
-                                "asset_type": "related-crypto-material",
-                                "related_material": "secret-key",
-                            }
-                        }
-                    },
-                    CERT: {"default": {}},
-                },
-            }
-        )
-    )
     source = tmp_path / "src" / "A.java"
     source.parent.mkdir()
     source.write_text(

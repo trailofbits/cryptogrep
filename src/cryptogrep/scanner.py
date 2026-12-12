@@ -194,8 +194,9 @@ class Scanner:
 
     def scan(self, roots: Sequence[Root], cache: Cache | None = None) -> ScanResult:
         """
-        Scans `roots`. Files and directories that cannot be read are logged,
-        skipped and listed in the result; the scan carries on. With a
+        Scans `roots`. Files and directories that cannot be read, and files
+        nested too deeply for a plugin to scan, are logged, skipped and
+        listed in the result; the scan carries on. With a
         `cache`, local files whose usage sites are cached are not parsed
         again. Files with another origin, e.g. in a temporary checkout of a
         remote repository, are neither looked up in nor added to the cache:
@@ -221,6 +222,12 @@ class Scanner:
                 )
             except OSError as e:
                 on_error(path, e)
+                continue
+            except RecursionError:
+                # Plugins walk nested code iteratively, so this is a safety
+                # net: one file should not stop the whole scan.
+                logger.warning(f"'{path}' is nested too deeply to scan; skipping it")
+                unreadable.append(path)
                 continue
             for site, results in zip(sites, resolve(catalog, sites), strict=True):
                 for result in results:

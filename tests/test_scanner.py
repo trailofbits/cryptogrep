@@ -239,6 +239,31 @@ def test_scan_continues_after_unreadable_files(
     assert f"cannot read '{bad}'\n" in log_sink.getvalue()
 
 
+def test_scan_skips_files_nested_too_deeply_to_scan(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, log_sink: io.StringIO
+) -> None:
+    good = write(tmp_path / "a.go", GO_SOURCE)
+    deep = write(tmp_path / "b.go", GO_SOURCE)
+    plugin = load_plugin("go")
+    scan_file = plugin.scan_file
+
+    def recursing_scan_file(file: SourceFile, catalog: Catalog) -> FileScan:
+        if file.path == deep:
+            raise RecursionError("maximum recursion depth exceeded")
+        return scan_file(file, catalog)
+
+    monkeypatch.setattr(plugin, "scan_file", recursing_scan_file)
+    result = Scanner([plugin], {"go": go_catalog()}).scan([tmp_path])
+    assert [f.location.path for f in result.findings] == [good]
+    assert result.unreadable == [deep]
+    [line] = [
+        line
+        for line in log_sink.getvalue().splitlines()
+        if line.endswith(f"'{deep}' is nested too deeply to scan; skipping it")
+    ]
+    assert "WARNING" in line
+
+
 def test_scan_reports_unreadable_directories(scanner: Scanner, tmp_path: Path) -> None:
     write(tmp_path / "a.go", GO_SOURCE)
     locked = tmp_path / "locked"

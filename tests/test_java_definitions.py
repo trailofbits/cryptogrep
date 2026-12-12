@@ -215,6 +215,13 @@ def test_static_fields_and_constants(tmp_path: Path) -> None:
     assert found["R.n"].returns == (None,)
 
 
+def test_serial_version_uid_is_not_api(tmp_path: Path) -> None:
+    code = (
+        "package p;\npublic interface K { long serialVersionUID = 1L; int SIZE = 2; }\n"
+    )
+    assert [d.name for d in definitions(tmp_path, "p/K.java", code)] == ["K", "K.SIZE"]
+
+
 def test_generics_stripped(tmp_path: Path) -> None:
     code = (
         "package p;\n"

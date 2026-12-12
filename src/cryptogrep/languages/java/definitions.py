@@ -219,7 +219,8 @@ class Definitions:
         found = self.resolve(node.child_by_field_name("type"), owner, parameters)
         for declarator in node.children_by_field_name("declarator"):
             name = declarator.child_by_field_name("name")
-            if name is None:
+            # Serialization's version number is not part of the API.
+            if name is None or self.text(name) == "serialVersionUID":
                 continue
             array = declarator.child_by_field_name("dimensions") is not None
             self.add(

@@ -60,9 +60,36 @@ def test_openssl_types_and_returns() -> None:
     assert CATALOG.is_type(symbol("EVP_PKEY", "openssl/x509.h"))
 
 
-def test_openssl_constants_are_not_symbols() -> None:
-    assert not CATALOG.declares(symbol("NID_sha256", "openssl/obj_mac.h"))
-    assert not CATALOG.declares(symbol("SSL_OP_NO_SSLv3", "openssl/ssl.h"))
+@pytest.mark.parametrize(
+    ("name", "header"),
+    [
+        ("NID_sha256", "openssl/obj_mac.h"),
+        ("NID_secp384r1", "openssl/obj_mac.h"),
+        ("NID_sha1WithRSAEncryption", "openssl/x509.h"),
+        ("TLS1_2_VERSION", "openssl/ssl.h"),
+        ("RSA_PKCS1_PADDING", "openssl/rsa.h"),
+        ("AES_ENCRYPT", "openssl/aes.h"),
+        ("EVP_CIPH_GCM_MODE", "openssl/evp.h"),
+        # An alias of NID_rsaEncryption.
+        ("EVP_PKEY_RSA", "openssl/evp.h"),
+    ],
+)
+def test_openssl_selected_constants_are_symbols(name: str, header: str) -> None:
+    assert CATALOG.declares(symbol(name, header))
+
+
+@pytest.mark.parametrize(
+    ("name", "header"),
+    [
+        ("SSL_OP_NO_SSLv3", "openssl/ssl.h"),
+        ("SSL_VERIFY_NONE", "openssl/ssl.h"),
+        ("SN_sha256", "openssl/obj_mac.h"),
+        ("NID_undef", "openssl/obj_mac.h"),
+        ("EVP_PKEY_NONE", "openssl/evp.h"),
+    ],
+)
+def test_openssl_other_constants_are_not_symbols(name: str, header: str) -> None:
+    assert not CATALOG.declares(symbol(name, header))
 
 
 def test_openssl_modules_record_the_release() -> None:

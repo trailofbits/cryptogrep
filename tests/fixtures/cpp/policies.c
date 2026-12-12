@@ -11,6 +11,6 @@ void uses(RSA *r, BIGNUM *e, const unsigned char *d, unsigned char *out) {  // e
   RSA_generate_key_ex(r, 1024, e, NULL);  // expect: RSA | generate-key |
   EVP_aes_128_ecb();  // expect: AES-128-ECB | | 128
   SSLv3_method();  // expect: SSL 3.0 | configure |
-  EC_GROUP_new_by_curve_name(NID_secp224r1);  // expect: domain parameters | |
+  EC_GROUP_new_by_curve_name(NID_secp224r1);  // expect: domain parameters (P-224) | | 112, domain parameters (P-224) | | 112
   EVP_sha256();  // expect: SHA-256 | |
 }

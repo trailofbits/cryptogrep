@@ -20,10 +20,12 @@ from cryptogrep.cli import exiting_on_termination, main
 FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
 # The fixtures without go/policies.go and cpp/policies.c, whose many policy
-# results test_acceptance_policies.py pins, and go/methods.go, whose TLS
-# settings violate the legacy policy.
+# results test_acceptance_policies.py pins, and go/methods.go and
+# cpp/constants.c, whose TLS versions and hashes violate the legacy
+# policy.
 OTHER_FIXTURES = (
     *("--exclude", "policies.*", "--exclude", "methods.go"),
+    *("--exclude", "constants.c"),
     str(FIXTURES),
 )
 

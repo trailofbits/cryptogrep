@@ -5,6 +5,12 @@
         "openssl/aes.h": {
             "version": "3.6.5",
             "symbols": {
+                "AES_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "AES_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "AES_KEY": {
                     "algorithm": "AES",
                     "primitive": "block-cipher",
@@ -641,6 +647,12 @@
         "openssl/blowfish.h": {
             "version": "3.6.5",
             "symbols": {
+                "BF_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "BF_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "BF_KEY": {
                     "algorithm": "Blowfish",
                     "primitive": "block-cipher",
@@ -1056,6 +1068,12 @@
         "openssl/camellia.h": {
             "version": "3.6.5",
             "symbols": {
+                "CAMELLIA_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "CAMELLIA_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "CAMELLIA_KEY": {
                     "algorithm": "CAMELLIA",
                     "primitive": "block-cipher",
@@ -1188,6 +1206,12 @@
         "openssl/cast.h": {
             "version": "3.6.5",
             "symbols": {
+                "CAST_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "CAST_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "CAST_KEY": {
                     "algorithm": "CAST5",
                     "primitive": "block-cipher",
@@ -3288,6 +3312,12 @@
         "openssl/des.h": {
             "version": "3.6.5",
             "symbols": {
+                "DES_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "DES_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "DES_LONG": {
                     "note": "32-bit integer type used by the DES functions"
                 },
@@ -4269,6 +4299,23 @@
                     "algorithm": "DSA",
                     "material_format": "der",
                     "operation": "serialize"
+                }
+            }
+        },
+        "openssl/dtls1.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "DTLS_MAX_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "dtls",
+                    "version": "1.2",
+                    "note": "UNSURE: the alias follows the library version; alias of DTLS1_2_VERSION in OpenSSL 3.6"
+                },
+                "DTLS_MIN_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "dtls",
+                    "version": "1.0",
+                    "note": "UNSURE: the alias follows the library version; alias of DTLS1_VERSION in OpenSSL 3.6"
                 }
             }
         },
@@ -6549,6 +6596,42 @@
                         "argument": 1
                     }
                 },
+                "EVP_CIPH_CBC_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_CCM_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_CFB_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_CTR_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_ECB_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_GCM_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_GCM_SIV_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_OCB_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_OFB_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_SIV_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_WRAP_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
+                "EVP_CIPH_XTS_MODE": {
+                    "note": "cipher mode flag, compared with the result of EVP_CIPHER_get_mode"
+                },
                 "EVP_CTRL_TLS1_1_MULTIBLOCK_PARAM": {
                     "primitive": "aead",
                     "algorithm": [
@@ -7433,6 +7516,10 @@
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },
+                "EVP_PKEY_CMAC": {
+                    "algorithm": "CMAC",
+                    "note": "identifies the key type"
+                },
                 "EVP_PKEY_CTX_dup": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key",
@@ -7573,6 +7660,100 @@
                     },
                     "operation": "configure"
                 },
+                "EVP_PKEY_DH": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DHX": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DSA": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DSA1": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DSA2": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DSA3": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_DSA4": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_EC": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_ED25519": {
+                    "algorithm": "Ed25519",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_ED448": {
+                    "algorithm": "Ed448",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_HKDF": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_HMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_ML_DSA_44": {
+                    "algorithm": "ML-DSA-44",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_ML_DSA_65": {
+                    "algorithm": "ML-DSA-65",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_ML_DSA_87": {
+                    "algorithm": "ML-DSA-87",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_POLY1305": {
+                    "algorithm": "Poly1305",
+                    "note": "identifies the key type"
+                },
                 "EVP_PKEY_Q_keygen": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key-pair",
@@ -7582,6 +7763,102 @@
                     },
                     "operation": "generate-key",
                     "note": "the variable arguments give the key size or curve"
+                },
+                "EVP_PKEY_RSA": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_RSA2": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_RSA_PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SCRYPT": {
+                    "algorithm": "scrypt",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SIPHASH": {
+                    "algorithm": "SipHash",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_128F": {
+                    "algorithm": "SLH-DSA-SHA2-128f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_128S": {
+                    "algorithm": "SLH-DSA-SHA2-128s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_192F": {
+                    "algorithm": "SLH-DSA-SHA2-192f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_192S": {
+                    "algorithm": "SLH-DSA-SHA2-192s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_256F": {
+                    "algorithm": "SLH-DSA-SHA2-256f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHA2_256S": {
+                    "algorithm": "SLH-DSA-SHA2-256s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_128F": {
+                    "algorithm": "SLH-DSA-SHAKE-128f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_128S": {
+                    "algorithm": "SLH-DSA-SHAKE-128s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_192F": {
+                    "algorithm": "SLH-DSA-SHAKE-192f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_192S": {
+                    "algorithm": "SLH-DSA-SHAKE-192s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_256F": {
+                    "algorithm": "SLH-DSA-SHAKE-256f",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SLH_DSA_SHAKE_256S": {
+                    "algorithm": "SLH-DSA-SHAKE-256s",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_SM2": {
+                    "algorithm": "SM2",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_TLS1_PRF": {
+                    "algorithm": "TLS-PRF",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_X25519": {
+                    "algorithm": "X25519",
+                    "note": "identifies the key type"
+                },
+                "EVP_PKEY_X448": {
+                    "algorithm": "X448",
+                    "note": "identifies the key type"
                 },
                 "EVP_PKEY_assign": {
                     "asset_type": "related-crypto-material",
@@ -10306,6 +10583,12 @@
         "openssl/idea.h": {
             "version": "3.6.5",
             "symbols": {
+                "IDEA_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "IDEA_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "IDEA_INT": {
                     "note": "integer type of the IDEA key schedule"
                 },
@@ -11326,6 +11609,2241 @@
                     },
                     "mode": "ocb",
                     "note": "callback"
+                }
+            }
+        },
+        "openssl/obj_mac.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "NID_ED25519": {
+                    "algorithm": "Ed25519",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ED448": {
+                    "algorithm": "Ed448",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_HASH_ML_DSA_44_WITH_SHA512": {
+                    "algorithm": "ML-DSA-44",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashML-DSA)"
+                },
+                "NID_HASH_ML_DSA_65_WITH_SHA512": {
+                    "algorithm": "ML-DSA-65",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashML-DSA)"
+                },
+                "NID_HASH_ML_DSA_87_WITH_SHA512": {
+                    "algorithm": "ML-DSA-87",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashML-DSA)"
+                },
+                "NID_HKDF_SHA256": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "note": "identifies the KDF"
+                },
+                "NID_HKDF_SHA384": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-384",
+                    "note": "identifies the KDF"
+                },
+                "NID_HKDF_SHA512": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "note": "identifies the KDF"
+                },
+                "NID_ML_DSA_44": {
+                    "algorithm": "ML-DSA-44",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ML_DSA_65": {
+                    "algorithm": "ML-DSA-65",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ML_DSA_87": {
+                    "algorithm": "ML-DSA-87",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ML_KEM_1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "note": "identifies the key type"
+                },
+                "NID_ML_KEM_512": {
+                    "algorithm": "ML-KEM-512",
+                    "note": "identifies the key type"
+                },
+                "NID_ML_KEM_768": {
+                    "algorithm": "ML-KEM-768",
+                    "note": "identifies the key type"
+                },
+                "NID_RSA_SHA3_224": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_RSA_SHA3_256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_RSA_SHA3_384": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_RSA_SHA3_512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_128f": {
+                    "algorithm": "SLH-DSA-SHA2-128f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_128f_WITH_SHA256": {
+                    "algorithm": "SLH-DSA-SHA2-128f",
+                    "hash": "SHA-256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHA2_128s": {
+                    "algorithm": "SLH-DSA-SHA2-128s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_128s_WITH_SHA256": {
+                    "algorithm": "SLH-DSA-SHA2-128s",
+                    "hash": "SHA-256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHA2_192f": {
+                    "algorithm": "SLH-DSA-SHA2-192f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_192f_WITH_SHA512": {
+                    "algorithm": "SLH-DSA-SHA2-192f",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHA2_192s": {
+                    "algorithm": "SLH-DSA-SHA2-192s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_192s_WITH_SHA512": {
+                    "algorithm": "SLH-DSA-SHA2-192s",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHA2_256f": {
+                    "algorithm": "SLH-DSA-SHA2-256f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_256f_WITH_SHA512": {
+                    "algorithm": "SLH-DSA-SHA2-256f",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHA2_256s": {
+                    "algorithm": "SLH-DSA-SHA2-256s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHA2_256s_WITH_SHA512": {
+                    "algorithm": "SLH-DSA-SHA2-256s",
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_128f": {
+                    "algorithm": "SLH-DSA-SHAKE-128f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_128f_WITH_SHAKE128": {
+                    "algorithm": "SLH-DSA-SHAKE-128f",
+                    "hash": "SHAKE128",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_128s": {
+                    "algorithm": "SLH-DSA-SHAKE-128s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_128s_WITH_SHAKE128": {
+                    "algorithm": "SLH-DSA-SHAKE-128s",
+                    "hash": "SHAKE128",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_192f": {
+                    "algorithm": "SLH-DSA-SHAKE-192f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_192f_WITH_SHAKE256": {
+                    "algorithm": "SLH-DSA-SHAKE-192f",
+                    "hash": "SHAKE256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_192s": {
+                    "algorithm": "SLH-DSA-SHAKE-192s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_192s_WITH_SHAKE256": {
+                    "algorithm": "SLH-DSA-SHAKE-192s",
+                    "hash": "SHAKE256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_256f": {
+                    "algorithm": "SLH-DSA-SHAKE-256f",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_256f_WITH_SHAKE256": {
+                    "algorithm": "SLH-DSA-SHAKE-256f",
+                    "hash": "SHAKE256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SLH_DSA_SHAKE_256s": {
+                    "algorithm": "SLH-DSA-SHAKE-256s",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_SLH_DSA_SHAKE_256s_WITH_SHAKE256": {
+                    "algorithm": "SLH-DSA-SHAKE-256s",
+                    "hash": "SHAKE256",
+                    "note": "identifies the signature algorithm (HashSLH-DSA)"
+                },
+                "NID_SM2_with_SM3": {
+                    "algorithm": "SM2",
+                    "hash": "SM3",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_X25519": {
+                    "algorithm": "X25519",
+                    "note": "identifies the key type and TLS group"
+                },
+                "NID_X448": {
+                    "algorithm": "X448",
+                    "note": "identifies the key type and TLS group"
+                },
+                "NID_X9_62_id_ecPublicKey": {
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "NID_X9_62_prime192v1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-192",
+                    "note": "identifies the curve"
+                },
+                "NID_X9_62_prime256v1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-256",
+                    "note": "identifies the curve"
+                },
+                "NID_aes_128_cbc": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_cbc_hmac_sha1": {
+                    "algorithm": "AES-CBC-HMAC-SHA-1",
+                    "key_bits": 128,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_128_cbc_hmac_sha256": {
+                    "algorithm": "AES-CBC-HMAC-SHA-256",
+                    "key_bits": 128,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_128_ccm": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_cfb1": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_cfb128": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_cfb8": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_ctr": {
+                    "algorithm": "AES-CTR",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_ecb": {
+                    "algorithm": "AES-ECB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_gcm": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_ocb": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_ofb128": {
+                    "algorithm": "AES-OFB",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_128_siv": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": 128,
+                    "note": "identifies the cipher; two 128-bit AES keys"
+                },
+                "NID_aes_128_xts": {
+                    "algorithm": "AES-XTS",
+                    "key_bits": 128,
+                    "note": "identifies the cipher; two 128-bit AES keys"
+                },
+                "NID_aes_192_cbc": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_cbc_hmac_sha1": {
+                    "algorithm": "AES-CBC-HMAC-SHA-1",
+                    "key_bits": 192,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_192_cbc_hmac_sha256": {
+                    "algorithm": "AES-CBC-HMAC-SHA-256",
+                    "key_bits": 192,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_192_ccm": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_cfb1": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_cfb128": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_cfb8": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_ctr": {
+                    "algorithm": "AES-CTR",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_ecb": {
+                    "algorithm": "AES-ECB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_gcm": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_ocb": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_ofb128": {
+                    "algorithm": "AES-OFB",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_192_siv": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": 192,
+                    "note": "identifies the cipher; two 192-bit AES keys"
+                },
+                "NID_aes_256_cbc": {
+                    "algorithm": "AES-CBC",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_cbc_hmac_sha1": {
+                    "algorithm": "AES-CBC-HMAC-SHA-1",
+                    "key_bits": 256,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_256_cbc_hmac_sha256": {
+                    "algorithm": "AES-CBC-HMAC-SHA-256",
+                    "key_bits": 256,
+                    "note": "identifies the cipher; the TLS stitched cipher: AES-CBC with HMAC, MAC-then-encrypt"
+                },
+                "NID_aes_256_ccm": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_cfb1": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_cfb128": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_cfb8": {
+                    "algorithm": "AES-CFB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_ctr": {
+                    "algorithm": "AES-CTR",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_ecb": {
+                    "algorithm": "AES-ECB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_gcm": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_ocb": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_ofb128": {
+                    "algorithm": "AES-OFB",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aes_256_siv": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": 256,
+                    "note": "identifies the cipher; two 256-bit AES keys"
+                },
+                "NID_aes_256_xts": {
+                    "algorithm": "AES-XTS",
+                    "key_bits": 256,
+                    "note": "identifies the cipher; two 256-bit AES keys"
+                },
+                "NID_aria_128_cbc": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_ccm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_cfb1": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_cfb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_cfb8": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_ctr": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_ecb": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_gcm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_128_ofb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_cbc": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_ccm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_cfb1": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_cfb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_cfb8": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_ctr": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_ecb": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_gcm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_192_ofb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_cbc": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_ccm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_cfb1": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_cfb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_cfb8": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_ctr": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_ecb": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_gcm": {
+                    "algorithm": "ARIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_aria_256_ofb128": {
+                    "algorithm": "ARIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_bf_cbc": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_bf_cfb64": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_bf_ecb": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_bf_ofb64": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_blake2b512": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 512-bit output"
+                },
+                "NID_blake2bmac": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "mac",
+                    "note": "identifies the MAC"
+                },
+                "NID_blake2s256": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash",
+                    "note": "identifies the hash function; 256-bit output"
+                },
+                "NID_blake2smac": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "mac",
+                    "note": "identifies the MAC"
+                },
+                "NID_brainpoolP160r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP160r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP160t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP160t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP192r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP192r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP192t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP192t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP224r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP224r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP224t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP224t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP256r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP256r1tls13": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256r1",
+                    "note": "identifies the curve (the TLS 1.3 code point)"
+                },
+                "NID_brainpoolP256t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP256t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP320r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP320r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP320t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP320t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP384r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP384r1tls13": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384r1",
+                    "note": "identifies the curve (the TLS 1.3 code point)"
+                },
+                "NID_brainpoolP384t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP384t1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP512r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512r1",
+                    "note": "identifies the curve"
+                },
+                "NID_brainpoolP512r1tls13": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512r1",
+                    "note": "identifies the curve (the TLS 1.3 code point)"
+                },
+                "NID_brainpoolP512t1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "brainpoolP512t1",
+                    "note": "identifies the curve"
+                },
+                "NID_camellia_128_cbc": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_ccm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_cfb1": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_cfb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_cfb8": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_ctr": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_ecb": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_gcm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_128_ofb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_cbc": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_ccm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_cfb1": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_cfb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_cfb8": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_ctr": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_ecb": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_gcm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_192_ofb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_cbc": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_ccm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_cfb1": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_cfb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_cfb8": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_ctr": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_ecb": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_gcm": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_camellia_256_ofb128": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_cast5_cbc": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_cast5_cfb64": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_cast5_ecb": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_cast5_ofb64": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; 128-bit key by default; the key length can be changed on the context"
+                },
+                "NID_chacha20": {
+                    "algorithm": "ChaCha20",
+                    "primitive": "stream-cipher",
+                    "note": "identifies the cipher"
+                },
+                "NID_chacha20_poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "note": "identifies the cipher"
+                },
+                "NID_cmac": {
+                    "algorithm": "CMAC",
+                    "note": "identifies the MAC; the block cipher is set elsewhere"
+                },
+                "NID_des_cbc": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_cfb1": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_cfb64": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_cfb8": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ecb": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_cbc": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_cfb1": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_cfb64": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_cfb8": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_ecb": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede3_ofb64": {
+                    "algorithm": "3DES-3KEY",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede_cbc": {
+                    "algorithm": "3DES-2KEY",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede_cfb64": {
+                    "algorithm": "3DES-2KEY",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede_ecb": {
+                    "algorithm": "3DES-2KEY",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ede_ofb64": {
+                    "algorithm": "3DES-2KEY",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_des_ofb64": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_desx_cbc": {
+                    "algorithm": "DESX",
+                    "mode": "cbc",
+                    "note": "identifies the cipher; DES with input and output whitening"
+                },
+                "NID_dhKeyAgreement": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type (PKCS #3 DH)"
+                },
+                "NID_dhpublicnumber": {
+                    "algorithm": "FFDH",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type (X9.42 DH)"
+                },
+                "NID_dsa": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "NID_dsaWithSHA1": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsaWithSHA1_2": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_2": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type (OIW OID)"
+                },
+                "NID_dsa_with_SHA224": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA256": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA384": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA3_224": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA3_256": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA3_384": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA3_512": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_dsa_with_SHA512": {
+                    "algorithm": "DSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA1": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA224": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA256": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA384": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA3_224": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA3_256": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA3_384": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA3_512": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA3-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ecdsa_with_SHA512": {
+                    "algorithm": "ECDSA",
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_ffdhe2048": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "ffdhe2048",
+                    "note": "identifies the group"
+                },
+                "NID_ffdhe3072": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "ffdhe3072",
+                    "note": "identifies the group"
+                },
+                "NID_ffdhe4096": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "ffdhe4096",
+                    "note": "identifies the group"
+                },
+                "NID_ffdhe6144": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "ffdhe6144",
+                    "note": "identifies the group"
+                },
+                "NID_ffdhe8192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "ffdhe8192",
+                    "note": "identifies the group"
+                },
+                "NID_hkdf": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the KDF"
+                },
+                "NID_hmac": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithMD5": {
+                    "algorithm": "HMAC",
+                    "hash": "MD5",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA1": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-224",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA512_224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512-224",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSHA512_256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512-256",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmacWithSM3": {
+                    "algorithm": "HMAC",
+                    "hash": "SM3",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_md5": {
+                    "algorithm": "HMAC",
+                    "hash": "MD5",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_sha1": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_sha3_224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-224",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_sha3_256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-256",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_sha3_384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-384",
+                    "note": "identifies the MAC"
+                },
+                "NID_hmac_sha3_512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA3-512",
+                    "note": "identifies the MAC"
+                },
+                "NID_id_PasswordBasedMAC": {
+                    "algorithm": "CRMF-PBM",
+                    "note": "identifies the MAC"
+                },
+                "NID_id_aes128_wrap": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_aes128_wrap_pad": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": 128,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_aes192_wrap": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_aes192_wrap_pad": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": 192,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_aes256_wrap": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_aes256_wrap_pad": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": 256,
+                    "note": "identifies the cipher"
+                },
+                "NID_id_pbkdf2": {
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the KDF"
+                },
+                "NID_id_scrypt": {
+                    "algorithm": "scrypt",
+                    "note": "identifies the KDF"
+                },
+                "NID_idea_cbc": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_idea_cfb64": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_idea_ecb": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_idea_ofb64": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_kmac128": {
+                    "algorithm": "KMAC128",
+                    "note": "identifies the MAC"
+                },
+                "NID_kmac256": {
+                    "algorithm": "KMAC256",
+                    "note": "identifies the MAC"
+                },
+                "NID_md2": {
+                    "algorithm": "MD2",
+                    "note": "identifies the hash function"
+                },
+                "NID_md2WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD2",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_md4": {
+                    "algorithm": "MD4",
+                    "note": "identifies the hash function"
+                },
+                "NID_md4WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD4",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_md5": {
+                    "algorithm": "MD5",
+                    "note": "identifies the hash function"
+                },
+                "NID_md5WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD5",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_md5WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MD5",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_md5_sha1": {
+                    "algorithm": "MD5-SHA1",
+                    "note": "identifies the hash function"
+                },
+                "NID_mdc2": {
+                    "algorithm": "MDC2",
+                    "note": "identifies the hash function"
+                },
+                "NID_mdc2WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "MDC2",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_modp_1536": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp1536",
+                    "note": "identifies the group"
+                },
+                "NID_modp_2048": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp2048",
+                    "note": "identifies the group"
+                },
+                "NID_modp_3072": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp3072",
+                    "note": "identifies the group"
+                },
+                "NID_modp_4096": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp4096",
+                    "note": "identifies the group"
+                },
+                "NID_modp_6144": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp6144",
+                    "note": "identifies the group"
+                },
+                "NID_modp_8192": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "group": "modp8192",
+                    "note": "identifies the group"
+                },
+                "NID_pbeWithMD2AndDES_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "MD2",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "DES",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbeWithMD2AndRC2_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "MD2",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "RC2",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbeWithMD5AndCast5_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "MD5",
+                        "note": "UNSURE: Entrust's PBE OID, PKCS #5 v1 style; identifies the password-based encryption scheme"
+                    },
+                    {
+                        "algorithm": "CAST5",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "UNSURE: Entrust's PBE OID, PKCS #5 v1 style; identifies the password-based encryption scheme"
+                    }
+                ],
+                "NID_pbeWithMD5AndDES_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "MD5",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "DES",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbeWithMD5AndRC2_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "MD5",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "RC2",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbeWithSHA1AndDES_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "DES",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbeWithSHA1AndRC2_CBC": [
+                    {
+                        "algorithm": "PBKDF1",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    },
+                    {
+                        "algorithm": "RC2",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PBES1)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And128BitRC2_CBC": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "RC2",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "key_bits": 128,
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And128BitRC4": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "RC4",
+                        "key_bits": 128,
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And2_Key_TripleDES_CBC": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And3_Key_TripleDES_CBC": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And40BitRC2_CBC": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "RC2",
+                        "primitive": "block-cipher",
+                        "mode": "cbc",
+                        "key_bits": 40,
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbe_WithSHA1And40BitRC4": [
+                    {
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    },
+                    {
+                        "algorithm": "RC4",
+                        "key_bits": 40,
+                        "note": "identifies the password-based encryption scheme (PKCS #12)"
+                    }
+                ],
+                "NID_pbes2": {
+                    "algorithm": "PBES2",
+                    "note": "identifies the password-based encryption scheme; the KDF and cipher are set elsewhere"
+                },
+                "NID_pbmac1": {
+                    "algorithm": "PBMAC1",
+                    "note": "identifies the MAC"
+                },
+                "NID_poly1305": {
+                    "algorithm": "Poly1305",
+                    "note": "identifies the MAC"
+                },
+                "NID_rc2_40_cbc": {
+                    "algorithm": "RC2",
+                    "mode": "cbc",
+                    "note": "identifies the cipher; 40-bit key"
+                },
+                "NID_rc2_64_cbc": {
+                    "algorithm": "RC2",
+                    "mode": "cbc",
+                    "note": "identifies the cipher; 64-bit key"
+                },
+                "NID_rc2_cbc": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_rc2_cfb64": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_rc2_ecb": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_rc2_ofb64": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_rc4": {
+                    "algorithm": "RC4",
+                    "note": "identifies the cipher"
+                },
+                "NID_rc4_40": {
+                    "algorithm": "RC4",
+                    "note": "identifies the cipher; 40-bit key"
+                },
+                "NID_rc4_hmac_md5": {
+                    "algorithm": "RC4",
+                    "hash": "MD5",
+                    "note": "identifies the cipher; the TLS stitched cipher: RC4 with HMAC-MD5"
+                },
+                "NID_rc5_cbc": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; RC5-32 with 12 rounds and a 16-byte key by default"
+                },
+                "NID_rc5_cfb64": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; RC5-32 with 12 rounds and a 16-byte key by default"
+                },
+                "NID_rc5_ecb": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; RC5-32 with 12 rounds and a 16-byte key by default"
+                },
+                "NID_rc5_ofb64": {
+                    "algorithm": "RC5",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "key_bits": {
+                        "unknown": "library-default"
+                    },
+                    "note": "identifies the cipher; RC5-32 with 12 rounds and a 16-byte key by default"
+                },
+                "NID_ripemd160": {
+                    "algorithm": "RIPEMD-160",
+                    "note": "identifies the hash function"
+                },
+                "NID_ripemd160WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "RIPEMD-160",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_rsa": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type (X.500 OID)"
+                },
+                "NID_rsaEncryption": {
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the key type"
+                },
+                "NID_rsaesOaep": {
+                    "algorithm": "RSAES-OAEP",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the encryption scheme"
+                },
+                "NID_rsassaPss": {
+                    "algorithm": "RSASSA-PSS",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_secp160r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp160r1",
+                    "note": "identifies the curve"
+                },
+                "NID_secp224r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-224",
+                    "note": "identifies the curve"
+                },
+                "NID_secp256k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "secp256k1",
+                    "note": "identifies the curve"
+                },
+                "NID_secp384r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-384",
+                    "note": "identifies the curve"
+                },
+                "NID_secp521r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "P-521",
+                    "note": "identifies the curve"
+                },
+                "NID_sect163k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "K-163",
+                    "note": "identifies the curve"
+                },
+                "NID_sect163r2": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "B-163",
+                    "note": "identifies the curve"
+                },
+                "NID_sect233k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "K-233",
+                    "note": "identifies the curve"
+                },
+                "NID_sect233r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "B-233",
+                    "note": "identifies the curve"
+                },
+                "NID_sect283k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "K-283",
+                    "note": "identifies the curve"
+                },
+                "NID_sect283r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "B-283",
+                    "note": "identifies the curve"
+                },
+                "NID_sect409k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "K-409",
+                    "note": "identifies the curve"
+                },
+                "NID_sect409r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "B-409",
+                    "note": "identifies the curve"
+                },
+                "NID_sect571k1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "K-571",
+                    "note": "identifies the curve"
+                },
+                "NID_sect571r1": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "curve": "B-571",
+                    "note": "identifies the curve"
+                },
+                "NID_seed_cbc": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_seed_cfb128": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_seed_ecb": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_seed_ofb128": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sha1": {
+                    "algorithm": "SHA-1",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha1WithRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha1WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-1",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha224": {
+                    "algorithm": "SHA-224",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha224WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha256": {
+                    "algorithm": "SHA-256",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha256WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha384": {
+                    "algorithm": "SHA-384",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha384WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-384",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha3_224": {
+                    "algorithm": "SHA3-224",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha3_256": {
+                    "algorithm": "SHA3-256",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha3_384": {
+                    "algorithm": "SHA3-384",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha3_512": {
+                    "algorithm": "SHA3-512",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha512": {
+                    "algorithm": "SHA-512",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha512WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha512_224": {
+                    "algorithm": "SHA-512-224",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha512_224WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512-224",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sha512_256": {
+                    "algorithm": "SHA-512-256",
+                    "note": "identifies the hash function"
+                },
+                "NID_sha512_256WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SHA-512-256",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_shake128": {
+                    "algorithm": "SHAKE128",
+                    "note": "identifies the hash function"
+                },
+                "NID_shake256": {
+                    "algorithm": "SHAKE256",
+                    "note": "identifies the hash function"
+                },
+                "NID_siphash": {
+                    "algorithm": "SipHash",
+                    "note": "identifies the MAC"
+                },
+                "NID_sm2": {
+                    "algorithm": "SM2",
+                    "curve": "SM2-P256",
+                    "note": "identifies the key type; also the curve name of SM2"
+                },
+                "NID_sm3": {
+                    "algorithm": "SM3",
+                    "note": "identifies the hash function"
+                },
+                "NID_sm3WithRSAEncryption": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": "SM3",
+                    "note": "identifies the signature algorithm"
+                },
+                "NID_sm4_cbc": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "cbc",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_ccm": {
+                    "algorithm": "SM4",
+                    "primitive": "aead",
+                    "mode": "ccm",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_cfb1": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_cfb128": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_cfb8": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "cfb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_ctr": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "ctr",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_ecb": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "ecb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_gcm": {
+                    "algorithm": "SM4",
+                    "primitive": "aead",
+                    "mode": "gcm",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_ofb128": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "ofb",
+                    "note": "identifies the cipher"
+                },
+                "NID_sm4_xts": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher",
+                    "mode": "xts",
+                    "note": "identifies the cipher; two 128-bit SM4 keys"
+                },
+                "NID_sshkdf": {
+                    "algorithm": "SSH-KDF",
+                    "note": "identifies the KDF"
+                },
+                "NID_sskdf": {
+                    "algorithm": "SP800-56C",
+                    "note": "identifies the KDF (single-step KDF)"
+                },
+                "NID_tls1_prf": {
+                    "algorithm": "TLS-PRF",
+                    "note": "identifies the KDF"
+                },
+                "NID_whirlpool": {
+                    "algorithm": "Whirlpool",
+                    "note": "identifies the hash function"
+                },
+                "NID_x942kdf": {
+                    "algorithm": "X9.42-KDF",
+                    "note": "identifies the KDF"
+                },
+                "NID_x963kdf": {
+                    "algorithm": "ANSI-KDF",
+                    "note": "identifies the KDF (ANSI X9.63)"
                 }
             }
         },
@@ -14639,6 +17157,53 @@
                 }
             }
         },
+        "openssl/prov_ssl.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "DTLS1_2_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "dtls",
+                    "version": "1.2",
+                    "note": "identifies the protocol version"
+                },
+                "DTLS1_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "dtls",
+                    "version": "1.0",
+                    "note": "identifies the protocol version"
+                },
+                "SSL3_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl3",
+                    "note": "identifies the protocol version"
+                },
+                "TLS1_1_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.1",
+                    "note": "identifies the protocol version"
+                },
+                "TLS1_2_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.2",
+                    "note": "identifies the protocol version"
+                },
+                "TLS1_3_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "note": "identifies the protocol version"
+                },
+                "TLS1_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.0",
+                    "note": "identifies the protocol version"
+                }
+            }
+        },
         "openssl/provider.h": {
             "version": "3.6.5",
             "default": {
@@ -14792,6 +17357,12 @@
         "openssl/rc2.h": {
             "version": "3.6.5",
             "symbols": {
+                "RC2_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "RC2_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
                 "RC2_INT": {
                     "note": "integer type of the RC2 key schedule"
                 },
@@ -14968,6 +17539,12 @@
                         "argument": 2
                     },
                     "note": "expands a key schedule; argument 4 sets the rounds; RC5-32 (32-bit words)"
+                },
+                "RC5_DECRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "RC5_ENCRYPT": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
                 }
             }
         },
@@ -15182,6 +17759,9 @@
                 "RSAPublicKey_it": {
                     "note": "ASN.1 item table"
                 },
+                "RSA_NO_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
+                },
                 "RSA_OAEP_PARAMS_free": {
                     "algorithm": "RSAES-OAEP",
                     "hash": {
@@ -15198,6 +17778,21 @@
                         "unknown": "set-elsewhere"
                     },
                     "note": "OAEP parameters (hash, MGF and label)"
+                },
+                "RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
+                },
+                "RSA_PKCS1_OAEP_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
+                },
+                "RSA_PKCS1_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
+                },
+                "RSA_PKCS1_PSS_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
+                },
+                "RSA_PKCS1_WITH_TLS_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
                 },
                 "RSA_PSS_PARAMS_dup": {
                     "algorithm": "RSASSA-PSS",
@@ -15222,6 +17817,9 @@
                         "unknown": "set-elsewhere"
                     },
                     "note": "PSS parameters (hash, MGF and salt length)"
+                },
+                "RSA_X931_PADDING": {
+                    "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
                 },
                 "RSA_X931_derive_ex": {
                     "algorithm": "RSA",
@@ -19783,6 +22381,17 @@
                 }
             }
         },
+        "openssl/ssl2.h": {
+            "version": "3.6.5",
+            "symbols": {
+                "SSL2_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl2",
+                    "note": "identifies the protocol version"
+                }
+            }
+        },
         "openssl/sslerr_legacy.h": {
             "version": "3.6.5",
             "default": {
@@ -20208,6 +22817,12 @@
                     "version": {
                         "unknown": "negotiated"
                     }
+                },
+                "TLS_MAX_VERSION": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3",
+                    "note": "UNSURE: the alias follows the library version; alias of TLS1_3_VERSION in OpenSSL 3.6"
                 }
             }
         },

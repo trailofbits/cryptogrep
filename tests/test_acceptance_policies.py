@@ -91,8 +91,9 @@ C_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
     (11, "RSA_generate_key_ex"): (OK, OK, QV),
     (12, "EVP_aes_128_ecb"): (OK, OK, OK),
     (13, "SSLv3_method"): ("OLD-TLS", OK, OK),
-    # The curve is an argument, not captured: no ECC-128.
-    (14, "EC_GROUP_new_by_curve_name"): (OK, OK, OK),
+    # The curve comes from the NID_secp224r1 constant, a site of its own.
+    (14, "EC_GROUP_new_by_curve_name"): (OK, "ECC-128", QV),
+    (14, "NID_secp224r1"): (OK, "ECC-128", QV),
     (15, "EVP_sha256"): (OK, OK, OK),
 }
 
@@ -197,7 +198,7 @@ def test_c_fail_on_counts() -> None:
         "--fail-on", "violations", "--fail-on", "unknown", fixture=C_FIXTURE
     )
     assert code == 3
-    assert stderr.endswith("5 findings violate policies\n")
+    assert stderr.endswith("7 findings violate policies\n")
 
 
 def test_c_only_violations() -> None:

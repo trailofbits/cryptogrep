@@ -301,6 +301,10 @@ def _table_rows(
     table: ValueTable, c: Classification, position: int, registry: Registry
 ) -> list[tuple[str, tuple[Classification, ...]]]:
     rows = [
+        (f"whole '{key}'", tuple(apply(outcome, c, position, registry)))
+        for key, outcome in sorted(table.whole.items())
+    ]
+    rows += [
         (f"'{key}'", tuple(apply(outcome, c, position, registry)))
         for key, outcome in sorted(table.strings.items())
     ]

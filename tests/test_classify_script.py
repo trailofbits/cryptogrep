@@ -610,6 +610,34 @@ def test_snapshot_lists_argument_rules_and_table_values(
     ) in lines
 
 
+def test_snapshot_lists_whole_names(tmp_path: Path) -> None:
+    classification = json.loads(json.dumps(ARGUMENT_CLASSIFICATION))
+    classification["tables"]["transforms"] = {
+        "case": "insensitive",
+        "split": {"separator": "/", "join": "merge"},
+        "whole": {"aes": {"algorithm": "AES", "mode": "ecb"}},
+        "strings": {"aes": {"algorithm": "AES"}, "gcm": {"mode": "gcm"}},
+    }
+    classification["modules"]["x/evp"]["symbols"]["Lookup"] = {
+        "primitive": "block-cipher",
+        "algorithm": SELECTED,
+        "mode": SELECTED,
+        "arguments": {"1": {"table": "transforms"}},
+    }
+    directory = tmp_path / "catalogs" / "cpp"
+    directory.mkdir(parents=True)
+    (directory / "x.json").write_text(json.dumps(ARGUMENT_SYMBOLS))
+    (directory / "x.classification.json").write_text(json.dumps(classification))
+    result = run("snapshot", "cpp", "x", "--catalogs", tmp_path / "catalogs")
+    assert result.returncode == 0, result.stderr
+    lines = [line for line in result.stdout.splitlines() if "transforms:" in line]
+    assert [line.split("\t")[1:3] for line in lines] == [
+        ["table transforms: whole 'aes'", "AES-ECB"],
+        ["table transforms: 'aes'", "AES"],
+        ["table transforms: 'gcm'", ""],
+    ]
+
+
 def test_check_reports_unused_tables_and_rules_to_write(
     argument_catalogs: Path,
 ) -> None:

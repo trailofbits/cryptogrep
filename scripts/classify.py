@@ -35,6 +35,7 @@ from cryptogrep.classification import (
     Unknown,
     ValueTable,
     columns,
+    rule_table,
     value_tables,
 )
 from cryptogrep.registry import Registry, default_registry, normalise
@@ -326,13 +327,22 @@ def _table_rows(
 
 
 def unused_tables(library: Library) -> list[str]:
-    used = {
-        id(table)
+    """The tables that no rule names, also through properties and items."""
+    pending = [
+        table
         for rules in library.rules.values()
         for several in rules.arguments.values()
         for arguments in several
         for table in arguments.values()
-    }
+    ]
+    used: set[int] = set()
+    while pending:
+        table = pending.pop()
+        if id(table) in used:
+            continue
+        used.add(id(table))
+        inner = [*table.properties.values(), *([table.items] if table.items else [])]
+        pending.extend(rule_table(rule) for rule in inner)
     return [name for name, table in library.tables.items() if id(table) not in used]
 
 

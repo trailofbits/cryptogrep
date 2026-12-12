@@ -657,3 +657,31 @@ def test_review_lists_argument_rules(argument_catalogs: Path) -> None:
     assert "| `x/evp` | Fetch #1 table ciphers |" in result.stdout
     row = "| `x/evp` | table ciphers: 'aes-128-gcm' | AES-128-GCM | AEAD | | 128 |"
     assert row in result.stdout
+
+
+def test_tables_named_by_properties_and_items_are_used(tmp_path: Path) -> None:
+    classification = json.loads(json.dumps(ARGUMENT_CLASSIFICATION))
+    del classification["tables"]["unused"]
+    classification["tables"]["names"] = {
+        "strings": {"aes": {"algorithm": "AES"}},
+        "properties": {"name": {"table": "names"}, "cipher": {"table": "nested"}},
+    }
+    classification["tables"]["nested"] = {"strings": {"des": {"algorithm": "DES"}}}
+    classification["tables"]["each"] = {"strings": {"rc4": {"algorithm": "RC4"}}}
+    classification["modules"]["x/evp"]["symbols"]["Lookup"] = {
+        "primitive": "block-cipher",
+        "algorithm": SELECTED,
+        "arguments": {"1": {"table": "names"}},
+    }
+    classification["modules"]["x/evp"]["symbols"]["Generate"] = {
+        "algorithm": SELECTED,
+        "arguments": {"1": {"items": {"table": "each"}}},
+    }
+    directory = tmp_path / "catalogs" / "cpp"
+    directory.mkdir(parents=True)
+    (directory / "x.json").write_text(json.dumps(ARGUMENT_SYMBOLS))
+    (directory / "x.classification.json").write_text(json.dumps(classification))
+    result = run("check", "cpp", "x", "--catalogs", tmp_path / "catalogs")
+    assert not [
+        line for line in result.stdout.splitlines() if "used by no rule" in line
+    ]

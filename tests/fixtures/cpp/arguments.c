@@ -43,6 +43,8 @@ void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, EVP_CIPHER_CTX *cctx, EVP_PKEY_CTX *p
   SSL_CTX_new(TLSv1_method());  // expect: TLS 1.0 | protocol | configure |, TLS 1.0 | protocol | configure |
   RSA_public_encrypt(n, in, out, r, RSA_PKCS1_PADDING);  // expect: RSAES-PKCS1 | public-key encryption | encrypt |, | library | |
   RSA_public_encrypt(n, in, out, r, RSA_PKCS1_OAEP_PADDING);  // expect: RSAES-OAEP | public-key encryption | encrypt |, | library | |
+  RSA_public_encrypt(n, in, out, r, n);  // expect: | public-key encryption | encrypt |
+  RSA_private_decrypt(n, in, out, r, n);  // expect: | public-key encryption | decrypt |
   EVP_PKEY_CTX_set_rsa_padding(pctx, RSA_PKCS1_PSS_PADDING);  // expect: RSA | KEM or public-key encryption or signature | configure |, | library | |
   AES_set_encrypt_key(in, 128, key);  // expect: AES-128 | block cipher | | 128
   AES_ecb_encrypt(in, out, key, AES_ENCRYPT);  // expect: AES-ECB | block cipher | encrypt |, | library | |

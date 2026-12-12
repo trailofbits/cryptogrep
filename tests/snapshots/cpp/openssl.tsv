@@ -7500,10 +7500,10 @@ openssl/rsa.h	RSA_padding_check_none	RSA	KEM or public-key encryption or signatu
 openssl/rsa.h	RSA_pkey_ctx_ctrl	RSA	KEM or public-key encryption or signature	configure			symbol
 openssl/rsa.h	RSA_print	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_print_fp	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_private_decrypt			decrypt		primitive=selected-by-argument:5;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_private_decrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_encrypt	RSA	signature	sign		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_decrypt	RSA	signature	verify		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_public_encrypt			encrypt		primitive=selected-by-argument:5;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_public_encrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_security_bits	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_set0_crt_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_set0_factors	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default

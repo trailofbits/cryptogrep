@@ -19496,10 +19496,7 @@
                     "operation": "inspect"
                 },
                 "RSA_private_decrypt": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 5
-                    },
+                    "primitive": "public-key-encryption",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 5
@@ -19516,27 +19513,22 @@
                         "5": {
                             "constants": {
                                 "RSA_PKCS1_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_WITH_TLS_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_OAEP_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-OAEP",
                                     "padding": "oaep"
                                 },
                                 "RSA_NO_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSA",
                                     "padding": "none"
                                 }
@@ -19595,10 +19587,7 @@
                     }
                 },
                 "RSA_public_encrypt": {
-                    "primitive": {
-                        "unknown": "selected-by-argument",
-                        "argument": 5
-                    },
+                    "primitive": "public-key-encryption",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 5
@@ -19615,27 +19604,22 @@
                         "5": {
                             "constants": {
                                 "RSA_PKCS1_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_WITH_TLS_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-PKCS1",
                                     "padding": "pkcs1v15"
                                 },
                                 "RSA_PKCS1_OAEP_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSAES-OAEP",
                                     "padding": "oaep"
                                 },
                                 "RSA_NO_PADDING": {
-                                    "primitive": "public-key-encryption",
                                     "algorithm": "RSA",
                                     "padding": "none"
                                 }

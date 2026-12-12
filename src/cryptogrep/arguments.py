@@ -121,6 +121,7 @@ class _Resolver:
                 and value.reason == "selected-by-argument"
                 and value.argument is not None
             }
+            | set(hit.arguments)
         )
         by_receiver = _selected(c, "selected-by-receiver", None)
         if not positions and not by_receiver:

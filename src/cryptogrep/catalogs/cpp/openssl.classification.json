@@ -21204,7 +21204,12 @@
                     "version": {
                         "unknown": "negotiated"
                     },
-                    "note": "alias of SSL_CTX_set1_groups_list; the key exchange groups"
+                    "note": "alias of SSL_CTX_set1_groups_list; the key exchange groups",
+                    "arguments": {
+                        "2": {
+                            "table": "tls-groups"
+                        }
+                    }
                 },
                 "SSL_CTX_set1_groups": {
                     "asset_type": "protocol",
@@ -21222,7 +21227,12 @@
                     "version": {
                         "unknown": "negotiated"
                     },
-                    "note": "the key exchange groups"
+                    "note": "the key exchange groups",
+                    "arguments": {
+                        "2": {
+                            "table": "tls-groups"
+                        }
+                    }
                 },
                 "SSL_CTX_set1_sigalgs": {
                     "asset_type": "protocol",
@@ -21302,7 +21312,12 @@
                     "protocol": "tls",
                     "operation": "configure",
                     "note": "argument 2 selects the TLS 1.3 cipher suites",
-                    "version": "1.3"
+                    "version": "1.3",
+                    "arguments": {
+                        "2": {
+                            "table": "tls13-suites"
+                        }
+                    }
                 },
                 "SSL_CTX_set_client_CA_list": {
                     "asset_type": "protocol",
@@ -23023,7 +23038,12 @@
                     "version": {
                         "unknown": "negotiated"
                     },
-                    "note": "alias of SSL_set1_groups_list; the key exchange groups"
+                    "note": "alias of SSL_set1_groups_list; the key exchange groups",
+                    "arguments": {
+                        "2": {
+                            "table": "tls-groups"
+                        }
+                    }
                 },
                 "SSL_set1_groups": {
                     "asset_type": "protocol",
@@ -23041,7 +23061,12 @@
                     "version": {
                         "unknown": "negotiated"
                     },
-                    "note": "the key exchange groups"
+                    "note": "the key exchange groups",
+                    "arguments": {
+                        "2": {
+                            "table": "tls-groups"
+                        }
+                    }
                 },
                 "SSL_set1_initial_peer_addr": {
                     "asset_type": "protocol",
@@ -23124,7 +23149,12 @@
                     "protocol": "tls",
                     "operation": "configure",
                     "note": "argument 2 selects the TLS 1.3 cipher suites",
-                    "version": "1.3"
+                    "version": "1.3",
+                    "arguments": {
+                        "2": {
+                            "table": "tls13-suites"
+                        }
+                    }
                 },
                 "SSL_set_client_CA_list": {
                     "asset_type": "protocol",
@@ -33768,6 +33798,469 @@
                     "algorithm": "RSASSA-PKCS1",
                     "hash": "SM3"
                 }
+            }
+        },
+        "tls-groups": {
+            "case": "insensitive",
+            "split": {
+                "separator": ":",
+                "join": "list"
+            },
+            "strings": {
+                "B-163": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-233": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-283": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-409": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-571": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP256r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP256r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP256r1tls13": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP256r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP384r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP384r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP384r1tls13": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP384r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP512r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP512r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP512r1tls13": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP512r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe2048": [
+                    {
+                        "algorithm": "FFDH",
+                        "group": "ffdhe2048",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe3072": [
+                    {
+                        "algorithm": "FFDH",
+                        "group": "ffdhe3072",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe4096": [
+                    {
+                        "algorithm": "FFDH",
+                        "group": "ffdhe4096",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe6144": [
+                    {
+                        "algorithm": "FFDH",
+                        "group": "ffdhe6144",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe8192": [
+                    {
+                        "algorithm": "FFDH",
+                        "group": "ffdhe8192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-163": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-233": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-283": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-409": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-571": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM1024": [
+                    {
+                        "algorithm": "ML-KEM-1024",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM512": [
+                    {
+                        "algorithm": "ML-KEM-512",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM768": [
+                    {
+                        "algorithm": "ML-KEM-768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-192": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-224": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-224",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-256": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-384": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-384",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-521": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-521",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "prime192v1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "prime256v1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp160r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "secp160r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp192r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp224r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-224",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp256k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "secp256k1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp256r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "SecP256r1MLKEM768": [
+                    {
+                        "algorithm": "SecP256r1MLKEM768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp384r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-384",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "SecP384r1MLKEM1024": [
+                    {
+                        "algorithm": "SecP384r1MLKEM1024",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp521r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "P-521",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect163k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect163r2": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect233k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect233r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect283k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect283r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect409k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect409r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect571k1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "K-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect571r1": [
+                    {
+                        "algorithm": "ECDH",
+                        "curve": "B-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "x25519": [
+                    {
+                        "algorithm": "X25519",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "X25519MLKEM768": [
+                    {
+                        "algorithm": "X25519MLKEM768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "x448": [
+                    {
+                        "algorithm": "X448",
+                        "note": "TLS key exchange group"
+                    }
+                ]
+            }
+        },
+        "tls13-suites": {
+            "split": {
+                "separator": ":",
+                "join": "list"
+            },
+            "strings": {
+                "TLS_AES_128_GCM_SHA256": [
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_256_GCM_SHA384": [
+                    {
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_CHACHA20_POLY1305_SHA256": [
+                    {
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_128_CCM_SHA256": [
+                    {
+                        "algorithm": "AES-CCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_128_CCM_8_SHA256": [
+                    {
+                        "algorithm": "AES-CCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection with an 8-byte tag"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_SHA256_SHA256": [
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-256",
+                        "note": "TLS record integrity without encryption (RFC 9150)"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_SHA384_SHA384": [
+                    {
+                        "algorithm": "HMAC",
+                        "hash": "SHA-384",
+                        "note": "TLS record integrity without encryption (RFC 9150)"
+                    },
+                    {
+                        "algorithm": "HKDF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ]
             }
         }
     }

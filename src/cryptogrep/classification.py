@@ -579,11 +579,6 @@ class _Arguments:
                 and value.get("unknown") == "selected-by-argument"
                 and value.get("argument") == position
             }
-            if not selected:
-                raise CatalogError(
-                    f"{source}: {where}: argument {position} selects no fact "
-                    "of this classification"
-                )
             table, path = argument, where
             if "table" in argument:
                 name = argument["table"]
@@ -592,6 +587,18 @@ class _Arguments:
                         f"{source}: {where}.table: no table '{name}' in this file"
                     )
                 table, path = self.tables[name], f"tables.{name}"
+            # A rule whose values all replace the classification needs no
+            # fact to fill.
+            replaces = "integer" not in table and all(
+                isinstance(value, list)
+                for kind in ("strings", "integers", "constants")
+                for value in table.get(kind, {}).values()
+            )
+            if not selected and not replaces:
+                raise CatalogError(
+                    f"{source}: {where}: argument {position} selects no fact "
+                    "of this classification"
+                )
             integer = table.get("integer")
             if integer is not None:
                 fact = integer if isinstance(integer, str) else integer["fact"]

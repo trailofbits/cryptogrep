@@ -12736,6 +12736,12 @@ openssl/seed.h	SEED_cfb128_encrypt #7 0	SEED-CFB	decrypt	128	primitive=block-cip
 openssl/seed.h	SEED_cfb128_encrypt #7 1	SEED-CFB	encrypt	128	primitive=block-cipher;mode=cfb	symbol
 openssl/seed.h	SEED_ecb_encrypt #4 0	SEED-ECB	decrypt	128	primitive=block-cipher;mode=ecb	symbol
 openssl/seed.h	SEED_ecb_encrypt #4 1	SEED-ECB	encrypt	128	primitive=block-cipher;mode=ecb	symbol
+openssl/ssl.h	SSL_CTX_set1_curves_list #2 table tls-groups	TLS	configure		protocol=tls;version=negotiated	symbol
+openssl/ssl.h	SSL_CTX_set1_groups_list #2 table tls-groups	TLS	configure		protocol=tls;version=negotiated	symbol
+openssl/ssl.h	SSL_CTX_set_ciphersuites #2 table tls13-suites	TLS 1.3	configure		protocol=tls;version=1.3	symbol
+openssl/ssl.h	SSL_set1_curves_list #2 table tls-groups	TLS	configure		protocol=tls;version=negotiated	symbol
+openssl/ssl.h	SSL_set1_groups_list #2 table tls-groups	TLS	configure		protocol=tls;version=negotiated	symbol
+openssl/ssl.h	SSL_set_ciphersuites #2 table tls13-suites	TLS 1.3	configure		protocol=tls;version=1.3	symbol
 openssl/evp.h	table evp-asym-ciphers: '1.2.156.10197.1.301'	SM2		128	primitive=public-key-encryption	symbol
 openssl/evp.h	table evp-asym-ciphers: '1.2.840.113549.1.1.1'	RSA			primitive=public-key-encryption	symbol
 openssl/evp.h	table evp-asym-ciphers: 'rsa'	RSA			primitive=public-key-encryption	symbol
@@ -13665,3 +13671,70 @@ openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f		256
 openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s		256	primitive=signature	symbol
 openssl/evp.h	table evp-signatures: 'sm2'	SM2		128	primitive=signature;hash=set-elsewhere	symbol
 openssl/evp.h	table evp-signatures: 'sm3withrsaencryption'	RSASSA-PKCS1-SM3			primitive=signature;hash=SM3	symbol
+openssl/ssl.h	table tls-groups: 'b-163'	ECDH-B-163		80	curve=B-163	symbol
+openssl/ssl.h	table tls-groups: 'b-233'	ECDH-B-233		112	curve=B-233	symbol
+openssl/ssl.h	table tls-groups: 'b-283'	ECDH-B-283		128	curve=B-283	symbol
+openssl/ssl.h	table tls-groups: 'b-409'	ECDH-B-409		192	curve=B-409	symbol
+openssl/ssl.h	table tls-groups: 'b-571'	ECDH-B-571		256	curve=B-571	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp256r1'	ECDH-brainpoolP256r1		128	curve=brainpoolP256r1	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp256r1tls13'	ECDH-brainpoolP256r1		128	curve=brainpoolP256r1	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp384r1'	ECDH-brainpoolP384r1		192	curve=brainpoolP384r1	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp384r1tls13'	ECDH-brainpoolP384r1		192	curve=brainpoolP384r1	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp512r1'	ECDH-brainpoolP512r1		256	curve=brainpoolP512r1	symbol
+openssl/ssl.h	table tls-groups: 'brainpoolp512r1tls13'	ECDH-brainpoolP512r1		256	curve=brainpoolP512r1	symbol
+openssl/ssl.h	table tls-groups: 'ffdhe2048'	FFDH-ffdhe2048		112	group=ffdhe2048	symbol
+openssl/ssl.h	table tls-groups: 'ffdhe3072'	FFDH-ffdhe3072		128	group=ffdhe3072	symbol
+openssl/ssl.h	table tls-groups: 'ffdhe4096'	FFDH-ffdhe4096		128	group=ffdhe4096	symbol
+openssl/ssl.h	table tls-groups: 'ffdhe6144'	FFDH-ffdhe6144		128	group=ffdhe6144	symbol
+openssl/ssl.h	table tls-groups: 'ffdhe8192'	FFDH-ffdhe8192		192	group=ffdhe8192	symbol
+openssl/ssl.h	table tls-groups: 'k-163'	ECDH-K-163		80	curve=K-163	symbol
+openssl/ssl.h	table tls-groups: 'k-233'	ECDH-K-233		112	curve=K-233	symbol
+openssl/ssl.h	table tls-groups: 'k-283'	ECDH-K-283		128	curve=K-283	symbol
+openssl/ssl.h	table tls-groups: 'k-409'	ECDH-K-409		192	curve=K-409	symbol
+openssl/ssl.h	table tls-groups: 'k-571'	ECDH-K-571		256	curve=K-571	symbol
+openssl/ssl.h	table tls-groups: 'mlkem1024'	ML-KEM-1024		256		symbol
+openssl/ssl.h	table tls-groups: 'mlkem512'	ML-KEM-512		128		symbol
+openssl/ssl.h	table tls-groups: 'mlkem768'	ML-KEM-768		192		symbol
+openssl/ssl.h	table tls-groups: 'p-192'	ECDH-P-192		80	curve=P-192	symbol
+openssl/ssl.h	table tls-groups: 'p-224'	ECDH-P-224		112	curve=P-224	symbol
+openssl/ssl.h	table tls-groups: 'p-256'	ECDH-P-256		128	curve=P-256	symbol
+openssl/ssl.h	table tls-groups: 'p-384'	ECDH-P-384		192	curve=P-384	symbol
+openssl/ssl.h	table tls-groups: 'p-521'	ECDH-P-521		256	curve=P-521	symbol
+openssl/ssl.h	table tls-groups: 'prime192v1'	ECDH-P-192		80	curve=P-192	symbol
+openssl/ssl.h	table tls-groups: 'prime256v1'	ECDH-P-256		128	curve=P-256	symbol
+openssl/ssl.h	table tls-groups: 'secp160r1'	ECDH-secp160r1		80	curve=secp160r1	symbol
+openssl/ssl.h	table tls-groups: 'secp192r1'	ECDH-P-192		80	curve=P-192	symbol
+openssl/ssl.h	table tls-groups: 'secp224r1'	ECDH-P-224		112	curve=P-224	symbol
+openssl/ssl.h	table tls-groups: 'secp256k1'	ECDH-secp256k1		128	curve=secp256k1	symbol
+openssl/ssl.h	table tls-groups: 'secp256r1'	ECDH-P-256		128	curve=P-256	symbol
+openssl/ssl.h	table tls-groups: 'secp256r1mlkem768'	SecP256r1MLKEM768				symbol
+openssl/ssl.h	table tls-groups: 'secp384r1'	ECDH-P-384		192	curve=P-384	symbol
+openssl/ssl.h	table tls-groups: 'secp384r1mlkem1024'	SecP384r1MLKEM1024				symbol
+openssl/ssl.h	table tls-groups: 'secp521r1'	ECDH-P-521		256	curve=P-521	symbol
+openssl/ssl.h	table tls-groups: 'sect163k1'	ECDH-K-163		80	curve=K-163	symbol
+openssl/ssl.h	table tls-groups: 'sect163r2'	ECDH-B-163		80	curve=B-163	symbol
+openssl/ssl.h	table tls-groups: 'sect233k1'	ECDH-K-233		112	curve=K-233	symbol
+openssl/ssl.h	table tls-groups: 'sect233r1'	ECDH-B-233		112	curve=B-233	symbol
+openssl/ssl.h	table tls-groups: 'sect283k1'	ECDH-K-283		128	curve=K-283	symbol
+openssl/ssl.h	table tls-groups: 'sect283r1'	ECDH-B-283		128	curve=B-283	symbol
+openssl/ssl.h	table tls-groups: 'sect409k1'	ECDH-K-409		192	curve=K-409	symbol
+openssl/ssl.h	table tls-groups: 'sect409r1'	ECDH-B-409		192	curve=B-409	symbol
+openssl/ssl.h	table tls-groups: 'sect571k1'	ECDH-K-571		256	curve=K-571	symbol
+openssl/ssl.h	table tls-groups: 'sect571r1'	ECDH-B-571		256	curve=B-571	symbol
+openssl/ssl.h	table tls-groups: 'x25519'	X25519		128		symbol
+openssl/ssl.h	table tls-groups: 'x25519mlkem768'	X25519MLKEM768				symbol
+openssl/ssl.h	table tls-groups: 'x448'	X448		224		symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	AES-128-CCM		128	key_bits=128	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	HKDF-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	AES-128-CCM		128	key_bits=128	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	HKDF-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	AES-128-GCM		128	key_bits=128	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	HKDF-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	AES-256-GCM		256	key_bits=256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	HKDF-SHA-384			hash=SHA-384	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	ChaCha20-Poly1305		256		symbol
+openssl/ssl.h	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	HKDF-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_SHA256_SHA256'	HMAC-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_SHA256_SHA256'	HKDF-SHA-256			hash=SHA-256	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_SHA384_SHA384'	HMAC-SHA-384			hash=SHA-384	symbol
+openssl/ssl.h	table tls13-suites: 'TLS_SHA384_SHA384'	HKDF-SHA-384			hash=SHA-384	symbol

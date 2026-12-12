@@ -48,4 +48,9 @@ void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, EVP_CIPHER_CTX *cctx, EVP_PKEY_CTX *p
   AES_ecb_encrypt(in, out, key, AES_ENCRYPT);  // expect: AES-ECB | encrypt |, library | |
   AES_ecb_encrypt(in, out, key, 0);  // expect: AES-ECB | decrypt |
   BF_set_key(bf, 16, in);  // expect: Blowfish-128 | | 128
+  SSL_CTX_set1_groups_list(s, "X25519:P-256:ffdhe2048");  // expect: ECDH-P-256 | | 128, FFDH-ffdhe2048 | | 112, X25519 | | 128
+  SSL_CTX_set1_groups_list(s, "X25519:?P-256");  // expect: TLS | configure |
+  SSL_CTX_set_ciphersuites(s, "TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256");  // expect: AES-256-GCM | | 256, ChaCha20-Poly1305 | | 256, HKDF-SHA-256 | |, HKDF-SHA-384 | |
+  SSL_CTX_set_ciphersuites(s, "tls_aes_256_gcm_sha384");  // expect: TLS 1.3 | configure |
+  SSL_CTX_set_cipher_list(s, "HIGH:!aNULL");  // expect: TLS | configure |
 }

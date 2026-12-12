@@ -695,3 +695,37 @@ def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
     site = call("Keygen", Literal("RSA"), Literal(2048))
     [[found]] = resolve(catalog, [site])
     assert found.columns == Columns("RSA-2048", "generate-key", "112")
+
+
+def test_a_rule_whose_values_replace_the_classification_needs_no_selected_fact() -> (
+    None
+):
+    entry = {
+        "asset_type": "protocol",
+        "protocol": "tls",
+        "operation": "configure",
+        "arguments": {
+            "2": {
+                "split": {"separator": ":", "join": "list"},
+                "strings": {
+                    "X25519": [{"algorithm": "X25519"}],
+                    "P-256": [{"algorithm": "ECDH", "curve": "P-256"}],
+                },
+            }
+        },
+    }
+    catalog = catalog_with({"Get": entry})
+    site = call("Get", None, Literal("X25519:P-256"))
+    [found] = resolve(catalog, [site])
+    assert cells(found) == [("X25519", "", "128"), ("ECDH-P-256", "", "128")]
+    [found] = resolve(catalog, [call("Get", None, Literal("nope"))])
+    assert cells(found) == [("TLS", "configure", "")]
+
+
+def test_a_rule_with_facts_still_needs_a_selected_fact() -> None:
+    rule = {"strings": {"x": [{"algorithm": "AES"}], "y": {"algorithm": "AES"}}}
+    entry = {"asset_type": "protocol", "protocol": "tls", "arguments": {"1": rule}}
+    assert error({"Get": entry}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1: "
+        "argument 1 selects no fact of this classification"
+    )

@@ -680,13 +680,14 @@ def test_split_merge_combines_the_parts() -> None:
 
 def test_unclassified_and_plain_hits_are_returned_as_they_are() -> None:
     [[found]] = resolved(call("Sha1"))
-    assert found.columns == Columns("SHA-1", "", "")
+    assert found.columns == Columns("SHA-1", "hash", "", "")
     assert found.evidence == ()
 
 
 def test_a_reference_cycle_resolves_without_arguments() -> None:
     sites = [call("NewGCM", SiteValue(1)), call("NewGCM", SiteValue(0))]
-    assert cells(resolved(*sites)[0]) == [("aead", "", "")]
+    [[found], _] = resolved(*sites)
+    assert found.columns == Columns("", "AEAD", "", "")
 
 
 def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
@@ -723,7 +724,9 @@ def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
     )
     site = call("Keygen", Literal("RSA"), Literal(2048))
     [[found]] = resolve(catalog, [site])
-    assert found.columns == Columns("RSA-2048", "generate-key", "112")
+    assert found.columns == Columns(
+        "RSA-2048", "KEM or public-key encryption or signature", "generate-key", "112"
+    )
 
 
 def test_a_rule_whose_values_replace_the_classification_needs_no_selected_fact() -> (

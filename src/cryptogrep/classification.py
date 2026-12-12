@@ -1,7 +1,7 @@
 """
 What a catalog symbol is and does: its classification, the facts that follow
 from it through the registry, and how findings show it (the algorithm,
-operation and bits columns).
+type, operation and bits columns).
 
 A fact is absent (None) when it does not apply, such as the curve of AES, and
 `Unknown` when it applies but is not known. `primitive`, `algorithm` and
@@ -42,8 +42,51 @@ PROTOCOL_NAMES = {
     "acme": "ACME",
 }
 SSL_VERSIONS = {"ssl2": "SSL 2.0", "ssl3": "SSL 3.0"}
-NOT_ALGORITHMS = {
+# How the type column names primitives, related material and asset types.
+PRIMITIVE_NAMES = {
+    "rng": "RNG",
+    "hash": "hash",
+    "xof": "XOF",
+    "mac": "MAC",
+    "block-cipher": "block cipher",
+    "stream-cipher": "stream cipher",
+    "aead": "AEAD",
+    "public-key-encryption": "public-key encryption",
+    "signature": "signature",
+    "key-agreement": "key agreement",
+    "kem": "KEM",
+    "kdf": "KDF",
+    "password-hash": "password hash",
+    "key-wrap": "key wrap",
+    "combiner": "combiner",
+    "non-cryptographic-hash": "non-cryptographic hash",
+}
+MATERIAL_NAMES = {
+    "private-key": "private key",
+    "public-key": "public key",
+    "secret-key": "secret key",
+    "key": "key",
+    "ciphertext": "ciphertext",
+    "signature": "signature value",
+    "digest": "digest",
+    "initialization-vector": "IV",
+    "nonce": "nonce",
+    "seed": "seed",
+    "salt": "salt",
+    "shared-secret": "shared secret",
+    "tag": "tag",
+    "additional-data": "additional data",
+    "password": "password",
+    "credential": "credential",
+    "token": "token",
+    "certificate-signing-request": "CSR",
+    "certificate-revocation-list": "CRL",
+    "key-pair": "key pair",
+    "domain-parameters": "domain parameters",
+}
+ASSET_TYPE_NAMES = {
     "certificate": "certificate",
+    "protocol": "protocol",
     "key-storage": "key storage",
     "encoding": "encoding",
     "utility": "utility",
@@ -730,48 +773,74 @@ class Columns:
     """
 
     algorithm: str
+    type: str
     operation: str
     bits: str
 
 
 def columns(classification: Classification | None, registry: Registry) -> Columns:
     if classification is None:
-        return Columns(UNCLASSIFIED, "", "")
+        return Columns("", UNCLASSIFIED, "", "")
     operation = _show(classification.operation)
     if classification.asset_type is None:
-        return Columns(NOT_AN_ASSET, operation, "")
+        return Columns("", NOT_AN_ASSET, operation, "")
     bits = ""
     if classification.asset_type in ("algorithm", "related-crypto-material"):
         bits = _show(classification.security_bits(registry))
-    return Columns(_algorithm_column(classification, registry), operation, bits)
+    return Columns(
+        _algorithm_column(classification, registry),
+        _type_column(classification, registry),
+        operation,
+        bits,
+    )
 
 
 def _algorithm_column(c: Classification, registry: Registry) -> str:
-    """The most specific thing known about what the finding uses."""
+    """The algorithm, curve or protocol that the finding uses, if known."""
     match c.asset_type:
-        case "algorithm":
+        case "algorithm" | "certificate":
             if isinstance(c.algorithm, str | frozenset):
                 return _algorithm_names(c, c.algorithm, registry)
-            return c.primitive if isinstance(c.primitive, str) else ""
         case "protocol":
-            if not isinstance(c.protocol, str):
-                return "protocol"
-            name = PROTOCOL_NAMES[c.protocol]
-            if not isinstance(c.version, str):
-                return name
-            return SSL_VERSIONS.get(c.version, f"{name} {c.version}")
+            if isinstance(c.protocol, str):
+                name = PROTOCOL_NAMES[c.protocol]
+                if not isinstance(c.version, str):
+                    return name
+                return SSL_VERSIONS.get(c.version, f"{name} {c.version}")
         case "related-crypto-material":
-            if not isinstance(c.related_material, str):
-                return "crypto material"
-            name = c.related_material.replace("-", " ")
             if isinstance(c.algorithm, str | frozenset):
-                return f"{name} ({_algorithm_names(c, c.algorithm, registry)})"
+                return _algorithm_names(c, c.algorithm, registry)
             parameter = c.curve if isinstance(c.curve, str) else c.group
             if isinstance(parameter, str):
-                return f"{name} ({parameter})"
-            return name
+                return parameter
+    return ""
+
+
+def _type_column(c: Classification, registry: Registry) -> str:
+    """
+    What kind of thing the finding uses: an algorithm's primitive, given or
+    else those of its algorithms, the kind of related material, or the
+    asset type.
+    """
+    match c.asset_type:
+        case "algorithm":
+            primitive = c.primitive
+            if primitive is None:
+                primitive = _over_algorithms(
+                    c.algorithm,
+                    lambda a: _single(frozenset(registry.algorithm(a).primitives)),
+                )
+            if isinstance(primitive, str):
+                return PRIMITIVE_NAMES[primitive]
+            if isinstance(primitive, frozenset):
+                return " or ".join(PRIMITIVE_NAMES[p] for p in sorted(primitive))
+            return ""
+        case "related-crypto-material":
+            if isinstance(c.related_material, str):
+                return MATERIAL_NAMES[c.related_material]
+            return ""
         case asset_type:
-            return NOT_ALGORITHMS[str(asset_type)]
+            return ASSET_TYPE_NAMES[str(asset_type)]
 
 
 def _algorithm_names(

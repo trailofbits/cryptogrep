@@ -2,6 +2,7 @@ from typing import Any
 
 import pytest
 
+from cryptogrep import vocabulary
 from cryptogrep.classification import (
     CatalogError,
     Classification,
@@ -26,10 +27,10 @@ def found(data: dict[str, Any]) -> Classification:
     ("data", "expected"),
     [
         # The algorithm, with the parameters its ID does not fix.
-        ({"algorithm": "AES-GCM", "key_bits": 256}, ("AES-256-GCM", "", "256")),
+        ({"algorithm": "AES-GCM", "key_bits": 256}, ("AES-256-GCM", "AEAD", "", "256")),
         (
             {"algorithm": "AES", "mode": "cbc", "key_bits": 128},
-            ("AES-128-CBC", "", "128"),
+            ("AES-128-CBC", "AEAD or block cipher or key wrap or MAC", "", "128"),
         ),
         (
             {
@@ -37,11 +38,16 @@ def found(data: dict[str, Any]) -> Classification:
                 "primitive": "block-cipher",
                 "key_bits": unknown("runtime-value"),
             },
-            ("AES", "", ""),
+            ("AES", "block cipher", "", ""),
         ),
         (
             {"algorithm": "RSA", "key_bits": 1024, "operation": "generate-key"},
-            ("RSA-1024", "generate-key", "80"),
+            (
+                "RSA-1024",
+                "KEM or public-key encryption or signature",
+                "generate-key",
+                "80",
+            ),
         ),
         (
             {
@@ -49,7 +55,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "key_bits": unknown("selected-by-argument", 2),
                 "operation": "generate-key",
             },
-            ("RSA", "generate-key", ""),
+            ("RSA", "KEM or public-key encryption or signature", "generate-key", ""),
         ),
         (
             {
@@ -58,7 +64,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "hash": "SHA-256",
                 "operation": "sign",
             },
-            ("ECDSA-P-256-SHA-256", "sign", "128"),
+            ("ECDSA-P-256-SHA-256", "signature", "sign", "128"),
         ),
         (
             {
@@ -66,63 +72,81 @@ def found(data: dict[str, Any]) -> Classification:
                 "curve": unknown("set-elsewhere"),
                 "operation": "sign",
             },
-            ("ECDSA", "sign", ""),
+            ("ECDSA", "signature", "sign", ""),
         ),
-        ({"algorithm": "FFDH", "group": "ffdhe2048"}, ("FFDH-ffdhe2048", "", "112")),
+        (
+            {"algorithm": "FFDH", "group": "ffdhe2048"},
+            ("FFDH-ffdhe2048", "key agreement", "", "112"),
+        ),
         # HPKE's strength is its DHKEM's curve (RFC 9180, Section 7.1).
         (
             {"algorithm": "HPKE", "curve": "P-256", "hash": "SHA-256"},
-            ("HPKE-P-256-SHA-256", "", "128"),
+            ("HPKE-P-256-SHA-256", "public-key encryption", "", "128"),
         ),
         (
             {"algorithm": "HPKE", "curve": "Curve25519", "hash": "SHA-256"},
-            ("HPKE-Curve25519-SHA-256", "", "128"),
+            ("HPKE-Curve25519-SHA-256", "public-key encryption", "", "128"),
         ),
-        ({"algorithm": "HPKE", "hash": "SHA-256"}, ("HPKE-SHA-256", "", "")),
-        ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "", "")),
-        ({"algorithm": "3DES", "key_bits": 112}, ("3DES-112", "", "80")),
-        ({"algorithm": "DES"}, ("DES", "", "56")),
+        (
+            {"algorithm": "HPKE", "hash": "SHA-256"},
+            ("HPKE-SHA-256", "public-key encryption", "", ""),
+        ),
+        ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "MAC", "", "")),
+        (
+            {"algorithm": "3DES", "key_bits": 112},
+            ("3DES-112", "block cipher", "", "80"),
+        ),
+        ({"algorithm": "DES"}, ("DES", "block cipher", "", "56")),
         (
             {"algorithm": "Ed25519", "operation": ["sign", "verify"]},
-            ("Ed25519", "sign or verify", "128"),
+            ("Ed25519", "signature", "sign or verify", "128"),
         ),
-        ({"algorithm": "SHA-256", "operation": "hash"}, ("SHA-256", "hash", "")),
+        (
+            {"algorithm": "SHA-256", "operation": "hash"},
+            ("SHA-256", "hash", "hash", ""),
+        ),
         (
             {"algorithm": "SHA-256", "operation": unknown("set-elsewhere")},
-            ("SHA-256", "", ""),
+            ("SHA-256", "hash", "", ""),
         ),
         (
             {"algorithm": "OS-RNG", "operation": "generate-random"},
-            ("OS-RNG", "generate-random", ""),
+            ("OS-RNG", "RNG", "generate-random", ""),
         ),
-        ({"algorithm": ["RSA", "ECDSA"]}, ("ECDSA or RSA", "", "")),
+        (
+            {"algorithm": ["RSA", "ECDSA"]},
+            ("ECDSA or RSA", "KEM or public-key encryption or signature", "", ""),
+        ),
         # Bits are unknown when a key length does not decide them.
-        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "", "")),
-        ({"algorithm": "AES", "key_bits": 100}, ("AES-100", "", "")),
+        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "signature", "", "")),
+        (
+            {"algorithm": "AES", "key_bits": 100},
+            ("AES-100", "AEAD or block cipher or key wrap or MAC", "", ""),
+        ),
         (
             {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
-            ("ECDSA or RSA-2048", "", ""),
+            ("ECDSA or RSA-2048", "KEM or public-key encryption or signature", "", ""),
         ),
-        # Else the primitive, with the algorithm unknown; bits only if keyed.
+        # With the algorithm unknown, only the type; bits only if keyed.
         (
             {
                 "primitive": "aead",
                 "mode": "gcm",
                 "algorithm": unknown("selected-by-argument", 1),
             },
-            ("aead", "", ""),
+            ("", "AEAD", "", ""),
         ),
         (
             {"primitive": "hash", "algorithm": unknown("selected-by-receiver")},
-            ("hash", "", ""),
+            ("", "hash", "", ""),
         ),
-        # Else unknown, an empty cell like every unknown fact.
+        # Several possible primitives, joined with `or`.
         (
             {
                 "primitive": ["aead", "block-cipher"],
                 "algorithm": unknown("set-elsewhere"),
             },
-            ("", "", ""),
+            ("", "AEAD or block cipher", "", ""),
         ),
         # Kinds that are not algorithms.
         (
@@ -132,11 +156,11 @@ def found(data: dict[str, Any]) -> Classification:
                 "version": "1.0",
                 "operation": "configure",
             },
-            ("TLS 1.0", "configure", ""),
+            ("TLS 1.0", "protocol", "configure", ""),
         ),
         (
             {"asset_type": "protocol", "protocol": "tls", "version": "ssl3"},
-            ("SSL 3.0", "", ""),
+            ("SSL 3.0", "protocol", "", ""),
         ),
         (
             {
@@ -144,18 +168,18 @@ def found(data: dict[str, Any]) -> Classification:
                 "protocol": "tls",
                 "version": unknown("selected-by-argument", 2),
             },
-            ("TLS", "", ""),
+            ("TLS", "protocol", "", ""),
         ),
         (
             {"asset_type": "certificate", "operation": "parse"},
-            ("certificate", "parse", ""),
+            ("", "certificate", "parse", ""),
         ),
         (
             {
                 "asset_type": "related-crypto-material",
                 "related_material": "private-key",
             },
-            ("private key", "", ""),
+            ("", "private key", "", ""),
         ),
         (
             {
@@ -163,7 +187,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "private-key",
                 "curve": "P-256",
             },
-            ("private key (P-256)", "", "128"),
+            ("P-256", "private key", "", "128"),
         ),
         (
             {
@@ -171,7 +195,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "key-pair",
                 "group": "ffdhe2048",
             },
-            ("key pair (ffdhe2048)", "", "112"),
+            ("ffdhe2048", "key pair", "", "112"),
         ),
         (
             {
@@ -179,7 +203,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "public-key",
                 "curve": unknown("set-elsewhere"),
             },
-            ("public key", "", ""),
+            ("", "public key", "", ""),
         ),
         # Keys whose curve or group is not known.
         (
@@ -189,7 +213,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "curve": unknown("selected-by-argument", 1),
                 "operation": "generate-key",
             },
-            ("key pair", "generate-key", ""),
+            ("", "key pair", "generate-key", ""),
         ),
         (
             {
@@ -197,7 +221,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "private-key",
                 "group": unknown("set-elsewhere"),
             },
-            ("private key", "", ""),
+            ("", "private key", "", ""),
         ),
         (
             {
@@ -205,7 +229,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "domain-parameters",
                 "curve": "P-256",
             },
-            ("domain parameters (P-256)", "", "128"),
+            ("P-256", "domain parameters", "", "128"),
         ),
         # Related material that names its algorithm.
         (
@@ -214,7 +238,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "private-key",
                 "algorithm": "RSA",
             },
-            ("private key (RSA)", "", ""),
+            ("RSA", "private key", "", ""),
         ),
         (
             {
@@ -223,7 +247,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": "RSA",
                 "key_bits": 2048,
             },
-            ("private key (RSA-2048)", "", "112"),
+            ("RSA-2048", "private key", "", "112"),
         ),
         (
             {
@@ -232,7 +256,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": "ECDSA",
                 "curve": "P-256",
             },
-            ("public key (ECDSA-P-256)", "", "128"),
+            ("ECDSA-P-256", "public key", "", "128"),
         ),
         (
             {
@@ -240,7 +264,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "key",
                 "algorithm": ["AES", "DES", "3DES"],
             },
-            ("key (3DES or AES or DES)", "", ""),
+            ("3DES or AES or DES", "key", "", ""),
         ),
         (
             {
@@ -249,7 +273,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": unknown("set-elsewhere"),
                 "curve": "P-256",
             },
-            ("private key (P-256)", "", "128"),
+            ("P-256", "private key", "", "128"),
         ),
         (
             {
@@ -258,7 +282,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": unknown("set-elsewhere"),
                 "group": "ffdhe2048",
             },
-            ("public key (ffdhe2048)", "", "112"),
+            ("ffdhe2048", "public key", "", "112"),
         ),
         (
             {
@@ -267,7 +291,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "algorithm": unknown("set-elsewhere"),
                 "curve": unknown("selected-by-argument", 1),
             },
-            ("private key", "", ""),
+            ("", "private key", "", ""),
         ),
         (
             {
@@ -275,7 +299,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "domain-parameters",
                 "group": "dh2048_256",
             },
-            ("domain parameters (dh2048_256)", "", "112"),
+            ("dh2048_256", "domain parameters", "", "112"),
         ),
         (
             {
@@ -283,19 +307,110 @@ def found(data: dict[str, Any]) -> Classification:
                 "related_material": "domain-parameters",
                 "curve": unknown("selected-by-argument", 1),
             },
-            ("domain parameters", "", ""),
+            ("", "domain parameters", "", ""),
         ),
-        ({"asset_type": "utility", "operation": "compare"}, ("utility", "compare", "")),
-        ({}, ("library", "", "")),
-        ({"note": "memory management"}, ("library", "", "")),
+        # An unknown primitive and algorithm: empty cells, like every unknown fact.
+        (
+            {
+                "primitive": unknown("set-elsewhere"),
+                "algorithm": unknown("set-elsewhere"),
+            },
+            ("", "", "", ""),
+        ),
+        # A certificate shows the algorithm that signs it when known.
+        (
+            {"asset_type": "certificate", "algorithm": "ECDSA", "hash": "SHA-256"},
+            ("ECDSA-SHA-256", "certificate", "", ""),
+        ),
+        (
+            {"asset_type": "protocol", "protocol": unknown("set-elsewhere")},
+            ("", "protocol", "", ""),
+        ),
+        ({"asset_type": "key-storage"}, ("", "key storage", "", "")),
+        (
+            {"asset_type": "encoding", "operation": "parse"},
+            ("", "encoding", "parse", ""),
+        ),
+        # Related material kinds that are written as abbreviations.
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "initialization-vector",
+            },
+            ("", "IV", "", ""),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "certificate-signing-request",
+            },
+            ("", "CSR", "", ""),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "certificate-revocation-list",
+            },
+            ("", "CRL", "", ""),
+        ),
+        (
+            {
+                "asset_type": "related-crypto-material",
+                "related_material": "signature",
+                "algorithm": "Ed25519",
+            },
+            ("Ed25519", "signature value", "", "128"),
+        ),
+        (
+            {"asset_type": "utility", "operation": "compare"},
+            ("", "utility", "compare", ""),
+        ),
+        ({}, ("", "library", "", "")),
+        ({"note": "memory management"}, ("", "library", "", "")),
     ],
 )
-def test_columns(data: dict[str, Any], expected: tuple[str, str, str]) -> None:
+def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> None:
     assert columns(found(data), default_registry()) == Columns(*expected)
 
 
+@pytest.mark.parametrize(
+    ("primitive", "expected"),
+    [
+        ("rng", "RNG"),
+        ("xof", "XOF"),
+        ("mac", "MAC"),
+        ("kdf", "KDF"),
+        ("kem", "KEM"),
+        ("aead", "AEAD"),
+        ("block-cipher", "block cipher"),
+        ("stream-cipher", "stream cipher"),
+        ("public-key-encryption", "public-key encryption"),
+        ("key-agreement", "key agreement"),
+        ("password-hash", "password hash"),
+        ("key-wrap", "key wrap"),
+        ("combiner", "combiner"),
+        ("non-cryptographic-hash", "non-cryptographic hash"),
+    ],
+)
+def test_primitive_types(primitive: str, expected: str) -> None:
+    c = found({"primitive": primitive, "algorithm": unknown("set-elsewhere")})
+    assert columns(c, default_registry()).type == expected
+
+
+def test_every_primitive_and_related_material_has_a_type() -> None:
+    registry = default_registry()
+    for primitive in vocabulary.PRIMITIVES:
+        c = found({"primitive": primitive, "algorithm": unknown("set-elsewhere")})
+        assert columns(c, registry).type
+    for material in vocabulary.RELATED_MATERIALS:
+        c = found(
+            {"asset_type": "related-crypto-material", "related_material": material}
+        )
+        assert columns(c, registry).type
+
+
 def test_unclassified_columns() -> None:
-    assert columns(None, default_registry()) == Columns("unclassified", "", "")
+    assert columns(None, default_registry()) == Columns("", "unclassified", "", "")
 
 
 def test_asset_type_defaults_to_algorithm() -> None:
@@ -603,7 +718,7 @@ def test_a_certificate_may_name_its_algorithm() -> None:
     check_rules({"default": data}, DECLARED, default_registry(), "'f.json'", "m")
     registry = default_registry()
     classification = Classification.from_data(data)
-    assert columns(classification, registry) == Columns("certificate", "", "")
+    assert columns(classification, registry) == Columns("", "certificate", "", "")
     facts = classification.to_dict(registry)
     assert facts["algorithm"] == facts["quantum_safe"] == unknown("runtime-value")
 

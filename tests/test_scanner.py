@@ -160,7 +160,7 @@ def test_scan_reports_findings(scanner: Scanner, tmp_path: Path) -> None:
         "md5.Sum",
         "Sum",
     )
-    assert finding.columns == Columns("MD5", "hash", "")
+    assert finding.columns == Columns("MD5", "hash", "hash", "")
     assert finding.classification == Classification.from_data(MD5["default"])
 
 

@@ -4,20 +4,22 @@ Checks that the reports render byte for byte as cryptogrep 0.2's did. The
 colors on. These deliberate differences are substituted into 0.2's source,
 each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
 
-1. Findings are shown by algorithm, operation and bits instead of one API
-   type. 0.2's evidence type is the algorithm column, or `unknown` when it
-   is empty, as cryptogrep titles that table; for the libraries report it
-   is the three columns joined by tabs. Evidence objects also carry
-   `operation` and `bits`.
-2. The libraries report has the columns Algorithm, Operation, Bits and
-   Calls, with minimum widths 30, 15, 7 and 5, Bits and Calls right-aligned,
-   and one row per (algorithm, operation, bits).
-3. The hotspots report's kind is "Hotspots by algorithm".
+1. Findings are shown by algorithm, type, operation and bits instead of
+   one API type. 0.2's evidence type is the algorithm column, else the type
+   column, else `unknown`, as cryptogrep titles that table; for the
+   libraries report it is the four columns joined by tabs. Evidence objects
+   also carry `type`, `operation` and `bits`.
+2. The libraries report has the columns Algorithm, Type, Operation, Bits
+   and Calls, with minimum widths 30, 15, 15, 7 and 5, Bits and Calls
+   right-aligned, and one row per (algorithm, type, operation, bits).
+3. The hotspots report's kind is "Hotspots by algorithm", and it has the
+   columns Relative path, Type and Calls (minimum widths 50, 15 and 5), with
+   one row per (path, type).
 4. The algorithm report (0.2's API type report) replaces the columns
-   Library and API with Operation and Bits (minimum widths 15 and 7, Bits
-   right-aligned), so its columns are Location, Operation and Bits. Its glob
-   is `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
-   `/`, which algorithm cells never contain; both are given `*`.
+   Library and API with Type, Operation and Bits (minimum widths 15, 15 and
+   7, Bits right-aligned), so its columns are Location, Type, Operation and
+   Bits. Its glob is `fnmatchcase`, which equals 0.2's `PurePath.match` for
+   values without `/`, which titles never contain; both are given `*`.
 5. The location column of the algorithm report: 0.2 showed
    `path:line:column`, cryptogrep shows `path#L12-L14` (`path#L12` for one
    line).
@@ -54,41 +56,61 @@ SUBSTITUTIONS = [
         "        self.column_widths = [50, 5]\n\n"
         "    def get_table(self, evd_types",
         "        super().__init__(allow_list, deny_list)\n"
-        "        self.column_widths = [30, 15, 7, 5]\n\n"
+        "        self.column_widths = [30, 15, 15, 7, 5]\n\n"
         "    def get_table(self, evd_types",
         1,
     ),
     (
         '.with_titles(["API type", "Calls"], color=Color.YELLOW)\n'
         "            .with_alignments([Alignment.LEFT, Alignment.RIGHT])",
-        '.with_titles(["Algorithm", "Operation", "Bits", "Calls"], '
+        '.with_titles(["Algorithm", "Type", "Operation", "Bits", "Calls"], '
         "color=Color.YELLOW)\n"
         "            .with_alignments([Alignment.LEFT, Alignment.LEFT, "
-        "Alignment.RIGHT, Alignment.RIGHT])",
+        "Alignment.LEFT, Alignment.RIGHT, Alignment.RIGHT])",
         1,
     ),
     ("[evd_type, count]", '[*evd_type.split("\\t"), count]', 2),
-    # 3. The hotspots report's kind.
+    # 3. The hotspots report's kind and columns.
     ("(Hotspots by API type)", "(Hotspots by algorithm)", 2),
+    (
+        "        self.column_widths = [50, 5]\n\n    def get_table(self, src_paths",
+        "        self.column_widths = [50, 15, 5]\n\n    def get_table(self, src_paths",
+        1,
+    ),
+    (
+        '.with_titles(["Relative path", "Calls"], color=Color.YELLOW)\n'
+        "            .with_alignments([Alignment.LEFT, Alignment.RIGHT])",
+        '.with_titles(["Relative path", "Type", "Calls"], color=Color.YELLOW)\n'
+        "            .with_alignments([Alignment.LEFT, Alignment.LEFT, "
+        "Alignment.RIGHT])",
+        1,
+    ),
+    (
+        "path_by_type[evd.evidence_type][relative_path] += 1",
+        "path_by_type[evd.evidence_type][(str(relative_path), evd.type)] += 1",
+        1,
+    ),
+    ("table.add_row([src_path, count])", "table.add_row([*src_path, count])", 1),
     # 4. The algorithm report's columns.
     (
         "self.column_widths = [25, 15, 15]",
-        "self.column_widths = [25, 15, 7]",
+        "self.column_widths = [25, 15, 15, 7]",
         1,
     ),
     (
         '.with_titles(["Location", "Library", "API"], color=Color.YELLOW)',
-        '.with_titles(["Location", "Operation", "Bits"], color=Color.YELLOW)',
+        '.with_titles(["Location", "Type", "Operation", "Bits"], color=Color.YELLOW)',
         1,
     ),
     (
         ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT])",
-        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.RIGHT])",
+        ".with_alignments([Alignment.LEFT, Alignment.LEFT, Alignment.LEFT, "
+        "Alignment.RIGHT])",
         1,
     ),
     (
         "table.add_row([location, evd.library_name, evd.matching_str])",
-        "table.add_row([location, evd.operation, evd.bits])",
+        "table.add_row([location, evd.type, evd.operation, evd.bits])",
         1,
     ),
     # 5. The location column.
@@ -150,7 +172,7 @@ def evidence(
 ) -> list[SimpleNamespace]:
     """
     0.2's evidence for `findings`. Its type is the algorithm table's title,
-    or with `all_columns` the three columns joined by tabs (1.).
+    or with `all_columns` the four columns joined by tabs (1.).
     """
     return [
         SimpleNamespace(
@@ -158,12 +180,14 @@ def evidence(
             evidence_type="\t".join(
                 (
                     finding.columns.algorithm,
+                    finding.columns.type,
                     finding.columns.operation,
                     finding.columns.bits,
                 )
             )
             if all_columns
             else title(finding),
+            type=finding.columns.type,
             operation=finding.columns.operation,
             bits=finding.columns.bits,
             source_path=finding.location.path,
@@ -179,7 +203,7 @@ def evidence(
 
 def title(finding: Finding) -> str:
     """The title of the finding's table in the hotspots and algorithm reports."""
-    return finding.columns.algorithm or "unknown"
+    return finding.columns.algorithm or finding.columns.type or "unknown"
 
 
 def finding(
@@ -297,7 +321,8 @@ def test_synthetic_findings_cover_the_columns() -> None:
 
 def row(finding: Finding) -> str:
     columns = finding.columns
-    return "\t".join((columns.algorithm, columns.operation, columns.bits))
+    cells = (columns.algorithm, columns.type, columns.operation, columns.bits)
+    return "\t".join(cells)
 
 
 FLAGGED_REPORTS: dict[
@@ -314,7 +339,14 @@ FLAGGED_REPORTS: dict[
         title,
     ),
 }
-FLAGGED = {"SHA-1\thash\t", "DES\tencrypt\t56", "SHA-1", "DES", "MD5\thash\t", "MD5"}
+FLAGGED = {
+    "SHA-1\thash\thash\t",
+    "DES\tblock cipher\tencrypt\t56",
+    "SHA-1",
+    "DES",
+    "MD5\thash\thash\t",
+    "MD5",
+}
 DENY_LIST = [f"^{re.escape(s)}$" for s in FLAGGED]
 
 

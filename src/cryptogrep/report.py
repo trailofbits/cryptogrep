@@ -18,7 +18,8 @@ from .model import Finding
 from .policy import PolicyResult, Status
 
 HOTSPOT_LIMIT = 10
-# The title of the tables of uses whose algorithm or operation is unknown.
+# The title of the tables of uses whose algorithm and type, or whose
+# operation, are unknown.
 UNKNOWN = "unknown"
 
 # Whether a finding is highlighted: policies flag it. Nothing is by default.
@@ -83,12 +84,16 @@ def _by_count(counts: Counter[K]) -> list[tuple[K, int]]:
 
 
 def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
-    """The algorithms used from each library, with their operations and bits."""
-    counts: dict[str, Counter[tuple[str, str, str]]] = defaultdict(Counter)
-    flagged_rows: set[tuple[str, tuple[str, str, str]]] = set()
+    """
+    The algorithms used from each library, with their types, operations and
+    bits.
+    """
+    counts: dict[str, Counter[tuple[str, str, str, str]]] = defaultdict(Counter)
+    flagged_rows: set[tuple[str, tuple[str, str, str, str]]] = set()
     for finding in findings:
         cells = (
             finding.columns.algorithm,
+            finding.columns.type,
             finding.columns.operation,
             finding.columns.bits,
         )
@@ -101,55 +106,66 @@ def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -
             library,
             "API use by library",
             False,
-            ["Algorithm", "Operation", "Bits", "Calls"],
-            {2, 3},
+            ["Algorithm", "Type", "Operation", "Bits", "Calls"],
+            {3, 4},
         )
         for cells, count in _by_count(rows):
             table.rows.append(([*cells, str(count)], (library, cells) in flagged_rows))
         tables.append(table)
-    return render(tables, [30, 15, 7, 5])
+    return render(tables, [30, 15, 15, 7, 5])
 
 
 def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
-    """The files with the most uses of each algorithm."""
-    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    """The files with the most uses of each algorithm, by type."""
+    counts: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
     flagged_algorithms: set[str] = set()
     for finding in findings:
-        counts[_algorithm_title(finding)][str(finding.relative_path)] += 1
+        row = (str(finding.relative_path), finding.columns.type)
+        counts[_algorithm_title(finding)][row] += 1
         if flagged(finding):
             flagged_algorithms.add(_algorithm_title(finding))
     tables = []
-    for algorithm, paths in sorted(counts.items()):
+    for algorithm, rows in sorted(counts.items()):
         table = Table(
             algorithm,
             "Hotspots by algorithm",
             algorithm in flagged_algorithms,
-            ["Relative path", "Calls"],
-            {1},
+            ["Relative path", "Type", "Calls"],
+            {2},
         )
-        for path, count in _by_count(paths)[:HOTSPOT_LIMIT]:
-            table.rows.append(([path, str(count)], False))
+        for (path, kind), count in _by_count(rows)[:HOTSPOT_LIMIT]:
+            table.rows.append(([path, kind, str(count)], False))
         tables.append(table)
-    return render(tables, [50, 5])
+    return render(tables, [50, 15, 5])
 
 
 def _algorithm_title(finding: Finding) -> str:
-    """The title of a finding's algorithm table: its cell, or `unknown`."""
-    return finding.columns.algorithm or UNKNOWN
+    """
+    The title of a finding's algorithm table: its algorithm cell, else its
+    type cell, else `unknown`.
+    """
+    return finding.columns.algorithm or finding.columns.type or UNKNOWN
 
 
 def algorithm_report(
     findings: Sequence[Finding], pattern: str = "*", flagged: Flagged = _nothing
 ) -> str:
-    """Every use of each algorithm matching `pattern`, a glob."""
+    """
+    Every use of each algorithm matching `pattern`, a glob, and of each type
+    of the uses without an algorithm.
+    """
     selected: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
         if fnmatchcase(_algorithm_title(finding), pattern):
             selected[_algorithm_title(finding)].append(finding)
     return _matches_by_location(
         sorted(selected.items()),
-        ["Location", "Operation", "Bits"],
-        lambda finding: [finding.columns.operation, finding.columns.bits],
+        ["Location", "Type", "Operation", "Bits"],
+        lambda finding: [
+            finding.columns.type,
+            finding.columns.operation,
+            finding.columns.bits,
+        ],
         flagged,
     )
 
@@ -171,8 +187,12 @@ def operation_report(
     order = [*vocabulary.OPERATIONS, UNKNOWN]
     return _matches_by_location(
         sorted(selected.items(), key=lambda entry: order.index(entry[0])),
-        ["Location", "Algorithm", "Bits"],
-        lambda finding: [finding.columns.algorithm, finding.columns.bits],
+        ["Location", "Algorithm", "Type", "Bits"],
+        lambda finding: [
+            finding.columns.algorithm,
+            finding.columns.type,
+            finding.columns.bits,
+        ],
         flagged,
     )
 
@@ -211,7 +231,7 @@ def _matches_by_location(
         for finding in _by_location(matches):
             table.rows.append(([_location(finding), *cells(finding)], flagged(finding)))
         tables.append(table)
-    return render(tables, [25, 15, 7])
+    return render(tables, [25, 15, 15, 7])
 
 
 def _by_location(findings: Sequence[Finding]) -> list[Finding]:
@@ -253,7 +273,7 @@ def policy_report(
                     violations[(index, rules.index(rule_result.rule))].append(finding)
             elif result.status is Status.UNKNOWN:
                 undecided[index].append((finding, result))
-    columns = ["Location", "Algorithm", "Operation", "Bits"]
+    columns = ["Location", "Algorithm", "Type", "Operation", "Bits"]
     violation_tables = []
     for index, rule_index in sorted(violations):
         rule = policies[index].policy.rules[rule_index]
@@ -262,7 +282,7 @@ def policy_report(
             "Policy violations",
             True,
             columns,
-            {3},
+            {4},
         )
         for finding in _by_location(violations[(index, rule_index)]):
             table.rows.append((_policy_cells(finding), False))
@@ -275,14 +295,20 @@ def policy_report(
             "Unknown",
             any(result.flagged for _, result in entries),
             columns,
-            {3},
+            {4},
         )
         for finding, _ in sorted(entries, key=lambda pair: _location_key(pair[0])):
             table.rows.append((_policy_cells(finding), False))
         unknown_tables.append(table)
-    return render([*violation_tables, *unknown_tables], [25, 30, 15, 7])
+    return render([*violation_tables, *unknown_tables], [25, 30, 15, 15, 7])
 
 
 def _policy_cells(finding: Finding) -> list[str]:
     columns = finding.columns
-    return [_location(finding), columns.algorithm, columns.operation, columns.bits]
+    return [
+        _location(finding),
+        columns.algorithm,
+        columns.type,
+        columns.operation,
+        columns.bits,
+    ]

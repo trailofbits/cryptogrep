@@ -4,9 +4,10 @@ built-in catalogs and checks the findings against annotations in the file.
 
 A line annotated `// expect: <finding>, <finding>` (or with `#` comments)
 must produce exactly those findings, each once per listing; every other line
-must produce none. A finding is written as its three report cells,
-`<algorithm> | <operation> | <bits>`, where empty cells, including unknown
-values, stay empty (for example `SHA-256 | hash |` and `AES | |`).
+must produce none. A finding is written as its four report cells,
+`<algorithm> | <type> | <operation> | <bits>`, where empty cells, including
+unknown values, stay empty (for example `SHA-256 | hash | hash |` and
+`AES | block cipher | |`).
 """
 
 import re
@@ -33,8 +34,8 @@ def fixture_files() -> list[tuple[str, Path]]:
 
 
 def parse_columns(item: str) -> Columns:
-    algorithm, operation, bits = (cell.strip() for cell in item.split("|"))
-    return Columns(algorithm, operation, bits)
+    algorithm, type, operation, bits = (cell.strip() for cell in item.split("|"))
+    return Columns(algorithm, type, operation, bits)
 
 
 def expected_findings(text: str) -> dict[int, Counter[Columns]]:
@@ -48,9 +49,17 @@ def expected_findings(text: str) -> dict[int, Counter[Columns]]:
 
 
 def test_expectations_are_multisets() -> None:
-    text = "x\nf()  // expect: AES | | 128, AES | | 128, SHA-256 | hash |\n"
+    text = (
+        "x\nf()  // expect: AES | AEAD | | 128, AES | AEAD | | 128, "
+        "SHA-256 | hash | hash |\n"
+    )
     assert expected_findings(text) == {
-        2: Counter({Columns("AES", "", "128"): 2, Columns("SHA-256", "hash", ""): 1})
+        2: Counter(
+            {
+                Columns("AES", "AEAD", "", "128"): 2,
+                Columns("SHA-256", "hash", "hash", ""): 1,
+            }
+        )
     }
 
 

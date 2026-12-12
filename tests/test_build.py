@@ -255,7 +255,8 @@ def test_a_built_catalog_finds_uses_of_the_library(tmp_path: Path) -> None:
         "Seal",
     )
     assert finding.classification is None
-    assert finding.columns.algorithm == "unclassified"
+    assert finding.columns.algorithm == ""
+    assert finding.columns.type == "unclassified"
 
 
 def test_go_definitions_with_type_facts(tmp_path: Path) -> None:

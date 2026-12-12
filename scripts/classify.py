@@ -45,7 +45,7 @@ ACCEPTANCE = REPOSITORY / "tests" / "acceptance"
 SNAPSHOTS = "tests/snapshots"
 # cryptogrep 0.2, whose API types are the drafting hints.
 HINTS_COMMIT = "2ff9205"
-# Facts that the algorithm and operation columns already show.
+# Facts that the type and operation columns always show.
 SHOWN = ("asset_type", "operation")
 
 
@@ -191,13 +191,13 @@ def reflects(c: Classification, id: str, registry: Registry) -> bool:
 # Shared views ------------------------------------------------------------
 
 
-def cells(c: Classification | None, registry: Registry) -> tuple[str, str, str]:
+def cells(c: Classification | None, registry: Registry) -> tuple[str, str, str, str]:
     shown = columns(c, registry)
-    return shown.algorithm, shown.operation, shown.bits
+    return shown.algorithm, shown.type, shown.operation, shown.bits
 
 
 def other_facts(c: Classification) -> list[tuple[str, object]]:
-    """The facts that the three columns do not show."""
+    """The facts other than the asset type, operation and a known algorithm."""
     facts = []
     for field in dataclasses.fields(c):
         value = getattr(c, field.name)
@@ -595,7 +595,11 @@ def acceptance_problems(library: Library, acceptance: Path) -> list[str]:
         # A symbol with several classifications passes if one of them does.
         found = [
             dict(
-                zip(("algorithm", "operation", "bits"), cells(c, registry), strict=True)
+                zip(
+                    ("algorithm", "type", "operation", "bits"),
+                    cells(c, registry),
+                    strict=True,
+                )
             )
             for c in library.resolve(module, symbol) or (None,)
         ]
@@ -647,13 +651,13 @@ def review(library: Library, changed_since: str | None) -> int:
                 attention.append(_attention(library, module, symbol, rule, c, why))
     number = 0
     print("## Needs attention\n")
-    print(_row(["#", "Module", "Symbol", "Rule", "Algorithm", "Why"]))
-    print(_row(["---"] * 6).replace(" ", ""))
+    print(_row(["#", "Module", "Symbol", "Rule", "Algorithm", "Type", "Why"]))
+    print(_row(["---"] * 7).replace(" ", ""))
     for row in attention:
         number += 1
         print(_row([str(number), *row]))
     print("\n## Rules\n")
-    headers = ["#", "Module", "Rule", "Algorithm", "Operation", "Bits"]
+    headers = ["#", "Module", "Rule", "Algorithm", "Type", "Operation", "Bits"]
     headers += ["Other facts", "Symbols", "Examples", "Note"]
     print(_row(headers))
     print(_row(["---"] * len(headers)).replace(" ", ""))
@@ -664,33 +668,33 @@ def review(library: Library, changed_since: str | None) -> int:
         # One row per classification of the rule.
         for c in _classifications(library.rules[module], rule):
             number += 1
-            algorithm, operation, bits = cells(c, library.registry)
+            algorithm, type, operation, bits = cells(c, library.registry)
             facts = ", ".join(
                 f"{k}: {_value(v, '{reason} (argument {argument})')}"
                 for k, v in other_facts(c)
             )
             examples = "" if rule[0] == "symbol" else _examples(covered)
             note = library.notes.get((module, _rule_key(*rule)), "")
-            row = [str(number), f"`{module}`", _rule_text(rule), algorithm]
+            row = [str(number), f"`{module}`", _rule_text(rule), algorithm, type]
             row += [operation, bits, facts, str(len(covered)), examples, note]
             print(_row(row))
     rows = argument_rows(library)
     if rows:
         print("\n## Argument rules\n")
-        headers = ["#", "Module", "Value", "Algorithm", "Operation", "Bits"]
+        headers = ["#", "Module", "Value", "Algorithm", "Type", "Operation", "Bits"]
         headers += ["Other facts"]
         print(_row(headers))
         print(_row(["---"] * len(headers)).replace(" ", ""))
         for row in rows:
             for c in row.found:
                 number += 1
-                algorithm, operation, bits = cells(c, library.registry)
+                algorithm, type, operation, bits = cells(c, library.registry)
                 facts = ", ".join(
                     f"{k}: {_value(v, '{reason} (argument {argument})')}"
                     for k, v in other_facts(c)
                 )
                 fields = [str(number), f"`{row.module}`", row.label, algorithm]
-                print(_row([*fields, operation, bits, facts]))
+                print(_row([*fields, type, operation, bits, facts]))
     return 0
 
 
@@ -712,8 +716,10 @@ def _attention(
     c: tuple[Classification, ...],
     why: str,
 ) -> list[str]:
-    algorithm = ", ".join(cells(one, library.registry)[0] for one in c or (None,))
-    return [f"`{module}`", f"`{symbol}`", _rule_text(rule), algorithm, why]
+    shown = [cells(one, library.registry) for one in c or (None,)]
+    algorithm = ", ".join(cell[0] for cell in shown)
+    type = ", ".join(cell[1] for cell in shown)
+    return [f"`{module}`", f"`{symbol}`", _rule_text(rule), algorithm, type, why]
 
 
 def _row(cells: Sequence[str]) -> str:

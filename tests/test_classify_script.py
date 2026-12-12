@@ -52,6 +52,11 @@ def catalogs(tmp_path: Path) -> Path:
     return tmp_path / "catalogs"
 
 
+# The type cells of AES and RSA, which have several primitives.
+AES_TYPES = "AEAD or block cipher or key wrap or MAC"
+RSA_TYPES = "KEM or public-key encryption or signature"
+
+
 def run(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(SCRIPT), *map(str, arguments)],
@@ -65,11 +70,13 @@ def test_snapshot(catalogs: Path) -> None:
     result = run("snapshot", "go", "x", "--catalogs", catalogs)
     assert result.returncode == 0, result.stderr
     assert result.stdout == (
-        "x/cipher\tHelper\tlibrary\t\t\t\tdefault\n"
-        "x/cipher\tNewAES\tAES\t\t\tkey_bits=runtime-value\tprefix:New\n"
-        "x/cipher\tNewDES\tAES\t\t\tkey_bits=runtime-value\tprefix:New\n"
-        "x/cipher\tOpen\tAES-GCM\tdecrypt\t\t\tsymbol\n"
-        "x/hash\tSHA256Sum\tunclassified\t\t\t\t\n"
+        "x/cipher\tHelper\t\tlibrary\t\t\t\tdefault\n"
+        f"x/cipher\tNewAES\tAES\t{AES_TYPES}\t\t\tkey_bits=runtime-value"
+        "\tprefix:New\n"
+        f"x/cipher\tNewDES\tAES\t{AES_TYPES}\t\t\tkey_bits=runtime-value"
+        "\tprefix:New\n"
+        "x/cipher\tOpen\tAES-GCM\tAEAD\tdecrypt\t\t\tsymbol\n"
+        "x/hash\tSHA256Sum\t\tunclassified\t\t\t\t\n"
     )
 
 
@@ -249,22 +256,24 @@ def test_review(catalogs: Path) -> None:
         "\n"
         "## Needs attention\n"
         "\n"
-        "| # | Module | Symbol | Rule | Algorithm | Why |\n"
-        "|---|---|---|---|---|---|\n"
-        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES | names DES |\n"
-        "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM "
+        "| # | Module | Symbol | Rule | Algorithm | Type | Why |\n"
+        "|---|---|---|---|---|---|---|\n"
+        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES "
+        f"| {AES_TYPES} | names DES |\n"
+        "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM | AEAD "
         "| UNSURE: maybe encrypt |\n"
-        "| 3 | `x/hash` | `SHA256Sum` | | unclassified | no rule |\n"
+        "| 3 | `x/hash` | `SHA256Sum` | | | unclassified | no rule |\n"
         "\n"
         "## Rules\n"
         "\n"
-        "| # | Module | Rule | Algorithm | Operation | Bits | Other facts "
+        "| # | Module | Rule | Algorithm | Type | Operation | Bits | Other facts "
         "| Symbols | Examples | Note |\n"
-        "|---|---|---|---|---|---|---|---|---|---|\n"
-        "| 4 | `x/cipher` | default | library | | | | 1 | `Helper` | helpers |\n"
-        "| 5 | `x/cipher` | prefix `New` | AES | | "
+        "|---|---|---|---|---|---|---|---|---|---|---|\n"
+        "| 4 | `x/cipher` | default | | library | | | | 1 | `Helper` "
+        "| helpers |\n"
+        f"| 5 | `x/cipher` | prefix `New` | AES | {AES_TYPES} | | "
         "| key_bits: runtime-value | 2 | `NewAES`, `NewDES` | |\n"
-        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | decrypt | | | 1 | "
+        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | AEAD | decrypt | | | 1 | "
         "| UNSURE: maybe encrypt |\n"
     )
 
@@ -273,7 +282,7 @@ def test_review_shows_facts_selected_by_arguments() -> None:
     result = run("review", "go", "crypto")
     assert result.returncode == 0, result.stderr
     assert (
-        "| `crypto/cipher` | prefix `NewGCM` | aead | | "
+        "| `crypto/cipher` | prefix `NewGCM` | | AEAD | | "
         "| primitive: aead, algorithm: selected-by-argument (argument 1), mode: gcm |"
     ) in result.stdout
 
@@ -424,11 +433,12 @@ def test_snapshot_and_review_list_each_of_several_classifications(
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(several))
     result = run("snapshot", "go", "x", "--catalogs", catalogs)
     assert (
-        "x/cipher\tNewDES\tDES\t\t56\t\tsymbol\nx/cipher\tNewDES\tSHA-1\t\t\t\tsymbol\n"
+        "x/cipher\tNewDES\tDES\tblock cipher\t\t56\t\tsymbol\n"
+        "x/cipher\tNewDES\tSHA-1\thash\t\t\t\tsymbol\n"
     ) in result.stdout
     review = run("review", "go", "x", "--catalogs", catalogs).stdout
-    assert "| symbol `NewDES` | DES |" in review
-    assert "| symbol `NewDES` | SHA-1 |" in review
+    assert "| symbol `NewDES` | DES | block cipher |" in review
+    assert "| symbol `NewDES` | SHA-1 | hash |" in review
     check = run("check", "go", "x", "--catalogs", catalogs)
     assert check.stdout == "unclassified: x/hash.SHA256Sum\n"
 
@@ -573,23 +583,29 @@ def test_snapshot_lists_argument_rules_and_table_values(
     result = run("snapshot", "cpp", "x", "--catalogs", argument_catalogs)
     assert result.returncode == 0, result.stderr
     lines = result.stdout.splitlines()
-    assert "x/evp\tEncrypt #1 PAD_OAEP\tRSAES-OAEP\tencrypt\t\t\tsymbol" in lines
     assert (
-        "x/evp\tFetch #1 table ciphers\t\t\t\tprimitive=aead,block-cipher;"
+        "x/evp\tEncrypt #1 PAD_OAEP\tRSAES-OAEP\tpublic-key encryption\tencrypt"
+        "\t\t\tsymbol"
+    ) in lines
+    assert (
+        "x/evp\tFetch #1 table ciphers\t\tAEAD or block cipher\t\t\t"
+        "primitive=aead,block-cipher;"
         "algorithm=selected-by-argument:1;mode=selected-by-argument:1;"
         "key_bits=selected-by-argument:1\tsymbol"
     ) in lines
     assert (
-        "x/evp\tGenerate #2 integer → key_bits\tRSA\tgenerate-key\t"
+        f"x/evp\tGenerate #2 integer → key_bits\tRSA\t{RSA_TYPES}"
+        "\tgenerate-key\t"
         "\tkey_bits=selected-by-argument:2\tsymbol"
     ) in lines
     # A value that says nothing about the key length leaves it unknown.
     assert (
-        "x/evp\tGenerate #2 0\tRSA\tgenerate-key\t"
+        f"x/evp\tGenerate #2 0\tRSA\t{RSA_TYPES}"
+        "\tgenerate-key\t"
         "\tkey_bits=selected-by-argument:2\tsymbol"
     ) in lines
     assert (
-        "x/evp\ttable ciphers: 'des-ede3-cbc'\t3DES-168-CBC\t\t112"
+        "x/evp\ttable ciphers: 'des-ede3-cbc'\t3DES-168-CBC\tblock cipher\t\t112"
         "\tprimitive=block-cipher;mode=cbc;key_bits=168\tsymbol"
     ) in lines
 
@@ -610,6 +626,5 @@ def test_review_lists_argument_rules(argument_catalogs: Path) -> None:
     assert result.returncode == 0, result.stderr
     assert "## Argument rules" in result.stdout
     assert "| `x/evp` | Fetch #1 table ciphers |" in result.stdout
-    assert "| `x/evp` | table ciphers: 'aes-128-gcm' | AES-128-GCM | | 128 |" in (
-        result.stdout
-    )
+    row = "| `x/evp` | table ciphers: 'aes-128-gcm' | AES-128-GCM | AEAD | | 128 |"
+    assert row in result.stdout

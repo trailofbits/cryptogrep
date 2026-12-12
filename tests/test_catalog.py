@@ -82,7 +82,7 @@ def test_hits_keep_facts_selected_by_arguments() -> None:
             {"hash": {"unknown": "selected-by-argument", "argument": 1}}
         ).hash
     )
-    assert shown(found) == Columns("HMAC", "", "")
+    assert shown(found) == Columns("HMAC", "MAC", "", "")
 
 
 def test_lookup_uses_alternative_paths_without_duplicates() -> None:
@@ -112,9 +112,11 @@ def test_a_symbol_of_two_libraries_gives_two_hits() -> None:
 
 def test_ignored_algorithms() -> None:
     ignoring = catalog(ignore_algorithms=re.compile("^hash$|SHA", re.IGNORECASE))
-    assert ignoring.ignores(Columns("SHA-512", "hash", ""))
-    assert not ignoring.ignores(Columns("HMAC", "", ""))
-    assert not catalog().ignores(Columns("SHA-512", "hash", ""))
+    assert ignoring.ignores(Columns("SHA-512", "hash", "hash", ""))
+    assert not ignoring.ignores(Columns("HMAC", "MAC", "", ""))
+    assert not catalog().ignores(Columns("SHA-512", "hash", "hash", ""))
+    # Only the algorithm cell is matched, never the type.
+    assert not ignoring.ignores(Columns("", "hash", "hash", ""))
 
 
 def write(path: Path, data: object) -> Path:
@@ -132,7 +134,7 @@ def test_add_dirs_loads_classifications_after_every_catalog(tmp_path: Path) -> N
     loaded = Catalog()
     loaded.add_dirs([builtin, extra, tmp_path / "missing"])
     [found] = loaded.lookup(symbol("Sum384", "crypto/sha512"))
-    assert shown(found) == Columns("SHA-512", "hash", "")
+    assert shown(found) == Columns("SHA-512", "hash", "hash", "")
 
 
 def test_add_dirs_checks_schemas_except_in_prevalidated_directories(
@@ -248,7 +250,7 @@ def test_two_files_can_classify_different_rules_of_a_module() -> None:
     assert shown(loaded.lookup(symbol("New", "crypto/sha512"))[0]).algorithm == (
         "SHA-512"
     )
-    assert shown(loaded.lookup(symbol("Sum512", "crypto/sha512"))[0]).algorithm == (
+    assert shown(loaded.lookup(symbol("Sum512", "crypto/sha512"))[0]).type == (
         "library"
     )
 

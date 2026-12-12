@@ -358,3 +358,21 @@ def test_the_implementation_of_overloads_is_left_out(tmp_path: Path) -> None:
     )
     modules = build(tmp_path, {"m.py": code})
     assert modules["m"]["returns"] == {"Cipher.encryptor": [ref("m", "Context")]}
+
+
+def test_class_variables_of_the_class_itself_are_constants(tmp_path: Path) -> None:
+    code = (
+        "import typing\n"
+        "class Encoding:\n"
+        "    PEM: typing.ClassVar[Encoding]\n"
+        "    DER: typing.ClassVar['Encoding']\n"
+        "    name: typing.ClassVar[str]\n"
+        "    other: Encoding\n"
+    )
+    modules = build(tmp_path, {"m.pyi": code})
+    assert modules["m"]["symbols"] == ["Encoding", "Encoding.DER", "Encoding.PEM"]
+    assert modules["m"]["fields"] == {
+        "Encoding.DER": ref("m", "Encoding"),
+        "Encoding.PEM": ref("m", "Encoding"),
+        "Encoding.other": ref("m", "Encoding"),
+    }

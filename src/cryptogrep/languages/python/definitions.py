@@ -476,7 +476,14 @@ class Definitions:
         if prefix:
             if declared is None and right is not None:
                 declared = self.constructed(right)
-            self.add(name, private=private, value_type=declared, is_field=True)
+            # `PEM: ClassVar[Encoding]` in `class Encoding`: a named instance
+            # of the class, like an enum member.
+            member = (
+                annotation is not None
+                and self.head(annotation) == "ClassVar"
+                and declared == TypeRef(self.module, owner or "")
+            )
+            self.add(name, private=private, value_type=declared, is_field=not member)
             return {name}
         if declared is not None:
             self.add(name, value_type=declared)
@@ -498,6 +505,16 @@ class Definitions:
             self.add(name, value_type=self.constructed(right) if right else None)
             return {name}
         return set()
+
+    def head(self, annotation: tree_sitter.Node) -> str:
+        """The name of a generic annotation's type: `ClassVar` in `t.ClassVar[X]`."""
+        node: tree_sitter.Node | None = annotation
+        while node is not None and node.type == "type":
+            node = node.named_children[0] if node.named_children else None
+        if node is None or node.type not in ("generic_type", "subscript"):
+            return ""
+        head = _field(node, "type" if node.type == "generic_type" else "value")
+        return "" if head is None else self.text(head).rpartition(".")[2]
 
     def constructed(self, node: tree_sitter.Node) -> TypeRef | None:
         """The type of a value written as a call of a class: `X = Backend()`."""

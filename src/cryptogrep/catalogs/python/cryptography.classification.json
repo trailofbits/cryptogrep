@@ -1,0 +1,2300 @@
+{
+    "library": "cryptography",
+    "version": 3,
+    "modules": {
+        "cryptography.cobblestone": {
+            "version": "51.0.1",
+            "symbols": {
+                "Cobblestone128Decryptor": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone128Decryptor.finalize": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone128Decryptor.update": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone128Decryptor.update_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone128Encryptor": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone128Encryptor.finalize": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone128Encryptor.generate_key": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "generate-key"
+                },
+                "Cobblestone128Encryptor.update": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone128Encryptor.update_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "UNSURE: Cobblestone-128 (C2SP chunked encryption: SHA-512 and AES-128-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone256Decryptor": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone256Decryptor.finalize": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone256Decryptor.update": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone256Decryptor.update_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "decrypt"
+                },
+                "Cobblestone256Encryptor": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone256Encryptor.finalize": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone256Encryptor.generate_key": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "generate-key"
+                },
+                "Cobblestone256Encryptor.update": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                },
+                "Cobblestone256Encryptor.update_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "UNSURE: Cobblestone-256 (C2SP chunked encryption: SHA-512 and AES-256-GCM); the registry has no Cobblestone, so it shows AES-GCM",
+                    "operation": "encrypt"
+                }
+            }
+        },
+        "cryptography.fernet": {
+            "version": "51.0.1",
+            "symbols": {
+                "Fernet": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like"
+                },
+                "Fernet.decrypt": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "decrypt"
+                },
+                "Fernet.decrypt_at_time": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "decrypt"
+                },
+                "Fernet.encrypt": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "encrypt"
+                },
+                "Fernet.encrypt_at_time": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "encrypt"
+                },
+                "Fernet.extract_timestamp": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; checks the token's HMAC and returns its timestamp",
+                    "operation": "inspect"
+                },
+                "Fernet.generate_key": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "generate-key"
+                },
+                "InvalidToken": {
+                    "note": "an exception type"
+                },
+                "MultiFernet": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like"
+                },
+                "MultiFernet.decrypt": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "decrypt"
+                },
+                "MultiFernet.decrypt_at_time": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "decrypt"
+                },
+                "MultiFernet.encrypt": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "encrypt"
+                },
+                "MultiFernet.encrypt_at_time": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like",
+                    "operation": "encrypt"
+                },
+                "MultiFernet.extract_timestamp": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; checks the token's HMAC and returns its timestamp",
+                    "operation": "inspect"
+                },
+                "MultiFernet.rotate": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256",
+                    "note": "UNSURE: Fernet tokens (AES-128-CBC, then HMAC-SHA-256 over the token); the registry has no Fernet, so it shows the AEAD it is built like; decrypts a token and encrypts it again under the first key",
+                    "operation": [
+                        "decrypt",
+                        "encrypt"
+                    ]
+                }
+            }
+        },
+        "cryptography.hazmat.decrepit.ciphers.algorithms": {
+            "version": "51.0.1",
+            "symbols": {
+                "ARC4": {
+                    "algorithm": "RC4",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "Blowfish": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "CAST5": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "Camellia": {
+                    "algorithm": "CAMELLIA",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "IDEA": {
+                    "algorithm": "IDEA",
+                    "primitive": "block-cipher"
+                },
+                "RC2": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "SEED": {
+                    "algorithm": "SEED",
+                    "primitive": "block-cipher"
+                },
+                "TripleDES": {
+                    "algorithm": "3DES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "2TDEA or 3TDEA by the key's length; an 8-byte key is single DES"
+                }
+            }
+        },
+        "cryptography.hazmat.decrepit.ciphers.modes": {
+            "version": "51.0.1",
+            "symbols": {
+                "CFB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cfb"
+                },
+                "CFB8": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cfb",
+                    "note": "CFB with 8-bit segments"
+                },
+                "OFB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ofb"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.ciphers": {
+            "version": "51.0.1",
+            "symbols": {
+                "AEADCipherContext": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "AEADCipherContext.authenticate_additional_data": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "adds associated data to the tag"
+                },
+                "AEADCipherContext.finalize": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "AEADCipherContext.reset_nonce": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "sets a new nonce for the next message"
+                },
+                "AEADCipherContext.update": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "AEADCipherContext.update_into": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "AEADDecryptionContext": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AEADDecryptionContext.authenticate_additional_data": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt",
+                    "note": "adds associated data to the tag"
+                },
+                "AEADDecryptionContext.finalize": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AEADDecryptionContext.finalize_with_tag": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt",
+                    "note": "finishes decryption and checks the tag (argument 1)"
+                },
+                "AEADDecryptionContext.reset_nonce": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "sets a new nonce for the next message"
+                },
+                "AEADDecryptionContext.update": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AEADDecryptionContext.update_into": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AEADEncryptionContext": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AEADEncryptionContext.authenticate_additional_data": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt",
+                    "note": "adds associated data to the tag"
+                },
+                "AEADEncryptionContext.finalize": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AEADEncryptionContext.reset_nonce": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "sets a new nonce for the next message"
+                },
+                "AEADEncryptionContext.update": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AEADEncryptionContext.update_into": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "BlockCipherAlgorithm": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of block cipher objects"
+                },
+                "Cipher": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "note": "argument 1 (algorithms.AES(key), ...) is the cipher and argument 2 (modes.CBC(iv), ...) the mode; encryptor() or decryptor() picks the operation"
+                },
+                "Cipher.decryptor": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "Cipher.encryptor": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "CipherAlgorithm": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of cipher objects"
+                },
+                "CipherContext": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "CipherContext.finalize": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "CipherContext.reset_nonce": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "sets a new nonce for the next message"
+                },
+                "CipherContext.update": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                },
+                "CipherContext.update_into": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "encrypts or decrypts, as the receiver was created"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.ciphers.aead": {
+            "version": "51.0.1",
+            "symbols": {
+                "AESCCM": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the key; a key from AESCCM.generate_key(n) brings its size"
+                },
+                "AESCCM.decrypt": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESCCM.decrypt_into": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESCCM.encrypt": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESCCM.encrypt_into": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESCCM.generate_key": {
+                    "algorithm": "AES-CCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "AESGCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the key; a key from AESGCM.generate_key(n) brings its size"
+                },
+                "AESGCM.decrypt": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESGCM.decrypt_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESGCM.encrypt": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESGCM.encrypt_into": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESGCM.generate_key": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "AESGCMSIV": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the key; a key from AESGCMSIV.generate_key(n) brings its size"
+                },
+                "AESGCMSIV.decrypt": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESGCMSIV.decrypt_into": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESGCMSIV.encrypt": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESGCMSIV.encrypt_into": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESGCMSIV.generate_key": {
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "AESOCB3": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the key; a key from AESOCB3.generate_key(n) brings its size"
+                },
+                "AESOCB3.decrypt": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESOCB3.decrypt_into": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESOCB3.encrypt": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESOCB3.encrypt_into": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESOCB3.generate_key": {
+                    "algorithm": "AES-OCB",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "AESSIV": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the key; a key from AESSIV.generate_key(n) brings the size of one of its two AES keys"
+                },
+                "AESSIV.decrypt": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESSIV.decrypt_into": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt"
+                },
+                "AESSIV.encrypt": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESSIV.encrypt_into": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt"
+                },
+                "AESSIV.generate_key": {
+                    "algorithm": "AES-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "generate-key",
+                    "note": "UNSURE: argument 1 is the SIV key length, two AES keys; the rule records the size of one (256 gives AES-128)",
+                    "arguments": {
+                        "1": {
+                            "integers": {
+                                "256": {
+                                    "key_bits": 128
+                                },
+                                "384": {
+                                    "key_bits": 192
+                                },
+                                "512": {
+                                    "key_bits": 256
+                                }
+                            }
+                        }
+                    }
+                },
+                "ChaCha20Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305"
+                },
+                "ChaCha20Poly1305.decrypt": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "ChaCha20Poly1305.decrypt_into": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "decrypt"
+                },
+                "ChaCha20Poly1305.encrypt": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "ChaCha20Poly1305.encrypt_into": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "encrypt"
+                },
+                "ChaCha20Poly1305.generate_key": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "operation": "generate-key"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.ciphers.algorithms": {
+            "version": "51.0.1",
+            "symbols": {
+                "AES": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "AES128": {
+                    "algorithm": "AES-128",
+                    "primitive": "block-cipher"
+                },
+                "AES256": {
+                    "algorithm": "AES-256",
+                    "primitive": "block-cipher"
+                },
+                "ChaCha20": {
+                    "algorithm": "ChaCha20",
+                    "primitive": "stream-cipher",
+                    "note": "the ChaCha20 stream cipher; the nonce (argument 2) holds the counter"
+                },
+                "SM4": {
+                    "algorithm": "SM4",
+                    "primitive": "block-cipher"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.ciphers.modes": {
+            "version": "51.0.1",
+            "symbols": {
+                "CBC": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cbc"
+                },
+                "CTR": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ctr"
+                },
+                "CTR.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "ECB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ecb"
+                },
+                "GCM": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm",
+                    "note": "GCM; Cipher with this mode returns AEAD contexts"
+                },
+                "GCM.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "Mode": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a base type of the mode objects"
+                },
+                "Mode.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "ModeWithAuthenticationTag": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a base type of the mode objects"
+                },
+                "ModeWithAuthenticationTag.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "ModeWithInitializationVector": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a base type of the mode objects"
+                },
+                "ModeWithInitializationVector.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "ModeWithNonce": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a base type of the mode objects"
+                },
+                "ModeWithNonce.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "ModeWithTweak": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a base type of the mode objects"
+                },
+                "ModeWithTweak.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                },
+                "XTS": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "xts"
+                },
+                "XTS.validate_for_algorithm": {
+                    "note": "checks that a mode suits a cipher; Cipher calls it"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.cmac": {
+            "version": "51.0.1",
+            "symbols": {
+                "CMAC": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 1 is the block cipher (algorithms.AES(key) gives AES-CMAC)",
+                    "arguments": {
+                        "1": {
+                            "constants": {
+                                "AES": {
+                                    "algorithm": "AES-CMAC"
+                                },
+                                "AES128": {
+                                    "algorithm": "AES-CMAC",
+                                    "key_bits": 128
+                                },
+                                "AES256": {
+                                    "algorithm": "AES-CMAC",
+                                    "key_bits": 256
+                                }
+                            }
+                        }
+                    }
+                },
+                "CMAC.copy": {
+                    "note": "copies the MAC state; the object it copies is the use"
+                },
+                "CMAC.finalize": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "CMAC.update": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "CMAC.verify": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.constant_time": {
+            "version": "51.0.1",
+            "symbols": {
+                "bytes_eq": {
+                    "asset_type": "utility",
+                    "operation": "compare"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.hashes": {
+            "version": "51.0.1",
+            "symbols": {
+                "BLAKE2b": {
+                    "algorithm": "BLAKE2b",
+                    "primitive": "hash"
+                },
+                "BLAKE2s": {
+                    "algorithm": "BLAKE2s",
+                    "primitive": "hash"
+                },
+                "ExtendableOutputFunction": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of XOF algorithm objects"
+                },
+                "Hash": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "hash",
+                    "note": "argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "Hash.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "Hash.finalize": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "Hash.hash": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "hash",
+                    "note": "one-shot hash; argument 1 is the hash"
+                },
+                "Hash.update": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HashAlgorithm": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of hash algorithm objects"
+                },
+                "HashContext": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "HashContext.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "HashContext.finalize": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "HashContext.update": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "MD5": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
+                "SHA1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "SHA224": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
+                "SHA256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "SHA384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "SHA3_224": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash"
+                },
+                "SHA3_256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "SHA3_384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "SHA3_512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
+                "SHA512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "SHA512_224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "SHA512_256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "SHAKE128": {
+                    "algorithm": "SHAKE128",
+                    "primitive": "xof"
+                },
+                "SHAKE128.xof": {
+                    "algorithm": "SHAKE128",
+                    "primitive": "xof",
+                    "note": "a SHAKE128 object for XOFHash, with no fixed output length"
+                },
+                "SHAKE256": {
+                    "algorithm": "SHAKE256",
+                    "primitive": "xof"
+                },
+                "SHAKE256.xof": {
+                    "algorithm": "SHAKE256",
+                    "primitive": "xof",
+                    "note": "a SHAKE256 object for XOFHash, with no fixed output length"
+                },
+                "SM3": {
+                    "algorithm": "SM3",
+                    "primitive": "hash"
+                },
+                "XOFHash": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "hash",
+                    "note": "argument 1 is the XOF (hashes.SHAKE128.xof(), ...)"
+                },
+                "XOFHash.copy": {
+                    "note": "copies the hash state; the object it copies is the use"
+                },
+                "XOFHash.squeeze": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                },
+                "XOFHash.update": {
+                    "primitive": "xof",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "hash"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.hmac": {
+            "version": "51.0.1",
+            "symbols": {
+                "HMAC": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 2 is the hash (hashes.SHA256(), ...)"
+                },
+                "HMAC.copy": {
+                    "note": "copies the MAC state; the object it copies is the use"
+                },
+                "HMAC.finalize": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC.update": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC.verify": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.hpke": {
+            "version": "51.0.1",
+            "symbols": {
+                "AEAD": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the HPKE AEAD choices (AES_128_GCM, AES_256_GCM, CHACHA20_POLY1305)"
+                },
+                "KDF": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the HPKE KDF choices (HKDF_SHA256, ..., SHAKE256)"
+                },
+                "KEM": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the HPKE KEM choices (X25519, P256, ..., MLKEM1024_P384)"
+                },
+                "KEM.enc_length": {
+                    "primitive": "kem",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "MLKEM1024P384PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "ECDH-MLKEM",
+                    "curve": "P-384",
+                    "note": "UNSURE: the HPKE hybrid KEM MLKEM1024-P384; the registry has only the TLS hybrid SecP384r1MLKEM1024, so it shows the family",
+                    "related_material": "private-key"
+                },
+                "MLKEM1024P384PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "ECDH-MLKEM",
+                    "curve": "P-384",
+                    "note": "UNSURE: the HPKE hybrid KEM MLKEM1024-P384; the registry has only the TLS hybrid SecP384r1MLKEM1024, so it shows the family",
+                    "related_material": "public-key",
+                    "operation": "inspect"
+                },
+                "MLKEM1024P384PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "ECDH-MLKEM",
+                    "curve": "P-384",
+                    "note": "UNSURE: the HPKE hybrid KEM MLKEM1024-P384; the registry has only the TLS hybrid SecP384r1MLKEM1024, so it shows the family",
+                    "related_material": "public-key"
+                },
+                "MLKEM768X25519PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "X-Wing",
+                    "related_material": "private-key",
+                    "note": "ML-KEM-768 with X25519 (X-Wing)"
+                },
+                "MLKEM768X25519PrivateKey.public_key": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "X-Wing",
+                    "related_material": "public-key",
+                    "operation": "inspect"
+                },
+                "MLKEM768X25519PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "algorithm": "X-Wing",
+                    "related_material": "public-key",
+                    "note": "ML-KEM-768 with X25519 (X-Wing)"
+                },
+                "Suite": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "argument 1 is the KEM; UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
+                },
+                "Suite.decrypt": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "decrypt",
+                    "note": "UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
+                },
+                "Suite.encrypt": {
+                    "algorithm": "HPKE",
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "encrypt",
+                    "note": "UNSURE: the registry's HPKE is elliptic-curve only; with KEM.MLKEM768 or a hybrid KEM the suite is post-quantum"
+                },
+                "KEM.X25519": {
+                    "algorithm": "DHKEM-X25519",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.P256": {
+                    "algorithm": "DHKEM-P-256",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.P384": {
+                    "algorithm": "DHKEM-P-384",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.P521": {
+                    "algorithm": "DHKEM-P-521",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.MLKEM768": {
+                    "algorithm": "ML-KEM-768",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.MLKEM1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.MLKEM768_X25519": {
+                    "algorithm": "X-Wing",
+                    "note": "an HPKE suite choice"
+                },
+                "KEM.MLKEM1024_P384": {
+                    "algorithm": "ECDH-MLKEM",
+                    "curve": "P-384",
+                    "note": "UNSURE: an HPKE suite choice; the registry has only the TLS hybrid SecP384r1MLKEM1024"
+                },
+                "KDF.HKDF_SHA256": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-256",
+                    "note": "an HPKE suite choice"
+                },
+                "KDF.HKDF_SHA384": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-384",
+                    "note": "an HPKE suite choice"
+                },
+                "KDF.HKDF_SHA512": {
+                    "algorithm": "HKDF",
+                    "hash": "SHA-512",
+                    "note": "an HPKE suite choice"
+                },
+                "KDF.SHAKE128": {
+                    "algorithm": "SHAKE128",
+                    "note": "an HPKE suite choice"
+                },
+                "KDF.SHAKE256": {
+                    "algorithm": "SHAKE256",
+                    "note": "an HPKE suite choice"
+                },
+                "AEAD.AES_128_GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128,
+                    "note": "an HPKE suite choice"
+                },
+                "AEAD.AES_256_GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "an HPKE suite choice"
+                },
+                "AEAD.CHACHA20_POLY1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "note": "an HPKE suite choice"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf": {
+            "version": "51.0.1",
+            "symbols": {
+                "KeyDerivationFunction": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the base type of the KDF objects"
+                },
+                "KeyDerivationFunction.derive": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "KeyDerivationFunction.derive_into": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "KeyDerivationFunction.verify": {
+                    "primitive": "kdf",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.argon2": {
+            "version": "51.0.1",
+            "symbols": {
+                "Argon2d": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2d.derive": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2d.derive_into": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2d.derive_phc_encoded": {
+                    "algorithm": "Argon2d",
+                    "primitive": "password-hash",
+                    "operation": "hash",
+                    "note": "returns a PHC string ($argon2id$...)"
+                },
+                "Argon2d.verify": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf",
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "Argon2d.verify_phc_encoded": {
+                    "algorithm": "Argon2d",
+                    "primitive": "password-hash",
+                    "operation": "verify",
+                    "note": "checks a password against a PHC string"
+                },
+                "Argon2i": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2i.derive": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2i.derive_into": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2i.derive_phc_encoded": {
+                    "algorithm": "Argon2i",
+                    "primitive": "password-hash",
+                    "operation": "hash",
+                    "note": "returns a PHC string ($argon2id$...)"
+                },
+                "Argon2i.verify": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf",
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "Argon2i.verify_phc_encoded": {
+                    "algorithm": "Argon2i",
+                    "primitive": "password-hash",
+                    "operation": "verify",
+                    "note": "checks a password against a PHC string"
+                },
+                "Argon2id": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2id.derive": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2id.derive_into": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Argon2id.derive_phc_encoded": {
+                    "algorithm": "Argon2id",
+                    "primitive": "password-hash",
+                    "operation": "hash",
+                    "note": "returns a PHC string ($argon2id$...)"
+                },
+                "Argon2id.verify": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf",
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "Argon2id.verify_phc_encoded": {
+                    "algorithm": "Argon2id",
+                    "primitive": "password-hash",
+                    "operation": "verify",
+                    "note": "checks a password against a PHC string"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.concatkdf": {
+            "version": "51.0.1",
+            "symbols": {
+                "ConcatKDFHMAC": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "ConcatKDF with HMAC, the one-step KDF of SP 800-56C; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "ConcatKDFHMAC.derive": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "ConcatKDFHMAC.derive_into": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "ConcatKDFHMAC.verify": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "ConcatKDFHash": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "ConcatKDF, the one-step KDF of SP 800-56C; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "ConcatKDFHash.derive": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "ConcatKDFHash.derive_into": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "ConcatKDFHash.verify": {
+                    "algorithm": "SP800-56C",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.hkdf": {
+            "version": "51.0.1",
+            "symbols": {
+                "HKDF": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "HKDF.derive": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "HKDF.derive_into": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "HKDF.extract": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "HKDF-Extract; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "HKDF.verify": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "HKDFExpand": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "HKDF-Expand only; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "HKDFExpand.derive": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "HKDFExpand.derive_into": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "HKDFExpand.verify": {
+                    "algorithm": "HKDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.kbkdf": {
+            "version": "51.0.1",
+            "symbols": {
+                "CounterLocation": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                },
+                "CounterLocation.AfterFixed": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                },
+                "CounterLocation.BeforeFixed": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                },
+                "CounterLocation.MiddleFixed": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                },
+                "KBKDFCMAC": {
+                    "algorithm": "SP800-108",
+                    "operation": "derive-key",
+                    "note": "SP 800-108 counter mode with CMAC; argument 1 is the cipher class (algorithms.AES), which the classification cannot record"
+                },
+                "KBKDFCMAC.derive": {
+                    "algorithm": "SP800-108",
+                    "operation": "derive-key"
+                },
+                "KBKDFCMAC.derive_into": {
+                    "algorithm": "SP800-108",
+                    "operation": "derive-key"
+                },
+                "KBKDFCMAC.verify": {
+                    "algorithm": "SP800-108",
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "KBKDFHMAC": {
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "SP 800-108 counter mode with HMAC; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "KBKDFHMAC.derive": {
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "KBKDFHMAC.derive_into": {
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "KBKDFHMAC.verify": {
+                    "algorithm": "SP800-108",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                },
+                "Mode": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                },
+                "Mode.CounterMode": {
+                    "note": "a KBKDF counter option (where the counter goes, counter mode)"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.pbkdf2": {
+            "version": "51.0.1",
+            "symbols": {
+                "PBKDF2HMAC": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "PBKDF2HMAC.derive": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "PBKDF2HMAC.derive_into": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "PBKDF2HMAC.verify": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.scrypt": {
+            "version": "51.0.1",
+            "symbols": {
+                "Scrypt": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Scrypt.derive": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Scrypt.derive_into": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "operation": "derive-key"
+                },
+                "Scrypt.verify": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.kdf.x963kdf": {
+            "version": "51.0.1",
+            "symbols": {
+                "X963KDF": {
+                    "algorithm": "ANSI-KDF",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "derive-key",
+                    "note": "the ANSI X9.63 KDF; argument 1 is the hash (hashes.SHA256(), ...)"
+                },
+                "X963KDF.derive": {
+                    "algorithm": "ANSI-KDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "X963KDF.derive_into": {
+                    "algorithm": "ANSI-KDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "derive-key"
+                },
+                "X963KDF.verify": {
+                    "algorithm": "ANSI-KDF",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify",
+                    "note": "derives a key and compares it with argument 2"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.keywrap": {
+            "version": "51.0.1",
+            "symbols": {
+                "InvalidUnwrap": {
+                    "note": "an exception type"
+                },
+                "aes_key_unwrap": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "unwrap-key"
+                },
+                "aes_key_unwrap_with_padding": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "unwrap-key"
+                },
+                "aes_key_wrap": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "wrap-key"
+                },
+                "aes_key_wrap_with_padding": {
+                    "algorithm": "AES-KWP",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "wrap-key"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.padding": {
+            "version": "51.0.1",
+            "symbols": {
+                "ANSIX923": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "ansi-x923"
+                },
+                "ANSIX923.padder": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "ansi-x923",
+                    "note": "adds ANSI X9.23 padding"
+                },
+                "ANSIX923.unpadder": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "ansi-x923",
+                    "note": "removes ANSI X9.23 padding"
+                },
+                "PKCS7": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "pkcs7"
+                },
+                "PKCS7.padder": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "pkcs7",
+                    "note": "adds PKCS #7 padding"
+                },
+                "PKCS7.unpadder": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "pkcs7",
+                    "note": "removes PKCS #7 padding"
+                },
+                "PaddingContext": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    }
+                },
+                "PaddingContext.finalize": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "adds or removes padding, as the receiver was created"
+                },
+                "PaddingContext.update": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "adds or removes padding, as the receiver was created"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.poly1305": {
+            "version": "51.0.1",
+            "symbols": {
+                "Poly1305": {
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "Poly1305.finalize": {
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "Poly1305.generate_tag": {
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "Poly1305.update": {
+                    "algorithm": "Poly1305",
+                    "operation": "authenticate"
+                },
+                "Poly1305.verify": {
+                    "algorithm": "Poly1305",
+                    "operation": "verify"
+                },
+                "Poly1305.verify_tag": {
+                    "algorithm": "Poly1305",
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.twofactor": {
+            "version": "51.0.1",
+            "symbols": {
+                "InvalidToken": {
+                    "note": "an exception type"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.twofactor.hotp": {
+            "version": "51.0.1",
+            "symbols": {
+                "HOTP": {
+                    "algorithm": "HOTP",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 3 is the hash (hashes.SHA1(), ...)"
+                },
+                "HOTP.generate": {
+                    "algorithm": "HOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "HOTP.get_provisioning_uri": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "HOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "note": "UNSURE: an otpauth:// URI that holds the shared secret in base32"
+                },
+                "HOTP.verify": {
+                    "algorithm": "HOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                }
+            }
+        },
+        "cryptography.hazmat.primitives.twofactor.totp": {
+            "version": "51.0.1",
+            "symbols": {
+                "TOTP": {
+                    "algorithm": "TOTP",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 3 is the hash (hashes.SHA1(), ...)"
+                },
+                "TOTP.generate": {
+                    "algorithm": "TOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "TOTP.get_provisioning_uri": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "TOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "note": "UNSURE: an otpauth:// URI that holds the shared secret in base32"
+                },
+                "TOTP.verify": {
+                    "algorithm": "TOTP",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                }
+            }
+        }
+    }
+}

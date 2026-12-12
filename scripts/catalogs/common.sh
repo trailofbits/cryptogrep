@@ -88,3 +88,25 @@ maven_sources() {
     mkdir -p "$src/$5"
     (cd "$src/$5" && unzip -q -o "$tmp/$jar")
 }
+
+# npm_package NAME VERSION INTEGRITY DIR: the npm package NAME@VERSION
+# unpacked in $src/DIR, with src a temporary directory. The tarball is
+# downloaded from the npm registry, or taken from SRC if SRC names a
+# directory that holds it, and its integrity (the registry's sha512) is
+# checked either way: npm tarballs have no commit to pin them.
+npm_package() {
+    tarball=${1##*/}-$2.tgz
+    if [ -n "${SRC:-}" ]; then
+        cp "$SRC/$tarball" "$tmp/$tarball"
+    else
+        curl -sSfL "https://registry.npmjs.org/$1/-/$tarball" -o "$tmp/$tarball"
+    fi
+    actual=sha512-$(openssl dgst -sha512 -binary "$tmp/$tarball" | openssl base64 -A)
+    if [ "$actual" != "$3" ]; then
+        echo "'$tmp/$tarball' does not have integrity $3" >&2
+        exit 1
+    fi
+    src=$tmp/src
+    mkdir -p "$src/$4"
+    tar -xzf "$tmp/$tarball" -C "$src/$4" --strip-components 1
+}

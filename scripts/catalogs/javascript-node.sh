@@ -1,0 +1,37 @@
+#!/bin/sh
+# Builds src/cryptogrep/catalogs/javascript/node.json (node:crypto and
+# node:tls) from @types/node. The Web Crypto catalog must be built first:
+# Node's webcrypto namespace uses its types.
+# Run from the repository root: sh scripts/catalogs/javascript-node.sh
+# Set SRC to a directory holding node-26.6.12.tgz to use it instead of
+# downloading it.
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+. scripts/catalogs/common.sh
+npm_package @types/node 26.6.12 'sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==' node
+# The library is crypto.d.ts and tls.d.ts. Their bases from other Node
+# modules (streams, sockets) are kept as bases but not copied: their
+# methods move bytes, not cryptography.
+mkdir "$tmp/lib"
+cp "$src/node/package.json" "$src/node/crypto.d.ts" "$src/node/tls.d.ts" "$tmp/lib/"
+# Options fields that select algorithms, key sizes, curves, protocol
+# versions, cipher suites or certificate checks.
+uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
+    --field 'crypto.*KeyPairOptions.*' \
+    --field 'crypto.*KeyExportOptions.*' \
+    --field 'crypto.*KeyInput.*' \
+    --field 'crypto.CipherInfoOptions.*' \
+    --field 'crypto.ScryptOptions.*' \
+    --field 'crypto.KeyObject.asymmetricKey*' \
+    --field 'crypto.KeyObject.symmetricKeySize' \
+    --field 'node:tls.SecureContextOptions.*' \
+    --field 'node:tls.CommonConnectionOptions.*' \
+    --field 'node:tls.ConnectionOptions.*' \
+    --field 'node:tls.TlsOptions.*' \
+    "$tmp/lib" > "$tmp/built.json"
+# Node's webcrypto namespace is the Web Crypto API: its types are the Web
+# Crypto catalog's, so node:crypto's 'webcrypto' and 'subtle' have them.
+uv run scripts/catalogs/retarget.py "$tmp/built.json" \
+    crypto 'webcrypto.' globalThis > "$tmp/node.json"
+mv "$tmp/node.json" src/cryptogrep/catalogs/javascript/node.json

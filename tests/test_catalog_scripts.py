@@ -221,3 +221,159 @@ def test_openssl_names_drafts_tables(tmp_path: Path) -> None:
         "x25519": [{"algorithm": "X25519"}],
     }
     assert list(tables["tls13-suites"]["strings"]) == ["TLS_AES_128_GCM_SHA256"]
+
+
+SCRIPTS = COMMON.parent
+
+
+def npm_package(src: Path, integrity: str) -> subprocess.CompletedProcess[str]:
+    """
+    Runs common.sh's `npm_package` of `@types/lib` 1.0 from the tarball in
+    `src`, and lists the unpacked files.
+    """
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\nnpm_package @types/lib 1.0 {integrity} lib\n'
+        'cd "$src/lib" && find . -type f | sort\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "SRC": str(src)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_npm_package_checks_the_integrity(tmp_path: Path) -> None:
+    import base64
+    import tarfile
+
+    content = tmp_path / "package"
+    content.mkdir()
+    (content / "index.d.ts").write_text("export declare const x: number;\n")
+    tarball = tmp_path / "lib-1.0.tgz"
+    with tarfile.open(tarball, "w:gz") as archive:
+        archive.add(content, arcname="package")
+    digest = hashlib.sha512(tarball.read_bytes()).digest()
+    integrity = "sha512-" + base64.b64encode(digest).decode("ascii")
+    result = npm_package(tmp_path, integrity)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "./index.d.ts\n"
+    result = npm_package(tmp_path, "sha512-AAAA")
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
+def run_script(name: str, *arguments: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPTS / name), *arguments],
+        capture_output=True,
+        text=True,
+    )
+
+
+LIB_DOM = """\
+/** A comment. */
+interface Algorithm { name: string; }
+interface Crypto { readonly subtle: SubtleCrypto; }
+declare var Crypto: { prototype: Crypto; new(): Crypto; };
+interface Document { title: string; }
+interface Crypto { getRandomValues<T>(array: T): T; }
+type AlgorithmIdentifier = Algorithm | string;
+declare var crypto: Crypto;
+interface SubtleCrypto { digest(a: AlgorithmIdentifier): Promise<ArrayBuffer>; }
+"""
+
+
+def test_dts_select_keeps_the_named_declarations(tmp_path: Path) -> None:
+    source = tmp_path / "lib.dom.d.ts"
+    source.write_text(LIB_DOM)
+    result = run_script(
+        "dts_select.py", str(source), "crypto", "Crypto", "SubtleCrypto"
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == (
+        "interface Crypto { readonly subtle: SubtleCrypto; }\n"
+        "declare var Crypto: { prototype: Crypto; new(): Crypto; };\n"
+        "interface Crypto { getRandomValues<T>(array: T): T; }\n"
+        "declare var crypto: Crypto;\n"
+        "interface SubtleCrypto "
+        "{ digest(a: AlgorithmIdentifier): Promise<ArrayBuffer>; }\n"
+    )
+    result = run_script("dts_select.py", str(source), "Crypto", "Missing")
+    assert result.returncode == 1
+    assert "Missing" in result.stderr
+
+
+def test_retarget_uses_the_types_of_another_module(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs"
+    catalogs.mkdir()
+    (catalogs / "web.json").write_text(
+        json.dumps(
+            {
+                "library": "Web Crypto",
+                "version": 3,
+                "modules": {
+                    "globalThis": {
+                        "version": "1",
+                        "symbols": ["Crypto", "SubtleCrypto", "SubtleCrypto.digest"],
+                        "types": {"Crypto": [], "SubtleCrypto": []},
+                    }
+                },
+            }
+        )
+    )
+    ref = {"module": "crypto", "name": "webcrypto.SubtleCrypto"}
+    node = {
+        "library": "Node.js",
+        "version": 3,
+        "modules": {
+            "crypto": {
+                "version": "1",
+                "symbols": [
+                    "KeyObject",
+                    "KeyObject.from",
+                    "subtle",
+                    "webcrypto",
+                    "webcrypto.SubtleCrypto",
+                    "webcrypto.SubtleCrypto.digest",
+                ],
+                "types": {
+                    "KeyObject": [],
+                    "webcrypto": [],
+                    "webcrypto.SubtleCrypto": [],
+                },
+                "fields": {
+                    "subtle": ref,
+                    "webcrypto": {"module": "crypto", "name": "webcrypto.Crypto"},
+                },
+                "parameter_types": {
+                    "KeyObject.from": {
+                        "1": {"module": "crypto", "name": "webcrypto.CryptoKey"}
+                    }
+                },
+            }
+        },
+    }
+    source = tmp_path / "node.json"
+    source.write_text(json.dumps(node))
+    result = run_script(
+        "retarget.py",
+        str(source),
+        "crypto",
+        "webcrypto.",
+        "globalThis",
+        "--catalogs",
+        str(catalogs),
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["modules"]["crypto"] == {
+        "version": "1",
+        "symbols": ["KeyObject", "KeyObject.from", "subtle", "webcrypto"],
+        "types": {"KeyObject": []},
+        "fields": {
+            "subtle": {"module": "globalThis", "name": "SubtleCrypto"},
+            "webcrypto": {"module": "globalThis", "name": "Crypto"},
+        },
+    }
+    assert result.stderr == "'globalThis' declares no type 'CryptoKey'\n"

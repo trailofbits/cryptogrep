@@ -26,7 +26,7 @@ func Passwords(password, salt []byte) {
 
 func Shake(data []byte) {
 	h := sha3.NewShake256()  // expect: SHAKE256 | XOF | hash |
-	h.Write(data)  // expect: SHAKE256 | hash | hash |
+	h.Write(data)  // expect: SHAKE256 | XOF | hash |
 }
 
 func Client(signer ssh.Signer) *ssh.ClientConfig {  // expect: | signature | |, SSH 2 | protocol | configure |

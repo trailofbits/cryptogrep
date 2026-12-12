@@ -5508,7 +5508,9 @@
                     "operation": "inspect"
                 },
                 "Hash.Reset": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5524,7 +5526,9 @@
                     "operation": "inspect"
                 },
                 "Hash.Sum": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5533,7 +5537,9 @@
                     }
                 },
                 "Hash.Write": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5562,7 +5568,9 @@
                     "operation": "inspect"
                 },
                 "Cloner.Reset": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5578,7 +5586,9 @@
                     "operation": "inspect"
                 },
                 "Cloner.Sum": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -5587,7 +5597,9 @@
                     }
                 },
                 "Cloner.Write": {
-                    "primitive": "hash",
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },

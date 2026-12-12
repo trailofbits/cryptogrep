@@ -26,7 +26,7 @@ func newSealer(key []byte) (*sealer, error) {
 }
 
 func (s *sealer) seal(nonce, msg []byte) []byte {
-	s.h.Write(msg)  // expect: | hash | |
+	s.h.Write(msg)  // expect: | | |
 	return s.aead.Seal(nil, nonce, msg, nil)  // expect: | AEAD | encrypt |
 }
 

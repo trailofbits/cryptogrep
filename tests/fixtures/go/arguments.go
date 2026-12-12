@@ -52,7 +52,7 @@ func Ciphers(key, nonce, msg []byte) {
 	ctr := cipher.NewCFBEncrypter(block, nonce)  // expect: AES-CFB | block cipher | encrypt |
 	ctr.XORKeyStream(msg, msg)  // expect: AES-CFB | block cipher | encrypt |
 	h := hmac.New(sha256.New, key)  // expect: HMAC-SHA-256 | MAC | authenticate |, SHA-256 | hash | hash |
-	h.Write(msg)  // expect: HMAC | hash | authenticate |
+	h.Write(msg)  // expect: HMAC | MAC | authenticate |
 	crypto.SHA256.New()  // expect: SHA-256 | hash | hash |, SHA-256 | hash | |
 	s := sha256.New()  // expect: SHA-256 | hash | hash |
 	s.Sum(nil)  // expect: SHA-256 | hash | hash |

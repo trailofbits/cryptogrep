@@ -407,6 +407,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "key_bits": RECEIVER,
         "mode": RECEIVER,
     },
+    "Write": {"primitive": RECEIVER, "algorithm": RECEIVER, "operation": RECEIVER},
     "P224": {
         "asset_type": "related-crypto-material",
         "related_material": "domain-parameters",
@@ -715,6 +716,13 @@ def test_receivers() -> None:
     assert found.evidence == (
         Evidence(None, None, Location(FILE, 1, 1, 1, 2), "m.NewGCM"),
     )
+
+
+def test_a_receiver_gives_the_primitive_of_its_algorithm() -> None:
+    # HMAC's classification names no primitive; the registry's is mac.
+    [[found]] = resolved(call("Hmac"), call("Write", receiver=SiteValue(0)))[-1:]
+    assert (found.columns.algorithm, found.columns.type) == ("HMAC", "MAC")
+    assert found.columns.operation == "authenticate"
 
 
 def test_receiver_chains_of_three() -> None:

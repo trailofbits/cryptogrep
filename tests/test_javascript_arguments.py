@@ -1,0 +1,131 @@
+from pathlib import Path
+
+from javascript_catalog import scan_js, scanned_sites
+
+from cryptogrep.cache import Cache
+from cryptogrep.model import Argument, Literal, LocalOrigin, SiteValue, SourceFile
+
+IMPORT = (
+    'import * as crypto from "crypto";\n'
+    'import { createHash, createCipheriv } from "crypto";\n'
+)
+
+
+def arguments(
+    tmp_path: Path, code: str, name: str, file: str = "a.ts"
+) -> list[tuple[Argument | None, ...]]:
+    """The arguments of each site of `name`."""
+    return [
+        s.arguments
+        for s in scanned_sites(tmp_path, IMPORT + code, name=file)
+        if s.target.name == name
+    ]
+
+
+def test_literal_arguments(tmp_path: Path) -> None:
+    code = (
+        'createCipheriv("aes-256-gcm", k, iv);\n'
+        "createCipheriv('aes-128-ecb', k, null);\n"
+        "createCipheriv(`des-ede3-cbc`, k, iv);\n"
+        "createCipheriv(`aes-${n}-cbc`, k, iv);\n"
+        "createCipheriv(alg, 16, -1);\n"
+    )
+    assert arguments(tmp_path, code, "createCipheriv") == [
+        (Literal("aes-256-gcm"),),
+        (Literal("aes-128-ecb"),),
+        (Literal("des-ede3-cbc"),),
+        (),
+        (None, Literal(16), Literal(-1)),
+    ]
+
+
+def test_concatenation(tmp_path: Path) -> None:
+    code = (
+        'createHash("sha" + "256");\n'
+        'createHash("sha" + 256);\n'
+        "const n = 512;\n"
+        'createHash("sha" + n);\n'
+        'createHash(1 + 2 + "a");\n'
+        'createHash("sha" + x);\n'
+        'createHash(`sha${"256"}`);\n'
+    )
+    assert arguments(tmp_path, code, "createHash") == [
+        (Literal("sha256"),),
+        (Literal("sha256"),),
+        (Literal("sha512"),),
+        (),
+        (),
+        (),
+    ]
+
+
+def test_booleans_and_null_are_not_known(tmp_path: Path) -> None:
+    code = "createCipheriv(true, false, null);\ncreateCipheriv(undefined, 1.5, NaN);\n"
+    assert arguments(tmp_path, code, "createCipheriv") == [(), ()]
+
+
+def test_constants_and_variables(tmp_path: Path) -> None:
+    code = (
+        'const A = "md5";\ncreateHash(A);\n'
+        'let b = "sha1";\ncreateHash(b);\nb = "sha256";\ncreateHash(b);\n'
+        'let c = "sha1";\nif (x) { c = "sha256"; }\ncreateHash(c);\n'
+        'var d = "sha1";\nfunction reset() { d = "md5"; }\ncreateHash(d);\n'
+        'let e = "sha1";\nfor (const x of xs) { createHash(e); e = "md5"; }\n'
+    )
+    assert arguments(tmp_path, code, "createHash") == [
+        (Literal("md5"),),
+        (Literal("sha1"),),
+        (Literal("sha256"),),
+        (),
+        (),
+        (),
+    ]
+
+
+def test_module_level_const_in_function(tmp_path: Path) -> None:
+    code = (
+        'const ALG = "aes-256-gcm";\n'
+        "function f(k, iv) { return createCipheriv(ALG, k, iv); }\n"
+        "const g = (k, iv) => createCipheriv(ALG, k, iv);\n"
+    )
+    assert arguments(tmp_path, code, "createCipheriv") == [
+        (Literal("aes-256-gcm"),),
+        (Literal("aes-256-gcm"),),
+    ]
+
+
+def test_receiver_site(tmp_path: Path) -> None:
+    code = 'const h = createHash("md5");\nh.update(d);\n'
+    sites = scanned_sites(tmp_path, IMPORT + code)
+    assert [s.target.name for s in sites] == ["createHash", "Hash.update"]
+    assert sites[1].receiver == SiteValue(0)
+
+
+def test_constant_argument(tmp_path: Path) -> None:
+    code = "crypto.publicEncrypt(k, crypto.constants.RSA_PKCS1_PADDING);\n"
+    sites = scanned_sites(tmp_path, IMPORT + code)
+    assert [s.target.name for s in sites] == [
+        "publicEncrypt",
+        "constants.RSA_PKCS1_PADDING",
+    ]
+    assert sites[0].arguments == (None, SiteValue(1))
+
+
+def test_arguments_after_a_spread_are_not_known(tmp_path: Path) -> None:
+    code = 'createCipheriv(...a, "x");\ncreateCipheriv("aes-256-gcm", ...a);\n'
+    assert arguments(tmp_path, code, "createCipheriv") == [
+        (),
+        (Literal("aes-256-gcm"),),
+    ]
+
+
+def test_arguments_round_trip_the_cache(tmp_path: Path) -> None:
+    code = IMPORT + 'const h = createHash("md5");\nh.update(d);\n'
+    result = scan_js(tmp_path, code)
+    source = SourceFile(tmp_path / "a.ts", LocalOrigin())
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(source, "key", result)
+    with Cache(tmp_path / "cache.db") as cache:
+        assert cache.get(source, "key") == result.sites
+    assert any(s.arguments for s in result.sites)
+    assert any(s.receiver for s in result.sites)

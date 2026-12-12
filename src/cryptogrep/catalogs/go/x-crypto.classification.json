@@ -577,16 +577,19 @@
             "version": "v0.61.0",
             "symbols": {
                 "IDKey": {
+                    "primitive": "kdf",
                     "algorithm": "Argon2id",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Key": {
+                    "primitive": "kdf",
                     "algorithm": "Argon2i",
                     "operation": "derive-key",
                     "note": "derives a key from a password"
                 },
                 "Version": {
+                    "primitive": "kdf",
                     "algorithm": [
                         "Argon2i",
                         "Argon2id"
@@ -712,14 +715,17 @@
                     "operation": "inspect"
                 },
                 "Sum256": {
+                    "primitive": "hash",
                     "algorithm": "BLAKE2b",
                     "operation": "hash"
                 },
                 "Sum384": {
+                    "primitive": "hash",
                     "algorithm": "BLAKE2b",
                     "operation": "hash"
                 },
                 "Sum512": {
+                    "primitive": "hash",
                     "algorithm": "BLAKE2b",
                     "operation": "hash"
                 },
@@ -785,6 +791,7 @@
                     "operation": "inspect"
                 },
                 "Sum256": {
+                    "primitive": "hash",
                     "algorithm": "BLAKE2s",
                     "operation": "hash"
                 },
@@ -1099,6 +1106,7 @@
                     "note": "HChaCha20: derives XChaCha20's subkey from a key and a 16-byte nonce"
                 },
                 "KeySize": {
+                    "primitive": "stream-cipher",
                     "algorithm": [
                         "ChaCha20",
                         "XChaCha20"
@@ -1111,6 +1119,7 @@
                     "note": "XChaCha20 when the nonce (argument 2) is 24 bytes long"
                 },
                 "NonceSize": {
+                    "primitive": "stream-cipher",
                     "algorithm": "ChaCha20",
                     "operation": "inspect"
                 },
@@ -1335,14 +1344,17 @@
             "version": "v0.61.0",
             "symbols": {
                 "AnonymousOverhead": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "inspect"
                 },
                 "GenerateKey": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "generate-key"
                 },
                 "Open": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "decrypt"
                 },
@@ -1351,10 +1363,12 @@
                     "operation": "decrypt"
                 },
                 "OpenAnonymous": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "decrypt"
                 },
                 "Overhead": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "inspect"
                 },
@@ -1364,6 +1378,7 @@
                     "note": "computes the X25519 shared key for the *AfterPrecomputation functions"
                 },
                 "Seal": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "encrypt"
                 },
@@ -1372,6 +1387,7 @@
                     "operation": "encrypt"
                 },
                 "SealAnonymous": {
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "encrypt"
                 }
@@ -1951,6 +1967,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
+                    "primitive": "kdf",
                     "algorithm": "PBKDF2",
                     "operation": "derive-key",
                     "hash": {
@@ -2071,6 +2088,7 @@
                     "note": "HSalsa20: derives XSalsa20's subkey from a key and a 16-byte input"
                 },
                 "Sigma": {
+                    "primitive": "stream-cipher",
                     "algorithm": "Salsa20",
                     "note": "the constant \"expand 32-byte k\"",
                     "operation": "inspect"
@@ -2086,6 +2104,7 @@
             "version": "v0.61.0",
             "symbols": {
                 "Key": {
+                    "primitive": "kdf",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 }
@@ -2119,11 +2138,13 @@
                     "operation": "hash"
                 },
                 "NewLegacyKeccak256": {
+                    "primitive": "hash",
                     "algorithm": "Keccak-256",
                     "operation": "hash",
                     "note": "Keccak with its original padding, as used by Ethereum"
                 },
                 "NewLegacyKeccak512": {
+                    "primitive": "hash",
                     "algorithm": "Keccak-512",
                     "operation": "hash",
                     "note": "Keccak with its original padding"

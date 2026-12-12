@@ -20,7 +20,7 @@ func Seal(key, nonce, msg []byte) []byte {
 }
 
 func Passwords(password, salt []byte) {
-	argon2.IDKey(password, salt, 1, 64*1024, 4, 32)  // expect: Argon2id | KDF or password hash | derive-key |
+	argon2.IDKey(password, salt, 1, 64*1024, 4, 32)  // expect: Argon2id | KDF | derive-key |
 	bcrypt.GenerateFromPassword(password, bcrypt.MinCost)  // expect: bcrypt | password hash | hash |, bcrypt | password hash | inspect |
 }
 

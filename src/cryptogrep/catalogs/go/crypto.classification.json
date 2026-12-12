@@ -4528,6 +4528,7 @@
             "version": "go1.27.5",
             "symbols": {
                 "Key": {
+                    "primitive": "kdf",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",

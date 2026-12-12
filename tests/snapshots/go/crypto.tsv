@@ -316,7 +316,7 @@ crypto/mlkem	NewEncapsulationKey1024	ML-KEM-1024	public key	parse	256	related_ma
 crypto/mlkem	NewEncapsulationKey768	ML-KEM-768	public key	parse	192	related_material=public-key	symbol
 crypto/mlkem	SeedSize	ML-KEM	KEM	inspect			symbol
 crypto/mlkem	SharedKeySize	ML-KEM	KEM	inspect			symbol
-crypto/pbkdf2	Key	PBKDF2	KDF or password hash	derive-key		hash=selected-by-argument:1	symbol
+crypto/pbkdf2	Key	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto/rand	Int		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
 crypto/rand	Prime		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
 crypto/rand	Read	OS-RNG	RNG	generate-random			symbol

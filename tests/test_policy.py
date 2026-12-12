@@ -830,21 +830,27 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     # Keys: omitted only when the algorithm cannot apply, else unknown.
     (44, ("crypto/x509", "ParseECPrivateKey"), OK, OK, QV),
     (45, ("crypto/x509", "MarshalECPrivateKey"), OK, OK, QV),
+    # A key that is parsed is known only at run time; a key that is
+    # serialised is the argument's.
     *[
         (
             f"46 ({symbol})",
             (module, symbol),
-            ("unknown", unknown_by_name(RUNTIME)),
+            ("unknown", unknown_by_name(algorithm)),
             OK,
-            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": RUNTIME}}),
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": algorithm}}),
         )
-        for module, symbol in [
-            ("crypto/x509", "ParsePKCS8PrivateKey"),
-            ("crypto/x509", "MarshalPKCS8PrivateKey"),
-            ("crypto/x509", "ParsePKIXPublicKey"),
-            ("crypto/x509", "MarshalPKIXPublicKey"),
-            ("crypto/tls", "X509KeyPair"),
-            ("crypto/tls", "LoadX509KeyPair"),
+        for module, symbol, algorithm in [
+            ("crypto/x509", "ParsePKCS8PrivateKey", RUNTIME),
+            (
+                "crypto/x509",
+                "MarshalPKCS8PrivateKey",
+                Unknown("selected-by-argument", 1),
+            ),
+            ("crypto/x509", "ParsePKIXPublicKey", RUNTIME),
+            ("crypto/x509", "MarshalPKIXPublicKey", Unknown("selected-by-argument", 1)),
+            ("crypto/tls", "X509KeyPair", RUNTIME),
+            ("crypto/tls", "LoadX509KeyPair", RUNTIME),
         ]
     ],
     # PEM encryption is a use of its block cipher, not of the key inside.
@@ -895,24 +901,25 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("keyderivation/prfbasedkeyderivation", "NewKey"),
         ]
     ],
-    # Certificates, requests and revocation lists sign with, or hold, a key
-    # whose algorithm is known only at run time.
+    # Certificates, requests and revocation lists sign with, or hold, a key:
+    # the signing key's argument when one is made, else known only at run
+    # time.
     *[
         (
             f"50 ({symbol})",
             ("crypto/x509", symbol),
-            ("unknown", unknown_by_name(RUNTIME)),
+            ("unknown", unknown_by_name(algorithm)),
             OK,
-            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": RUNTIME}}),
+            ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": algorithm}}),
         )
-        for symbol in [
-            "CreateCertificate",
-            "CreateCertificateRequest",
-            "CreateRevocationList",
-            "ParseCertificate",
-            "ParseCertificates",
-            "ParseCertificateRequest",
-            "ParseCRL",
+        for symbol, algorithm in [
+            ("CreateCertificate", Unknown("selected-by-argument", 5)),
+            ("CreateCertificateRequest", Unknown("selected-by-argument", 3)),
+            ("CreateRevocationList", Unknown("selected-by-argument", 4)),
+            ("ParseCertificate", RUNTIME),
+            ("ParseCertificates", RUNTIME),
+            ("ParseCertificateRequest", RUNTIME),
+            ("ParseCRL", RUNTIME),
         ]
     ],
     # An unknown algorithm with only symmetric primitives is quantum-safe.

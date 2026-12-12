@@ -13,16 +13,16 @@ import (
 func Encrypt(key, plaintext []byte) []byte {
 	block, _ := aes.NewCipher(key)  // expect: AES | |
 	gcm, _ := cipher.NewGCM(block)  // expect: AES-GCM | |
-	nonce := make([]byte, gcm.NonceSize())  // expect: AES | inspect |
+	nonce := make([]byte, gcm.NonceSize())  // expect: AES-GCM | inspect |
 	rand.Read(nonce)  // expect: OS-RNG | generate-random |
-	return gcm.Seal(nil, nonce, plaintext, nil)  // expect: AES | encrypt |
+	return gcm.Seal(nil, nonce, plaintext, nil)  // expect: AES-GCM | encrypt |
 }
 
 func Hashes(data []byte) {
 	sha.New()  // expect: SHA-512 | hash |
 	Sum(data)  // expect: MD5 | hash |
 	mac := hmac.New(sha256.New, data)  // expect: SHA-256 | hash |, HMAC-SHA-256 | authenticate |
-	mac.Write(data)  // expect: HMAC | hash |
+	mac.Write(data)  // expect: HMAC | authenticate |
 }
 
 func Seal(block cipher.Block, nonce, plaintext []byte) []byte {  // expect: block-cipher | |

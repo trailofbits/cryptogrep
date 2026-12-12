@@ -98,7 +98,70 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "identifies a hash function; in a conversion, argument 1 names it by its number"
+                    "note": "identifies a hash function; in a conversion, argument 1 names it by its number",
+                    "arguments": {
+                        "1": {
+                            "integers": {
+                                "1": {
+                                    "algorithm": "MD4"
+                                },
+                                "2": {
+                                    "algorithm": "MD5"
+                                },
+                                "3": {
+                                    "algorithm": "SHA-1"
+                                },
+                                "4": {
+                                    "algorithm": "SHA-224"
+                                },
+                                "5": {
+                                    "algorithm": "SHA-256"
+                                },
+                                "6": {
+                                    "algorithm": "SHA-384"
+                                },
+                                "7": {
+                                    "algorithm": "SHA-512"
+                                },
+                                "8": {
+                                    "algorithm": "MD5-SHA1"
+                                },
+                                "9": {
+                                    "algorithm": "RIPEMD-160"
+                                },
+                                "10": {
+                                    "algorithm": "SHA3-224"
+                                },
+                                "11": {
+                                    "algorithm": "SHA3-256"
+                                },
+                                "12": {
+                                    "algorithm": "SHA3-384"
+                                },
+                                "13": {
+                                    "algorithm": "SHA3-512"
+                                },
+                                "14": {
+                                    "algorithm": "SHA-512-224"
+                                },
+                                "15": {
+                                    "algorithm": "SHA-512-256"
+                                },
+                                "16": {
+                                    "algorithm": "BLAKE2s"
+                                },
+                                "17": {
+                                    "algorithm": "BLAKE2b"
+                                },
+                                "18": {
+                                    "algorithm": "BLAKE2b"
+                                },
+                                "19": {
+                                    "algorithm": "BLAKE2b"
+                                }
+                            }
+                        }
+                    }
                 },
                 "Hash.Available": {
                     "primitive": "hash",
@@ -388,28 +451,52 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "AEAD.Open": {
                     "primitive": "aead",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "decrypt"
+                    "operation": "decrypt",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "AEAD.Overhead": {
                     "primitive": "aead",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "AEAD.Seal": {
                     "primitive": "aead",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "encrypt"
+                    "operation": "encrypt",
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Block": {
                     "primitive": "block-cipher",
@@ -422,21 +509,30 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Block.Decrypt": {
                     "primitive": "block-cipher",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "decrypt"
+                    "operation": "decrypt",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Block.Encrypt": {
                     "primitive": "block-cipher",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "encrypt"
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "BlockMode": {
                     "primitive": "block-cipher",
@@ -455,7 +551,10 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "inspect"
+                    "operation": "inspect",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "BlockMode.CryptBlocks": {
                     "primitive": "block-cipher",
@@ -466,6 +565,9 @@
                         "unknown": "selected-by-receiver"
                     },
                     "operation": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
                     "note": "encrypts or decrypts, as the receiver was created"
@@ -488,11 +590,17 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "note": "a stream cipher, or a block cipher in CTR, OFB or CFB mode",
                     "operation": [
                         "encrypt",
                         "decrypt"
-                    ]
+                    ],
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "a stream cipher, or a block cipher in CTR, OFB or CFB mode"
                 },
                 "StreamReader": {
                     "primitive": [
@@ -603,7 +711,8 @@
                 "Sign": {
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -613,7 +722,8 @@
                 "Verify": {
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -675,7 +785,8 @@
                 "Sign": {
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -685,7 +796,8 @@
                 "Verify": {
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -737,7 +849,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "raw"
@@ -747,7 +859,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -756,7 +868,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "parse",
                     "note": "converts the key to a crypto/ecdh key"
@@ -766,7 +878,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 },
@@ -775,14 +887,14 @@
                     "related_material": "public-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
                 "PrivateKey.Sign": {
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -794,7 +906,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -802,7 +914,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -810,7 +922,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "validate"
                 },
@@ -818,7 +930,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -826,7 +938,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -834,7 +946,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -851,7 +963,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "sec1"
@@ -861,7 +973,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "parse",
                     "note": "converts the key to a crypto/ecdh key"
@@ -871,7 +983,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDSA",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 },
@@ -879,7 +991,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -887,7 +999,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -895,7 +1007,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "validate"
                 },
@@ -903,7 +1015,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -911,7 +1023,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -919,7 +1031,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 }
@@ -1146,7 +1258,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -1154,7 +1266,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -1162,7 +1274,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -1170,7 +1282,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "low-level curve arithmetic (deprecated)"
                 },
@@ -1178,7 +1290,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "validate"
                 },
@@ -1186,7 +1298,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 }
@@ -1291,7 +1403,8 @@
                 "DecryptOAEP": {
                     "algorithm": "RSAES-OAEP",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 3
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1302,7 +1415,8 @@
                 "EncryptOAEP": {
                     "algorithm": "RSAES-OAEP",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 3
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1313,21 +1427,24 @@
                 "DecryptPKCS1v15": {
                     "algorithm": "RSAES-PKCS1",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "decrypt"
                 },
                 "DecryptPKCS1v15SessionKey": {
                     "algorithm": "RSAES-PKCS1",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "decrypt"
                 },
                 "EncryptPKCS1v15": {
                     "algorithm": "RSAES-PKCS1",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "encrypt"
                 },
@@ -1337,7 +1454,12 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
-                    "operation": "generate-key"
+                    "operation": "generate-key",
+                    "arguments": {
+                        "2": {
+                            "integer": "key_bits"
+                        }
+                    }
                 },
                 "GenerateMultiPrimeKey": {
                     "algorithm": "RSA",
@@ -1345,12 +1467,18 @@
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
-                    "operation": "generate-key"
+                    "operation": "generate-key",
+                    "arguments": {
+                        "3": {
+                            "integer": "key_bits"
+                        }
+                    }
                 },
                 "SignPKCS1v15": {
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1361,7 +1489,8 @@
                 "VerifyPKCS1v15": {
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1372,7 +1501,8 @@
                 "SignPSS": {
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1383,7 +1513,8 @@
                 "VerifyPSS": {
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1403,7 +1534,8 @@
                 "EncryptOAEPWithOptions": {
                     "algorithm": "RSAES-OAEP",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -1550,7 +1682,7 @@
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1559,7 +1691,7 @@
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1569,7 +1701,7 @@
                         "RSAES-PKCS1"
                     ],
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "decrypt",
                     "note": "argument 3 (opts) selects OAEP or PKCS #1 v1.5"
@@ -1579,7 +1711,7 @@
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 },
@@ -1588,7 +1720,7 @@
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "note": "precomputes CRT values"
                 },
@@ -1597,7 +1729,7 @@
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1606,7 +1738,7 @@
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1616,21 +1748,83 @@
                         "RSASSA-PSS"
                     ],
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 3
                     },
                     "operation": "sign",
-                    "note": "argument 3 (opts) selects PSS or PKCS #1 v1.5 and the hash"
+                    "note": "argument 3 (opts) selects PSS or PKCS #1 v1.5 and the hash",
+                    "arguments": {
+                        "3": {
+                            "constants": {
+                                "MD5": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "MD5"
+                                },
+                                "SHA1": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-1"
+                                },
+                                "SHA224": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-224"
+                                },
+                                "SHA256": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-256"
+                                },
+                                "SHA384": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-384"
+                                },
+                                "SHA512": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-512"
+                                },
+                                "MD5SHA1": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "MD5-SHA1"
+                                },
+                                "RIPEMD160": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "RIPEMD-160"
+                                },
+                                "SHA3_224": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA3-224"
+                                },
+                                "SHA3_256": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA3-256"
+                                },
+                                "SHA3_384": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA3-384"
+                                },
+                                "SHA3_512": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA3-512"
+                                },
+                                "SHA512_224": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-512-224"
+                                },
+                                "SHA512_256": {
+                                    "algorithm": "RSASSA-PKCS1",
+                                    "hash": "SHA-512-256"
+                                }
+                            }
+                        }
+                    }
                 },
                 "PrivateKey.Validate": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "validate"
                 },
@@ -1647,7 +1841,7 @@
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1656,7 +1850,7 @@
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 },
@@ -1665,7 +1859,7 @@
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -1674,7 +1868,7 @@
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 }
@@ -3196,7 +3390,8 @@
                 "CreateCertificate": {
                     "asset_type": "certificate",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 5
                     },
                     "operation": "serialize"
                 },
@@ -3204,7 +3399,8 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-signing-request",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 3
                     },
                     "operation": "serialize",
                     "material_format": "der"
@@ -3213,7 +3409,8 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-revocation-list",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 4
                     },
                     "operation": "serialize",
                     "material_format": "der"
@@ -3250,39 +3447,69 @@
                     "related_material": "private-key",
                     "algorithm": "EC",
                     "operation": "serialize",
-                    "material_format": "sec1"
+                    "material_format": "sec1",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 },
                 "MarshalPKCS1PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": "RSA",
                     "operation": "serialize",
-                    "material_format": "pkcs1"
+                    "material_format": "pkcs1",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 },
                 "MarshalPKCS1PublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": "RSA",
                     "operation": "serialize",
-                    "material_format": "pkcs1"
+                    "material_format": "pkcs1",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 },
                 "MarshalPKCS8PrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "serialize",
-                    "material_format": "pkcs8"
+                    "material_format": "pkcs8",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 },
                 "MarshalPKIXPublicKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "serialize",
-                    "material_format": "spki"
+                    "material_format": "spki",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    }
                 },
                 "NewCertPool": {
                     "asset_type": "certificate",
@@ -3449,7 +3676,8 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "certificate-revocation-list",
                     "algorithm": {
-                        "unknown": "runtime-value"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "serialize",
                     "material_format": "der"
@@ -4181,7 +4409,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "raw"
@@ -4191,14 +4419,14 @@
                     "related_material": "domain-parameters",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
                 "PrivateKey.ECDH": {
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "derive-key"
                 },
@@ -4207,7 +4435,7 @@
                     "related_material": "private-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 },
@@ -4216,7 +4444,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -4225,7 +4453,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -4242,7 +4470,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "raw"
@@ -4252,7 +4480,7 @@
                     "related_material": "domain-parameters",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -4261,7 +4489,7 @@
                     "related_material": "public-key",
                     "algorithm": "ECDH",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "compare"
                 }
@@ -4465,7 +4693,28 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "the HPKE AEAD with the given ID"
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE AEAD with the given ID",
+                    "arguments": {
+                        "1": {
+                            "integers": {
+                                "1": {
+                                    "algorithm": "AES-GCM",
+                                    "key_bits": 128
+                                },
+                                "2": {
+                                    "algorithm": "AES-GCM",
+                                    "key_bits": 256
+                                },
+                                "3": {
+                                    "algorithm": "ChaCha20-Poly1305"
+                                }
+                            }
+                        }
+                    }
                 },
                 "NewKDF": {
                     "primitive": "kdf",
@@ -4473,7 +4722,29 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "the HPKE KDF with the given ID"
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE KDF with the given ID",
+                    "arguments": {
+                        "1": {
+                            "integers": {
+                                "1": {
+                                    "algorithm": "HKDF",
+                                    "hash": "SHA-256"
+                                },
+                                "2": {
+                                    "algorithm": "HKDF",
+                                    "hash": "SHA-384"
+                                },
+                                "3": {
+                                    "algorithm": "HKDF",
+                                    "hash": "SHA-512"
+                                }
+                            }
+                        }
+                    }
                 },
                 "NewKEM": {
                     "primitive": "kem",
@@ -4481,14 +4752,56 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
-                    "note": "the HPKE KEM with the given ID"
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "the HPKE KEM with the given ID",
+                    "arguments": {
+                        "1": {
+                            "integers": {
+                                "16": {
+                                    "algorithm": "DHKEM",
+                                    "curve": "P-256"
+                                },
+                                "17": {
+                                    "algorithm": "DHKEM",
+                                    "curve": "P-384"
+                                },
+                                "18": {
+                                    "algorithm": "DHKEM",
+                                    "curve": "P-521"
+                                },
+                                "32": {
+                                    "algorithm": "DHKEM",
+                                    "curve": "Curve25519"
+                                },
+                                "65": {
+                                    "algorithm": "ML-KEM-768"
+                                },
+                                "66": {
+                                    "algorithm": "ML-KEM-1024"
+                                },
+                                "25722": {
+                                    "algorithm": "X25519MLKEM768"
+                                },
+                                "80": {
+                                    "algorithm": "SecP256r1MLKEM768"
+                                },
+                                "81": {
+                                    "algorithm": "SecP384r1MLKEM1024"
+                                }
+                            }
+                        }
+                    }
                 },
                 "NewDHKEMPrivateKey": {
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": "DHKEM",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "parse"
                 },
@@ -4497,7 +4810,8 @@
                     "related_material": "public-key",
                     "algorithm": "DHKEM",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "parse"
                 },
@@ -4528,28 +4842,32 @@
                 "NewRecipient": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "decapsulate"
                 },
                 "NewSender": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "encapsulate"
                 },
                 "Open": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "decrypt"
                 },
                 "Seal": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "encrypt"
                 },
@@ -4564,7 +4882,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "private-key",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize"
                 },
@@ -4579,7 +4897,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
@@ -4594,7 +4912,7 @@
                     "asset_type": "related-crypto-material",
                     "related_material": "public-key",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize"
                 },
@@ -4614,14 +4932,14 @@
                 "Recipient.Export": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "derive-key"
                 },
                 "Recipient.Open": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "decrypt"
                 },
@@ -4634,14 +4952,14 @@
                 "Sender.Export": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "derive-key"
                 },
                 "Sender.Seal": {
                     "algorithm": "HPKE",
                     "curve": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "encrypt"
                 }
@@ -5189,7 +5507,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Hash.Size": {
                     "primitive": "hash",
@@ -5203,14 +5523,18 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Hash.Write": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner": {
                     "primitive": "hash",
@@ -5237,7 +5561,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner.Size": {
                     "primitive": "hash",
@@ -5251,14 +5577,18 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Cloner.Write": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
-                    "operation": "hash"
+                    "operation": {
+                        "unknown": "selected-by-receiver"
+                    }
                 },
                 "Hash32": {
                     "primitive": "non-cryptographic-hash",

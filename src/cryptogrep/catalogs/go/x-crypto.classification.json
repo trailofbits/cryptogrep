@@ -1,6 +1,138 @@
 {
     "library": "x/crypto",
     "version": 3,
+    "tables": {
+        "ssh-signature-algorithms": {
+            "strings": {
+                "ssh-rsa": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-1"
+                },
+                "rsa-sha2-256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "rsa-sha2-512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "ssh-dss": {
+                    "algorithm": "DSA",
+                    "hash": "SHA-1"
+                },
+                "ecdsa-sha2-nistp256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "ecdsa-sha2-nistp384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "ecdsa-sha2-nistp521": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "sk-ecdsa-sha2-nistp256@openssh.com": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "ssh-ed25519": {
+                    "algorithm": "Ed25519"
+                },
+                "sk-ssh-ed25519@openssh.com": {
+                    "algorithm": "Ed25519"
+                },
+                "ssh-mldsa-44": {
+                    "algorithm": "ML-DSA-44"
+                },
+                "ssh-mldsa-65": {
+                    "algorithm": "ML-DSA-65"
+                },
+                "ssh-mldsa-87": {
+                    "algorithm": "ML-DSA-87"
+                },
+                "ssh-mldsa44-ed25519": {
+                    "algorithm": "Composite-ML-DSA"
+                }
+            },
+            "constants": {
+                "KeyAlgoRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-1"
+                },
+                "SigAlgoRSA": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-1"
+                },
+                "KeyAlgoRSASHA256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "SigAlgoRSASHA2256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "KeyAlgoRSASHA512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "SigAlgoRSASHA2512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "KeyAlgoDSA": {
+                    "algorithm": "DSA",
+                    "hash": "SHA-1"
+                },
+                "InsecureKeyAlgoDSA": {
+                    "algorithm": "DSA",
+                    "hash": "SHA-1"
+                },
+                "KeyAlgoECDSA256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "KeyAlgoECDSA384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "KeyAlgoECDSA521": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "KeyAlgoSKECDSA256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "KeyAlgoED25519": {
+                    "algorithm": "Ed25519"
+                },
+                "KeyAlgoSKED25519": {
+                    "algorithm": "Ed25519"
+                },
+                "KeyAlgoMLDSA44": {
+                    "algorithm": "ML-DSA-44"
+                },
+                "KeyAlgoMLDSA65": {
+                    "algorithm": "ML-DSA-65"
+                },
+                "KeyAlgoMLDSA87": {
+                    "algorithm": "ML-DSA-87"
+                },
+                "KeyAlgoMLDSA44Ed25519": {
+                    "algorithm": "Composite-ML-DSA"
+                }
+            }
+        }
+    },
     "modules": {
         "golang.org/x/crypto/acme": {
             "version": "v0.61.0",
@@ -700,21 +832,21 @@
                 "Cipher.BlockSize": {
                     "algorithm": "Blowfish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
                     "algorithm": "Blowfish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
                     "algorithm": "Blowfish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "encrypt"
                 },
@@ -1711,7 +1843,7 @@
                     "related_material": "private-key",
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "parse",
                     "note": "libotr's private key file format"
@@ -1721,7 +1853,7 @@
                     "related_material": "private-key",
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "parse",
                     "material_format": "raw",
@@ -1732,7 +1864,7 @@
                     "related_material": "private-key",
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "raw",
@@ -1741,7 +1873,7 @@
                 "PrivateKey.Sign": {
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "sign",
                     "note": "signs a digest the caller computed"
@@ -1749,7 +1881,7 @@
                 "PrivateKey.Verify": {
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "verify",
                     "note": "verifies a signature on a digest the caller computed"
@@ -1773,7 +1905,7 @@
                     "related_material": "public-key",
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "parse",
                     "material_format": "raw",
@@ -1784,7 +1916,7 @@
                     "related_material": "public-key",
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "serialize",
                     "material_format": "raw",
@@ -1793,7 +1925,7 @@
                 "PublicKey.Verify": {
                     "algorithm": "DSA",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "verify",
                     "note": "verifies a signature on a digest the caller computed"
@@ -2093,7 +2225,20 @@
                         "argument": 3
                     },
                     "operation": "sign",
-                    "note": "argument 3 names the SSH signature algorithm"
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "argument 3 names the SSH signature algorithm",
+                    "arguments": {
+                        "3": {
+                            "table": "ssh-signature-algorithms"
+                        }
+                    }
                 },
                 "Algorithms": {
                     "asset_type": "protocol",
@@ -2385,7 +2530,7 @@
                 "Certificate.Verify": {
                     "primitive": "signature",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "verify",
                     "note": "verifies a signature with the certificate's key"
@@ -3325,7 +3470,20 @@
                         "argument": 3
                     },
                     "operation": "sign",
-                    "note": "argument 3 names the SSH signature algorithm"
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "note": "argument 3 names the SSH signature algorithm",
+                    "arguments": {
+                        "3": {
+                            "table": "ssh-signature-algorithms"
+                        }
+                    }
                 },
                 "NOFLSH": {
                     "note": "an SSH pty terminal mode (RFC 4254 8)"
@@ -3340,7 +3498,8 @@
                 "NewCertSigner": {
                     "primitive": "signature",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 2
                     },
                     "operation": "sign",
                     "note": "SSH signer that presents a certificate; the signer in argument 2 decides the algorithm"
@@ -3401,7 +3560,8 @@
                 "NewSignerFromKey": {
                     "primitive": "signature",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "sign",
                     "note": "SSH signer for a Go private key, which decides the algorithm"
@@ -3409,7 +3569,8 @@
                 "NewSignerFromSigner": {
                     "primitive": "signature",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-argument",
+                        "argument": 1
                     },
                     "operation": "sign",
                     "note": "SSH signer for a crypto.Signer, whose key decides the algorithm"
@@ -4310,21 +4471,21 @@
                 "Cipher.BlockSize": {
                     "algorithm": "Twofish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "inspect"
                 },
                 "Cipher.Decrypt": {
                     "algorithm": "Twofish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "decrypt"
                 },
                 "Cipher.Encrypt": {
                     "algorithm": "Twofish",
                     "key_bits": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
                     "operation": "encrypt"
                 },
@@ -4442,19 +4603,19 @@
                     "primitive": "block-cipher",
                     "mode": "xts",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
-                    "note": "the block cipher comes from the constructor passed to NewCipher",
-                    "operation": "decrypt"
+                    "operation": "decrypt",
+                    "note": "the block cipher comes from the constructor passed to NewCipher"
                 },
                 "Cipher.Encrypt": {
                     "primitive": "block-cipher",
                     "mode": "xts",
                     "algorithm": {
-                        "unknown": "set-elsewhere"
+                        "unknown": "selected-by-receiver"
                     },
-                    "note": "the block cipher comes from the constructor passed to NewCipher",
-                    "operation": "encrypt"
+                    "operation": "encrypt",
+                    "note": "the block cipher comes from the constructor passed to NewCipher"
                 },
                 "NewCipher": {
                     "primitive": "block-cipher",

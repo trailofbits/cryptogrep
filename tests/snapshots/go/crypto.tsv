@@ -53,17 +53,17 @@ crypto/aes	KeySizeError.Error	library				symbol
 crypto/aes	NewCipher	AES			primitive=block-cipher;key_bits=runtime-value	default
 crypto/boring	Enabled	library				symbol
 crypto/cipher	AEAD	aead			primitive=aead;algorithm=selected-by-receiver	symbol
-crypto/cipher	AEAD.NonceSize	aead	inspect		primitive=aead;algorithm=selected-by-receiver	symbol
-crypto/cipher	AEAD.Open	aead	decrypt		primitive=aead;algorithm=selected-by-receiver	symbol
-crypto/cipher	AEAD.Overhead	aead	inspect		primitive=aead;algorithm=selected-by-receiver	symbol
-crypto/cipher	AEAD.Seal	aead	encrypt		primitive=aead;algorithm=selected-by-receiver	symbol
+crypto/cipher	AEAD.NonceSize	aead	inspect		primitive=aead;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	AEAD.Open	aead	decrypt		primitive=aead;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	AEAD.Overhead	aead	inspect		primitive=aead;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	AEAD.Seal	aead	encrypt		primitive=aead;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
 crypto/cipher	Block	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver	symbol
-crypto/cipher	Block.BlockSize	block-cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	symbol
-crypto/cipher	Block.Decrypt	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver	symbol
-crypto/cipher	Block.Encrypt	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver	symbol
+crypto/cipher	Block.BlockSize	block-cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	Block.Decrypt	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	Block.Encrypt	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
 crypto/cipher	BlockMode	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	symbol
-crypto/cipher	BlockMode.BlockSize	block-cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	symbol
-crypto/cipher	BlockMode.CryptBlocks	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	symbol
+crypto/cipher	BlockMode.BlockSize	block-cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	BlockMode.CryptBlocks	block-cipher			primitive=block-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
 crypto/cipher	NewCBCDecrypter	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
 crypto/cipher	NewCBCEncrypter	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc	symbol
 crypto/cipher	NewCFBDecrypter	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:1;mode=cfb	symbol
@@ -75,7 +75,7 @@ crypto/cipher	NewGCMWithRandomNonce	aead			primitive=aead;algorithm=selected-by-
 crypto/cipher	NewGCMWithTagSize	aead			primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
 crypto/cipher	NewOFB	block-cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ofb	prefix:NewOFB
 crypto/cipher	Stream				primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
-crypto/cipher	Stream.XORKeyStream		decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
+crypto/cipher	Stream.XORKeyStream		decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
 crypto/cipher	StreamReader				primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 crypto/cipher	StreamReader.Read		decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 crypto/cipher	StreamWriter				primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
@@ -97,8 +97,8 @@ crypto/dsa	ParameterSizes	DSA			key_bits=set-elsewhere	default
 crypto/dsa	Parameters	domain parameters (DSA)			key_bits=set-elsewhere;related_material=domain-parameters	symbol
 crypto/dsa	PrivateKey	private key (DSA)			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/dsa	PublicKey	public key (DSA)			key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/dsa	Sign	DSA	sign		key_bits=set-elsewhere;hash=set-elsewhere	symbol
-crypto/dsa	Verify	DSA	verify		key_bits=set-elsewhere;hash=set-elsewhere	symbol
+crypto/dsa	Sign	DSA	sign		key_bits=selected-by-argument:2;hash=set-elsewhere	symbol
+crypto/dsa	Verify	DSA	verify		key_bits=selected-by-argument:1;hash=set-elsewhere	symbol
 crypto/ecdh	Curve	domain parameters (ECDH)			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdh	Curve.GenerateKey	private key (ECDH)	generate-key		curve=selected-by-receiver;related_material=private-key	symbol
 crypto/ecdh	Curve.NewPrivateKey	private key (ECDH)	parse		curve=selected-by-receiver;related_material=private-key;material_format=raw	symbol
@@ -111,47 +111,47 @@ crypto/ecdh	P256	domain parameters (ECDH-P-256)		128	curve=P-256;related_materia
 crypto/ecdh	P384	domain parameters (ECDH-P-384)		192	curve=P-384;related_material=domain-parameters	symbol
 crypto/ecdh	P521	domain parameters (ECDH-P-521)		256	curve=P-521;related_material=domain-parameters	symbol
 crypto/ecdh	PrivateKey	private key (ECDH)			curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdh	PrivateKey.Bytes	private key (ECDH)	serialize		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
-crypto/ecdh	PrivateKey.Curve	domain parameters (ECDH)	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdh	PrivateKey.ECDH	ECDH	derive-key		curve=set-elsewhere	symbol
-crypto/ecdh	PrivateKey.Equal	private key (ECDH)	compare		curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdh	PrivateKey.Public	public key (ECDH)	inspect		curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdh	PrivateKey.PublicKey	public key (ECDH)	inspect		curve=set-elsewhere;related_material=public-key	symbol
+crypto/ecdh	PrivateKey.Bytes	private key (ECDH)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=raw	symbol
+crypto/ecdh	PrivateKey.Curve	domain parameters (ECDH)	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdh	PrivateKey.ECDH	ECDH	derive-key		curve=selected-by-receiver	symbol
+crypto/ecdh	PrivateKey.Equal	private key (ECDH)	compare		curve=selected-by-receiver;related_material=private-key	symbol
+crypto/ecdh	PrivateKey.Public	public key (ECDH)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+crypto/ecdh	PrivateKey.PublicKey	public key (ECDH)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdh	PublicKey	public key (ECDH)			curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdh	PublicKey.Bytes	public key (ECDH)	serialize		curve=set-elsewhere;related_material=public-key;material_format=raw	symbol
-crypto/ecdh	PublicKey.Curve	domain parameters (ECDH)	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdh	PublicKey.Equal	public key (ECDH)	compare		curve=set-elsewhere;related_material=public-key	symbol
+crypto/ecdh	PublicKey.Bytes	public key (ECDH)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=raw	symbol
+crypto/ecdh	PublicKey.Curve	domain parameters (ECDH)	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdh	PublicKey.Equal	public key (ECDH)	compare		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdh	X25519	domain parameters (X25519)		128	curve=Curve25519;related_material=domain-parameters	symbol
 crypto/ecdsa	GenerateKey	ECDSA	generate-key		curve=selected-by-argument:1	symbol
 crypto/ecdsa	ParseRawPrivateKey	private key (ECDSA)	parse		curve=selected-by-argument:1;related_material=private-key;material_format=raw	symbol
 crypto/ecdsa	ParseUncompressedPublicKey	public key (ECDSA)	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
 crypto/ecdsa	PrivateKey	private key (ECDSA)			curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdsa	PrivateKey.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.Bytes	private key (ECDSA)	serialize		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
-crypto/ecdsa	PrivateKey.D	private key (ECDSA)	inspect		curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdsa	PrivateKey.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.ECDH	private key (ECDH)	parse		curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdsa	PrivateKey.Equal	private key (ECDSA)	compare		curve=set-elsewhere;related_material=private-key	symbol
-crypto/ecdsa	PrivateKey.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.Public	public key (ECDSA)	inspect		curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdsa	PrivateKey.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.Sign	ECDSA	sign		curve=set-elsewhere;hash=selected-by-argument:3	symbol
+crypto/ecdsa	PrivateKey.Add	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.Bytes	private key (ECDSA)	serialize		curve=selected-by-receiver;related_material=private-key;material_format=raw	symbol
+crypto/ecdsa	PrivateKey.D	private key (ECDSA)	inspect		curve=selected-by-receiver;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.Double	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.ECDH	private key (ECDH)	parse		curve=selected-by-receiver;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.Equal	private key (ECDSA)	compare		curve=selected-by-receiver;related_material=private-key	symbol
+crypto/ecdsa	PrivateKey.IsOnCurve	domain parameters	validate		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.Params	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.Public	public key (ECDSA)	inspect		curve=selected-by-receiver;related_material=public-key	symbol
+crypto/ecdsa	PrivateKey.ScalarBaseMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.ScalarMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PrivateKey.Sign	ECDSA	sign		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
 crypto/ecdsa	PublicKey	public key (ECDSA)			curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdsa	PublicKey.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PublicKey.Bytes	public key (ECDSA)	serialize		curve=set-elsewhere;related_material=public-key;material_format=sec1	symbol
-crypto/ecdsa	PublicKey.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PublicKey.ECDH	public key (ECDH)	parse		curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdsa	PublicKey.Equal	public key (ECDSA)	compare		curve=set-elsewhere;related_material=public-key	symbol
-crypto/ecdsa	PublicKey.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PublicKey.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PublicKey.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	PublicKey.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/ecdsa	Sign	ECDSA	sign		curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
-crypto/ecdsa	SignASN1	ECDSA	sign		curve=set-elsewhere;hash=set-elsewhere	prefix:Sign
-crypto/ecdsa	Verify	ECDSA	verify		curve=set-elsewhere;hash=set-elsewhere	prefix:Verify
-crypto/ecdsa	VerifyASN1	ECDSA	verify		curve=set-elsewhere;hash=set-elsewhere	prefix:Verify
+crypto/ecdsa	PublicKey.Add	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.Bytes	public key (ECDSA)	serialize		curve=selected-by-receiver;related_material=public-key;material_format=sec1	symbol
+crypto/ecdsa	PublicKey.Double	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.ECDH	public key (ECDH)	parse		curve=selected-by-receiver;related_material=public-key	symbol
+crypto/ecdsa	PublicKey.Equal	public key (ECDSA)	compare		curve=selected-by-receiver;related_material=public-key	symbol
+crypto/ecdsa	PublicKey.IsOnCurve	domain parameters	validate		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.Params	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.ScalarBaseMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	PublicKey.ScalarMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/ecdsa	Sign	ECDSA	sign		curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	SignASN1	ECDSA	sign		curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	Verify	ECDSA	verify		curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
+crypto/ecdsa	VerifyASN1	ECDSA	verify		curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
 crypto/ed25519	GenerateKey	Ed25519	generate-key	128		symbol
 crypto/ed25519	NewKeyFromSeed	Ed25519	generate-key	128		symbol
 crypto/ed25519	Options	Ed25519		128		symbol
@@ -178,12 +178,12 @@ crypto/elliptic	Curve.Params	domain parameters	inspect		curve=selected-by-receiv
 crypto/elliptic	Curve.ScalarBaseMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/elliptic	Curve.ScalarMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/elliptic	CurveParams	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.Add	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.Double	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.IsOnCurve	domain parameters	validate		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.Params	domain parameters	inspect		curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.ScalarBaseMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
-crypto/elliptic	CurveParams.ScalarMult	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.Add	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.Double	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.IsOnCurve	domain parameters	validate		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.Params	domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.ScalarBaseMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
+crypto/elliptic	CurveParams.ScalarMult	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/elliptic	GenerateKey	key pair	generate-key		curve=selected-by-argument:1;related_material=key-pair	symbol
 crypto/elliptic	Marshal	public key	serialize		curve=selected-by-argument:1;related_material=public-key	symbol
 crypto/elliptic	MarshalCompressed	public key	serialize		curve=selected-by-argument:1;related_material=public-key	symbol
@@ -225,34 +225,34 @@ crypto/hpke	MLKEM1024P384	SecP384r1MLKEM1024				symbol
 crypto/hpke	MLKEM768	ML-KEM-768		192		symbol
 crypto/hpke	MLKEM768P256	SecP256r1MLKEM768				symbol
 crypto/hpke	MLKEM768X25519	X25519MLKEM768				symbol
-crypto/hpke	NewAEAD	aead			primitive=aead;algorithm=selected-by-argument:1	symbol
-crypto/hpke	NewDHKEMPrivateKey	private key (DHKEM)	parse		curve=set-elsewhere;related_material=private-key	symbol
-crypto/hpke	NewDHKEMPublicKey	public key (DHKEM)	parse		curve=set-elsewhere;related_material=public-key	symbol
+crypto/hpke	NewAEAD	aead			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
+crypto/hpke	NewDHKEMPrivateKey	private key (DHKEM)	parse		curve=selected-by-argument:1;related_material=private-key	symbol
+crypto/hpke	NewDHKEMPublicKey	public key (DHKEM)	parse		curve=selected-by-argument:1;related_material=public-key	symbol
 crypto/hpke	NewHybridPrivateKey	private key (ECDH-MLKEM)	parse		related_material=private-key	symbol
 crypto/hpke	NewHybridPublicKey	public key (ECDH-MLKEM)	parse		related_material=public-key	symbol
-crypto/hpke	NewKDF	kdf			primitive=kdf;algorithm=selected-by-argument:1	symbol
-crypto/hpke	NewKEM	kem			primitive=kem;algorithm=selected-by-argument:1	symbol
+crypto/hpke	NewKDF	kdf			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+crypto/hpke	NewKEM	kem			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
 crypto/hpke	NewMLKEMPrivateKey	private key (ML-KEM)	parse		related_material=private-key	symbol
 crypto/hpke	NewMLKEMPublicKey	public key (ML-KEM)	parse		related_material=public-key	symbol
-crypto/hpke	NewRecipient	HPKE	decapsulate		curve=set-elsewhere	symbol
-crypto/hpke	NewSender	HPKE	encapsulate		curve=set-elsewhere	symbol
-crypto/hpke	Open	HPKE	decrypt		curve=set-elsewhere	symbol
+crypto/hpke	NewRecipient	HPKE	decapsulate		curve=selected-by-argument:2	symbol
+crypto/hpke	NewSender	HPKE	encapsulate		curve=selected-by-argument:1	symbol
+crypto/hpke	Open	HPKE	decrypt		curve=selected-by-argument:1	symbol
 crypto/hpke	PrivateKey	private key			algorithm=set-elsewhere;related_material=private-key	symbol
-crypto/hpke	PrivateKey.Bytes	private key	serialize		algorithm=set-elsewhere;related_material=private-key	symbol
+crypto/hpke	PrivateKey.Bytes	private key	serialize		algorithm=selected-by-receiver;related_material=private-key	symbol
 crypto/hpke	PrivateKey.KEM	kem	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
-crypto/hpke	PrivateKey.PublicKey	public key	inspect		algorithm=set-elsewhere;related_material=public-key	symbol
+crypto/hpke	PrivateKey.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto/hpke	PublicKey	public key			algorithm=set-elsewhere;related_material=public-key	symbol
-crypto/hpke	PublicKey.Bytes	public key	serialize		algorithm=set-elsewhere;related_material=public-key	symbol
+crypto/hpke	PublicKey.Bytes	public key	serialize		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto/hpke	PublicKey.KEM	kem	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
 crypto/hpke	Recipient	HPKE			curve=set-elsewhere	symbol
-crypto/hpke	Recipient.Export	HPKE	derive-key		curve=set-elsewhere	symbol
-crypto/hpke	Recipient.Open	HPKE	decrypt		curve=set-elsewhere	symbol
+crypto/hpke	Recipient.Export	HPKE	derive-key		curve=selected-by-receiver	symbol
+crypto/hpke	Recipient.Open	HPKE	decrypt		curve=selected-by-receiver	symbol
 crypto/hpke	SHAKE128	SHAKE128				symbol
 crypto/hpke	SHAKE256	SHAKE256				symbol
-crypto/hpke	Seal	HPKE	encrypt		curve=set-elsewhere	symbol
+crypto/hpke	Seal	HPKE	encrypt		curve=selected-by-argument:1	symbol
 crypto/hpke	Sender	HPKE			curve=set-elsewhere	symbol
-crypto/hpke	Sender.Export	HPKE	derive-key		curve=set-elsewhere	symbol
-crypto/hpke	Sender.Seal	HPKE	encrypt		curve=set-elsewhere	symbol
+crypto/hpke	Sender.Export	HPKE	derive-key		curve=selected-by-receiver	symbol
+crypto/hpke	Sender.Seal	HPKE	encrypt		curve=selected-by-receiver	symbol
 crypto/md5	BlockSize	MD5	inspect			symbol
 crypto/md5	New	MD5	hash			default
 crypto/md5	Size	MD5	inspect			symbol
@@ -329,12 +329,12 @@ crypto/rc4	KeySizeError	library				symbol
 crypto/rc4	KeySizeError.Error	library				symbol
 crypto/rc4	NewCipher	RC4				default
 crypto/rsa	CRTValue	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	DecryptOAEP	RSAES-OAEP	decrypt		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-crypto/rsa	DecryptPKCS1v15	RSAES-PKCS1	decrypt		key_bits=set-elsewhere	symbol
-crypto/rsa	DecryptPKCS1v15SessionKey	RSAES-PKCS1	decrypt		key_bits=set-elsewhere	symbol
-crypto/rsa	EncryptOAEP	RSAES-OAEP	encrypt		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-crypto/rsa	EncryptOAEPWithOptions	RSAES-OAEP	encrypt		key_bits=set-elsewhere;hash=selected-by-argument:4	symbol
-crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	encrypt		key_bits=set-elsewhere	symbol
+crypto/rsa	DecryptOAEP	RSAES-OAEP	decrypt		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+crypto/rsa	DecryptPKCS1v15	RSAES-PKCS1	decrypt		key_bits=selected-by-argument:2	symbol
+crypto/rsa	DecryptPKCS1v15SessionKey	RSAES-PKCS1	decrypt		key_bits=selected-by-argument:2	symbol
+crypto/rsa	EncryptOAEP	RSAES-OAEP	encrypt		key_bits=selected-by-argument:3;hash=selected-by-argument:1	symbol
+crypto/rsa	EncryptOAEPWithOptions	RSAES-OAEP	encrypt		key_bits=selected-by-argument:2;hash=selected-by-argument:4	symbol
+crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	encrypt		key_bits=selected-by-argument:2	symbol
 crypto/rsa	ErrDecryption	library				symbol
 crypto/rsa	ErrMessageTooLong	library				symbol
 crypto/rsa	ErrVerification	library				symbol
@@ -353,24 +353,24 @@ crypto/rsa	PSSSaltLengthAuto	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewh
 crypto/rsa	PSSSaltLengthEqualsHash	RSASSA-PSS			key_bits=set-elsewhere;hash=set-elsewhere	symbol
 crypto/rsa	PrecomputedValues	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/rsa	PrivateKey	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.D	private key (RSA)	inspect		key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Decrypt	RSAES-OAEP or RSAES-PKCS1	decrypt		key_bits=set-elsewhere	symbol
-crypto/rsa	PrivateKey.Equal	private key (RSA)	compare		key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Precompute	private key (RSA)			key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Primes	private key (RSA)	inspect		key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Public	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	PrivateKey.Sign	RSASSA-PKCS1 or RSASSA-PSS	sign		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-crypto/rsa	PrivateKey.Size	private key (RSA)	inspect		key_bits=set-elsewhere;related_material=private-key	symbol
-crypto/rsa	PrivateKey.Validate	private key (RSA)	validate		key_bits=set-elsewhere;related_material=private-key	symbol
+crypto/rsa	PrivateKey.D	private key (RSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+crypto/rsa	PrivateKey.Decrypt	RSAES-OAEP or RSAES-PKCS1	decrypt		key_bits=selected-by-receiver	symbol
+crypto/rsa	PrivateKey.Equal	private key (RSA)	compare		key_bits=selected-by-receiver;related_material=private-key	symbol
+crypto/rsa	PrivateKey.Precompute	private key (RSA)			key_bits=selected-by-receiver;related_material=private-key	symbol
+crypto/rsa	PrivateKey.Primes	private key (RSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+crypto/rsa	PrivateKey.Public	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+crypto/rsa	PrivateKey.Sign	RSASSA-PKCS1 or RSASSA-PSS	sign		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+crypto/rsa	PrivateKey.Size	private key (RSA)	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+crypto/rsa	PrivateKey.Validate	private key (RSA)	validate		key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PublicKey	public key (RSA)			key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	PublicKey.E	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	PublicKey.Equal	public key (RSA)	compare		key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	PublicKey.N	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	PublicKey.Size	public key (RSA)	inspect		key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	sign		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-crypto/rsa	SignPSS	RSASSA-PSS	sign		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	verify		key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
-crypto/rsa	VerifyPSS	RSASSA-PSS	verify		key_bits=set-elsewhere;hash=selected-by-argument:2	symbol
+crypto/rsa	PublicKey.E	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+crypto/rsa	PublicKey.Equal	public key (RSA)	compare		key_bits=selected-by-receiver;related_material=public-key	symbol
+crypto/rsa	PublicKey.N	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+crypto/rsa	PublicKey.Size	public key (RSA)	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	sign		key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
+crypto/rsa	SignPSS	RSASSA-PSS	sign		key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
+crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	verify		key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+crypto/rsa	VerifyPSS	RSASSA-PSS	verify		key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 crypto/sha1	BlockSize	SHA-1	inspect			symbol
 crypto/sha1	New	SHA-1	hash			default
 crypto/sha1	Size	SHA-1	inspect			symbol
@@ -709,7 +709,7 @@ crypto/x509	Certificate	certificate			algorithm=runtime-value	symbol
 crypto/x509	Certificate.CheckCRLSignature	certificate	verify		algorithm=runtime-value	symbol
 crypto/x509	Certificate.CheckSignature	certificate	verify		algorithm=runtime-value	symbol
 crypto/x509	Certificate.CheckSignatureFrom	certificate	verify		algorithm=runtime-value	symbol
-crypto/x509	Certificate.CreateCRL	certificate revocation list	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=der	symbol
+crypto/x509	Certificate.CreateCRL	certificate revocation list	serialize		algorithm=selected-by-argument:2;related_material=certificate-revocation-list;material_format=der	symbol
 crypto/x509	Certificate.Equal	certificate	compare		algorithm=runtime-value	symbol
 crypto/x509	Certificate.IsCA	certificate	inspect		algorithm=runtime-value	symbol
 crypto/x509	Certificate.KeyUsage	certificate	inspect		algorithm=runtime-value	symbol
@@ -725,9 +725,9 @@ crypto/x509	CertificateRequest.CheckSignature	certificate signing request	verify
 crypto/x509	CertificateRequest.SignatureAlgorithm	certificate signing request	inspect		algorithm=runtime-value;related_material=certificate-signing-request	symbol
 crypto/x509	ConstraintViolationError	library				symbol
 crypto/x509	ConstraintViolationError.Error	library				symbol
-crypto/x509	CreateCertificate	certificate	serialize		algorithm=runtime-value	symbol
-crypto/x509	CreateCertificateRequest	certificate signing request	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-crypto/x509	CreateRevocationList	certificate revocation list	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=der	symbol
+crypto/x509	CreateCertificate	certificate	serialize		algorithm=selected-by-argument:5	symbol
+crypto/x509	CreateCertificateRequest	certificate signing request	serialize		algorithm=selected-by-argument:3;related_material=certificate-signing-request;material_format=der	symbol
+crypto/x509	CreateRevocationList	certificate revocation list	serialize		algorithm=selected-by-argument:4;related_material=certificate-revocation-list;material_format=der	symbol
 crypto/x509	DSA	DSA			key_bits=set-elsewhere	symbol
 crypto/x509	DSAWithSHA1	DSA-SHA-1			key_bits=set-elsewhere;hash=SHA-1	symbol
 crypto/x509	DSAWithSHA256	DSA-SHA-256			key_bits=set-elsewhere;hash=SHA-256	symbol
@@ -783,11 +783,11 @@ crypto/x509	MLDSA	ML-DSA				symbol
 crypto/x509	MLDSA44	ML-DSA-44		128		symbol
 crypto/x509	MLDSA65	ML-DSA-65		192		symbol
 crypto/x509	MLDSA87	ML-DSA-87		256		symbol
-crypto/x509	MarshalECPrivateKey	private key (EC)	serialize		related_material=private-key;material_format=sec1	symbol
-crypto/x509	MarshalPKCS1PrivateKey	private key (RSA)	serialize		related_material=private-key;material_format=pkcs1	symbol
-crypto/x509	MarshalPKCS1PublicKey	public key (RSA)	serialize		related_material=public-key;material_format=pkcs1	symbol
-crypto/x509	MarshalPKCS8PrivateKey	private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
-crypto/x509	MarshalPKIXPublicKey	public key	serialize		algorithm=runtime-value;related_material=public-key;material_format=spki	symbol
+crypto/x509	MarshalECPrivateKey	private key (EC)	serialize		curve=selected-by-argument:1;related_material=private-key;material_format=sec1	symbol
+crypto/x509	MarshalPKCS1PrivateKey	private key (RSA)	serialize		key_bits=selected-by-argument:1;related_material=private-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS1PublicKey	public key (RSA)	serialize		key_bits=selected-by-argument:1;related_material=public-key;material_format=pkcs1	symbol
+crypto/x509	MarshalPKCS8PrivateKey	private key	serialize		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;related_material=private-key;material_format=pkcs8	symbol
+crypto/x509	MarshalPKIXPublicKey	public key	serialize		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;related_material=public-key;material_format=spki	symbol
 crypto/x509	NameConstraintsWithoutSANs	library				symbol
 crypto/x509	NameMismatch	library				symbol
 crypto/x509	NewCertPool	certificate	configure			symbol
@@ -880,16 +880,16 @@ crypto/x509/pkix	TBSCertificateList	library				default
 hash	Cloner	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Cloner.BlockSize	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Cloner.Clone	hash			primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Cloner.Reset	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Reset	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Cloner.Size	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Cloner.Sum	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Cloner.Write	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Sum	hash			primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Write	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash.BlockSize	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Hash.Reset	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Hash.Reset	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash.Size	hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Hash.Sum	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Hash.Write	hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Hash.Sum	hash			primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Hash.Write	hash			primitive=hash;algorithm=selected-by-receiver	symbol
 hash	Hash32	non-cryptographic-hash			primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash32.BlockSize	non-cryptographic-hash	inspect		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash32.Reset	non-cryptographic-hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
@@ -909,3 +909,53 @@ hash	XOF.BlockSize	xof	inspect		primitive=xof;algorithm=selected-by-receiver	sym
 hash	XOF.Read	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol
 hash	XOF.Reset	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol
 hash	XOF.Write	xof	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+crypto	Hash #1 1	MD4			primitive=hash	symbol
+crypto	Hash #1 2	MD5			primitive=hash	symbol
+crypto	Hash #1 3	SHA-1			primitive=hash	symbol
+crypto	Hash #1 4	SHA-224			primitive=hash	symbol
+crypto	Hash #1 5	SHA-256			primitive=hash	symbol
+crypto	Hash #1 6	SHA-384			primitive=hash	symbol
+crypto	Hash #1 7	SHA-512			primitive=hash	symbol
+crypto	Hash #1 8	MD5-SHA1			primitive=hash	symbol
+crypto	Hash #1 9	RIPEMD-160			primitive=hash	symbol
+crypto	Hash #1 10	SHA3-224			primitive=hash	symbol
+crypto	Hash #1 11	SHA3-256			primitive=hash	symbol
+crypto	Hash #1 12	SHA3-384			primitive=hash	symbol
+crypto	Hash #1 13	SHA3-512			primitive=hash	symbol
+crypto	Hash #1 14	SHA-512-224			primitive=hash	symbol
+crypto	Hash #1 15	SHA-512-256			primitive=hash	symbol
+crypto	Hash #1 16	BLAKE2s			primitive=hash	symbol
+crypto	Hash #1 17	BLAKE2b			primitive=hash	symbol
+crypto	Hash #1 18	BLAKE2b			primitive=hash	symbol
+crypto	Hash #1 19	BLAKE2b			primitive=hash	symbol
+crypto/hpke	NewAEAD #1 1	AES-128-GCM		128	primitive=aead;key_bits=128	symbol
+crypto/hpke	NewAEAD #1 2	AES-256-GCM		256	primitive=aead;key_bits=256	symbol
+crypto/hpke	NewAEAD #1 3	ChaCha20-Poly1305		256	primitive=aead	symbol
+crypto/hpke	NewKDF #1 1	HKDF-SHA-256			primitive=kdf;hash=SHA-256	symbol
+crypto/hpke	NewKDF #1 2	HKDF-SHA-384			primitive=kdf;hash=SHA-384	symbol
+crypto/hpke	NewKDF #1 3	HKDF-SHA-512			primitive=kdf;hash=SHA-512	symbol
+crypto/hpke	NewKEM #1 16	DHKEM-P-256		128	primitive=kem;curve=P-256	symbol
+crypto/hpke	NewKEM #1 17	DHKEM-P-384		192	primitive=kem;curve=P-384	symbol
+crypto/hpke	NewKEM #1 18	DHKEM-P-521		256	primitive=kem;curve=P-521	symbol
+crypto/hpke	NewKEM #1 32	DHKEM-Curve25519		128	primitive=kem;curve=Curve25519	symbol
+crypto/hpke	NewKEM #1 65	ML-KEM-768		192	primitive=kem	symbol
+crypto/hpke	NewKEM #1 66	ML-KEM-1024		256	primitive=kem	symbol
+crypto/hpke	NewKEM #1 80	SecP256r1MLKEM768			primitive=kem	symbol
+crypto/hpke	NewKEM #1 81	SecP384r1MLKEM1024			primitive=kem	symbol
+crypto/hpke	NewKEM #1 25722	X25519MLKEM768			primitive=kem	symbol
+crypto/rsa	GenerateKey #2 integer → key_bits	RSA	generate-key		key_bits=selected-by-argument:2	symbol
+crypto/rsa	GenerateMultiPrimeKey #3 integer → key_bits	RSA	generate-key		key_bits=selected-by-argument:3	symbol
+crypto/rsa	PrivateKey.Sign #3 MD5	RSASSA-PKCS1-MD5	sign		key_bits=selected-by-receiver;hash=MD5	symbol
+crypto/rsa	PrivateKey.Sign #3 MD5SHA1	RSASSA-PKCS1-MD5-SHA1	sign		key_bits=selected-by-receiver;hash=MD5-SHA1	symbol
+crypto/rsa	PrivateKey.Sign #3 RIPEMD160	RSASSA-PKCS1-RIPEMD-160	sign		key_bits=selected-by-receiver;hash=RIPEMD-160	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA1	RSASSA-PKCS1-SHA-1	sign		key_bits=selected-by-receiver;hash=SHA-1	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA224	RSASSA-PKCS1-SHA-224	sign		key_bits=selected-by-receiver;hash=SHA-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA256	RSASSA-PKCS1-SHA-256	sign		key_bits=selected-by-receiver;hash=SHA-256	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA384	RSASSA-PKCS1-SHA-384	sign		key_bits=selected-by-receiver;hash=SHA-384	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_224	RSASSA-PKCS1-SHA3-224	sign		key_bits=selected-by-receiver;hash=SHA3-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_256	RSASSA-PKCS1-SHA3-256	sign		key_bits=selected-by-receiver;hash=SHA3-256	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_384	RSASSA-PKCS1-SHA3-384	sign		key_bits=selected-by-receiver;hash=SHA3-384	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_512	RSASSA-PKCS1-SHA3-512	sign		key_bits=selected-by-receiver;hash=SHA3-512	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512	RSASSA-PKCS1-SHA-512	sign		key_bits=selected-by-receiver;hash=SHA-512	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512_224	RSASSA-PKCS1-SHA-512-224	sign		key_bits=selected-by-receiver;hash=SHA-512-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512_256	RSASSA-PKCS1-SHA-512-256	sign		key_bits=selected-by-receiver;hash=SHA-512-256	symbol

@@ -21,8 +21,8 @@ FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURE = FIXTURES / "go" / "stdlib.go"
 # The fixtures without go/policies.go and cpp/policies.c, whose many policy
 # results test_acceptance_policies.py pins, and go/methods.go,
-# cpp/constants.c and cpp/arguments.c, whose TLS versions, hashes and
-# argument values violate the legacy policy.
+# cpp/constants.c, go/arguments.go and cpp/arguments.c, whose TLS
+# versions, hashes and argument values violate the legacy policy.
 OTHER_FIXTURES = (
     *("--exclude", "policies.*", "--exclude", "methods.go"),
     *("--exclude", "constants.c", "--exclude", "arguments.*"),

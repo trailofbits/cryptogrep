@@ -1,12 +1,17 @@
 package fixtures
 
 import (
+	"crypto/aes"
+	"crypto/sha256"
+
 	"golang.org/x/crypto/argon2"
 	"golang.org/x/crypto/bcrypt"
 	"golang.org/x/crypto/chacha20poly1305"
+	"golang.org/x/crypto/hkdf"
 	"golang.org/x/crypto/ocsp"
 	"golang.org/x/crypto/sha3"
 	"golang.org/x/crypto/ssh"
+	"golang.org/x/crypto/xts"
 )
 
 func Seal(key, nonce, msg []byte) []byte {
@@ -40,4 +45,13 @@ func Sign(signer ssh.Signer, data []byte) {  // expect: signature |  |
 
 func OCSP(cert, issuer []byte) {
 	ocsp.CreateRequest(nil, nil, &ocsp.RequestOptions{Hash: 0})  // expect: OCSP | serialize |, OCSP | configure |, hash | configure |
+}
+
+func Arguments(signer ssh.AlgorithmSigner, secret, salt, data []byte) {  // expect: signature | |
+	hkdf.New(sha256.New, secret, salt, nil)  // expect: HKDF-SHA-256 | derive-key |, SHA-256 | hash |
+	signer.SignWithAlgorithm(nil, data, "rsa-sha2-256")  // expect: RSASSA-PKCS1-SHA-256 | sign |
+	signer.SignWithAlgorithm(nil, data, ssh.KeyAlgoECDSA384)  // expect: ECDSA-P-384-SHA-384 | sign | 192, ECDSA-P-384-SHA-384 | | 192
+	signer.SignWithAlgorithm(nil, data, "RSA-SHA2-256")  // expect: signature | sign |
+	c, _ := xts.NewCipher(aes.NewCipher, secret)  // expect: AES-XTS | |, AES | |
+	c.Encrypt(data, data, 0)  // expect: AES-XTS | encrypt |
 }

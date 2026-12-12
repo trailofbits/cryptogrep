@@ -19,6 +19,7 @@ from cryptogrep.cli import main
 ROOT = Path(__file__).parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "go" / "policies.go"
 C_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "policies.c"
+ARGUMENT_FIXTURE = ROOT / "tests" / "fixtures" / "go" / "arguments.go"
 POLICIES = [
     ROOT / "policies" / f"{name}.json"
     for name in ("legacy", "ecc-128", "quantum-vulnerable")
@@ -73,6 +74,66 @@ STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
         56,
         "hybrid.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
     ): (OK, "ECC-128", QV),
+}
+
+
+# The same for go/arguments.go: literal and constant arguments, and the keys,
+# curves and hashes that flow from them, are evidence.
+ARGUMENT_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    # A literal key length is evidence: LOW-STRENGTH holds.
+    (23, "rsa.GenerateKey"): ("LOW-STRENGTH", OK, QV),
+    (23, "rand.Reader"): (OK, OK, OK),
+    (24, "rsa.GenerateKey"): (OK, OK, QV),
+    (24, "rand.Reader"): (OK, OK, OK),
+    # A length that is a parameter stays unknown: no LOW-STRENGTH.
+    (25, "rsa.GenerateKey"): (OK, OK, QV),
+    (26, "ecdsa.GenerateKey"): (OK, "ECC-128", QV),
+    (26, "elliptic.P224"): (OK, "ECC-128", QV),
+    (26, "rand.Reader"): (OK, OK, OK),
+    # The key carries its curve from ecdsa.GenerateKey(elliptic.P224(), ...).
+    (27, "ecdsa.SignASN1"): (OK, "ECC-128", QV),
+    (27, "rand.Reader"): (OK, OK, OK),
+    (28, "priv.Sign"): (OK, "ECC-128", QV),
+    (28, "rand.Reader"): (OK, OK, OK),
+    (28, "crypto.SHA256"): (OK, OK, OK),
+    (29, "rsa.GenerateKey"): (OK, OK, QV),
+    (29, "rand.Reader"): (OK, OK, OK),
+    # The hash constant is evidence: SHA1-SIGNATURE holds.
+    (30, "rsa.SignPKCS1v15"): ("SHA1-SIGNATURE", OK, QV),
+    (30, "rand.Reader"): (OK, OK, OK),
+    (30, "crypto.SHA1"): (OK, OK, OK),
+    (31, "k.Sign"): (OK, OK, QV),
+    (31, "rand.Reader"): (OK, OK, OK),
+    (31, "crypto.SHA256"): (OK, OK, OK),
+    (32, "k.Public"): (OK, OK, QV),
+    (33, "x509.MarshalPKCS8PrivateKey"): (OK, OK, QV),
+    (34, "x509.MarshalPKCS1PrivateKey"): (OK, OK, QV),
+    (35, "crypto.Hash"): (OK, OK, OK),
+    (36, "ecdh.P256().GenerateKey"): (OK, "ECC-128", QV),
+    (36, "ecdh.P256"): (OK, "ECC-128", QV),
+    (36, "rand.Reader"): (OK, OK, OK),
+    (37, "x.Bytes"): (OK, "ECC-128", QV),
+    (38, "hpke.NewKEM"): (OK, "ECC-128", QV),
+    (39, "hpke.NewAEAD"): (OK, OK, OK),
+    (40, "hpke.NewKDF"): (OK, OK, OK),
+    (44, "aes.NewCipher"): (OK, OK, OK),
+    (45, "cipher.NewGCM"): (OK, OK, OK),
+    (46, "gcm.Seal"): (OK, OK, OK),
+    (47, "aes.NewCipher"): (OK, OK, OK),
+    (48, "des.NewCipher"): ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK),
+    # b is reassigned, so its block cipher is not known.
+    (49, "cipher.NewCBCEncrypter"): (UNKNOWN, OK, UNKNOWN),
+    (50, "cipher.NewCBCDecrypter"): (OK, OK, OK),
+    (51, "cbc.CryptBlocks"): (OK, OK, OK),
+    (52, "cipher.NewCFBEncrypter"): (OK, OK, OK),
+    (53, "ctr.XORKeyStream"): (OK, OK, OK),
+    (54, "hmac.New"): (OK, OK, OK),
+    (54, "sha256.New"): (OK, OK, OK),
+    (55, "h.Write"): (OK, OK, OK),
+    (56, "crypto.SHA256.New"): (OK, OK, OK),
+    (56, "crypto.SHA256"): (OK, OK, OK),
+    (57, "sha256.New"): (OK, OK, OK),
+    (58, "s.Sum"): (OK, OK, OK),
 }
 
 
@@ -208,3 +269,9 @@ def test_c_only_violations() -> None:
         for k, statuses in C_STATUSES.items()
         if any(s not in (OK, UNKNOWN) for s in statuses)
     ]
+
+
+def test_argument_values_are_evidence() -> None:
+    _, findings, _ = scan(fixture=ARGUMENT_FIXTURE)
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == ARGUMENT_STATUSES

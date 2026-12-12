@@ -157,9 +157,9 @@ golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s	hash			symbol
 golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s	hash			symbol
 golang.org/x/crypto/blowfish	BlockSize	Blowfish	inspect		key_bits=set-elsewhere	symbol
 golang.org/x/crypto/blowfish	Cipher	Blowfish			key_bits=set-elsewhere	symbol
-golang.org/x/crypto/blowfish	Cipher.BlockSize	Blowfish	inspect		key_bits=set-elsewhere	symbol
-golang.org/x/crypto/blowfish	Cipher.Decrypt	Blowfish	decrypt		key_bits=set-elsewhere	symbol
-golang.org/x/crypto/blowfish	Cipher.Encrypt	Blowfish	encrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/blowfish	Cipher.BlockSize	Blowfish	inspect		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/blowfish	Cipher.Decrypt	Blowfish	decrypt		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/blowfish	Cipher.Encrypt	Blowfish	encrypt		key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/blowfish	ExpandKey	Blowfish			key_bits=runtime-value	symbol
 golang.org/x/crypto/blowfish	KeySizeError	library				symbol
 golang.org/x/crypto/blowfish	KeySizeError.Error	library				symbol
@@ -424,16 +424,16 @@ golang.org/x/crypto/otr	NoChange	library				symbol
 golang.org/x/crypto/otr	PrivateKey	private key (DSA)			key_bits=set-elsewhere;related_material=private-key	symbol
 golang.org/x/crypto/otr	PrivateKey.Fingerprint	SHA-1	hash			symbol
 golang.org/x/crypto/otr	PrivateKey.Generate	private key (DSA-1024)	generate-key	80	key_bits=1024;related_material=private-key	symbol
-golang.org/x/crypto/otr	PrivateKey.Import	private key (DSA)	parse		key_bits=set-elsewhere;related_material=private-key	symbol
-golang.org/x/crypto/otr	PrivateKey.Parse	private key (DSA)	parse		key_bits=set-elsewhere;related_material=private-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PrivateKey.Serialize	private key (DSA)	serialize		key_bits=set-elsewhere;related_material=private-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PrivateKey.Sign	DSA	sign		key_bits=set-elsewhere	symbol
-golang.org/x/crypto/otr	PrivateKey.Verify	DSA	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	PrivateKey.Import	private key (DSA)	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
+golang.org/x/crypto/otr	PrivateKey.Parse	private key (DSA)	parse		key_bits=selected-by-receiver;related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PrivateKey.Serialize	private key (DSA)	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PrivateKey.Sign	DSA	sign		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/otr	PrivateKey.Verify	DSA	verify		key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/otr	PublicKey	public key (DSA)			key_bits=set-elsewhere;related_material=public-key	symbol
 golang.org/x/crypto/otr	PublicKey.Fingerprint	SHA-1	hash			symbol
-golang.org/x/crypto/otr	PublicKey.Parse	public key (DSA)	parse		key_bits=set-elsewhere;related_material=public-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PublicKey.Serialize	public key (DSA)	serialize		key_bits=set-elsewhere;related_material=public-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PublicKey.Verify	DSA	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	PublicKey.Parse	public key (DSA)	parse		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PublicKey.Serialize	public key (DSA)	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
+golang.org/x/crypto/otr	PublicKey.Verify	DSA	verify		key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/otr	QueryMessage	library				symbol
 golang.org/x/crypto/otr	SMPComplete	library				symbol
 golang.org/x/crypto/otr	SMPFailed	library				symbol
@@ -488,7 +488,7 @@ golang.org/x/crypto/ssh	AlgorithmNegotiationError.Error	library				symbol
 golang.org/x/crypto/ssh	AlgorithmSigner	signature			primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh	AlgorithmSigner.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 golang.org/x/crypto/ssh	AlgorithmSigner.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
-golang.org/x/crypto/ssh	AlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	AlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 golang.org/x/crypto/ssh	Algorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	AlgorithmsConnMetadata	SSH 2			protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	AlgorithmsConnMetadata.Algorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
@@ -537,7 +537,7 @@ golang.org/x/crypto/ssh	Certificate.Marshal	certificate	serialize		algorithm=run
 golang.org/x/crypto/ssh	Certificate.SignCert	certificate	sign		algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	Certificate.SignatureKey	public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
 golang.org/x/crypto/ssh	Certificate.Type	certificate	inspect		algorithm=runtime-value	symbol
-golang.org/x/crypto/ssh	Certificate.Verify	signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	Certificate.Verify	signature	verify		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh	Channel	library				symbol
 golang.org/x/crypto/ssh	Channel.Close	library				symbol
 golang.org/x/crypto/ssh	Channel.CloseWrite	library				symbol
@@ -724,10 +724,10 @@ golang.org/x/crypto/ssh	MultiAlgorithmSigner	signature			primitive=signature;alg
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.Algorithms	signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.PublicKey	public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 golang.org/x/crypto/ssh	MultiAlgorithmSigner.Sign	signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
-golang.org/x/crypto/ssh	MultiAlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.SignWithAlgorithm	signature	sign		primitive=signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 golang.org/x/crypto/ssh	NOFLSH	library				symbol
 golang.org/x/crypto/ssh	NegotiatedAlgorithms	SSH 2	inspect		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	NewCertSigner	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	NewCertSigner	signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	NewChannel	library				symbol
 golang.org/x/crypto/ssh	NewChannel.Accept	library				symbol
 golang.org/x/crypto/ssh	NewChannel.ChannelType	library				symbol
@@ -739,8 +739,8 @@ golang.org/x/crypto/ssh	NewCompositePrivateKey	private key (Composite-ML-DSA)	pa
 golang.org/x/crypto/ssh	NewControlClientConn	SSH 2	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	NewPublicKey	public key	parse		related_material=public-key	symbol
 golang.org/x/crypto/ssh	NewServerConn	SSH 2	configure		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	NewSignerFromKey	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
-golang.org/x/crypto/ssh	NewSignerFromSigner	signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
+golang.org/x/crypto/ssh	NewSignerFromKey	signature	sign		primitive=signature;algorithm=selected-by-argument:1	symbol
+golang.org/x/crypto/ssh	NewSignerFromSigner	signature	sign		primitive=signature;algorithm=selected-by-argument:1	symbol
 golang.org/x/crypto/ssh	NewSignerWithAlgorithms	signature	sign		primitive=signature;algorithm=selected-by-argument:2	symbol
 golang.org/x/crypto/ssh	OCRNL	library				symbol
 golang.org/x/crypto/ssh	OLCUC	library				symbol
@@ -950,9 +950,9 @@ golang.org/x/crypto/tea	NewCipher	TEA		128		symbol
 golang.org/x/crypto/tea	NewCipherWithRounds	TEA		128		symbol
 golang.org/x/crypto/twofish	BlockSize	Twofish	inspect		key_bits=set-elsewhere	symbol
 golang.org/x/crypto/twofish	Cipher	Twofish			key_bits=set-elsewhere	symbol
-golang.org/x/crypto/twofish	Cipher.BlockSize	Twofish	inspect		key_bits=set-elsewhere	symbol
-golang.org/x/crypto/twofish	Cipher.Decrypt	Twofish	decrypt		key_bits=set-elsewhere	symbol
-golang.org/x/crypto/twofish	Cipher.Encrypt	Twofish	encrypt		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/twofish	Cipher.BlockSize	Twofish	inspect		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/twofish	Cipher.Decrypt	Twofish	decrypt		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/twofish	Cipher.Encrypt	Twofish	encrypt		key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/twofish	KeySizeError	library				symbol
 golang.org/x/crypto/twofish	KeySizeError.Error	library				symbol
 golang.org/x/crypto/twofish	NewCipher	Twofish			key_bits=runtime-value	symbol
@@ -975,6 +975,40 @@ golang.org/x/crypto/xtea	KeySizeError	library				symbol
 golang.org/x/crypto/xtea	KeySizeError.Error	library				symbol
 golang.org/x/crypto/xtea	NewCipher	XTEA		128		symbol
 golang.org/x/crypto/xts	Cipher	block-cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
-golang.org/x/crypto/xts	Cipher.Decrypt	block-cipher	decrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
-golang.org/x/crypto/xts	Cipher.Encrypt	block-cipher	encrypt		primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
+golang.org/x/crypto/xts	Cipher.Decrypt	block-cipher	decrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=xts	symbol
+golang.org/x/crypto/xts	Cipher.Encrypt	block-cipher	encrypt		primitive=block-cipher;algorithm=selected-by-receiver;mode=xts	symbol
 golang.org/x/crypto/xts	NewCipher	block-cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=xts	symbol
+golang.org/x/crypto/ssh	AlgorithmSigner.SignWithAlgorithm #3 table ssh-signature-algorithms	signature	sign		primitive=signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	MultiAlgorithmSigner.SignWithAlgorithm #3 table ssh-signature-algorithms	signature	sign		primitive=signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ecdsa-sha2-nistp256'	ECDSA-P-256-SHA-256	sign	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ecdsa-sha2-nistp384'	ECDSA-P-384-SHA-384	sign	192	primitive=signature;curve=P-384;hash=SHA-384	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ecdsa-sha2-nistp521'	ECDSA-P-521-SHA-512	sign	256	primitive=signature;curve=P-521;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'rsa-sha2-256'	RSASSA-PKCS1-SHA-256	sign		primitive=signature;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'rsa-sha2-512'	RSASSA-PKCS1-SHA-512	sign		primitive=signature;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'sk-ecdsa-sha2-nistp256@openssh.com'	ECDSA-P-256-SHA-256	sign	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'sk-ssh-ed25519@openssh.com'	Ed25519	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-dss'	DSA-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-ed25519'	Ed25519	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-44'	ML-DSA-44	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-65'	ML-DSA-65	sign	192	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-87'	ML-DSA-87	sign	256	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa44-ed25519'	Composite-ML-DSA	sign		primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-rsa'	RSASSA-PKCS1-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: InsecureKeyAlgoDSA	DSA-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoDSA	DSA-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA256	ECDSA-P-256-SHA-256	sign	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA384	ECDSA-P-384-SHA-384	sign	192	primitive=signature;curve=P-384;hash=SHA-384	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA521	ECDSA-P-521-SHA-512	sign	256	primitive=signature;curve=P-521;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoED25519	Ed25519	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA44	ML-DSA-44	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA44Ed25519	Composite-ML-DSA	sign		primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA65	ML-DSA-65	sign	192	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA87	ML-DSA-87	sign	256	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSA	RSASSA-PKCS1-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSASHA256	RSASSA-PKCS1-SHA-256	sign		primitive=signature;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSASHA512	RSASSA-PKCS1-SHA-512	sign		primitive=signature;hash=SHA-512	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoSKECDSA256	ECDSA-P-256-SHA-256	sign	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoSKED25519	Ed25519	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: SigAlgoRSA	RSASSA-PKCS1-SHA-1	sign		primitive=signature;hash=SHA-1	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: SigAlgoRSASHA2256	RSASSA-PKCS1-SHA-256	sign		primitive=signature;hash=SHA-256	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: SigAlgoRSASHA2512	RSASSA-PKCS1-SHA-512	sign		primitive=signature;hash=SHA-512	symbol

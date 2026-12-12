@@ -1,6 +1,7 @@
+import copy
 from pathlib import Path
 
-from javascript_catalog import GLOBAL, C, sites_of, targets
+from javascript_catalog import GLOBAL, NODE, C, sites_of, targets
 
 IMPORT = 'import { createHash, createCipheriv } from "crypto";\n'
 
@@ -241,3 +242,13 @@ def test_logical_assignment(tmp_path: Path) -> None:
         'let g;\ng ||= createHash("a");\ng.update(d);\n'
     )
     assert targets(tmp_path, code) == ["createHash", "createHash", "Hash.update"]
+
+
+def test_a_name_leading_to_an_unlisted_field_is_not_a_site(tmp_path: Path) -> None:
+    data = copy.deepcopy(NODE)
+    symbols = data["modules"]["globalThis"]["symbols"]
+    symbols.remove("Crypto.subtle")
+    code = 'crypto.subtle.digest("SHA-256", d);\nconst s = crypto.subtle;\n'
+    assert sites_of(tmp_path, code, data) == [
+        ("crypto.subtle.digest", "SubtleCrypto.digest", GLOBAL)
+    ]

@@ -22,8 +22,10 @@ uv run scripts/catalogs/dts_select.py "$src/typescript/lib/lib.dom.d.ts" \
     RsaHashedImportParams RsaHashedKeyAlgorithm RsaHashedKeyGenParams \
     RsaKeyAlgorithm RsaKeyGenParams RsaOaepParams RsaPssParams \
     > "$tmp/lib/webcrypto.d.ts"
-# A key's algorithm, type and usages say what it is for.
+# A key's algorithm, type and usages say what it is for; `crypto.subtle`
+# used on its own (`const s = crypto.subtle`) is a finding.
 uv run cryptogrep build -l javascript -n 'Web Crypto' --library-version 5.9.3 \
     --field 'globalThis.CryptoKey.*' \
+    --field 'globalThis.Crypto.subtle' \
     "$tmp/lib" > "$tmp/webcrypto.json"
 mv "$tmp/webcrypto.json" src/cryptogrep/catalogs/javascript/webcrypto.json

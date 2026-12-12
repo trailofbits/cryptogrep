@@ -369,11 +369,11 @@ class Walker:
 
     def leads(self, owner: Evaluated, member: Symbol | None) -> bool:
         """
-        Removes the site of a catalog name that only leads to a member it
-        names (`crypto` and `subtle` in `crypto.subtle.digest`, `KeyObject`
-        in `KeyObject.from`): the member is the use. Its site is the last
-        one recorded, so no other site refers to it. Returns whether it was
-        removed.
+        Removes the site of a catalog name that only leads to a member the
+        catalogs know (`crypto` and `subtle` in `crypto.subtle.digest`,
+        `KeyObject` in `KeyObject.from`): the member is the use. Its site is
+        the last one recorded, so no other site refers to it. Returns
+        whether it was removed.
         """
         site = owner.known
         if (
@@ -381,7 +381,6 @@ class Walker:
             and isinstance(site, SiteValue)
             and site.site == len(self.sites) - 1
             and member is not None
-            and self.catalog.declares(member)
         ):
             self.sites.pop()
             return True

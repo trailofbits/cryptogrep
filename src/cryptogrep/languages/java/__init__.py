@@ -3,8 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from ...catalog import Catalog
-from ...model import FileScan, SourceFile
+from ...model import Definition, FileScan, SourceFile
 from ...plugin import LanguagePlugin
+from .definitions import Definitions
 from .names import Names
 from .walker import Walker
 
@@ -32,3 +33,14 @@ class Plugin(LanguagePlugin):
         return FileScan(
             walker.sites, {**names.dependencies, file.path: self.digest(data)}
         )
+
+    def definitions(
+        self, path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
+        """What the file at `path` exports (see `Definitions`)."""
+        data, tree, _ = self.parse(path, grammar)
+        return Definitions(path, root, data, tree.root_node).definitions()
+
+    def module_files(self, root: Path, module: str) -> list[Path]:
+        """The `.java` files of package `module` under `root`."""
+        return sorted(root.joinpath(*module.split(".")).glob("*.java"))

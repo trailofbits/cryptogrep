@@ -1,9 +1,12 @@
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from cryptogrep.catalog import Catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.model import LocalOrigin, SourceFile
+from cryptogrep.scanner import create_scanner
 
 
 def ref(module: str, name: str) -> dict[str, str]:
@@ -492,12 +495,71 @@ def test_except_entry_sees_what_a_nested_try_bound(tmp_path: Path) -> None:
     assert sites(tmp_path, code) == []
 
 
-def test_deeply_nested_expressions(tmp_path: Path) -> None:
-    # Containers and parentheses are walked from a stack; nested calls
-    # recurse, and are walked to this depth.
-    lists = "[" * 1000 + "1" + "]" * 1000
-    dicts = '{"a": ' * 1000 + "1" + "}" * 1000
-    parens = "(" * 900 + "1" + ")" * 900
-    calls = "f(" * 150 + "1" + ")" * 150
-    code = f"a = {lists}\nb = {dicts}\nc = {parens}\nd = {calls}\nmd5().update()\n"
-    assert sites(tmp_path, code) == ["md5().update HASH.update"]
+DEPTH = 3000
+NESTED = {
+    "lists": "d = " + "[" * DEPTH + "1" + "]" * DEPTH,
+    "dictionaries": "d = " + '{"a": ' * DEPTH + "1" + "}" * DEPTH,
+    "parentheses": "d = " + "(" * DEPTH + "1" + ")" * DEPTH,
+    "conditional expressions": "d = " + "1 if c else " * DEPTH + "1",
+    "conditions": "d = " + "(1 if c else " * DEPTH + "1" + ")" * DEPTH,
+    "calls": "d = " + "f(" * DEPTH + "1" + ")" * DEPTH,
+    "keyword arguments": "d = " + "f(x=" * DEPTH + "1" + ")" * DEPTH,
+    "casts": "import typing\nd = " + "typing.cast(int, " * DEPTH + "1" + ")" * DEPTH,
+    "getattr": "d = " + "getattr(" * DEPTH + "x" + ', "a")' * DEPTH,
+    "isinstance": "d = " + "isinstance(" * DEPTH + "x" + ", int)" * DEPTH,
+    "super": "d = " + "super(" * DEPTH + ")" * DEPTH,
+    "__import__": "d = " + "__import__(" * DEPTH + '"x"' + ")" * DEPTH,
+    "walrus": "d = " + "(a := " * DEPTH + "1" + ")" * DEPTH,
+    "await": "async def g():\n    d = " + "await " * DEPTH + "x",
+    "operators": "d = " + "1 + (" * DEPTH + "1" + ")" * DEPTH,
+    "boolean operators": "d = " + "a and (" * DEPTH + "b" + ")" * DEPTH,
+    "if conditions": "if " + "a and (" * DEPTH + "b" + ")" * DEPTH + ":\n    pass",
+    "assertions": "assert " + "a and (" * DEPTH + "b" + ")" * DEPTH,
+    "comprehensions": "d = " + "[" * DEPTH + "x" + " for x in y]" * DEPTH,
+    "lambda defaults": "d = " + "lambda x=" * DEPTH + "1: 1" * DEPTH,
+    "annotations": "d: " + "Optional[" * DEPTH + "int" + "]" * DEPTH,
+    "string annotations": 'd: "' + "Optional[" * DEPTH + "int" + "]" * DEPTH + '"',
+    "unions": "d: " + "Optional[int | " * DEPTH + "int" + "]" * DEPTH,
+    "result annotations": "def g() -> "
+    + "Optional[" * DEPTH
+    + "int"
+    + "]" * DEPTH
+    + ":\n    pass",
+    "defaults": "def g(x=" + "f(" * DEPTH + ")" * DEPTH + "):\n    pass",
+    "decorators": "@" + "f(" * DEPTH + ")" * DEPTH + "\ndef g():\n    pass",
+    "bases": "class C(" + "f(" * DEPTH + ")" * DEPTH + "):\n    pass",
+    "if statements": "".join("    " * i + "if c:\n" for i in range(DEPTH))
+    + "    " * DEPTH
+    + "pass",
+    "classes": "".join("    " * i + "class C:\n" for i in range(DEPTH))
+    + "    " * DEPTH
+    + "pass",
+    "decorated classes": "".join(
+        "    " * i + "@d\n" + "    " * i + "class C:\n" for i in range(DEPTH)
+    )
+    + "    " * DEPTH
+    + "pass",
+    "inferred results": "".join(
+        f"def f{i}():\n    return f{i + 1}()\n" for i in range(DEPTH)
+    )
+    + f"def f{DEPTH}():\n    return md5()\ndef main():\n    f0().update()",
+}
+
+
+@pytest.mark.parametrize("code", NESTED.values(), ids=NESTED.keys())
+def test_deeply_nested_code(tmp_path: Path, code: str) -> None:
+    # Generated code and parser test data nest deeper than recursion allows.
+    found = sites(tmp_path, f"{code}\nmd5().update()\n")
+    assert "md5().update HASH.update" in found
+
+
+def test_results_inferred_through_a_long_chain_of_functions(tmp_path: Path) -> None:
+    code = NESTED["inferred results"]
+    assert sites(tmp_path, code) == ["f0().update HASH.update"]
+
+
+def test_a_deeply_nested_file_does_not_stop_the_scan(tmp_path: Path) -> None:
+    (tmp_path / "deep.py").write_text(f"import hashlib\n{NESTED['conditions']}\n")
+    (tmp_path / "main.py").write_text("import hashlib\nhashlib.md5()\n")
+    findings = create_scanner(["python"]).scan([tmp_path]).findings
+    assert [finding.text for finding in findings] == ["hashlib.md5"]

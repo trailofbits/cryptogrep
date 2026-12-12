@@ -13,6 +13,7 @@ import re
 from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from typing import Any, Generic, TypeVar
 
 import tree_sitter
 
@@ -83,6 +84,18 @@ CONTAINERS = {
     "interpolation",
     "docstring",
 }
+# Statements that contain blocks.
+COMPOUND = {
+    "if_statement",
+    "for_statement",
+    "while_statement",
+    "try_statement",
+    "with_statement",
+    "match_statement",
+    "class_definition",
+    "decorated_definition",
+    "block",
+}
 COMPREHENSIONS = {
     "list_comprehension",
     "set_comprehension",
@@ -138,7 +151,7 @@ class Function(LocalFunction):
 
     coroutine: bool = False
     key: tuple[int, int] = (0, 0)
-    infer: Callable[[], Type | None] | None = field(
+    infer: Callable[[], Steps[Type | None]] | None = field(
         default=None, compare=False, hash=False
     )
 
@@ -158,6 +171,35 @@ class Evaluated:
 
 
 NOTHING = Evaluated()
+
+
+T = TypeVar("T")
+
+
+class _Task(Generic[T]):
+    """
+    A part of the walk that another part needs done before it continues:
+    the walk of a statement, an expression or an annotation. Code nests
+    these deeper than recursion allows, so each part is a generator that
+    yields the tasks it needs, and the generators are run from a stack
+    (`Walker.complete`). `result` is what `steps` returned.
+    """
+
+    result: T
+
+    def __init__(self, steps: Steps[T]) -> None:
+        self.steps = steps
+
+
+# A part of the walk that returns a T.
+Steps = Generator[_Task[Any], None, T]
+
+
+def _nested(steps: Steps[T]) -> Steps[T]:
+    """Has `steps` done as a task of its own; returns its result."""
+    task = _Task(steps)
+    yield task
+    return task.result
 
 
 @dataclass
@@ -243,6 +285,12 @@ class Walker:
         self.annotated_fields: dict[str, Type | None] = {}
         # The `isinstance(name, T)` calls walked: the name and the type.
         self.checks: dict[tuple[int, int], tuple[str, Type]] = {}
+        # The narrowings of the conditions found since a check last changed:
+        # each operand of nested `and` and `or` chains is asked for them
+        # once for each chain it is nested in.
+        self.found_narrowings: dict[
+            tuple[int, int], tuple[dict[str, Type], dict[str, Type]]
+        ] = {}
         # While a function's result type is inferred: the types it returns.
         self.returns: list[Type | None] | None = None
         # The inferred result types, once the code around every function
@@ -266,12 +314,25 @@ class Walker:
         finally:
             self.recording = recording
 
+    def complete(self, steps: Steps[T]) -> T:
+        """Runs `steps` and the tasks it yields, from a stack (see `_Task`)."""
+        task = _Task(steps)
+        stack: list[_Task[Any]] = [task]
+        while stack:
+            current = stack[-1]
+            try:
+                stack.append(next(current.steps))
+            except StopIteration as stop:
+                current.result = stop.value
+                stack.pop()
+        return task.result
+
     # Module and function bodies.
 
     def module(self, root: tree_sitter.Node) -> None:
         scope = Scope()
         declared = _first_declarations([root], {"global_statement"}, self.data)
-        self.body(root.named_children, scope, declared)
+        self.complete(self.body(root.named_children, scope, declared))
         self.final = True
         index = 0
         while index < len(self.deferred):
@@ -284,7 +345,7 @@ class Walker:
         nodes: list[tree_sitter.Node],
         scope: Scope,
         declared: dict[str, int],
-    ) -> bool:
+    ) -> Steps[bool]:
         """
         Walks a module or function body. `declared` maps names it binds that
         other functions declare `global` or `nonlocal` to the position of
@@ -296,19 +357,21 @@ class Walker:
             scope.bind(name, UNKNOWN)
             scope.unbind(name)
         marks = sorted((position, name) for name, position in declared.items())
-        return self.block(nodes, scope, marks)
+        return (yield from self.block(nodes, scope, marks))
 
     def block(
         self,
         nodes: list[tree_sitter.Node],
         scope: Scope,
         marks: list[tuple[int, str]] | None = None,
-    ) -> bool:
+    ) -> Steps[bool]:
         """
         Walks statements in `scope`; returns whether the path ended (in a
         `return`, `raise`, `break` or `continue`). Statements after the end
         are still walked for sites, in a copy of the scope. Names in `marks`
         become unknown before the statement that contains their position.
+        Compound statements are tasks of their own: code nests blocks deeper
+        than recursion allows.
         """
         pending = list(marks or [])
         ended = False
@@ -317,55 +380,43 @@ class Walker:
             while pending and pending[0][0] < node.end_byte:
                 scope.bind(pending.pop(0)[1], UNKNOWN)
             if not ended:
-                ended = self.statement(node, scope)
+                ended = yield from self.statement(node, scope)
                 continue
             if dead is None:
                 dead = scope.fork()
             loops = self.loops
             self.loops = [_Loop()]
-            self.statement(node, dead)
+            yield from self.statement(node, dead)
             self.loops = loops
         return ended
 
-    def statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         """Walks a statement; returns whether the path ends in it."""
         kind = node.type
+        if kind in COMPOUND:
+            return (yield from _nested(self.compound_statement(node, scope)))
         if kind == "import_statement":
             self.import_statement(node, scope)
         elif kind == "import_from_statement":
             self.import_from(node, scope)
         elif kind == "assignment":
-            self.assignment(node, scope)
+            yield from self.assignment(node, scope)
         elif kind == "augmented_assignment":
-            self.augmented_assignment(node, scope)
-        elif kind == "if_statement":
-            return self.if_statement(node, scope)
-        elif kind == "for_statement":
-            return self.for_statement(node, scope)
-        elif kind == "while_statement":
-            return self.while_statement(node, scope)
-        elif kind == "try_statement":
-            return self.try_statement(node, scope)
-        elif kind == "with_statement":
-            return self.with_statement(node, scope)
-        elif kind == "match_statement":
-            return self.match_statement(node, scope)
+            yield from self.augmented_assignment(node, scope)
         elif kind == "function_definition":
-            self.function_definition(node, scope)
-        elif kind == "class_definition":
-            self.class_definition(node, scope)
-        elif kind == "decorated_definition":
-            self.decorated_definition(node, scope)
+            yield from self.function_definition(node, scope)
         elif kind == "delete_statement":
-            self.delete_statement(node, scope)
+            yield from self.delete_statement(node, scope)
         elif kind == "return_statement":
             value = node.named_children[0] if node.named_children else None
-            returned = self.evaluate(value, scope).type if value is not None else None
+            returned = None
+            if value is not None:
+                returned = (yield from self.evaluate(value, scope)).type
             if self.returns is not None:
                 self.returns.append(returned)
             return True
         elif kind == "raise_statement":
-            self.walk(node, scope)
+            yield from self.walk(node, scope)
             return True
         elif kind in ("break_statement", "continue_statement"):
             if self.loops:
@@ -373,10 +424,8 @@ class Walker:
                 exits = loop.breaks if kind == "break_statement" else loop.continues
                 exits.append(scope.fork())
             return True
-        elif kind == "block":
-            return self.block(node.named_children, scope)
         elif kind == "assert_statement":
-            self.walk(node, scope)
+            yield from self.walk(node, scope)
             if node.named_children:
                 for name, checked in self.narrowings(node.named_children[0])[0].items():
                     self.narrow(scope, name, checked)
@@ -387,8 +436,31 @@ class Walker:
             "nonlocal_statement",
             "pass_statement",
         ):
-            self.evaluate(node, scope)
+            yield from self.evaluate(node, scope)
         return False
+
+    def compound_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
+        """Walks a statement that contains blocks; returns whether the path ends."""
+        kind = node.type
+        if kind == "if_statement":
+            return (yield from self.if_statement(node, scope))
+        if kind == "for_statement":
+            return (yield from self.for_statement(node, scope))
+        if kind == "while_statement":
+            return (yield from self.while_statement(node, scope))
+        if kind == "try_statement":
+            return (yield from self.try_statement(node, scope))
+        if kind == "with_statement":
+            return (yield from self.with_statement(node, scope))
+        if kind == "match_statement":
+            return (yield from self.match_statement(node, scope))
+        if kind == "class_definition":
+            yield from self.class_definition(node, scope)
+            return False
+        if kind == "decorated_definition":
+            yield from self.decorated_definition(node, scope)
+            return False
+        return (yield from self.block(node.named_children, scope))
 
     # Imports.
 
@@ -437,7 +509,7 @@ class Walker:
 
     # Assignments.
 
-    def assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def assignment(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         # `a = b = v` nests assignments on the right.
         targets: list[tree_sitter.Node] = []
         annotation = _field(node, "type")
@@ -446,7 +518,9 @@ class Walker:
             if (left := _field(right, "left")) is not None:
                 targets.append(left)
             right = _field(right, "right")
-        declared = self.annotation(annotation, scope) if annotation else None
+        declared = None
+        if annotation is not None:
+            declared = yield from self.annotation(annotation, scope)
         if (
             annotation is not None
             and self.owner is not None
@@ -460,16 +534,17 @@ class Walker:
             if declared is not None and targets and targets[0].type == "identifier":
                 scope.bind(self.text(targets[0]), Value(declared))
             return
-        value = self.evaluate(right, scope)
+        value = yield from self.evaluate(right, scope)
         for target in targets:
             if declared is not None:
-                self.assign(target, Evaluated(None, declared), scope, annotated=True)
+                typed = Evaluated(None, declared)
+                yield from self.assign(target, typed, scope, annotated=True)
             elif right.type == "none" and target.type == "identifier":
                 # Using `None` as a library value fails, so no code that runs
                 # does: where the name is used, other paths' bindings hold.
                 scope.unbind(self.text(target))
             else:
-                self.assign(target, value, scope, none=right.type == "none")
+                yield from self.assign(target, value, scope, none=right.type == "none")
 
     def assign(
         self,
@@ -478,7 +553,7 @@ class Walker:
         scope: Scope,
         annotated: bool = False,
         none: bool = False,
-    ) -> None:
+    ) -> Steps[None]:
         """
         Binds the names in `target` to `value`, or to unknown values in
         patterns. `value` is an annotated type, or `None`.
@@ -489,10 +564,10 @@ class Walker:
             scope.bind(self.text(target), self.binding(value))
             return
         if target.type == "attribute":
-            self.assign_attribute(target, value, scope, annotated, none)
+            yield from self.assign_attribute(target, value, scope, annotated, none)
             return
         if target.type not in PATTERNS:
-            self.evaluate(target, scope)
+            yield from self.evaluate(target, scope)
             return
         pending = [target]
         while pending:
@@ -503,7 +578,7 @@ class Walker:
                 elif child.type in PATTERNS:
                     pending.append(child)
                 else:
-                    self.evaluate(child, scope)
+                    yield from self.evaluate(child, scope)
 
     def assign_attribute(
         self,
@@ -512,13 +587,13 @@ class Walker:
         scope: Scope,
         annotated: bool,
         none: bool,
-    ) -> None:
+    ) -> Steps[None]:
         """`x.name = value`: a site for the field, and a field of a class."""
         operand = _field(target, "object")
         name = _field(target, "attribute")
         if operand is None or name is None:
             return
-        owner = self.evaluate(operand, scope)
+        owner = yield from self.evaluate(operand, scope)
         local = self.collecting
         if local is not None and local in (owner.type, owner.referent):
             # `self.name = value` or `cls.name = value` in a method.
@@ -540,16 +615,16 @@ class Walker:
             return referent
         return Value(value.type, value.known)
 
-    def augmented_assignment(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def augmented_assignment(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         if (right := _field(node, "right")) is not None:
-            self.evaluate(right, scope)
+            yield from self.evaluate(right, scope)
         left = _field(node, "left")
         if left is not None and left.type == "identifier":
             scope.bind(self.text(left), UNKNOWN)
         elif left is not None:
-            self.evaluate(left, scope)
+            yield from self.evaluate(left, scope)
 
-    def delete_statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def delete_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         pending = list(node.named_children)
         while pending:
             target = pending.pop()
@@ -558,29 +633,31 @@ class Walker:
             elif target.type in PATTERNS:
                 pending.extend(target.named_children)
             else:
-                self.evaluate(target, scope)
+                yield from self.evaluate(target, scope)
 
     # Compound statements.
 
-    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def if_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         branches: list[Scope] = []
         # The state in which no condition so far held.
         rest: Scope | None = scope.fork()
         for clause in [node, *_fields(node, "alternative")]:
             assert rest is not None
             if clause.type == "else_clause":
-                if not self.block(_statements(_field(clause, "body")), rest):
+                body = _statements(_field(clause, "body"))
+                if not (yield from self.block(body, rest)):
                     branches.append(rest)
                 rest = None
                 break
             taken = rest
             if (condition := _field(clause, "condition")) is not None:
-                self.evaluate(condition, rest)
+                yield from self.evaluate(condition, rest)
                 holds, fails = self.narrowings(condition)
                 taken = self.narrowed(rest, holds)
                 rest = self.narrowed(rest, fails)
             taken = taken.fork() if taken is rest else taken
-            if not self.block(_statements(_field(clause, "consequence")), taken):
+            consequence = _statements(_field(clause, "consequence"))
+            if not (yield from self.block(consequence, taken)):
                 branches.append(taken)
         if rest is not None:
             branches.append(rest)
@@ -600,14 +677,14 @@ class Walker:
 
     def loop(
         self, node: tree_sitter.Node, scope: Scope, entry: Scope, exits: list[Scope]
-    ) -> bool:
+    ) -> Steps[bool]:
         """
         Walks a loop's body from `entry`, then its `else` clause. `exits` are
         the states in which the loop's condition ends it before an iteration.
         """
         loop = _Loop()
         self.loops.append(loop)
-        ended = self.block(_statements(_field(node, "body")), entry)
+        ended = yield from self.block(_statements(_field(node, "body")), entry)
         self.loops.pop()
         exits = exits + ([] if ended else [entry]) + loop.continues
         alternative = _field(node, "alternative")
@@ -615,34 +692,35 @@ class Walker:
             otherwise = scope.fork()
             otherwise.join(exits)
             nodes = _statements(_field(alternative, "body"))
-            exits = [] if self.block(nodes, otherwise) else [otherwise]
+            exits = [] if (yield from self.block(nodes, otherwise)) else [otherwise]
         branches = exits + loop.breaks
         scope.join(branches)
         return not branches
 
-    def for_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def for_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         if (right := _field(node, "right")) is not None:
-            self.evaluate(right, scope)
+            yield from self.evaluate(right, scope)
         entry = self.entry(scope, _statements(_field(node, "body")))
         if (left := _field(node, "left")) is not None:
             # Element types are not tracked.
-            self.assign(left, NOTHING, entry)
-        return self.loop(node, scope, entry, [scope.fork()])
+            yield from self.assign(left, NOTHING, entry)
+        return (yield from self.loop(node, scope, entry, [scope.fork()]))
 
-    def while_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def while_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         condition = _field(node, "condition")
         nodes = _statements(_field(node, "body"))
         entry = self.entry(scope, [*nodes, *([condition] if condition else [])])
         if condition is not None:
-            self.evaluate(condition, entry)
+            yield from self.evaluate(condition, entry)
         # `while True:` ends only through `break`.
         forever = condition is not None and condition.type == "true"
-        return self.loop(node, scope, entry, [] if forever else [entry.fork()])
+        exits = [] if forever else [entry.fork()]
+        return (yield from self.loop(node, scope, entry, exits))
 
-    def try_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def try_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         nodes = _statements(_field(node, "body"))
         body = scope.fork(trace=True)
-        body_ended = self.block(nodes, body)
+        body_ended = yield from self.block(nodes, body)
         # An exception can come from any point of the body: a name it binds
         # holds its value from before the statement or any value the body
         # gave it.
@@ -657,14 +735,15 @@ class Walker:
         for clause in node.named_children:
             if clause.type in ("except_clause", "except_group_clause"):
                 handler = handler_entry.fork()
-                if not self.except_clause(clause, handler):
+                if not (yield from self.except_clause(clause, handler)):
                     normal.append(handler)
             elif clause.type == "else_clause":
                 otherwise = clause
             elif clause.type == "finally_clause":
                 final = clause
         if not body_ended and otherwise is not None:
-            body_ended = self.block(_statements(_field(otherwise, "body")), body)
+            alternative = _statements(_field(otherwise, "body"))
+            body_ended = yield from self.block(alternative, body)
         if not body_ended:
             normal.append(body)
         if final is None:
@@ -676,30 +755,30 @@ class Walker:
         # the statement in the join of the paths that continue.
         everywhere = scope.fork()
         everywhere.join([*normal, handler_entry])
-        if self.block(_statements(final), everywhere) or not normal:
+        if (yield from self.block(_statements(final), everywhere)) or not normal:
             scope.join([])
             return True
         after = scope.fork()
         after.join(normal)
         with self.dry_run():
-            self.block(_statements(final), after)
+            yield from self.block(_statements(final), after)
         scope.join([after])
         return False
 
-    def except_clause(self, clause: tree_sitter.Node, handler: Scope) -> bool:
+    def except_clause(self, clause: tree_sitter.Node, handler: Scope) -> Steps[bool]:
         """Walks an `except` clause in `handler`; returns whether its path ends."""
         value = _field(clause, "value")
         if value is not None and value.type == "as_pattern":
             if value.named_children:
-                self.evaluate(value.named_children[0], handler)
+                yield from self.evaluate(value.named_children[0], handler)
             if (alias := _field(value, "alias")) is not None:
                 for target in alias.named_children:
-                    self.assign(target, NOTHING, handler)
+                    yield from self.assign(target, NOTHING, handler)
         elif value is not None:
-            self.evaluate(value, handler)
-        return self.block(_statements(clause), handler)
+            yield from self.evaluate(value, handler)
+        return (yield from self.block(_statements(clause), handler))
 
-    def with_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def with_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         for clause in node.named_children:
             if clause.type != "with_clause":
                 continue
@@ -709,17 +788,17 @@ class Walker:
                     continue
                 if value.type == "as_pattern" and value.named_children:
                     # `__enter__` is taken to return the object itself.
-                    entered = self.evaluate(value.named_children[0], scope)
+                    entered = yield from self.evaluate(value.named_children[0], scope)
                     if (alias := _field(value, "alias")) is not None:
                         for target in alias.named_children:
-                            self.assign(target, entered, scope)
+                            yield from self.assign(target, entered, scope)
                 else:
-                    self.evaluate(value, scope)
-        return self.block(_statements(_field(node, "body")), scope)
+                    yield from self.evaluate(value, scope)
+        return (yield from self.block(_statements(_field(node, "body")), scope))
 
-    def match_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
+    def match_statement(self, node: tree_sitter.Node, scope: Scope) -> Steps[bool]:
         if (subject := _field(node, "subject")) is not None:
-            self.evaluate(subject, scope)
+            yield from self.evaluate(subject, scope)
         # The state in which no case matched.
         branches = [scope.fork()]
         body = _field(node, "body")
@@ -730,8 +809,9 @@ class Walker:
                     for name in sorted(_captures(child, self.data)):
                         branch.bind(name, UNKNOWN)
                 elif child.type == "if_clause":
-                    self.walk(child, branch)
-            if not self.block(_statements(_field(case, "consequence")), branch):
+                    yield from self.walk(child, branch)
+            consequence = _statements(_field(case, "consequence"))
+            if not (yield from self.block(consequence, branch)):
                 branches.append(branch)
         scope.join(branches)
         return False
@@ -744,19 +824,19 @@ class Walker:
             return scope.parent
         return scope
 
-    def decorated_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def decorated_definition(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         decorators: list[str | None] = []
         for decorator in node.named_children:
             if decorator.type == "decorator":
-                self.walk(decorator, scope)
-                decorators.append(self.decorator_name(decorator, scope))
+                yield from self.walk(decorator, scope)
+                decorators.append((yield from self.decorator_name(decorator, scope)))
         definition = _field(node, "definition")
         if definition is not None and definition.type == "class_definition":
-            self.class_definition(definition, scope)
+            yield from self.class_definition(definition, scope)
         elif definition is not None:
-            self.function_definition(definition, scope, decorators)
+            yield from self.function_definition(definition, scope, decorators)
 
-    def decorator_name(self, node: tree_sitter.Node, scope: Scope) -> str | None:
+    def decorator_name(self, node: tree_sitter.Node, scope: Scope) -> Steps[str | None]:
         """
         The name of the function a decorator calls: a built-in function's
         name, a module path (`functools.cache`), or `.setter` and the like
@@ -775,20 +855,22 @@ class Walker:
             if f".{self.text(name)}" in ACCESSORS:
                 return f".{self.text(name)}"
         with self.dry_run():
-            return _single_path(self.evaluate(expression, scope).referent)
+            return _single_path((yield from self.evaluate(expression, scope)).referent)
 
     def function_definition(
         self,
         node: tree_sitter.Node,
         scope: Scope,
         decorators: list[str | None] | None = None,
-    ) -> None:
+    ) -> Steps[None]:
         decorators = decorators or []
         parameters = _field(node, "parameters")
-        names = self.parameters(parameters, scope) if parameters else []
+        names = []
+        if parameters is not None:
+            names = yield from self.parameters(parameters, scope)
         returns: tuple[Type | None, ...] = ()
         if (result := _field(node, "return_type")) is not None:
-            returns = (self.annotation(result, scope),)
+            returns = ((yield from self.annotation(result, scope)),)
         coroutine = any(child.type == "async" for child in node.children)
         owner = self.owner
         nodes = _statements(_field(node, "body"))
@@ -797,7 +879,7 @@ class Walker:
         infer = None
         if result is None:
 
-            def infer() -> Type | None:
+            def infer() -> Steps[Type | None]:
                 return self.infer(key, nodes, parent, names, owner)
 
         if (name := _field(node, "name")) is not None and not (
@@ -817,13 +899,13 @@ class Walker:
             return
 
         def walk_body() -> None:
-            self.function_body(nodes, parent, names, owner)
+            self.complete(self.function_body(nodes, parent, names, owner))
 
         (self.methods if owner is not None else self.deferred).append(walk_body)
 
     def parameters(
         self, node: tree_sitter.Node, scope: Scope
-    ) -> list[tuple[str, Binding]]:
+    ) -> Steps[list[tuple[str, Binding]]]:
         """
         Walks the defaults and annotations of a parameter list, which run
         when the function is defined, and returns its names' bindings.
@@ -832,9 +914,9 @@ class Walker:
         for parameter in node.named_children:
             binding: Binding = UNKNOWN
             if (value := _field(parameter, "value")) is not None:
-                self.evaluate(value, scope)
+                yield from self.evaluate(value, scope)
             if (annotation := _field(parameter, "type")) is not None:
-                declared = self.annotation(annotation, scope)
+                declared = yield from self.annotation(annotation, scope)
                 binding = UNKNOWN if declared is None else Value(declared)
             if (name := _parameter_name(parameter)) is not None:
                 names.append((self.text(name), binding))
@@ -847,7 +929,7 @@ class Walker:
         parent: Scope,
         parameters: list[tuple[str, Binding]],
         owner: LocalType | None,
-    ) -> Type | None:
+    ) -> Steps[Type | None]:
         """
         The result type of a function without a result annotation: the join
         of the types its `return` statements give, walking its body without
@@ -871,7 +953,8 @@ class Walker:
         self.inferring.add(key)
         try:
             with self.dry_run():
-                ended = self.function_body(nodes, parent, parameters, owner)
+                body = self.function_body(nodes, parent, parameters, owner)
+                ended = yield from _nested(body)
             returned = self.returns
         finally:
             self.inferring.discard(key)
@@ -891,7 +974,7 @@ class Walker:
         parent: Scope,
         parameters: list[tuple[str, Binding]],
         owner: LocalType | None = None,
-    ) -> bool:
+    ) -> Steps[bool]:
         """
         Walks a function's body, which runs after the code around it; `owner`
         is the class of a method. Returns whether every path through it ends
@@ -908,18 +991,18 @@ class Walker:
         declared = _first_declarations(nodes, {"nonlocal_statement"}, self.data)
         saved = self.owner, self.current_class
         self.owner, self.current_class = None, owner
-        ended = self.body(
+        ended = yield from self.body(
             nodes, scope, {n: p for n, p in declared.items() if n in local}
         )
         self.owner, self.current_class = saved
         return ended
 
-    def class_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def class_definition(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         name = _field(node, "name")
         local = LocalType(self.text(name) if name is not None else "")
         if (superclasses := _field(node, "superclasses")) is not None:
             for argument in superclasses.named_children:
-                base = self.evaluate(argument, scope).referent
+                base = (yield from self.evaluate(argument, scope)).referent
                 if isinstance(base, LocalType) or (
                     isinstance(base, Symbol) and self.catalog.is_type(base)
                 ):
@@ -928,7 +1011,7 @@ class Walker:
         inner = Scope(scope)
         saved = self.owner, self.methods, self.class_annotations
         self.owner, self.methods, self.class_annotations = local, [], {}
-        self.block(_statements(_field(node, "body")), inner)
+        yield from self.block(_statements(_field(node, "body")), inner)
         methods, annotations = self.methods, self.class_annotations
         self.owner, self.methods, self.class_annotations = saved
         for member, binding in inner.names().items():
@@ -985,10 +1068,10 @@ class Walker:
 
     # Expressions.
 
-    def walk(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def walk(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         """
         Walks the expressions in `node` for sites. Nested containers are
-        walked from a stack, not recursively.
+        walked from a stack.
         """
         pending = list(reversed(node.named_children))
         while pending:
@@ -996,50 +1079,83 @@ class Walker:
             if child.type in CONTAINERS:
                 pending.extend(reversed(child.named_children))
             else:
-                self.evaluate(child, scope)
+                yield from self.evaluate(child, scope)
 
-    def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+    def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
+        """
+        Walks the expression `node`, as a task of its own unless it is a
+        name or has no parts; returns what it names and its type.
+        """
+        if node.type == "identifier":
+            return self.identifier(node, scope)
+        if not node.named_child_count:
+            # A number or a keyword such as `None`.
+            return (
+                Evaluated(known=self.literal(node))
+                if node.type == "integer"
+                else NOTHING
+            )
+        return (yield from _nested(self.expression(node, scope)))
+
+    def expression(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """Walks the expression `node`; returns what it names and its type."""
         kind = node.type
         if kind == "identifier":
             return self.identifier(node, scope)
         if kind in ("attribute", "call"):
-            return self.chain(node, scope)
+            return (yield from self.chain(node, scope))
         if kind == "parenthesized_expression":
             while node.type == "parenthesized_expression" and node.named_children:
                 node = node.named_children[0]
-            return self.evaluate(node, scope)
+            return (yield from self.evaluate(node, scope))
         if kind in ("binary_operator", "boolean_operator"):
             # `a or b` is one of its operands.
-            joined = self.operators(node, scope)
+            joined = yield from self.operators(node, scope)
             return Evaluated(None, joined) if kind == "boolean_operator" else NOTHING
         if kind == "conditional_expression":
-            values = [self.evaluate(child, scope) for child in node.named_children]
-            if len(values) != 3:
-                return NOTHING
-            return Evaluated(None, join_types(values[0].type, values[2].type))
+            # `a if c else b if d else e` nests on the right.
+            types: list[Type | None] = []
+            current: tree_sitter.Node | None = node
+            while current is not None and current.type == "conditional_expression":
+                children = current.named_children
+                if len(children) != 3:
+                    for child in children:
+                        yield from self.evaluate(child, scope)
+                    return NOTHING
+                for child in children[:2]:
+                    types.append((yield from self.evaluate(child, scope)).type)
+                current = children[2]
+            if current is not None:
+                types.append((yield from self.evaluate(current, scope)).type)
+            # Each branch's type, without the conditions'.
+            joined = types[-1]
+            for branch in reversed(types[:-1:2]):
+                joined = join_types(branch, joined)
+            return Evaluated(None, joined)
         if kind == "await":
-            awaited = [self.evaluate(child, scope) for child in node.named_children]
+            awaited: list[Evaluated] = []
+            for child in node.named_children:
+                awaited.append((yield from self.evaluate(child, scope)))
             return Evaluated(None, awaited[0].awaited if len(awaited) == 1 else None)
         if kind == "named_expression":
-            return self.named_expression(node, scope)
+            return (yield from self.named_expression(node, scope))
         if kind == "keyword_argument":
             if (value := _field(node, "value")) is not None:
-                self.evaluate(value, scope)
+                yield from self.evaluate(value, scope)
             return NOTHING
         if kind in ("string", "concatenated_string", "integer"):
-            self.walk(node, scope)
+            yield from self.walk(node, scope)
             return Evaluated(known=self.literal(node))
         if kind == "lambda":
-            self.lambda_expression(node, scope)
+            yield from self.lambda_expression(node, scope)
             return NOTHING
         if kind in COMPREHENSIONS:
-            self.comprehension(node, scope)
+            yield from self.comprehension(node, scope)
             return NOTHING
-        self.walk(node, scope)
+        yield from self.walk(node, scope)
         return NOTHING
 
-    def operators(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+    def operators(self, node: tree_sitter.Node, scope: Scope) -> Steps[Type | None]:
         """
         Walks a chain of binary or boolean operators and returns the join of
         the operands' types. Generated code chains thousands of operands, so
@@ -1065,7 +1181,7 @@ class Walker:
         current = scope
         joined: Type | None = None
         for index, operand in enumerate(operands):
-            value = self.evaluate(operand, current).type
+            value = (yield from self.evaluate(operand, current)).type
             joined = value if index == 0 else join_types(joined, value)
             if node.type != "boolean_operator" or len(operators) != 1:
                 continue
@@ -1082,43 +1198,59 @@ class Walker:
     ) -> tuple[dict[str, Type], dict[str, Type]]:
         """
         The types that `isinstance` checks in a walked condition give names
-        where it holds, and where it fails.
+        where it holds, and where it fails. Operands of `and` and `or` are
+        checked from a stack: each pending check names where the types go if
+        it holds and if it fails, which `not` swaps.
         """
-        negated = False
-        while condition.type in ("parenthesized_expression", "not_operator"):
-            if condition.type == "not_operator":
-                negated = not negated
-                argument = _field(condition, "argument")
-            else:
-                argument = (
-                    condition.named_children[0] if condition.named_children else None
-                )
-            if argument is None:
-                return {}, {}
-            condition = argument
+        top = (condition.start_byte, condition.end_byte)
+        if top in self.found_narrowings:
+            return self.found_narrowings[top]
         holds: dict[str, Type] = {}
         fails: dict[str, Type] = {}
-        if condition.type == "call":
-            check = self.checks.get((condition.start_byte, condition.end_byte))
-            if check is not None:
-                holds[check[0]] = check[1]
-        elif condition.type == "boolean_operator":
-            links = _chain(condition)
-            operators = {
-                c.type for n in links for c in n.children if c.type in ("and", "or")
-            }
-            if len(operators) == 1:
+        pending: list[
+            tuple[tree_sitter.Node, dict[str, Type] | None, dict[str, Type] | None]
+        ] = [(condition, holds, fails)]
+        while pending:
+            condition, if_holds, if_fails = pending.pop()
+            found = self.found_narrowings.get(
+                (condition.start_byte, condition.end_byte)
+            )
+            if found is not None:
+                if if_holds is not None:
+                    if_holds.update(found[0])
+                if if_fails is not None:
+                    if_fails.update(found[1])
+                continue
+            while condition.type in ("parenthesized_expression", "not_operator"):
+                if condition.type == "not_operator":
+                    if_holds, if_fails = if_fails, if_holds
+                    argument = _field(condition, "argument")
+                else:
+                    children = condition.named_children
+                    argument = children[0] if children else None
+                if argument is None:
+                    break
+                condition = argument
+            if condition.type == "call":
+                check = self.checks.get((condition.start_byte, condition.end_byte))
+                if check is not None and if_holds is not None:
+                    if_holds[check[0]] = check[1]
+            elif condition.type == "boolean_operator":
+                links = _chain(condition)
+                operators = {
+                    c.type for n in links for c in n.children if c.type in ("and", "or")
+                }
+                if len(operators) != 1:
+                    continue
                 operands = [_field(n, "right") for n in links]
                 operands.append(_field(links[-1], "left"))
-                for operand in operands:
-                    if operand is None:
-                        continue
-                    true, false = self.narrowings(operand)
-                    if "and" in operators:
-                        holds.update(true)
-                    else:
-                        fails.update(false)
-        return (fails, holds) if negated else (holds, fails)
+                # `a and b` holds where both hold; `a or b` fails where both fail.
+                into = (if_holds, None) if "and" in operators else (None, if_fails)
+                for operand in reversed(operands):
+                    if operand is not None:
+                        pending.append((operand, *into))
+        self.found_narrowings[top] = holds, fails
+        return holds, fails
 
     def narrowed(self, scope: Scope, checked: dict[str, Type]) -> Scope:
         """A fork of `scope` in which the `checked` names have their types."""
@@ -1134,9 +1266,13 @@ class Walker:
         if isinstance(binding, Value):
             scope.narrow(name, Value(checked, binding.known))
 
-    def named_expression(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+    def named_expression(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> Steps[Evaluated]:
         value = _field(node, "value")
-        result = self.evaluate(value, scope) if value is not None else NOTHING
+        result = NOTHING
+        if value is not None:
+            result = yield from self.evaluate(value, scope)
         if (name := _field(node, "name")) is not None:
             # `:=` binds in the enclosing function, also in a comprehension.
             target = scope
@@ -1145,9 +1281,11 @@ class Walker:
             target.bind(self.text(name), self.binding(result))
         return result
 
-    def lambda_expression(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def lambda_expression(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         parameters = _field(node, "parameters")
-        names = self.parameters(parameters, scope) if parameters else []
+        names = []
+        if parameters is not None:
+            names = yield from self.parameters(parameters, scope)
         body = _field(node, "body")
         if body is None or not self.recording:
             return
@@ -1158,11 +1296,11 @@ class Walker:
             inner = Scope(parent, closure=True, local_names=frozenset(local))
             for name, binding in names:
                 inner.bind(name, binding)
-            self.evaluate(body, inner)
+            self.complete(self.evaluate(body, inner))
 
         self.deferred.append(walk_body)
 
-    def comprehension(self, node: tree_sitter.Node, scope: Scope) -> None:
+    def comprehension(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         """
         A comprehension runs at once, in a scope of its own; its first
         iterable is evaluated in the enclosing scope.
@@ -1173,14 +1311,14 @@ class Walker:
         for clause in node.named_children:
             if clause.type == "for_in_clause":
                 if (right := _field(clause, "right")) is not None:
-                    self.evaluate(right, scope if first else inner)
+                    yield from self.evaluate(right, scope if first else inner)
                 first = False
                 for left in _fields(clause, "left"):
-                    self.assign(left, NOTHING, inner)
+                    yield from self.assign(left, NOTHING, inner)
             elif clause.type == "if_clause":
-                self.walk(clause, inner)
+                yield from self.walk(clause, inner)
         if (body := _field(node, "body")) is not None:
-            self.evaluate(body, inner)
+            yield from self.evaluate(body, inner)
 
     def identifier(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
         name = self.text(node)
@@ -1210,7 +1348,7 @@ class Walker:
         known = None if site is None else SiteValue(site)
         return Evaluated(symbol, self.catalog.field_type(symbol), known=known)
 
-    def chain(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
+    def chain(self, node: tree_sitter.Node, scope: Scope) -> Steps[Evaluated]:
         """
         Walks a call `f(...)` or attribute `x.name` and the calls and
         attributes it is applied to, as in `a.b().c.d()`. Generated code
@@ -1222,11 +1360,13 @@ class Walker:
         while inner is not None and inner.type in ("attribute", "call"):
             links.append(inner)
             inner = _field(inner, "object" if inner.type == "attribute" else "function")
-        result = self.evaluate(inner, scope) if inner is not None else NOTHING
+        result = NOTHING
+        if inner is not None:
+            result = yield from self.evaluate(inner, scope)
         for index in reversed(range(len(links))):
             link = links[index]
             if link.type == "call":
-                result = self.call(link, result, scope)
+                result = yield from self.call(link, result, scope)
             elif (name := _field(link, "attribute")) is not None:
                 called = index > 0 and links[index - 1].type == "call"
                 if called:
@@ -1311,7 +1451,7 @@ class Walker:
 
     def call(
         self, node: tree_sitter.Node, callee: Evaluated, scope: Scope
-    ) -> Evaluated:
+    ) -> Steps[Evaluated]:
         """A call of `callee`, which is walked already."""
         function = _field(node, "function")
         arguments = _field(node, "arguments")
@@ -1320,16 +1460,21 @@ class Walker:
             function is not None
             and function.type == "identifier"
             and scope.lookup(self.text(function)) is None
-            and (builtin := self.builtin(self.text(function), node, values, scope))
         ):
-            return builtin
+            builtin = yield from self.builtin(self.text(function), node, values, scope)
+            if builtin is not None:
+                return builtin
         referent = callee.referent
         if _single_path(referent) in CASTS and values:
             # `cast(T, x)`: a value of type T.
-            cast = self.annotation(values[0], scope)
-            rest = [self.evaluate(value, scope) for value in values[1:]]
+            cast = yield from self.annotation(values[0], scope)
+            rest: list[Evaluated] = []
+            for value in values[1:]:
+                rest.append((yield from self.evaluate(value, scope)))
             return Evaluated(None, cast, known=rest[0].known if rest else None)
-        known = self.arguments(arguments, callee, scope) if arguments else []
+        known = []
+        if arguments is not None:
+            known = yield from self.arguments(arguments, callee, scope)
         if _single_path(referent) == "importlib.import_module":
             return self.imported(values, top=False)
         results: tuple[Type | None, ...] = ()
@@ -1349,7 +1494,7 @@ class Walker:
         elif isinstance(referent, LocalType):
             return Evaluated(None, referent)
         elif isinstance(referent, Function) and referent.infer is not None:
-            results = (referent.infer(),)
+            results = ((yield from _nested(referent.infer())),)
         elif isinstance(referent, LocalFunction):
             results = referent.returns
         # A function returns one value; the parts of a tuple are not tracked.
@@ -1360,7 +1505,7 @@ class Walker:
 
     def arguments(
         self, node: tree_sitter.Node, callee: Evaluated, scope: Scope
-    ) -> list[Argument | None]:
+    ) -> Steps[list[Argument | None]]:
         """
         Walks a call's arguments and returns their known values by position,
         without trailing unknowns. Keyword arguments count as the position
@@ -1369,7 +1514,7 @@ class Walker:
         """
         if node.type != "argument_list":
             # `f(x for x in y)`.
-            self.evaluate(node, scope)
+            yield from self.evaluate(node, scope)
             return []
         values: list[Argument | None] = []
         keywords: dict[str, Argument | None] = {}
@@ -1378,14 +1523,16 @@ class Walker:
             if child.type == "keyword_argument":
                 name = _field(child, "name")
                 value = _field(child, "value")
-                known = self.evaluate(value, scope).known if value else None
+                known = None
+                if value is not None:
+                    known = (yield from self.evaluate(value, scope)).known
                 if name is not None:
                     keywords[self.text(name)] = known
             elif child.type in ("list_splat", "dictionary_splat"):
-                self.walk(child, scope)
+                yield from self.walk(child, scope)
                 splat = splat or child.type == "list_splat"
             elif child.type != "comment":
-                known = self.evaluate(child, scope).known
+                known = (yield from self.evaluate(child, scope)).known
                 values.append(None if splat else known)
         referent = callee.referent
         if keywords and isinstance(referent, Symbol):
@@ -1466,28 +1613,31 @@ class Walker:
         node: tree_sitter.Node,
         arguments: list[tree_sitter.Node],
         scope: Scope,
-    ) -> Evaluated | None:
+    ) -> Steps[Evaluated | None]:
         """A call of the built-in function `name`, if the walker knows it."""
         if name == "__import__":
             for argument in arguments:
-                self.evaluate(argument, scope)
+                yield from self.evaluate(argument, scope)
             return self.imported(arguments, top=True)
         if name == "isinstance" and len(arguments) == 2:
-            self.evaluate(arguments[0], scope)
-            checked = self.evaluate(arguments[1], scope).referent
+            yield from self.evaluate(arguments[0], scope)
+            checked = (yield from self.evaluate(arguments[1], scope)).referent
             if arguments[0].type == "identifier" and (
                 isinstance(checked, LocalType)
                 or (isinstance(checked, Symbol) and self.catalog.is_type(checked))
             ):
                 key = (node.start_byte, node.end_byte)
-                self.checks[key] = (self.text(arguments[0]), checked)
+                check = (self.text(arguments[0]), checked)
+                if self.checks.get(key) != check:
+                    self.checks[key] = check
+                    self.found_narrowings.clear()
             return NOTHING
         if name == "super":
             # `super()` in a method, or `super(C, self)`: the members of the
             # class's bases.
             owner = self.current_class
             for argument in arguments:
-                value = self.evaluate(argument, scope)
+                value = yield from self.evaluate(argument, scope)
                 if argument is arguments[0]:
                     owner = (
                         value.referent
@@ -1498,9 +1648,9 @@ class Walker:
                 return NOTHING
             return Evaluated(None, LocalType("super", embedded=list(owner.embedded)))
         if name == "getattr" and len(arguments) >= 2:
-            owner = self.evaluate(arguments[0], scope)
+            owner = yield from self.evaluate(arguments[0], scope)
             for argument in arguments[1:]:
-                self.evaluate(argument, scope)
+                yield from self.evaluate(argument, scope)
             attribute = self.string(arguments[1])
             if attribute is None:
                 return NOTHING
@@ -1530,7 +1680,7 @@ class Walker:
 
     # Annotations.
 
-    def annotation(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+    def annotation(self, node: tree_sitter.Node, scope: Scope) -> Steps[Type | None]:
         """
         Walks a type annotation, recording the catalog types it names, and
         returns the type it gives a value: a catalog type or a class of the
@@ -1538,11 +1688,11 @@ class Walker:
         hold a value of the type. Unions of types and generic types give no
         type.
         """
-        return self.annotated(node, scope)[0]
+        return (yield from _nested(self.annotated(node, scope)))[0]
 
     def annotated(
         self, node: tree_sitter.Node, scope: Scope
-    ) -> tuple[Type | None, bool]:
+    ) -> Steps[tuple[Type | None, bool]]:
         """The type an annotation gives, and whether it is `None`."""
         while node.type in ("type", "parenthesized_expression") and node.named_children:
             node = node.named_children[0]
@@ -1550,9 +1700,9 @@ class Walker:
         if kind == "none":
             return None, True
         if kind == "string":
-            return self.string_annotation(node, scope)
+            return (yield from self.string_annotation(node, scope))
         if kind in ("generic_type", "subscript"):
-            return self.generic(node, scope), False
+            return (yield from self.generic(node, scope)), False
         if _is_union(node):
             members: list[tree_sitter.Node] = []
             pending = [node]
@@ -1564,20 +1714,20 @@ class Walker:
                     pending.extend(reversed(current.named_children))
                 else:
                     members.append(current)
-            return self.union(members, scope), False
+            return (yield from self.union(members, scope)), False
         if kind in ("list", "tuple"):
             # `Callable[[A, B], C]`.
             for child in node.named_children:
-                self.annotated(child, scope)
+                yield from _nested(self.annotated(child, scope))
             return None, False
-        referent = self.evaluate(node, scope).referent
+        referent = (yield from self.evaluate(node, scope)).referent
         if isinstance(referent, LocalType):
             return referent, False
         if isinstance(referent, Symbol) and self.catalog.is_type(referent):
             return referent, False
         return None, False
 
-    def generic(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+    def generic(self, node: tree_sitter.Node, scope: Scope) -> Steps[Type | None]:
         """`Optional[T]`, `list[T]`, `typing.Union[A, B]` and the like."""
         if node.type == "generic_type":
             head = _field(node, "type")
@@ -1586,26 +1736,35 @@ class Walker:
         else:
             head = _field(node, "value")
             arguments = _fields(node, "subscript")
-        name = self.typing_name(head, scope) if head is not None else None
+        name = None
+        if head is not None:
+            name = yield from self.typing_name(head, scope)
         if name == "Literal":
             return None
         if name == "Union":
-            return self.union(arguments, scope)
+            return (yield from self.union(arguments, scope))
         if name == "Annotated":
             # The metadata after the type is not a type.
             for argument in arguments[1:]:
-                self.evaluate(argument, scope)
+                yield from self.evaluate(argument, scope)
             arguments = arguments[:1]
-        types = [self.annotation(argument, scope) for argument in arguments]
+        types: list[Type | None] = []
+        for argument in arguments:
+            types.append((yield from self.annotation(argument, scope)))
         return types[0] if name in TRANSPARENT and types else None
 
-    def union(self, members: list[tree_sitter.Node], scope: Scope) -> Type | None:
+    def union(
+        self, members: list[tree_sitter.Node], scope: Scope
+    ) -> Steps[Type | None]:
         """The type a union of `members` gives: the one that is not `None`."""
-        annotated = [self.annotated(member, scope) for member in members]
-        types = [member_type for member_type, none in annotated if not none]
+        types: list[Type | None] = []
+        for member in members:
+            member_type, none = yield from _nested(self.annotated(member, scope))
+            if not none:
+                types.append(member_type)
         return types[0] if len(types) == 1 else None
 
-    def typing_name(self, head: tree_sitter.Node, scope: Scope) -> str | None:
+    def typing_name(self, head: tree_sitter.Node, scope: Scope) -> Steps[str | None]:
         """
         The name of the generic type `head` from `typing`, `typing_extensions`
         or the built-ins (`list`), if it is one. Records the catalog type it
@@ -1613,13 +1772,13 @@ class Walker:
         """
         if head.type == "identifier" and scope.lookup(self.text(head)) is None:
             return self.text(head)
-        path = _single_path(self.evaluate(head, scope).referent)
+        path = _single_path((yield from self.evaluate(head, scope)).referent)
         module, _, name = (path or "").rpartition(".")
         return name if module in TYPING else None
 
     def string_annotation(
         self, node: tree_sitter.Node, scope: Scope
-    ) -> tuple[Type | None, bool]:
+    ) -> Steps[tuple[Type | None, bool]]:
         """
         An annotation written as a string, `"rsa.RSAPrivateKey"`: parsed on
         its own, with its sites at their places in the file.
@@ -1633,7 +1792,7 @@ class Walker:
             or content.named_children
             or any(letter in prefix for letter in "bf")
         ):
-            self.walk(node, scope)
+            yield from self.walk(node, scope)
             return None, False
         line_start = self.data.rfind(b"\n", 0, content.start_byte) + 1
         column = content.start_byte - line_start
@@ -1649,7 +1808,7 @@ class Walker:
         self.data = buffer
         self._newlines = None
         try:
-            return self.annotated(expressions[0], scope)
+            return (yield from _nested(self.annotated(expressions[0], scope)))
         finally:
             self.data, self.offset, self._newlines = saved
 

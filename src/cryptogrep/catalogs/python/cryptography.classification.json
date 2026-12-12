@@ -4453,10 +4453,12 @@
                     "note": "an HPKE suite choice"
                 },
                 "KEM.MLKEM768_X25519": {
+                    "primitive": "kem",
                     "algorithm": "X-Wing",
                     "note": "an HPKE suite choice"
                 },
                 "KEM.MLKEM1024_P384": {
+                    "primitive": "kem",
                     "algorithm": "ECDH-MLKEM",
                     "curve": "P-384",
                     "note": "UNSURE: an HPKE suite choice; the registry has only the TLS hybrid SecP384r1MLKEM1024"

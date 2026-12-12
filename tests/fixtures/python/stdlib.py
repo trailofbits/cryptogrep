@@ -15,7 +15,7 @@ def digests(data: bytes, key: bytes) -> bytes:
     hmac.new(key, digestmod="sha1")  # expect: HMAC-SHA-1 | MAC | authenticate |
     if hmac.compare_digest(mac.digest(), data):  # expect: | utility | compare |, HMAC-SHA-256 | MAC | authenticate |
         return secrets.token_bytes(32)  # expect: OS-RNG | RNG | generate-random |
-    hashlib.pbkdf2_hmac("sha256", key, data, 600000)  # expect: PBKDF2-SHA-256 | KDF or password hash | derive-key |
+    hashlib.pbkdf2_hmac("sha256", key, data, 600000)  # expect: PBKDF2-SHA-256 | KDF | derive-key |
     return h.digest()  # expect: SHA-256 | hash | hash |
 
 

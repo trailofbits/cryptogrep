@@ -538,9 +538,9 @@ cryptography.hazmat.primitives.hpke	KDF.SHAKE128	SHAKE128	XOF				symbol
 cryptography.hazmat.primitives.hpke	KDF.SHAKE256	SHAKE256	XOF				symbol
 cryptography.hazmat.primitives.hpke	KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
 cryptography.hazmat.primitives.hpke	KEM.MLKEM1024	ML-KEM-1024	KEM		256		symbol
-cryptography.hazmat.primitives.hpke	KEM.MLKEM1024_P384	ECDH-MLKEM	combiner or KEM			curve=P-384	symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM1024_P384	ECDH-MLKEM	KEM			primitive=kem;curve=P-384	symbol
 cryptography.hazmat.primitives.hpke	KEM.MLKEM768	ML-KEM-768	KEM		192		symbol
-cryptography.hazmat.primitives.hpke	KEM.MLKEM768_X25519	X-Wing	combiner or KEM				symbol
+cryptography.hazmat.primitives.hpke	KEM.MLKEM768_X25519	X-Wing	KEM			primitive=kem	symbol
 cryptography.hazmat.primitives.hpke	KEM.P256	DHKEM-P-256	KEM		128		symbol
 cryptography.hazmat.primitives.hpke	KEM.P384	DHKEM-P-384	KEM		192		symbol
 cryptography.hazmat.primitives.hpke	KEM.P521	DHKEM-P-521	KEM		256		symbol

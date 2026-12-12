@@ -602,6 +602,7 @@
                     }
                 },
                 "pbkdf2_hmac": {
+                    "primitive": "kdf",
                     "algorithm": "PBKDF2",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -615,6 +616,7 @@
                     }
                 },
                 "scrypt": {
+                    "primitive": "kdf",
                     "algorithm": "scrypt",
                     "operation": "derive-key"
                 },

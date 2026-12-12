@@ -18,7 +18,8 @@ of known cryptographic libraries. It comes with catalogs for:
 
 Each library's catalog lists its symbols, and a classification file says what
 each symbol is and does: the algorithm, the operation and the security
-strength in bits. OpenSSL and the Go catalogs are classified completely. The
+strength in bits. OpenSSL, the Go catalogs and the Python catalogs are
+classified completely. The
 other libraries are classified only for a few symbols so far; their other uses
 are reported as `unclassified`.
 

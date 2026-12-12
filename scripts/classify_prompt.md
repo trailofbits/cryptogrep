@@ -74,3 +74,19 @@ You classify the symbols of the library below for cryptogrep. Write
   `UNSURE:`.
 - Run `uv run scripts/classify.py check <language> <library> --file
   <draft>` and fix every problem before you finish.
+
+## Python
+
+- A class's classification is what constructing it means
+  (`hashes.SHA256()`, `Cipher(alg, mode)`); a member is `Type.member`.
+  Positions follow the catalog's `parameters`, so keyword arguments count.
+- Hash constructors (`hashlib.sha256`) hash with their algorithm; algorithm
+  objects (`hashes.SHA256`, `algorithms.AES`, `modes.GCM`) name an
+  algorithm without an operation; objects made by another call
+  (`hashlib.HASH`, `CipherContext`) take the algorithm from the receiver.
+- Functions that take an algorithm by name (`hashlib.new`, `hmac.new`)
+  mark it `selected-by-argument` and map names with a table; key sizes in
+  bits use `{"integer": "key_bits"}`; library objects passed as arguments
+  transfer their facts without a rule.
+- Bit masks (`ssl.OP_NO_TLSv1`) are `{}`; the field or call that sets them
+  is `configure`. `copy()` is `{}`.

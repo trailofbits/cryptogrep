@@ -436,3 +436,42 @@ def test_what_does_not_narrow(tmp_path: Path) -> None:
         "            k.sign()\n"
     )
     assert signs(tmp_path, code) == []
+
+
+def test_try_import_without_a_fallback_keeps_the_import(tmp_path: Path) -> None:
+    code = (
+        "try:\n"
+        "    from hashlib import HASH\n"
+        "    available = True\n"
+        "except ImportError:\n"
+        "    available = False\n"
+        "def f(h: HASH):\n"
+        "    h.update()\n"
+        "if available:\n"
+        "    class A:\n"
+        "        def g(self, h: HASH):\n"
+        "            h.update()\n"
+    )
+    assert sites(tmp_path, code) == [
+        "HASH HASH",
+        "HASH HASH",
+        "h.update HASH.update",
+        "h.update HASH.update",
+    ]
+
+
+def test_except_entry_joins_what_the_body_bound(tmp_path: Path) -> None:
+    code = (
+        "try:\n"
+        "    h = md5()\n"
+        "    risky()\n"
+        "except E:\n"
+        "    h.update()\n"
+        "try:\n"
+        "    g = md5()\n"
+        "    g = ctx()\n"
+        "except E:\n"
+        "    g.update()\n"
+        "    g.wrap_socket()\n"
+    )
+    assert sites(tmp_path, code) == ["h.update HASH.update"]

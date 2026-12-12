@@ -239,3 +239,16 @@ def test_narrow_keeps_the_history() -> None:
     module.narrow("k", Value(HASH))
     assert module.lookup("k") == Value(HASH)
     assert Scope(module, closure=True).lookup("k") == Value(None)
+
+
+def test_a_tracing_fork_joins_its_bindings() -> None:
+    scope = Scope()
+    scope.bind("before", Value(HASH))
+    body = scope.fork(trace=True)
+    body.bind("h", Value(HASH))
+    branch = body.fork()
+    branch.bind("h", Value(HASH))
+    branch.bind("g", Value(HASH))
+    body.bind("g", Value(CONTEXT))
+    assert body.trace() == {"h": Value(HASH), "g": UNKNOWN}
+    assert scope.fork().trace() == {}

@@ -136,11 +136,14 @@ class Scope:
         self.local_names = local_names
         self._names: dict[str, Binding] = {}
         self._history: dict[str, Binding] = {}
+        self._trace: dict[str, Binding] | None = None
 
     def bind(self, name: str, binding: Binding) -> None:
         self._names[name] = binding
-        old = self._history.get(name)
-        self._history[name] = binding if old is None else join_bindings(old, binding)
+        for record in (self._history, self._trace):
+            if record is not None:
+                old = record.get(name)
+                record[name] = binding if old is None else join_bindings(old, binding)
 
     def forget(self, name: str) -> None:
         """
@@ -178,12 +181,25 @@ class Scope:
             scope = scope.parent
         return None
 
-    def fork(self) -> Scope:
-        """A copy for one path of control flow, sharing parent and history."""
+    def fork(self, trace: bool = False) -> Scope:
+        """
+        A copy for one path of control flow, sharing parent and history. With
+        `trace`, the fork and its forks record the join of every binding
+        they give each name (see `trace`).
+        """
         branch = Scope(self.parent, closure=self.closure, local_names=self.local_names)
         branch._names = dict(self._names)
         branch._history = self._history
+        branch._trace = {} if trace else self._trace
         return branch
+
+    def trace(self) -> dict[str, Binding]:
+        """
+        What the names were bound to in a tracing fork and its forks, joined,
+        e.g. the values a name may hold where an exception leaves a `try`
+        body.
+        """
+        return dict(self._trace or {})
 
     def join(self, branches: Sequence[Scope]) -> None:
         """

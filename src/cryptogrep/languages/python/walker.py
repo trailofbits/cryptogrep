@@ -37,6 +37,7 @@ from ...scopes import (
     Type,
     Value,
     find_member,
+    join_bindings,
     join_types,
 )
 from ...treesitter import Grammar, node_text
@@ -590,8 +591,7 @@ class Walker:
         """
         A fork of `scope` in which the names that `nodes` bind are unknown:
         the state at the start of a loop's iteration, which sees what earlier
-        iterations bound, or of an `except` clause, whose exception may come
-        from any point of the `try` body.
+        iterations bound.
         """
         entry = scope.fork()
         for name in sorted(_bound_names(nodes, self.data)):
@@ -641,9 +641,16 @@ class Walker:
 
     def try_statement(self, node: tree_sitter.Node, scope: Scope) -> bool:
         nodes = _statements(_field(node, "body"))
-        handler_entry = self.entry(scope, nodes)
-        body = scope.fork()
+        body = scope.fork(trace=True)
         body_ended = self.block(nodes, body)
+        # An exception can come from any point of the body: a name it binds
+        # holds its value from before the statement or any value the body
+        # gave it.
+        handler_entry = scope.fork()
+        for name, binding in body.trace().items():
+            before = scope.lookup(name)
+            joined = binding if before is None else join_bindings(before, binding)
+            handler_entry.narrow(name, joined)
         normal: list[Scope] = []
         otherwise: tree_sitter.Node | None = None
         final: tree_sitter.Node | None = None

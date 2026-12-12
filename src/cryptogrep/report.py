@@ -44,12 +44,14 @@ class Table:
     rows: list[tuple[list[str], bool]] = field(default_factory=list)
 
 
-def render(tables: Sequence[Table], min_widths: Sequence[int]) -> str:
+def render(tables: Sequence[Table]) -> str:
     """
     Renders tables separated by blank lines. All tables get the same column
-    widths: at least `min_widths`, and wide enough for every row.
+    widths: as wide as the widest header or cell of the column.
     """
-    widths = list(min_widths)
+    if not tables:
+        return ""
+    widths = [len(header) for header in tables[0].headers]
     for table in tables:
         for cells, _ in table.rows:
             widths = [max(w, len(cell)) for w, cell in zip(widths, cells, strict=True)]
@@ -112,7 +114,7 @@ def libraries_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -
         for cells, count in _by_count(rows):
             table.rows.append(([*cells, str(count)], (library, cells) in flagged_rows))
         tables.append(table)
-    return render(tables, [30, 15, 15, 7, 5])
+    return render(tables)
 
 
 def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) -> str:
@@ -136,7 +138,7 @@ def hotspots_report(findings: Sequence[Finding], flagged: Flagged = _nothing) ->
         for (path, kind), count in _by_count(rows)[:HOTSPOT_LIMIT]:
             table.rows.append(([path, kind, str(count)], False))
         tables.append(table)
-    return render(tables, [50, 15, 5])
+    return render(tables)
 
 
 def _algorithm_title(finding: Finding) -> str:
@@ -231,7 +233,7 @@ def _matches_by_location(
         for finding in _by_location(matches):
             table.rows.append(([_location(finding), *cells(finding)], flagged(finding)))
         tables.append(table)
-    return render(tables, [25, 15, 15, 7])
+    return render(tables)
 
 
 def _by_location(findings: Sequence[Finding]) -> list[Finding]:
@@ -300,7 +302,7 @@ def policy_report(
         for finding, _ in sorted(entries, key=lambda pair: _location_key(pair[0])):
             table.rows.append((_policy_cells(finding), False))
         unknown_tables.append(table)
-    return render([*violation_tables, *unknown_tables], [25, 30, 15, 15, 7])
+    return render([*violation_tables, *unknown_tables])
 
 
 def _policy_cells(finding: Finding) -> list[str]:

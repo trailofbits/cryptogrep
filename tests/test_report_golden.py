@@ -10,20 +10,22 @@ each asserted to occur exactly as often as stated in `SUBSTITUTIONS`:
    libraries report it is the four columns joined by tabs. Evidence objects
    also carry `type`, `operation` and `bits`.
 2. The libraries report has the columns Algorithm, Type, Operation, Bits
-   and Calls, with minimum widths 30, 15, 15, 7 and 5, Bits and Calls
-   right-aligned, and one row per (algorithm, type, operation, bits).
+   and Calls, Bits and Calls right-aligned, and one row per (algorithm,
+   type, operation, bits).
 3. The hotspots report's kind is "Hotspots by algorithm", and it has the
-   columns Relative path, Type and Calls (minimum widths 50, 15 and 5), with
-   one row per (path, type).
+   columns Relative path, Type and Calls, with one row per (path, type).
 4. The algorithm report (0.2's API type report) replaces the columns
-   Library and API with Type, Operation and Bits (minimum widths 15, 15 and
-   7, Bits right-aligned), so its columns are Location, Type, Operation and
-   Bits. Its glob is `fnmatchcase`, which equals 0.2's `PurePath.match` for
-   values without `/`, which titles never contain; both are given `*`.
+   Library and API with Type, Operation and Bits (Bits right-aligned), so
+   its columns are Location, Type, Operation and Bits. Its glob is
+   `fnmatchcase`, which equals 0.2's `PurePath.match` for values without
+   `/`, which titles never contain; both are given `*`.
 5. The location column of the algorithm report: 0.2 showed
    `path:line:column`, cryptogrep shows `path#L12-L14` (`path#L12` for one
    line).
-6. Nothing is highlighted: 0.2's reporters get a deny list that matches
+6. Columns have no minimum widths: 0.2's minimum widths are replaced by
+   the widths of the headers, which 0.2 did not count, so every column is as
+   wide as its header or its widest cell.
+7. Nothing is highlighted: 0.2's reporters get a deny list that matches
    nothing, since policies decide what is flagged. With flagged findings,
    0.2's reporters get a deny list matching exactly their rows or titles.
 """
@@ -56,7 +58,7 @@ SUBSTITUTIONS = [
         "        self.column_widths = [50, 5]\n\n"
         "    def get_table(self, evd_types",
         "        super().__init__(allow_list, deny_list)\n"
-        "        self.column_widths = [30, 15, 15, 7, 5]\n\n"
+        "        self.column_widths = [9, 4, 9, 4, 5]\n\n"
         "    def get_table(self, evd_types",
         1,
     ),
@@ -74,7 +76,7 @@ SUBSTITUTIONS = [
     ("(Hotspots by API type)", "(Hotspots by algorithm)", 2),
     (
         "        self.column_widths = [50, 5]\n\n    def get_table(self, src_paths",
-        "        self.column_widths = [50, 15, 5]\n\n    def get_table(self, src_paths",
+        "        self.column_widths = [13, 4, 5]\n\n    def get_table(self, src_paths",
         1,
     ),
     (
@@ -94,7 +96,7 @@ SUBSTITUTIONS = [
     # 4. The algorithm report's columns.
     (
         "self.column_widths = [25, 15, 15]",
-        "self.column_widths = [25, 15, 15, 7]",
+        "self.column_widths = [8, 4, 9, 4]",
         1,
     ),
     (
@@ -124,7 +126,7 @@ SUBSTITUTIONS = [
         1,
     ),
 ]
-# 6. A deny list that matches nothing; an empty one would match everything.
+# 7. A deny list that matches nothing; an empty one would match everything.
 NO_DENY_LIST = ["(?!)"]
 
 
@@ -229,8 +231,8 @@ def fixture_findings() -> list[Finding]:
 
 def synthetic_findings() -> list[Finding]:
     """
-    Ties, more than ten hotspots, cells wider than every column's minimum
-    width, and empty operation and bits cells, both unknown and absent.
+    Ties, more than ten hotspots, cells wider than every column's header,
+    and empty operation and bits cells, both unknown and absent.
     """
     findings = [
         finding(f"pkg/file{index:02}.go", line, SHA1, "crypto")
@@ -258,7 +260,7 @@ def synthetic_findings() -> list[Finding]:
 
 SHA1 = {"algorithm": "SHA-1", "operation": "hash"}
 AES_256_GCM = {"algorithm": "AES-GCM", "key_bits": 256, "operation": "encrypt"}
-# Wider than the minimum widths of the libraries report's columns.
+# Wider than the headers of the libraries report's columns.
 WIDE = {
     "algorithm": ["ECDSA", "RSA"],
     "curve": "brainpoolP512r1",
@@ -313,10 +315,11 @@ def test_synthetic_findings_cover_the_columns() -> None:
     cells = {finding.columns for finding in synthetic_findings()}
     assert {c.bits for c in cells} == {"", "56", "256", "128 or 256"}
     assert "" in {c.operation for c in cells}
-    # Each column of the libraries report grows past its minimum width.
-    assert max(len(c.algorithm) for c in cells) > 30
-    assert max(len(c.operation) for c in cells) > 15
-    assert max(len(c.bits) for c in cells) > 7
+    # Each column of the libraries report grows past its header's width.
+    assert max(len(c.algorithm) for c in cells) > len("Algorithm")
+    assert max(len(c.type) for c in cells) > len("Type")
+    assert max(len(c.operation) for c in cells) > len("Operation")
+    assert max(len(c.bits) for c in cells) > len("Bits")
 
 
 def row(finding: Finding) -> str:

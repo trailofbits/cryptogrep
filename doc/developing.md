@@ -109,6 +109,103 @@ cryptogrep 0.2's did, by running 0.2's report code from git history
    tables. `build` (`build.py`) asks a plugin for a library's definitions and
    writes them as a catalog.
 
+## What the plugins support
+
+The README lists what each language plugin supports. This section gives the
+details. [Known gaps](#known-gaps) lists what is missing.
+
+In every language, a use is reported only if its name, resolved through the
+file's imports or includes, is listed in a catalog.
+
+### C/C++
+
+- C files are parsed as C, and all other files as C++.
+- Local includes (`#include "..."`) are followed relative to the including
+  file.
+- A library header makes visible everything that the headers it includes
+  declare. Example: `EVP_MD_CTX` counts in a file that includes
+  `<openssl/evp.h>`.
+- System includes (`#include <...>`) of the scanned project are not
+  followed.
+- Reported: calls, functions used as values, types named in declarations,
+  parameters, casts and template arguments, and calls written inside
+  `#define` bodies.
+- Uses of a macro are not expanded.
+- Every branch of `#if` is scanned.
+- In C++, names are resolved through namespaces, namespace aliases, `using`
+  declarations and directives, and type aliases.
+- In C++, the plugin tracks the types of values. So it reports method calls
+  (`hash->update(...)`), constructions (`Botan::AES_128 aes;`, `new ...`),
+  and members of the file's own classes and of smart pointers.
+- A method of a value whose type is unknown is not reported.
+
+### Go
+
+The plugin tracks types. It reports these when they are a cryptographic
+use:
+
+- method calls (`gcm.Seal`)
+- field reads and writes (`cfg.InsecureSkipVerify`)
+- function parameters
+- package variables and constants (`tls.VersionTLS10`)
+
+### Python
+
+- Imports are resolved where they run. This includes `from` imports,
+  aliases, `from m import *`, and `importlib.import_module` with a literal
+  name.
+- The plugin tracks the types of names through assignments, annotations,
+  `with` statements, branches, loops and `try` statements.
+- So it reports method calls (`key.sign(...)`), attributes
+  (`ctx.verify_mode = ssl.CERT_NONE`), constructions
+  (`Cipher(algorithms.AES(key), mode)`), functions used as values
+  (`hmac.new(key, msg, hashlib.sha256)`), and types named in annotations and
+  `isinstance` checks.
+- A name keeps a type only if every path that reaches its use agrees on it.
+  `isinstance` checks narrow it.
+- A method of a value whose type is unknown is not reported. Example: a key
+  returned by a function that can return several kinds of key. An
+  annotation, `typing.cast` or an `isinstance` check gives it a type.
+
+### Java
+
+- The plugin resolves single-type, on-demand (`import javax.crypto.*;`) and
+  static imports, and fully qualified names
+  (`java.security.MessageDigest.getInstance(...)`).
+- A class named by an on-demand import counts only if the file's own
+  directory has no class of that name.
+- The plugin tracks the declared types of variables, parameters and fields,
+  and `var`.
+- So it reports method calls (`cipher.doFinal(...)`), constructions
+  (`new SecretKeySpec(key, "AES")`, anonymous classes and `super(...)`
+  calls), method references, casts, and `instanceof` and `switch` patterns.
+- It also reports types named in declarations, `extends` and `implements`
+  clauses, generic arguments, class literals and `catch` clauses.
+- Members of the file's own classes, and those they inherit from library
+  classes, are resolved.
+- A method of a value whose type is unknown is not reported. Examples: an
+  untyped lambda parameter, or an element of a collection.
+
+## The cache
+
+Cryptogrep caches results per file in `./cryptogrep.db`.
+
+A file is parsed again when:
+
+- it changes,
+- a header it includes changes or appears,
+- cryptogrep itself changes, or
+- the catalogs change, because they give the types that cryptogrep
+  follows.
+
+Classification files and `--ignore-algorithms` are not part of the cache.
+Editing them takes effect without parsing again.
+
+Several scans can use one cache at the same time.
+
+How the cache works inside is described under
+[How it works](#how-it-works), step 4.
+
 ## Adding a library
 
 1. Generate a catalog with `cryptogrep build` and review it. For a Go

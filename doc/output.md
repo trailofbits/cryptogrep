@@ -1,0 +1,320 @@
+# Output
+
+This page explains what cryptogrep prints: the report columns, unknown
+values, how policies treat them, and the JSON that `cryptogrep scan` prints.
+
+## Report columns
+
+Reports show each finding in four columns.
+
+### Algorithm
+
+The algorithm, curve or protocol, when it is known.
+
+- An algorithm is written as its name in cryptogrep's algorithm list, plus
+  the parameters that the call fixes. The order is: key length, mode, curve
+  or group, hash. Examples: `AES-256-GCM`, `RSA-2048`,
+  `ECDSA-P-256-SHA-256`, `HMAC-SHA-256`.
+- Several possible algorithms read `ECDSA or RSA`.
+- Keys and domain parameters show their algorithm. If that is not known,
+  they show their curve or group, such as `P-256`.
+- Certificates show the algorithm that signs them.
+- Protocols show their name and version, such as `TLS 1.2`.
+- The cell is empty when none is known.
+
+### Type
+
+What kind of thing the call uses.
+
+- For an algorithm: its primitive, such as `AEAD`, `block cipher`, `hash`
+  or `signature`.
+- For related material: its kind, such as `private key`,
+  `domain parameters` or `IV`.
+- Otherwise: `certificate`, `protocol`, `key storage`, `encoding` or
+  `utility`.
+- Several possible values read `KDF or password hash`.
+- `library`: the call is not a cryptographic asset, such as initialisation
+  or a KMS client.
+- `unclassified`: no classification file covers the symbol.
+
+`report hotspots` and `report algorithm` title each use by its algorithm. If
+the algorithm is not known, they use its type. Uses with neither are listed
+under `unknown`.
+
+### Operation
+
+What the call does, such as `encrypt`, `sign or verify` or `generate-key`.
+The cell is empty when the operation is not known or does not apply.
+
+`report operation` lists operations in the order of cryptogrep's
+vocabulary.
+
+### Bits
+
+The security strength in bits. It comes from NIST where NIST gives one
+(SP 800-57, SP 800-186).
+
+The cell is empty:
+
+- when the strength depends on a value cryptogrep does not know, such as a
+  key length chosen at run time, or an algorithm passed as an argument.
+- for things without a security strength, such as hash functions.
+
+## Unknown values
+
+A call often does not fix everything about the cryptography it uses. A fact
+that applies to a finding, but cannot be read from the code, is *unknown*.
+Each unknown fact has one of seven reasons:
+
+| Reason | Example |
+|---|---|
+| `selected-by-argument` | `cipher.NewGCM(block)` uses whatever block cipher `block` is. |
+| `selected-by-receiver` | `gcm.Seal` uses the algorithm that `gcm` was created with. |
+| `set-elsewhere` | `ecdsa.Sign` uses a key whose curve was chosen when the key was made. |
+| `runtime-value` | `aes.NewCipher(key)` is AES-128, AES-192 or AES-256, depending on the length of `key`. |
+| `selected-by-type-argument` | A generic function or template uses the algorithm given as a type argument. |
+| `library-default` | The library picks a default, such as a mode or padding, when the caller names none. |
+| `negotiated` | The TLS version of a `crypto/tls` connection is agreed in the handshake. |
+
+More about some reasons:
+
+- `selected-by-argument`: cryptogrep reads the argument when it is a
+  literal, a constant, or a value that a library call in the same function
+  returned and that is not reassigned. Otherwise the fact stays unknown, with
+  the argument's position.
+- `selected-by-receiver`: cryptogrep follows `gcm` back to the call that
+  created it. This works when that call is in the same function and `gcm`
+  is not reassigned.
+- `set-elsewhere`: another example is a Tink keyset. It holds keys whose
+  algorithms were chosen when the keyset was made.
+
+### Argument values
+
+Arguments decide many facts. Examples:
+
+- `rsa.GenerateKey(rand.Reader, 1024)` makes a 1024-bit key.
+- `EVP_get_cipherbyname("des-ede3-cbc")` selects three-key Triple DES in CBC
+  mode.
+- `ecdsa.GenerateKey(elliptic.P224(), rand.Reader)` uses the curve P-224.
+
+What cryptogrep reads:
+
+- String and integer literals.
+- Constants, including `const` and `#define` constants of the scanned file.
+- Values returned by library calls.
+
+It fills in the facts that the library's classification says the argument
+selects. A value fills a fact only in two cases:
+
+- The classification lists the value exactly. Some libraries compare names
+  without regard to case, such as OpenSSL's algorithm names and the JDK's
+  `getInstance` names. Cryptogrep compares those the same way.
+- The value is the result of a library call, or a library constant, whose
+  own facts give the fact.
+
+Values do not flow through:
+
+- struct fields
+- function parameters
+- other files
+- objects that a call configures. Example: after
+  `EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), ...)`,
+  `EVP_EncryptUpdate(ctx, ...)` still uses a cipher set elsewhere.
+
+Per language:
+
+- Python: a keyword argument counts as the argument it names, as in
+  `rsa.generate_private_key(public_exponent=65537, key_size=2048)`. A name
+  bound to a literal or a library value carries it only where every path to
+  its use agrees.
+- Java: `static final` fields, and other `final` fields set to a literal,
+  count as known values. So do strings joined from such values with `+`.
+  Example: `Cipher.getInstance(TRANSFORMATION)` reads `TRANSFORMATION`'s
+  value.
+- Java: `Cipher.getInstance("AES")` is AES in ECB mode, because that is
+  what the JDK's providers make.
+
+### Unknown values in reports
+
+Reports show an unknown value as an empty cell, the same as a fact that does
+not apply. Examples:
+
+- `cipher.NewGCM` has an empty Algorithm cell, the type `AEAD`, and empty
+  Operation and Bits cells.
+- `aes.NewCipher(key)` shows `AES` with an empty Bits cell.
+
+`scan` keeps the two apart. It leaves out facts that do not apply. It gives
+each unknown fact with its reason (see [JSON output](#json-output)).
+
+## How policies treat unknown facts
+
+Policies flag findings only on evidence. Cryptogrep assumes a primitive is
+used securely unless it knows otherwise.
+
+- An unknown key length, curve, group, mode, padding or hash never makes a
+  rule hold. Examples: `aes.NewCipher(key)` passes a rule against keys below
+  112 bits of security, and `ecdsa.Sign` passes `policies/ecc-128.json`.
+- An unknown algorithm leaves the rules that ask about it undecided.
+  Example: `cipher.NewGCM`'s status under `policies/legacy.json` is unknown.
+- A value written in the code is evidence. Example: the `1024` in
+  `rsa.GenerateKey(rand.Reader, 1024)`.
+
+### Policy facts
+
+A policy condition can name these facts of a finding:
+
+- The facts of its classification, as `scan` prints it.
+- Its `library`, `module` and `symbol`.
+- Facts that cryptogrep derives from its algorithm list: `family`, `basis`,
+  `security_bits` and `quantum_safe`.
+
+Some facts are implied:
+
+- Parameters that an algorithm fixes count as facts. Examples: X25519 has
+  curve `Curve25519`, and `RSAES-PKCS1` has padding `pkcs1v15`.
+- Keys and other related material that name their algorithm count as uses
+  of it. Example: a key parsed with `x509.ParsePKCS1PrivateKey` is an RSA
+  use. On a classical curve or group, they are not quantum-safe.
+- A use whose algorithm is unknown is symmetric and quantum-safe if all its
+  primitives are among `hash`, `xof`, `kdf`, `mac`, `rng` and
+  `password-hash`. This is because every algorithm with those primitives is.
+
+### Conditions with unknown facts
+
+A condition is true, false or unknown:
+
+| The fact is | `"family": "3DES"`, `"security_bits": {"lt": 112}` | `{"not": …}`, or only `not` for a number |
+|---|---|---|
+| a value | whether it matches | whether it does not match |
+| one of several values (`ECDSA or RSA`) | true if all match, false if none does, else unknown | the same for "does not match" |
+| unknown | unknown | unknown |
+| absent (does not apply) | false | true |
+
+Two changes to this table:
+
+- A condition on a parameter (`key_bits`, `security_bits`, `curve`, `group`,
+  `mode`, `padding` or `hash`) is false where the table says unknown. So it
+  holds only when the value is known to match. Example:
+  `aes.NewCipher(key)` does not count as having less than 112 bits of
+  security. A key that is too small is flagged when its length is known.
+- A parameter with several possible values is false unless all of them
+  match. Example: an RSA signature whose hash is SHA-1 or SHA-256 is not a
+  SHA-1 signature.
+
+An unknown algorithm, family, primitive, basis or `quantum_safe` stays
+unknown.
+
+### Rules and status
+
+- A rule holds if all its conditions are true. It does not hold if one is
+  false. Otherwise it is unknown.
+- `any` is true if one of its branches is true.
+- A finding *violates* a policy if one of the policy's rules holds.
+- Otherwise its status is *unknown* if a rule is unknown, and *ok* if not.
+- An unclassified finding is unknown under every rule.
+- A type that is only named, in a declaration, a parameter or a composite
+  literal, is never undecided. It can violate a rule through what is known
+  about it. An unknown fact of a named type does not make it undecided.
+- `"flag_unknown": true`, on a policy or a rule, flags findings that are
+  unknown under it like violations. A rule's setting overrides the
+  policy's.
+
+### Flagged findings in reports
+
+Reports highlight flagged findings in red with 💥. These parts are
+highlighted:
+
+- the rows of `report libraries`
+- the titles of `report hotspots`
+- the titles and rows of `report algorithm` and `report operation`
+
+## JSON output
+
+`cryptogrep scan` prints a list of findings, indented with four spaces:
+
+```json
+{
+    "uri": "file:///src/main.go#L15",
+    "text": "cipher.NewGCM",
+    "library": "crypto",
+    "module": "crypto/cipher",
+    "symbol": "NewGCM",
+    "classification": {
+        "asset_type": "algorithm",
+        "primitive": "aead",
+        "algorithm": "AES",
+        "family": "AES",
+        "mode": "gcm",
+        "security_bits": {"unknown": "runtime-value"},
+        "basis": "symmetric",
+        "quantum_safe": true
+    },
+    "arguments": [
+        {"position": 1, "uri": "file:///src/main.go#L14", "text": "aes.NewCipher"}
+    ]
+}
+```
+
+### Fields
+
+- `uri`: the file and lines. For a remote repository, a permalink at the
+  scanned commit.
+- `text`: the matched source text.
+- `library`, `module` and `symbol`: the catalog symbol that matched.
+- `classification`: the facts from the classification file, plus those
+  derived from cryptogrep's algorithm list (`family`, `security_bits`,
+  `basis`, `quantum_safe`).
+  - Facts that do not apply are left out.
+  - A fact that applies but is not known is `{"unknown": "<reason>"}`, with
+    one of the reasons under [Unknown values](#unknown-values).
+  - For `selected-by-argument` and `selected-by-type-argument`, it also has
+    `"argument"`: the 1-based position of the argument or type argument
+    that selects the fact.
+  - `classification` is `{}` for a call that is not a cryptographic asset.
+    It is left out for an unclassified one.
+- `arguments`: the arguments whose values cryptogrep read for the finding.
+  Each has `position` (1-based, not counting a method's receiver) and
+  either:
+  - `value`: the literal or constant's value as written, or
+  - `uri` and `text`: the library call or constant it came from.
+
+  A literal that the classification does not list is included too, so you
+  can see what was passed.
+- `receiver`: the `uri` and `text` of the call that created a method's
+  receiver, when a fact came from it.
+
+`arguments` and `receiver` are left out when empty.
+
+### Policy results
+
+With `--policy`, each finding also has `policies`: one result per policy, in
+the order given.
+
+Example: a `cipher.NewGCM(block)` whose `block` is a parameter, with
+`--policy policies/ecc-128.json --policy policies/quantum-vulnerable.json`:
+
+```json
+"policies": [
+    {"policy": "ecc-128", "status": "ok"},
+    {
+        "policy": "quantum-vulnerable",
+        "status": "unknown",
+        "rules": [
+            {
+                "id": "QUANTUM-VULNERABLE",
+                "unknown": {"quantum_safe": {"unknown": "selected-by-argument", "argument": 1}}
+            }
+        ]
+    }
+]
+```
+
+`status` is `violation`, `unknown` or `ok`:
+
+- `violation` lists the rules that hold, with their messages.
+- `unknown` lists the undecided rules, with the facts they could not
+  decide.
+  - A fact with several possible values is the list of the values, such as
+    `"basis": ["elliptic-curve", "integer-factorization"]`.
+  - An unclassified finding's facts are `{"unknown": "unclassified"}`.
+- `ok` lists no rules.

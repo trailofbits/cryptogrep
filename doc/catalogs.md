@@ -1,0 +1,308 @@
+# Catalogs and classifications
+
+Cryptogrep describes each library with two JSON files in
+`<dir>/<language>/`:
+
+- a catalog, `<library>.json`, which lists the library's symbols.
+- a classification file, `<library>.classification.json`, which says what
+  each symbol is and does.
+
+`cryptogrep build` writes the catalog. You write the classification file by
+hand. The JSON Schemas in `src/cryptogrep/data/` describe both files.
+Cryptogrep rejects files that do not follow them, or that name unknown
+algorithms, curves, groups, modules or symbols.
+
+## The catalog
+
+The catalog lists the symbols by module. A module is a Go import path, a
+C/C++ header, a Python module or a Java package.
+
+```json
+{
+    "library": "Example",
+    "version": 3,
+    "modules": {
+        "example.com/crypto/aead": {
+            "version": "v2.1.0",
+            "commit": "4c3f9a2e8b1d7f60a5e2c9b8d4f1a3e7c6b5d2f0",
+            "paths": ["example.com/crypto/aead", "example.com/crypto/v2/aead"],
+            "symbols": ["NewAESGCM", "Open", "Seal"]
+        }
+    }
+}
+```
+
+Each module has:
+
+- `version`: the version of the library that the module was taken from.
+- `commit`: the commit of the library's Git checkout, if it was built from
+  one.
+- `paths` (optional): the import paths or header names under which the
+  module's symbols can be used. Examples: a library's v1 and v2 import
+  paths, or the headers that include the module's header.
+- `symbols`: the names. C++ symbols use their fully qualified name, such as
+  `Botan::HashFunction::create`.
+
+### Types
+
+A module can also give the types of its symbols. Cryptogrep uses them to
+follow values through method calls and fields.
+
+```json
+"crypto/cipher": {
+    "version": "go1.27.5",
+    "symbols": ["AEAD", "AEAD.Seal", "NewGCM"],
+    "types": {"AEAD": []},
+    "returns": {"NewGCM": [{"module": "crypto/cipher", "name": "AEAD"}, null]}
+}
+```
+
+- A type is written `{"module": "crypto/cipher", "name": "AEAD"}`.
+- Members of a type are named `Type.member` (`AEAD.Seal`), and in C++
+  `Type::member` (`Botan::HashFunction::update`).
+- `types`: each type with its base types. In Go, the bases are the
+  interfaces it embeds.
+- `returns`: the result types of functions and methods, by position. `null`
+  is a type that no catalog describes.
+- `fields`: the types of fields, variables and constants. A field that has
+  a type here but is not one of the module's `symbols` is followed, as in
+  `cert.PublicKey.N`. Reading or setting it is not reported.
+- `parameters`: the parameter names of functions, methods and types (for
+  their constructors), in order. Cryptogrep uses them to match keyword
+  arguments to positions. Example: `"new": ["key", "msg", "digestmod"]`.
+- `argument_returns`: result types that depend on an argument's value. For a
+  function, it gives the argument's position and, for each string, integer
+  or constant value, the result types.
+  - With `"named_type": true` instead of values, the result has the type
+    that the argument names, as in Java's
+    `kf.getKeySpec(key, RSAPublicKeySpec.class)`.
+  - `build` writes this for generic Java methods that return the type of a
+    `Class<T>` parameter.
+
+## Building a catalog
+
+`cryptogrep build` generates the catalog from the library's source code:
+
+```
+cryptogrep build -l go -n Example --library-version v2.1.0 path/to/library \
+    --library-prefix example.com/crypto --types-from path/to/go/src \
+    --field 'example.com/crypto/aead.Config.*' > example.json
+```
+
+The commands that build the catalogs shipped with cryptogrep are in
+`scripts/catalogs/`.
+
+What `build` lists:
+
+- Go: exported functions, types, methods, variables and constants, with
+  their types.
+- C/C++: functions, types, function-like macros and macro aliases
+  (`#define OLD_NAME new_name`) declared in the headers. C++ classes are
+  listed with their public members and bases. All names are fully
+  qualified (`Botan::HashFunction::create`).
+
+Options for every language:
+
+- `--library-version`: recorded in every module. `build` also records the
+  commit checked out in the Git repository that contains the library's
+  path, if there is one.
+- `--field`: struct fields are listed only if they match a `--field`
+  pattern (`<module>.<type>.<field>`), such as
+  `'crypto/tls.Config.InsecureSkipVerify'`. So a catalog lists only the
+  fields whose use matters.
+- `--types-from`: methods that the library's types inherit from other code
+  are copied onto those types when that code is given here. Example: Go's
+  `hash.Hash` inherits `Write` from `io.Writer`. For Go, give the standard
+  library's `src` directory.
+
+### Go
+
+- `--library-prefix` is the module path. It is joined to each package
+  directory with a slash.
+- Code the go tool ignores is skipped: `testdata` and `vendor` directories,
+  and files and directories whose names start with `_` or `.`.
+- `internal` packages are skipped.
+
+### C/C++
+
+- The module is the header's path after an `include/` directory, or its
+  path relative to the library root.
+- A header's module also lists, in `paths`, every header of the library
+  that includes it.
+- Headers are parsed as C++ unless `--grammar c` says they are C.
+- Object-like macros that are constants (`#define SHA256_DIGEST_LENGTH 32`)
+  are listed only if they match a `--constant` pattern.
+  `scripts/catalogs/cpp-openssl.sh` selects the protocol versions, the
+  identifiers of hashes, curves, groups, key types and signature schemes,
+  padding and direction selectors, and cipher modes.
+- Headers generated at build time, or that declare functions through
+  macros, must be generated and preprocessed first.
+  `scripts/catalogs/cpp-openssl.sh` shows how. It needs perl, make and a C
+  compiler.
+
+### Python
+
+- The module is the file's dotted path relative to the library root.
+  Example: `cryptography/hazmat/primitives/hashes.py` is
+  `cryptography.hazmat.primitives.hashes`.
+- A stub (`.pyi`) is read instead of the source next to it.
+- A name that several modules export (`from m import n as n`, names in
+  `__all__`, `X = m.n`) is listed once, in the module with the shortest
+  path. That module's `paths` then include the other modules.
+- Private names and modules (starting with `_`) are not listed, unless:
+  - a public module re-exports them,
+  - a listed function returns them, or
+  - they match a `--private` pattern, such as
+    `'ssl._create_unverified_context'`.
+- Members of private base classes are copied onto the public classes.
+- Where overloads or version branches give different result types, the
+  result is their nearest common base class, or unknown.
+- The commands in `scripts/catalogs/python-*.sh` build the shipped catalogs
+  from typeshed's stubs and the libraries' source.
+
+### Java
+
+- The module is the package that the file declares.
+- `build` lists public and protected classes, interfaces, enums and
+  records, including nested ones (`KeyStore.PrivateKeyEntry`). It lists
+  their public and protected methods, static fields and enum constants.
+- Instance fields are listed only if they match a `--field` pattern.
+- Type arguments are left out of type names.
+- A generic method that returns the type of its `Class<T>` parameter is
+  recorded with `named_type`.
+- `build` skips `META-INF` directories (copies of classes for other Java
+  versions in multi-release sources jars), `module-info.java` and
+  `package-info.java`.
+- The commands in `scripts/catalogs/java-*.sh` build the shipped catalogs
+  from the OpenJDK sources and Maven Central sources jars.
+
+## The classification file
+
+The classification file says what each symbol is and does.
+
+```json
+{
+    "library": "Example",
+    "version": 3,
+    "modules": {
+        "example.com/crypto/aead": {
+            "version": "v2.1.0",
+            "default": {"note": "buffer helpers"},
+            "prefixes": {
+                "New": {
+                    "primitive": "aead",
+                    "algorithm": {"unknown": "selected-by-argument", "argument": 1}
+                }
+            },
+            "symbols": {
+                "NewAESGCM": {"algorithm": "AES-GCM", "key_bits": 256},
+                "Seal": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}, "operation": "encrypt"}
+            }
+        }
+    }
+}
+```
+
+For each module, it gives:
+
+- `version`: the catalog version of the module that its classifications
+  were reviewed against.
+- `default`: the classification of symbols without another entry.
+- `prefixes`: classifications by symbol prefix.
+- `symbols`: classifications of single symbols.
+
+Which entry a symbol gets:
+
+1. Its own entry, if it has one.
+2. Otherwise, the entry of the longest prefix it starts with.
+3. Otherwise, the default.
+
+Entries are not merged.
+
+A symbol's own entry can also be a list of two or more classifications.
+Each use of the symbol is then a use of each of them, with one finding per
+classification. Example: the TLS cipher suite constant
+`TLS_RSA_WITH_RC4_128_SHA` is an RSA, an RC4 and an HMAC-SHA-1 use.
+
+### Facts
+
+A classification is an object of facts:
+
+- `asset_type`: `algorithm` when an algorithm fact is given.
+- `primitive`
+- `algorithm`: a name from cryptogrep's algorithm list in
+  `src/cryptogrep/data/algorithms.json`.
+- `operation`
+- `mode`, `padding`, `key_bits`, `curve`, `group`, `hash`
+- `protocol`, `version`
+- `related_material`, `material_format`
+- `note`: free text.
+
+Rules for facts:
+
+- `primitive`, `algorithm` and `operation` can be a list of two or more
+  values.
+- Leave out facts that do not apply.
+- A fact that applies but that the symbol does not fix is unknown. Give it
+  as `{"unknown": "<reason>"}`, with one of the reasons in
+  [`output.md`](output.md#unknown-values).
+- For `selected-by-argument` and `selected-by-type-argument`, add
+  `"argument"`: the 1-based position.
+- `{}` means the symbol is not a cryptographic asset.
+
+### Argument rules
+
+A classification can say how argument values fill the facts it marks
+`selected-by-argument`. Rules go in `"arguments"`, by position:
+
+```json
+"arguments": {"2": {"integer": "key_bits"}}
+```
+
+This reads an integer literal in the second argument as the key length.
+
+The rules:
+
+- `"integer"`: read an integer literal as a fact. For lengths in bytes, use
+  `{"fact": "key_bits", "unit": "bytes"}`.
+- `"strings"`, `"integers"` and `"constants"`: map a string literal, an
+  integer literal, or a constant of the same library to the facts it
+  selects. If the value names several algorithms that are each used, map it
+  to a list of classifications.
+- `"case": "insensitive"`: compare strings without regard to case.
+- `"split"`: read a string part by part.
+  - `{"separator": ":", "join": "list"}` reads a list such as
+    `"X25519:P-256"`.
+  - `"join": "merge"` combines the parts' facts, as in
+    `"AES/GCM/NoPadding"`.
+- `"whole"`: names that are looked up as a whole before the string is
+  split. Use it for names whose parts do not add up to their meaning.
+  Examples from the JDK: `"AES"` alone means ECB mode, and
+  `"RSA/ECB/OAEPWithSHA-256AndMGF1Padding"` is RSA-OAEP, not RSA in ECB
+  mode.
+- A file's `"tables"` hold value tables that several rules share. A rule
+  uses one with `{"table": "<name>"}`.
+
+Some arguments need no rule:
+
+- An argument that is a library call or constant fills a fact from that
+  call's or constant's own facts.
+- A hash function argument (`crypto.SHA256`, `sha256.New`) fills `hash`.
+
+## Using your own catalogs
+
+To use a library without changing cryptogrep, put its files in
+`<dir>/<language>/` and pass `--catalog <dir>`. Example:
+`<dir>/go/example.json` and `<dir>/go/example.classification.json`.
+
+- Classification files are read after every catalog.
+- So a classification file in `<dir>` can cover a built-in library's
+  symbols.
+- And the built-in classification files cover symbols that a catalog in
+  `<dir>` adds to their modules.
+- Each entry (a module's default, a prefix or a symbol) may come from only
+  one file.
+
+To ship a library with cryptogrep, add its files to
+`src/cryptogrep/catalogs/<language>/`, with fixtures (see
+[`developing.md`](developing.md#adding-a-library)).

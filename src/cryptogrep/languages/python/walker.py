@@ -221,6 +221,8 @@ class Walker:
         self.collecting: LocalType | None = None
         self.assigned_fields: dict[str, list[Type | None]] = {}
         self.annotated_fields: dict[str, Type | None] = {}
+        # The `isinstance(name, T)` calls walked: the name and the type.
+        self.checks: dict[tuple[int, int], tuple[str, Type]] = {}
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -337,6 +339,11 @@ class Walker:
             return True
         elif kind == "block":
             return self.block(node.named_children, scope)
+        elif kind == "assert_statement":
+            self.walk(node, scope)
+            if node.named_children:
+                for name, checked in self.narrowings(node.named_children[0])[0].items():
+                    self.narrow(scope, name, checked)
         elif kind not in (
             "comment",
             "future_import_statement",
@@ -530,9 +537,13 @@ class Walker:
                     branches.append(rest)
                 rest = None
                 break
+            taken = rest
             if (condition := _field(clause, "condition")) is not None:
                 self.evaluate(condition, rest)
-            taken = rest.fork()
+                holds, fails = self.narrowings(condition)
+                taken = self.narrowed(rest, holds)
+                rest = self.narrowed(rest, fails)
+            taken = taken.fork() if taken is rest else taken
             if not self.block(_statements(_field(clause, "consequence")), taken):
                 branches.append(taken)
         if rest is not None:
@@ -940,11 +951,86 @@ class Walker:
             left = _field(left, "left")
         if left is not None:
             operands.append(left)
+        operands.reverse()
+        # In `a and b`, `b` runs only where `a` holds; in `a or b`, where `a`
+        # fails. Checks narrow later operands of a chain of one operator.
+        operators = {
+            child.type
+            for current in _chain(node)
+            for child in current.children
+            if child.type in ("and", "or")
+        }
+        current = scope
         joined: Type | None = None
-        for index, operand in enumerate(reversed(operands)):
-            value = self.evaluate(operand, scope).type
+        for index, operand in enumerate(operands):
+            value = self.evaluate(operand, current).type
             joined = value if index == 0 else join_types(joined, value)
+            if node.type != "boolean_operator" or len(operators) != 1:
+                continue
+            holds, fails = self.narrowings(operand)
+            checked = holds if "and" in operators else fails
+            if checked and index + 1 < len(operands):
+                current = self.narrowed(current, checked)
+        if current is not scope:
+            scope.join([scope.fork(), current])
         return joined
+
+    def narrowings(
+        self, condition: tree_sitter.Node
+    ) -> tuple[dict[str, Type], dict[str, Type]]:
+        """
+        The types that `isinstance` checks in a walked condition give names
+        where it holds, and where it fails.
+        """
+        negated = False
+        while condition.type in ("parenthesized_expression", "not_operator"):
+            if condition.type == "not_operator":
+                negated = not negated
+                argument = _field(condition, "argument")
+            else:
+                argument = (
+                    condition.named_children[0] if condition.named_children else None
+                )
+            if argument is None:
+                return {}, {}
+            condition = argument
+        holds: dict[str, Type] = {}
+        fails: dict[str, Type] = {}
+        if condition.type == "call":
+            check = self.checks.get((condition.start_byte, condition.end_byte))
+            if check is not None:
+                holds[check[0]] = check[1]
+        elif condition.type == "boolean_operator":
+            links = _chain(condition)
+            operators = {
+                c.type for n in links for c in n.children if c.type in ("and", "or")
+            }
+            if len(operators) == 1:
+                operands = [_field(n, "right") for n in links]
+                operands.append(_field(links[-1], "left"))
+                for operand in operands:
+                    if operand is None:
+                        continue
+                    true, false = self.narrowings(operand)
+                    if "and" in operators:
+                        holds.update(true)
+                    else:
+                        fails.update(false)
+        return (fails, holds) if negated else (holds, fails)
+
+    def narrowed(self, scope: Scope, checked: dict[str, Type]) -> Scope:
+        """A fork of `scope` in which the `checked` names have their types."""
+        if not checked:
+            return scope
+        fork = scope.fork()
+        for name, checked_type in checked.items():
+            self.narrow(fork, name, checked_type)
+        return fork
+
+    def narrow(self, scope: Scope, name: str, checked: Type) -> None:
+        binding = scope.lookup(name)
+        if isinstance(binding, Value):
+            scope.narrow(name, Value(checked, binding.known))
 
     def named_expression(self, node: tree_sitter.Node, scope: Scope) -> Evaluated:
         value = _field(node, "value")
@@ -1139,6 +1225,16 @@ class Walker:
             for argument in arguments:
                 self.evaluate(argument, scope)
             return self.imported(arguments, top=True)
+        if name == "isinstance" and len(arguments) == 2:
+            self.evaluate(arguments[0], scope)
+            checked = self.evaluate(arguments[1], scope).referent
+            if arguments[0].type == "identifier" and (
+                isinstance(checked, LocalType)
+                or (isinstance(checked, Symbol) and self.catalog.is_type(checked))
+            ):
+                key = (node.start_byte, node.end_byte)
+                self.checks[key] = (self.text(arguments[0]), checked)
+            return NOTHING
         if name == "super":
             # `super()` in a method, or `super(C, self)`: the members of the
             # class's bases.
@@ -1330,6 +1426,16 @@ class Walker:
             )
         )
         return len(self.sites) - 1
+
+
+def _chain(node: tree_sitter.Node) -> list[tree_sitter.Node]:
+    """The operators of a chain such as `a and b and c`, outermost first."""
+    links: list[tree_sitter.Node] = []
+    current: tree_sitter.Node | None = node
+    while current is not None and current.type == node.type:
+        links.append(current)
+        current = _field(current, "left")
+    return links
 
 
 def _is_union(node: tree_sitter.Node) -> bool:

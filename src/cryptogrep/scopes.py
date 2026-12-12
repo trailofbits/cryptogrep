@@ -149,6 +149,13 @@ class Scope:
         """
         self._names[name] = UNKNOWN
 
+    def narrow(self, name: str, binding: Binding) -> None:
+        """
+        Gives `name` a more exact binding on the current path, e.g. after a
+        check of its type, without changing its history: its value is the same.
+        """
+        self._names[name] = binding
+
     def unbind(self, name: str) -> None:
         """Removes `name` from the current path; its history is kept."""
         self._names.pop(name, None)

@@ -328,3 +328,111 @@ def test_long_chains_do_not_recurse(tmp_path: Path) -> None:
     booleans = " and ".join(["c"] * 5000)
     code = f"x = {operands}\ny = {chain}\nz = {booleans}\nmd5().update()\n"
     assert sites(tmp_path, code) == ["md5().update HASH.update"]
+
+
+KEYS: dict[str, Any] = {
+    "library": "keys",
+    "version": 3,
+    "modules": {
+        "keys": {
+            "version": "1",
+            "symbols": [
+                "EllipticCurvePrivateKey",
+                "EllipticCurvePrivateKey.sign",
+                "RSAPrivateKey",
+                "RSAPrivateKey.sign",
+                "load",
+            ],
+            "types": {"EllipticCurvePrivateKey": [], "RSAPrivateKey": []},
+        }
+    },
+}
+KEY_IMPORTS = "from keys import EllipticCurvePrivateKey, RSAPrivateKey, load\n"
+
+
+def signs(tmp_path: Path, code: str) -> list[str]:
+    """The `sign` sites, each as its line (after the imports) and target type."""
+    source = tmp_path / "main.py"
+    source.write_text(KEY_IMPORTS + code)
+    catalog = Catalog()
+    catalog.add_symbols(KEYS, "test")
+    result = load_plugin("python").scan_file(SourceFile(source, LocalOrigin()), catalog)
+    return [
+        f"{site.location.start_line - 1} {site.target.name.split('.')[0]}"
+        for site in result.sites
+        if site.target.name.endswith(".sign")
+    ]
+
+
+def test_isinstance_narrows_each_branch(tmp_path: Path) -> None:
+    code = (
+        "k = load()\n"
+        "if isinstance(k, RSAPrivateKey):\n"
+        "    k.sign()\n"
+        "elif isinstance(k, EllipticCurvePrivateKey):\n"
+        "    k.sign()\n"
+        "else:\n"
+        "    k.sign()\n"
+        "k.sign()\n"
+    )
+    assert signs(tmp_path, code) == ["3 RSAPrivateKey", "5 EllipticCurvePrivateKey"]
+
+
+def test_negated_isinstance_narrows_the_other_branch(tmp_path: Path) -> None:
+    code = (
+        "def f(k):\n"
+        "    if not isinstance(k, RSAPrivateKey):\n"
+        "        k.sign()\n"
+        "        raise TypeError()\n"
+        "    k.sign()\n"
+        "def g(k, j):\n"
+        "    if not isinstance(k, RSAPrivateKey) or not isinstance(j, RSAPrivateKey):\n"
+        "        raise TypeError()\n"
+        "    k.sign()\n"
+        "    j.sign()\n"
+    )
+    assert signs(tmp_path, code) == [
+        "5 RSAPrivateKey",
+        "9 RSAPrivateKey",
+        "10 RSAPrivateKey",
+    ]
+
+
+def test_assert_isinstance(tmp_path: Path) -> None:
+    code = "k = load()\nassert isinstance(k, RSAPrivateKey), 'key'\nk.sign()\n"
+    assert signs(tmp_path, code) == ["3 RSAPrivateKey"]
+
+
+def test_isinstance_in_boolean_operators(tmp_path: Path) -> None:
+    code = (
+        "k = load()\n"
+        "isinstance(k, RSAPrivateKey) and k.sign()\n"
+        "k.sign()\n"
+        "isinstance(k, RSAPrivateKey) or k.sign()\n"
+        "not isinstance(k, RSAPrivateKey) or k.sign()\n"
+        "if isinstance(k, RSAPrivateKey) and c:\n"
+        "    k.sign()\n"
+        "if isinstance(k, RSAPrivateKey) or c:\n"
+        "    k.sign()\n"
+        "if isinstance(k, RSAPrivateKey) and c or d:\n"
+        "    k.sign()\n"
+    )
+    assert signs(tmp_path, code) == [
+        "2 RSAPrivateKey",
+        "5 RSAPrivateKey",
+        "7 RSAPrivateKey",
+    ]
+
+
+def test_what_does_not_narrow(tmp_path: Path) -> None:
+    code = (
+        "class A:\n"
+        "    def f(self, k):\n"
+        "        if isinstance(self.k, RSAPrivateKey):\n"
+        "            self.k.sign()\n"
+        "        if isinstance(k, (RSAPrivateKey, EllipticCurvePrivateKey)):\n"
+        "            k.sign()\n"
+        "        if isinstance(k, load):\n"
+        "            k.sign()\n"
+    )
+    assert signs(tmp_path, code) == []

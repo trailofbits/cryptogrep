@@ -230,3 +230,12 @@ def test_names_are_those_of_the_current_path() -> None:
     scope.bind("i", Value(HASH))
     scope.unbind("i")
     assert scope.names() == {"h": Value(HASH)}
+
+
+def test_narrow_keeps_the_history() -> None:
+    # After a type check: the same value, of a known type.
+    module = Scope()
+    module.bind("k", Value(None))
+    module.narrow("k", Value(HASH))
+    assert module.lookup("k") == Value(HASH)
+    assert Scope(module, closure=True).lookup("k") == Value(None)

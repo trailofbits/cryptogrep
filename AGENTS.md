@@ -57,6 +57,10 @@ language constructs are and are not supported); how to write policies and
 what the included policies check; and an overview of how to add support for
 another library. Formats, internals and other details belong in `doc/`.
 
+Write the README and the docs in simple language, without invented
+terminology: put the point first, use short sections and lists, and give
+one concrete example instead of a long explanation.
+
 ## Tooling
 
 The project uses uv, ruff, ty and prek. All are dev dependencies locked in

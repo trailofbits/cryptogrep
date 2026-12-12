@@ -118,11 +118,17 @@ ACCESSORS = {".setter", ".deleter", ".getter"}
 @dataclass(frozen=True)
 class Function(LocalFunction):
     """
-    A function of the scanned file. Calling a coroutine function (`async
-    def`) gives an awaitable, which gives the result when awaited.
+    A function of the scanned file, defined at `key` (its byte range).
+    Calling a coroutine function (`async def`) gives an awaitable, which
+    gives the result when awaited. `infer` finds the result type of a
+    function without a result annotation from its `return` statements.
     """
 
     coroutine: bool = False
+    key: tuple[int, int] = (0, 0)
+    infer: Callable[[], Type | None] | None = field(
+        default=None, compare=False, hash=False
+    )
 
 
 @dataclass(frozen=True)
@@ -223,6 +229,15 @@ class Walker:
         self.annotated_fields: dict[str, Type | None] = {}
         # The `isinstance(name, T)` calls walked: the name and the type.
         self.checks: dict[tuple[int, int], tuple[str, Type]] = {}
+        # While a function's result type is inferred: the types it returns.
+        self.returns: list[Type | None] | None = None
+        # The inferred result types, once the code around every function
+        # has run (it is walked first), and the functions being inferred.
+        self.final = False
+        self.inferred: dict[tuple[int, int], Type | None] = {}
+        self.inferring: set[tuple[int, int]] = set()
+        # The classes whose fields' types are known.
+        self.collected: set[LocalType] = set()
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -243,6 +258,7 @@ class Walker:
         scope = Scope()
         declared = _first_declarations([root], {"global_statement"}, self.data)
         self.body(root.named_children, scope, declared)
+        self.final = True
         index = 0
         while index < len(self.deferred):
             self.deferred[index]()
@@ -328,7 +344,13 @@ class Walker:
             self.decorated_definition(node, scope)
         elif kind == "delete_statement":
             self.delete_statement(node, scope)
-        elif kind in ("return_statement", "raise_statement"):
+        elif kind == "return_statement":
+            value = node.named_children[0] if node.named_children else None
+            returned = self.evaluate(value, scope).type if value is not None else None
+            if self.returns is not None:
+                self.returns.append(returned)
+            return True
+        elif kind == "raise_statement":
             self.walk(node, scope)
             return True
         elif kind in ("break_statement", "continue_statement"):
@@ -749,10 +771,19 @@ class Walker:
             returns = (self.annotation(result, scope),)
         coroutine = any(child.type == "async" for child in node.children)
         owner = self.owner
+        nodes = _statements(_field(node, "body"))
+        parent = self.closure_parent(scope)
+        key = (node.start_byte, node.end_byte)
+        infer = None
+        if result is None:
+
+            def infer() -> Type | None:
+                return self.infer(key, nodes, parent, names, owner)
+
         if (name := _field(node, "name")) is not None and not (
             ACCESSORS & set(decorators)
         ):
-            binding: Binding = Function(returns, coroutine)
+            binding: Binding = Function(returns, coroutine, key, infer)
             if not all(decorator in KEEP for decorator in decorators):
                 binding = UNKNOWN
             elif owner is not None and PROPERTIES & set(decorators):
@@ -762,10 +793,8 @@ class Walker:
             # `self`, or `cls` of a class method.
             first = names[0][0]
             names[0] = (first, owner if "classmethod" in decorators else Value(owner))
-        nodes = _statements(_field(node, "body"))
         if not self.recording:
             return
-        parent = self.closure_parent(scope)
 
         def walk_body() -> None:
             self.function_body(nodes, parent, names, owner)
@@ -791,16 +820,62 @@ class Walker:
                 names.append((self.text(name), binding))
         return names
 
+    def infer(
+        self,
+        key: tuple[int, int],
+        nodes: list[tree_sitter.Node],
+        parent: Scope,
+        parameters: list[tuple[str, Binding]],
+        owner: LocalType | None,
+    ) -> Type | None:
+        """
+        The result type of a function without a result annotation: the join
+        of the types its `return` statements give, walking its body without
+        recording sites. A function that can end without `return`, a
+        generator and a function that calls itself have none. Results are
+        inferred only in function bodies, which run after the code around
+        every function, and for methods once their class's fields are known,
+        so that each function is inferred once.
+        """
+        if key in self.inferred:
+            return self.inferred[key]
+        if (
+            not self.final
+            or (owner is not None and owner not in self.collected)
+            or key in self.inferring
+            or any(node.type == "yield" for node in _walk_scope(nodes))
+        ):
+            return None
+        saved = self.returns, self.loops, self.collecting
+        self.returns, self.loops, self.collecting = [], [], None
+        self.inferring.add(key)
+        try:
+            with self.dry_run():
+                ended = self.function_body(nodes, parent, parameters, owner)
+            returned = self.returns
+        finally:
+            self.inferring.discard(key)
+            self.returns, self.loops, self.collecting = saved
+        if not ended or not returned:
+            result = None
+        else:
+            result = returned[0]
+            for value in returned[1:]:
+                result = join_types(result, value)
+        self.inferred[key] = result
+        return result
+
     def function_body(
         self,
         nodes: list[tree_sitter.Node],
         parent: Scope,
         parameters: list[tuple[str, Binding]],
         owner: LocalType | None = None,
-    ) -> None:
+    ) -> bool:
         """
         Walks a function's body, which runs after the code around it; `owner`
-        is the class of a method.
+        is the class of a method. Returns whether every path through it ends
+        in a `return` or `raise`.
         """
         outside = _first_declarations(
             nodes, {"global_statement", "nonlocal_statement"}, self.data, nested=False
@@ -813,8 +888,11 @@ class Walker:
         declared = _first_declarations(nodes, {"nonlocal_statement"}, self.data)
         saved = self.owner, self.current_class
         self.owner, self.current_class = None, owner
-        self.body(nodes, scope, {n: p for n, p in declared.items() if n in local})
+        ended = self.body(
+            nodes, scope, {n: p for n, p in declared.items() if n in local}
+        )
         self.owner, self.current_class = saved
+        return ended
 
     def class_definition(self, node: tree_sitter.Node, scope: Scope) -> None:
         name = _field(node, "name")
@@ -882,6 +960,7 @@ class Walker:
             local.fields[name] = joined
         local.fields.update(annotations)
         local.fields.update(self.annotated_fields)
+        self.collected.add(local)
         self.collecting, self.assigned_fields, self.annotated_fields = saved
 
     # Expressions.
@@ -1205,6 +1284,8 @@ class Walker:
             results = self.catalog.returns(referent)
         elif isinstance(referent, LocalType):
             return Evaluated(None, referent)
+        elif isinstance(referent, Function) and referent.infer is not None:
+            results = (referent.infer(),)
         elif isinstance(referent, LocalFunction):
             results = referent.returns
         # A function returns one value; the parts of a tuple are not tracked.

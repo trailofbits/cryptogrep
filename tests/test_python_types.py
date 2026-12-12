@@ -313,3 +313,93 @@ def test_type_references(tmp_path: Path) -> None:
         ("rsa.RSAPublicKey", "RSAPublicKey"),
         ("rsa.RSAPrivateKey", "RSAPrivateKey"),
     ]
+
+
+def test_results_of_unannotated_functions(tmp_path: Path) -> None:
+    code = (
+        "def mk(k):\n"
+        "    if not k:\n"
+        "        raise ValueError()\n"
+        "    return Cipher(algorithms.AES(k), modes.GCM(iv))\n"
+        "def two(k):\n"
+        "    if k:\n"
+        "        return Cipher(k)\n"
+        "    return rsa.generate_private_key()\n"
+        "def maybe(k):\n"
+        "    if k:\n"
+        "        return Cipher(k)\n"
+        "def loop(k):\n"
+        "    return loop(k)\n"
+        "def gen(k):\n"
+        "    yield Cipher(k)\n"
+        "    return Cipher(k)\n"
+        "async def coroutine(k):\n"
+        "    return Cipher(k)\n"
+        "async def g():\n"
+        "    mk(k).encryptor()\n"
+        "    two(k).encryptor()\n"
+        "    maybe(k).encryptor()\n"
+        "    loop(k).encryptor()\n"
+        "    gen(k).encryptor()\n"
+        "    (await coroutine(k)).encryptor()\n"
+        "mk(k).encryptor()\n"
+    )
+    # Only function bodies, which run after the code around the functions,
+    # use inferred results.
+    assert [s for s in sites(tmp_path, code) if s[1] == "Cipher.encryptor"] == [
+        ("mk(k).encryptor", "Cipher.encryptor"),
+        ("(await coroutine(k)).encryptor", "Cipher.encryptor"),
+    ]
+
+
+def test_results_of_unannotated_methods(tmp_path: Path) -> None:
+    code = (
+        "class A:\n"
+        "    def make(self):\n"
+        "        return self.key\n"
+        "    def __init__(self):\n"
+        "        self.key = rsa.generate_private_key()\n"
+        "    def run(self):\n"
+        "        self.make().sign()\n"
+        "A().make().sign()\n"
+    )
+    # The module's code runs before the fields' types are known.
+    assert [s for s in sites(tmp_path, code) if s[1] == "RSAPrivateKey.sign"] == [
+        ("self.make().sign", "RSAPrivateKey.sign"),
+    ]
+
+
+def test_inference_records_nothing(tmp_path: Path) -> None:
+    code = (
+        "def mk(k):\n"
+        "    return rsa.generate_private_key()\n"
+        "def use():\n"
+        "    mk(1).sign()\n"
+        "    mk(2).sign()\n"
+    )
+    assert sites(tmp_path, code) == [
+        ("rsa.generate_private_key", "generate_private_key"),
+        ("mk(1).sign", "RSAPrivateKey.sign"),
+        ("mk(2).sign", "RSAPrivateKey.sign"),
+    ]
+
+
+def test_functions_bound_on_two_paths_are_unknown(tmp_path: Path) -> None:
+    code = (
+        "def a():\n"
+        "    return Cipher(k)\n"
+        "def b():\n"
+        "    return rsa.generate_private_key()\n"
+        "f = a if c else b\n"
+        "if c:\n"
+        "    g = a\n"
+        "else:\n"
+        "    g = b\n"
+        "def use():\n"
+        "    f().encryptor()\n"
+        "    g().encryptor()\n"
+        "    a().encryptor()\n"
+    )
+    assert [s for s in sites(tmp_path, code) if s[1] == "Cipher.encryptor"] == [
+        ("a().encryptor", "Cipher.encryptor")
+    ]

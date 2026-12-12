@@ -8,26 +8,26 @@ _hashlib	HASHXOF.copy		library				symbol
 _hashlib	HASHXOF.digest		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
 _hashlib	HASHXOF.hexdigest		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
 _hashlib	HASHXOF.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-_hashlib	_HashObjectWithOptionalLength		hash or XOF			primitive=hash,xof;algorithm=selected-by-receiver	symbol
+_hashlib	_HashObjectWithOptionalLength					primitive=hash,xof;algorithm=selected-by-receiver	symbol
 _hashlib	_HashObjectWithOptionalLength.copy		library				symbol
-_hashlib	_HashObjectWithOptionalLength.digest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-_hashlib	_HashObjectWithOptionalLength.hexdigest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-_hashlib	_HashObjectWithOptionalLength.update		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+_hashlib	_HashObjectWithOptionalLength.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+_hashlib	_HashObjectWithOptionalLength.hexdigest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+_hashlib	_HashObjectWithOptionalLength.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
 hashlib	algorithms_available		library				symbol
 hashlib	algorithms_guaranteed		library				symbol
-hashlib	blake2b	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2b	BLAKE2b		hash		primitive=hash,mac	symbol
 hashlib	blake2b.copy		library				symbol
-hashlib	blake2b.digest	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	blake2b.hexdigest	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	blake2b.update	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	blake2s	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+hashlib	blake2b.digest	BLAKE2b		hash		primitive=hash,mac	symbol
+hashlib	blake2b.hexdigest	BLAKE2b		hash		primitive=hash,mac	symbol
+hashlib	blake2b.update	BLAKE2b		hash		primitive=hash,mac	symbol
+hashlib	blake2s	BLAKE2s		hash		primitive=hash,mac	symbol
 hashlib	blake2s.copy		library				symbol
-hashlib	blake2s.digest	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	blake2s.hexdigest	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	blake2s.update	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-hashlib	file_digest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+hashlib	blake2s.digest	BLAKE2s		hash		primitive=hash,mac	symbol
+hashlib	blake2s.hexdigest	BLAKE2s		hash		primitive=hash,mac	symbol
+hashlib	blake2s.update	BLAKE2s		hash		primitive=hash,mac	symbol
+hashlib	file_digest			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 hashlib	md5	MD5	hash	hash			symbol
-hashlib	new		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+hashlib	new			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 hashlib	pbkdf2_hmac	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 hashlib	scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
 hashlib	sha1	SHA-1	hash	hash			symbol
@@ -41,8 +41,8 @@ hashlib	sha3_512	SHA3-512	hash	hash			symbol
 hashlib	sha512	SHA-512	hash	hash			symbol
 hashlib	shake_128	SHAKE128	XOF	hash			symbol
 hashlib	shake_256	SHAKE256	XOF	hash			symbol
-hashlib	file_digest #2 table hashlib-names		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-hashlib	new #1 table hashlib-names		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+hashlib	file_digest #2 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+hashlib	new #1 table hashlib-names			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 hashlib	pbkdf2_hmac #1 table hashlib-hash-names	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 hashlib	table hashlib-hash-names: 'blake2b'	PBKDF2-BLAKE2b	KDF	derive-key		primitive=kdf;hash=BLAKE2b	symbol
 hashlib	table hashlib-hash-names: 'blake2b-512'	PBKDF2-BLAKE2b	KDF	derive-key		primitive=kdf;hash=BLAKE2b	symbol

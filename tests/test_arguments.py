@@ -857,9 +857,7 @@ def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
     )
     site = call("Keygen", Literal("RSA"), Literal(2048))
     [[found]] = resolve(catalog, [site])
-    assert found.columns == Columns(
-        "RSA-2048", "KEM or public-key encryption or signature", "generate-key", "112"
-    )
+    assert found.columns == Columns("RSA-2048", "", "generate-key", "112")
 
 
 def test_a_rule_whose_values_replace_the_classification_needs_no_selected_fact() -> (

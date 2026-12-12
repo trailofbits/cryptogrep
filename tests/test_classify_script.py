@@ -52,9 +52,9 @@ def catalogs(tmp_path: Path) -> Path:
     return tmp_path / "catalogs"
 
 
-# The type cells of AES and RSA, which have several primitives.
-AES_TYPES = "AEAD or block cipher or key wrap or MAC"
-RSA_TYPES = "KEM or public-key encryption or signature"
+# The type cells of AES and RSA are empty: each has several primitives.
+AES_TYPES = ""
+RSA_TYPES = ""
 
 
 def run(*arguments: str | Path) -> subprocess.CompletedProcess[str]:
@@ -258,8 +258,7 @@ def test_review(catalogs: Path) -> None:
         "\n"
         "| # | Module | Symbol | Rule | Algorithm | Type | Why |\n"
         "|---|---|---|---|---|---|---|\n"
-        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES "
-        f"| {AES_TYPES} | names DES |\n"
+        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES | | names DES |\n"
         "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM | AEAD "
         "| UNSURE: maybe encrypt |\n"
         "| 3 | `x/hash` | `SHA256Sum` | | | unclassified | no rule |\n"
@@ -271,7 +270,7 @@ def test_review(catalogs: Path) -> None:
         "|---|---|---|---|---|---|---|---|---|---|---|\n"
         "| 4 | `x/cipher` | default | | library | | | | 1 | `Helper` "
         "| helpers |\n"
-        f"| 5 | `x/cipher` | prefix `New` | AES | {AES_TYPES} | | "
+        "| 5 | `x/cipher` | prefix `New` | AES | | | "
         "| key_bits: runtime-value | 2 | `NewAES`, `NewDES` | |\n"
         "| 6 | `x/cipher` | symbol `Open` | AES-GCM | AEAD | decrypt | | | 1 | "
         "| UNSURE: maybe encrypt |\n"
@@ -590,7 +589,7 @@ def test_snapshot_lists_argument_rules_and_table_values(
         "\t\t\tsymbol"
     ) in lines
     assert (
-        "x/evp\tFetch #1 table ciphers\t\tAEAD or block cipher\t\t\t"
+        "x/evp\tFetch #1 table ciphers\t\t\t\t\t"
         "primitive=aead,block-cipher;"
         "algorithm=selected-by-argument:1;mode=selected-by-argument:1;"
         "key_bits=selected-by-argument:1\tsymbol"

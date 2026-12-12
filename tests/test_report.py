@@ -187,7 +187,7 @@ def test_algorithm_pattern_matches_the_type_of_uses_without_an_algorithm() -> No
 
 
 NOTHING_KNOWN = {
-    "primitive": ["aead", "block-cipher"],
+    "primitive": "aead",
     "algorithm": {"unknown": "set-elsewhere"},
     "operation": {"unknown": "set-elsewhere"},
 }
@@ -197,21 +197,21 @@ def test_unknown_cells_are_empty() -> None:
     findings = [finding("a.go", 1, NOTHING_KNOWN), finding("b.go", 1, AES)]
     libraries = click.unstyle(libraries_report(findings)).split("\n")
     assert libraries[5:7] == [
-        "|           | AEAD or block cipher |           |      |     1 |",
-        "| AES       | block cipher         |           |      |     1 |",
+        "|           | AEAD         |           |      |     1 |",
+        "| AES       | block cipher |           |      |     1 |",
     ]
     operation = click.unstyle(operation_report(findings))
-    assert "| a.go#L1  |           | AEAD or block cipher |      |" in operation
+    assert "| a.go#L1  |           | AEAD |      |" in operation
 
 
 def test_titles_without_an_algorithm_read_the_type() -> None:
     findings = [finding("a.go", 1, NOTHING_KNOWN)]
     hotspots = click.unstyle(hotspots_report(findings))
-    assert hotspots.startswith("\n  AEAD or block cipher (Hotspots by algorithm)\n")
+    assert hotspots.startswith("\n  AEAD (Hotspots by algorithm)\n")
     for pattern in ("*", "AEAD*"):
         report = click.unstyle(algorithm_report(findings, pattern))
-        assert report.startswith("\n  AEAD or block cipher (Matches by location)\n")
-        assert "| a.go#L1  | AEAD or block cipher |" in report
+        assert report.startswith("\n  AEAD (Matches by location)\n")
+        assert "| a.go#L1  | AEAD |" in report
 
 
 def test_titles_without_an_algorithm_or_type_read_unknown() -> None:

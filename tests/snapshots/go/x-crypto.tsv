@@ -124,37 +124,37 @@ golang.org/x/crypto/bcrypt	InvalidHashPrefixError		library				symbol
 golang.org/x/crypto/bcrypt	InvalidHashPrefixError.Error		library				symbol
 golang.org/x/crypto/bcrypt	MaxCost	bcrypt	password hash	inspect		primitive=password-hash	symbol
 golang.org/x/crypto/bcrypt	MinCost	bcrypt	password hash	inspect		primitive=password-hash	symbol
-golang.org/x/crypto/blake2b	BlockSize	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	New	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	New256	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	New384	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	New512	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	NewXOF	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	OutputLengthUnknown	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	Size	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	Size256	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	Size384	BLAKE2b	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	BlockSize	BLAKE2b		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New256	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New384	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	New512	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	NewXOF	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	OutputLengthUnknown	BLAKE2b		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size	BLAKE2b		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size256	BLAKE2b		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	Size384	BLAKE2b		inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2b	Sum256	BLAKE2b	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/blake2b	Sum384	BLAKE2b	hash	hash		primitive=hash	symbol
 golang.org/x/crypto/blake2b	Sum512	BLAKE2b	hash	hash		primitive=hash	symbol
-golang.org/x/crypto/blake2b	XOF	BLAKE2b	hash or MAC			primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	XOF.Clone	BLAKE2b	hash or MAC			primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	XOF.Read	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	XOF.Reset	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2b	XOF.Write	BLAKE2b	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	BlockSize	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF	BLAKE2b				primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Clone	BLAKE2b				primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Read	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Reset	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2b	XOF.Write	BLAKE2b		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	BlockSize	BLAKE2s		inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2s	New128	BLAKE2s	MAC	authenticate		primitive=mac	symbol
-golang.org/x/crypto/blake2s	New256	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	NewXOF	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	OutputLengthUnknown	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	Size	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	Size128	BLAKE2s	hash or MAC	inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	New256	BLAKE2s		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	NewXOF	BLAKE2s		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	OutputLengthUnknown	BLAKE2s		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	Size	BLAKE2s		inspect		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	Size128	BLAKE2s		inspect		primitive=hash,mac	symbol
 golang.org/x/crypto/blake2s	Sum256	BLAKE2s	hash	hash		primitive=hash	symbol
-golang.org/x/crypto/blake2s	XOF	BLAKE2s	hash or MAC			primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	XOF.Clone	BLAKE2s	hash or MAC			primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	XOF.Read	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
-golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s	hash or MAC	hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF	BLAKE2s				primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Clone	BLAKE2s				primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Read	BLAKE2s		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Reset	BLAKE2s		hash		primitive=hash,mac	symbol
+golang.org/x/crypto/blake2s	XOF.Write	BLAKE2s		hash		primitive=hash,mac	symbol
 golang.org/x/crypto/blowfish	BlockSize	Blowfish	block cipher	inspect		key_bits=set-elsewhere	symbol
 golang.org/x/crypto/blowfish	Cipher	Blowfish	block cipher			key_bits=set-elsewhere	symbol
 golang.org/x/crypto/blowfish	Cipher.BlockSize	Blowfish	block cipher	inspect		key_bits=selected-by-receiver	symbol
@@ -332,12 +332,12 @@ golang.org/x/crypto/nacl/auth	Verify	HMAC-SHA-512	MAC	verify		hash=SHA-512	symbo
 golang.org/x/crypto/nacl/box	AnonymousOverhead	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	GenerateKey	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	Open	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	OpenAfterPrecomputation	NaCl-box	AEAD or public-key encryption	decrypt	128		symbol
+golang.org/x/crypto/nacl/box	OpenAfterPrecomputation	NaCl-box		decrypt	128		symbol
 golang.org/x/crypto/nacl/box	OpenAnonymous	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	Overhead	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	Precompute	NaCl-box	AEAD or public-key encryption	derive-key	128		symbol
+golang.org/x/crypto/nacl/box	Precompute	NaCl-box		derive-key	128		symbol
 golang.org/x/crypto/nacl/box	Seal	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	SealAfterPrecomputation	NaCl-box	AEAD or public-key encryption	encrypt	128		symbol
+golang.org/x/crypto/nacl/box	SealAfterPrecomputation	NaCl-box		encrypt	128		symbol
 golang.org/x/crypto/nacl/box	SealAnonymous	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/secretbox	Open	XSalsa20-Poly1305	AEAD	decrypt	256		symbol
 golang.org/x/crypto/nacl/secretbox	Overhead	XSalsa20-Poly1305	AEAD	inspect	256		symbol

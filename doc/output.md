@@ -32,7 +32,8 @@ What kind of thing the call uses.
   `domain parameters` or `IV`.
 - Otherwise: `certificate`, `protocol`, `key storage`, `encoding` or
   `utility`.
-- Several possible values read `KDF or password hash`.
+- The cell is empty when several values are possible, such as a cipher
+  object that could be `AEAD` or `block cipher`.
 - `library`: the call is not a cryptographic asset, such as initialisation
   or a KMS client.
 - `unclassified`: no classification file covers the symbol.

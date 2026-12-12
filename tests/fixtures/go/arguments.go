@@ -20,13 +20,13 @@ import (
 const bits = 3072
 
 func Keys(r io.Reader, n int, digest []byte) {
-	rsa.GenerateKey(rand.Reader, 1024)  // expect: RSA-1024 | KEM or public-key encryption or signature | generate-key | 80, OS-RNG | RNG | generate-random |
-	rsa.GenerateKey(rand.Reader, bits)  // expect: RSA-3072 | KEM or public-key encryption or signature | generate-key | 128, OS-RNG | RNG | generate-random |
-	rsa.GenerateKey(r, n)  // expect: RSA | KEM or public-key encryption or signature | generate-key |
+	rsa.GenerateKey(rand.Reader, 1024)  // expect: RSA-1024 | | generate-key | 80, OS-RNG | RNG | generate-random |
+	rsa.GenerateKey(rand.Reader, bits)  // expect: RSA-3072 | | generate-key | 128, OS-RNG | RNG | generate-random |
+	rsa.GenerateKey(r, n)  // expect: RSA | | generate-key |
 	priv, _ := ecdsa.GenerateKey(elliptic.P224(), rand.Reader)  // expect: ECDSA-P-224 | signature | generate-key | 112, P-224 | domain parameters | | 112, OS-RNG | RNG | generate-random |
 	ecdsa.SignASN1(rand.Reader, priv, digest)  // expect: ECDSA-P-224 | signature | sign | 112, OS-RNG | RNG | generate-random |
 	priv.Sign(rand.Reader, digest, crypto.SHA256)  // expect: ECDSA-P-224-SHA-256 | signature | sign | 112, OS-RNG | RNG | generate-random |, SHA-256 | hash | |
-	k, _ := rsa.GenerateKey(rand.Reader, 2048)  // expect: RSA-2048 | KEM or public-key encryption or signature | generate-key | 112, OS-RNG | RNG | generate-random |
+	k, _ := rsa.GenerateKey(rand.Reader, 2048)  // expect: RSA-2048 | | generate-key | 112, OS-RNG | RNG | generate-random |
 	rsa.SignPKCS1v15(rand.Reader, k, crypto.SHA1, digest)  // expect: RSASSA-PKCS1-2048-SHA-1 | signature | sign | 112, OS-RNG | RNG | generate-random |, SHA-1 | hash | |
 	k.Sign(rand.Reader, digest, crypto.SHA256)  // expect: RSASSA-PKCS1-2048-SHA-256 | signature | sign | 112, OS-RNG | RNG | generate-random |, SHA-256 | hash | |
 	k.Public()  // expect: RSA-2048 | public key | inspect | 112

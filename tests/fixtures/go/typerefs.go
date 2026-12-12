@@ -18,7 +18,7 @@ type keys struct {
 }
 
 type opener interface {
-	Open(aead cipher.AEAD) cipher.Stream  // expect: | AEAD | |, | block cipher or stream cipher | |
+	Open(aead cipher.AEAD) cipher.Stream  // expect: | AEAD | |, | | |
 }
 
 type pool[T cipher.Block] struct{ blocks []T }  // expect: | block cipher | |

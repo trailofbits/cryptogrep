@@ -47,8 +47,8 @@ func Keysets(r keyset.Reader, data []byte) {  // expect: | key | |
 }
 
 func Arguments(key []byte) {
-	aeadsubtle.ValidateAESKeySize(16)  // expect: AES-128 | AEAD or block cipher or key wrap or MAC | validate | 128
-	aeadsubtle.ValidateAESKeySize(20)  // expect: AES | AEAD or block cipher or key wrap or MAC | validate |
+	aeadsubtle.ValidateAESKeySize(16)  // expect: AES-128 | | validate | 128
+	aeadsubtle.ValidateAESKeySize(20)  // expect: AES | | validate |
 	jwthmac.NewParameters(32, jwthmac.IgnoredKID, jwthmac.HS512)  // expect: HMAC-SHA-512 | MAC | |, | library | |, HMAC-SHA-512 | MAC | |
 	rsassapkcs1.NewParameters(2048, rsassapkcs1.SHA256, 65537, rsassapkcs1.VariantTink)  // expect: RSASSA-PKCS1-2048-SHA-256 | signature | | 112, SHA-256 | hash | |, | library | |
 	subtle.GetHashFunc("SHA1")  // expect: SHA-1 | hash | |

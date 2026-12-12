@@ -74,13 +74,13 @@ crypto/cipher	NewGCMWithNonceSize		AEAD			primitive=aead;algorithm=selected-by-a
 crypto/cipher	NewGCMWithRandomNonce		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
 crypto/cipher	NewGCMWithTagSize		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm	prefix:NewGCM
 crypto/cipher	NewOFB		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ofb	prefix:NewOFB
-crypto/cipher	Stream		block cipher or stream cipher			primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
-crypto/cipher	Stream.XORKeyStream		block cipher or stream cipher	decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
-crypto/cipher	StreamReader		block cipher or stream cipher			primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-crypto/cipher	StreamReader.Read		block cipher or stream cipher	decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-crypto/cipher	StreamWriter		block cipher or stream cipher			primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+crypto/cipher	Stream					primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
+crypto/cipher	Stream.XORKeyStream			decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
+crypto/cipher	StreamReader					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+crypto/cipher	StreamReader.Read			decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+crypto/cipher	StreamWriter					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 crypto/cipher	StreamWriter.Close		library				symbol
-crypto/cipher	StreamWriter.Write		block cipher or stream cipher	decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+crypto/cipher	StreamWriter.Write			decrypt or encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 crypto/des	BlockSize	3DES or DES	block cipher	inspect		primitive=block-cipher	symbol
 crypto/des	KeySizeError		library				symbol
 crypto/des	KeySizeError.Error		library				symbol
@@ -338,8 +338,8 @@ crypto/rsa	EncryptPKCS1v15	RSAES-PKCS1	public-key encryption	encrypt		key_bits=s
 crypto/rsa	ErrDecryption		library				symbol
 crypto/rsa	ErrMessageTooLong		library				symbol
 crypto/rsa	ErrVerification		library				symbol
-crypto/rsa	GenerateKey	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-crypto/rsa	GenerateMultiPrimeKey	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:3	symbol
+crypto/rsa	GenerateKey	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+crypto/rsa	GenerateMultiPrimeKey	RSA		generate-key		key_bits=selected-by-argument:3	symbol
 crypto/rsa	OAEPOptions	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
 crypto/rsa	OAEPOptions.Hash	RSAES-OAEP	public-key encryption	configure		key_bits=set-elsewhere;hash=runtime-value	symbol
 crypto/rsa	OAEPOptions.Label	RSAES-OAEP	public-key encryption	configure		key_bits=set-elsewhere;hash=set-elsewhere	symbol
@@ -827,7 +827,7 @@ crypto/x509	PolicyMapping		library				symbol
 crypto/x509	PublicKeyAlgorithm		library				symbol
 crypto/x509	PublicKeyAlgorithm.String		library				symbol
 crypto/x509	PureEd25519	Ed25519	signature		128		symbol
-crypto/x509	RSA	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
+crypto/x509	RSA	RSA				key_bits=set-elsewhere	symbol
 crypto/x509	RevocationList		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 crypto/x509	RevocationList.CheckSignatureFrom		CRL	verify		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 crypto/x509	RevocationListEntry		library				symbol
@@ -943,8 +943,8 @@ crypto/hpke	NewKEM #1 66	ML-KEM-1024	KEM		256	primitive=kem	symbol
 crypto/hpke	NewKEM #1 80	SecP256r1MLKEM768	KEM			primitive=kem	symbol
 crypto/hpke	NewKEM #1 81	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
 crypto/hpke	NewKEM #1 25722	X25519MLKEM768	KEM			primitive=kem	symbol
-crypto/rsa	GenerateKey #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-crypto/rsa	GenerateMultiPrimeKey #3 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:3	symbol
+crypto/rsa	GenerateKey #2 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+crypto/rsa	GenerateMultiPrimeKey #3 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:3	symbol
 crypto/rsa	PrivateKey.Sign #3 MD5	RSASSA-PKCS1-MD5	signature	sign		key_bits=selected-by-receiver;hash=MD5	symbol
 crypto/rsa	PrivateKey.Sign #3 MD5SHA1	RSASSA-PKCS1-MD5-SHA1	signature	sign		key_bits=selected-by-receiver;hash=MD5-SHA1	symbol
 crypto/rsa	PrivateKey.Sign #3 RIPEMD160	RSASSA-PKCS1-RIPEMD-160	signature	sign		key_bits=selected-by-receiver;hash=RIPEMD-160	symbol

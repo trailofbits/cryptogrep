@@ -22,8 +22,8 @@ class Jdk {
     }
 
     KeyPair keys() throws Exception {  // expect:  | key pair |  |
-        var g = KeyPairGenerator.getInstance("RSA");  // expect: RSA | KEM or public-key encryption or signature |  |
-        g.initialize(1024);  // expect: RSA-1024 | KEM or public-key encryption or signature | configure | 80
-        return g.generateKeyPair();  // expect: RSA | KEM or public-key encryption or signature | generate-key |
+        var g = KeyPairGenerator.getInstance("RSA");  // expect: RSA | |  |
+        g.initialize(1024);  // expect: RSA-1024 | | configure | 80
+        return g.generateKeyPair();  // expect: RSA | | generate-key |
     }
 }

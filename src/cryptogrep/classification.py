@@ -878,9 +878,9 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
 def _type_column(c: Classification, registry: Registry) -> str:
     """
     What kind of thing the finding uses: an algorithm's primitive, the kind
-    of related material, or the asset type. An algorithm's primitive is the
-    one given; of a set given, those that its known algorithms can be; with
-    none given, those of its algorithms.
+    of related material, or the asset type. Empty unless exactly one is
+    possible: the primitive given; of a set given, the one its known
+    algorithms narrow it to; with none given, the one of its algorithms.
     """
     match c.asset_type:
         case "algorithm":
@@ -899,8 +899,6 @@ def _type_column(c: Classification, registry: Registry) -> str:
                     primitive = _single(narrowed)
             if isinstance(primitive, str):
                 return PRIMITIVE_NAMES[primitive]
-            if isinstance(primitive, frozenset):
-                return " or ".join(PRIMITIVE_NAMES[p] for p in sorted(primitive))
             return ""
         case "related-crypto-material":
             if isinstance(c.related_material, str):

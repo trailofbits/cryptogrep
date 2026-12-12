@@ -21,7 +21,7 @@ def encrypt(key: bytes, iv: bytes, data: bytes) -> bytes:
 
 
 def sign(key: rsa.RSAPrivateKey, data: bytes) -> bytes:  # expect: RSA | private key | |
-    return key.sign(data, padding.PKCS1v15(), hashes.SHA256())  # expect: RSASSA-PKCS1-SHA-256 | signature | sign |, RSAES-PKCS1 or RSASSA-PKCS1 | public-key encryption or signature | |, SHA-256 | hash | |
+    return key.sign(data, padding.PKCS1v15(), hashes.SHA256())  # expect: RSASSA-PKCS1-SHA-256 | signature | sign |, RSAES-PKCS1 or RSASSA-PKCS1 | | |, SHA-256 | hash | |
 
 
 def load(pem: bytes, data: bytes) -> bytes:

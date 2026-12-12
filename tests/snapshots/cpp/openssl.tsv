@@ -1232,9 +1232,9 @@ openssl/bn.h	BN_MONT_CTX_set_locked		library				default
 openssl/bn.h	BN_RECP_CTX_free		library				default
 openssl/bn.h	BN_RECP_CTX_new		library				default
 openssl/bn.h	BN_RECP_CTX_set		library				default
-openssl/bn.h	BN_X931_derive_prime_ex	RSA	KEM or public-key encryption or signature	generate-key		key_bits=set-elsewhere	symbol
-openssl/bn.h	BN_X931_generate_Xpq	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:4	symbol
-openssl/bn.h	BN_X931_generate_prime_ex	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:3	symbol
+openssl/bn.h	BN_X931_derive_prime_ex	RSA		generate-key		key_bits=set-elsewhere	symbol
+openssl/bn.h	BN_X931_generate_Xpq	RSA		generate-key		key_bits=selected-by-argument:4	symbol
+openssl/bn.h	BN_X931_generate_prime_ex	RSA		generate-key		key_bits=selected-by-argument:3	symbol
 openssl/bn.h	BN_abs_is_word		library				default
 openssl/bn.h	BN_add		library				default
 openssl/bn.h	BN_add_word		library				default
@@ -3880,114 +3880,114 @@ openssl/ec.h	EC_GROUP_set_generator	EC	domain parameters			curve=set-elsewhere;r
 openssl/ec.h	EC_GROUP_set_point_conversion_form	EC	domain parameters			curve=set-elsewhere;related_material=domain-parameters	prefix:EC_GROUP_
 openssl/ec.h	EC_GROUP_set_seed	EC	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 openssl/ec.h	EC_GROUP_to_params	EC	domain parameters			curve=set-elsewhere;related_material=domain-parameters	prefix:EC_GROUP_
-openssl/ec.h	EC_KEY_METHOD_free	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_get_compute_key	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_get_init	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_get_keygen	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_get_sign	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_get_verify	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_new	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_set_compute_key	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_set_init	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_set_keygen	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_set_sign	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_METHOD_set_verify	EC	key agreement or signature			curve=set-elsewhere	prefix:EC_KEY_METHOD_
-openssl/ec.h	EC_KEY_OpenSSL	EC	key agreement or signature			curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_can_sign	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_check_key	EC	key agreement or signature	validate		curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_clear_flags	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_copy	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_decoded_from_explicit_params	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_dup	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_free	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_generate_key	EC	key agreement or signature	generate-key		curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_get0_engine	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get0_group	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get0_private_key	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get0_public_key	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get_conv_form	EC	key agreement or signature	inspect		curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_get_default_method	EC	key agreement or signature			curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_get_enc_flags	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get_ex_data	EC	key agreement or signature			curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_METHOD_free	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_get_compute_key	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_get_init	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_get_keygen	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_get_sign	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_get_verify	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_new	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_set_compute_key	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_set_init	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_set_keygen	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_set_sign	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_METHOD_set_verify	EC				curve=set-elsewhere	prefix:EC_KEY_METHOD_
+openssl/ec.h	EC_KEY_OpenSSL	EC				curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_can_sign	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_check_key	EC		validate		curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_clear_flags	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_copy	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_decoded_from_explicit_params	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_dup	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_free	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_generate_key	EC		generate-key		curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_get0_engine	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get0_group	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get0_private_key	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get0_public_key	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get_conv_form	EC		inspect		curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_get_default_method	EC				curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_get_enc_flags	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get_ex_data	EC				curve=set-elsewhere	default
 openssl/ec.h	EC_KEY_get_ex_new_index		library				symbol
-openssl/ec.h	EC_KEY_get_flags	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_get_method	EC	key agreement or signature			curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_get_flags	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_get_method	EC				curve=set-elsewhere	symbol
 openssl/ec.h	EC_KEY_key2buf	EC	public key	serialize		curve=set-elsewhere;related_material=public-key;material_format=raw	symbol
-openssl/ec.h	EC_KEY_new	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_new_by_curve_name	EC	key agreement or signature			curve=selected-by-argument:1	symbol
-openssl/ec.h	EC_KEY_new_by_curve_name_ex	EC	key agreement or signature			curve=selected-by-argument:3	symbol
-openssl/ec.h	EC_KEY_new_ex	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_new_method	EC	key agreement or signature			curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_new	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_new_by_curve_name	EC				curve=selected-by-argument:1	symbol
+openssl/ec.h	EC_KEY_new_by_curve_name_ex	EC				curve=selected-by-argument:3	symbol
+openssl/ec.h	EC_KEY_new_ex	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_new_method	EC				curve=set-elsewhere	default
 openssl/ec.h	EC_KEY_oct2key	EC	public key	parse		curve=set-elsewhere;related_material=public-key;material_format=raw	symbol
 openssl/ec.h	EC_KEY_oct2priv	EC	private key	parse		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
-openssl/ec.h	EC_KEY_precompute_mult	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_print	EC	key agreement or signature	inspect		curve=set-elsewhere	symbol
-openssl/ec.h	EC_KEY_print_fp	EC	key agreement or signature	inspect		curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_precompute_mult	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_print	EC		inspect		curve=set-elsewhere	symbol
+openssl/ec.h	EC_KEY_print_fp	EC		inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EC_KEY_priv2buf	EC	private key	serialize		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
 openssl/ec.h	EC_KEY_priv2oct	EC	private key	serialize		curve=set-elsewhere;related_material=private-key;material_format=raw	symbol
-openssl/ec.h	EC_KEY_set_asn1_flag	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_conv_form	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_default_method	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_enc_flags	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_ex_data	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_flags	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_group	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_method	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_private_key	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_public_key	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_set_public_key_affine_coordinates	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_KEY_up_ref	EC	key agreement or signature			curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_asn1_flag	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_conv_form	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_default_method	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_enc_flags	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_ex_data	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_flags	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_group	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_method	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_private_key	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_public_key	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_set_public_key_affine_coordinates	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_KEY_up_ref	EC				curve=set-elsewhere	default
 openssl/ec.h	EC_METHOD		library				symbol
 openssl/ec.h	EC_METHOD_get_field_type		library				symbol
-openssl/ec.h	EC_POINT	EC	key agreement or signature			curve=set-elsewhere	symbol
-openssl/ec.h	EC_POINT_add	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_bn2point	EC	key agreement or signature			curve=set-elsewhere	default
+openssl/ec.h	EC_POINT	EC				curve=set-elsewhere	symbol
+openssl/ec.h	EC_POINT_add	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_bn2point	EC				curve=set-elsewhere	default
 openssl/ec.h	EC_POINT_clear_free		utility	zeroize			symbol
-openssl/ec.h	EC_POINT_cmp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_copy	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_dbl	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_dup	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_free	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_get_Jprojective_coordinates_GFp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_get_affine_coordinates	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_get_affine_coordinates_GF2m	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_get_affine_coordinates_GFp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_hex2point	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_invert	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_is_at_infinity	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_is_on_curve	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_make_affine	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_method_of	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_mul	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_new	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_oct2point	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_point2bn	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_point2buf	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_point2hex	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_point2oct	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_Jprojective_coordinates_GFp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_affine_coordinates	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_affine_coordinates_GF2m	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_affine_coordinates_GFp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_compressed_coordinates	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_compressed_coordinates_GF2m	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_compressed_coordinates_GFp	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINT_set_to_infinity	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINTs_make_affine	EC	key agreement or signature			curve=set-elsewhere	default
-openssl/ec.h	EC_POINTs_mul	EC	key agreement or signature			curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_cmp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_copy	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_dbl	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_dup	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_free	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_get_Jprojective_coordinates_GFp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_get_affine_coordinates	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_get_affine_coordinates_GF2m	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_get_affine_coordinates_GFp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_hex2point	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_invert	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_is_at_infinity	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_is_on_curve	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_make_affine	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_method_of	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_mul	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_new	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_oct2point	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_point2bn	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_point2buf	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_point2hex	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_point2oct	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_Jprojective_coordinates_GFp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_affine_coordinates	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_affine_coordinates_GF2m	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_affine_coordinates_GFp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_compressed_coordinates	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_compressed_coordinates_GF2m	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_compressed_coordinates_GFp	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINT_set_to_infinity	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINTs_make_affine	EC				curve=set-elsewhere	default
+openssl/ec.h	EC_POINTs_mul	EC				curve=set-elsewhere	default
 openssl/ec.h	EC_builtin_curve		library				symbol
 openssl/ec.h	EC_curve_nid2nist		library				symbol
 openssl/ec.h	EC_curve_nist2nid		library				symbol
 openssl/ec.h	EC_get_builtin_curves		library				symbol
-openssl/ec.h	EVP_EC_gen	EC	key agreement or signature	generate-key		curve=selected-by-argument:1	symbol
+openssl/ec.h	EVP_EC_gen	EC		generate-key		curve=selected-by-argument:1	symbol
 openssl/ec.h	EVP_PKEY_CTX_get0_ecdh_kdf_ukm	ECDH	key agreement	inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_get_ecdh_cofactor_mode	ECDH	key agreement	inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_get_ecdh_kdf_md	ECDH	key agreement	inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_get_ecdh_kdf_outlen	ECDH	key agreement	inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_get_ecdh_kdf_type	ECDH	key agreement	inspect		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_set0_ecdh_kdf_ukm	ECDH	key agreement	configure		curve=set-elsewhere	symbol
-openssl/ec.h	EVP_PKEY_CTX_set_ec_param_enc	EC	key agreement or signature	configure		curve=set-elsewhere	symbol
-openssl/ec.h	EVP_PKEY_CTX_set_ec_paramgen_curve_nid	EC	key agreement or signature	configure		curve=selected-by-argument:2	symbol
+openssl/ec.h	EVP_PKEY_CTX_set_ec_param_enc	EC		configure		curve=set-elsewhere	symbol
+openssl/ec.h	EVP_PKEY_CTX_set_ec_paramgen_curve_nid	EC		configure		curve=selected-by-argument:2	symbol
 openssl/ec.h	EVP_PKEY_CTX_set_ecdh_cofactor_mode	ECDH	key agreement	configure		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_set_ecdh_kdf_md	ECDH	key agreement	configure		curve=set-elsewhere	symbol
 openssl/ec.h	EVP_PKEY_CTX_set_ecdh_kdf_outlen	ECDH	key agreement	configure		curve=set-elsewhere	symbol
@@ -4016,7 +4016,7 @@ openssl/encoder.h	OSSL_ENCODER_CTX_free		library				default
 openssl/encoder.h	OSSL_ENCODER_CTX_get_num_encoders		library				default
 openssl/encoder.h	OSSL_ENCODER_CTX_new		library				default
 openssl/encoder.h	OSSL_ENCODER_CTX_new_for_pkey		key	serialize		algorithm=set-elsewhere;related_material=key;material_format=selected-by-argument:3	symbol
-openssl/encoder.h	OSSL_ENCODER_CTX_set_cipher		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2	symbol
+openssl/encoder.h	OSSL_ENCODER_CTX_set_cipher			configure		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2	symbol
 openssl/encoder.h	OSSL_ENCODER_CTX_set_cleanup		library				default
 openssl/encoder.h	OSSL_ENCODER_CTX_set_construct		library				default
 openssl/encoder.h	OSSL_ENCODER_CTX_set_construct_data		library				default
@@ -4440,14 +4440,14 @@ openssl/ess.h	sk_ESS_CERT_ID_unshift		library				prefix:sk_
 openssl/ess.h	sk_ESS_CERT_ID_value		library				prefix:sk_
 openssl/ess.h	sk_ESS_CERT_ID_zero		library				prefix:sk_
 openssl/evp.h	BIO_f_base64		library				symbol
-openssl/evp.h	BIO_f_cipher		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	BIO_f_cipher					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	BIO_f_md		hash			primitive=hash;algorithm=set-elsewhere	symbol
 openssl/evp.h	BIO_f_reliable		library				symbol
-openssl/evp.h	BIO_get_cipher_ctx		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	BIO_get_cipher_status		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	BIO_get_cipher_ctx			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	BIO_get_cipher_status			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	BIO_get_md		hash	inspect		primitive=hash;algorithm=set-elsewhere	symbol
 openssl/evp.h	BIO_get_md_ctx		hash	inspect		primitive=hash;algorithm=set-elsewhere	symbol
-openssl/evp.h	BIO_set_cipher		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	BIO_set_cipher					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	BIO_set_md		hash			primitive=hash;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	BIO_set_md_ctx		hash	configure		primitive=hash;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_ASYM_CIPHER_do_all_provided		public-key encryption	inspect		primitive=public-key-encryption;algorithm=runtime-value	symbol
@@ -4462,89 +4462,89 @@ openssl/evp.h	EVP_ASYM_CIPHER_names_do_all		public-key encryption	inspect		primi
 openssl/evp.h	EVP_ASYM_CIPHER_settable_ctx_params		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-argument:1	prefix:EVP_ASYM_CIPHER_
 openssl/evp.h	EVP_ASYM_CIPHER_up_ref		public-key encryption			primitive=public-key-encryption;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_BytesToKey	PBKDF1	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CIPHER_CTX_block_size		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_buf_noconst		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_cipher		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_cleanup		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_clear_flags		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_copy		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_ctrl		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_dup		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_encrypting		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_flags		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_free		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_get0_cipher		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get0_name		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get1_cipher		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_algor		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_algor_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_app_data		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_block_size		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_cipher_data		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_iv_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_key_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_mode		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_nid		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_num		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_original_iv		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_tag_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_type		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_get_updated_iv		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_gettable_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
-openssl/evp.h	EVP_CIPHER_CTX_init		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_is_encrypting		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_iv		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_iv_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_iv_noconst		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_key_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_mode		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_new		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_nid		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_num		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_original_iv		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_rand_key		AEAD or block cipher or stream cipher	generate-key		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_reset		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_algor_params		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_app_data		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_cipher_data		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_flags		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_key_length		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CIPHER_CTX_set_num		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_set_padding		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CIPHER_CTX_set_params		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_settable_params		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_tag_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_CTX_test_flags		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
-openssl/evp.h	EVP_CIPHER_CTX_type		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_INFO		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
-openssl/evp.h	EVP_CIPHER_asn1_to_param		AEAD or block cipher or stream cipher	parse		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_block_size		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_can_pipeline		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_do_all		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
-openssl/evp.h	EVP_CIPHER_do_all_provided		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
-openssl/evp.h	EVP_CIPHER_do_all_sorted		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
-openssl/evp.h	EVP_CIPHER_fetch		AEAD or block cipher or key wrap or stream cipher			primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CIPHER_flags		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_free		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_get0_description		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get0_name		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get0_provider		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_asn1_iv		AEAD or block cipher or stream cipher	parse		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_get_block_size		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_flags		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_iv_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_key_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_mode		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_nid		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_get_type		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_gettable_ctx_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_gettable_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_impl_ctx_size		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_is_a		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_iv_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_key_length		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_CTX_block_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_buf_noconst					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_cipher					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_cleanup					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_clear_flags					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_copy					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_ctrl			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_dup					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_encrypting					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_flags			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_free					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_get0_cipher			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get0_name			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get1_cipher			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_algor			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_algor_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_app_data			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_block_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_cipher_data			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_iv_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_key_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_mode			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_nid			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_num			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_original_iv			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_tag_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_type			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_get_updated_iv			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_gettable_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_get
+openssl/evp.h	EVP_CIPHER_CTX_init					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_is_encrypting					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_iv					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_iv_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_iv_noconst					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_key_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_mode			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_new					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_nid			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_num			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_original_iv					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_rand_key			generate-key		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_reset					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_algor_params					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_app_data					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_cipher_data					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_flags					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_key_length			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CIPHER_CTX_set_num					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_set_padding			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CIPHER_CTX_set_params			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_settable_params					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_tag_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_CTX_test_flags					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	prefix:EVP_CIPHER_CTX_
+openssl/evp.h	EVP_CIPHER_CTX_type			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_INFO					primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
+openssl/evp.h	EVP_CIPHER_asn1_to_param			parse		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_block_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_can_pipeline			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_do_all			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
+openssl/evp.h	EVP_CIPHER_do_all_provided			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
+openssl/evp.h	EVP_CIPHER_do_all_sorted			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
+openssl/evp.h	EVP_CIPHER_fetch					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CIPHER_flags			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_free					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_get0_description			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get0_name			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get0_provider			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_asn1_iv			parse		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_get_block_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_flags			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_iv_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_key_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_mode			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_nid			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_get_type			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_gettable_ctx_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_gettable_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_impl_ctx_size			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_is_a			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_iv_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_key_length			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_CIPHER_meth_dup		library				prefix:EVP_CIPHER_meth_
 openssl/evp.h	EVP_CIPHER_meth_free		library				prefix:EVP_CIPHER_meth_
 openssl/evp.h	EVP_CIPHER_meth_get_cleanup		library				prefix:EVP_CIPHER_meth_
@@ -4563,15 +4563,15 @@ openssl/evp.h	EVP_CIPHER_meth_set_impl_ctx_size		library				prefix:EVP_CIPHER_me
 openssl/evp.h	EVP_CIPHER_meth_set_init		library				prefix:EVP_CIPHER_meth_
 openssl/evp.h	EVP_CIPHER_meth_set_iv_length		library				prefix:EVP_CIPHER_meth_
 openssl/evp.h	EVP_CIPHER_meth_set_set_asn1_params		library				prefix:EVP_CIPHER_meth_
-openssl/evp.h	EVP_CIPHER_mode		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_name		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_names_do_all		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_nid		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_param_to_asn1		AEAD or block cipher or stream cipher	serialize		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_set_asn1_iv		AEAD or block cipher or stream cipher	serialize		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CIPHER_settable_ctx_params		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
-openssl/evp.h	EVP_CIPHER_type		AEAD or block cipher or stream cipher	inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_CIPHER_up_ref		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_mode			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_name			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_names_do_all			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_nid			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_param_to_asn1			serialize		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_set_asn1_iv			serialize		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CIPHER_settable_ctx_params			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	prefix:EVP_CIPHER_
+openssl/evp.h	EVP_CIPHER_type			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_CIPHER_up_ref					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_CIPH_CBC_MODE		library				symbol
 openssl/evp.h	EVP_CIPH_CCM_MODE		library				symbol
 openssl/evp.h	EVP_CIPH_CFB_MODE		library				symbol
@@ -4585,29 +4585,29 @@ openssl/evp.h	EVP_CIPH_SIV_MODE		library				symbol
 openssl/evp.h	EVP_CIPH_WRAP_MODE		library				symbol
 openssl/evp.h	EVP_CIPH_XTS_MODE		library				symbol
 openssl/evp.h	EVP_CTRL_TLS1_1_MULTIBLOCK_PARAM	AES-CBC-HMAC-SHA-1 or AES-CBC-HMAC-SHA-256	AEAD			primitive=aead	symbol
-openssl/evp.h	EVP_Cipher		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CipherFinal		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CipherFinal_ex		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CipherInit		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_SKEY		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex2		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherPipelineDecryptInit		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherPipelineEncryptInit		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherPipelineFinal		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CipherPipelineUpdate		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_CipherUpdate		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_Cipher					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CipherFinal					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CipherFinal_ex					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CipherInit					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_SKEY					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex2					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherPipelineDecryptInit			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherPipelineEncryptInit			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherPipelineFinal					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CipherPipelineUpdate					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_CipherUpdate					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_DECODE_LENGTH		library				symbol
 openssl/evp.h	EVP_DecodeBlock		library				prefix:EVP_Decode
 openssl/evp.h	EVP_DecodeFinal		library				prefix:EVP_Decode
 openssl/evp.h	EVP_DecodeInit		library				prefix:EVP_Decode
 openssl/evp.h	EVP_DecodeUpdate		library				prefix:EVP_Decode
-openssl/evp.h	EVP_DecryptFinal		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_DecryptFinal_ex		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_DecryptInit		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_DecryptInit_ex		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_DecryptInit_ex2		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_DecryptUpdate		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_DecryptFinal			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_DecryptFinal_ex			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_DecryptInit			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_DecryptInit_ex			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_DecryptInit_ex2			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_DecryptUpdate			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_Digest		hash	hash		primitive=hash;algorithm=selected-by-argument:5	symbol
 openssl/evp.h	EVP_DigestFinal		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_DigestFinalXOF		XOF	hash		primitive=xof;algorithm=set-elsewhere	symbol
@@ -4636,12 +4636,12 @@ openssl/evp.h	EVP_EncodeBlock		library				prefix:EVP_Encode
 openssl/evp.h	EVP_EncodeFinal		library				prefix:EVP_Encode
 openssl/evp.h	EVP_EncodeInit		library				prefix:EVP_Encode
 openssl/evp.h	EVP_EncodeUpdate		library				prefix:EVP_Encode
-openssl/evp.h	EVP_EncryptFinal		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_EncryptFinal_ex		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_EncryptInit		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_EncryptInit_ex		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_EncryptInit_ex2		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_EncryptUpdate		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_EncryptFinal			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_EncryptFinal_ex			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_EncryptInit			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_EncryptInit_ex			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_EncryptInit_ex2			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_EncryptUpdate			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_KEM_do_all_provided		KEM	inspect		primitive=kem;algorithm=runtime-value	symbol
 openssl/evp.h	EVP_KEM_fetch		KEM			primitive=kem;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_KEM_free		KEM			primitive=kem;algorithm=selected-by-argument:1	symbol
@@ -4744,7 +4744,7 @@ openssl/evp.h	EVP_MD_block_size		hash	inspect		primitive=hash;algorithm=selected
 openssl/evp.h	EVP_MD_do_all		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
 openssl/evp.h	EVP_MD_do_all_provided		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
 openssl/evp.h	EVP_MD_do_all_sorted		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
-openssl/evp.h	EVP_MD_fetch		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_MD_fetch					primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_MD_flags		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_MD_free		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_MD_get0_description		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	prefix:EVP_MD_
@@ -4791,9 +4791,9 @@ openssl/evp.h	EVP_MD_size		hash	inspect		primitive=hash;algorithm=selected-by-ar
 openssl/evp.h	EVP_MD_type		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_MD_up_ref		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_MD_xof		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	prefix:EVP_MD_
-openssl/evp.h	EVP_OpenFinal		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_OpenInit		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_OpenUpdate		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_OpenFinal			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_OpenInit			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_OpenUpdate			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PBE_CipherInit		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_PBE_CipherInit_ex		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_PBE_KEYGEN		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
@@ -4858,7 +4858,7 @@ openssl/evp.h	EVP_PKEY_DSA1	DSA	signature			key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_DSA2	DSA	signature			key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_DSA3	DSA	signature			key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_DSA4	DSA	signature			key_bits=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_EC	EC	key agreement or signature			curve=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_EC	EC				curve=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_ED25519	Ed25519	signature		128		symbol
 openssl/evp.h	EVP_PKEY_ED448	Ed448	signature		224		symbol
 openssl/evp.h	EVP_PKEY_HKDF	HKDF	KDF			hash=set-elsewhere	symbol
@@ -4868,8 +4868,8 @@ openssl/evp.h	EVP_PKEY_ML_DSA_65	ML-DSA-65	signature		192		symbol
 openssl/evp.h	EVP_PKEY_ML_DSA_87	ML-DSA-87	signature		256		symbol
 openssl/evp.h	EVP_PKEY_POLY1305	Poly1305	MAC				symbol
 openssl/evp.h	EVP_PKEY_Q_keygen		key pair	generate-key		algorithm=selected-by-argument:3;related_material=key-pair	symbol
-openssl/evp.h	EVP_PKEY_RSA	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_RSA2	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_RSA	RSA				key_bits=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_RSA2	RSA				key_bits=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_RSA_PSS	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_SCRYPT	scrypt	KDF			primitive=kdf	symbol
 openssl/evp.h	EVP_PKEY_SIPHASH	SipHash	MAC				symbol
@@ -4885,7 +4885,7 @@ openssl/evp.h	EVP_PKEY_SLH_DSA_SHAKE_192F	SLH-DSA-SHAKE-192f	signature		192		sym
 openssl/evp.h	EVP_PKEY_SLH_DSA_SHAKE_192S	SLH-DSA-SHAKE-192s	signature		192		symbol
 openssl/evp.h	EVP_PKEY_SLH_DSA_SHAKE_256F	SLH-DSA-SHAKE-256f	signature		256		symbol
 openssl/evp.h	EVP_PKEY_SLH_DSA_SHAKE_256S	SLH-DSA-SHAKE-256s	signature		256		symbol
-openssl/evp.h	EVP_PKEY_SM2	SM2	key agreement or public-key encryption or signature		128		symbol
+openssl/evp.h	EVP_PKEY_SM2	SM2			128		symbol
 openssl/evp.h	EVP_PKEY_TLS1_PRF	TLS-PRF	KDF				symbol
 openssl/evp.h	EVP_PKEY_X25519	X25519	key agreement		128		symbol
 openssl/evp.h	EVP_PKEY_X448	X448	key agreement		224		symbol
@@ -4936,10 +4936,10 @@ openssl/evp.h	EVP_PKEY_decrypt		public-key encryption	decrypt		primitive=public-
 openssl/evp.h	EVP_PKEY_decrypt_init		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_decrypt_init_ex		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_decrypt_old	RSAES-PKCS1	public-key encryption	decrypt		key_bits=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive		KDF or key agreement	derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_SKEY		KDF or key agreement	derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_init		KDF or key agreement	derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_PKEY_derive_init_ex		KDF or key agreement	derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_SKEY			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_init			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_PKEY_derive_init_ex			derive-key		primitive=kdf,key-agreement;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_derive_set_peer		key agreement	derive-key		primitive=key-agreement;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_derive_set_peer_ex		key agreement	derive-key		primitive=key-agreement;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_digestsign_supports_digest		key	inspect		algorithm=set-elsewhere;related_material=key	symbol
@@ -5118,7 +5118,7 @@ openssl/evp.h	EVP_PKEY_verify_recover		signature	verify		primitive=signature;alg
 openssl/evp.h	EVP_PKEY_verify_recover_init		signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_verify_recover_init_ex		signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_PKEY_verify_recover_init_ex2		signature	verify		primitive=signature;algorithm=selected-by-argument:2	symbol
-openssl/evp.h	EVP_Q_digest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_Q_digest			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_Q_mac		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_RAND_CTX_free		RNG			primitive=rng;algorithm=set-elsewhere	prefix:EVP_RAND_CTX_
 openssl/evp.h	EVP_RAND_CTX_get0_rand		RNG	inspect		primitive=rng;algorithm=set-elsewhere	prefix:EVP_RAND_CTX_get
@@ -5185,9 +5185,9 @@ openssl/evp.h	EVP_SKEY_import_raw_key		secret key	parse		algorithm=selected-by-a
 openssl/evp.h	EVP_SKEY_is_a		secret key			algorithm=set-elsewhere;related_material=secret-key	prefix:EVP_SKEY_
 openssl/evp.h	EVP_SKEY_to_provider		secret key			algorithm=set-elsewhere;related_material=secret-key	prefix:EVP_SKEY_
 openssl/evp.h	EVP_SKEY_up_ref		secret key			algorithm=set-elsewhere;related_material=secret-key	prefix:EVP_SKEY_
-openssl/evp.h	EVP_SealFinal		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/evp.h	EVP_SealInit		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_SealUpdate		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_SealFinal			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/evp.h	EVP_SealInit			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_SealUpdate			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_SignFinal_ex		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=set-elsewhere	symbol
 openssl/evp.h	EVP_SignInit		signature	sign		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
@@ -5346,10 +5346,10 @@ openssl/evp.h	EVP_des_ofb	DES-OFB	block cipher		56	primitive=block-cipher;mode=o
 openssl/evp.h	EVP_desx_cbc	DESX-CBC	block cipher		80	mode=cbc	symbol
 openssl/evp.h	EVP_enc_null		library				symbol
 openssl/evp.h	EVP_get1_default_properties		library				symbol
-openssl/evp.h	EVP_get_cipherbyname		AEAD or block cipher or key wrap or stream cipher			primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-openssl/evp.h	EVP_get_cipherbynid		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_get_cipherbyobj		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
-openssl/evp.h	EVP_get_digestbyname		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_cipherbyname					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_cipherbynid					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_cipherbyobj					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_digestbyname					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_get_digestbynid		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_get_digestbyobj		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
 openssl/evp.h	EVP_get_pw_prompt		library				symbol
@@ -5825,7 +5825,7 @@ openssl/obj_mac.h	NID_SLH_DSA_SHAKE_256s_WITH_SHAKE256	SLH-DSA-SHAKE-256s-SHAKE2
 openssl/obj_mac.h	NID_SM2_with_SM3	SM2-SM3	signature		128	primitive=signature;hash=SM3	symbol
 openssl/obj_mac.h	NID_X25519	X25519	key agreement		128		symbol
 openssl/obj_mac.h	NID_X448	X448	key agreement		224		symbol
-openssl/obj_mac.h	NID_X9_62_id_ecPublicKey	EC	key agreement or signature			curve=set-elsewhere	symbol
+openssl/obj_mac.h	NID_X9_62_id_ecPublicKey	EC				curve=set-elsewhere	symbol
 openssl/obj_mac.h	NID_X9_62_prime192v1	P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
 openssl/obj_mac.h	NID_X9_62_prime256v1	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 openssl/obj_mac.h	NID_aes_128_cbc	AES-128-CBC	block cipher		128	key_bits=128	symbol
@@ -6074,7 +6074,7 @@ openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	PKCS12-KDF-SHA-1	KDF			hash=SH
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC2_CBC	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	PKCS12-KDF-SHA-1	KDF			hash=SHA-1	symbol
 openssl/obj_mac.h	NID_pbe_WithSHA1And40BitRC4	RC4	stream cipher			key_bits=40	symbol
-openssl/obj_mac.h	NID_pbes2	PBES2	block cipher or KDF				symbol
+openssl/obj_mac.h	NID_pbes2	PBES2					symbol
 openssl/obj_mac.h	NID_pbmac1	PBMAC1	MAC				symbol
 openssl/obj_mac.h	NID_poly1305	Poly1305	MAC				symbol
 openssl/obj_mac.h	NID_rc2_40_cbc	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc	symbol
@@ -6092,8 +6092,8 @@ openssl/obj_mac.h	NID_rc5_ecb	RC5-ECB	block cipher			primitive=block-cipher;mode
 openssl/obj_mac.h	NID_rc5_ofb64	RC5-OFB	block cipher			primitive=block-cipher;mode=ofb;key_bits=library-default	symbol
 openssl/obj_mac.h	NID_ripemd160	RIPEMD-160	hash				symbol
 openssl/obj_mac.h	NID_ripemd160WithRSA	RSASSA-PKCS1-RIPEMD-160	signature			key_bits=set-elsewhere;hash=RIPEMD-160	symbol
-openssl/obj_mac.h	NID_rsa	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
-openssl/obj_mac.h	NID_rsaEncryption	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
+openssl/obj_mac.h	NID_rsa	RSA				key_bits=set-elsewhere	symbol
+openssl/obj_mac.h	NID_rsaEncryption	RSA				key_bits=set-elsewhere	symbol
 openssl/obj_mac.h	NID_rsaesOaep	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/obj_mac.h	NID_rsassaPss	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/obj_mac.h	NID_secp160r1	secp160r1	domain parameters		80	curve=secp160r1;related_material=domain-parameters	symbol
@@ -6137,7 +6137,7 @@ openssl/obj_mac.h	NID_sha512_256WithRSAEncryption	RSASSA-PKCS1-SHA-512-256	signa
 openssl/obj_mac.h	NID_shake128	SHAKE128	XOF				symbol
 openssl/obj_mac.h	NID_shake256	SHAKE256	XOF				symbol
 openssl/obj_mac.h	NID_siphash	SipHash	MAC				symbol
-openssl/obj_mac.h	NID_sm2	SM2	key agreement or public-key encryption or signature		128	curve=SM2-P256	symbol
+openssl/obj_mac.h	NID_sm2	SM2			128	curve=SM2-P256	symbol
 openssl/obj_mac.h	NID_sm3	SM3	hash				symbol
 openssl/obj_mac.h	NID_sm3WithRSAEncryption	RSASSA-PKCS1-SM3	signature			key_bits=set-elsewhere;hash=SM3	symbol
 openssl/obj_mac.h	NID_sm4_cbc	SM4-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
@@ -7368,29 +7368,29 @@ openssl/ripemd.h	RIPEMD160_Init	RIPEMD-160	hash	hash			symbol
 openssl/ripemd.h	RIPEMD160_Transform	RIPEMD-160	hash	hash			symbol
 openssl/ripemd.h	RIPEMD160_Update	RIPEMD-160	hash	hash			symbol
 openssl/rsa.h	EVP_PKEY_CTX_get0_rsa_oaep_label	RSAES-OAEP	public-key encryption	inspect			symbol
-openssl/rsa.h	EVP_PKEY_CTX_get_rsa_mgf1_md	RSA	KEM or public-key encryption or signature	inspect			symbol
-openssl/rsa.h	EVP_PKEY_CTX_get_rsa_mgf1_md_name	RSA	KEM or public-key encryption or signature	inspect			symbol
+openssl/rsa.h	EVP_PKEY_CTX_get_rsa_mgf1_md	RSA		inspect			symbol
+openssl/rsa.h	EVP_PKEY_CTX_get_rsa_mgf1_md_name	RSA		inspect			symbol
 openssl/rsa.h	EVP_PKEY_CTX_get_rsa_oaep_md	RSAES-OAEP	public-key encryption	inspect		hash=set-elsewhere	symbol
 openssl/rsa.h	EVP_PKEY_CTX_get_rsa_oaep_md_name	RSAES-OAEP	public-key encryption	inspect		hash=set-elsewhere	symbol
-openssl/rsa.h	EVP_PKEY_CTX_get_rsa_padding	RSA	KEM or public-key encryption or signature	inspect			symbol
+openssl/rsa.h	EVP_PKEY_CTX_get_rsa_padding	RSA		inspect			symbol
 openssl/rsa.h	EVP_PKEY_CTX_get_rsa_pss_saltlen	RSASSA-PSS	signature	inspect			symbol
 openssl/rsa.h	EVP_PKEY_CTX_set0_rsa_oaep_label	RSAES-OAEP	public-key encryption	configure			symbol
-openssl/rsa.h	EVP_PKEY_CTX_set1_rsa_keygen_pubexp	RSA	KEM or public-key encryption or signature	configure			symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_bits	RSA	KEM or public-key encryption or signature	configure		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_primes	RSA	KEM or public-key encryption or signature	configure			symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_pubexp	RSA	KEM or public-key encryption or signature	configure			symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_mgf1_md	RSA	KEM or public-key encryption or signature	configure			symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_mgf1_md_name	RSA	KEM or public-key encryption or signature	configure			symbol
+openssl/rsa.h	EVP_PKEY_CTX_set1_rsa_keygen_pubexp	RSA		configure			symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_bits	RSA		configure		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_primes	RSA		configure			symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_pubexp	RSA		configure			symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_mgf1_md	RSA		configure			symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_mgf1_md_name	RSA		configure			symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_oaep_md	RSAES-OAEP	public-key encryption	configure		hash=selected-by-argument:2	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_oaep_md_name	RSAES-OAEP	public-key encryption	configure		hash=selected-by-argument:2	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding	RSA	KEM or public-key encryption or signature	configure		padding=selected-by-argument:2	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding	RSA		configure		padding=selected-by-argument:2	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_md	RSASSA-PSS	signature	configure		hash=selected-by-argument:2	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_md_name	RSASSA-PSS	signature	configure		hash=selected-by-argument:2	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md	RSASSA-PSS	signature	configure			symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_mgf1_md_name	RSASSA-PSS	signature	configure			symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_saltlen	RSASSA-PSS	signature	configure			symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_saltlen	RSASSA-PSS	signature	configure			symbol
-openssl/rsa.h	EVP_RSA_gen	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:1	symbol
+openssl/rsa.h	EVP_RSA_gen	RSA		generate-key		key_bits=selected-by-argument:1	symbol
 openssl/rsa.h	PKCS1_MGF1		hash			primitive=hash;algorithm=selected-by-argument:5	symbol
 openssl/rsa.h	RSAPrivateKey_dup	RSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 openssl/rsa.h	RSAPrivateKey_it		library				symbol
@@ -7402,7 +7402,7 @@ openssl/rsa.h	RSA_OAEP_PARAMS_it		library				symbol
 openssl/rsa.h	RSA_OAEP_PARAMS_new	RSAES-OAEP	public-key encryption			hash=set-elsewhere	symbol
 openssl/rsa.h	RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING		library				symbol
 openssl/rsa.h	RSA_PKCS1_OAEP_PADDING		library				symbol
-openssl/rsa.h	RSA_PKCS1_OpenSSL	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_PKCS1_OpenSSL	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_PKCS1_PADDING		library				symbol
 openssl/rsa.h	RSA_PKCS1_PSS_PADDING		library				symbol
 openssl/rsa.h	RSA_PKCS1_WITH_TLS_PADDING		library				symbol
@@ -7411,78 +7411,78 @@ openssl/rsa.h	RSA_PSS_PARAMS_free	RSASSA-PSS	signature			hash=set-elsewhere	symb
 openssl/rsa.h	RSA_PSS_PARAMS_it		library				symbol
 openssl/rsa.h	RSA_PSS_PARAMS_new	RSASSA-PSS	signature			hash=set-elsewhere	symbol
 openssl/rsa.h	RSA_X931_PADDING		library				symbol
-openssl/rsa.h	RSA_X931_derive_ex	RSA	KEM or public-key encryption or signature	generate-key		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_X931_generate_key_ex	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	RSA_X931_derive_ex	RSA		generate-key		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_X931_generate_key_ex	RSA		generate-key		key_bits=selected-by-argument:2	symbol
 openssl/rsa.h	RSA_X931_hash_id		library				symbol
-openssl/rsa.h	RSA_bits	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_blinding_off	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_blinding_on	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_check_key	RSA	KEM or public-key encryption or signature	validate		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_check_key_ex	RSA	KEM or public-key encryption or signature	validate		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_clear_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_free	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_generate_key	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:1	symbol
-openssl/rsa.h	RSA_generate_key_ex	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	RSA_generate_multi_prime_key	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	RSA_get0_crt_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_d	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_dmp1	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_dmq1	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_e	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_engine	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_factors	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_iqmp	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_key	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_multi_prime_crt_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_multi_prime_factors	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_n	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get0_p	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_bits	RSA		inspect		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_blinding_off	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_blinding_on	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_check_key	RSA		validate		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_check_key_ex	RSA		validate		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_clear_flags	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_flags	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_free	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_generate_key	RSA		generate-key		key_bits=selected-by-argument:1	symbol
+openssl/rsa.h	RSA_generate_key_ex	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	RSA_generate_multi_prime_key	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	RSA_get0_crt_params	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_d	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_dmp1	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_dmq1	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_e	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_engine	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_factors	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_iqmp	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_key	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_multi_prime_crt_params	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_multi_prime_factors	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_n	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_p	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_get0_pss_params	RSASSA-PSS	signature	inspect		hash=set-elsewhere	symbol
-openssl/rsa.h	RSA_get0_q	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get0_q	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_get_app_data		library				symbol
-openssl/rsa.h	RSA_get_default_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get_ex_data	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get_default_method	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get_ex_data	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_get_ex_new_index		library				symbol
-openssl/rsa.h	RSA_get_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get_multi_prime_extra_count	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_get_version	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_meth_dup	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_free	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get0_app_data	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get0_name	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_bn_mod_exp	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_finish	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_init	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_keygen	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_mod_exp	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_multi_prime_keygen	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_priv_dec	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_priv_enc	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_pub_dec	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_pub_enc	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_sign	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_get_verify	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_new	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set0_app_data	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set1_name	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_bn_mod_exp	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_finish	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_init	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_keygen	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_mod_exp	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_multi_prime_keygen	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_priv_dec	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_priv_enc	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_pub_dec	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_pub_enc	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_sign	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_meth_set_verify	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	prefix:RSA_meth_
-openssl/rsa.h	RSA_new	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_new_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_null_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get_method	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get_multi_prime_extra_count	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_get_version	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_meth_dup	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_free	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get0_app_data	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get0_name	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_bn_mod_exp	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_finish	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_flags	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_init	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_keygen	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_mod_exp	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_multi_prime_keygen	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_priv_dec	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_priv_enc	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_pub_dec	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_pub_enc	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_sign	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_get_verify	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_new	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set0_app_data	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set1_name	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_bn_mod_exp	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_finish	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_flags	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_init	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_keygen	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_mod_exp	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_multi_prime_keygen	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_priv_dec	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_priv_enc	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_pub_dec	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_pub_enc	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_sign	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_meth_set_verify	RSA				key_bits=set-elsewhere	prefix:RSA_meth_
+openssl/rsa.h	RSA_new	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_new_method	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_null_method	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_padding_add_PKCS1_OAEP	RSAES-OAEP-SHA-1	public-key encryption			hash=SHA-1	symbol
 openssl/rsa.h	RSA_padding_add_PKCS1_OAEP_mgf1	RSAES-OAEP	public-key encryption			hash=selected-by-argument:7	symbol
 openssl/rsa.h	RSA_padding_add_PKCS1_PSS	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=selected-by-argument:4	symbol
@@ -7490,36 +7490,36 @@ openssl/rsa.h	RSA_padding_add_PKCS1_PSS_mgf1	RSASSA-PSS	signature			key_bits=set
 openssl/rsa.h	RSA_padding_add_PKCS1_type_1	RSASSA-PKCS1	signature				symbol
 openssl/rsa.h	RSA_padding_add_PKCS1_type_2	RSAES-PKCS1	public-key encryption				symbol
 openssl/rsa.h	RSA_padding_add_X931	RSA-X931	signature				symbol
-openssl/rsa.h	RSA_padding_add_none	RSA	KEM or public-key encryption or signature			padding=none	symbol
+openssl/rsa.h	RSA_padding_add_none	RSA				padding=none	symbol
 openssl/rsa.h	RSA_padding_check_PKCS1_OAEP	RSAES-OAEP-SHA-1	public-key encryption			hash=SHA-1	symbol
 openssl/rsa.h	RSA_padding_check_PKCS1_OAEP_mgf1	RSAES-OAEP	public-key encryption			hash=selected-by-argument:8	symbol
 openssl/rsa.h	RSA_padding_check_PKCS1_type_1	RSASSA-PKCS1	signature				symbol
 openssl/rsa.h	RSA_padding_check_PKCS1_type_2	RSAES-PKCS1	public-key encryption				symbol
 openssl/rsa.h	RSA_padding_check_X931	RSA-X931	signature				symbol
-openssl/rsa.h	RSA_padding_check_none	RSA	KEM or public-key encryption or signature			padding=none	symbol
-openssl/rsa.h	RSA_pkey_ctx_ctrl	RSA	KEM or public-key encryption or signature	configure			symbol
-openssl/rsa.h	RSA_print	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_print_fp	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_padding_check_none	RSA				padding=none	symbol
+openssl/rsa.h	RSA_pkey_ctx_ctrl	RSA		configure			symbol
+openssl/rsa.h	RSA_print	RSA		inspect		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_print_fp	RSA		inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_decrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_encrypt	RSA	signature	sign		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_decrypt	RSA	signature	verify		primitive=signature;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_public_encrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:5;padding=selected-by-argument:5;key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_security_bits	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_set0_crt_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set0_factors	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set0_key	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set0_multi_prime_params	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_security_bits	RSA		inspect		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_set0_crt_params	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set0_factors	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set0_key	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set0_multi_prime_params	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_set_app_data		library				symbol
-openssl/rsa.h	RSA_set_default_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set_ex_data	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_set_method	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_setup_blinding	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_set_default_method	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set_ex_data	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set_flags	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_set_method	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_setup_blinding	RSA				key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_sign	RSASSA-PKCS1	signature	sign		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 openssl/rsa.h	RSA_sign_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	sign		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_size	RSA	KEM or public-key encryption or signature	inspect		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_test_flags	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_up_ref	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_size	RSA		inspect		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_test_flags	RSA				key_bits=set-elsewhere	default
+openssl/rsa.h	RSA_up_ref	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_verify	RSASSA-PKCS1	signature	verify		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 openssl/rsa.h	RSA_verify_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	verify		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_verify_PKCS1_PSS	RSASSA-PSS	signature	verify		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
@@ -9228,12 +9228,12 @@ openssl/types.h	DIST_POINT		library				symbol
 openssl/types.h	DSA	DSA	key			key_bits=set-elsewhere;related_material=key	symbol
 openssl/types.h	DSA_METHOD	DSA	signature			key_bits=set-elsewhere	symbol
 openssl/types.h	EC_KEY	EC	key			curve=set-elsewhere;related_material=key	symbol
-openssl/types.h	EC_KEY_METHOD	EC	key agreement or signature			curve=set-elsewhere	symbol
+openssl/types.h	EC_KEY_METHOD	EC				curve=set-elsewhere	symbol
 openssl/types.h	ENGINE		library				symbol
 openssl/types.h	ERR_STATE		library				symbol
 openssl/types.h	EVP_ASYM_CIPHER		public-key encryption			primitive=public-key-encryption;algorithm=set-elsewhere	symbol
-openssl/types.h	EVP_CIPHER		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-openssl/types.h	EVP_CIPHER_CTX		AEAD or block cipher or stream cipher			primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/types.h	EVP_CIPHER					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+openssl/types.h	EVP_CIPHER_CTX					primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_ENCODE_CTX		library				symbol
 openssl/types.h	EVP_KDF		KDF			primitive=kdf;algorithm=set-elsewhere	symbol
 openssl/types.h	EVP_KDF_CTX		KDF			primitive=kdf;algorithm=set-elsewhere	symbol
@@ -9278,7 +9278,7 @@ openssl/types.h	PKCS8_PRIV_KEY_INFO		private key			algorithm=runtime-value;relat
 openssl/types.h	RAND_DRBG		RNG			primitive=rng;algorithm=set-elsewhere	symbol
 openssl/types.h	RAND_METHOD		RNG			primitive=rng;algorithm=set-elsewhere	symbol
 openssl/types.h	RSA	RSA	key			key_bits=set-elsewhere;related_material=key	symbol
-openssl/types.h	RSA_METHOD	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
+openssl/types.h	RSA_METHOD	RSA				key_bits=set-elsewhere	symbol
 openssl/types.h	RSA_OAEP_PARAMS	RSAES-OAEP	public-key encryption			hash=runtime-value	symbol
 openssl/types.h	RSA_PSS_PARAMS	RSASSA-PSS	signature			hash=runtime-value	symbol
 openssl/types.h	SCT		library				symbol
@@ -9455,10 +9455,10 @@ openssl/x509.h	NETSCAPE_SPKI_set_pubkey		public key	configure		algorithm=runtime
 openssl/x509.h	NETSCAPE_SPKI_sign		CSR	sign		algorithm=runtime-value;hash=selected-by-argument:3;related_material=certificate-signing-request	symbol
 openssl/x509.h	NETSCAPE_SPKI_verify		CSR	verify		algorithm=runtime-value;hash=runtime-value;related_material=certificate-signing-request	symbol
 openssl/x509.h	OSSL_STACK_OF_X509_free		certificate			algorithm=runtime-value	symbol
-openssl/x509.h	PBE2PARAM	PBES2	block cipher or KDF				symbol
-openssl/x509.h	PBE2PARAM_free	PBES2	block cipher or KDF				symbol
+openssl/x509.h	PBE2PARAM	PBES2					symbol
+openssl/x509.h	PBE2PARAM_free	PBES2					symbol
 openssl/x509.h	PBE2PARAM_it		library				symbol
-openssl/x509.h	PBE2PARAM_new	PBES2	block cipher or KDF				symbol
+openssl/x509.h	PBE2PARAM_new	PBES2					symbol
 openssl/x509.h	PBEPARAM		KDF			primitive=kdf;algorithm=runtime-value	symbol
 openssl/x509.h	PBEPARAM_free		KDF			primitive=kdf;algorithm=runtime-value	symbol
 openssl/x509.h	PBEPARAM_it		library				symbol
@@ -9472,10 +9472,10 @@ openssl/x509.h	PBMAC1PARAM_free	PBMAC1	MAC				symbol
 openssl/x509.h	PBMAC1PARAM_it		library				symbol
 openssl/x509.h	PBMAC1PARAM_new	PBMAC1	MAC				symbol
 openssl/x509.h	PBMAC1_get1_pbkdf2_param	PBMAC1	MAC	inspect			symbol
-openssl/x509.h	PKCS5_pbe2_set	PBES2	block cipher or KDF	configure			symbol
-openssl/x509.h	PKCS5_pbe2_set_iv	PBES2	block cipher or KDF	configure			symbol
-openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2	block cipher or KDF	configure			symbol
-openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2	block cipher or KDF	configure			symbol
+openssl/x509.h	PKCS5_pbe2_set	PBES2		configure			symbol
+openssl/x509.h	PKCS5_pbe2_set_iv	PBES2		configure			symbol
+openssl/x509.h	PKCS5_pbe2_set_iv_ex	PBES2		configure			symbol
+openssl/x509.h	PKCS5_pbe2_set_scrypt	PBES2		configure			symbol
 openssl/x509.h	PKCS5_pbe_set		KDF	configure		primitive=kdf;algorithm=selected-by-argument:1	symbol
 openssl/x509.h	PKCS5_pbe_set0_algor		KDF	configure		primitive=kdf;algorithm=selected-by-argument:2	symbol
 openssl/x509.h	PKCS5_pbe_set0_algor_ex		KDF	configure		primitive=kdf;algorithm=selected-by-argument:2	symbol
@@ -9877,7 +9877,7 @@ openssl/x509.h	d2i_EC_PUBKEY_fp	EC	public key	parse		related_material=public-key
 openssl/x509.h	d2i_NETSCAPE_CERT_SEQUENCE		certificate	parse		algorithm=runtime-value	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKAC		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	d2i_NETSCAPE_SPKI		CSR	parse		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	d2i_PBE2PARAM	PBES2	block cipher or KDF	parse		material_format=der	symbol
+openssl/x509.h	d2i_PBE2PARAM	PBES2		parse		material_format=der	symbol
 openssl/x509.h	d2i_PBEPARAM		KDF	parse		primitive=kdf;algorithm=runtime-value;material_format=der	symbol
 openssl/x509.h	d2i_PBKDF2PARAM	PBKDF2	KDF	parse		primitive=kdf;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	d2i_PBMAC1PARAM	PBMAC1	MAC	parse		material_format=der	symbol
@@ -9944,7 +9944,7 @@ openssl/x509.h	i2d_EC_PUBKEY_fp	EC	public key	serialize		related_material=public
 openssl/x509.h	i2d_NETSCAPE_CERT_SEQUENCE		certificate	serialize		algorithm=runtime-value	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKAC		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
 openssl/x509.h	i2d_NETSCAPE_SPKI		CSR	serialize		algorithm=runtime-value;related_material=certificate-signing-request;material_format=der	symbol
-openssl/x509.h	i2d_PBE2PARAM	PBES2	block cipher or KDF	serialize		material_format=der	symbol
+openssl/x509.h	i2d_PBE2PARAM	PBES2		serialize		material_format=der	symbol
 openssl/x509.h	i2d_PBEPARAM		KDF	serialize		primitive=kdf;algorithm=runtime-value;material_format=der	symbol
 openssl/x509.h	i2d_PBKDF2PARAM	PBKDF2	KDF	serialize		primitive=kdf;hash=runtime-value;material_format=der	symbol
 openssl/x509.h	i2d_PBMAC1PARAM	PBMAC1	MAC	serialize		material_format=der	symbol
@@ -12615,38 +12615,38 @@ openssl/dsa.h	DSA_generate_parameters #1 integer → key_bits	DSA	domain paramet
 openssl/dsa.h	DSA_generate_parameters_ex #2 integer → key_bits	DSA	domain parameters	generate-key		key_bits=selected-by-argument:2;related_material=domain-parameters	symbol
 openssl/dsa.h	EVP_PKEY_CTX_set_dsa_paramgen_bits #2 integer → key_bits	DSA	signature	configure		key_bits=selected-by-argument:2	symbol
 openssl/dsa.h	EVP_PKEY_CTX_set_dsa_paramgen_md_props #2 table evp-hashes	DSA	signature	configure		hash=selected-by-argument:2	symbol
-openssl/ec.h	EVP_EC_gen #1 table evp-curves	EC	key agreement or signature	generate-key		curve=selected-by-argument:1	symbol
-openssl/evp.h	BIO_set_cipher #5 0		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	BIO_set_cipher #5 1		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/ec.h	EVP_EC_gen #1 table evp-curves	EC		generate-key		curve=selected-by-argument:1	symbol
+openssl/evp.h	BIO_set_cipher #5 0			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	BIO_set_cipher #5 1			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	EVP_ASYM_CIPHER_fetch #2 table evp-asym-ciphers		public-key encryption			primitive=public-key-encryption;algorithm=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CIPHER_CTX_set_padding #2 0		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=none	symbol
-openssl/evp.h	EVP_CIPHER_CTX_set_padding #2 1		AEAD or block cipher or stream cipher	configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
-openssl/evp.h	EVP_CIPHER_fetch #2 table evp-ciphers		AEAD or block cipher or key wrap or stream cipher			primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit #5 0		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit #5 1		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_SKEY #6 0		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_SKEY #6 1		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex #6 0		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex #6 1		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex2 #5 0		AEAD or block cipher or stream cipher	decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-openssl/evp.h	EVP_CipherInit_ex2 #5 1		AEAD or block cipher or stream cipher	encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CIPHER_CTX_set_padding #2 0			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=none	symbol
+openssl/evp.h	EVP_CIPHER_CTX_set_padding #2 1			configure		primitive=aead,block-cipher,stream-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
+openssl/evp.h	EVP_CIPHER_fetch #2 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit #5 0			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit #5 1			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_SKEY #6 0			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_SKEY #6 1			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex #6 0			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex #6 1			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex2 #5 0			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+openssl/evp.h	EVP_CipherInit_ex2 #5 1			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	EVP_KEM_fetch #2 table evp-kems		KEM			primitive=kem;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_KEYEXCH_fetch #2 table evp-key-exchanges		key agreement			primitive=key-agreement;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_KEYMGMT_fetch #2 table evp-key-types		key			algorithm=selected-by-argument:2;related_material=key	symbol
 openssl/evp.h	EVP_MAC_fetch #2 table evp-macs		MAC			primitive=mac;algorithm=selected-by-argument:2	symbol
-openssl/evp.h	EVP_MD_fetch #2 table evp-digests		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_MD_fetch #2 table evp-digests					primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_PKEY_CTX_new_from_name #2 table evp-key-types		key			algorithm=selected-by-argument:2;related_material=key	symbol
 openssl/evp.h	EVP_PKEY_CTX_set_group_name #2 table evp-groups		domain parameters	configure		algorithm=set-elsewhere;curve=selected-by-argument:2;group=selected-by-argument:2;related_material=domain-parameters	symbol
 openssl/evp.h	EVP_PKEY_Q_keygen #3 table evp-key-types		key pair	generate-key		algorithm=selected-by-argument:3;related_material=key-pair	symbol
 openssl/evp.h	EVP_PKEY_new_raw_private_key_ex #2 table evp-key-types		private key	parse		algorithm=selected-by-argument:2;related_material=private-key;material_format=raw	symbol
 openssl/evp.h	EVP_PKEY_new_raw_public_key_ex #2 table evp-key-types		public key	parse		algorithm=selected-by-argument:2;related_material=public-key;material_format=raw	symbol
 openssl/evp.h	EVP_PKEY_set_type_str #2 table evp-key-types		key			algorithm=selected-by-argument:2;related_material=key	symbol
-openssl/evp.h	EVP_Q_digest #2 table evp-digests		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+openssl/evp.h	EVP_Q_digest #2 table evp-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_Q_mac #2 table evp-macs		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_RAND_fetch #2 table evp-rands		RNG			primitive=rng;algorithm=selected-by-argument:2	symbol
 openssl/evp.h	EVP_SIGNATURE_fetch #2 table evp-signatures		signature			primitive=signature;algorithm=selected-by-argument:2;hash=selected-by-argument:2	symbol
-openssl/evp.h	EVP_get_cipherbyname #1 table evp-ciphers		AEAD or block cipher or key wrap or stream cipher			primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-openssl/evp.h	EVP_get_digestbyname #1 table evp-digests		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_cipherbyname #1 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
+openssl/evp.h	EVP_get_digestbyname #1 table evp-digests					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 openssl/idea.h	IDEA_cbc_encrypt #6 0	IDEA-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc	symbol
 openssl/idea.h	IDEA_cbc_encrypt #6 1	IDEA-CBC	block cipher	encrypt	128	primitive=block-cipher;mode=cbc	symbol
 openssl/idea.h	IDEA_cbc_encrypt #6 IDEA_DECRYPT	IDEA-CBC	block cipher	decrypt	128	primitive=block-cipher;mode=cbc	symbol
@@ -12702,20 +12702,20 @@ openssl/rc5.h	RC5_32_ecb_encrypt #4 1	RC5-ECB	block cipher	encrypt		primitive=bl
 openssl/rc5.h	RC5_32_ecb_encrypt #4 RC5_DECRYPT	RC5-ECB	block cipher	decrypt		primitive=block-cipher;mode=ecb;key_bits=set-elsewhere	symbol
 openssl/rc5.h	RC5_32_ecb_encrypt #4 RC5_ENCRYPT	RC5-ECB	block cipher	encrypt		primitive=block-cipher;mode=ecb;key_bits=set-elsewhere	symbol
 openssl/rc5.h	RC5_32_set_key #2 integer → key_bits	RC5	block cipher			primitive=block-cipher;key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_bits #2 integer → key_bits	RSA	KEM or public-key encryption or signature	configure		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_keygen_bits #2 integer → key_bits	RSA		configure		key_bits=selected-by-argument:2	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_oaep_md_name #2 table evp-hashes	RSAES-OAEP	public-key encryption	configure		hash=selected-by-argument:2	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_NO_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=none	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=pkcs1v15	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_OAEP_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=oaep	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=pkcs1v15	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_PSS_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=pss	symbol
-openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_WITH_TLS_PADDING	RSA	KEM or public-key encryption or signature	configure		padding=pkcs1v15	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_NO_PADDING	RSA		configure		padding=none	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSA		configure		padding=pkcs1v15	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_OAEP_PADDING	RSA		configure		padding=oaep	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_PADDING	RSA		configure		padding=pkcs1v15	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_PSS_PADDING	RSA		configure		padding=pss	symbol
+openssl/rsa.h	EVP_PKEY_CTX_set_rsa_padding #2 RSA_PKCS1_WITH_TLS_PADDING	RSA		configure		padding=pkcs1v15	symbol
 openssl/rsa.h	EVP_PKEY_CTX_set_rsa_pss_keygen_md_name #2 table evp-hashes	RSASSA-PSS	signature	configure		hash=selected-by-argument:2	symbol
-openssl/rsa.h	EVP_RSA_gen #1 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:1	symbol
-openssl/rsa.h	RSA_X931_generate_key_ex #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	RSA_generate_key #1 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:1	symbol
-openssl/rsa.h	RSA_generate_key_ex #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
-openssl/rsa.h	RSA_generate_multi_prime_key #2 integer → key_bits	RSA	KEM or public-key encryption or signature	generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	EVP_RSA_gen #1 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:1	symbol
+openssl/rsa.h	RSA_X931_generate_key_ex #2 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	RSA_generate_key #1 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:1	symbol
+openssl/rsa.h	RSA_generate_key_ex #2 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:2	symbol
+openssl/rsa.h	RSA_generate_multi_prime_key #2 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:2	symbol
 openssl/rsa.h	RSA_private_decrypt #5 RSA_NO_PADDING	RSA	public-key encryption	decrypt		primitive=public-key-encryption;padding=none;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_NO_IMPLICIT_REJECT_PADDING	RSAES-PKCS1	public-key encryption	decrypt		primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_private_decrypt #5 RSA_PKCS1_OAEP_PADDING	RSAES-OAEP	public-key encryption	decrypt		primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere	symbol
@@ -13056,53 +13056,53 @@ openssl/evp.h	table evp-ciphers: 'sm4-gcm'	SM4-GCM	AEAD		128	primitive=aead;mode
 openssl/evp.h	table evp-ciphers: 'sm4-ofb'	SM4-OFB	block cipher		128	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'sm4-ofb128'	SM4-OFB	block cipher		128	primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	table evp-ciphers: 'sm4-xts'	SM4-XTS	block cipher		128	primitive=block-cipher;mode=xts;key_bits=128	symbol
-openssl/ec.h	table evp-curves: 'B-163'	EC-B-163	key agreement or signature	generate-key	80	curve=B-163	symbol
-openssl/ec.h	table evp-curves: 'B-233'	EC-B-233	key agreement or signature	generate-key	112	curve=B-233	symbol
-openssl/ec.h	table evp-curves: 'B-283'	EC-B-283	key agreement or signature	generate-key	128	curve=B-283	symbol
-openssl/ec.h	table evp-curves: 'B-409'	EC-B-409	key agreement or signature	generate-key	192	curve=B-409	symbol
-openssl/ec.h	table evp-curves: 'B-571'	EC-B-571	key agreement or signature	generate-key	256	curve=B-571	symbol
-openssl/ec.h	table evp-curves: 'K-163'	EC-K-163	key agreement or signature	generate-key	80	curve=K-163	symbol
-openssl/ec.h	table evp-curves: 'K-233'	EC-K-233	key agreement or signature	generate-key	112	curve=K-233	symbol
-openssl/ec.h	table evp-curves: 'K-283'	EC-K-283	key agreement or signature	generate-key	128	curve=K-283	symbol
-openssl/ec.h	table evp-curves: 'K-409'	EC-K-409	key agreement or signature	generate-key	192	curve=K-409	symbol
-openssl/ec.h	table evp-curves: 'K-571'	EC-K-571	key agreement or signature	generate-key	256	curve=K-571	symbol
-openssl/ec.h	table evp-curves: 'P-192'	EC-P-192	key agreement or signature	generate-key	80	curve=P-192	symbol
-openssl/ec.h	table evp-curves: 'P-224'	EC-P-224	key agreement or signature	generate-key	112	curve=P-224	symbol
-openssl/ec.h	table evp-curves: 'P-256'	EC-P-256	key agreement or signature	generate-key	128	curve=P-256	symbol
-openssl/ec.h	table evp-curves: 'P-384'	EC-P-384	key agreement or signature	generate-key	192	curve=P-384	symbol
-openssl/ec.h	table evp-curves: 'P-521'	EC-P-521	key agreement or signature	generate-key	256	curve=P-521	symbol
-openssl/ec.h	table evp-curves: 'SM2'	EC-SM2-P256	key agreement or signature	generate-key	128	curve=SM2-P256	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP160r1'	EC-brainpoolP160r1	key agreement or signature	generate-key	80	curve=brainpoolP160r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP160t1'	EC-brainpoolP160t1	key agreement or signature	generate-key	80	curve=brainpoolP160t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP192r1'	EC-brainpoolP192r1	key agreement or signature	generate-key	80	curve=brainpoolP192r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP192t1'	EC-brainpoolP192t1	key agreement or signature	generate-key	80	curve=brainpoolP192t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP224r1'	EC-brainpoolP224r1	key agreement or signature	generate-key	112	curve=brainpoolP224r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP224t1'	EC-brainpoolP224t1	key agreement or signature	generate-key	112	curve=brainpoolP224t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP256r1'	EC-brainpoolP256r1	key agreement or signature	generate-key	128	curve=brainpoolP256r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP256t1'	EC-brainpoolP256t1	key agreement or signature	generate-key	128	curve=brainpoolP256t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP320r1'	EC-brainpoolP320r1	key agreement or signature	generate-key	128	curve=brainpoolP320r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP320t1'	EC-brainpoolP320t1	key agreement or signature	generate-key	128	curve=brainpoolP320t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP384r1'	EC-brainpoolP384r1	key agreement or signature	generate-key	192	curve=brainpoolP384r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP384t1'	EC-brainpoolP384t1	key agreement or signature	generate-key	192	curve=brainpoolP384t1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP512r1'	EC-brainpoolP512r1	key agreement or signature	generate-key	256	curve=brainpoolP512r1	symbol
-openssl/ec.h	table evp-curves: 'brainpoolP512t1'	EC-brainpoolP512t1	key agreement or signature	generate-key	256	curve=brainpoolP512t1	symbol
-openssl/ec.h	table evp-curves: 'prime192v1'	EC-P-192	key agreement or signature	generate-key	80	curve=P-192	symbol
-openssl/ec.h	table evp-curves: 'prime256v1'	EC-P-256	key agreement or signature	generate-key	128	curve=P-256	symbol
-openssl/ec.h	table evp-curves: 'secp160r1'	EC-secp160r1	key agreement or signature	generate-key	80	curve=secp160r1	symbol
-openssl/ec.h	table evp-curves: 'secp224r1'	EC-P-224	key agreement or signature	generate-key	112	curve=P-224	symbol
-openssl/ec.h	table evp-curves: 'secp256k1'	EC-secp256k1	key agreement or signature	generate-key	128	curve=secp256k1	symbol
-openssl/ec.h	table evp-curves: 'secp384r1'	EC-P-384	key agreement or signature	generate-key	192	curve=P-384	symbol
-openssl/ec.h	table evp-curves: 'secp521r1'	EC-P-521	key agreement or signature	generate-key	256	curve=P-521	symbol
-openssl/ec.h	table evp-curves: 'sect163k1'	EC-K-163	key agreement or signature	generate-key	80	curve=K-163	symbol
-openssl/ec.h	table evp-curves: 'sect163r2'	EC-B-163	key agreement or signature	generate-key	80	curve=B-163	symbol
-openssl/ec.h	table evp-curves: 'sect233k1'	EC-K-233	key agreement or signature	generate-key	112	curve=K-233	symbol
-openssl/ec.h	table evp-curves: 'sect233r1'	EC-B-233	key agreement or signature	generate-key	112	curve=B-233	symbol
-openssl/ec.h	table evp-curves: 'sect283k1'	EC-K-283	key agreement or signature	generate-key	128	curve=K-283	symbol
-openssl/ec.h	table evp-curves: 'sect283r1'	EC-B-283	key agreement or signature	generate-key	128	curve=B-283	symbol
-openssl/ec.h	table evp-curves: 'sect409k1'	EC-K-409	key agreement or signature	generate-key	192	curve=K-409	symbol
-openssl/ec.h	table evp-curves: 'sect409r1'	EC-B-409	key agreement or signature	generate-key	192	curve=B-409	symbol
-openssl/ec.h	table evp-curves: 'sect571k1'	EC-K-571	key agreement or signature	generate-key	256	curve=K-571	symbol
-openssl/ec.h	table evp-curves: 'sect571r1'	EC-B-571	key agreement or signature	generate-key	256	curve=B-571	symbol
+openssl/ec.h	table evp-curves: 'B-163'	EC-B-163		generate-key	80	curve=B-163	symbol
+openssl/ec.h	table evp-curves: 'B-233'	EC-B-233		generate-key	112	curve=B-233	symbol
+openssl/ec.h	table evp-curves: 'B-283'	EC-B-283		generate-key	128	curve=B-283	symbol
+openssl/ec.h	table evp-curves: 'B-409'	EC-B-409		generate-key	192	curve=B-409	symbol
+openssl/ec.h	table evp-curves: 'B-571'	EC-B-571		generate-key	256	curve=B-571	symbol
+openssl/ec.h	table evp-curves: 'K-163'	EC-K-163		generate-key	80	curve=K-163	symbol
+openssl/ec.h	table evp-curves: 'K-233'	EC-K-233		generate-key	112	curve=K-233	symbol
+openssl/ec.h	table evp-curves: 'K-283'	EC-K-283		generate-key	128	curve=K-283	symbol
+openssl/ec.h	table evp-curves: 'K-409'	EC-K-409		generate-key	192	curve=K-409	symbol
+openssl/ec.h	table evp-curves: 'K-571'	EC-K-571		generate-key	256	curve=K-571	symbol
+openssl/ec.h	table evp-curves: 'P-192'	EC-P-192		generate-key	80	curve=P-192	symbol
+openssl/ec.h	table evp-curves: 'P-224'	EC-P-224		generate-key	112	curve=P-224	symbol
+openssl/ec.h	table evp-curves: 'P-256'	EC-P-256		generate-key	128	curve=P-256	symbol
+openssl/ec.h	table evp-curves: 'P-384'	EC-P-384		generate-key	192	curve=P-384	symbol
+openssl/ec.h	table evp-curves: 'P-521'	EC-P-521		generate-key	256	curve=P-521	symbol
+openssl/ec.h	table evp-curves: 'SM2'	EC-SM2-P256		generate-key	128	curve=SM2-P256	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP160r1'	EC-brainpoolP160r1		generate-key	80	curve=brainpoolP160r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP160t1'	EC-brainpoolP160t1		generate-key	80	curve=brainpoolP160t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP192r1'	EC-brainpoolP192r1		generate-key	80	curve=brainpoolP192r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP192t1'	EC-brainpoolP192t1		generate-key	80	curve=brainpoolP192t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP224r1'	EC-brainpoolP224r1		generate-key	112	curve=brainpoolP224r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP224t1'	EC-brainpoolP224t1		generate-key	112	curve=brainpoolP224t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP256r1'	EC-brainpoolP256r1		generate-key	128	curve=brainpoolP256r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP256t1'	EC-brainpoolP256t1		generate-key	128	curve=brainpoolP256t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP320r1'	EC-brainpoolP320r1		generate-key	128	curve=brainpoolP320r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP320t1'	EC-brainpoolP320t1		generate-key	128	curve=brainpoolP320t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP384r1'	EC-brainpoolP384r1		generate-key	192	curve=brainpoolP384r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP384t1'	EC-brainpoolP384t1		generate-key	192	curve=brainpoolP384t1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP512r1'	EC-brainpoolP512r1		generate-key	256	curve=brainpoolP512r1	symbol
+openssl/ec.h	table evp-curves: 'brainpoolP512t1'	EC-brainpoolP512t1		generate-key	256	curve=brainpoolP512t1	symbol
+openssl/ec.h	table evp-curves: 'prime192v1'	EC-P-192		generate-key	80	curve=P-192	symbol
+openssl/ec.h	table evp-curves: 'prime256v1'	EC-P-256		generate-key	128	curve=P-256	symbol
+openssl/ec.h	table evp-curves: 'secp160r1'	EC-secp160r1		generate-key	80	curve=secp160r1	symbol
+openssl/ec.h	table evp-curves: 'secp224r1'	EC-P-224		generate-key	112	curve=P-224	symbol
+openssl/ec.h	table evp-curves: 'secp256k1'	EC-secp256k1		generate-key	128	curve=secp256k1	symbol
+openssl/ec.h	table evp-curves: 'secp384r1'	EC-P-384		generate-key	192	curve=P-384	symbol
+openssl/ec.h	table evp-curves: 'secp521r1'	EC-P-521		generate-key	256	curve=P-521	symbol
+openssl/ec.h	table evp-curves: 'sect163k1'	EC-K-163		generate-key	80	curve=K-163	symbol
+openssl/ec.h	table evp-curves: 'sect163r2'	EC-B-163		generate-key	80	curve=B-163	symbol
+openssl/ec.h	table evp-curves: 'sect233k1'	EC-K-233		generate-key	112	curve=K-233	symbol
+openssl/ec.h	table evp-curves: 'sect233r1'	EC-B-233		generate-key	112	curve=B-233	symbol
+openssl/ec.h	table evp-curves: 'sect283k1'	EC-K-283		generate-key	128	curve=K-283	symbol
+openssl/ec.h	table evp-curves: 'sect283r1'	EC-B-283		generate-key	128	curve=B-283	symbol
+openssl/ec.h	table evp-curves: 'sect409k1'	EC-K-409		generate-key	192	curve=K-409	symbol
+openssl/ec.h	table evp-curves: 'sect409r1'	EC-B-409		generate-key	192	curve=B-409	symbol
+openssl/ec.h	table evp-curves: 'sect571k1'	EC-K-571		generate-key	256	curve=K-571	symbol
+openssl/ec.h	table evp-curves: 'sect571r1'	EC-B-571		generate-key	256	curve=B-571	symbol
 openssl/evp.h	table evp-digests: '1.0.10118.3.0.55'	Whirlpool	hash			primitive=hash	symbol
 openssl/evp.h	table evp-digests: '1.2.156.10197.1.401'	SM3	hash			primitive=hash	symbol
 openssl/evp.h	table evp-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol

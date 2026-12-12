@@ -3,10 +3,10 @@
 #include <openssl/rand.h>
 
 namespace app {
-using Ctx = std::unique_ptr<EVP_CIPHER_CTX, decltype(&EVP_CIPHER_CTX_free)>;  // expect: | AEAD or block cipher or stream cipher | |, | AEAD or block cipher or stream cipher | |
+using Ctx = std::unique_ptr<EVP_CIPHER_CTX, decltype(&EVP_CIPHER_CTX_free)>;  // expect: | | |, | | |
 
 class Sealer {
-  Ctx ctx_{EVP_CIPHER_CTX_new(), EVP_CIPHER_CTX_free};  // expect: | AEAD or block cipher or stream cipher | |, | AEAD or block cipher or stream cipher | |
+  Ctx ctx_{EVP_CIPHER_CTX_new(), EVP_CIPHER_CTX_free};  // expect: | | |, | | |
 
  public:
   void seal(const unsigned char *k, const unsigned char *iv);

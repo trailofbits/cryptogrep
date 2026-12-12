@@ -30,7 +30,7 @@ def found(data: dict[str, Any]) -> Classification:
         ({"algorithm": "AES-GCM", "key_bits": 256}, ("AES-256-GCM", "AEAD", "", "256")),
         (
             {"algorithm": "AES", "mode": "cbc", "key_bits": 128},
-            ("AES-128-CBC", "AEAD or block cipher or key wrap or MAC", "", "128"),
+            ("AES-128-CBC", "", "", "128"),
         ),
         (
             {
@@ -42,12 +42,7 @@ def found(data: dict[str, Any]) -> Classification:
         ),
         (
             {"algorithm": "RSA", "key_bits": 1024, "operation": "generate-key"},
-            (
-                "RSA-1024",
-                "KEM or public-key encryption or signature",
-                "generate-key",
-                "80",
-            ),
+            ("RSA-1024", "", "generate-key", "80"),
         ),
         (
             {
@@ -55,7 +50,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "key_bits": unknown("selected-by-argument", 2),
                 "operation": "generate-key",
             },
-            ("RSA", "KEM or public-key encryption or signature", "generate-key", ""),
+            ("RSA", "", "generate-key", ""),
         ),
         (
             {
@@ -94,7 +89,7 @@ def found(data: dict[str, Any]) -> Classification:
         ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "MAC", "", "")),
         (
             {"algorithm": "3DES", "key_bits": 112},
-            ("3DES-112", "block cipher or key wrap", "", "80"),
+            ("3DES-112", "", "", "80"),
         ),
         ({"algorithm": "DES"}, ("DES", "block cipher", "", "56")),
         (
@@ -115,17 +110,17 @@ def found(data: dict[str, Any]) -> Classification:
         ),
         (
             {"algorithm": ["RSA", "ECDSA"]},
-            ("ECDSA or RSA", "KEM or public-key encryption or signature", "", ""),
+            ("ECDSA or RSA", "", "", ""),
         ),
         # Bits are unknown when a key length does not decide them.
         ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "signature", "", "")),
         (
             {"algorithm": "AES", "key_bits": 100},
-            ("AES-100", "AEAD or block cipher or key wrap or MAC", "", ""),
+            ("AES-100", "", "", ""),
         ),
         (
             {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
-            ("ECDSA or RSA-2048", "KEM or public-key encryption or signature", "", ""),
+            ("ECDSA or RSA-2048", "", "", ""),
         ),
         # With the algorithm unknown, only the type; bits only if keyed.
         (
@@ -140,13 +135,13 @@ def found(data: dict[str, Any]) -> Classification:
             {"primitive": "hash", "algorithm": unknown("selected-by-receiver")},
             ("", "hash", "", ""),
         ),
-        # Several possible primitives, joined with `or`.
+        # Several possible primitives: the type cell is empty.
         (
             {
                 "primitive": ["aead", "block-cipher"],
                 "algorithm": unknown("set-elsewhere"),
             },
-            ("", "AEAD or block cipher", "", ""),
+            ("", "", "", ""),
         ),
         # A known algorithm keeps only the primitives of the set it can be.
         (
@@ -163,7 +158,7 @@ def found(data: dict[str, Any]) -> Classification:
                 "primitive": ["aead", "block-cipher", "stream-cipher"],
                 "algorithm": ["AES-GCM", "ChaCha20"],
             },
-            ("AES-GCM or ChaCha20", "AEAD or stream cipher", "", ""),
+            ("AES-GCM or ChaCha20", "", "", ""),
         ),
         (
             {"primitive": ["kdf", "password-hash"], "algorithm": "HKDF"},

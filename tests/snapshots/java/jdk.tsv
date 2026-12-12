@@ -90,18 +90,18 @@ java.security	CryptoPrimitive.SECURE_RANDOM		library				prefix:CryptoPrimitive.
 java.security	CryptoPrimitive.SIGNATURE		library				prefix:CryptoPrimitive.
 java.security	CryptoPrimitive.STREAM_CIPHER		library				prefix:CryptoPrimitive.
 java.security	DEREncodable		library				symbol
-java.security	DigestInputStream		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-java.security	DigestInputStream.getMessageDigest		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.on		hash or XOF	configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.read		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.setMessageDigest		hash or XOF	configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	DigestInputStream.toString		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-java.security	DigestOutputStream.getMessageDigest		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.on		hash or XOF	configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.setMessageDigest		hash or XOF	configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	DigestOutputStream.toString		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.write		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestInputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+java.security	DigestInputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestInputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestInputStream.read			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestInputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+java.security	DigestInputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestOutputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
+java.security	DigestOutputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestOutputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestOutputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+java.security	DigestOutputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestOutputStream.write			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
 java.security	DomainLoadStoreParameter		key storage				symbol
 java.security	DomainLoadStoreParameter.getConfiguration		key storage				prefix:DomainLoadStoreParameter.
 java.security	DomainLoadStoreParameter.getProtectionParameter		key storage				prefix:DomainLoadStoreParameter.
@@ -170,15 +170,15 @@ java.security	Key		key			algorithm=runtime-value;related_material=key	symbol
 java.security	Key.getAlgorithm		key	inspect		algorithm=selected-by-receiver;related_material=key	symbol
 java.security	Key.getEncoded		key	serialize		algorithm=selected-by-receiver;related_material=key;material_format=runtime-value	symbol
 java.security	Key.getFormat		key	inspect		algorithm=selected-by-receiver;related_material=key	symbol
-java.security	KeyFactory		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyFactory					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
 java.security	KeyFactory.generatePrivate		private key	parse		algorithm=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:1	symbol
 java.security	KeyFactory.generatePublic		public key	parse		algorithm=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:1	symbol
-java.security	KeyFactory.getAlgorithm		KEM or key agreement or public-key encryption or signature	inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
-java.security	KeyFactory.getInstance		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
+java.security	KeyFactory.getAlgorithm			inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyFactory.getInstance					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
 java.security	KeyFactory.getKeySpec		key	serialize		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-argument:2	symbol
-java.security	KeyFactory.getProvider		KEM or key agreement or public-key encryption or signature	inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyFactory.getProvider			inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
 java.security	KeyFactory.translateKey		key	parse		algorithm=selected-by-receiver;related_material=key	symbol
-java.security	KeyFactorySpi		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyFactorySpi					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
 java.security	KeyFactorySpi.engineGeneratePrivate		private key	parse		algorithm=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:1	symbol
 java.security	KeyFactorySpi.engineGeneratePublic		public key	parse		algorithm=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:1	symbol
 java.security	KeyFactorySpi.engineGetKeySpec		key	serialize		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-argument:2	symbol
@@ -186,16 +186,16 @@ java.security	KeyFactorySpi.engineTranslateKey		key	parse		algorithm=selected-by
 java.security	KeyPair		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 java.security	KeyPair.getPrivate		private key	inspect		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;related_material=private-key	symbol
 java.security	KeyPair.getPublic		public key	inspect		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;related_material=public-key	symbol
-java.security	KeyPairGenerator		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
-java.security	KeyPairGenerator.genKeyPair		KEM or key agreement or public-key encryption or signature	generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
-java.security	KeyPairGenerator.generateKeyPair		KEM or key agreement or public-key encryption or signature	generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
-java.security	KeyPairGenerator.getAlgorithm		KEM or key agreement or public-key encryption or signature	inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
-java.security	KeyPairGenerator.getInstance		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
-java.security	KeyPairGenerator.getProvider		KEM or key agreement or public-key encryption or signature	inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
-java.security	KeyPairGenerator.initialize		KEM or key agreement or public-key encryption or signature	configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
-java.security	KeyPairGeneratorSpi		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
-java.security	KeyPairGeneratorSpi.generateKeyPair		KEM or key agreement or public-key encryption or signature	generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
-java.security	KeyPairGeneratorSpi.initialize		KEM or key agreement or public-key encryption or signature	configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+java.security	KeyPairGenerator					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyPairGenerator.genKeyPair			generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
+java.security	KeyPairGenerator.generateKeyPair			generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
+java.security	KeyPairGenerator.getAlgorithm			inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyPairGenerator.getInstance					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
+java.security	KeyPairGenerator.getProvider			inspect		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyPairGenerator.initialize			configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+java.security	KeyPairGeneratorSpi					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver	symbol
+java.security	KeyPairGeneratorSpi.generateKeyPair			generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver	symbol
+java.security	KeyPairGeneratorSpi.initialize			configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 java.security	KeyRep		key			algorithm=selected-by-argument:2;related_material=key;material_format=selected-by-argument:3	symbol
 java.security	KeyRep.Type		library				symbol
 java.security	KeyRep.Type.PRIVATE		library				prefix:KeyRep.Type.
@@ -284,27 +284,27 @@ java.security	KeyStoreSpi.engineSetEntry		key			related_material=key;material_fo
 java.security	KeyStoreSpi.engineSetKeyEntry		key			related_material=key;material_format=selected-by-receiver	prefix:KeyStoreSpi.
 java.security	KeyStoreSpi.engineSize		key			related_material=key;material_format=selected-by-receiver	prefix:KeyStoreSpi.
 java.security	KeyStoreSpi.engineStore		key	serialize		related_material=key;material_format=selected-by-receiver	symbol
-java.security	MessageDigest		hash or XOF			primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest					primitive=hash,xof;algorithm=selected-by-receiver	symbol
 java.security	MessageDigest.clone		library				symbol
-java.security	MessageDigest.digest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineDigest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineGetDigestLength		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineReset		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineUpdate		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getAlgorithm		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getDigestLength		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getInstance		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	MessageDigest.getProvider		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.getAlgorithm			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.getDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.getInstance					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+java.security	MessageDigest.getProvider			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
 java.security	MessageDigest.isEqual		utility	compare			symbol
-java.security	MessageDigest.reset		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.toString		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.update		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi		hash or XOF			primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.reset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi					primitive=hash,xof;algorithm=selected-by-receiver	symbol
 java.security	MessageDigestSpi.clone		library				symbol
-java.security	MessageDigestSpi.engineDigest		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineGetDigestLength		hash or XOF	inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineReset		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineUpdate		hash or XOF	hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
 java.security	PEMDecoder					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 java.security	PEMDecoder.decode			parse		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 java.security	PEMDecoder.of					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
@@ -1084,20 +1084,20 @@ java.security.spec	EncodedKeySpec.getAlgorithm		key	inspect		algorithm=selected-
 java.security.spec	EncodedKeySpec.getEncoded		key	inspect		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-receiver	prefix:EncodedKeySpec.
 java.security.spec	EncodedKeySpec.getFormat		key	inspect		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-receiver	prefix:EncodedKeySpec.
 java.security.spec	KeySpec		library				symbol
-java.security.spec	MGF1ParameterSpec	RSAES-OAEP or RSASSA-PSS	public-key encryption or signature			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-java.security.spec	MGF1ParameterSpec.SHA1	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	MGF1ParameterSpec.SHA224	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA256	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	MGF1ParameterSpec.SHA384	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_224	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_256	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_384	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_512	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	MGF1ParameterSpec.SHA512	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	MGF1ParameterSpec.SHA512_224	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA512_256	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	MGF1ParameterSpec.getDigestAlgorithm	RSAES-OAEP or RSASSA-PSS	public-key encryption or signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
-java.security.spec	MGF1ParameterSpec.toString	RSAES-OAEP or RSASSA-PSS	public-key encryption or signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
+java.security.spec	MGF1ParameterSpec	RSAES-OAEP or RSASSA-PSS				key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	MGF1ParameterSpec.SHA1	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	MGF1ParameterSpec.SHA224	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA256	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	MGF1ParameterSpec.SHA384	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_224	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_256	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_384	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_512	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	MGF1ParameterSpec.SHA512	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	MGF1ParameterSpec.SHA512_224	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA512_256	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	MGF1ParameterSpec.getDigestAlgorithm	RSAES-OAEP or RSASSA-PSS		inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
+java.security.spec	MGF1ParameterSpec.toString	RSAES-OAEP or RSASSA-PSS		inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
 java.security.spec	NamedParameterSpec		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	NamedParameterSpec.ED25519	Ed25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 java.security.spec	NamedParameterSpec.ED448	Ed448	domain parameters		224	curve=Edwards448;related_material=domain-parameters	symbol
@@ -1123,12 +1123,12 @@ java.security.spec	PSSParameterSpec.getMGFParameters	RSASSA-PSS	signature	inspec
 java.security.spec	PSSParameterSpec.getSaltLength	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
 java.security.spec	PSSParameterSpec.getTrailerField	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
 java.security.spec	PSSParameterSpec.toString	RSASSA-PSS	signature	inspect		key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec	RSA	KEM or public-key encryption or signature			key_bits=selected-by-argument:1	symbol
-java.security.spec	RSAKeyGenParameterSpec.F0	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
-java.security.spec	RSAKeyGenParameterSpec.F4	RSA	KEM or public-key encryption or signature			key_bits=set-elsewhere	symbol
-java.security.spec	RSAKeyGenParameterSpec.getKeyParams	RSA	KEM or public-key encryption or signature	inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec.getKeysize	RSA	KEM or public-key encryption or signature	inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec.getPublicExponent	RSA	KEM or public-key encryption or signature	inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec	RSA				key_bits=selected-by-argument:1	symbol
+java.security.spec	RSAKeyGenParameterSpec.F0	RSA				key_bits=set-elsewhere	symbol
+java.security.spec	RSAKeyGenParameterSpec.F4	RSA				key_bits=set-elsewhere	symbol
+java.security.spec	RSAKeyGenParameterSpec.getKeyParams	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec.getKeysize	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec.getPublicExponent	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec	RSA	private key			key_bits=runtime-value;related_material=private-key	symbol
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec.getCrtCoefficient	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	prefix:RSAMultiPrimePrivateCrtKeySpec.
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec.getModulus	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	prefix:RSAMultiPrimePrivateCrtKeySpec.
@@ -1172,7 +1172,7 @@ java.security.spec	XECPrivateKeySpec.getScalar		private key	inspect		algorithm=s
 java.security.spec	XECPublicKeySpec		public key			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=public-key	symbol
 java.security.spec	XECPublicKeySpec.getParams		public key	inspect		algorithm=selected-by-receiver;curve=selected-by-receiver;related_material=public-key	prefix:XECPublicKeySpec.
 java.security.spec	XECPublicKeySpec.getU		public key	inspect		algorithm=selected-by-receiver;curve=selected-by-receiver;related_material=public-key	prefix:XECPublicKeySpec.
-javax.crypto	Cipher		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Cipher.DECRYPT_MODE		library				symbol
 javax.crypto	Cipher.ENCRYPT_MODE		library				symbol
 javax.crypto	Cipher.PRIVATE_KEY		library				symbol
@@ -1180,47 +1180,47 @@ javax.crypto	Cipher.PUBLIC_KEY		library				symbol
 javax.crypto	Cipher.SECRET_KEY		library				symbol
 javax.crypto	Cipher.UNWRAP_MODE		library				symbol
 javax.crypto	Cipher.WRAP_MODE		library				symbol
-javax.crypto	Cipher.doFinal		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.getAlgorithm		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.getBlockSize		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.doFinal					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.getAlgorithm			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.getBlockSize			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Cipher.getExemptionMechanism		library				symbol
-javax.crypto	Cipher.getIV		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.getIV			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Cipher.getInstance					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	Cipher.getMaxAllowedKeyLength		library				symbol
 javax.crypto	Cipher.getMaxAllowedParameterSpec		library				symbol
-javax.crypto	Cipher.getOutputSize		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.getParameters		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.getOutputSize			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.getParameters			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Cipher.getProvider		library				symbol
-javax.crypto	Cipher.init		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.init					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Cipher.toString		library				symbol
-javax.crypto	Cipher.unwrap		AEAD or block cipher or key wrap or public-key encryption or stream cipher	unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.update		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.updateAAD		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	Cipher.wrap		AEAD or block cipher or key wrap or public-key encryption or stream cipher	wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherInputStream		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+javax.crypto	Cipher.unwrap			unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.update					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.updateAAD					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.wrap			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherInputStream					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
 javax.crypto	CipherInputStream.available		library				symbol
-javax.crypto	CipherInputStream.close		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherInputStream.close					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	CipherInputStream.markSupported		library				symbol
-javax.crypto	CipherInputStream.read		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherInputStream.skip		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherOutputStream		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-javax.crypto	CipherOutputStream.close		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
-javax.crypto	CipherOutputStream.flush		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
-javax.crypto	CipherOutputStream.write		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
-javax.crypto	CipherSpi		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineDoFinal		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineGetBlockSize		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
-javax.crypto	CipherSpi.engineGetIV		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
-javax.crypto	CipherSpi.engineGetKeySize		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
-javax.crypto	CipherSpi.engineGetOutputSize		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
-javax.crypto	CipherSpi.engineGetParameters		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
-javax.crypto	CipherSpi.engineInit		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineSetMode		AEAD or block cipher or key wrap or public-key encryption or stream cipher	configure		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineSetPadding		AEAD or block cipher or key wrap or public-key encryption or stream cipher	configure		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineUnwrap		AEAD or block cipher or key wrap or public-key encryption or stream cipher	unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineUpdate		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineUpdateAAD		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineWrap		AEAD or block cipher or key wrap or public-key encryption or stream cipher	wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherInputStream.read					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherInputStream.skip					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherOutputStream					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+javax.crypto	CipherOutputStream.close					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
+javax.crypto	CipherOutputStream.flush					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
+javax.crypto	CipherOutputStream.write					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherOutputStream.
+javax.crypto	CipherSpi					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineDoFinal					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineGetBlockSize			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
+javax.crypto	CipherSpi.engineGetIV			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
+javax.crypto	CipherSpi.engineGetKeySize			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
+javax.crypto	CipherSpi.engineGetOutputSize			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
+javax.crypto	CipherSpi.engineGetParameters			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	prefix:CipherSpi.engineGet
+javax.crypto	CipherSpi.engineInit					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineSetMode			configure		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineSetPadding			configure		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineUnwrap			unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineUpdate					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineUpdateAAD					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineWrap			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	EncryptedPrivateKeyInfo		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 javax.crypto	EncryptedPrivateKeyInfo.encryptKey		private key	encrypt		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
 javax.crypto	EncryptedPrivateKeyInfo.getAlgName		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs8	symbol
@@ -1294,15 +1294,15 @@ javax.crypto	KeyAgreementSpi		key agreement			primitive=key-agreement;algorithm=
 javax.crypto	KeyAgreementSpi.engineDoPhase		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver	prefix:KeyAgreementSpi.engine
 javax.crypto	KeyAgreementSpi.engineGenerateSecret		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver	prefix:KeyAgreementSpi.engine
 javax.crypto	KeyAgreementSpi.engineInit		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver	prefix:KeyAgreementSpi.engine
-javax.crypto	KeyGenerator		AEAD or block cipher or key wrap or MAC or stream cipher			primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KeyGenerator.generateKey		AEAD or block cipher or key wrap or MAC or stream cipher	generate-key		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KeyGenerator.getAlgorithm		AEAD or block cipher or key wrap or MAC or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KeyGenerator.getInstance		AEAD or block cipher or key wrap or MAC or stream cipher			primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	KeyGenerator					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGenerator.generateKey			generate-key		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGenerator.getAlgorithm			inspect		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGenerator.getInstance					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	KeyGenerator.getProvider		library				symbol
-javax.crypto	KeyGenerator.init		AEAD or block cipher or key wrap or MAC or stream cipher	configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1	symbol
-javax.crypto	KeyGeneratorSpi		AEAD or block cipher or key wrap or MAC or stream cipher			primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KeyGeneratorSpi.engineGenerateKey		AEAD or block cipher or key wrap or MAC or stream cipher	generate-key		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KeyGeneratorSpi.engineInit		AEAD or block cipher or key wrap or MAC or stream cipher	configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGenerator.init			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1	symbol
+javax.crypto	KeyGeneratorSpi					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGeneratorSpi.engineGenerateKey			generate-key		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	KeyGeneratorSpi.engineInit			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	Mac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto	Mac.clone		library				symbol
 javax.crypto	Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -1345,26 +1345,26 @@ javax.crypto	NullCipher.unwrap		library				prefix:NullCipher.
 javax.crypto	NullCipher.update		library				prefix:NullCipher.
 javax.crypto	NullCipher.updateAAD		library				prefix:NullCipher.
 javax.crypto	NullCipher.wrap		library				prefix:NullCipher.
-javax.crypto	SealedObject		AEAD or block cipher or key wrap or public-key encryption or stream cipher	encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
-javax.crypto	SealedObject.getAlgorithm		AEAD or block cipher or key wrap or public-key encryption or stream cipher	inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	SealedObject.getObject		AEAD or block cipher or key wrap or public-key encryption or stream cipher	decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	SealedObject			encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-argument:2;mode=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:2	symbol
+javax.crypto	SealedObject.getAlgorithm			inspect		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	SealedObject.getObject			decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	SecretKey		secret key			algorithm=runtime-value;related_material=secret-key	symbol
 javax.crypto	SecretKey.destroy		utility	zeroize			symbol
 javax.crypto	SecretKey.getAlgorithm		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
 javax.crypto	SecretKey.getEncoded		secret key	serialize		algorithm=selected-by-receiver;related_material=secret-key;material_format=raw	symbol
 javax.crypto	SecretKey.getFormat		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
 javax.crypto	SecretKey.isDestroyed		library				symbol
-javax.crypto	SecretKeyFactory		block cipher or KDF or stream cipher			primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.generateSecret		block cipher or KDF or stream cipher	derive-key or parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.getAlgorithm		block cipher or KDF or stream cipher	inspect		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.getInstance		block cipher or KDF or stream cipher			primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-javax.crypto	SecretKeyFactory.getKeySpec		block cipher or KDF or stream cipher	serialize		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory					primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.generateSecret			derive-key or parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.getAlgorithm			inspect		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.getInstance					primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	SecretKeyFactory.getKeySpec			serialize		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto	SecretKeyFactory.getProvider		library				symbol
-javax.crypto	SecretKeyFactory.translateKey		block cipher or KDF or stream cipher	parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi		block cipher or KDF or stream cipher			primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineGenerateSecret		block cipher or KDF or stream cipher	derive-key or parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineGetKeySpec		block cipher or KDF or stream cipher	serialize		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineTranslateKey		block cipher or KDF or stream cipher	parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.translateKey			parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi					primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineGenerateSecret			derive-key or parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineGetKeySpec			serialize		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineTranslateKey			parse		primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto.interfaces	DHKey	FFDH	key			key_bits=runtime-value;related_material=key	symbol
 javax.crypto.interfaces	DHKey.getParams	FFDH	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 javax.crypto.interfaces	DHPrivateKey	FFDH	private key			key_bits=runtime-value;related_material=private-key	symbol
@@ -1391,7 +1391,7 @@ javax.crypto.interfaces	PBEKey.getPassword		password	inspect		related_material=p
 javax.crypto.interfaces	PBEKey.getSalt		salt	inspect		related_material=salt	symbol
 javax.crypto.interfaces	PBEKey.isDestroyed		library				symbol
 javax.crypto.spec	ChaCha20ParameterSpec	ChaCha20	nonce		256	related_material=nonce	symbol
-javax.crypto.spec	ChaCha20ParameterSpec.getCounter	ChaCha20	AEAD or stream cipher	inspect	256		symbol
+javax.crypto.spec	ChaCha20ParameterSpec.getCounter	ChaCha20		inspect	256		symbol
 javax.crypto.spec	ChaCha20ParameterSpec.getNonce	ChaCha20	nonce	inspect	256	related_material=nonce	symbol
 javax.crypto.spec	DESKeySpec	DES	secret key		56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.DES_KEY_LEN	DES	block cipher	inspect	56		symbol
@@ -1399,7 +1399,7 @@ javax.crypto.spec	DESKeySpec.getKey	DES	secret key	inspect	56	related_material=s
 javax.crypto.spec	DESKeySpec.isParityAdjusted	DES	secret key	validate	56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.isWeak	DES	secret key	validate	56	related_material=secret-key	symbol
 javax.crypto.spec	DESedeKeySpec	3DES	secret key			key_bits=runtime-value;related_material=secret-key	symbol
-javax.crypto.spec	DESedeKeySpec.DES_EDE_KEY_LEN	3DES	block cipher or key wrap	inspect			symbol
+javax.crypto.spec	DESedeKeySpec.DES_EDE_KEY_LEN	3DES		inspect			symbol
 javax.crypto.spec	DESedeKeySpec.getKey	3DES	secret key	inspect		key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	DESedeKeySpec.isParityAdjusted	3DES	secret key	validate		key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	DHGenParameterSpec	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
@@ -1852,17 +1852,17 @@ java.security	AlgorithmParameterGenerator.getInstance #1 table jca-algorithm-par
 java.security	AlgorithmParameterGenerator.init #1 integer → key_bits		domain parameters	configure		algorithm=selected-by-receiver;key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security	AlgorithmParameterGeneratorSpi.engineInit #1 integer → key_bits		domain parameters	configure		algorithm=selected-by-receiver;key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security	AlgorithmParameters.getInstance #1 table jca-algorithm-parameters					algorithm=selected-by-argument:1;related_material=selected-by-argument:1	symbol
-java.security	KeyFactory.getInstance #1 table jca-key-algorithms		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
-java.security	KeyPairGenerator.getInstance #1 table jca-key-algorithms		KEM or key agreement or public-key encryption or signature			primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
-java.security	KeyPairGenerator.initialize #1 integer → key_bits		KEM or key agreement or public-key encryption or signature	configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
-java.security	KeyPairGeneratorSpi.initialize #1 integer → key_bits		KEM or key agreement or public-key encryption or signature	configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+java.security	KeyFactory.getInstance #1 table jca-key-algorithms					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
+java.security	KeyPairGenerator.getInstance #1 table jca-key-algorithms					primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1	symbol
+java.security	KeyPairGenerator.initialize #1 integer → key_bits			configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+java.security	KeyPairGeneratorSpi.initialize #1 integer → key_bits			configure		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 java.security	KeyRep #2 table jca-key-algorithm-names		key			algorithm=selected-by-argument:2;related_material=key;material_format=selected-by-argument:3	symbol
 java.security	KeyRep #3 'PKCS#8'		key			algorithm=selected-by-argument:2;related_material=key;material_format=pkcs8	symbol
 java.security	KeyRep #3 'RAW'		key			algorithm=selected-by-argument:2;related_material=key;material_format=raw	symbol
 java.security	KeyRep #3 'X.509'		key			algorithm=selected-by-argument:2;related_material=key;material_format=spki	symbol
 java.security	KeyStore.Builder.newInstance #1 table jca-keystores		key			related_material=key;material_format=selected-by-argument:1	symbol
 java.security	KeyStore.getInstance #1 table jca-keystores		key			related_material=key;material_format=selected-by-argument:1	symbol
-java.security	MessageDigest.getInstance #1 table jca-digests		hash or XOF			primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+java.security	MessageDigest.getInstance #1 table jca-digests					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
 java.security	SecureRandom.getInstance #1 table jca-random		RNG			primitive=rng;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 java.security	Signature.getInstance #1 table jca-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 java.security.cert	CertPathBuilder.getInstance #1 table jca-cert-paths		certificate			algorithm=runtime-value	symbol
@@ -1871,23 +1871,23 @@ java.security.cert	CertificateFactory.getInstance #1 table jca-certificate-facto
 java.security.interfaces	DSAKeyPairGenerator.initialize #1 integer → key_bits	DSA	signature	configure		key_bits=selected-by-argument:1	symbol
 java.security.spec	DSAGenParameterSpec #1 integer → key_bits	DSA	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	ECGenParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
-java.security.spec	MGF1ParameterSpec #1 table jca-digest-hashes	RSAES-OAEP or RSASSA-PSS	public-key encryption or signature			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	MGF1ParameterSpec #1 table jca-digest-hashes	RSAES-OAEP or RSASSA-PSS				key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 java.security.spec	NamedParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	PKCS8EncodedKeySpec #2 table jca-key-algorithm-names		private key			algorithm=selected-by-argument:2;related_material=private-key;material_format=pkcs8	symbol
 java.security.spec	PSSParameterSpec #1 table jca-digest-hashes	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-java.security.spec	RSAKeyGenParameterSpec #1 integer → key_bits	RSA	KEM or public-key encryption or signature			key_bits=selected-by-argument:1	symbol
+java.security.spec	RSAKeyGenParameterSpec #1 integer → key_bits	RSA				key_bits=selected-by-argument:1	symbol
 java.security.spec	X509EncodedKeySpec #2 table jca-key-algorithm-names		public key			algorithm=selected-by-argument:2;related_material=public-key;material_format=spki	symbol
 javax.crypto	Cipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	Cipher.init #1 table cipher-modes		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	CipherSpi.engineInit #1 table cipher-modes		AEAD or block cipher or key wrap or public-key encryption or stream cipher			primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	Cipher.init #1 table cipher-modes					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	CipherSpi.engineInit #1 table cipher-modes					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	KDF.getInstance #1 table jca-kdfs		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 javax.crypto	KEM.getInstance #1 table jca-kems		KEM			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
 javax.crypto	KeyAgreement.getInstance #1 table jca-key-agreements		key agreement			primitive=key-agreement;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1	symbol
-javax.crypto	KeyGenerator.getInstance #1 table jca-key-generators		AEAD or block cipher or key wrap or MAC or stream cipher			primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	KeyGenerator.init #1 integer → key_bits		AEAD or block cipher or key wrap or MAC or stream cipher	configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1	symbol
+javax.crypto	KeyGenerator.getInstance #1 table jca-key-generators					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	KeyGenerator.init #1 integer → key_bits			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1	symbol
 javax.crypto	Mac.getInstance #1 table jca-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 javax.crypto	NullCipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories		block cipher or KDF or stream cipher			primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories					primitive=block-cipher,kdf,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 javax.crypto.spec	DHGenParameterSpec #1 integer → key_bits	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 javax.crypto.spec	OAEPParameterSpec #1 table jca-digest-hashes	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;hash=selected-by-argument:1	symbol
 javax.crypto.spec	PBEKeySpec #4 integer → key_bits		password			key_bits=selected-by-argument:4;related_material=password	symbol
@@ -1895,18 +1895,18 @@ javax.crypto.spec	SecretKeySpec #2 table jca-secret-key-algorithms		secret key		
 javax.net.ssl	KeyManagerFactory.getInstance #1 table jsse-managers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 javax.net.ssl	SSLContext.getInstance #1 table jsse-protocols		protocol			protocol=selected-by-argument:1;version=selected-by-argument:1	symbol
 javax.net.ssl	TrustManagerFactory.getInstance #1 table jsse-managers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-javax.crypto	table cipher-modes: 1		AEAD or block cipher or key wrap or public-key encryption or stream cipher	encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: 2		AEAD or block cipher or key wrap or public-key encryption or stream cipher	decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: 3		AEAD or block cipher or key wrap or public-key encryption or stream cipher	wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: 4		AEAD or block cipher or key wrap or public-key encryption or stream cipher	unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: Cipher.DECRYPT_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: Cipher.ENCRYPT_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: Cipher.UNWRAP_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: Cipher.WRAP_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: NullCipher.DECRYPT_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: NullCipher.ENCRYPT_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: NullCipher.UNWRAP_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	table cipher-modes: NullCipher.WRAP_MODE		AEAD or block cipher or key wrap or public-key encryption or stream cipher	wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: 1			encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: 2			decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: 3			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: 4			unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: Cipher.DECRYPT_MODE			decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: Cipher.ENCRYPT_MODE			encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: Cipher.UNWRAP_MODE			unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: Cipher.WRAP_MODE			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: NullCipher.DECRYPT_MODE			decrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: NullCipher.ENCRYPT_MODE			encrypt		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: NullCipher.UNWRAP_MODE			unwrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+javax.crypto	table cipher-modes: NullCipher.WRAP_MODE			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.10040.4.1'	DSA	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.10045.2.1'	EC	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.113549.1.1.10'	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
@@ -2091,61 +2091,61 @@ java.security.spec	table jca-curves: 'x25519'	X25519	domain parameters		128	curv
 java.security.spec	table jca-curves: 'x448'	X448	domain parameters		224	curve=Curve448;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x9.62 prime192v1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x9.62 prime256v1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2	public-key encryption or signature			key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5	public-key encryption or signature			key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: '1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'md2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2	public-key encryption or signature			key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: 'md5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5	public-key encryption or signature			key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2	public-key encryption or signature			key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5	public-key encryption or signature			key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha-1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha-224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha-256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha-384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-224'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-256'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-384'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-512'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'shake128'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'shake128-256'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'shake256'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: 'shake256-512'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256	public-key encryption or signature			key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: '1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'md2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: 'md5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha-1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha-224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha-256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha-384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-224'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-256'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-384'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-512'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'shake128'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'shake128-256'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'shake256'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: 'shake256-512'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
 java.security	table jca-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol
 java.security	table jca-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash	symbol
 java.security	table jca-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash	symbol
@@ -2287,9 +2287,9 @@ java.security	table jca-key-algorithm-names: 'x25519'	X25519	key		128	related_ma
 java.security	table jca-key-algorithm-names: 'x448'	X448	key		224	related_material=key;material_format=selected-by-argument:3	symbol
 java.security	table jca-key-algorithm-names: 'xdh'	X25519 or X448	key		128 or 224	related_material=key;material_format=selected-by-argument:3	symbol
 java.security	table jca-key-algorithms: '1.2.840.10040.4.1'	DSA	signature			primitive=signature	symbol
-java.security	table jca-key-algorithms: '1.2.840.10045.2.1'	EC	key agreement or signature			primitive=key-agreement,signature	symbol
-java.security	table jca-key-algorithms: '1.2.840.113549.1.1'	RSA	KEM or public-key encryption or signature			primitive=kem,public-key-encryption,signature	symbol
-java.security	table jca-key-algorithms: '1.2.840.113549.1.1.1'	RSA	KEM or public-key encryption or signature			primitive=kem,public-key-encryption,signature	symbol
+java.security	table jca-key-algorithms: '1.2.840.10045.2.1'	EC				primitive=key-agreement,signature	symbol
+java.security	table jca-key-algorithms: '1.2.840.113549.1.1'	RSA				primitive=kem,public-key-encryption,signature	symbol
+java.security	table jca-key-algorithms: '1.2.840.113549.1.1.1'	RSA				primitive=kem,public-key-encryption,signature	symbol
 java.security	table jca-key-algorithms: '1.2.840.113549.1.1.10'	RSASSA-PSS	signature			primitive=signature	symbol
 java.security	table jca-key-algorithms: '1.2.840.113549.1.3.1'	FFDH	key agreement			primitive=key-agreement	symbol
 java.security	table jca-key-algorithms: '1.2.840.113549.1.9.16.3.17'	LMS	signature			primitive=signature	symbol
@@ -2307,11 +2307,11 @@ java.security	table jca-key-algorithms: '2.16.840.1.101.3.4.4.3'	ML-KEM-1024	KEM
 java.security	table jca-key-algorithms: 'dh'	FFDH	key agreement			primitive=key-agreement	symbol
 java.security	table jca-key-algorithms: 'diffiehellman'	FFDH	key agreement			primitive=key-agreement	symbol
 java.security	table jca-key-algorithms: 'dsa'	DSA	signature			primitive=signature	symbol
-java.security	table jca-key-algorithms: 'ec'	EC	key agreement or signature			primitive=key-agreement,signature	symbol
+java.security	table jca-key-algorithms: 'ec'	EC				primitive=key-agreement,signature	symbol
 java.security	table jca-key-algorithms: 'ed25519'	Ed25519	signature		128	primitive=signature	symbol
 java.security	table jca-key-algorithms: 'ed448'	Ed448	signature		224	primitive=signature	symbol
 java.security	table jca-key-algorithms: 'eddsa'	EdDSA	signature			primitive=signature	symbol
-java.security	table jca-key-algorithms: 'ellipticcurve'	EC	key agreement or signature			primitive=key-agreement,signature	symbol
+java.security	table jca-key-algorithms: 'ellipticcurve'	EC				primitive=key-agreement,signature	symbol
 java.security	table jca-key-algorithms: 'hss/lms'	LMS	signature			primitive=signature	symbol
 java.security	table jca-key-algorithms: 'ml-dsa'	ML-DSA	signature			primitive=signature	symbol
 java.security	table jca-key-algorithms: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
@@ -2322,9 +2322,9 @@ java.security	table jca-key-algorithms: 'ml-kem-1024'	ML-KEM-1024	KEM		256	primi
 java.security	table jca-key-algorithms: 'ml-kem-512'	ML-KEM-512	KEM		128	primitive=kem	symbol
 java.security	table jca-key-algorithms: 'ml-kem-768'	ML-KEM-768	KEM		192	primitive=kem	symbol
 java.security	table jca-key-algorithms: 'oid.1.2.840.10040.4.1'	DSA	signature			primitive=signature	symbol
-java.security	table jca-key-algorithms: 'oid.1.2.840.10045.2.1'	EC	key agreement or signature			primitive=key-agreement,signature	symbol
-java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.1'	RSA	KEM or public-key encryption or signature			primitive=kem,public-key-encryption,signature	symbol
-java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.1.1'	RSA	KEM or public-key encryption or signature			primitive=kem,public-key-encryption,signature	symbol
+java.security	table jca-key-algorithms: 'oid.1.2.840.10045.2.1'	EC				primitive=key-agreement,signature	symbol
+java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.1'	RSA				primitive=kem,public-key-encryption,signature	symbol
+java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.1.1'	RSA				primitive=kem,public-key-encryption,signature	symbol
 java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.1.10'	RSASSA-PSS	signature			primitive=signature	symbol
 java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.3.1'	FFDH	key agreement			primitive=key-agreement	symbol
 java.security	table jca-key-algorithms: 'oid.1.2.840.113549.1.9.16.3.17'	LMS	signature			primitive=signature	symbol
@@ -2340,7 +2340,7 @@ java.security	table jca-key-algorithms: 'oid.2.16.840.1.101.3.4.4.1'	ML-KEM-512	
 java.security	table jca-key-algorithms: 'oid.2.16.840.1.101.3.4.4.2'	ML-KEM-768	KEM		192	primitive=kem	symbol
 java.security	table jca-key-algorithms: 'oid.2.16.840.1.101.3.4.4.3'	ML-KEM-1024	KEM		256	primitive=kem	symbol
 java.security	table jca-key-algorithms: 'pss'	RSASSA-PSS	signature			primitive=signature	symbol
-java.security	table jca-key-algorithms: 'rsa'	RSA	KEM or public-key encryption or signature			primitive=kem,public-key-encryption,signature	symbol
+java.security	table jca-key-algorithms: 'rsa'	RSA				primitive=kem,public-key-encryption,signature	symbol
 java.security	table jca-key-algorithms: 'rsassa-pss'	RSASSA-PSS	signature			primitive=signature	symbol
 java.security	table jca-key-algorithms: 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
 java.security	table jca-key-algorithms: 'x448'	X448	key agreement		224	primitive=key-agreement	symbol
@@ -2353,15 +2353,15 @@ javax.crypto	table jca-key-generators: '1.2.840.113549.2.7'	HMAC-SHA-1	MAC			pri
 javax.crypto	table jca-key-generators: '1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-224	symbol
 javax.crypto	table jca-key-generators: '1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-256	symbol
 javax.crypto	table jca-key-generators: '1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.1'	AES	AEAD or block cipher or key wrap or MAC			primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-224	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-256	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-384	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-512	symbol
-javax.crypto	table jca-key-generators: 'aes'	AES	AEAD or block cipher or key wrap or MAC			primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-key-generators: 'aes'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'arcfour'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'blowfish'	Blowfish	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: 'chacha20'	ChaCha20	AEAD or stream cipher		256	primitive=aead,stream-cipher;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-key-generators: 'chacha20'	ChaCha20			256	primitive=aead,stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'des'	DES	block cipher		56	primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'desede'	3DES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'hmacmd5'	HMAC-MD5	MAC			primitive=mac;key_bits=set-elsewhere;hash=MD5	symbol
@@ -2384,7 +2384,7 @@ javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.7'	HMAC-SHA-1	MAC		
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-224	symbol
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-256	symbol
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.1'	AES	AEAD or block cipher or key wrap or MAC			primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-224	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-256	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-384	symbol
@@ -2497,18 +2497,18 @@ javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.12.1.6'	RC2	b
 javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.5.12'	PBKDF2-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 javax.crypto	table jca-secret-key-factories: 'oid.1.2.840.113549.1.5.3'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
 javax.crypto	table jca-secret-key-factories: 'pbe'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_128'	PBES2-SHA-1	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-1	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_256'	PBES2-SHA-1	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-1	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_128'	PBES2-SHA-224	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_256'	PBES2-SHA-224	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_128'	PBES2-SHA-256	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_256'	PBES2-SHA-256	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_128'	PBES2-SHA-512-224	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_256'	PBES2-SHA-512-224	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512-224	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_128'	PBES2-SHA-512-256	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_256'	PBES2-SHA-512-256	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512-256	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_128'	PBES2-SHA-512	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512	symbol
-javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_256'	PBES2-SHA-512	block cipher or KDF			primitive=block-cipher,kdf;hash=SHA-512	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_128'	PBES2-SHA-1				primitive=block-cipher,kdf;hash=SHA-1	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha1andaes_256'	PBES2-SHA-1				primitive=block-cipher,kdf;hash=SHA-1	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_128'	PBES2-SHA-224				primitive=block-cipher,kdf;hash=SHA-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha224andaes_256'	PBES2-SHA-224				primitive=block-cipher,kdf;hash=SHA-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_128'	PBES2-SHA-256				primitive=block-cipher,kdf;hash=SHA-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha256andaes_256'	PBES2-SHA-256				primitive=block-cipher,kdf;hash=SHA-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_128'	PBES2-SHA-512-224				primitive=block-cipher,kdf;hash=SHA-512-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/224andaes_256'	PBES2-SHA-512-224				primitive=block-cipher,kdf;hash=SHA-512-224	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_128'	PBES2-SHA-512-256				primitive=block-cipher,kdf;hash=SHA-512-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512/256andaes_256'	PBES2-SHA-512-256				primitive=block-cipher,kdf;hash=SHA-512-256	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_128'	PBES2-SHA-512				primitive=block-cipher,kdf;hash=SHA-512	symbol
+javax.crypto	table jca-secret-key-factories: 'pbewithhmacsha512andaes_256'	PBES2-SHA-512				primitive=block-cipher,kdf;hash=SHA-512	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithmd5anddes'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithmd5andtripledes'	3DES	block cipher			primitive=block-cipher	symbol
 javax.crypto	table jca-secret-key-factories: 'pbewithsha1anddesede'	3DES-3KEY	block cipher		112	primitive=block-cipher	symbol

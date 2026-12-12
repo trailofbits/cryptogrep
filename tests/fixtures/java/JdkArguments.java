@@ -24,10 +24,10 @@ class JdkArguments {
         Cipher.getInstance("AES/CBC");  // expect:  |  |  |
         Signature.getInstance("SHA1withRSA");  // expect: RSASSA-PKCS1-SHA-1 | signature |  |
         Mac.getInstance("HmacSHA256");  // expect: HMAC-SHA-256 | MAC |  |
-        KeyGenerator.getInstance("AES").init(128);  // expect: AES | AEAD or block cipher or key wrap or MAC |  |, AES-128 | AEAD or block cipher or key wrap or MAC | configure | 128
-        KeyPairGenerator.getInstance("EC").initialize(new ECGenParameterSpec("secp256r1"));  // expect: EC | key agreement or signature |  |, EC-P-256 | key agreement or signature | configure | 128, EC-P-256 | domain parameters |  | 128
+        KeyGenerator.getInstance("AES").init(128);  // expect: AES | |  |, AES-128 | | configure | 128
+        KeyPairGenerator.getInstance("EC").initialize(new ECGenParameterSpec("secp256r1"));  // expect: EC | |  |, EC-P-256 | | configure | 128, EC-P-256 | domain parameters |  | 128
         new PBEKeySpec(pw, salt, 1000, 256);  // expect:  | password |  |
-        KeyFactory.getInstance("RSA").getKeySpec(k, RSAPublicKeySpec.class).getModulus();  // expect: RSA | KEM or public-key encryption or signature |  |, RSA | key | serialize |, RSA | public key | inspect |, RSA | public key |  |
+        KeyFactory.getInstance("RSA").getKeySpec(k, RSAPublicKeySpec.class).getModulus();  // expect: RSA | |  |, RSA | key | serialize |, RSA | public key | inspect |, RSA | public key |  |
         SecureRandom.getInstance("SHA1PRNG");  // expect: SHA1PRNG | RNG |  |
         KeyStore.getInstance("JKS");  // expect:  | key |  |
     }

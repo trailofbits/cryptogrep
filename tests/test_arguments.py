@@ -8,12 +8,15 @@ import pytest
 
 from cryptogrep.arguments import Resolved, resolve
 from cryptogrep.catalog import Catalog, CatalogError
-from cryptogrep.classification import Columns, Facts, Unknown
+from cryptogrep.classification import Classification, Columns, Facts, Unknown
 from cryptogrep.model import (
+    Argument,
+    ArrayValue,
     Evidence,
     Literal,
     LocalOrigin,
     Location,
+    ObjectValue,
     SiteValue,
     SourceFile,
     Symbol,
@@ -574,7 +577,7 @@ FILE = SourceFile(Path("/src/main.go"), LocalOrigin())
 
 def call(
     name: str,
-    *arguments: Literal | SiteValue | None,
+    *arguments: Argument | None,
     receiver: SiteValue | None = None,
     module: str = "m",
 ) -> UsageSite:
@@ -916,3 +919,295 @@ def test_a_fact_the_algorithm_could_have_stays_unknown() -> None:
     [_, [seal]] = resolved(call("NewCipher"), call("Seal", receiver=SiteValue(0)))
     assert seal.classification is not None
     assert seal.classification.mode == Unknown("selected-by-receiver")
+
+
+# Object and array values ---------------------------------------------------
+
+OBJECT_SYMBOLS: dict[str, Any] = {
+    "Generate": {
+        "primitive": ["aead", "block-cipher", "mac"],
+        "operation": "generate-key",
+        "algorithm": unknown(1),
+        "key_bits": unknown(1),
+        "mode": unknown(1),
+        "hash": unknown(1),
+        "arguments": {"1": {"table": "algorithm"}},
+    },
+    "Verify": {
+        "primitive": ["mac", "signature"],
+        "operation": "verify",
+        "algorithm": unknown(1),
+        "hash": unknown(1),
+        "curve": unknown(1),
+        "arguments": {"1": {"items": {"table": "jws"}}},
+    },
+    "Options": {
+        "primitive": ["mac", "signature"],
+        "operation": "verify",
+        "algorithm": unknown(1),
+        "hash": unknown(1),
+        "curve": unknown(1),
+        "arguments": {"1": {"properties": {"algorithms": {"items": {"table": "jws"}}}}},
+    },
+    "Encrypt": {
+        "algorithm": unknown(1),
+        "padding": unknown(1),
+        "hash": unknown(1),
+        "operation": "encrypt",
+        "arguments": {
+            "1": {
+                "properties": {
+                    "padding": {
+                        "constants": {
+                            "PAD_PKCS1": {
+                                "algorithm": "RSAES-PKCS1",
+                                "padding": "pkcs1v15",
+                            },
+                        }
+                    },
+                    "hash": {"strings": {"sha1": {"hash": "SHA-1"}}},
+                }
+            }
+        },
+    },
+    "Sha256": {"algorithm": "SHA-256", "operation": "hash"},
+    "PAD_PKCS1": {},
+}
+OBJECT_TABLES: dict[str, Any] = {
+    "algorithm": {
+        "case": "insensitive",
+        "strings": {
+            "AES-GCM": {"primitive": "aead", "algorithm": "AES", "mode": "gcm"},
+            "AES-CBC": {"primitive": "block-cipher", "algorithm": "AES", "mode": "cbc"},
+            "HMAC": {"primitive": "mac", "algorithm": "HMAC"},
+        },
+        "properties": {
+            "name": {"table": "algorithm"},
+            "length": {"integer": "key_bits"},
+            "hash": {"table": "hash"},
+            "other": {"table": "algorithm"},
+        },
+    },
+    "hash": {
+        "case": "insensitive",
+        "strings": {"SHA-256": {"hash": "SHA-256"}, "SHA-1": {"hash": "SHA-1"}},
+        "properties": {"name": {"table": "hash"}},
+    },
+    "jws": {
+        "strings": {
+            "HS256": {"primitive": "mac", "algorithm": "HMAC", "hash": "SHA-256"},
+            "ES256": {
+                "primitive": "signature",
+                "algorithm": "ECDSA",
+                "curve": "P-256",
+                "hash": "SHA-256",
+            },
+        }
+    },
+}
+
+
+def object_catalog() -> Catalog:
+    catalog = Catalog()
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"version": "1", "symbols": sorted(OBJECT_SYMBOLS)}},
+        },
+        "'lib.json'",
+    )
+    catalog.add_classification(
+        {
+            "library": "lib",
+            "version": 3,
+            "tables": OBJECT_TABLES,
+            "modules": {"m": {"symbols": OBJECT_SYMBOLS}},
+        },
+        "'f.json'",
+    )
+    return catalog
+
+
+def obj(**properties: Argument | None) -> ObjectValue:
+    return ObjectValue(tuple(properties.items()))
+
+
+def resolved_objects(*sites: UsageSite) -> list[list[Resolved]]:
+    return resolve(object_catalog(), list(sites))
+
+
+def object_cells(*sites: UsageSite) -> list[tuple[str, str, str]]:
+    return cells(resolved_objects(*sites)[-1])
+
+
+def test_properties_fill_facts() -> None:
+    assert object_cells(
+        call("Generate", obj(name=Literal("AES-GCM"), length=Literal(256)))
+    ) == [("AES-256-GCM", "generate-key", "256")]
+    # Not a key length of AES: the length is left out.
+    assert object_cells(
+        call("Generate", obj(name=Literal("AES-GCM"), length=Literal(100)))
+    ) == [("AES-GCM", "generate-key", "")]
+
+
+def test_property_order_does_not_matter() -> None:
+    assert object_cells(
+        call("Generate", obj(length=Literal(128), name=Literal("aes-cbc")))
+    ) == [("AES-128-CBC", "generate-key", "128")]
+
+
+def test_self_referencing_table() -> None:
+    flat = obj(name=Literal("HMAC"), hash=Literal("SHA-256"))
+    nested = obj(name=Literal("HMAC"), hash=obj(name=Literal("SHA-256")))
+    assert object_cells(call("Generate", flat)) == object_cells(
+        call("Generate", nested)
+    )
+    assert object_cells(call("Generate", nested))[0][0] == "HMAC-SHA-256"
+
+
+def test_conflicting_properties_leave_fact_unknown() -> None:
+    [result] = resolved_objects(
+        call("Generate", obj(name=Literal("AES-GCM"), other=Literal("HMAC")))
+    )[-1:][0]
+    assert isinstance(result.classification, Classification)
+    assert isinstance(result.classification.algorithm, Unknown)
+
+
+def test_string_still_works_with_properties() -> None:
+    assert object_cells(call("Generate", Literal("AES-GCM"))) == object_cells(
+        call("Generate", obj(name=Literal("AES-GCM")))
+    )
+
+
+def test_unlisted_and_missing_properties_select_nothing() -> None:
+    assert object_cells(call("Generate", obj(iv=Literal("x"), name=None))) == [
+        ("", "generate-key", "")
+    ]
+
+
+def test_items_are_uses() -> None:
+    algorithms = ArrayValue((Literal("HS256"), Literal("none"), None, Literal("ES256")))
+    assert object_cells(call("Verify", algorithms)) == [
+        ("HMAC-SHA-256", "verify", ""),
+        ("ECDSA-P-256-SHA-256", "verify", "128"),
+    ]
+    assert object_cells(call("Verify", ArrayValue((Literal("x"),)))) == [
+        ("", "verify", "")
+    ]
+
+
+def test_items_of_a_property() -> None:
+    options = obj(algorithms=ArrayValue((Literal("HS256"),)))
+    assert object_cells(call("Options", options)) == [("HMAC-SHA-256", "verify", "")]
+
+
+def test_property_with_constant() -> None:
+    assert object_cells(
+        call("PAD_PKCS1"), call("Encrypt", obj(padding=SiteValue(0)))
+    ) == [("RSAES-PKCS1", "encrypt", "")]
+
+
+def test_property_with_site_transfer() -> None:
+    [found] = resolved_objects(call("Sha256"), call("Encrypt", obj(hash=SiteValue(0))))[
+        1
+    ]
+    assert isinstance(found.classification, Classification)
+    assert found.classification.hash == "SHA-256"
+
+
+def test_evidence_property_path() -> None:
+    [found] = resolved_objects(
+        call("Generate", obj(name=Literal("HMAC"), hash=obj(name=Literal("SHA-1"))))
+    )[0]
+    assert found.evidence == (
+        Evidence(1, "HMAC", None, None, "name"),
+        Evidence(1, "SHA-1", None, None, "hash.name"),
+    )
+    assert [e.to_dict() for e in found.evidence] == [
+        {"position": 1, "property": "name", "value": "HMAC"},
+        {"position": 1, "property": "hash.name", "value": "SHA-1"},
+    ]
+
+
+def test_properties_rule_must_select() -> None:
+    assert error(
+        {
+            "Get": {
+                "algorithm": unknown(1),
+                "arguments": {
+                    "1": {"properties": {"mode": {"strings": {"x": {"mode": "gcm"}}}}}
+                },
+            }
+        }
+    ) == (
+        "'f.json': modules.m.symbols.Get.arguments.1.properties.mode.strings.x: "
+        "'mode' is not selected by argument 1 of modules.m.symbols.Get"
+    )
+
+
+def test_property_rule_names_a_missing_table() -> None:
+    assert error(
+        {
+            "Get": {
+                "algorithm": unknown(1),
+                "arguments": {"1": {"properties": {"name": {"table": "t"}}}},
+            }
+        }
+    ) == (
+        "'f.json': modules.m.symbols.Get.arguments.1.properties.name.table: "
+        "no table 't' in this file"
+    )
+
+
+def test_self_reference_needs_values() -> None:
+    assert (
+        error(
+            {"Get": {"algorithm": unknown(1), "arguments": {"1": {"table": "t"}}}},
+            tables={"t": {"properties": {"name": {"table": "t"}}}},
+        )
+        == "'f.json': tables.t: gives no values, only rules that refer to this table"
+    )
+
+
+def test_items_with_split_is_an_error() -> None:
+    assert (
+        error(
+            {
+                "Get": {
+                    "algorithm": unknown(1),
+                    "arguments": {
+                        "1": {
+                            "split": {"separator": ":", "join": "list"},
+                            "strings": {"a": [{"algorithm": "AES"}]},
+                            "items": {"strings": {"a": {"algorithm": "AES"}}},
+                        }
+                    },
+                }
+            }
+        )
+        == "'f.json': modules.m.symbols.Get.arguments.1.items: "
+        "not used together with 'split'"
+    )
+
+
+@pytest.mark.parametrize(
+    ("rule", "message"),
+    [
+        (
+            {"properties": {}},
+            "modules.m.symbols.Get.arguments.1.properties: must be a non-empty "
+            "object of property names and argument rules",
+        ),
+        (
+            {"case": "insensitive"},
+            'modules.m.symbols.Get.arguments.1: must be {"table": "<name>"} or '
+            "an object with 'strings', 'whole', 'integers', 'constants', 'integer', "
+            "'case', 'split', 'properties' or 'items'",
+        ),
+    ],
+)
+def test_schema_messages_for_properties(rule: dict[str, Any], message: str) -> None:
+    assert error({"Get": {"algorithm": unknown(1), "arguments": {"1": rule}}}) == (
+        f"'f.json': {message}"
+    )

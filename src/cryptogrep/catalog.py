@@ -16,8 +16,8 @@ from .classification import (
     Classification,
     Columns,
     Rules,
-    ValueTable,
     check_rules,
+    value_tables,
 )
 from .model import Symbol, TypeRef
 from .registry import Registry, default_registry
@@ -277,9 +277,7 @@ class Catalog:
                     raise CatalogError(
                         f"{source}: modules.{module}.{rule}: also classified in {other}"
                     )
-        tables = {
-            name: ValueTable.from_data(table) for name, table in tables_data.items()
-        }
+        tables = value_tables(data)
         for module, entry in modules.items():
             key = (library, module)
             for rule in _rule_names(entry):

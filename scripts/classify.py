@@ -35,6 +35,7 @@ from cryptogrep.classification import (
     Unknown,
     ValueTable,
     columns,
+    value_tables,
 )
 from cryptogrep.registry import Registry, default_registry, normalise
 from cryptogrep.scanner import BUILTIN_CATALOGS
@@ -112,10 +113,7 @@ def load(catalogs: Path, language: str, library: str, file: Path | None) -> Libr
         result.errors.append(str(e))
         return result
     classification = json.loads(path.read_text())
-    result.tables = {
-        name: ValueTable.from_data(table)
-        for name, table in classification.get("tables", {}).items()
-    }
+    result.tables = value_tables(classification)
     for module, entry in classification["modules"].items():
         result.rules[module] = Rules.from_data(entry, result.tables)
         result.reviewed[module] = entry.get("version")

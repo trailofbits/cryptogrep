@@ -534,7 +534,7 @@
             }
         },
         "value_table": {
-            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names, with 'parts' the allowed numbers of names; 'whole' lists names that are looked up as a whole before a string is split.",
+            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names, with 'parts' the allowed numbers of names; 'whole' lists names that are looked up as a whole before a string is split. 'properties' reads an object argument: each listed property's value is looked up with its own rule, and the results together fill the facts. 'items' reads an array argument: each element is looked up, and each one found is a use of its own.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -558,6 +558,13 @@
                 },
                 "constants": {
                     "$ref": "#/$defs/values"
+                },
+                "properties": {
+                    "$ref": "#/$defs/properties"
+                },
+                "items": {
+                    "$ref": "#/$defs/argument_rule",
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
                 }
             },
             "anyOf": [
@@ -580,9 +587,19 @@
                     "required": [
                         "integer"
                     ]
+                },
+                {
+                    "required": [
+                        "properties"
+                    ]
+                },
+                {
+                    "required": [
+                        "items"
+                    ]
                 }
             ],
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case' or 'split'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
         },
         "argument_rule": {
             "type": "object",
@@ -612,6 +629,13 @@
                 },
                 "constants": {
                     "$ref": "#/$defs/values"
+                },
+                "properties": {
+                    "$ref": "#/$defs/properties"
+                },
+                "items": {
+                    "$ref": "#/$defs/argument_rule",
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
                 }
             },
             "if": {
@@ -643,10 +667,20 @@
                         "required": [
                             "integer"
                         ]
+                    },
+                    {
+                        "required": [
+                            "properties"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "items"
+                        ]
                     }
                 ]
             },
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case' or 'split'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
         },
         "values": {
             "type": "object",
@@ -788,6 +822,17 @@
         "case": {
             "const": "insensitive",
             "x-error": "must be \"insensitive\""
+        },
+        "properties": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/argument_rule"
+            },
+            "x-error": "must be a non-empty object of property names and argument rules"
         }
     },
     "x-error": "must be a JSON object"

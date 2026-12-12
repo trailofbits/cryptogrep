@@ -376,7 +376,10 @@ class ValueTable:
     a use (`merge` false) or together one (`merge` true); with `parts`, a
     list of any other number of names selects nothing. A string listed
     in `whole` is looked up as a whole before it is split: names whose parts
-    do not add up to their meaning.
+    do not add up to their meaning. `properties` are the rules for the
+    properties of an object argument, by name, whose results together fill
+    the facts; `items` is the rule for each element of an array argument,
+    each element that it finds a use of its own.
     """
 
     strings: Mapping[str, Outcome]
@@ -388,16 +391,26 @@ class ValueTable:
     merge: bool = False
     parts: frozenset[int] | None = None
     whole: Mapping[str, Outcome] = dataclasses.field(default_factory=dict)
+    properties: Mapping[str, Rule] = dataclasses.field(default_factory=dict)
+    items: Rule | None = None
 
     @staticmethod
-    def from_data(data: Mapping[str, Any]) -> ValueTable:
-        """Builds a table from a schema-valid value table."""
+    def from_data(
+        data: Mapping[str, Any], tables: Mapping[str, ValueTable] | None = None
+    ) -> ValueTable:
+        """
+        Builds a table from a schema-valid value table, whose property and
+        item rules may name the `tables` of its file (looked up when used,
+        since a table may name itself).
+        """
+        tables = {} if tables is None else tables
         insensitive = data.get("case") == "insensitive"
         integer = data.get("integer")
         unit = None
         if integer is not None:
             unit = 8 if isinstance(integer, dict) and integer["unit"] == "bytes" else 1
         split = data.get("split")
+        items = data.get("items")
         return ValueTable(
             strings={
                 key.casefold() if insensitive else key: _outcome(value)
@@ -421,6 +434,11 @@ class ValueTable:
                 key.casefold() if insensitive else key: _outcome(value)
                 for key, value in data.get("whole", {}).items()
             },
+            properties={
+                name: _rule(rule, tables)
+                for name, rule in data.get("properties", {}).items()
+            },
+            items=None if items is None else _rule(items, tables),
         )
 
     def string(self, text: str) -> Outcome | None:
@@ -430,6 +448,41 @@ class ValueTable:
     def whole_string(self, text: str) -> Outcome | None:
         """The outcome of a string as a whole, before it is split."""
         return self.whole.get(text.casefold() if self.case_insensitive else text)
+
+
+@dataclass(frozen=True)
+class TableName:
+    """A rule that names a table of its file, which is looked up when used."""
+
+    name: str
+    tables: Mapping[str, ValueTable] = dataclasses.field(compare=False, repr=False)
+
+    @property
+    def table(self) -> ValueTable:
+        return self.tables[self.name]
+
+
+# A rule for a property or an element: a table, or the name of one.
+Rule: TypeAlias = "ValueTable | TableName"
+
+
+def rule_table(rule: Rule) -> ValueTable:
+    """The table a rule is or names."""
+    return rule.table if isinstance(rule, TableName) else rule
+
+
+def _rule(data: Mapping[str, Any], tables: Mapping[str, ValueTable]) -> Rule:
+    if "table" in data:
+        return TableName(data["table"], tables)
+    return ValueTable.from_data(data, tables)
+
+
+def value_tables(data: Mapping[str, Any]) -> dict[str, ValueTable]:
+    """The value tables of a schema-valid classification file, by name."""
+    tables: dict[str, ValueTable] = {}
+    for name, table in data.get("tables", {}).items():
+        tables[name] = ValueTable.from_data(table, tables)
+    return tables
 
 
 # The argument rules of a classification, by 1-based position.
@@ -453,7 +506,7 @@ def argument_rules(
     return {
         int(position): tables[rule["table"]]
         if "table" in rule
-        else ValueTable.from_data(rule)
+        else ValueTable.from_data(rule, tables)
         for position, rule in data.get("arguments", {}).items()
     }
 
@@ -652,7 +705,7 @@ class _Arguments:
                 and value.get("unknown") == "selected-by-argument"
                 and value.get("argument") == position
             }
-            table, path = argument, where
+            table, path, seen = argument, where, frozenset[str]()
             if "table" in argument:
                 name = argument["table"]
                 if name not in self.tables:
@@ -660,48 +713,127 @@ class _Arguments:
                         f"{source}: {where}.table: no table '{name}' in this file"
                     )
                 table, path = self.tables[name], f"tables.{name}"
+                seen = frozenset({name})
             # A rule whose values all replace the classification needs no
             # fact to fill.
-            replaces = "integer" not in table and all(
-                isinstance(value, list)
-                for kind in VALUE_KINDS
-                for value in table.get(kind, {}).values()
+            replaces = (
+                "integer" not in table
+                and "properties" not in table
+                and "items" not in table
+                and all(
+                    isinstance(value, list)
+                    for kind in VALUE_KINDS
+                    for value in table.get(kind, {}).values()
+                )
             )
             if not selected and not replaces:
                 raise CatalogError(
                     f"{source}: {where}: argument {position} selects no fact "
                     "of this classification"
                 )
-            integer = table.get("integer")
-            if integer is not None:
-                fact = integer if isinstance(integer, str) else integer["fact"]
-                if fact != "key_bits":
-                    raise CatalogError(
-                        f"{source}: {path}.integer: '{fact}' cannot be read "
-                        "from an integer"
-                    )
-                if fact not in selected:
-                    raise CatalogError(
-                        f"{source}: {path}.integer: '{fact}' is not selected by "
-                        f"argument {position} of {rule}"
-                    )
-            if "whole" in table and "split" not in table:
+            self.check_table(table, path, rule, data, position, selected, seen)
+
+    def check_table(
+        self,
+        table: Mapping[str, Any],
+        path: str,
+        rule: str,
+        data: Mapping[str, Any],
+        position: int,
+        selected: set[str],
+        seen: frozenset[str],
+    ) -> None:
+        """
+        Checks a rule of argument `position` of the classification `data` at
+        `rule`, and the rules of its properties and items; `seen` are the
+        named tables being checked, which a rule may name again.
+        """
+        source = self.source
+        if path.startswith("tables.") and not self.gives_values(table, seen):
+            raise CatalogError(
+                f"{source}: {path}: gives no values, only rules that refer "
+                "to this table"
+            )
+        integer = table.get("integer")
+        if integer is not None:
+            fact = integer if isinstance(integer, str) else integer["fact"]
+            if fact != "key_bits":
                 raise CatalogError(
-                    f"{source}: {path}.whole: only used together with 'split'"
+                    f"{source}: {path}.integer: '{fact}' cannot be read from an integer"
                 )
-            if table.get("case") == "insensitive":
-                for kind in ("strings", "whole"):
-                    _check_folded(table.get(kind, {}), f"{source}: {path}.{kind}")
-            for kind in VALUE_KINDS:
-                for name, value in table.get(kind, {}).items():
-                    if kind == "constants" and name not in self.library_symbols:
-                        raise CatalogError(
-                            f"{source}: {path}.constants.{name}: not a symbol "
-                            f"of library '{self.library}'"
-                        )
-                    self.check_value(
-                        f"{path}.{kind}.{name}", value, rule, data, position, selected
+            if fact not in selected:
+                raise CatalogError(
+                    f"{source}: {path}.integer: '{fact}' is not selected by "
+                    f"argument {position} of {rule}"
+                )
+        if "whole" in table and "split" not in table:
+            raise CatalogError(
+                f"{source}: {path}.whole: only used together with 'split'"
+            )
+        if "items" in table and "split" in table:
+            raise CatalogError(
+                f"{source}: {path}.items: not used together with 'split'"
+            )
+        if table.get("case") == "insensitive":
+            for kind in ("strings", "whole"):
+                _check_folded(table.get(kind, {}), f"{source}: {path}.{kind}")
+        for kind in VALUE_KINDS:
+            for name, value in table.get(kind, {}).items():
+                if kind == "constants" and name not in self.library_symbols:
+                    raise CatalogError(
+                        f"{source}: {path}.constants.{name}: not a symbol "
+                        f"of library '{self.library}'"
                     )
+                self.check_value(
+                    f"{path}.{kind}.{name}", value, rule, data, position, selected
+                )
+        rules = [
+            (f"{path}.properties.{name}", inner)
+            for name, inner in table.get("properties", {}).items()
+        ]
+        if "items" in table:
+            rules.append((f"{path}.items", table["items"]))
+        for where, inner in rules:
+            if "table" not in inner:
+                self.check_table(inner, where, rule, data, position, selected, seen)
+                continue
+            name = inner["table"]
+            if name not in self.tables:
+                raise CatalogError(
+                    f"{source}: {where}.table: no table '{name}' in this file"
+                )
+            if name not in seen:
+                self.check_table(
+                    self.tables[name],
+                    f"tables.{name}",
+                    rule,
+                    data,
+                    position,
+                    selected,
+                    seen | {name},
+                )
+
+    def gives_values(self, table: Mapping[str, Any], seen: frozenset[str]) -> bool:
+        """
+        Whether a rule gives a value of its own or through rules that do not
+        name the tables in `seen` (those it is part of).
+        """
+        if "integer" in table or any(table.get(kind) for kind in VALUE_KINDS):
+            return True
+        inner = list(table.get("properties", {}).values())
+        if "items" in table:
+            inner.append(table["items"])
+        for rule in inner:
+            if "table" not in rule:
+                if self.gives_values(rule, seen):
+                    return True
+                continue
+            name = rule["table"]
+            if name in seen or name not in self.tables:
+                continue
+            if self.gives_values(self.tables[name], seen | {name}):
+                return True
+        return False
 
     def check_value(
         self,

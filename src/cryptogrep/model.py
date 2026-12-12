@@ -366,18 +366,23 @@ class Evidence:
     An argument value or receiver that a finding's classification was
     resolved with: the 1-based `position` of an argument (None for the
     receiver), and either the literal `value`, or the `location` and
-    `text` of the site whose value it is.
+    `text` of the site whose value it is. `property` is the property of an
+    object argument that held the value, with dots for nested objects
+    (`hash.name`), None when the value is the whole argument.
     """
 
     position: int | None
     value: str | int | None
     location: Location | None
     text: str | None
+    property: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {}
         if self.position is not None:
             data["position"] = self.position
+        if self.property is not None:
+            data["property"] = self.property
         if self.value is not None:
             data["value"] = self.value
         if self.location is not None:

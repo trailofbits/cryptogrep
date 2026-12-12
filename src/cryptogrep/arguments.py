@@ -24,8 +24,17 @@ from .classification import (
     Unknown,
     ValueTable,
     columns,
+    rule_table,
 )
-from .model import Argument, Evidence, Literal, SiteValue, UsageSite
+from .model import (
+    Argument,
+    ArrayValue,
+    Evidence,
+    Literal,
+    ObjectValue,
+    SiteValue,
+    UsageSite,
+)
 from .registry import Registry
 
 # The facts a value of another site carries over, as they are; `hash` also
@@ -52,6 +61,8 @@ UNRESOLVED = ("selected-by-argument", "selected-by-receiver")
 
 # A fact value that leaves the classification's fact as it is.
 KEEP = object()
+# Objects nested deeper than this in an argument are not read.
+MAX_DEPTH = 8
 
 # What an argument does to a classification: the classifications it becomes.
 Effect = Callable[[Classification], list[Classification]]
@@ -137,13 +148,14 @@ class _Resolver:
             argument = site.arguments[offset] if offset < len(site.arguments) else None
             if argument is None:
                 continue
-            key_length = self.key_length(hit, position, argument)
-            effect = key_length or self.argument(hit, c, position, argument)
-            if effect is not None:
-                (key_lengths if key_length else effects).append(effect)
-                evidence.append(self.evidence(position, argument))
-            elif isinstance(argument, Literal):
-                evidence.append(Evidence(position, argument.value, None, None))
+            found = _Found()
+            selected = _selected(c, "selected-by-argument", position)
+            self.value(
+                hit, hit.arguments.get(position), selected, position, argument, found
+            )
+            effects += found.leading(position, self.registry)
+            key_lengths += found.key_lengths
+            evidence += found.evidence
         if by_receiver and site.receiver is not None:
             effect = self.transfer(by_receiver, site.receiver.site)
             if effect is not None:
@@ -155,53 +167,130 @@ class _Resolver:
         shown = tuple(evidence)
         return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
 
-    def argument(
-        self, hit: Hit, c: Classification, position: int, argument: Argument
-    ) -> Effect | None:
-        """What `argument` at `position` does to `c`, or None if nothing."""
-        selected = _selected(c, "selected-by-argument", position)
-        table = hit.arguments.get(position)
-        if isinstance(argument, Literal):
-            if table is None:
-                return None
-            if isinstance(argument.value, str):
-                return _strings(table, argument.value, position, self.registry)
-            if argument.value in table.integers:
-                return _outcome(table.integers[argument.value], position, self.registry)
-            return None
-        if not isinstance(argument, SiteValue):
-            return None
-        if table is not None:
-            for other in self.hits_of(argument.site):
-                # Rules name constants without their module: a name that two
-                # modules of the library declare selects nothing.
-                if (
-                    other.library == hit.library
-                    and other.symbol in table.constants
-                    and not self.catalog.shared(other.library, other.symbol)
-                ):
-                    return _outcome(
-                        table.constants[other.symbol], position, self.registry
-                    )
-        return self.transfer(selected, argument.site)
+    def value(
+        self,
+        hit: Hit,
+        table: ValueTable | None,
+        selected: list[str],
+        position: int,
+        value: Argument,
+        found: _Found,
+        path: str | None = None,
+        depth: int = 0,
+    ) -> None:
+        """
+        Adds to `found` what `value`, argument `position` or the property
+        `path` of it, does through the rule `table`: literals and constants
+        that the rule lists, key lengths, the facts of another site, and the
+        properties and elements of objects and arrays, each with its rule.
+        """
+        if isinstance(value, Literal):
+            self.literal(table, position, value, found, path)
+        elif isinstance(value, SiteValue):
+            outcome = None if table is None else self.constant(hit, table, value)
+            effect = None
+            if outcome is None:
+                effect = self.transfer(selected, value.site)
+            if outcome is not None or effect is not None:
+                found.add(outcome, effect, self.evidence(position, value, path))
+        elif table is None or depth >= MAX_DEPTH:
+            return
+        elif isinstance(value, ObjectValue):
+            for name, inner in value.properties:
+                rule = table.properties.get(name)
+                if rule is None or inner is None:
+                    continue
+                where = name if path is None else f"{path}.{name}"
+                self.value(
+                    hit,
+                    rule_table(rule),
+                    selected,
+                    position,
+                    inner,
+                    found,
+                    where,
+                    depth + 1,
+                )
+        elif isinstance(value, ArrayValue) and table.items is not None:
+            # Each element that the rule finds is a use of its own.
+            uses: list[list[Effect]] = []
+            for item in value.items:
+                if item is None:
+                    continue
+                one = _Found()
+                self.value(
+                    hit,
+                    rule_table(table.items),
+                    selected,
+                    position,
+                    item,
+                    one,
+                    path,
+                    depth + 1,
+                )
+                effects = one.leading(position, self.registry) + one.key_lengths
+                if effects:
+                    uses.append(effects)
+                    found.evidence += one.evidence
+            if uses:
+                found.effects.append(_each(uses))
 
-    def key_length(self, hit: Hit, position: int, argument: Argument) -> Effect | None:
+    def literal(
+        self,
+        table: ValueTable | None,
+        position: int,
+        value: Literal,
+        found: _Found,
+        path: str | None,
+    ) -> None:
+        """A literal: a listed string or integer, or a key length."""
+        evidence = Evidence(position, value.value, None, None, path)
+        if table is None:
+            if path is None:
+                found.evidence.append(evidence)
+            return
+        if isinstance(value.value, str):
+            if table.separator is None:
+                outcome = table.string(value.value)
+                if outcome is not None:
+                    found.add(outcome, None, evidence)
+                    return
+            else:
+                effect = _strings(table, value.value, position, self.registry)
+                if effect is not None:
+                    found.add(None, effect, evidence)
+                    return
+        elif value.value in table.integers:
+            found.add(table.integers[value.value], None, evidence)
+            return
+        elif table.key_bits_unit is not None:
+            found.key_lengths.append(self.key_length(table, value.value))
+            found.evidence.append(evidence)
+            return
+        found.evidence.append(evidence)
+
+    def constant(self, hit: Hit, table: ValueTable, value: SiteValue) -> Outcome | None:
+        """The outcome of a library constant that `table` lists, if `value` is one."""
+        for other in self.hits_of(value.site):
+            # Rules name constants without their module: a name that two
+            # modules of the library declare selects nothing.
+            if (
+                other.library == hit.library
+                and other.symbol in table.constants
+                and not self.catalog.shared(other.library, other.symbol)
+            ):
+                return table.constants[other.symbol]
+        return None
+
+    def key_length(self, table: ValueTable, value: int) -> Effect:
         """
         An integer literal that the rule reads as a key length (one it does
         not list as a value). The length is kept only if the registry
         accepts it for the algorithm of the classification it is applied
         to, after the other arguments.
         """
-        table = hit.arguments.get(position)
-        if (
-            table is None
-            or table.key_bits_unit is None
-            or not isinstance(argument, Literal)
-            or not isinstance(argument.value, int)
-            or argument.value in table.integers
-        ):
-            return None
-        bits = argument.value * table.key_bits_unit
+        assert table.key_bits_unit is not None
+        bits = value * table.key_bits_unit
 
         def effect(c: Classification) -> list[Classification]:
             algorithms = (
@@ -307,13 +396,62 @@ class _Resolver:
         primitives = self.registry.algorithm(algorithm).primitives
         return algorithm if primitives and primitives <= {"hash", "xof"} else None
 
-    def evidence(self, position: int | None, argument: Argument) -> Evidence:
-        if isinstance(argument, Literal):
-            return Evidence(position, argument.value, None, None)
-        if not isinstance(argument, SiteValue):
-            return Evidence(position, None, None, None)
+    def evidence(
+        self, position: int | None, argument: SiteValue, path: str | None = None
+    ) -> Evidence:
         site = self.sites[argument.site]
-        return Evidence(position, None, site.location, site.text)
+        return Evidence(position, None, site.location, site.text, path)
+
+
+@dataclass
+class _Found:
+    """
+    What the value of one argument does: the facts its parts give, which
+    fill the classification together; other effects; key lengths, applied
+    last; and the values it was resolved with.
+    """
+
+    facts: list[Facts] = dataclasses.field(default_factory=list)
+    effects: list[Effect] = dataclasses.field(default_factory=list)
+    key_lengths: list[Effect] = dataclasses.field(default_factory=list)
+    evidence: list[Evidence] = dataclasses.field(default_factory=list)
+
+    def add(
+        self, outcome: Outcome | None, effect: Effect | None, evidence: Evidence
+    ) -> None:
+        if isinstance(outcome, Facts):
+            self.facts.append(outcome)
+        elif outcome is not None:
+            self.effects.append(lambda c: list(outcome))
+        if effect is not None:
+            self.effects.append(effect)
+        self.evidence.append(evidence)
+
+    def leading(self, position: int, registry: Registry) -> list[Effect]:
+        """
+        The effects before key lengths: the facts of the parts merged (two
+        parts that give a fact different values leave it as it is), then
+        the others.
+        """
+        merged = (
+            [_outcome(_merged(self.facts), position, registry)] if self.facts else []
+        )
+        return merged + self.effects
+
+
+def _each(uses: list[list[Effect]]) -> Effect:
+    """An effect that makes each of `uses` (effects applied in turn) a use."""
+
+    def effect(c: Classification) -> list[Classification]:
+        results: list[Classification] = []
+        for effects in uses:
+            found = [c]
+            for one in effects:
+                found = [result for each in found for result in one(each)]
+            results += found
+        return results
+
+    return effect
 
 
 def _facts(c: Classification) -> dict[str, object]:

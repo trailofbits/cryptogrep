@@ -342,7 +342,7 @@ def test_argument_rules(rule: object) -> None:
 ARGUMENTS = "'f.json': modules.m.symbols.S.arguments"
 RULE_ERROR = (
     "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', "
-    "'integers', 'constants', 'integer', 'case' or 'split'"
+    "'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
 )
 
 

@@ -252,3 +252,11 @@ def test_a_tracing_fork_joins_its_bindings() -> None:
     body.bind("g", Value(CONTEXT))
     assert body.trace() == {"h": Value(HASH), "g": UNKNOWN}
     assert scope.fork().trace() == {}
+
+
+def test_a_nested_tracing_fork_also_records_into_the_enclosing_trace() -> None:
+    outer = Scope().fork(trace=True)
+    inner = outer.fork(trace=True)
+    inner.bind("h", Value(HASH))
+    assert inner.trace() == {"h": Value(HASH)}
+    assert outer.trace() == {"h": Value(HASH)}

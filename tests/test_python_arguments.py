@@ -267,6 +267,21 @@ def test_known_values_follow_control_flow(tmp_path: Path) -> None:
     ]
 
 
+def test_except_entry_sees_values_a_nested_try_bound(tmp_path: Path) -> None:
+    code = (
+        "size = 1024\n"
+        "try:\n"
+        "    try:\n"
+        "        size = 4096\n"
+        "    except ValueError:\n"
+        "        pass\n"
+        "    risky()\n"
+        "except E:\n"
+        "    rsa.generate_private_key(65537, size)\n"
+    )
+    assert [a for _, a in arguments(tmp_path, code)] == [(lit(65537),)]
+
+
 def test_argument_values_select_result_types(tmp_path: Path) -> None:
     code = (
         'ciphers.new(k, "gcm").encrypt(d)\n'

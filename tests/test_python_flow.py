@@ -477,6 +477,21 @@ def test_except_entry_joins_what_the_body_bound(tmp_path: Path) -> None:
     assert sites(tmp_path, code) == ["h.update HASH.update"]
 
 
+def test_except_entry_sees_what_a_nested_try_bound(tmp_path: Path) -> None:
+    code = (
+        "h = md5()\n"
+        "try:\n"
+        "    try:\n"
+        "        h = ctx()\n"
+        "    finally:\n"
+        "        pass\n"
+        "    risky()\n"
+        "except E:\n"
+        "    h.update()\n"
+    )
+    assert sites(tmp_path, code) == []
+
+
 def test_deeply_nested_expressions(tmp_path: Path) -> None:
     # Containers and parentheses are walked from a stack; nested calls
     # recurse, and are walked to this depth.

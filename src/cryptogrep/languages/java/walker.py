@@ -1,0 +1,1449 @@
+"""
+The Java walker: walks one file, binding each name once per declaration in
+plain block scopes (Java fixes the type of every variable where it is
+declared), and records a usage site for each expression or type that names
+a catalog symbol.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from collections.abc import Generator
+from dataclasses import dataclass, field
+
+import tree_sitter
+
+from ...catalog import Catalog
+from ...model import (
+    Argument,
+    Literal,
+    Location,
+    SiteValue,
+    SourceFile,
+    Symbol,
+    UsageSite,
+)
+from ...scopes import (
+    UNKNOWN,
+    LocalFunction,
+    LocalType,
+    Scope,
+    Type,
+    Value,
+    find_member,
+    join_types,
+)
+from ...treesitter import node_text
+from .literals import integer_value, string_value
+from .names import SEPARATOR, Names
+
+# Type names live apart from variable names in a scope: `#Cipher`.
+TYPE = "#"
+NodeKey = tuple[int, int]
+
+# Declarations of types.
+TYPE_DECLARATIONS = frozenset(
+    {
+        "class_declaration",
+        "interface_declaration",
+        "enum_declaration",
+        "record_declaration",
+        "annotation_type_declaration",
+    }
+)
+INTEGERS = frozenset(
+    {
+        "decimal_integer_literal",
+        "hex_integer_literal",
+        "octal_integer_literal",
+        "binary_integer_literal",
+    }
+)
+# Nodes that are never walked: comments, annotations (their arguments name
+# no use), and modifiers, which hold annotations.
+SKIPPED = frozenset(
+    {
+        "line_comment",
+        "block_comment",
+        "annotation",
+        "marker_annotation",
+        "modifiers",
+    }
+)
+# Nodes that name a type.
+TYPE_NODES = frozenset(
+    {
+        "type_identifier",
+        "scoped_type_identifier",
+        "generic_type",
+        "array_type",
+        "integral_type",
+        "floating_point_type",
+        "boolean_type",
+        "void_type",
+        "annotated_type",
+    }
+)
+# Statements in expressions (lambda and switch bodies).
+STATEMENTS = frozenset(
+    {
+        "block",
+        "expression_statement",
+        "local_variable_declaration",
+        "throw_statement",
+        "return_statement",
+        "yield_statement",
+        "if_statement",
+        "while_statement",
+        "for_statement",
+        "enhanced_for_statement",
+        "do_statement",
+        "try_statement",
+        "try_with_resources_statement",
+        "synchronized_statement",
+        "labeled_statement",
+        "break_statement",
+        "continue_statement",
+        "assert_statement",
+        "explicit_constructor_invocation",
+        "local_class_declaration",
+        *TYPE_DECLARATIONS,
+    }
+)
+
+
+@dataclass(eq=False)
+class JavaClass(LocalType):
+    """
+    A class, interface, enum or record of the scanned file, or an anonymous
+    class: its nested types, the values of its constant fields, the scope
+    of its body, its superclass (`super(...)` constructs it), its
+    declaration (None for an anonymous class) and its body.
+    """
+
+    types: dict[str, JavaClass] = field(default_factory=dict)
+    constants: dict[str, Argument] = field(default_factory=dict)
+    scope: Scope = field(default_factory=Scope)
+    superclass: Type | None = None
+    node: tree_sitter.Node | None = None
+    body: tree_sitter.Node | None = None
+
+
+@dataclass(frozen=True)
+class Package:
+    """A name that is a package prefix: `java.security` in a dotted name."""
+
+    name: str
+
+
+@dataclass(frozen=True)
+class TypeName:
+    """A name that names a type, as the qualifier of a static member."""
+
+    type: Type | None
+
+
+# What a name in an expression refers to.
+Ref = Value | TypeName | Package
+# A generator that evaluates an expression: it yields subexpressions and
+# receives their types.
+Expression = Generator[tree_sitter.Node, Type | None, Type | None]
+Resolving = Generator[tree_sitter.Node, Type | None, Ref]
+
+
+def _key(node: tree_sitter.Node) -> NodeKey:
+    return (node.start_byte, node.end_byte)
+
+
+def _named(node: tree_sitter.Node | None) -> list[tree_sitter.Node]:
+    if node is None:
+        return []
+    return [child for child in node.named_children if child.type not in SKIPPED]
+
+
+def _members(body: tree_sitter.Node | None) -> list[tree_sitter.Node]:
+    """The members of a class, interface or enum body."""
+    members: list[tree_sitter.Node] = []
+    for child in _named(body):
+        if child.type == "enum_body_declarations":
+            members.extend(_named(child))
+        else:
+            members.append(child)
+    return members
+
+
+def _modifiers(node: tree_sitter.Node) -> set[str]:
+    """The modifiers of a declaration: `public`, `static`, `final`, …"""
+    found: set[str] = set()
+    for modifiers in node.children:
+        if modifiers.type == "modifiers":
+            for modifier in modifiers.children:
+                found.update(token.type for token in modifier.children)
+                found.add(modifier.type)
+    return found
+
+
+def assigned_in(node: tree_sitter.Node) -> frozenset[str]:
+    """
+    The names that code under `node` assigns to or updates (`x = …`,
+    `x += …`, `x++`), lambdas and local and anonymous classes included.
+    """
+    names: set[str] = set()
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        target: tree_sitter.Node | None = None
+        if current.type == "assignment_expression":
+            target = current.child_by_field_name("left")
+        elif current.type == "update_expression":
+            target = next(iter(current.named_children), None)
+        if target is not None and target.type == "identifier":
+            names.add(target.text.decode("utf-8") if target.text else "")
+        stack.extend(current.named_children)
+    return frozenset(names)
+
+
+class Walker:
+    """
+    Walks one Java file. The types a file declares, with their members, are
+    known before any body is walked, since Java code can use them before
+    their declarations.
+    """
+
+    def __init__(
+        self, file: SourceFile, data: bytes, catalog: Catalog, names: Names
+    ) -> None:
+        self.file = file
+        self.data = data
+        self.catalog = catalog
+        self.names = names
+        self.sites: list[UsageSite] = []
+        # The known value of each walked expression: a site's value, or a
+        # constant field's literal.
+        self.values: dict[NodeKey, Argument] = {}
+        # The classes whose bodies are being walked, innermost last.
+        self.classes: list[JavaClass] = []
+        # The names assigned in the method being walked: its locals with
+        # these names are not known.
+        self.assigned: frozenset[str] = frozenset()
+
+    def text(self, node: tree_sitter.Node) -> str:
+        return node_text(self.data, node)
+
+    # Sites.
+
+    def record(
+        self,
+        symbol: Symbol,
+        start: tree_sitter.Node,
+        end: tree_sitter.Node | None = None,
+        receiver: SiteValue | None = None,
+        key: tree_sitter.Node | None = None,
+    ) -> SiteValue:
+        """
+        Records a site from `start` to `end` (default `start`); `key` (by
+        default `start`) then has the site's value.
+        """
+        end = end or start
+        first = Location.from_node(self.file, self.data, start)
+        last = Location.from_node(self.file, self.data, end)
+        location = dataclasses.replace(
+            first, end_line=last.end_line, end_column=last.end_column
+        )
+        self.sites.append(
+            UsageSite(
+                target=symbol,
+                text=self.data[start.start_byte : end.end_byte].decode(
+                    "utf-8", errors="replace"
+                ),
+                location=location,
+                receiver=receiver,
+            )
+        )
+        value = SiteValue(len(self.sites) - 1)
+        self.values[_key(key or start)] = value
+        return value
+
+    def arguments(self, site: SiteValue, values: list[Argument | None]) -> None:
+        while values and values[-1] is None:
+            values.pop()
+        if values:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site], arguments=tuple(values)
+            )
+
+    def construct(self, site: SiteValue) -> None:
+        self.sites[site.site] = dataclasses.replace(
+            self.sites[site.site], construction=True
+        )
+
+    def hint(self, value: Argument | None) -> str | int | Symbol | None:
+        """An argument value as `Catalog.returns` takes it."""
+        if isinstance(value, Literal):
+            return value.value
+        if isinstance(value, SiteValue):
+            return self.sites[value.site].target
+        return None
+
+    # The file and its classes.
+
+    def program(self, root: tree_sitter.Node) -> None:
+        scope = Scope()
+        nodes = [n for n in _named(root) if n.type in TYPE_DECLARATIONS]
+        classes = [self.declare(node, scope, "") for node in nodes]
+        self.prepare(classes)
+        for cls in classes:
+            self.walk_class(cls)
+        for node in _named(root):
+            if node.type not in TYPE_DECLARATIONS and node.type not in (
+                "package_declaration",
+                "import_declaration",
+            ):
+                self.statement(node, scope)
+
+    def prepare(self, classes: list[JavaClass]) -> None:
+        """Fills in the members of declared classes and their constants."""
+        for cls in classes:
+            self.fill(cls)
+        everything: list[JavaClass] = []
+        pending = list(classes)
+        while pending:
+            cls = pending.pop(0)
+            everything.append(cls)
+            pending.extend(cls.types.values())
+        # Constants may name constants declared later; a second pass finds
+        # those.
+        for _ in range(2):
+            for cls in everything:
+                self.find_constants(cls)
+
+    def declare(self, node: tree_sitter.Node, parent: Scope, outer: str) -> JavaClass:
+        """
+        Declares the type that `node` declares, and its nested types, in
+        `parent`: their members are filled in by `fill`.
+        """
+        name_node = node.child_by_field_name("name")
+        simple = self.text(name_node) if name_node is not None else ""
+        name = f"{outer}.{simple}" if outer else simple
+        body = node.child_by_field_name("body")
+        if node.type == "annotation_type_declaration":
+            body = None
+        cls = JavaClass(name=name, scope=Scope(parent), node=node, body=body)
+        if simple:
+            parent.bind(TYPE + simple, cls)
+        self.declare_type_parameters(node, cls.scope)
+        self.declare_nested(cls)
+        return cls
+
+    def declare_nested(self, cls: JavaClass) -> None:
+        for member in _members(cls.body):
+            name = member.child_by_field_name("name")
+            if member.type in TYPE_DECLARATIONS and name is not None:
+                cls.types[self.text(name)] = self.declare(member, cls.scope, cls.name)
+
+    def declare_type_parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """Binds type parameters to member-less types until `bound_types`."""
+        for parameter in _named(node.child_by_field_name("type_parameters")):
+            name = next(
+                (c for c in parameter.named_children if c.type == "type_identifier"),
+                None,
+            )
+            if name is not None:
+                scope.bind(TYPE + self.text(name), LocalType(self.text(name)))
+
+    def bound_types(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        Gives each type parameter the members of its first bound: `<T
+        extends Key>` has at least `Key`'s members.
+        """
+        for parameter in _named(node.child_by_field_name("type_parameters")):
+            children = parameter.named_children
+            name = next((c for c in children if c.type == "type_identifier"), None)
+            bound = next((c for c in children if c.type == "type_bound"), None)
+            if name is None or bound is None:
+                continue
+            binding = scope.lookup(TYPE + self.text(name))
+            first = next(iter(_named(bound)), None)
+            if isinstance(binding, LocalType) and first is not None:
+                found = self.type_of(first, scope, record=False)
+                if found is not None:
+                    binding.embedded = [found]
+
+    def fill(self, cls: JavaClass) -> None:
+        """Fills in the bases, fields and methods of `cls` and its nested types."""
+        scope = cls.scope
+        node = cls.node
+        if node is not None:
+            self.bound_types(node, scope)
+            superclass = node.child_by_field_name("superclass")
+            first = next(iter(_named(superclass)), None)
+            if first is not None:
+                cls.superclass = self.type_of(first, scope, record=False)
+                if cls.superclass is not None:
+                    cls.embedded.append(cls.superclass)
+            for clause in node.named_children:
+                if clause.type in ("super_interfaces", "extends_interfaces"):
+                    for item in _named(next(iter(_named(clause)), None)):
+                        found = self.type_of(item, scope, record=False)
+                        if found is not None:
+                            cls.embedded.append(found)
+            if node.type == "record_declaration":
+                for parameter in _named(node.child_by_field_name("parameters")):
+                    name = parameter.child_by_field_name("name")
+                    type_node = parameter.child_by_field_name("type")
+                    if name is None or type_node is None:
+                        continue
+                    found = self.type_of(type_node, scope, record=False)
+                    self.add_field(cls, self.text(name), found)
+                    self.add_method(cls, self.text(name), found)
+        for member in _members(cls.body):
+            kind = member.type
+            if kind in ("field_declaration", "constant_declaration"):
+                type_node = member.child_by_field_name("type")
+                found = None
+                if type_node is not None:
+                    found = self.type_of(type_node, scope, record=False)
+                for declarator in member.children_by_field_name("declarator"):
+                    name = declarator.child_by_field_name("name")
+                    dimensions = declarator.child_by_field_name("dimensions")
+                    if name is not None:
+                        self.add_field(
+                            cls, self.text(name), None if dimensions else found
+                        )
+            elif kind == "method_declaration":
+                name = member.child_by_field_name("name")
+                type_node = member.child_by_field_name("type")
+                if name is None or type_node is None:
+                    continue
+                method_scope = Scope(scope)
+                self.declare_type_parameters(member, method_scope)
+                found = self.type_of(type_node, method_scope, record=False)
+                self.add_method(cls, self.text(name), found)
+            elif kind == "enum_constant":
+                name = member.child_by_field_name("name")
+                if name is not None:
+                    self.add_field(cls, self.text(name), cls)
+        for nested in cls.types.values():
+            self.fill(nested)
+
+    def add_field(self, cls: JavaClass, name: str, found: Type | None) -> None:
+        cls.fields[name] = found
+        cls.scope.bind(name, Value(found))
+
+    def add_method(self, cls: JavaClass, name: str, found: Type | None) -> None:
+        existing = cls.methods.get(name)
+        if existing is not None and existing.returns != (found,):
+            # Overloads with different result types.
+            found = None
+        cls.methods[name] = LocalFunction(returns=(found,))
+
+    def find_constants(self, cls: JavaClass) -> None:
+        """
+        Finds the values of the constant fields of `cls`: `final` fields
+        (and all interface fields) initialised with a literal, a constant or
+        strings joined from them with `+`.
+        """
+        interface = cls.node is not None and cls.node.type == "interface_declaration"
+        for member in _members(cls.body):
+            kind = member.type
+            if kind not in ("field_declaration", "constant_declaration"):
+                continue
+            if not (
+                interface
+                or kind == "constant_declaration"
+                or "final" in _modifiers(member)
+            ):
+                continue
+            for declarator in member.children_by_field_name("declarator"):
+                name = declarator.child_by_field_name("name")
+                value = declarator.child_by_field_name("value")
+                if name is None or value is None:
+                    continue
+                known = self.constant(value, cls)
+                if known is not None:
+                    field_name = self.text(name)
+                    cls.constants[field_name] = known
+                    cls.scope.bind(field_name, Value(cls.fields.get(field_name), known))
+
+    def constant(self, node: tree_sitter.Node, cls: JavaClass) -> Literal | None:
+        """The value of a constant expression in the body of `cls`."""
+        operands = self.concatenation(node)
+        if operands is not None:
+            return _joined([self.constant(o, cls) for o in operands])
+        node = self.unwrap(node)
+        literal = self.literal(node)
+        if literal is not None:
+            return literal
+        if node.type == "identifier":
+            binding = cls.scope.lookup(self.text(node))
+            if isinstance(binding, Value) and isinstance(binding.known, Literal):
+                return binding.known
+            return None
+        if node.type == "field_access":
+            owner = node.child_by_field_name("object")
+            name = node.child_by_field_name("field")
+            if owner is None or name is None:
+                return None
+            target: object = None
+            if owner.type == "this":
+                target = cls
+            elif owner.type == "identifier":
+                target = cls.scope.lookup(TYPE + self.text(owner))
+            if isinstance(target, JavaClass):
+                found = target.constants.get(self.text(name))
+                return found if isinstance(found, Literal) else None
+        return None
+
+    def walk_class(self, cls: JavaClass) -> None:
+        """Walks the declaration of `cls`: its header, members and nested types."""
+        node = cls.node
+        if node is not None and node.type == "annotation_type_declaration":
+            return
+        scope = cls.scope
+        self.classes.append(cls)
+        try:
+            if node is not None:
+                self.type_parameters(node, scope)
+                for child in _named(node.child_by_field_name("superclass")):
+                    self.type_of(child, scope)
+                for clause in node.named_children:
+                    if clause.type in ("super_interfaces", "extends_interfaces"):
+                        for item in _named(next(iter(_named(clause)), None)):
+                            self.type_of(item, scope)
+                if node.type == "record_declaration":
+                    for parameter in _named(node.child_by_field_name("parameters")):
+                        type_node = parameter.child_by_field_name("type")
+                        if type_node is not None:
+                            self.type_of(type_node, scope)
+            for member in _members(cls.body):
+                self.member(member, cls)
+        finally:
+            self.classes.pop()
+
+    def member(self, node: tree_sitter.Node, cls: JavaClass) -> None:
+        """Walks a member of the body of `cls`."""
+        kind = node.type
+        scope = cls.scope
+        if kind in TYPE_DECLARATIONS:
+            name = node.child_by_field_name("name")
+            nested = cls.types.get(self.text(name)) if name is not None else None
+            if nested is not None:
+                self.walk_class(nested)
+            return
+        assigned = self.assigned
+        self.assigned = assigned_in(node)
+        try:
+            if kind in ("field_declaration", "constant_declaration"):
+                self.fields(node, scope)
+            elif kind in (
+                "method_declaration",
+                "constructor_declaration",
+                "compact_constructor_declaration",
+            ):
+                self.method(node, scope)
+            elif kind == "enum_constant":
+                self.enum_constant(node, cls)
+            elif kind == "static_initializer":
+                for child in _named(node):
+                    self.statement(child, scope)
+            else:
+                self.statement(node, scope)
+        finally:
+            self.assigned = assigned
+
+    def fields(self, node: tree_sitter.Node, scope: Scope) -> None:
+        type_node = node.child_by_field_name("type")
+        if type_node is not None:
+            self.type_of(type_node, scope)
+        for declarator in node.children_by_field_name("declarator"):
+            value = declarator.child_by_field_name("value")
+            if value is not None:
+                self.evaluate(value, scope)
+
+    def method(self, node: tree_sitter.Node, parent: Scope) -> None:
+        scope = Scope(parent)
+        self.declare_type_parameters(node, scope)
+        self.bound_types(node, scope)
+        self.type_parameters(node, scope)
+        type_node = node.child_by_field_name("type")
+        if type_node is not None:
+            self.type_of(type_node, scope)
+        self.parameters(node.child_by_field_name("parameters"), scope)
+        for child in node.named_children:
+            if child.type == "throws":
+                for item in _named(child):
+                    self.type_of(item, scope)
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.block(_named(body), scope)
+
+    def type_parameters(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """Records the types in the bounds of type parameters."""
+        for parameter in _named(node.child_by_field_name("type_parameters")):
+            for bound in parameter.named_children:
+                if bound.type == "type_bound":
+                    for item in _named(bound):
+                        self.type_of(item, scope)
+
+    def parameters(self, node: tree_sitter.Node | None, scope: Scope) -> None:
+        """Binds formal parameters, whose values are not known."""
+        for parameter in _named(node):
+            if parameter.type not in ("formal_parameter", "spread_parameter"):
+                continue
+            type_node = parameter.child_by_field_name("type")
+            if type_node is None:
+                type_node = next(
+                    (c for c in _named(parameter) if c.type in TYPE_NODES), None
+                )
+            found = self.type_of(type_node, scope) if type_node is not None else None
+            name = parameter.child_by_field_name("name")
+            if name is None:
+                declarator = next(
+                    (
+                        c
+                        for c in parameter.named_children
+                        if c.type == "variable_declarator"
+                    ),
+                    None,
+                )
+                if declarator is not None:
+                    name = declarator.child_by_field_name("name")
+            array = (
+                parameter.child_by_field_name("dimensions") is not None
+                or parameter.type == "spread_parameter"
+            )
+            if name is not None:
+                scope.bind(self.text(name), Value(None if array else found))
+
+    def enum_constant(self, node: tree_sitter.Node, cls: JavaClass) -> None:
+        for argument in _named(node.child_by_field_name("arguments")):
+            self.evaluate(argument, cls.scope)
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.anonymous(body, cls, cls.scope)
+
+    def anonymous(
+        self, body: tree_sitter.Node, base: Type | None, scope: Scope
+    ) -> JavaClass:
+        """Declares and walks an anonymous class whose base is `base`."""
+        outer = self.classes[-1].name if self.classes else ""
+        cls = JavaClass(name=outer, scope=Scope(scope), body=body)
+        cls.superclass = base
+        if base is not None:
+            cls.embedded.append(base)
+        self.declare_nested(cls)
+        self.prepare([cls])
+        self.walk_class(cls)
+        return cls
+
+    def local_class(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A class declared in a block: visible from its declaration on."""
+        outer = self.classes[-1].name if self.classes else ""
+        cls = self.declare(node, scope, outer)
+        self.prepare([cls])
+        self.walk_class(cls)
+
+    # Statements.
+
+    def block(self, nodes: list[tree_sitter.Node], scope: Scope) -> None:
+        for node in nodes:
+            self.statement(node, scope)
+
+    def statement(self, node: tree_sitter.Node, scope: Scope) -> None:
+        kind = node.type
+        if kind in SKIPPED:
+            return
+        if kind == "local_variable_declaration":
+            self.declaration(node, scope)
+        elif kind in ("block", "constructor_body"):
+            self.block(_named(node), Scope(scope))
+        elif kind in TYPE_DECLARATIONS:
+            self.local_class(node, scope)
+        elif kind == "for_statement":
+            inner = Scope(scope)
+            for child in _named(node):
+                self.statement(child, inner)
+        elif kind == "enhanced_for_statement":
+            self.enhanced_for(node, scope)
+        elif kind == "try_with_resources_statement":
+            inner = Scope(scope)
+            for child in _named(node):
+                if child.type == "resource_specification":
+                    for resource in _named(child):
+                        self.resource(resource, inner)
+                else:
+                    self.statement(child, inner)
+        elif kind == "catch_clause":
+            self.catch(node, scope)
+        elif kind == "explicit_constructor_invocation":
+            self.constructor_call(node, scope)
+        elif kind in ("if_statement", "while_statement", "do_statement"):
+            # Pattern variables of the condition are bound in `scope`, from
+            # the pattern on: the compiler lets code use them only where
+            # the match held.
+            for child in _named(node):
+                if child.type in STATEMENTS:
+                    self.statement(child, Scope(scope))
+                else:
+                    self.evaluate(child, scope)
+        elif kind in STATEMENTS or kind in (
+            "finally_clause",
+            "switch_block",
+        ):
+            for child in _named(node):
+                self.statement(child, scope)
+        elif kind in ("expression_statement", "parenthesized_expression"):
+            for child in _named(node):
+                self.evaluate(child, scope)
+        else:
+            self.evaluate(node, scope)
+
+    def declaration(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A local variable declaration: `Cipher c = …`, `var c = …`."""
+        type_node = node.child_by_field_name("type")
+        inferred = type_node is not None and self.text(type_node) == "var"
+        declared = None
+        if type_node is not None and not inferred:
+            declared = self.type_of(type_node, scope)
+        for declarator in node.children_by_field_name("declarator"):
+            self.declarator(declarator, declared, inferred, scope)
+
+    def declarator(
+        self,
+        node: tree_sitter.Node,
+        declared: Type | None,
+        inferred: bool,
+        scope: Scope,
+    ) -> None:
+        name = node.child_by_field_name("name")
+        value = node.child_by_field_name("value")
+        found = self.evaluate(value, scope) if value is not None else None
+        if node.child_by_field_name("dimensions") is not None:
+            declared, found = None, None
+        if name is None:
+            return
+        text = self.text(name)
+        known = None
+        if value is not None and text not in self.assigned:
+            known = self.known(value, scope)
+        scope.bind(text, Value(found if inferred else declared, known))
+
+    def enhanced_for(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """`for (Cipher c : ciphers)`: the variable is not known."""
+        inner = Scope(scope)
+        value = node.child_by_field_name("value")
+        if value is not None:
+            self.evaluate(value, scope)
+        type_node = node.child_by_field_name("type")
+        found = None
+        if type_node is not None and self.text(type_node) != "var":
+            found = self.type_of(type_node, inner)
+        name = node.child_by_field_name("name")
+        if name is not None:
+            array = node.child_by_field_name("dimensions") is not None
+            inner.bind(self.text(name), Value(None if array else found))
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.statement(body, inner)
+
+    def resource(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A resource of `try (…)`: a declaration or an existing variable."""
+        name = node.child_by_field_name("name")
+        if name is None:
+            for child in _named(node):
+                self.evaluate(child, scope)
+            return
+        type_node = node.child_by_field_name("type")
+        inferred = type_node is not None and self.text(type_node) == "var"
+        declared = None
+        if type_node is not None and not inferred:
+            declared = self.type_of(type_node, scope)
+        value = node.child_by_field_name("value")
+        found = self.evaluate(value, scope) if value is not None else None
+        known = self.known(value, scope) if value is not None else None
+        scope.bind(self.text(name), Value(found if inferred else declared, known))
+
+    def catch(self, node: tree_sitter.Node, scope: Scope) -> None:
+        inner = Scope(scope)
+        for child in _named(node):
+            if child.type == "catch_formal_parameter":
+                types = [
+                    self.type_of(item, inner)
+                    for part in _named(child)
+                    if part.type == "catch_type"
+                    for item in _named(part)
+                ]
+                name = child.child_by_field_name("name")
+                if name is not None:
+                    found = types[0] if len(types) == 1 else None
+                    inner.bind(self.text(name), Value(found))
+            else:
+                self.statement(child, inner)
+
+    def constructor_call(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """
+        `super(…)` or `this(…)` in a constructor. `super(…)` in a class
+        that extends a catalog class constructs that class.
+        """
+        constructor = node.child_by_field_name("constructor")
+        arguments = node.child_by_field_name("arguments")
+        for child in _named(node):
+            if child not in (constructor, arguments):
+                self.evaluate(child, scope)
+        site = None
+        superclass = self.classes[-1].superclass if self.classes else None
+        if (
+            constructor is not None
+            and constructor.type == "super"
+            and isinstance(superclass, Symbol)
+            and self.catalog.is_type(superclass)
+        ):
+            site = self.record(superclass, constructor)
+            self.construct(site)
+        values = self.walk_arguments(arguments, scope)
+        if site is not None:
+            self.arguments(site, values)
+
+    def walk_arguments(
+        self, arguments: tree_sitter.Node | None, scope: Scope
+    ) -> list[Argument | None]:
+        """Walks the arguments of a call; returns their known values."""
+        values: list[Argument | None] = []
+        for argument in _named(arguments):
+            self.evaluate(argument, scope)
+            values.append(self.known(argument, scope))
+        return values
+
+    def switch(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A switch statement or expression: each case has a scope of its own."""
+        condition = node.child_by_field_name("condition")
+        if condition is not None:
+            self.evaluate(condition, scope)
+        for case in _named(node.child_by_field_name("body")):
+            inner = Scope(scope)
+            for child in _named(case):
+                if child.type == "switch_label":
+                    for label in _named(child):
+                        if label.type == "pattern":
+                            self.pattern(label, inner)
+                        elif label.type == "guard":
+                            for guard in _named(label):
+                                self.evaluate(guard, inner)
+                        else:
+                            self.evaluate(label, inner)
+                else:
+                    self.statement(child, inner)
+
+    def pattern(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """Binds the variables of a type or record pattern."""
+        stack = [node]
+        while stack:
+            current = stack.pop()
+            kind = current.type
+            children = _named(current)
+            if kind in ("type_pattern", "record_pattern_component") and children:
+                type_node, name = children[0], children[-1]
+                found = None
+                if self.text(type_node) != "var":
+                    found = self.type_of(type_node, scope)
+                if name is not type_node and name.type == "identifier":
+                    scope.bind(self.text(name), Value(found))
+            elif kind == "record_pattern" and children:
+                self.type_of(children[0], scope)
+                stack.extend(reversed(children[1:]))
+            else:
+                stack.extend(reversed(children))
+
+    def lambda_(self, node: tree_sitter.Node, scope: Scope) -> None:
+        """A lambda: typed parameters have their types, untyped ones none."""
+        inner = Scope(scope)
+        parameters = node.child_by_field_name("parameters")
+        if parameters is not None:
+            if parameters.type == "formal_parameters":
+                self.parameters(parameters, inner)
+            elif parameters.type == "identifier":
+                inner.bind(self.text(parameters), UNKNOWN)
+            else:
+                for name in _named(parameters):
+                    inner.bind(self.text(name), UNKNOWN)
+        body = node.child_by_field_name("body")
+        if body is None:
+            return
+        if body.type == "block":
+            self.block(_named(body), inner)
+        else:
+            self.evaluate(body, inner)
+
+    # Expressions.
+
+    def evaluate(self, node: tree_sitter.Node, scope: Scope) -> Type | None:
+        """
+        Walks the expression `node`, recording sites, and returns its type.
+        Method chains and `+` chains nest deeper than recursion allows, so
+        each subexpression is evaluated by a generator (`expression`) that
+        yields the subexpressions it needs the types of, run from a stack.
+        """
+        stack = [self.expression(node, scope)]
+        found: Type | None = None
+        while stack:
+            try:
+                child = stack[-1].send(found)
+            except StopIteration as stop:
+                stack.pop()
+                found = stop.value
+            else:
+                found = None
+                if child.type in STATEMENTS:
+                    self.statement(child, scope)
+                elif child.type not in SKIPPED:
+                    stack.append(self.expression(child, scope))
+        return found
+
+    def expression(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        """
+        Walks the expression `node`, yielding each subexpression to have it
+        evaluated and receive its type, and returns the type of `node`.
+        """
+        kind = node.type
+        if kind in ("identifier", "field_access", "this"):
+            ref = yield from self.reference(node, scope)
+            return ref.type if isinstance(ref, Value) else None
+        if kind == "method_invocation":
+            return (yield from self.call(node, scope))
+        if kind == "object_creation_expression":
+            return (yield from self.creation(node, scope))
+        if kind == "parenthesized_expression":
+            inner = _named(node)
+            return (yield inner[0]) if len(inner) == 1 else None
+        if kind == "cast_expression":
+            # `(A & B) x` casts to an intersection of types, whose members
+            # are not tracked.
+            types = [
+                self.type_of(t, scope) for t in node.children_by_field_name("type")
+            ]
+            found = types[0] if len(types) == 1 else None
+            value = node.child_by_field_name("value")
+            if value is not None:
+                yield value
+            return found
+        if kind == "instanceof_expression":
+            left = node.child_by_field_name("left")
+            if left is not None:
+                yield left
+            right = node.child_by_field_name("right")
+            pattern = node.child_by_field_name("pattern")
+            name = node.child_by_field_name("name")
+            if right is not None:
+                found = self.type_of(right, scope)
+                if name is not None:
+                    scope.bind(self.text(name), Value(found))
+            if pattern is not None:
+                self.pattern(pattern, scope)
+            return None
+        if kind == "ternary_expression":
+            condition = node.child_by_field_name("condition")
+            if condition is not None:
+                yield condition
+            branches = [
+                node.child_by_field_name("consequence"),
+                node.child_by_field_name("alternative"),
+            ]
+            types = []
+            for branch in branches:
+                types.append((yield branch) if branch is not None else None)
+            return join_types(types[0], types[1])
+        if kind == "assignment_expression":
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            if left is not None:
+                yield left
+            return (yield right) if right is not None else None
+        if kind == "lambda_expression":
+            self.lambda_(node, scope)
+            return None
+        if kind == "switch_expression":
+            self.switch(node, scope)
+            return None
+        if kind == "method_reference":
+            yield from self.method_reference(node, scope)
+            return None
+        if kind == "class_literal":
+            type_node = next(iter(_named(node)), None)
+            if type_node is not None:
+                self.type_of(type_node, scope)
+                site = self.values.get(_key(type_node))
+                if site is not None:
+                    self.values[_key(node)] = site
+            return None
+        if kind == "array_creation_expression":
+            type_node = node.child_by_field_name("type")
+            if type_node is not None:
+                self.type_of(type_node, scope)
+            for child in _named(node):
+                if child != type_node:
+                    yield child
+            return None
+        if kind in TYPE_NODES:
+            self.type_of(node, scope)
+            return None
+        # `+` chains are thousands long in generated code.
+        children = self.operands(node) if kind == "binary_expression" else _named(node)
+        for child in children:
+            if child.type in TYPE_NODES:
+                self.type_of(child, scope)
+            else:
+                yield child
+        return None
+
+    def operands(self, node: tree_sitter.Node) -> list[tree_sitter.Node]:
+        """The operands of nested binary expressions, left to right."""
+        found: list[tree_sitter.Node] = []
+        stack = [node]
+        while stack:
+            current = stack.pop()
+            if current.type == "binary_expression":
+                left = current.child_by_field_name("left")
+                right = current.child_by_field_name("right")
+                stack.extend(c for c in (right, left) if c is not None)
+            else:
+                found.append(current)
+        return found
+
+    def call(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        """A method call; returns the type of its result."""
+        owner = node.child_by_field_name("object")
+        name = node.child_by_field_name("name")
+        arguments = node.child_by_field_name("arguments")
+        type_arguments = node.child_by_field_name("type_arguments")
+        for argument in _named(type_arguments):
+            self.type_of(argument, scope)
+        if name is None:
+            return None
+        method = self.text(name)
+        target: Symbol | LocalFunction | Value | None = None
+        receiver: SiteValue | None = None
+        if owner is None:
+            target = self.unqualified_method(method)
+        elif owner.type == "super":
+            target = self.super_member(method)
+        else:
+            ref = yield from self.reference(owner, scope)
+            if isinstance(ref, Value):
+                target = self.member_of(ref.type, method, method=True)
+                known = self.known(owner, scope)
+                receiver = known if isinstance(known, SiteValue) else None
+            elif isinstance(ref, TypeName):
+                target = self.member_of(ref.type, method, method=True)
+        site = None
+        if isinstance(target, Symbol) and self.catalog.declares(target):
+            site = self.record(target, owner or name, name, receiver, key=node)
+        values: list[Argument | None] = []
+        for argument in _named(arguments):
+            yield argument
+            values.append(self.known(argument, scope))
+        if site is not None:
+            self.arguments(site, list(values))
+        if isinstance(target, Symbol):
+            results = self.catalog.returns(target, [self.hint(v) for v in values])
+            return results[0] if results else None
+        if isinstance(target, LocalFunction):
+            return target.returns[0] if target.returns else None
+        return None
+
+    def creation(self, node: tree_sitter.Node, scope: Scope) -> Expression:
+        """`new T(…)`, also with a class body (an anonymous class)."""
+        type_node = node.child_by_field_name("type")
+        arguments = node.child_by_field_name("arguments")
+        body = next((c for c in node.named_children if c.type == "class_body"), None)
+        for child in _named(node):
+            if child not in (type_node, arguments, body) and child.type not in (
+                "type_arguments",
+            ):
+                yield child
+        found = self.type_of(type_node, scope) if type_node is not None else None
+        site = self.values.get(_key(type_node)) if type_node is not None else None
+        values: list[Argument | None] = []
+        for argument in _named(arguments):
+            yield argument
+            values.append(self.known(argument, scope))
+        if isinstance(site, SiteValue):
+            self.construct(site)
+            self.arguments(site, values)
+            self.values[_key(node)] = site
+        if body is not None:
+            return self.anonymous(body, found, scope)
+        return found
+
+    def method_reference(
+        self, node: tree_sitter.Node, scope: Scope
+    ) -> Generator[tree_sitter.Node, Type | None, None]:
+        """`Type::m`, `expr::m` and `Type::new`."""
+        children = node.children
+        owner = next((c for c in children if c.is_named), None)
+        last = children[-1] if children else None
+        if owner is None or last is None or owner == last:
+            return
+        target: Symbol | LocalFunction | Value | None = None
+        if owner.type == "super":
+            if last.type == "identifier":
+                target = self.super_member(self.text(last))
+        elif owner.type in TYPE_NODES - {"type_identifier"}:
+            found = self.type_of(owner, scope)
+            if last.type == "new":
+                site = self.values.get(_key(owner))
+                if isinstance(site, SiteValue):
+                    self.construct(site)
+                return
+            target = self.member_of(found, self.text(last), method=True)
+        else:
+            ref = yield from self.reference(owner, scope)
+            if last.type == "new":
+                if isinstance(ref, TypeName) and isinstance(ref.type, Symbol):
+                    if self.catalog.is_type(ref.type):
+                        self.construct(self.record(ref.type, node))
+                return
+            if isinstance(ref, (Value, TypeName)):
+                target = self.member_of(ref.type, self.text(last), method=True)
+        if isinstance(target, Symbol) and self.catalog.declares(target):
+            self.record(target, node)
+
+    # Names and members.
+
+    def reference(self, node: tree_sitter.Node, scope: Scope) -> Resolving:
+        """
+        What a name or a dotted name refers to: a value, a type or a
+        package. Other expressions are evaluated for their values.
+        """
+        chain: list[tree_sitter.Node] = []
+        current = node
+        while current.type == "field_access":
+            chain.append(current)
+            owner = current.child_by_field_name("object")
+            if owner is None:
+                return Value(None)
+            current = owner
+        if current.type == "identifier":
+            ref: Ref = self.first_name(current, scope)
+        elif current.type == "this":
+            ref = Value(self.classes[-1] if self.classes else None)
+        elif current.type == "super":
+            ref = Value(None)
+        else:
+            ref = Value((yield current))
+        for access in reversed(chain):
+            name = access.child_by_field_name("field")
+            if name is None:
+                return Value(None)
+            if name.type == "this":
+                # `Outer.this`.
+                ref = Value(ref.type if isinstance(ref, TypeName) else None)
+                continue
+            ref = self.member_ref(ref, self.text(name), access)
+        return ref
+
+    def first_name(self, node: tree_sitter.Node, scope: Scope) -> Ref:
+        """
+        A simple name in an expression: a variable, a field (also
+        inherited, or statically imported), a type, or else a package.
+        """
+        name = self.text(node)
+        binding = scope.lookup(name)
+        if isinstance(binding, Value):
+            return binding
+        for cls in reversed(self.classes):
+            found = self.member_of(cls, name, method=False)
+            if isinstance(found, Value):
+                return found
+            if isinstance(found, Symbol):
+                return self.field_read(found, node)
+        imported = self.names.static_member(name)
+        if imported is not None and not self.catalog.is_type(imported):
+            return self.field_read(imported, node)
+        found_type = self.simple_type(name, scope)
+        if found_type is not None:
+            return TypeName(found_type)
+        if imported is not None:
+            return TypeName(imported)
+        return Package(name)
+
+    def field_read(self, symbol: Symbol, node: tree_sitter.Node) -> Value:
+        """Records a read of the catalog field or constant `symbol`."""
+        if self.catalog.declares(symbol):
+            self.record(symbol, node)
+        return Value(self.catalog.field_type(symbol))
+
+    def member_ref(self, ref: Ref, name: str, node: tree_sitter.Node) -> Ref:
+        """`x.name`, where `x` refers to `ref`."""
+        if isinstance(ref, Package):
+            symbol = Symbol(name, frozenset({ref.name}))
+            if self.catalog.is_type(symbol):
+                return TypeName(symbol)
+            return Package(f"{ref.name}.{name}")
+        owner = ref.type
+        if isinstance(ref, TypeName):
+            nested = self.nested_type(owner, name)
+            if nested is not None:
+                return TypeName(nested)
+        found = self.member_of(owner, name, method=False)
+        if isinstance(found, Symbol):
+            if self.catalog.is_type(found):
+                return TypeName(found)
+            return self.field_read(found, node)
+        if isinstance(found, Value):
+            if isinstance(found.known, Literal):
+                self.values[_key(node)] = found.known
+            return found
+        return Value(None)
+
+    def nested_type(self, owner: Type | None, name: str) -> Type | None:
+        """The type `name` nested in `owner`, if it is one."""
+        if isinstance(owner, JavaClass):
+            return owner.types.get(name)
+        if isinstance(owner, Symbol):
+            member = find_member(self.catalog, owner, name, SEPARATOR)
+            if member is not None and self.catalog.is_type(member):
+                return member
+        return None
+
+    def member_of(
+        self, owner: Type | None, name: str, method: bool
+    ) -> Symbol | LocalFunction | Value | None:
+        """
+        The member `name` of a value of type `owner`: a catalog member (also
+        inherited), or a method (with `method`) or field of a type of the
+        file, searching its bases breadth-first.
+        """
+        queue: list[Type | None] = [owner]
+        seen: set[int] = set()
+        while queue:
+            current = queue.pop(0)
+            if isinstance(current, Symbol):
+                found = find_member(self.catalog, current, name, SEPARATOR)
+                if found is not None:
+                    return found
+                continue
+            if current is None or id(current) in seen:
+                continue
+            seen.add(id(current))
+            if method and name in current.methods:
+                return current.methods[name]
+            if not method and name in current.fields:
+                known = None
+                if isinstance(current, JavaClass):
+                    known = current.constants.get(name)
+                return Value(current.fields[name], known)
+            queue.extend(current.embedded)
+        return None
+
+    def unqualified_method(self, name: str) -> Symbol | LocalFunction | Value | None:
+        """
+        `m(…)`: a method of the innermost enclosing class that has one
+        (inherited ones included), else a statically imported one.
+        """
+        for cls in reversed(self.classes):
+            found = self.member_of(cls, name, method=True)
+            if found is not None:
+                return found
+        return self.names.static_member(name)
+
+    def super_member(self, name: str) -> Symbol | LocalFunction | Value | None:
+        """`super.m(…)`: a method of the bases of the enclosing class."""
+        if not self.classes:
+            return None
+        for base in self.classes[-1].embedded:
+            found = self.member_of(base, name, method=True)
+            if found is not None:
+                return found
+        return None
+
+    # Types.
+
+    def simple_type(self, name: str, scope: Scope) -> Type | None:
+        """
+        The type a simple name names: a type parameter or a type the file
+        declares (innermost first), a member type of a catalog base of an
+        enclosing class, else what the imports and the package say.
+        """
+        binding = scope.lookup(TYPE + name)
+        if isinstance(binding, (LocalType, Symbol)):
+            return binding
+        for cls in reversed(self.classes):
+            for base in cls.embedded:
+                nested = self.nested_type(base, name)
+                if nested is not None:
+                    return nested
+        return self.names.simple_type(name)
+
+    def type_of(
+        self, node: tree_sitter.Node, scope: Scope, record: bool = True
+    ) -> Type | None:
+        """
+        The type that the type `node` names, generics left out; None for
+        arrays and primitive types. With `record`, each catalog type it
+        names is recorded as a type reference: `Map<String, Cipher>` names
+        `Cipher`.
+        """
+        kind = node.type
+        if kind == "type_identifier" or kind == "identifier":
+            found = self.simple_type(self.text(node), scope)
+        elif kind == "scoped_type_identifier":
+            found = self.scoped_type(node, scope, record)
+        elif kind == "generic_type":
+            children = _named(node)
+            found = self.type_of(children[0], scope, record) if children else None
+            for child in children[1:]:
+                self.type_arguments(child, scope, record)
+            site = self.values.get(_key(children[0])) if children else None
+            if site is not None:
+                self.values[_key(node)] = site
+            return found
+        elif kind in ("array_type", "annotated_type", "type_arguments", "wildcard"):
+            for child in _named(node):
+                if child.type != "dimensions":
+                    found = self.type_of(child, scope, record)
+                    if kind == "annotated_type":
+                        return found
+            return None
+        elif kind == "type_list" or kind == "intersection_type":
+            for child in _named(node):
+                self.type_of(child, scope, record)
+            return None
+        else:
+            return None
+        if record and isinstance(found, Symbol) and self.catalog.is_type(found):
+            self.record(found, node)
+        return found
+
+    def type_arguments(
+        self, node: tree_sitter.Node, scope: Scope, record: bool
+    ) -> None:
+        for child in _named(node):
+            self.type_of(child, scope, record)
+
+    def scoped_type(
+        self, node: tree_sitter.Node, scope: Scope, record: bool
+    ) -> Type | None:
+        """
+        A dotted type name: a nested type of a type (`KeyStore.Entry`) or a
+        type of a package (`javax.crypto.Mac`).
+        """
+        parts: list[str] = []
+        stack = [node]
+        while stack:
+            current = stack.pop()
+            if current.type == "scoped_type_identifier":
+                stack.extend(reversed(_named(current)))
+            elif current.type == "generic_type":
+                children = _named(current)
+                if children:
+                    stack.append(children[0])
+                for child in children[1:]:
+                    self.type_arguments(child, scope, record)
+            elif current.type in ("type_identifier", "identifier"):
+                parts.append(self.text(current))
+        if not parts:
+            return None
+        found: Type | None = self.simple_type(parts[0], scope)
+        if found is None:
+            return self.names.resolve_dotted(".".join(parts))
+        for part in parts[1:]:
+            if isinstance(found, JavaClass):
+                found = found.types.get(part)
+            elif isinstance(found, Symbol):
+                found = Symbol(f"{found.name}{SEPARATOR}{part}", found.modules)
+            else:
+                return None
+        return found
+
+    # Values.
+
+    def known(self, node: tree_sitter.Node, scope: Scope) -> Argument | None:
+        """
+        The value of the expression `node`, already walked, if it is known:
+        a literal, a site's value, a constant field, a local that is
+        initialised once, or strings joined from known values with `+`.
+        """
+        operands = self.concatenation(node)
+        if operands is not None:
+            values = [self.known(operand, scope) for operand in operands]
+            return _joined([v if isinstance(v, Literal) else None for v in values])
+        node = self.unwrap(node)
+        found = self.values.get(_key(node))
+        if found is not None:
+            return found
+        literal = self.literal(node)
+        if literal is not None:
+            return literal
+        if node.type == "identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, Value):
+                return binding.known
+        return None
+
+    def unwrap(self, node: tree_sitter.Node) -> tree_sitter.Node:
+        """`node` without parentheses and casts, which keep its value."""
+        while node.type in ("parenthesized_expression", "cast_expression"):
+            if node.type == "cast_expression":
+                inner = node.child_by_field_name("value")
+            else:
+                children = _named(node)
+                inner = children[0] if len(children) == 1 else None
+            if inner is None:
+                break
+            node = inner
+        return node
+
+    def concatenation(self, node: tree_sitter.Node) -> list[tree_sitter.Node] | None:
+        """The operands of a `+` chain, or None if `node` is not one."""
+        node = self.unwrap(node)
+        if node.type != "binary_expression" or not self.adds(node):
+            return None
+        found: list[tree_sitter.Node] = []
+        stack = [node]
+        while stack:
+            current = self.unwrap(stack.pop())
+            if current.type == "binary_expression" and self.adds(current):
+                left = current.child_by_field_name("left")
+                right = current.child_by_field_name("right")
+                stack.extend(c for c in (right, left) if c is not None)
+            else:
+                found.append(current)
+        return found
+
+    def adds(self, node: tree_sitter.Node) -> bool:
+        operator = node.child_by_field_name("operator")
+        return operator is not None and operator.type == "+"
+
+    def literal(self, node: tree_sitter.Node) -> Literal | None:
+        """The value of a string or integer literal."""
+        if node.type == "string_literal":
+            value = string_value(self.text(node))
+            return None if value is None else Literal(value)
+        if node.type in INTEGERS:
+            number = integer_value(self.text(node))
+            return None if number is None else Literal(number)
+        return None
+
+
+def _joined(values: list[Literal | None]) -> Literal | None:
+    """
+    Values joined with `+` as Java does it, left to right: known only if
+    every value is, and only once a string joins them (`1 + 2 + "a"` adds
+    first).
+    """
+    if not values or any(v is None for v in values):
+        return None
+    result: str | int | None = None
+    for value in values:
+        assert value is not None
+        if result is None:
+            result = value.value
+        elif isinstance(result, str) or isinstance(value.value, str):
+            result = f"{result}{value.value}"
+        else:
+            return None
+    return Literal(result) if isinstance(result, str) else None
+
+
+def _literal(value: Argument | None) -> Literal | None:
+    return value if isinstance(value, Literal) else None

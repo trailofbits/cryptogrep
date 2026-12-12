@@ -1,0 +1,10 @@
+name = "java"
+# Between a class and its members in catalog names: `Cipher.getInstance`,
+# and between nested classes: `KeyStore.PrivateKeyEntry`.
+separator = "."
+# Multi-release copies of classes, and module and package descriptors, are
+# not part of a library's API.
+library_excludes = ["META-INF/", "module-info.java", "package-info.java"]
+
+[grammars]
+java = ["java"]

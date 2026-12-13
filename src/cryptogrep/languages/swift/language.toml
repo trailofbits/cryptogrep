@@ -1,0 +1,7 @@
+name = "swift"
+# Between a type and its members in catalog names: `AES.GCM.seal`,
+# `SecKeyAlgorithm.rsaSignatureMessagePSSSHA256`.
+separator = "."
+
+[grammars]
+swift = ["swift"]

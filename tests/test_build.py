@@ -826,7 +826,6 @@ def build_definitions(
     types: Files | None = None,
     private: tuple[str, ...] = (),
     fields: tuple[str, ...] = (),
-    any_case: tuple[str, ...] = (),
 ) -> dict[str, dict[str, Any]]:
     plugin = load_plugin("python")
     library = tmp_path / "lib"
@@ -855,7 +854,6 @@ def build_definitions(
         type_roots=[sources] if types else [],
         fields=fields,
         private=private,
-        any_case=any_case,
     )
     modules = json.loads(result.catalog)["modules"]
     for entry in modules.values():
@@ -1457,33 +1455,29 @@ def test_parameter_type_with_an_unlisted_member_is_unknown(
     assert "parameter_types" not in modules["t"]
 
 
-def test_any_case_marks_argument_returns(
+def test_argument_returns_strings_match_without_regard_to_case(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     cipher = TypeRef("c", "Cipher")
     gcm = TypeRef("c", "CipherGCM")
-    overloads = [
-        Definition("c", "Cipher", is_type=True),
-        Definition("c", "CipherGCM", is_type=True, bases=(cipher,)),
-        Definition("c", "Cipher.f", is_type=False),
-    ]
-    for name in ("create", "other"):
-        overloads += [
+    files = {
+        "c.py": [
+            Definition("c", "Cipher", is_type=True),
+            Definition("c", "CipherGCM", is_type=True, bases=(cipher,)),
             Definition(
-                "c", name, returns=(gcm,), literal_parameters=((1, "aes-gcm", gcm),)
+                "c",
+                "create",
+                returns=(gcm,),
+                literal_parameters=((1, "AES-GCM", gcm),),
             ),
-            Definition("c", name, returns=(cipher,)),
+            Definition("c", "create", returns=(cipher,)),
         ]
-    modules = build_definitions(
-        tmp_path, monkeypatch, {"c.py": overloads}, any_case=("c.cr*",)
-    )
-    table = modules["c"]["argument_returns"]
-    assert table["create"] == {
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert modules["c"]["argument_returns"]["create"] == {
         "argument": 1,
-        "case": "insensitive",
         "strings": {"aes-gcm": [ref("c", "CipherGCM")]},
     }
-    assert "case" not in table["other"]
 
 
 def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "cryptogrep catalog: the symbols of a library",
-    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers, Python modules, Java packages, JavaScript module specifiers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants; 'parameters' gives the parameter names of functions, methods and types, in the order of their positions; 'argument_returns' gives result types that depend on an argument's value: for a function, the argument's position and, per string, integer or constant value, the result types, or 'named_type' when the result is of the type that the argument names (a Java class literal); 'case': 'insensitive' compares the strings without regard to case. 'parameter_types' gives, for a function, method or type, the one catalog type that an object passed at a position has, so that the object's keys are read as fields of that type (JavaScript options objects).",
+    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers, Python modules, Java packages, JavaScript module specifiers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants; 'parameters' gives the parameter names of functions, methods and types, in the order of their positions; 'argument_returns' gives result types that depend on an argument's value: for a function, the argument's position and, per string, integer or constant value, the result types, or 'named_type' when the result is of the type that the argument names (a Java class literal); these strings always match without regard to case. 'parameter_types' gives, for a function, method or type, the one catalog type that an object passed at a position has, so that the object's keys are read as fields of that type (JavaScript options objects).",
     "type": "object",
     "required": [
         "library",
@@ -182,10 +182,6 @@
                             "argument": {
                                 "type": "integer",
                                 "minimum": 1
-                            },
-                            "case": {
-                                "const": "insensitive",
-                                "x-error": "must be \"insensitive\""
                             },
                             "strings": {
                                 "type": "object",

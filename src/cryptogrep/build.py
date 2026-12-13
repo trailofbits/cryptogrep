@@ -12,7 +12,7 @@ from pathlib import Path
 
 from loguru import logger
 
-from .catalog import ArgumentReturns, ModuleEntry, dump_catalog
+from .catalog import ModuleEntry, dump_catalog
 from .model import Definition, TypeRef
 from .plugin import LanguagePlugin
 from .scanner import Scanner
@@ -65,7 +65,6 @@ def build_catalog(
     grammar: str | None = None,
     constants: Sequence[str] = (),
     private: Sequence[str] = (),
-    any_case: Sequence[str] = (),
 ) -> BuildResult:
     """
     Builds a catalog of the symbols of the library source under `root`, with
@@ -110,11 +109,10 @@ def build_catalog(
     method that returns `this` returns its owner, and the copy a subtype
     inherits returns the subtype. Strings that overloads declare a
     parameter to take give result types by argument value (`argument_returns`),
-    unless two overloads give a string different results. A position at
-    which every overload accepts objects of one listed type only is that
-    callable's `parameter_types` entry. The strings of functions whose
-    `<module>.<name>` matches one of the `any_case` patterns match without
-    regard to case.
+    unless two overloads give a string different results; these strings
+    always match without regard to case and are written in lower case. A
+    position at which every overload accepts objects of one listed type only
+    is that callable's `parameter_types` entry.
     """
     unreadable: list[Path] = []
 
@@ -268,14 +266,10 @@ def build_catalog(
             }
         elif by_string := _string_results(d.literal_parameters, known, returns):
             position, strings = by_string
-            by_argument: ArgumentReturns = {
+            entry.setdefault("argument_returns", {})[d.name] = {
                 "argument": position,
                 "strings": {value: [result] for value, result in strings.items()},
             }
-            name = f"{d.module}.{d.name}"
-            if any(fnmatch.fnmatchcase(name, p) for p in any_case):
-                by_argument["case"] = "insensitive"
-            entry.setdefault("argument_returns", {})[d.name] = by_argument
         parameter_types = {
             position: next(iter(types))
             for position, types in enumerate(d.parameter_types, 1)
@@ -351,9 +345,10 @@ def _string_results(
     returns: Sequence[TypeRef | None],
 ) -> tuple[int, dict[str, TypeRef]] | None:
     """
-    The result types of a function by the string passed at one position:
-    that of most overloads with strings, the first if they tie. Strings
-    whose result is unknown, or the function's result anyway, are left out.
+    The result types of a function by the string passed at one position,
+    read without regard to case: that of most overloads with strings, the
+    first if they tie. Strings whose result is unknown, or the function's
+    result anyway, are left out.
     """
     if not literal_parameters:
         return None
@@ -365,7 +360,7 @@ def _string_results(
     for p, value, result in literal_parameters:
         listed = known(result)
         if p == position and listed is not None and list(returns) != [listed]:
-            strings[value] = listed
+            strings[value.lower()] = listed
     return (position, dict(sorted(strings.items()))) if strings else None
 
 

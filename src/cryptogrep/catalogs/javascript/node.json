@@ -1767,7 +1767,6 @@
             "argument_returns": {
                 "createCipheriv": {
                     "argument": 1,
-                    "case": "insensitive",
                     "strings": {
                         "aes-128-ccm": [
                             {
@@ -1833,7 +1832,6 @@
                 },
                 "createDecipheriv": {
                     "argument": 1,
-                    "case": "insensitive",
                     "strings": {
                         "aes-128-ccm": [
                             {

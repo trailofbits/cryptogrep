@@ -593,13 +593,6 @@ def policy(options: ScanOptions) -> None:
     "pattern, e.g. 'openssl/obj_mac.h.NID_sha*'.",
 )
 @click.option(
-    "--any-case",
-    "any_case",
-    multiple=True,
-    metavar="PATTERN",
-    help="Ignore case in string arguments of matching functions.",
-)
-@click.option(
     "--grammar",
     metavar="NAME",
     help="Parse every file of the library with this grammar of the language "
@@ -616,7 +609,6 @@ def build(
     fields: tuple[str, ...],
     private: tuple[str, ...],
     constants: tuple[str, ...],
-    any_case: tuple[str, ...],
     grammar: str | None,
     excludes: tuple[str, ...],
 ) -> None:
@@ -644,7 +636,6 @@ def build(
             grammar,
             constants,
             private,
-            any_case,
         )
     except NotFileOrDirectoryError as e:
         raise click.UsageError(str(e)) from e

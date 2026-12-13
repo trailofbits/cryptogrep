@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, NotRequired, TypedDict, TypeVar
+from typing import Any, NotRequired, TypedDict, TypeVar
 
 from .classification import (
     ArgumentRules,
@@ -64,11 +64,10 @@ class ArgumentReturns(TypedDict):
     (1-based): a string literal, an integer literal or a constant of the
     module. Integer keys are written in decimal. With `named_type`, the
     result is of the type that the argument names (a Java class literal).
-    With `case` "insensitive", strings match without regard to case.
+    Strings always match without regard to case.
     """
 
     argument: int
-    case: NotRequired[Literal["insensitive"]]
     strings: NotRequired[dict[str, list[TypeRef | None]]]
     integers: NotRequired[dict[str, list[TypeRef | None]]]
     constants: NotRequired[dict[str, list[TypeRef | None]]]
@@ -516,7 +515,8 @@ def _refs(results: list[Any]) -> list[TypeRef | None]:
 class _ByArgument:
     """
     Result types of a function of `module` by the value of one argument, or
-    with `named_type`, the type that the argument names.
+    with `named_type`, the type that the argument names. Strings match
+    without regard to case.
     """
 
     module: str
@@ -525,23 +525,16 @@ class _ByArgument:
     integers: dict[int, list[TypeRef | None]]
     constants: dict[str, list[TypeRef | None]]
     named_type: bool = False
-    # Whether strings match without regard to case (`strings` is in lower case).
-    any_case: bool = False
 
     @staticmethod
     def from_data(module: str, data: Mapping[str, Any]) -> _ByArgument:
-        any_case = data.get("case") == "insensitive"
         return _ByArgument(
             module=module,
             position=data["argument"],
-            strings={
-                k.lower() if any_case else k: _refs(v)
-                for k, v in data.get("strings", {}).items()
-            },
+            strings={k.lower(): _refs(v) for k, v in data.get("strings", {}).items()},
             integers={int(k): _refs(v) for k, v in data.get("integers", {}).items()},
             constants={k: _refs(v) for k, v in data.get("constants", {}).items()},
             named_type=data.get("named_type", False),
-            any_case=any_case,
         )
 
     def results(
@@ -553,7 +546,7 @@ class _ByArgument:
         index = self.position - 1
         value = arguments[index] if index < len(arguments) else None
         if isinstance(value, str):
-            return self.strings.get(value.lower() if self.any_case else value)
+            return self.strings.get(value.lower())
         if isinstance(value, int):
             return self.integers.get(value)
         if isinstance(value, Symbol):
@@ -625,7 +618,6 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
         data["argument_returns"] = {
             name: {
                 "argument": table["argument"],
-                **({"case": table["case"]} if "case" in table else {}),
                 **{
                     kind: {
                         value: [ref(r) for r in results]

@@ -47,8 +47,6 @@ done
 for name in $secure $common pskCallback pskIdentityHint; do
     set -- "$@" --field "node:tls.TlsOptions.$name"
 done
-# Node passes cipher names to OpenSSL, which ignores their case.
-set -- "$@" --any-case 'crypto.createCipheriv' --any-case 'crypto.createDecipheriv'
 uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
     "$@" "$tmp/lib" > "$tmp/built.json"
 # The same with the members the types inherit from the rest of Node.

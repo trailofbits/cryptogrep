@@ -1492,6 +1492,11 @@
                     "name": "SecureRandom"
                 }
             },
+            "values": {
+                "Signature.SIGN": 2,
+                "Signature.UNINITIALIZED": 0,
+                "Signature.VERIFY": 3
+            },
             "argument_returns": {
                 "AlgorithmParameters.getParameterSpec": {
                     "argument": 1,
@@ -4325,6 +4330,9 @@
                     "module": "java.math",
                     "name": "BigInteger"
                 }
+            },
+            "values": {
+                "PSSParameterSpec.TRAILER_FIELD_BC": 1
             }
         },
         "javax.crypto": {
@@ -4904,6 +4912,22 @@
                         "name": "SecretKey"
                     }
                 ]
+            },
+            "values": {
+                "Cipher.DECRYPT_MODE": 2,
+                "Cipher.ENCRYPT_MODE": 1,
+                "Cipher.PRIVATE_KEY": 2,
+                "Cipher.PUBLIC_KEY": 1,
+                "Cipher.SECRET_KEY": 3,
+                "Cipher.UNWRAP_MODE": 4,
+                "Cipher.WRAP_MODE": 3,
+                "NullCipher.DECRYPT_MODE": 2,
+                "NullCipher.ENCRYPT_MODE": 1,
+                "NullCipher.PRIVATE_KEY": 2,
+                "NullCipher.PUBLIC_KEY": 1,
+                "NullCipher.SECRET_KEY": 3,
+                "NullCipher.UNWRAP_MODE": 4,
+                "NullCipher.WRAP_MODE": 3
             }
         },
         "javax.crypto.interfaces": {
@@ -5486,6 +5510,10 @@
                     "module": "javax.crypto.spec",
                     "name": "PSource.PSpecified"
                 }
+            },
+            "values": {
+                "DESKeySpec.DES_KEY_LEN": 8,
+                "DESedeKeySpec.DES_EDE_KEY_LEN": 24
             }
         },
         "javax.net.ssl": {
@@ -6395,6 +6423,9 @@
                     "module": "javax.net.ssl",
                     "name": "SSLEngineResult.Status"
                 }
+            },
+            "values": {
+                "StandardConstants.SNI_HOST_NAME": 0
             }
         },
         "javax.security.cert": {

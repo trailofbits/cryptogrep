@@ -4,6 +4,10 @@
     "modules": {
         "org.bouncycastle.cert": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert",
+                "org.spongycastle.cert"
+            ],
             "symbols": [
                 "AttributeCertificateHolder",
                 "AttributeCertificateHolder.clone",
@@ -869,6 +873,10 @@
         },
         "org.bouncycastle.cert.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.bc",
+                "org.spongycastle.cert.bc"
+            ],
             "symbols": [
                 "BcX509ExtensionUtils",
                 "BcX509ExtensionUtils.createAuthorityKeyIdentifier",
@@ -1026,6 +1034,10 @@
         },
         "org.bouncycastle.cert.c509": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.c509",
+                "org.spongycastle.cert.c509"
+            ],
             "symbols": [
                 "C509CertificateBuilder",
                 "C509CertificateBuilder.addExtension",
@@ -1212,6 +1224,10 @@
         },
         "org.bouncycastle.cert.c509.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.c509.bc",
+                "org.spongycastle.cert.c509.bc"
+            ],
             "symbols": [
                 "BcC509ContentVerifierProviderBuilder",
                 "BcC509ContentVerifierProviderBuilder.build"
@@ -1230,6 +1246,10 @@
         },
         "org.bouncycastle.cert.c509.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.c509.jcajce",
+                "org.spongycastle.cert.c509.jcajce"
+            ],
             "symbols": [
                 "JcaC509CertificateConverter",
                 "JcaC509CertificateConverter.getCertificate",
@@ -1271,6 +1291,10 @@
         },
         "org.bouncycastle.cert.cmp": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.cmp",
+                "org.spongycastle.cert.cmp"
+            ],
             "symbols": [
                 "CMSProcessableCMPCertificate",
                 "CMSProcessableCMPCertificate.getContent",
@@ -1619,6 +1643,10 @@
         },
         "org.bouncycastle.cert.crmf": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.crmf",
+                "org.spongycastle.cert.crmf"
+            ],
             "symbols": [
                 "AuthenticatorControl",
                 "AuthenticatorControl.getType",
@@ -2214,6 +2242,10 @@
         },
         "org.bouncycastle.cert.crmf.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.crmf.bc",
+                "org.spongycastle.cert.crmf.bc"
+            ],
             "symbols": [
                 "BcCRMFEncryptorBuilder",
                 "BcCRMFEncryptorBuilder.build",
@@ -2262,6 +2294,10 @@
         },
         "org.bouncycastle.cert.crmf.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.crmf.jcajce",
+                "org.spongycastle.cert.crmf.jcajce"
+            ],
             "symbols": [
                 "JcaCertificateRepMessageBuilder",
                 "JcaCertificateRepMessageBuilder.addCertificateResponse",
@@ -2623,6 +2659,10 @@
         },
         "org.bouncycastle.cert.ct": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.ct",
+                "org.spongycastle.cert.ct"
+            ],
             "symbols": [
                 "SctExtension",
                 "SctExtension.getExtensionData",
@@ -2747,10 +2787,25 @@
                         "name": "List"
                     }
                 ]
+            },
+            "values": {
+                "SignedCertificateTimestamp.LOG_ID_LENGTH": 32,
+                "SignedCertificateTimestamp.VERSION_V1": 0,
+                "TransItem.consistency_proof_v2": 261,
+                "TransItem.inclusion_proof_v2": 262,
+                "TransItem.precert_entry_v2": 257,
+                "TransItem.precert_sct_v2": 259,
+                "TransItem.signed_tree_head_v2": 260,
+                "TransItem.x509_entry_v2": 256,
+                "TransItem.x509_sct_v2": 258
             }
         },
         "org.bouncycastle.cert.dane": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.dane",
+                "org.spongycastle.cert.dane"
+            ],
             "symbols": [
                 "DANECertificateFetcher",
                 "DANECertificateFetcher.fetch",
@@ -2892,10 +2947,20 @@
                     "module": "org.bouncycastle.asn1.x509",
                     "name": "AlgorithmIdentifier"
                 }
+            },
+            "values": {
+                "DANEEntry.CERT_USAGE_ACCEPT": 3,
+                "DANEEntry.CERT_USAGE_CA": 0,
+                "DANEEntry.CERT_USAGE_PKIX_VALIDATE": 1,
+                "DANEEntry.CERT_USAGE_TRUST_ANCHOR": 2
             }
         },
         "org.bouncycastle.cert.dane.fetcher": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.dane.fetcher",
+                "org.spongycastle.cert.dane.fetcher"
+            ],
             "symbols": [
                 "JndiDANEFetcherFactory",
                 "JndiDANEFetcherFactory.build",
@@ -2933,6 +2998,10 @@
         },
         "org.bouncycastle.cert.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.jcajce",
+                "org.spongycastle.cert.jcajce"
+            ],
             "symbols": [
                 "JcaAttributeCertificateIssuer",
                 "JcaAttributeCertificateIssuer.clone",
@@ -3540,6 +3609,10 @@
         },
         "org.bouncycastle.cert.ocsp": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.ocsp",
+                "org.spongycastle.cert.ocsp"
+            ],
             "symbols": [
                 "BasicOCSPResp",
                 "BasicOCSPResp.equals",
@@ -3956,10 +4029,28 @@
                     "module": "org.bouncycastle.cert.ocsp",
                     "name": "CertificateStatus"
                 }
+            },
+            "values": {
+                "OCSPResp.INTERNAL_ERROR": 2,
+                "OCSPResp.MALFORMED_REQUEST": 1,
+                "OCSPResp.SIG_REQUIRED": 5,
+                "OCSPResp.SUCCESSFUL": 0,
+                "OCSPResp.TRY_LATER": 3,
+                "OCSPResp.UNAUTHORIZED": 6,
+                "OCSPRespBuilder.INTERNAL_ERROR": 2,
+                "OCSPRespBuilder.MALFORMED_REQUEST": 1,
+                "OCSPRespBuilder.SIG_REQUIRED": 5,
+                "OCSPRespBuilder.SUCCESSFUL": 0,
+                "OCSPRespBuilder.TRY_LATER": 3,
+                "OCSPRespBuilder.UNAUTHORIZED": 6
             }
         },
         "org.bouncycastle.cert.ocsp.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.ocsp.jcajce",
+                "org.spongycastle.cert.ocsp.jcajce"
+            ],
             "symbols": [
                 "JcaBasicOCSPRespBuilder",
                 "JcaBasicOCSPRespBuilder.addResponse",
@@ -4065,6 +4156,10 @@
         },
         "org.bouncycastle.cert.path": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.path",
+                "org.spongycastle.cert.path"
+            ],
             "symbols": [
                 "CertPath",
                 "CertPath.evaluate",
@@ -4142,6 +4237,10 @@
         },
         "org.bouncycastle.cert.path.validations": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.path.validations",
+                "org.spongycastle.cert.path.validations"
+            ],
             "symbols": [
                 "BasicConstraintsValidation",
                 "BasicConstraintsValidation.copy",
@@ -4243,6 +4342,10 @@
         },
         "org.bouncycastle.cert.plants": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.plants",
+                "org.spongycastle.cert.plants"
+            ],
             "symbols": [
                 "CosignerRequirement",
                 "CosignerRequirement.allOf",
@@ -4886,10 +4989,32 @@
                     "module": "org.bouncycastle.asn1",
                     "name": "ASN1ObjectIdentifier"
                 }
+            },
+            "values": {
+                "LandmarkSequence.MAX_VALUE": 281474976710655,
+                "MTCLogEntryType.NULL_ENTRY": 0,
+                "MTCLogEntryType.TBS_CERT_ENTRY": 1,
+                "MTCProof.UINT48_MAX": 281474976710655,
+                "MTCSignatureAlgorithm.ECDSA_P256_SHA256": "ECDSA-P256-SHA256",
+                "MTCSignatureAlgorithm.ECDSA_P384_SHA384": "ECDSA-P384-SHA384",
+                "MTCSignatureAlgorithm.ED25519": "Ed25519",
+                "MTCSignatureAlgorithm.ML_DSA_44": "ML-DSA-44",
+                "MTCSignatureAlgorithm.ML_DSA_65": "ML-DSA-65",
+                "MTCSignatureAlgorithm.ML_DSA_87": "ML-DSA-87",
+                "MerkleTreeCertEntryType.NULL_ENTRY": 0,
+                "MerkleTreeCertEntryType.TBS_CERT_ENTRY": 1,
+                "TrustAnchorIDs.LANDMARKS_ARC": 1,
+                "TrustAnchorIDs.LANDMARK_GROUPS_ARC": 2,
+                "TrustAnchorIDs.LOGS_ARC": 0,
+                "TrustAnchorIDs.MAX_ID_LENGTH": 32
             }
         },
         "org.bouncycastle.cert.plants.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.plants.bc",
+                "org.spongycastle.cert.plants.bc"
+            ],
             "symbols": [
                 "BcMTCCosigner",
                 "BcMTCCosigner.cosignSubtree",
@@ -4978,6 +5103,10 @@
         },
         "org.bouncycastle.cert.plants.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.plants.jcajce",
+                "org.spongycastle.cert.plants.jcajce"
+            ],
             "symbols": [
                 "JcaMTCCosigner",
                 "JcaMTCCosigner.Builder",
@@ -5098,6 +5227,10 @@
         },
         "org.bouncycastle.cert.selector": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.selector",
+                "org.spongycastle.cert.selector"
+            ],
             "symbols": [
                 "X509AttributeCertificateHolderSelector",
                 "X509AttributeCertificateHolderSelector.clone",
@@ -5209,6 +5342,10 @@
         },
         "org.bouncycastle.cert.selector.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.cert.selector.jcajce",
+                "org.spongycastle.cert.selector.jcajce"
+            ],
             "symbols": [
                 "JcaSelectorConverter",
                 "JcaSelectorConverter.getCertificateHolderSelector",
@@ -5269,6 +5406,10 @@
         },
         "org.bouncycastle.crypto": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto",
+                "org.spongycastle.crypto"
+            ],
             "symbols": [
                 "AlphabetMapper",
                 "AlphabetMapper.convertToChars",
@@ -5974,10 +6115,20 @@
                     "module": "org.bouncycastle.crypto",
                     "name": "PasswordConverter"
                 }
+            },
+            "values": {
+                "CryptoServicesPermission.CONSTRAINTS": "constraints",
+                "CryptoServicesPermission.DEFAULT_RANDOM": "defaultRandomConfig",
+                "CryptoServicesPermission.GLOBAL_CONFIG": "globalConfig",
+                "CryptoServicesPermission.THREAD_LOCAL_CONFIG": "threadLocalConfig"
             }
         },
         "org.bouncycastle.crypto.agreement": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement",
+                "org.spongycastle.crypto.agreement"
+            ],
             "symbols": [
                 "BasicRawAgreement",
                 "BasicRawAgreement.calculateAgreement",
@@ -6319,6 +6470,10 @@
         },
         "org.bouncycastle.crypto.agreement.ecjpake": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement.ecjpake",
+                "org.spongycastle.crypto.agreement.ecjpake"
+            ],
             "symbols": [
                 "ECJPAKECurve",
                 "ECJPAKECurve.getA",
@@ -6580,10 +6735,24 @@
                     "module": "org.bouncycastle.crypto.agreement.ecjpake",
                     "name": "ECJPAKECurve"
                 }
+            },
+            "values": {
+                "ECJPAKEParticipant.STATE_INITIALIZED": 0,
+                "ECJPAKEParticipant.STATE_KEY_CALCULATED": 50,
+                "ECJPAKEParticipant.STATE_ROUND_1_CREATED": 10,
+                "ECJPAKEParticipant.STATE_ROUND_1_VALIDATED": 20,
+                "ECJPAKEParticipant.STATE_ROUND_2_CREATED": 30,
+                "ECJPAKEParticipant.STATE_ROUND_2_VALIDATED": 40,
+                "ECJPAKEParticipant.STATE_ROUND_3_CREATED": 60,
+                "ECJPAKEParticipant.STATE_ROUND_3_VALIDATED": 70
             }
         },
         "org.bouncycastle.crypto.agreement.jpake": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement.jpake",
+                "org.spongycastle.crypto.agreement.jpake"
+            ],
             "symbols": [
                 "JPAKEParticipant",
                 "JPAKEParticipant.STATE_INITIALIZED",
@@ -6786,10 +6955,24 @@
                     "module": "org.bouncycastle.crypto.agreement.jpake",
                     "name": "JPAKEPrimeOrderGroup"
                 }
+            },
+            "values": {
+                "JPAKEParticipant.STATE_INITIALIZED": 0,
+                "JPAKEParticipant.STATE_KEY_CALCULATED": 50,
+                "JPAKEParticipant.STATE_ROUND_1_CREATED": 10,
+                "JPAKEParticipant.STATE_ROUND_1_VALIDATED": 20,
+                "JPAKEParticipant.STATE_ROUND_2_CREATED": 30,
+                "JPAKEParticipant.STATE_ROUND_2_VALIDATED": 40,
+                "JPAKEParticipant.STATE_ROUND_3_CREATED": 60,
+                "JPAKEParticipant.STATE_ROUND_3_VALIDATED": 70
             }
         },
         "org.bouncycastle.crypto.agreement.kdf": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement.kdf",
+                "org.spongycastle.crypto.agreement.kdf"
+            ],
             "symbols": [
                 "ConcatenationKDFGenerator",
                 "ConcatenationKDFGenerator.generateBytes",
@@ -6890,6 +7073,10 @@
         },
         "org.bouncycastle.crypto.agreement.owl": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement.owl",
+                "org.spongycastle.crypto.agreement.owl"
+            ],
             "symbols": [
                 "ECSchnorrZKP",
                 "ECSchnorrZKP.getV",
@@ -7233,10 +7420,28 @@
                     "module": "org.bouncycastle.crypto.agreement.owl",
                     "name": "OwlCurve"
                 }
+            },
+            "values": {
+                "OwlClient.STATE_INITIALISED": 0,
+                "OwlClient.STATE_KC_INITIALISED": 40,
+                "OwlClient.STATE_KC_VALIDATED": 50,
+                "OwlClient.STATE_KEY_CALCULATED": 30,
+                "OwlClient.STATE_LOGIN_FINISHED": 20,
+                "OwlClient.STATE_LOGIN_INITIALISED": 10,
+                "OwlServer.STATE_INITIALISED": 0,
+                "OwlServer.STATE_KC_INITIALISED": 40,
+                "OwlServer.STATE_KC_VALIDATED": 50,
+                "OwlServer.STATE_KEY_CALCULATED": 30,
+                "OwlServer.STATE_LOGIN_FINISHED": 20,
+                "OwlServer.STATE_LOGIN_INITIALISED": 10
             }
         },
         "org.bouncycastle.crypto.agreement.srp": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.agreement.srp",
+                "org.spongycastle.crypto.agreement.srp"
+            ],
             "symbols": [
                 "SRP6Client",
                 "SRP6Client.calculateClientEvidenceMessage",
@@ -7551,6 +7756,10 @@
         },
         "org.bouncycastle.crypto.bls": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.bls",
+                "org.spongycastle.crypto.bls"
+            ],
             "symbols": [
                 "BLS12_381Aggregation",
                 "BLS12_381Aggregation.aggregate",
@@ -8209,6 +8418,10 @@
         },
         "org.bouncycastle.crypto.commitments": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.commitments",
+                "org.spongycastle.crypto.commitments"
+            ],
             "symbols": [
                 "GeneralHashCommitter",
                 "GeneralHashCommitter.commit",
@@ -8248,6 +8461,10 @@
         },
         "org.bouncycastle.crypto.digests": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.digests",
+                "org.spongycastle.crypto.digests"
+            ],
             "symbols": [
                 "AsconCXof128",
                 "AsconCXof128.doFinal",
@@ -9784,10 +10001,20 @@
                     "module": "org.bouncycastle.crypto.digests",
                     "name": "SparkleDigest.SparkleParameters"
                 }
+            },
+            "values": {
+                "Blake2xsDigest.UNKNOWN_DIGEST_LENGTH": 65535,
+                "Haraka256Digest.DIGEST_SIZE": 32,
+                "Haraka512Digest.DIGEST_SIZE": 32,
+                "HarakaBase.DIGEST_SIZE": 32
             }
         },
         "org.bouncycastle.crypto.ec": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.ec",
+                "org.spongycastle.crypto.ec"
+            ],
             "symbols": [
                 "CustomNamedCurves",
                 "CustomNamedCurves.getByName",
@@ -10029,6 +10256,10 @@
         },
         "org.bouncycastle.crypto.encodings": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.encodings",
+                "org.spongycastle.crypto.encodings"
+            ],
             "symbols": [
                 "ISO9796d1Encoding",
                 "ISO9796d1Encoding.getInputBlockSize",
@@ -10094,10 +10325,18 @@
                         "name": "AsymmetricBlockCipher"
                     }
                 ]
+            },
+            "values": {
+                "PKCS1Encoding.NOT_STRICT_LENGTH_ENABLED_PROPERTY": "org.bouncycastle.pkcs1.not_strict",
+                "PKCS1Encoding.STRICT_LENGTH_ENABLED_PROPERTY": "org.bouncycastle.pkcs1.strict"
             }
         },
         "org.bouncycastle.crypto.engines": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.engines",
+                "org.spongycastle.crypto.engines"
+            ],
             "symbols": [
                 "AESEngine",
                 "AESEngine.getAlgorithmName",
@@ -11886,10 +12125,44 @@
                     "module": "org.bouncycastle.crypto.engines",
                     "name": "SparkleEngine.SparkleParameters"
                 }
+            },
+            "values": {
+                "ARIAEngine.BLOCK_SIZE": 16,
+                "CAST5Engine.BLOCK_SIZE": 8,
+                "CAST5Engine.MAX_ROUNDS": 16,
+                "CAST5Engine.RED_ROUNDS": 12,
+                "CAST6Engine.BLOCK_SIZE": 16,
+                "CAST6Engine.MAX_ROUNDS": 16,
+                "CAST6Engine.RED_ROUNDS": 12,
+                "CAST6Engine.ROUNDS": 12,
+                "ChaCha7539Engine.DEFAULT_ROUNDS": 20,
+                "ChaChaEngine.DEFAULT_ROUNDS": 20,
+                "DESEngine.BLOCK_SIZE": 8,
+                "DESedeEngine.BLOCK_SIZE": 8,
+                "GOST28147Engine.BLOCK_SIZE": 8,
+                "GOST3412_2015Engine.BLOCK_SIZE": 16,
+                "IDEAEngine.BLOCK_SIZE": 8,
+                "NullEngine.DEFAULT_BLOCK_SIZE": 1,
+                "RomulusEngine.RomulusParameters.ROMULUS_M": 0,
+                "RomulusEngine.RomulusParameters.ROMULUS_N": 1,
+                "RomulusEngine.RomulusParameters.ROMULUS_T": 2,
+                "Salsa20Engine.DEFAULT_ROUNDS": 20,
+                "SerpentEngine.BLOCK_SIZE": 16,
+                "SerpentEngineBase.BLOCK_SIZE": 16,
+                "ThreefishEngine.BLOCKSIZE_1024": 1024,
+                "ThreefishEngine.BLOCKSIZE_256": 256,
+                "ThreefishEngine.BLOCKSIZE_512": 512,
+                "TnepresEngine.BLOCK_SIZE": 16,
+                "XChaCha20Engine.DEFAULT_ROUNDS": 20,
+                "XSalsa20Engine.DEFAULT_ROUNDS": 20
             }
         },
         "org.bouncycastle.crypto.fpe": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.fpe",
+                "org.spongycastle.crypto.fpe"
+            ],
             "symbols": [
                 "FPEEngine",
                 "FPEEngine.decryptBlock",
@@ -11960,6 +12233,10 @@
         },
         "org.bouncycastle.crypto.generators": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.generators",
+                "org.spongycastle.crypto.generators"
+            ],
             "symbols": [
                 "Argon2BytesGenerator",
                 "Argon2BytesGenerator.Block",
@@ -12868,10 +13145,19 @@
                     "module": "java.security",
                     "name": "SecureRandom"
                 }
+            },
+            "values": {
+                "PKCS12ParametersGenerator.IV_MATERIAL": 2,
+                "PKCS12ParametersGenerator.KEY_MATERIAL": 1,
+                "PKCS12ParametersGenerator.MAC_MATERIAL": 3
             }
         },
         "org.bouncycastle.crypto.hash2curve": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.hash2curve",
+                "org.spongycastle.crypto.hash2curve"
+            ],
             "symbols": [
                 "CurveProcessor",
                 "CurveProcessor.add",
@@ -13066,6 +13352,10 @@
         },
         "org.bouncycastle.crypto.hash2curve.data": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.hash2curve.data",
+                "org.spongycastle.crypto.hash2curve.data"
+            ],
             "symbols": [
                 "AffineXY",
                 "AffineXY.getX",
@@ -13098,6 +13388,10 @@
         },
         "org.bouncycastle.crypto.hash2curve.impl": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.hash2curve.impl",
+                "org.spongycastle.crypto.hash2curve.impl"
+            ],
             "symbols": [
                 "BLS12_381G1CurveProcessor",
                 "BLS12_381G1CurveProcessor.add",
@@ -13265,6 +13559,10 @@
         },
         "org.bouncycastle.crypto.hpke": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.hpke",
+                "org.spongycastle.crypto.hpke"
+            ],
             "symbols": [
                 "AEAD",
                 "AEAD.open",
@@ -13466,10 +13764,38 @@
                     "module": "org.bouncycastle.crypto.hpke",
                     "name": "HKDF"
                 }
+            },
+            "values": {
+                "HPKE.aead_AES_GCM128": 1,
+                "HPKE.aead_AES_GCM256": 2,
+                "HPKE.aead_CHACHA20_POLY1305": 3,
+                "HPKE.kdf_HKDF_SHA256": 1,
+                "HPKE.kdf_HKDF_SHA384": 2,
+                "HPKE.kdf_HKDF_SHA512": 3,
+                "HPKE.kem_MLKEM1024_P384": 81,
+                "HPKE.kem_MLKEM768_P256": 80,
+                "HPKE.kem_ML_KEM_1024": 66,
+                "HPKE.kem_ML_KEM_512": 64,
+                "HPKE.kem_ML_KEM_768": 65,
+                "HPKE.kem_P256_SHA256": 16,
+                "HPKE.kem_P384_SHA348": 17,
+                "HPKE.kem_P384_SHA384": 17,
+                "HPKE.kem_P521_SHA512": 18,
+                "HPKE.kem_X25519_SHA256": 32,
+                "HPKE.kem_X448_SHA512": 33,
+                "HPKE.kem_X_WING": 25722,
+                "HPKE.mode_auth": 2,
+                "HPKE.mode_auth_psk": 3,
+                "HPKE.mode_base": 0,
+                "HPKE.mode_psk": 1
             }
         },
         "org.bouncycastle.crypto.io": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.io",
+                "org.spongycastle.crypto.io"
+            ],
             "symbols": [
                 "CipherInputStream",
                 "CipherInputStream.available",
@@ -13607,6 +13933,10 @@
         },
         "org.bouncycastle.crypto.kems": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.kems",
+                "org.spongycastle.crypto.kems"
+            ],
             "symbols": [
                 "CMCEKEMExtractor",
                 "CMCEKEMExtractor.extractSecret",
@@ -13825,10 +14155,17 @@
                         "name": "SecretWithEncapsulation"
                     }
                 ]
+            },
+            "values": {
+                "SM9KEMGenerator.ENCAPSULATION_LENGTH": 64
             }
         },
         "org.bouncycastle.crypto.kems.cmce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.kems.cmce",
+                "org.spongycastle.crypto.kems.cmce"
+            ],
             "symbols": [
                 "CMCEEngine",
                 "CMCEEngine.getCipherTextSize",
@@ -13854,6 +14191,10 @@
         },
         "org.bouncycastle.crypto.kems.frodo": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.kems.frodo",
+                "org.spongycastle.crypto.kems.frodo"
+            ],
             "symbols": [
                 "FrodoKEMEngine",
                 "FrodoKEMEngine.getCipherTextSize",
@@ -13876,10 +14217,17 @@
                         "name": "FrodoKEMEngine"
                     }
                 ]
+            },
+            "values": {
+                "FrodoKEMEngine.nbar": 8
             }
         },
         "org.bouncycastle.crypto.kems.mlkem": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.kems.mlkem",
+                "org.spongycastle.crypto.kems.mlkem"
+            ],
             "symbols": [
                 "MLKEMEngine",
                 "MLKEMEngine.SeedBytes",
@@ -13906,10 +14254,17 @@
                         "name": "MLKEMEngine"
                     }
                 ]
+            },
+            "values": {
+                "MLKEMEngine.SymBytes": 32
             }
         },
         "org.bouncycastle.crypto.macs": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.macs",
+                "org.spongycastle.crypto.macs"
+            ],
             "symbols": [
                 "Blake3Mac",
                 "Blake3Mac.doFinal",
@@ -14251,6 +14606,10 @@
         },
         "org.bouncycastle.crypto.modes": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.modes",
+                "org.spongycastle.crypto.modes"
+            ],
             "symbols": [
                 "AEADBlockCipher",
                 "AEADBlockCipher.doFinal",
@@ -15136,10 +15495,19 @@
                     "module": "org.bouncycastle.crypto",
                     "name": "MultiBlockCipher"
                 }
+            },
+            "values": {
+                "NISTCTSBlockCipher.CS1": 1,
+                "NISTCTSBlockCipher.CS2": 2,
+                "NISTCTSBlockCipher.CS3": 3
             }
         },
         "org.bouncycastle.crypto.modes.gcm": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.modes.gcm",
+                "org.spongycastle.crypto.modes.gcm"
+            ],
             "symbols": [
                 "BasicGCMExponentiator",
                 "BasicGCMExponentiator.exponentiateX",
@@ -15229,10 +15597,19 @@
                         "name": "GCMMultiplier"
                     }
                 ]
+            },
+            "values": {
+                "GCMUtil.SIZE_BYTES": 16,
+                "GCMUtil.SIZE_INTS": 4,
+                "GCMUtil.SIZE_LONGS": 2
             }
         },
         "org.bouncycastle.crypto.modes.kgcm": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.modes.kgcm",
+                "org.spongycastle.crypto.modes.kgcm"
+            ],
             "symbols": [
                 "BasicKGCMMultiplier_128",
                 "BasicKGCMMultiplier_128.init",
@@ -15333,10 +15710,19 @@
                         "name": "KGCMMultiplier"
                     }
                 ]
+            },
+            "values": {
+                "KGCMUtil_128.SIZE": 2,
+                "KGCMUtil_256.SIZE": 4,
+                "KGCMUtil_512.SIZE": 8
             }
         },
         "org.bouncycastle.crypto.paddings": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.paddings",
+                "org.spongycastle.crypto.paddings"
+            ],
             "symbols": [
                 "BlockCipherPadding",
                 "BlockCipherPadding.addPadding",
@@ -15450,6 +15836,10 @@
         },
         "org.bouncycastle.crypto.params": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.params",
+                "org.spongycastle.crypto.params"
+            ],
             "symbols": [
                 "AEADParameters",
                 "AEADParameters.getAssociatedText",
@@ -20395,10 +20785,73 @@
                     "module": "org.bouncycastle.crypto.params",
                     "name": "SLHDSAParameters"
                 }
+            },
+            "values": {
+                "Argon2Parameters.ARGON2_VERSION_10": 16,
+                "Argon2Parameters.ARGON2_VERSION_13": 19,
+                "Argon2Parameters.ARGON2_d": 0,
+                "Argon2Parameters.ARGON2_i": 1,
+                "Argon2Parameters.ARGON2_id": 2,
+                "Argon2Parameters.MAX_MEMORY_EXP": "org.bouncycastle.argon2.max_memory_exp",
+                "Argon2Parameters.MAX_PARALLELISM": "org.bouncycastle.argon2.max_parallelism",
+                "Argon2Parameters.MAX_PASSES": "org.bouncycastle.argon2.max_passes",
+                "DESParameters.DES_KEY_LENGTH": 8,
+                "DESedeParameters.DES_EDE_KEY_LENGTH": 24,
+                "DESedeParameters.DES_KEY_LENGTH": 8,
+                "DSAParameterGenerationParameters.DIGITAL_SIGNATURE_USAGE": 1,
+                "DSAParameterGenerationParameters.KEY_ESTABLISHMENT_USAGE": 2,
+                "LMOtsParameters.reserved": 0,
+                "MLDSAParameters.TYPE_PURE": 0,
+                "MLDSAParameters.TYPE_SHA2_512": 1,
+                "MLDSAPrivateKeyParameters.BOTH": 0,
+                "MLDSAPrivateKeyParameters.EXPANDED_KEY": 2,
+                "MLDSAPrivateKeyParameters.SEED_ONLY": 1,
+                "MLKEMPrivateKeyParameters.BOTH": 0,
+                "MLKEMPrivateKeyParameters.EXPANDED_KEY": 2,
+                "MLKEMPrivateKeyParameters.SEED_ONLY": 1,
+                "RSABlindSignatureParameters.RANDOMIZED_PREFIX_LEN": 32,
+                "SLHDSAParameters.TYPE_PURE": 0,
+                "SLHDSAParameters.TYPE_SHA2_256": 1,
+                "SLHDSAParameters.TYPE_SHA2_512": 2,
+                "SLHDSAParameters.TYPE_SHAKE128": 3,
+                "SLHDSAParameters.TYPE_SHAKE256": 4,
+                "SM9EncPrivateKeyParameters.USAGE_DECRYPTION": 2,
+                "SM9EncPrivateKeyParameters.USAGE_KEM": 1,
+                "SM9EncPrivateKeyParameters.USAGE_KEY_EXCHANGE": 3,
+                "SM9EncPrivateKeyParameters.USAGE_UNSPECIFIED": 0,
+                "SkeinParameters.PARAM_TYPE_CONFIG": 4,
+                "SkeinParameters.PARAM_TYPE_KEY": 0,
+                "SkeinParameters.PARAM_TYPE_KEY_IDENTIFIER": 16,
+                "SkeinParameters.PARAM_TYPE_MESSAGE": 48,
+                "SkeinParameters.PARAM_TYPE_NONCE": 20,
+                "SkeinParameters.PARAM_TYPE_OUTPUT": 63,
+                "SkeinParameters.PARAM_TYPE_PERSONALISATION": 8,
+                "SkeinParameters.PARAM_TYPE_PUBLIC_KEY": 12,
+                "XMSSKeyParameters.SHAKE128": "SHAKE128",
+                "XMSSKeyParameters.SHAKE256": "SHAKE256",
+                "XMSSKeyParameters.SHAKE256_LEN": "SHAKE256-LEN",
+                "XMSSKeyParameters.SHA_256": "SHA-256",
+                "XMSSKeyParameters.SHA_512": "SHA-512",
+                "XMSSMTParameters.MAX_HEIGHT": 62,
+                "XMSSParameters.MAX_HEIGHT": 30,
+                "XMSSPrivateKeyParameters.SHAKE128": "SHAKE128",
+                "XMSSPrivateKeyParameters.SHAKE256": "SHAKE256",
+                "XMSSPrivateKeyParameters.SHAKE256_LEN": "SHAKE256-LEN",
+                "XMSSPrivateKeyParameters.SHA_256": "SHA-256",
+                "XMSSPrivateKeyParameters.SHA_512": "SHA-512",
+                "XMSSPublicKeyParameters.SHAKE128": "SHAKE128",
+                "XMSSPublicKeyParameters.SHAKE256": "SHAKE256",
+                "XMSSPublicKeyParameters.SHAKE256_LEN": "SHAKE256-LEN",
+                "XMSSPublicKeyParameters.SHA_256": "SHA-256",
+                "XMSSPublicKeyParameters.SHA_512": "SHA-512"
             }
         },
         "org.bouncycastle.crypto.parsers": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.parsers",
+                "org.spongycastle.crypto.parsers"
+            ],
             "symbols": [
                 "DHIESPublicKeyParser",
                 "DHIESPublicKeyParser.readKey",
@@ -20450,6 +20903,10 @@
         },
         "org.bouncycastle.crypto.prng": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.prng",
+                "org.spongycastle.crypto.prng"
+            ],
             "symbols": [
                 "BasicEntropySourceProvider",
                 "BasicEntropySourceProvider.get",
@@ -20620,6 +21077,10 @@
         },
         "org.bouncycastle.crypto.prng.drbg": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.prng.drbg",
+                "org.spongycastle.crypto.prng.drbg"
+            ],
             "symbols": [
                 "CTRSP800DRBG",
                 "CTRSP800DRBG.generate",
@@ -20694,6 +21155,10 @@
         },
         "org.bouncycastle.crypto.signers": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.signers",
+                "org.spongycastle.crypto.signers"
+            ],
             "symbols": [
                 "BIP340Signer",
                 "BIP340Signer.decodePublicKey",
@@ -21450,10 +21915,52 @@
                     "module": "org.bouncycastle.crypto.signers",
                     "name": "StandardDSAEncoding"
                 }
+            },
+            "values": {
+                "ISO9796d2PSSSigner.TRAILER_IMPLICIT": 188,
+                "ISO9796d2PSSSigner.TRAILER_RIPEMD128": 13004,
+                "ISO9796d2PSSSigner.TRAILER_RIPEMD160": 12748,
+                "ISO9796d2PSSSigner.TRAILER_SHA1": 13260,
+                "ISO9796d2PSSSigner.TRAILER_SHA256": 13516,
+                "ISO9796d2PSSSigner.TRAILER_SHA384": 14028,
+                "ISO9796d2PSSSigner.TRAILER_SHA512": 13772,
+                "ISO9796d2PSSSigner.TRAILER_WHIRLPOOL": 14284,
+                "ISO9796d2Signer.TRAILER_IMPLICIT": 188,
+                "ISO9796d2Signer.TRAILER_RIPEMD128": 13004,
+                "ISO9796d2Signer.TRAILER_RIPEMD160": 12748,
+                "ISO9796d2Signer.TRAILER_SHA1": 13260,
+                "ISO9796d2Signer.TRAILER_SHA256": 13516,
+                "ISO9796d2Signer.TRAILER_SHA384": 14028,
+                "ISO9796d2Signer.TRAILER_SHA512": 13772,
+                "ISO9796d2Signer.TRAILER_WHIRLPOOL": 14284,
+                "ISOTrailers.TRAILER_IMPLICIT": 188,
+                "ISOTrailers.TRAILER_RIPEMD128": 13004,
+                "ISOTrailers.TRAILER_RIPEMD160": 12748,
+                "ISOTrailers.TRAILER_SHA1": 13260,
+                "ISOTrailers.TRAILER_SHA224": 14540,
+                "ISOTrailers.TRAILER_SHA256": 13516,
+                "ISOTrailers.TRAILER_SHA384": 14028,
+                "ISOTrailers.TRAILER_SHA512": 13772,
+                "ISOTrailers.TRAILER_SHA512_224": 14796,
+                "ISOTrailers.TRAILER_SHA512_256": 15052,
+                "ISOTrailers.TRAILER_WHIRLPOOL": 14284,
+                "X931Signer.TRAILER_IMPLICIT": 188,
+                "X931Signer.TRAILER_RIPEMD128": 13004,
+                "X931Signer.TRAILER_RIPEMD160": 12748,
+                "X931Signer.TRAILER_SHA1": 13260,
+                "X931Signer.TRAILER_SHA224": 14540,
+                "X931Signer.TRAILER_SHA256": 13516,
+                "X931Signer.TRAILER_SHA384": 14028,
+                "X931Signer.TRAILER_SHA512": 13772,
+                "X931Signer.TRAILER_WHIRLPOOL": 14284
             }
         },
         "org.bouncycastle.crypto.signers.lms": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.signers.lms",
+                "org.spongycastle.crypto.signers.lms"
+            ],
             "symbols": [
                 "LMSContext",
                 "LMSContext.doFinal",
@@ -21550,6 +22057,10 @@
         },
         "org.bouncycastle.crypto.signers.mldsa": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.signers.mldsa",
+                "org.spongycastle.crypto.signers.mldsa"
+            ],
             "symbols": [
                 "MLDSAEngine",
                 "MLDSAEngine.CrhBytes",
@@ -21604,10 +22115,26 @@
                         "name": "SHAKEDigest"
                     }
                 ]
+            },
+            "values": {
+                "MLDSAEngine.CrhBytes": 64,
+                "MLDSAEngine.DilithiumD": 13,
+                "MLDSAEngine.DilithiumN": 256,
+                "MLDSAEngine.DilithiumPolyT0PackedBytes": 416,
+                "MLDSAEngine.DilithiumPolyT1PackedBytes": 320,
+                "MLDSAEngine.DilithiumQ": 8380417,
+                "MLDSAEngine.DilithiumQinv": 58728449,
+                "MLDSAEngine.RndBytes": 32,
+                "MLDSAEngine.SeedBytes": 32,
+                "MLDSAEngine.TrBytes": 64
             }
         },
         "org.bouncycastle.crypto.signers.slhdsa": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.signers.slhdsa",
+                "org.spongycastle.crypto.signers.slhdsa"
+            ],
             "symbols": [
                 "SLHDSAEngine",
                 "SLHDSAEngine.Sha2Engine",
@@ -21696,6 +22223,10 @@
         },
         "org.bouncycastle.crypto.signers.xmss": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.signers.xmss",
+                "org.spongycastle.crypto.signers.xmss"
+            ],
             "symbols": [
                 "BDS",
                 "BDS.getIndex",
@@ -21849,6 +22380,10 @@
         },
         "org.bouncycastle.crypto.threshold": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.threshold",
+                "org.spongycastle.crypto.threshold"
+            ],
             "symbols": [
                 "SecretShare",
                 "SecretSplitter",
@@ -21995,6 +22530,10 @@
         },
         "org.bouncycastle.crypto.tls": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.tls",
+                "org.spongycastle.crypto.tls"
+            ],
             "symbols": [
                 "TlsRsaKeyExchange",
                 "TlsRsaKeyExchange.PRE_MASTER_SECRET_LENGTH",
@@ -22003,10 +22542,17 @@
             ],
             "types": {
                 "TlsRsaKeyExchange": []
+            },
+            "values": {
+                "TlsRsaKeyExchange.PRE_MASTER_SECRET_LENGTH": 48
             }
         },
         "org.bouncycastle.crypto.util": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.crypto.util",
+                "org.spongycastle.crypto.util"
+            ],
             "symbols": [
                 "AlgorithmIdentifierFactory",
                 "AlgorithmIdentifierFactory.generateEncryptionAlgID",
@@ -22676,6 +23222,10 @@
         },
         "org.bouncycastle.jcajce.provider.digest": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jcajce.provider.digest",
+                "org.spongycastle.jcajce.provider.digest"
+            ],
             "symbols": [
                 "Ascon",
                 "Ascon.CXof128",
@@ -25146,6 +25696,10 @@
         },
         "org.bouncycastle.jcajce.spec": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jcajce.spec",
+                "org.spongycastle.jcajce.spec"
+            ],
             "symbols": [
                 "AEADParameterSpec",
                 "AEADParameterSpec.getAssociatedData",
@@ -26917,10 +27471,44 @@
                     "module": "org.bouncycastle.jcajce.spec",
                     "name": "XMSSParameterSpec"
                 }
+            },
+            "values": {
+                "EdDSAParameterSpec.Ed25519": "Ed25519",
+                "EdDSAParameterSpec.Ed448": "Ed448",
+                "SkeinParameterSpec.PARAM_TYPE_CONFIG": 4,
+                "SkeinParameterSpec.PARAM_TYPE_KEY": 0,
+                "SkeinParameterSpec.PARAM_TYPE_KEY_IDENTIFIER": 16,
+                "SkeinParameterSpec.PARAM_TYPE_MESSAGE": 48,
+                "SkeinParameterSpec.PARAM_TYPE_NONCE": 20,
+                "SkeinParameterSpec.PARAM_TYPE_OUTPUT": 63,
+                "SkeinParameterSpec.PARAM_TYPE_PERSONALISATION": 8,
+                "SkeinParameterSpec.PARAM_TYPE_PUBLIC_KEY": 12,
+                "TLSKeyMaterialSpec.KEY_EXPANSION": "key expansion",
+                "TLSKeyMaterialSpec.MASTER_SECRET": "master secret",
+                "XDHParameterSpec.X25519": "X25519",
+                "XDHParameterSpec.X448": "X448",
+                "XMSSMTParameterSpec.SHA256": "SHA256",
+                "XMSSMTParameterSpec.SHA256_192": "SHA256/192",
+                "XMSSMTParameterSpec.SHA512": "SHA512",
+                "XMSSMTParameterSpec.SHAKE128": "SHAKE128",
+                "XMSSMTParameterSpec.SHAKE256": "SHAKE256",
+                "XMSSMTParameterSpec.SHAKE256_192": "SHAKE256/192",
+                "XMSSMTParameterSpec.SHAKE256_256": "SHAKE256/256",
+                "XMSSParameterSpec.SHA256": "SHA256",
+                "XMSSParameterSpec.SHA256_192": "SHA256/192",
+                "XMSSParameterSpec.SHA512": "SHA512",
+                "XMSSParameterSpec.SHAKE128": "SHAKE128",
+                "XMSSParameterSpec.SHAKE256": "SHAKE256",
+                "XMSSParameterSpec.SHAKE256_192": "SHAKE256/192",
+                "XMSSParameterSpec.SHAKE256_256": "SHAKE256/256"
             }
         },
         "org.bouncycastle.jce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jce",
+                "org.spongycastle.jce"
+            ],
             "symbols": [
                 "ECGOST3410NamedCurveTable",
                 "ECGOST3410NamedCurveTable.getNames",
@@ -27394,6 +27982,10 @@
         },
         "org.bouncycastle.jce.interfaces": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jce.interfaces",
+                "org.spongycastle.jce.interfaces"
+            ],
             "symbols": [
                 "BCKeyStore",
                 "BCKeyStore.setRandom",
@@ -27692,6 +28284,10 @@
         },
         "org.bouncycastle.jce.netscape": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jce.netscape",
+                "org.spongycastle.jce.netscape"
+            ],
             "symbols": [
                 "NetscapeCertRequest",
                 "NetscapeCertRequest.getChallenge",
@@ -27743,6 +28339,10 @@
         },
         "org.bouncycastle.jce.provider": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jce.provider",
+                "org.spongycastle.jce.provider"
+            ],
             "symbols": [
                 "BouncyCastleProvider",
                 "BouncyCastleProvider.CONFIGURATION",
@@ -29541,10 +30141,73 @@
                     "module": "java.math",
                     "name": "BigInteger"
                 }
+            },
+            "values": {
+                "BouncyCastleProvider.PROVIDER_NAME": "BC",
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.MD5": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS12": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.SHA1": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.MD5": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS12": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.SHA1": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.MD5": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS12": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.SHA1": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.MD5": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS12": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.SHA1": 1,
+                "BrokenJCEBlockCipher.MD5": 0,
+                "BrokenJCEBlockCipher.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.MD5": 0,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS12": 2,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.SHA1": 1,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.MD5": 0,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OLD_PKCS12": 3,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS12": 2,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.SHA1": 1,
+                "BrokenJCEBlockCipher.PKCS12": 2,
+                "BrokenJCEBlockCipher.PKCS5S1": 0,
+                "BrokenJCEBlockCipher.PKCS5S2": 1,
+                "BrokenJCEBlockCipher.RIPEMD160": 2,
+                "BrokenJCEBlockCipher.SHA1": 1,
+                "BrokenPBE.MD5": 0,
+                "BrokenPBE.OLD_PKCS12": 3,
+                "BrokenPBE.PKCS12": 2,
+                "BrokenPBE.PKCS5S1": 0,
+                "BrokenPBE.PKCS5S2": 1,
+                "BrokenPBE.RIPEMD160": 2,
+                "BrokenPBE.SHA1": 1
             }
         },
         "org.bouncycastle.jce.spec": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.jce.spec",
+                "org.spongycastle.jce.spec"
+            ],
             "symbols": [
                 "ECKeySpec",
                 "ECKeySpec.getParams",
@@ -29979,6 +30642,10 @@
         },
         "org.bouncycastle.openssl": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.openssl",
+                "org.spongycastle.openssl"
+            ],
             "symbols": [
                 "CertificateTrustBlock",
                 "CertificateTrustBlock.getAlias",
@@ -30248,10 +30915,33 @@
                     "module": "org.bouncycastle.asn1",
                     "name": "ASN1ObjectIdentifier"
                 }
+            },
+            "values": {
+                "PEMParser.TYPE_ATTRIBUTE_CERTIFICATE": "ATTRIBUTE CERTIFICATE",
+                "PEMParser.TYPE_CERTIFICATE": "CERTIFICATE",
+                "PEMParser.TYPE_CERTIFICATE_REQUEST": "CERTIFICATE REQUEST",
+                "PEMParser.TYPE_CMS": "CMS",
+                "PEMParser.TYPE_DSA_PRIVATE_KEY": "DSA PRIVATE KEY",
+                "PEMParser.TYPE_EC_PARAMETERS": "EC PARAMETERS",
+                "PEMParser.TYPE_EC_PRIVATE_KEY": "EC PRIVATE KEY",
+                "PEMParser.TYPE_ENCRYPTED_PRIVATE_KEY": "ENCRYPTED PRIVATE KEY",
+                "PEMParser.TYPE_NEW_CERTIFICATE_REQUEST": "NEW CERTIFICATE REQUEST",
+                "PEMParser.TYPE_PKCS7": "PKCS7",
+                "PEMParser.TYPE_PRIVATE_KEY": "PRIVATE KEY",
+                "PEMParser.TYPE_PUBLIC_KEY": "PUBLIC KEY",
+                "PEMParser.TYPE_RSA_PRIVATE_KEY": "RSA PRIVATE KEY",
+                "PEMParser.TYPE_RSA_PUBLIC_KEY": "RSA PUBLIC KEY",
+                "PEMParser.TYPE_TRUSTED_CERTIFICATE": "TRUSTED CERTIFICATE",
+                "PEMParser.TYPE_X509_CERTIFICATE": "X509 CERTIFICATE",
+                "PEMParser.TYPE_X509_CRL": "X509 CRL"
             }
         },
         "org.bouncycastle.openssl.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.openssl.bc",
+                "org.spongycastle.openssl.bc"
+            ],
             "symbols": [
                 "BcPEMDecryptorProvider",
                 "BcPEMDecryptorProvider.get"
@@ -30275,6 +30965,10 @@
         },
         "org.bouncycastle.openssl.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.openssl.jcajce",
+                "org.spongycastle.openssl.jcajce"
+            ],
             "symbols": [
                 "JcaMiscPEMGenerator",
                 "JcaMiscPEMGenerator.generate",
@@ -30625,6 +31319,10 @@
         },
         "org.bouncycastle.operator": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.operator",
+                "org.spongycastle.operator"
+            ],
             "symbols": [
                 "AADProcessor",
                 "AADProcessor.getAADStream",
@@ -31379,6 +32077,10 @@
         },
         "org.bouncycastle.operator.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.operator.bc",
+                "org.spongycastle.operator.bc"
+            ],
             "symbols": [
                 "BcAESSymmetricKeyUnwrapper",
                 "BcAESSymmetricKeyUnwrapper.generateUnwrappedKey",
@@ -32029,6 +32731,10 @@
         },
         "org.bouncycastle.operator.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.operator.jcajce",
+                "org.spongycastle.operator.jcajce"
+            ],
             "symbols": [
                 "JcaAlgorithmParametersConverter",
                 "JcaAlgorithmParametersConverter.getAlgorithmIdentifier",
@@ -32339,6 +33045,10 @@
         },
         "org.bouncycastle.pkcs": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.pkcs",
+                "org.spongycastle.pkcs"
+            ],
             "symbols": [
                 "DeltaCertAttributeUtils",
                 "DeltaCertAttributeUtils.isDeltaRequestSignatureValid",
@@ -32695,6 +33405,10 @@
         },
         "org.bouncycastle.pkcs.bc": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.pkcs.bc",
+                "org.spongycastle.pkcs.bc"
+            ],
             "symbols": [
                 "BcPKCS10CertificationRequest",
                 "BcPKCS10CertificationRequest.equals",
@@ -32898,6 +33612,10 @@
         },
         "org.bouncycastle.pkcs.jcajce": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.pkcs.jcajce",
+                "org.spongycastle.pkcs.jcajce"
+            ],
             "symbols": [
                 "JcaPKCS10CertificationRequest",
                 "JcaPKCS10CertificationRequest.equals",
@@ -33280,6 +33998,10 @@
         },
         "org.bouncycastle.pkcs.util": {
             "version": "1.87",
+            "paths": [
+                "org.bouncycastle.pkcs.util",
+                "org.spongycastle.pkcs.util"
+            ],
             "symbols": [
                 "PKCS12Util",
                 "PKCS12Util.convertToDefiniteLength",

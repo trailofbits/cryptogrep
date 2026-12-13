@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds src/cryptogrep/catalogs/java/bouncycastle.json from the Bouncy
-# Castle sources jars on Maven Central (bcprov and bcpkix, jdk18on).
+# Castle sources jars on Maven Central (bcprov and bcpkix, jdk18on), with
+# Spongy Castle's package names as paths.
 # Run from the repository root: sh scripts/catalogs/java-bouncycastle.sh
 # Set SRC to a directory holding the two sources jars to use them instead of
 # downloading them; their SHA-256 is checked either way.
@@ -42,5 +43,10 @@ uv run cryptogrep build -l java -n "Bouncy Castle" --library-version $VERSION \
     "$@" --exclude "$bc/*.java" --exclude "$bc/jcajce/*.java" \
     --exclude "$bc/jcajce/provider/*.java" --exclude "$bc/crypto/constraints/" \
     --exclude '*Exception.java' \
-    "$root" > "$tmp/bouncycastle.json"
+    "$root" > "$tmp/built.json"
+# Spongy Castle is Bouncy Castle with its packages renamed to
+# org.spongycastle, for old Android versions: the same classes under a
+# second package name.
+uv run scripts/catalogs/edit.py prefix-paths "$tmp/built.json" \
+    org.bouncycastle org.spongycastle > "$tmp/bouncycastle.json"
 mv "$tmp/bouncycastle.json" src/cryptogrep/catalogs/java/bouncycastle.json

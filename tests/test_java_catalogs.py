@@ -5,6 +5,7 @@ from pathlib import Path
 
 from cryptogrep.catalog import Catalog
 from cryptogrep.model import Symbol
+from cryptogrep.scanner import create_scanner
 from cryptogrep.scopes import find_member
 
 JAVA = Path(__file__).parent.parent / "src" / "cryptogrep" / "catalogs" / "java"
@@ -138,16 +139,22 @@ def test_bouncy_castle_catalog_loads() -> None:
     assert not any(t.endswith("Exception") for t in types if "." not in t)
 
 
+def bc_symbol(name: str, module: str) -> Symbol:
+    """A Bouncy Castle type, also under Spongy Castle's package name."""
+    spongy = module.replace("org.bouncycastle", "org.spongycastle", 1)
+    return Symbol(name, frozenset({module, spongy}))
+
+
 def test_bouncy_castle_types_and_returns() -> None:
     catalog = java_catalog()
     modes = f"{BC}.crypto.modes"
     assert catalog.returns(symbol("GCMBlockCipher.newInstance", modes)) == (
-        symbol("GCMModeCipher", modes),
+        bc_symbol("GCMModeCipher", modes),
     )
     engine = symbol("AESEngine", f"{BC}.crypto.engines")
-    assert symbol("BlockCipher", f"{BC}.crypto") in ancestors(catalog, engine)
+    assert bc_symbol("BlockCipher", f"{BC}.crypto") in ancestors(catalog, engine)
     builder = symbol("JcaContentSignerBuilder.build", f"{BC}.operator.jcajce")
-    assert catalog.returns(builder) == (symbol("ContentSigner", f"{BC}.operator"),)
+    assert catalog.returns(builder) == (bc_symbol("ContentSigner", f"{BC}.operator"),)
 
 
 def test_bouncy_castle_bases_in_the_jdk_resolve_through_its_catalog() -> None:
@@ -276,3 +283,32 @@ def test_android_excludes() -> None:
         assert not any(n.startswith(prefix) for n in names), prefix
     assert "androidx.biometric.BiometricPrompt.authenticate" in names
     assert "android.hardware.fingerprint.FingerprintManager.CryptoObject" in names
+
+
+def test_jdk_values() -> None:
+    catalog = java_catalog()
+    assert catalog.value(symbol("Cipher.ENCRYPT_MODE", "javax.crypto")) == 1
+
+
+def test_spongycastle_paths(tmp_path: Path) -> None:
+    code = (
+        "import org.spongycastle.crypto.engines.AESEngine;\n"
+        "import org.bouncycastle.crypto.engines.DESEngine;\n"
+        "class A { void f() { new AESEngine(); new DESEngine();\n"
+        "  new org.spongycastle.crypto.engines.DESEngine(); } }\n"
+    )
+    for name, text in (
+        ("Spongy.java", code),
+        ("Bouncy.java", code.replace("spongy", "bouncy")),
+    ):
+        (tmp_path / name).write_text(text)
+    findings = create_scanner(["java"]).scan([tmp_path]).findings
+    spongy = [f for f in findings if f.location.path.name == "Spongy.java"]
+    bouncy = [f for f in findings if f.location.path.name == "Bouncy.java"]
+    assert [(f.library, f.module, f.symbol) for f in spongy] == [
+        ("Bouncy Castle", "org.bouncycastle.crypto.engines", "AESEngine"),
+        ("Bouncy Castle", "org.bouncycastle.crypto.engines", "DESEngine"),
+        ("Bouncy Castle", "org.bouncycastle.crypto.engines", "DESEngine"),
+    ]
+    assert [f.columns for f in spongy] == [f.columns for f in bouncy]
+    assert spongy[0].columns.algorithm == "AES"

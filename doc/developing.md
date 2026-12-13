@@ -120,6 +120,11 @@ file's imports or includes, is listed in a catalog.
 ### C/C++
 
 - C files are parsed as C, and all other files as C++.
+- Objective-C files (`.m`) are parsed with the Objective-C grammar, which
+  has C's nodes, and read like C: calls of C functions are found, also in
+  methods, blocks and message arguments. `@import Security;` counts as
+  `#import <Security/Security.h>`. Messages (`[o m:]`) are not resolved,
+  and `.mm` files are not scanned.
 - Local includes (`#include "..."`) are followed relative to the including
   file.
 - A library header makes visible everything that the headers it includes
@@ -206,6 +211,40 @@ use:
 - A name that a nested function assigns is unknown in the function that
   declares it, since the nested function may run at any time.
 
+### Swift
+
+- A name that the file does not bind is looked up in every module the file
+  imports. Swift requires such a name to be unambiguous, so this is exact
+  for code that compiles. Submodule (`import CommonCrypto.CommonDigest`)
+  and declaration imports (`import struct CryptoKit.SHA256`) count as the
+  module. Imports in every `#if` branch count.
+- A catalog module lists the modules that make it visible as its `paths`:
+  Security's include `Foundation`, so `import Foundation` makes
+  `SecRandomCopyBytes` visible.
+- Swift fixes every variable's type where it is declared, so the plugin
+  binds each name once per declaration, as the Java plugin does. It
+  follows types through annotations, initial values, `try`, `await`,
+  optionals (`?`, `!`), `if let`, `guard let`, casts, `?:` and `??`, the
+  file's own types, extensions and protocols, and generic parameters
+  constrained to one library protocol (`<H: HashFunction>`, `some
+  HashFunction`).
+- An extension of a library type (`extension SymmetricKey { … }`) is
+  walked with `self` of that type; its own members are not library
+  members. A member that an imported module adds to another module's type
+  (`AES._CBC` from `_CryptoExtras`) is found when that module is imported.
+- Argument values: a labeled argument takes the position of the parameter
+  it names (catalog `parameters`); implicit members (`.bits256`,
+  `.init(...)`) are resolved against the parameter type, an annotation,
+  the assigned name, the function's result type, the other side of `==`
+  and the `switch` subject; a conversion with one unlabeled argument
+  (`CCAlgorithm(kCCAlgorithmAES)`) carries that argument's value;
+  `SHA256.self` and type arguments (`HMAC<SHA256>`) are type references
+  whose sites are values (`UsageSite.type_arguments`); a dictionary
+  literal keyed by library constants is an object value named by the
+  constants; flag sets (`a | b`, `[.a, .b]`) are array values.
+- The walk is iterative (each part is a generator run from a stack), so
+  deeply nested closures and long chains scan.
+
 ## The cache
 
 Cryptogrep caches results per file in `./cryptogrep.db`.
@@ -255,7 +294,9 @@ How the cache works inside is described under
    library's API (`--exclude`), and give `--types-from` only for base types
    that no shipped catalog describes: a base in another catalog (a Bouncy
    Castle class extending `java.security.Provider`) is resolved through
-   that catalog at scan time.
+   that catalog at scan time. For Swift, build from symbol graphs, as
+   `scripts/catalogs/swift-apple.sh` (Apple's SDKs) and
+   `swift-cryptoextras.sh` (a Swift package) do.
 2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
 3. Write `<library>.classification.json` next to it. `scripts/classify.py`
    helps: `packet` writes the material for drafting it (the prompt in
@@ -286,9 +327,11 @@ How the cache works inside is described under
      tree-sitter-language-pack grammar the plugin uses, with the file
      extensions it parses; the first one also parses files with other
      extensions), optionally `separator` (between a type and its members in
-     catalog names, `.` by default) and `library_excludes`, exclude patterns
+     catalog names, `.` by default), `library_excludes`, exclude patterns
      for paths that `build` skips because they are not part of a library's
-     API.
+     API, and `build_files`, patterns for the names of files that `build`
+     reads with `definitions` and scans never read (Swift's
+     `*.symbols.json`).
    - `queries/<grammar>.scm`: tree-sitter queries for each grammar. By
      convention, `@import.*` captures imports and `@def.name` captures
      definitions.
@@ -401,6 +444,16 @@ C++ name lookup and re-parsing macro bodies.
   are not followed. An object passed to another function, or changed
   through another name, is assumed unchanged. The result of a function without a result
   annotation is known only where it is called in a function body.
+- Swift: names seen through a bridging header or a framework's umbrella
+  header (C functions used without an `import`), names made visible by
+  `@_exported import` in another file, and project types in other files
+  that have a library type's name are not seen; module selectors
+  (`Crypto::SHA256`) are not parsed by the grammar; closure parameters
+  without a type (`{ key in … }`, `$0`), elements of arrays and tuples,
+  and the results of property wrappers and macros are not followed;
+  overloads of a method are one symbol, so a result type is known only
+  where they agree; type arguments of a value's type (`HMAC<SHA256>`) are
+  not carried to its later method calls.
 - Java: overloads of a method are one symbol, and their result types
   merge; generic types are not inferred beyond type-parameter bounds and
   `Class<T>` arguments; elements of arrays and collections, untyped lambda

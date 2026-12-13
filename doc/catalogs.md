@@ -116,6 +116,7 @@ What `build` lists:
   (`#define OLD_NAME new_name`) declared in the headers. C++ classes are
   listed with their public members and bases. All names are fully
   qualified (`Botan::HashFunction::create`).
+- Swift: the public names of symbol graphs, with their types.
 
 Options for every language:
 
@@ -214,6 +215,54 @@ Options for every language:
   subtype inherits it.
 - The commands in `scripts/catalogs/javascript-*.sh` build the catalogs
   from npm packages, each checked against the registry's integrity hash.
+
+### Swift
+
+- `build -l swift` reads symbol graphs (`*.symbols.json`), not Swift
+  source. A symbol graph is the compiler's own list of a module's API.
+  Apple ships no source for its frameworks, and the graphs also give the
+  Swift names of C declarations (`SecKeyAlgorithm.rsaSignatureRaw` for
+  `kSecKeyAlgorithmRSASignatureRaw`).
+- Make the graphs with `swift-symbolgraph-extract` (Apple SDKs, built
+  modules) or `swift build -Xswiftc -emit-symbol-graph`.
+- The module is the graph's module. A graph named `A@B.symbols.json` holds
+  module `A`'s extensions of module `B`'s types (`AES._CBC` in
+  CryptoExtras): they are `A`'s names, and references to `B`'s types keep
+  module `B`.
+- Names are symbol paths without labels: `AES.GCM.seal` for
+  `seal(_:using:nonce:)`. The labels are the `parameters`, `_` for an
+  unlabeled one. An `init` is not a name: its labels and parameter types
+  are its type's.
+- Instance properties are fields, listed with `--field`. Type properties,
+  global variables and enum cases are listed, with their type.
+- Left out: members that a type gets from another module's protocol (the
+  standard library's `map`), operators, subscripts, symbols that are not
+  `public` or `open`, unavailable symbols, and type aliases of types
+  outside the library (`CCAlgorithm = UInt32`). Deprecated symbols stay.
+- `scripts/catalogs/swift-apple.sh` builds the CryptoKit, Security and
+  CommonCrypto catalogs from the iOS and macOS SDKs of the selected Xcode.
+  Each module's `version` names the SDKs (`iOS 27.2 SDK, macOS 27.2 SDK`).
+  Another Xcode gives the catalogs of its SDKs, and the diff shows the API
+  change.
+  - It drops the parts of Security that are not cryptographic uses: CDSA,
+    code signing, authorization and ASN.1 templates, and error codes
+    (`scripts/catalogs/edit.py drop`).
+  - Swift code sees Security through every SDK module whose import makes
+    it visible (`import Foundation` does). `scripts/catalogs/apple_modules.sh`
+    finds them by type-checking a small file per module; they are the
+    module's `paths` (`scripts/catalogs/edit.py paths`).
+  - Without Xcode, only CryptoKit's names can be had, from swift-crypto's
+    `Crypto` module (all but `SecureEnclave`). Security's and
+    CommonCrypto's Swift names come only from the SDKs: Apple's
+    open-source headers have the C names.
+- `scripts/catalogs/swift-cryptoextras.sh` builds CryptoExtras from
+  swift-crypto on macOS.
+- The C catalogs `cpp/security.json` and `cpp/commoncrypto.json` (for C and
+  Objective-C) come from the same graphs, by the C name of each Swift name
+  (`scripts/catalogs/apple_c.py`, which also writes the table
+  `scripts/catalogs/apple-c-names.tsv`). Their classifications are the
+  Swift ones under the C names, made by the same script; a test keeps
+  them equal.
 
 ## The classification file
 

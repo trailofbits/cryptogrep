@@ -82,3 +82,22 @@ def test_labels_do_not_depend_on_the_order_of_symbols(tmp_path: Path) -> None:
     (tmp_path / "CryptoKit.symbols.json").write_text(json.dumps(data))
     result = build_catalog(load_plugin("swift"), tmp_path, "lib", "1")
     assert json.loads(result.catalog)["modules"]["CryptoKit"]["parameters"] == expected
+
+
+def test_bases_and_parameter_types_from_an_extended_module(tmp_path: Path) -> None:
+    # swift-crypto 5.2.0's CryptoExtras, which extends CryptoKit.
+    module = build(
+        tmp_path, "CryptoExtras.symbols.json", "CryptoExtras@CryptoKit.symbols.json"
+    )["CryptoExtras"]
+    assert module["types"]["SHA512256"] == [
+        {"module": "CryptoKit", "name": "HashFunction"}
+    ]
+    assert module["types"]["AES.CMAC.MAC"] == [
+        {"module": "CryptoKit", "name": "MessageAuthenticationCode"}
+    ]
+    key = {"module": "CryptoKit", "name": "SymmetricKey"}
+    assert module["parameter_types"]["AES.CMAC"] == {"1": key}
+    assert module["parameter_types"]["AES._CBC.encrypt"] == {
+        "2": key,
+        "3": {"module": "CryptoExtras", "name": "AES._CBC.IV"},
+    }

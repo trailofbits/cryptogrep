@@ -1537,8 +1537,10 @@ def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
                 "t", "g", parameter_types=(frozenset({options}), frozenset({options}))
             ),
             Definition("t", "g", parameter_types=(frozenset({options}), None)),
-            # A type that is not listed.
+            # A type of another library, as results.
             Definition("t", "h", parameter_types=(frozenset({TypeRef("x", "Y")}),)),
+            # A type of the library that it does not export.
+            Definition("t", "k", parameter_types=(frozenset({TypeRef("t", "No")}),)),
         ]
     }
     modules = build_definitions(tmp_path, monkeypatch, files)
@@ -1549,6 +1551,7 @@ def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
             "3": ref("t", "ConnectionOptions"),
         },
         "g": {"1": ref("t", "ConnectionOptions")},
+        "h": {"1": ref("x", "Y")},
     }
 
 

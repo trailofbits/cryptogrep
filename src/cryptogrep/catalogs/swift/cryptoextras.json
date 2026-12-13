@@ -274,7 +274,12 @@
             ],
             "types": {
                 "AES.CMAC": [],
-                "AES.CMAC.MAC": [],
+                "AES.CMAC.MAC": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "MessageAuthenticationCode"
+                    }
+                ],
                 "AES.GCM._SIV": [],
                 "AES.GCM._SIV.Nonce": [],
                 "AES.GCM._SIV.SealedBox": [],
@@ -317,8 +322,18 @@
                 "P384._VOPRF.PrivateKey": [],
                 "P384._VOPRF.Proof": [],
                 "P384._VOPRF.PublicKey": [],
-                "SHA512256": [],
-                "SHA512256Digest": [],
+                "SHA512256": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "HashFunction"
+                    }
+                ],
+                "SHA512256Digest": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "Digest"
+                    }
+                ],
                 "_CryptoRSAError": [],
                 "_RSA": [],
                 "_RSA.BlindSigning": [],
@@ -1061,6 +1076,12 @@
                 ]
             },
             "parameter_types": {
+                "AES.CMAC": {
+                    "1": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
                 "AES.GCM._SIV.SealedBox": {
                     "1": {
                         "module": "CryptoExtras",
@@ -1071,51 +1092,119 @@
                     "1": {
                         "module": "CryptoExtras",
                         "name": "AES.GCM._SIV.SealedBox"
+                    },
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
                     }
                 },
                 "AES.GCM._SIV.seal": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES.GCM._SIV.Nonce"
                     }
                 },
+                "AES.GCM._open": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoKit",
+                        "name": "AES.GCM.Nonce"
+                    }
+                },
+                "AES.GCM._seal": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoKit",
+                        "name": "AES.GCM.Nonce"
+                    }
+                },
                 "AES._CBC.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CBC.IV"
                     }
                 },
                 "AES._CBC.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CBC.IV"
                     }
                 },
                 "AES._CFB.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CFB.IV"
                     }
                 },
                 "AES._CFB.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CFB.IV"
                     }
                 },
                 "AES._CTR.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CTR.Nonce"
                     }
                 },
                 "AES._CTR.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "AES._CTR.Nonce"
                     }
                 },
+                "AES.inversePermute": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
+                "AES.permute": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
                 "Insecure.ChaCha20CTR.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "Insecure.ChaCha20CTR.Counter"

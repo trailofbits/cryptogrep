@@ -131,8 +131,8 @@ def build_catalog(
     always match without regard to case and are written in lower case, so
     two strings that differ only in case and give different results raise
     `AmbiguousCaseError`. A position at which every overload accepts
-    objects of one listed type only is that callable's `parameter_types`
-    entry.
+    objects of one type only, a type the library exports or one of another
+    library (as results), is that callable's `parameter_types` entry.
     """
     unreadable: list[Path] = []
 
@@ -302,7 +302,7 @@ def build_catalog(
         parameter_types = {
             position: next(iter(types))
             for position, types in enumerate(d.parameter_types, 1)
-            if types is not None and len(types) == 1 and next(iter(types)) in declared
+            if types is not None and len(types) == 1 and known(next(iter(types)))
         }
         if parameter_types and not d.is_field:
             entry.setdefault("parameter_types", {})[d.name] = parameter_types

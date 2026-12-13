@@ -1,0 +1,934 @@
+{
+ "metadata": {
+  "formatVersion": {
+   "major": 0,
+   "minor": 6,
+   "patch": 0
+  },
+  "generator": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+ },
+ "module": {
+  "name": "CryptoExtras",
+  "platform": {
+   "architecture": "arm64",
+   "vendor": "apple",
+   "operatingSystem": {
+    "name": "macosx",
+    "minimumVersion": {
+     "major": 12,
+     "minor": 0
+    }
+   }
+  }
+ },
+ "symbols": [
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:12CryptoExtras9SHA512256V",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SHA512256"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SHA512256"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "visionOS",
+     "introduced": {
+      "major": 1,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6
+     }
+    }
+   ],
+   "names": {
+    "title": "SHA512256",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SHA512256"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SHA512256"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.type.method",
+    "displayName": "Type Method"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12HashFunctionPAAE4hash13bufferPointer6DigestQzSW_tFZ::SYNTHESIZED::s:12CryptoExtras9SHA512256V",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SHA512256",
+    "hash(bufferPointer:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "static"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "func"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "hash"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "bufferPointer"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "UnsafeRawBufferPointer",
+     "preciseIdentifier": "s:SW"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Self"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Digest",
+     "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+    }
+   ],
+   "accessLevel": "internal",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "bufferPointer",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "bufferPointer"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "UnsafeRawBufferPointer",
+        "preciseIdentifier": "s:SW"
+       }
+      ]
+     }
+    ],
+    "returns": [
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "hash(bufferPointer:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "static"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "func"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "hash"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "bufferPointer"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "UnsafeRawBufferPointer",
+      "preciseIdentifier": "s:SW"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.type.method",
+    "displayName": "Type Method"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12HashFunctionPAAE4hash5bytes6DigestQzs7RawSpanV_tFZ::SYNTHESIZED::s:12CryptoExtras9SHA512256V",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SHA512256",
+    "hash(bytes:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "attribute",
+     "spelling": "@export(implementation)"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "static"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "func"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "hash"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "RawSpan",
+     "preciseIdentifier": "s:s7RawSpanV"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Self"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Digest",
+     "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "bytes",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "bytes"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "RawSpan",
+        "preciseIdentifier": "s:s7RawSpanV"
+       }
+      ]
+     }
+    ],
+    "returns": [
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "hash(bytes:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "static"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "func"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "hash"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "RawSpan",
+      "preciseIdentifier": "s:s7RawSpanV"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.type.method",
+    "displayName": "Type Method"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12HashFunctionPAAE4hash4data6DigestQzqd___t10Foundation12DataProtocolRd__lFZ::SYNTHESIZED::s:12CryptoExtras9SHA512256V",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SHA512256",
+    "hash(data:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "static"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "func"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "hash"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "data"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Self"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Digest",
+     "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "DataProtocol",
+     "preciseIdentifier": "s:10Foundation12DataProtocolP"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "data",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "data"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "D"
+       }
+      ]
+     }
+    ],
+    "returns": [
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "hash(data:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "static"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "func"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "hash"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "D"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "data"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "D"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Self"
+     },
+     {
+      "kind": "text",
+      "spelling": "."
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Digest",
+      "preciseIdentifier": "s:9CryptoKit12HashFunctionP6DigestQa"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:12CryptoExtras15SHA512256DigestV",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SHA512256Digest"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SHA512256Digest"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13
+     }
+    },
+    {
+     "domain": "visionOS",
+     "introduced": {
+      "major": 1,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6
+     }
+    }
+   ],
+   "names": {
+    "title": "SHA512256Digest",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SHA512256Digest"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SHA512256Digest"
+     }
+    ]
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras9SHA512256V",
+   "target": "s:9CryptoKit12HashFunctionP",
+   "targetFallback": "CryptoKit.HashFunction"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras9SHA512256V",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras9SHA512256V",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:9CryptoKit6DigestP",
+   "targetFallback": "CryptoKit.Digest"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:10Foundation15ContiguousBytesP",
+   "targetFallback": "Foundation.ContiguousBytes"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:s23CustomStringConvertibleP",
+   "targetFallback": "Swift.CustomStringConvertible"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:SH",
+   "targetFallback": "Swift.Hashable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:ST",
+   "targetFallback": "Swift.Sequence"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:SQ",
+   "targetFallback": "Swift.Equatable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:12CryptoExtras15SHA512256DigestV",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  }
+ ]
+}

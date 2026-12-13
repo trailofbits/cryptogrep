@@ -191,7 +191,11 @@ class SymbolGraph:
         for relationship in self.data.get("relationships", []):
             if relationship.get("kind") not in ("conformsTo", "inheritsFrom"):
                 continue
-            target = self.resolve_usr(relationship.get("target"), None)
+            # `targetFallback` (`CryptoKit.HashFunction`) names a type of
+            # a module that the library extends.
+            fallback = relationship.get("targetFallback")
+            spelled = fallback.partition(".")[2] if isinstance(fallback, str) else None
+            target = self.resolve_usr(relationship.get("target"), spelled or None)
             source = relationship.get("source")
             if target is not None and isinstance(source, str):
                 bases.setdefault(source, []).append(target)
@@ -354,9 +358,12 @@ class SymbolGraph:
                 0,
             )
             found = self.resolve(fragments[start:], owner)
-            # Only the library's own types can be a catalog's parameter
-            # types; any other type is no object of it.
-            own = found is not None and found.module == self.module
+            # Only the library's own types, and those of the modules it
+            # extends, can be a catalog's parameter types; any other type
+            # is no object of it.
+            own = found is not None and (
+                found.module == self.module or found.module in self.extended
+            )
             types.append(frozenset({found}) if own and found else frozenset())
         return labels, tuple(types)
 

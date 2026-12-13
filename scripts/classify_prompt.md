@@ -129,6 +129,36 @@ You classify the symbols of the library below for cryptogrep. Write
 - `Provider`, `Security.addProvider` and similar plumbing are `{}` with a
   note.
 
+## Android
+
+- `KeyProperties` constants that name an algorithm, mode, padding or
+  digest carry that fact without an operation (`KEY_ALGORITHM_AES` is AES,
+  `BLOCK_MODE_GCM` mode `gcm`, `DIGEST_SHA256` SHA-256). Purposes,
+  origins, security levels and authenticator types are `{}` with a note.
+- `KeyGenParameterSpec`, `KeyProtection` and their builders are
+  `key-storage` with `configure`, their getters `inspect`. The setters
+  that choose cryptography are algorithms with `configure` and the
+  algorithm `set-elsewhere` (`KeyGenerator.getInstance` names it). They
+  read each value they are given with `"items"`, one finding per value:
+  `setBlockModes` the mode, `setEncryptionPaddings` and
+  `setSignaturePaddings` the padding, `setDigests` the hash.
+  `setAlgorithmParameterSpec` takes the curve or key size of its spec.
+- The key store names `AndroidKeyStore` and `AndroidCAStore` are rows of
+  the JDK's `jca-keystores` table. The provider argument
+  `"AndroidKeyStore"` of `getInstance` selects nothing.
+- `BiometricPrompt.CryptoObject` and `FingerprintManager.CryptoObject`
+  take the facts of argument 1 (`selected-by-argument`); their getters
+  are `selected-by-receiver`, like the JDK object they return.
+  `authenticate` is `{}` with a note. Prompt builders, texts and callbacks
+  are left out of the catalogs.
+- TLS helpers are protocol `tls`: `SslErrorHandler.proceed` and
+  `X509TrustManagerExtensions.checkServerTrusted` `validate`,
+  `SSLCertificateSocketFactory.getInsecure` `configure` with a note.
+- AndroidX Security names its fixed schemes: `MasterKey` is an AES-256-GCM
+  secret key, `EncryptedSharedPreferences.create` two uses (AES-SIV for
+  names, AES-256-GCM for values) with `encrypt`, and `EncryptedFile`
+  streaming AES-256-GCM.
+
 ## JavaScript and TypeScript
 
 - A type's classification is what constructing it means (`new

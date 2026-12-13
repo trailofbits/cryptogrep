@@ -2341,6 +2341,18 @@
                         "asset_type": "key-storage",
                         "note": "the Windows certificate store (SunMSCAPI)"
                     }
+                ],
+                "AndroidKeyStore": [
+                    {
+                        "asset_type": "key-storage",
+                        "note": "the Android Keystore (keys kept by the system, often in secure hardware)"
+                    }
+                ],
+                "AndroidCAStore": [
+                    {
+                        "asset_type": "key-storage",
+                        "note": "the Android system and user CA certificates"
+                    }
                 ]
             }
         },

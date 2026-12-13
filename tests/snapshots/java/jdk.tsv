@@ -2392,6 +2392,8 @@ javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.16'	HMAC-SHA3-5
 javax.crypto	table jca-key-generators: 'rc2'	RC2	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'rc4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'tripledes'	3DES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
+java.security	table jca-keystores: 'androidcastore'		key storage				symbol
+java.security	table jca-keystores: 'androidkeystore'		key storage				symbol
 java.security	table jca-keystores: 'caseexactjks'		key			related_material=key;material_format=jks	symbol
 java.security	table jca-keystores: 'dks'		key storage				symbol
 java.security	table jca-keystores: 'jceks'		key			related_material=key;material_format=jks	symbol

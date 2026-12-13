@@ -108,3 +108,15 @@ def test_mm_files_are_not_scanned(tmp_path: Path) -> None:
     (tmp_path / "b.m").write_text(CODE)
     scanner = create_scanner(["cpp"])
     assert [path.name for _, path, _ in scanner.walk([tmp_path])] == ["b.m"]
+
+
+def test_imports_in_local_headers(tmp_path: Path) -> None:
+    call = "void f(void) { CC_SHA256(a, b, c); SecRandomCopyBytes(r, 1, b); }\n"
+    (tmp_path / "a.h").write_text(
+        "#import <CommonCrypto/CommonDigest.h>\n@interface A : NSObject\n@end\n"
+    )
+    (tmp_path / "b.h").write_text('#import "a.h"\n@import Security;\n')
+    assert scan(tmp_path, '#import "b.h"\n' + call) == [
+        "CC_SHA256",
+        "SecRandomCopyBytes",
+    ]

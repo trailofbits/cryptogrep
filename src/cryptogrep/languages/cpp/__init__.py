@@ -40,9 +40,11 @@ class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
         # The digest and direct includes of each file read so far in this
-        # scan (None if it could not be read). They depend only on the
-        # file's contents, so they can be shared between scanned files.
-        self._direct: dict[Path, tuple[str, list[Include]] | None] = {}
+        # scan, by its path and the grammar it was read with (None if it
+        # could not be read). They depend only on the file's contents, so
+        # they can be shared between scanned files.
+        self._direct: dict[tuple[Path, str], tuple[str, list[Include]] | None]
+        self._direct = {}
         # Whether a catalog declares each name under a set of modules, for
         # the catalog of the scan: files that include the same headers
         # share it.
@@ -59,8 +61,11 @@ class Plugin(LanguagePlugin):
         captures = matches(self.queries[parsed.grammar], parsed.tree.root_node)
         includes = self._includes(parsed.data, captures)
         digest = self.digest(parsed.data)
-        self._direct[path] = digest, includes
-        modules, headers = self._transitive_includes(path, includes)
+        self._direct[path, parsed.grammar] = digest, includes
+        # Headers that Objective-C files include are Objective-C too, with
+        # `#import` and `@import`.
+        header_grammar = "objc" if parsed.grammar == "objc" else None
+        modules, headers = self._transitive_includes(path, includes, header_grammar)
         sites: list[UsageSite] = []
         # No catalog symbol can match without an include.
         if modules:
@@ -151,29 +156,35 @@ class Plugin(LanguagePlugin):
                     includes.append(Include(f"{name}/{name}.h", True))
         return includes
 
-    def _header_includes(self, header: Path) -> tuple[str, list[Include]] | None:
+    def _header_includes(
+        self, header: Path, grammar: str | None
+    ) -> tuple[str, list[Include]] | None:
         """
-        Returns the digest and direct includes of `header`, or None if it
+        Returns the digest and direct includes of `header`, read with
+        `grammar` (by default the one its name chooses), or None if it
         cannot be read.
         """
-        if header not in self._direct:
+        grammar = grammar or self.grammar_of(header)
+        key = header, grammar
+        if key not in self._direct:
             try:
-                data, tree, grammar = self.parse(header)
+                data, tree, grammar = self.parse(header, grammar)
             except OSError:
                 logger.warning(f"cannot read '{header}'")
-                self._direct[header] = None
+                self._direct[key] = None
             else:
                 query = self.queries[grammar]
                 includes = self._includes(data, matches(query, tree.root_node))
-                self._direct[header] = self.digest(data), includes
-        return self._direct[header]
+                self._direct[key] = self.digest(data), includes
+        return self._direct[key]
 
     def _transitive_includes(
-        self, path: Path, includes: list[Include]
+        self, path: Path, includes: list[Include], grammar: str | None
     ) -> tuple[frozenset[str], dict[Path, str | None]]:
         """
         Returns the names of all headers included by `path`, whose direct
-        includes are `includes`, and the local header paths the result
+        includes are `includes`, reading headers with `grammar` (by default
+        the one each header's name chooses), and the local header paths the result
         depends on: the headers that were read, with the digests of the
         contents that were used, and the paths looked up for unresolved
         local includes, with None. Local (`"..."`) includes are followed
@@ -194,7 +205,9 @@ class Plugin(LanguagePlugin):
                 header = (directory / include.name).resolve()
                 if header == path or header in headers:
                     continue
-                read = self._header_includes(header) if header.is_file() else None
+                read = (
+                    self._header_includes(header, grammar) if header.is_file() else None
+                )
                 if read is None:
                     headers[header] = None
                     continue

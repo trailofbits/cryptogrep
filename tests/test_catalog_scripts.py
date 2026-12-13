@@ -689,3 +689,147 @@ def test_apple_c_classification(tmp_path: Path) -> None:
             }
         },
     }
+
+
+def android_platform(sdk: Path, digest: str) -> subprocess.CompletedProcess[str]:
+    """
+    Runs common.sh's `android_platform` of platform 9 revision 2 in the SDK
+    `sdk`, and lists the unpacked stubs.
+    """
+    script = (
+        "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+        f'. "{COMMON}"\nandroid_platform 9 2 {"0" * 40} {digest}\n'
+        'cd "$tmp/stubs-9" && find . -type f | sort\n'
+    )
+    return subprocess.run(
+        ["sh", "-c", script],
+        env={**os.environ, "ANDROID_SDK": str(sdk)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_android_platform_checks_the_digest_and_revision(tmp_path: Path) -> None:
+    platform = tmp_path / "platforms" / "android-9"
+    platform.mkdir(parents=True)
+    jar = platform / "android-stubs-src.jar"
+    with zipfile.ZipFile(jar, "w") as archive:
+        archive.writestr("android/security/KeyChain.java", "class KeyChain {}\n")
+    (platform / "source.properties").write_text("Pkg.Revision=2\n")
+    digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+    result = android_platform(tmp_path, digest)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == "./android/security/KeyChain.java\n"
+    result = android_platform(tmp_path, "0" * 64)
+    assert result.returncode != 0
+    assert result.stdout == ""
+    (platform / "source.properties").write_text("Pkg.Revision=1\n")
+    result = android_platform(tmp_path, digest)
+    assert result.returncode != 0
+    assert result.stdout == ""
+
+
+def test_google_maven_sources_checks_the_digest(tmp_path: Path) -> None:
+    jar = tmp_path / "lib-1.0-sources.jar"
+    with zipfile.ZipFile(jar, "w") as archive:
+        archive.writestr("androidx/example/A.java", "class A {}\n")
+    digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+    for checked, ok in ((digest, True), ("0" * 64, False)):
+        script = (
+            "set -eu\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' EXIT\n"
+            f'. "{COMMON}"\ngoogle_maven_sources androidx.example lib 1.0 '
+            f"{checked} lib\n"
+            'cd "$src/lib" && find . -type f | sort\n'
+        )
+        result = subprocess.run(
+            ["sh", "-c", script],
+            env={**os.environ, "SRC": str(tmp_path)},
+            capture_output=True,
+            text=True,
+        )
+        assert (result.returncode == 0) == ok, result.stderr
+        assert result.stdout == ("./androidx/example/A.java\n" if ok else "")
+
+
+def java_catalog() -> dict[str, Any]:
+    prompt = {"module": "android.hardware.biometrics", "name": "BiometricPrompt"}
+    return {
+        "library": "Android",
+        "version": 3,
+        "modules": {
+            "android.hardware.biometrics": {
+                "version": "1",
+                "symbols": [
+                    "BiometricPrompt",
+                    "BiometricPrompt.Builder",
+                    "BiometricPrompt.Builder.BIOMETRIC",
+                    "BiometricPrompt.Builder.build",
+                    "BiometricPrompt.BIOMETRIC_ERROR",
+                ],
+                "types": {"BiometricPrompt": [], "BiometricPrompt.Builder": []},
+                "returns": {"BiometricPrompt.Builder.build": [prompt]},
+                "values": {
+                    "BiometricPrompt.Builder.BIOMETRIC": 1,
+                    "BiometricPrompt.BIOMETRIC_ERROR": 2,
+                },
+            }
+        },
+    }
+
+
+def test_edit_drop_removes_values_of_dropped_names(tmp_path: Path) -> None:
+    catalog = tmp_path / "android.json"
+    catalog.write_text(json.dumps(java_catalog()))
+    result = run_script(
+        "edit.py",
+        "drop",
+        str(catalog),
+        "android.hardware.biometrics.BiometricPrompt.Builder",
+    )
+    assert result.returncode == 0, result.stderr
+    module = json.loads(result.stdout)["modules"]["android.hardware.biometrics"]
+    assert module == {
+        "version": "1",
+        "symbols": ["BiometricPrompt", "BiometricPrompt.BIOMETRIC_ERROR"],
+        "types": {"BiometricPrompt": []},
+        "values": {"BiometricPrompt.BIOMETRIC_ERROR": 2},
+    }
+
+
+def test_edit_prefix_paths_adds_a_renamed_path(tmp_path: Path) -> None:
+    data = {
+        "library": "Bouncy Castle",
+        "version": 3,
+        "modules": {
+            "org.bouncycastle.crypto": {"version": "1", "symbols": ["Digest"]},
+            "org.bouncycastle.crypto.engines": {
+                "version": "1",
+                "paths": ["org.bouncycastle.crypto.engines", "x.engines"],
+                "symbols": ["AESEngine"],
+                "values": {"AESEngine": "AES"},
+            },
+            "org.bouncycastlex": {"version": "1", "symbols": ["X"]},
+        },
+    }
+    catalog = tmp_path / "bc.json"
+    catalog.write_text(json.dumps(data))
+    result = run_script(
+        "edit.py",
+        "prefix-paths",
+        str(catalog),
+        "org.bouncycastle",
+        "org.spongycastle",
+    )
+    assert result.returncode == 0, result.stderr
+    modules = json.loads(result.stdout)["modules"]
+    assert modules["org.bouncycastle.crypto"]["paths"] == [
+        "org.bouncycastle.crypto",
+        "org.spongycastle.crypto",
+    ]
+    assert modules["org.bouncycastle.crypto.engines"]["paths"] == [
+        "org.bouncycastle.crypto.engines",
+        "org.spongycastle.crypto.engines",
+        "x.engines",
+    ]
+    assert modules["org.bouncycastle.crypto.engines"]["values"] == {"AESEngine": "AES"}
+    assert "paths" not in modules["org.bouncycastlex"]

@@ -76,17 +76,54 @@ checkout_commit() {
 # it, and its SHA-256 is checked either way: sources jars have no commit to
 # pin them.
 maven_sources() {
-    jar=$2-$3-sources.jar
+    sources_jar https://repo1.maven.org/maven2 "$@"
+}
+
+# google_maven_sources GROUP ARTIFACT VERSION SHA256 DIR: as maven_sources,
+# from Google's Maven repository (AndroidX).
+google_maven_sources() {
+    sources_jar https://dl.google.com/android/maven2 "$@"
+}
+
+# sources_jar REPOSITORY GROUP ARTIFACT VERSION SHA256 DIR: maven_sources
+# from the Maven repository at the URL REPOSITORY.
+sources_jar() {
+    jar=$3-$4-sources.jar
     if [ -n "${SRC:-}" ]; then
         cp "$SRC/$jar" "$tmp/$jar"
     else
-        group=$(echo "$1" | tr . /)
-        curl -sSfL "https://repo1.maven.org/maven2/$group/$2/$3/$jar" -o "$tmp/$jar"
+        group=$(echo "$2" | tr . /)
+        curl -sSfL "$1/$group/$3/$4/$jar" -o "$tmp/$jar"
     fi
-    echo "$4  $tmp/$jar" | shasum -a 256 -c - >&2
+    echo "$5  $tmp/$jar" | shasum -a 256 -c - >&2
     src=$tmp/src
-    mkdir -p "$src/$5"
-    (cd "$src/$5" && unzip -q -o "$tmp/$jar")
+    mkdir -p "$src/$6"
+    (cd "$src/$6" && unzip -q -o "$tmp/$jar")
+}
+
+# android_platform LEVEL REVISION ZIP_SHA1 STUBS_SHA256: the public API stubs
+# (android-stubs-src.jar) of the Android SDK platform package
+# platforms;android-LEVEL at REVISION, unpacked in $tmp/stubs-LEVEL. The
+# platform is taken from $ANDROID_SDK/platforms/android-LEVEL if ANDROID_SDK
+# is set, which must be at REVISION, or else downloaded and its SHA-1 (from
+# the SDK repository index) checked. The stubs' SHA-256 is checked either way.
+android_platform() {
+    if [ -n "${ANDROID_SDK:-}" ]; then
+        platform=$ANDROID_SDK/platforms/android-$1
+        # Fails, and so stops the build, unless the revision matches.
+        grep -qx "Pkg.Revision=$2" "$platform/source.properties"
+        jar=$platform/android-stubs-src.jar
+    else
+        zip=$tmp/platform-$1.zip
+        curl -sSfL "https://dl.google.com/android/repository/platform-$1_r$(printf %02d "$2").zip" -o "$zip"
+        echo "$3  $zip" | shasum -a 1 -c - >&2
+        mkdir -p "$tmp/jar-$1"
+        unzip -q -j "$zip" '*/android-stubs-src.jar' -d "$tmp/jar-$1"
+        jar=$tmp/jar-$1/android-stubs-src.jar
+    fi
+    echo "$4  $jar" | shasum -a 256 -c - >&2
+    mkdir -p "$tmp/stubs-$1"
+    (cd "$tmp/stubs-$1" && unzip -q "$jar")
 }
 
 # npm_package NAME VERSION INTEGRITY DIR: the npm package NAME@VERSION

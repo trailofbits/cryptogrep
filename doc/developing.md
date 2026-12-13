@@ -320,6 +320,41 @@ How the cache works inside is described under
    without an annotation must not match.
 6. Run `uv run pytest tests/test_fixtures.py`.
 
+### Android catalogs
+
+`scripts/catalogs/java-android.sh` builds the Android catalog from the
+public API stubs of SDK platforms, and `java-androidx.sh` builds the
+AndroidX catalogs from Google Maven sources jars.
+
+- The stubs come from the platform package's `android-stubs-src.jar`.
+  They hold only the public API and give constants their values. The
+  recipe downloads the platform zip and checks its SHA-1 (from the SDK
+  repository index) and the jar's SHA-256. With `ANDROID_SDK` set to an
+  SDK root that has the platforms installed, it uses those instead; the
+  revision and the SHA-256 are still checked.
+- The build root has every package directory of the stubs, empty, plus
+  the chosen files. So a fully qualified name such as
+  `java.security.KeyStore.ProtectionParameter` splits at the right package.
+- `FingerprintManager` is gone from API level 37 but apps still call it.
+  It is built from the newest platform that has it (36.1) and merged in.
+- `scripts/catalogs/edit.py drop` removes the user interface parts of the
+  biometric APIs.
+
+To update to a newer API level:
+
+1. Pick the newest stable `platforms;android-NN` (`sdkmanager --list`;
+   not a `-beta` or `-ext` package).
+2. Put its revision, the zip's SHA-1 and the stubs jar's SHA-256 in
+   `java-android.sh`, and set `--library-version NN-rREV`.
+3. Run the recipe and review the diff of `android.json`.
+4. Run `uv run scripts/classify.py check java Android`. Classify the new
+   symbols, update the module versions in the classification file, and
+   update the snapshot.
+5. If a class that apps still call was removed, build it from the newest
+   platform that still has it, as the recipe does for `FingerprintManager`.
+6. For AndroidX, change the version and SHA-256 in `java-androidx.sh` and
+   follow the same steps.
+
 ## Adding a language
 
 1. Check that `tree-sitter-language-pack` has a grammar for it:

@@ -9,7 +9,7 @@ import json
 import sys
 from typing import Any
 
-from cryptogrep.catalog import ModuleEntry, dump_catalog
+from cryptogrep.catalog import ArgumentReturns, ModuleEntry, dump_catalog
 from cryptogrep.model import TypeRef
 
 
@@ -35,6 +35,31 @@ def module_entry(data: dict[str, Any]) -> ModuleEntry:
         }
     if "fields" in data:
         entry["fields"] = {name: ref(t) for name, t in data["fields"].items()}
+    if "parameters" in data:
+        entry["parameters"] = data["parameters"]
+    if "parameter_types" in data:
+        entry["parameter_types"] = {
+            name: {int(position): ref(t) for position, t in types.items()}
+            for name, types in data["parameter_types"].items()
+        }
+    if "argument_returns" in data:
+        entry["argument_returns"] = {
+            name: ArgumentReturns(
+                argument=table["argument"],
+                **{
+                    kind: {
+                        value: [None if r is None else ref(r) for r in results]
+                        for value, results in table[kind].items()
+                    }
+                    for kind in ("strings", "integers", "constants")
+                    if kind in table
+                },
+                **({"named_type": True} if table.get("named_type") else {}),
+            )
+            for name, table in data["argument_returns"].items()
+        }
+    if "values" in data:
+        entry["values"] = data["values"]
     return entry
 
 

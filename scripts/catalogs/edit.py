@@ -1,18 +1,23 @@
 """
-Prints a catalog with names dropped or a module's paths set.
+Prints a catalog with names dropped or module paths set.
 
     uv run scripts/catalogs/edit.py drop CATALOG PATTERN...
     uv run scripts/catalogs/edit.py paths CATALOG MODULE FILE
+    uv run scripts/catalogs/edit.py prefix-paths CATALOG FROM TO
 
 `drop` leaves out every name whose `<module>.<name>` matches one of the
 patterns (fnmatch), with the members of dropped types; references to a
 dropped type become unknown. `paths` sets the paths of MODULE to the
-lines of FILE (`-` reads standard input), sorted.
+lines of FILE (`-` reads standard input), sorted. `prefix-paths` gives
+every module whose name is FROM or starts with `FROM.` the path with FROM
+replaced by TO, besides its own paths.
 
 Security's symbol graph on macOS has APIs that are not cryptography
 (CDSA, code signing, authorization) and error codes; the Apple recipe
 drops them. Swift code sees Security through every SDK module that
-imports it, which the recipe lists as the module's paths.
+imports it, which the recipe lists as the module's paths. Spongy Castle
+is Bouncy Castle renamed to `org.spongycastle` for old Android versions;
+the Bouncy Castle recipe adds its package names as paths.
 """
 
 from __future__ import annotations
@@ -72,6 +77,8 @@ def _entry(data: dict[str, Any]) -> ModuleEntry:
             )
             for n, table in data["argument_returns"].items()
         }
+    if "values" in data:
+        entry["values"] = dict(data["values"])
     return entry
 
 
@@ -130,6 +137,20 @@ def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
             entry["argument_returns"] = {
                 n: t for n, t in entry["argument_returns"].items() if n not in gone
             }
+        if "values" in entry:
+            entry["values"] = {
+                n: v for n, v in entry["values"].items() if n not in gone
+            }
+    return modules
+
+
+def prefix_paths(data: dict[str, Any], old: str, new: str) -> dict[str, ModuleEntry]:
+    """The modules of `data`, those under the package `old` also under `new`."""
+    modules = {m: _entry(e) for m, e in data["modules"].items()}
+    for module, entry in modules.items():
+        if module == old or module.startswith(old + "."):
+            paths = set(entry.get("paths", [module]))
+            entry["paths"] = sorted(paths | {new + module[len(old) :]})
     return modules
 
 
@@ -143,10 +164,16 @@ def main() -> None:
     setting.add_argument("catalog", type=Path)
     setting.add_argument("module")
     setting.add_argument("file")
+    prefixing = commands.add_parser("prefix-paths")
+    prefixing.add_argument("catalog", type=Path)
+    prefixing.add_argument("old")
+    prefixing.add_argument("new")
     arguments = parser.parse_args()
     data = json.loads(arguments.catalog.read_text("utf-8"))
     if arguments.command == "drop":
         modules = drop(data, arguments.patterns)
+    elif arguments.command == "prefix-paths":
+        modules = prefix_paths(data, arguments.old, arguments.new)
     else:
         modules = {m: _entry(e) for m, e in data["modules"].items()}
         source = sys.stdin if arguments.file == "-" else open(arguments.file)

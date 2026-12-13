@@ -167,3 +167,112 @@ def test_signature_tables_match() -> None:
         return json.loads(path.read_text())["tables"]["jca-signatures"]
 
     assert table("bouncycastle") == table("jdk")
+
+
+ANDROID = JAVA / "android.json"
+KEYSTORE = "android.security.keystore"
+
+
+def test_android_catalogs_load() -> None:
+    versions = {
+        "android.json": {
+            "android.hardware.biometrics": "37.2-r2",
+            "android.hardware.fingerprint": "36.1-r1",
+            "android.net": "37.2-r2",
+            "android.net.http": "37.2-r2",
+            "android.security": "37.2-r2",
+            "android.security.keystore": "37.2-r2",
+            "android.security.net.config": "37.2-r2",
+            "android.webkit": "37.2-r2",
+        },
+        "androidx-security.json": {"androidx.security.crypto": "1.1.0"},
+        "androidx-biometric.json": {"androidx.biometric": "1.4.0"},
+    }
+    libraries = {
+        "android.json": "Android",
+        "androidx-security.json": "AndroidX Security",
+        "androidx-biometric.json": "AndroidX Biometric",
+    }
+    for name, modules in versions.items():
+        data = json.loads((JAVA / name).read_text())
+        assert data["library"] == libraries[name]
+        assert {m: e["version"] for m, e in data["modules"].items()} == modules
+        Catalog().add_symbols(data, name)
+
+
+def test_android_types_and_returns() -> None:
+    catalog = java_catalog()
+    builder = symbol("KeyGenParameterSpec.Builder", KEYSTORE)
+    assert catalog.returns(
+        symbol("KeyGenParameterSpec.Builder.setBlockModes", KEYSTORE)
+    ) == (builder,)
+    assert catalog.returns(symbol("KeyGenParameterSpec.Builder.build", KEYSTORE)) == (
+        symbol("KeyGenParameterSpec", KEYSTORE),
+    )
+    assert catalog.bases(symbol("KeyGenParameterSpec", KEYSTORE)) == [
+        symbol("AlgorithmParameterSpec", "java.security.spec")
+    ]
+    assert catalog.bases(symbol("KeyProtection", KEYSTORE)) == [
+        symbol("KeyStore.ProtectionParameter", "java.security")
+    ]
+    for module in ("android.hardware.biometrics", "androidx.biometric"):
+        assert catalog.returns(
+            symbol("BiometricPrompt.CryptoObject.getCipher", module)
+        ) == (symbol("Cipher", "javax.crypto"),)
+        assert catalog.returns(
+            symbol("BiometricPrompt.CryptoObject.getKeyAgreement", module)
+        ) == (symbol("KeyAgreement", "javax.crypto"),)
+    assert catalog.returns(symbol("KeyChain.getPrivateKey", "android.security")) == (
+        symbol("PrivateKey", "java.security"),
+    )
+    crypto = "androidx.security.crypto"
+    assert catalog.returns(symbol("MasterKey.Builder.build", crypto)) == (
+        symbol("MasterKey", crypto),
+    )
+
+
+def test_android_values() -> None:
+    catalog = java_catalog()
+    assert catalog.value(symbol("KeyProperties.KEY_ALGORITHM_AES", KEYSTORE)) == "AES"
+    assert catalog.value(symbol("KeyProperties.PURPOSE_ENCRYPT", KEYSTORE)) == 1
+    assert (
+        catalog.value(symbol("KeyProperties.KEY_ALGORITHM_ML_DSA_65", KEYSTORE))
+        == "ML-DSA-65"
+    )
+    assert catalog.value(symbol("KeyProperties.BLOCK_MODE_GCM", KEYSTORE)) == "GCM"
+
+
+def test_android_bases_resolve_through_the_jdk() -> None:
+    catalog = java_catalog()
+    base = catalog.bases(symbol("WrappedKeyEntry", KEYSTORE))[0]
+    assert base == symbol("KeyStore.Entry", "java.security")
+    assert catalog.is_type(base)
+    assert catalog.is_type(catalog.bases(symbol("KeyGenParameterSpec", KEYSTORE))[0])
+    socket_factory = symbol("SSLCertificateSocketFactory", "android.net")
+    assert find_member(catalog, socket_factory, "getDefault", ".") is not None
+
+
+def test_android_excludes() -> None:
+    names = {
+        f"{module}.{name}"
+        for path in JAVA.glob("android*.json")
+        if not path.name.endswith(".classification.json")
+        for module, entry in json.loads(path.read_text())["modules"].items()
+        for name in entry["symbols"]
+    }
+    assert not any(n.rpartition(".")[2].endswith("Exception") for n in names)
+    for prefix in (
+        "android.security.identity.",
+        "android.hardware.biometrics.BiometricPrompt.Builder",
+        "android.hardware.biometrics.BiometricPrompt.AuthenticationCallback",
+        "android.hardware.biometrics.BiometricPrompt.BIOMETRIC_",
+        "android.hardware.fingerprint.FingerprintManager.FINGERPRINT_",
+        "androidx.biometric.BiometricPrompt.PromptInfo",
+        "androidx.biometric.BiometricPrompt.AuthenticationCallback",
+        "androidx.biometric.BiometricPrompt.LifecycleContainer",
+        "androidx.biometric.BiometricManager",
+        "android.security.ConfirmationPrompt",
+    ):
+        assert not any(n.startswith(prefix) for n in names), prefix
+    assert "androidx.biometric.BiometricPrompt.authenticate" in names
+    assert "android.hardware.fingerprint.FingerprintManager.CryptoObject" in names

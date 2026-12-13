@@ -20,7 +20,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-TABLES = ("returns", "fields", "parameter_types", "argument_returns", "parameters")
+TABLES = (
+    "returns",
+    "fields",
+    "parameter_types",
+    "argument_returns",
+    "parameters",
+    "values",
+)
 
 
 def members(

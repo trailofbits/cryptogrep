@@ -1,0 +1,186 @@
+{
+    "library": "AndroidX Security",
+    "version": 3,
+    "modules": {
+        "androidx.security.crypto": {
+            "version": "1.1.0",
+            "symbols": [
+                "EncryptedFile",
+                "EncryptedFile.Builder",
+                "EncryptedFile.Builder.build",
+                "EncryptedFile.Builder.setKeysetAlias",
+                "EncryptedFile.Builder.setKeysetPrefName",
+                "EncryptedFile.FileEncryptionScheme",
+                "EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB",
+                "EncryptedFile.openFileInput",
+                "EncryptedFile.openFileOutput",
+                "EncryptedSharedPreferences",
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme",
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV",
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme",
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM",
+                "EncryptedSharedPreferences.contains",
+                "EncryptedSharedPreferences.create",
+                "EncryptedSharedPreferences.edit",
+                "EncryptedSharedPreferences.getAll",
+                "EncryptedSharedPreferences.getBoolean",
+                "EncryptedSharedPreferences.getFloat",
+                "EncryptedSharedPreferences.getInt",
+                "EncryptedSharedPreferences.getLong",
+                "EncryptedSharedPreferences.getString",
+                "EncryptedSharedPreferences.getStringSet",
+                "EncryptedSharedPreferences.registerOnSharedPreferenceChangeListener",
+                "EncryptedSharedPreferences.unregisterOnSharedPreferenceChangeListener",
+                "MasterKey",
+                "MasterKey.Builder",
+                "MasterKey.Builder.build",
+                "MasterKey.Builder.setKeyGenParameterSpec",
+                "MasterKey.Builder.setKeyScheme",
+                "MasterKey.Builder.setRequestStrongBoxBacked",
+                "MasterKey.Builder.setUserAuthenticationRequired",
+                "MasterKey.DEFAULT_AES_GCM_MASTER_KEY_SIZE",
+                "MasterKey.DEFAULT_MASTER_KEY_ALIAS",
+                "MasterKey.KeyScheme",
+                "MasterKey.KeyScheme.AES256_GCM",
+                "MasterKey.getDefaultAuthenticationValidityDurationSeconds",
+                "MasterKey.getUserAuthenticationValidityDurationSeconds",
+                "MasterKey.isKeyStoreBacked",
+                "MasterKey.isStrongBoxBacked",
+                "MasterKey.isUserAuthenticationRequired",
+                "MasterKey.toString",
+                "MasterKeys",
+                "MasterKeys.AES256_GCM_SPEC",
+                "MasterKeys.getOrCreate"
+            ],
+            "types": {
+                "EncryptedFile": [],
+                "EncryptedFile.Builder": [],
+                "EncryptedFile.FileEncryptionScheme": [],
+                "EncryptedSharedPreferences": [
+                    {
+                        "module": "android.content",
+                        "name": "SharedPreferences"
+                    }
+                ],
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme": [],
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme": [],
+                "MasterKey": [],
+                "MasterKey.Builder": [],
+                "MasterKey.KeyScheme": [],
+                "MasterKeys": []
+            },
+            "returns": {
+                "EncryptedFile.Builder.build": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "EncryptedFile"
+                    }
+                ],
+                "EncryptedFile.Builder.setKeysetAlias": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "EncryptedFile.Builder"
+                    }
+                ],
+                "EncryptedFile.Builder.setKeysetPrefName": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "EncryptedFile.Builder"
+                    }
+                ],
+                "EncryptedFile.openFileInput": [
+                    {
+                        "module": "java.io",
+                        "name": "FileInputStream"
+                    }
+                ],
+                "EncryptedFile.openFileOutput": [
+                    {
+                        "module": "java.io",
+                        "name": "FileOutputStream"
+                    }
+                ],
+                "EncryptedSharedPreferences.create": [
+                    {
+                        "module": "android.content",
+                        "name": "SharedPreferences"
+                    }
+                ],
+                "EncryptedSharedPreferences.edit": [
+                    {
+                        "module": "android.content",
+                        "name": "SharedPreferences.Editor"
+                    }
+                ],
+                "EncryptedSharedPreferences.getAll": [
+                    {
+                        "module": "java.util",
+                        "name": "Map"
+                    }
+                ],
+                "EncryptedSharedPreferences.getStringSet": [
+                    {
+                        "module": "java.util",
+                        "name": "Set"
+                    }
+                ],
+                "MasterKey.Builder.build": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "MasterKey"
+                    }
+                ],
+                "MasterKey.Builder.setKeyGenParameterSpec": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "MasterKey.Builder"
+                    }
+                ],
+                "MasterKey.Builder.setKeyScheme": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "MasterKey.Builder"
+                    }
+                ],
+                "MasterKey.Builder.setRequestStrongBoxBacked": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "MasterKey.Builder"
+                    }
+                ],
+                "MasterKey.Builder.setUserAuthenticationRequired": [
+                    {
+                        "module": "androidx.security.crypto",
+                        "name": "MasterKey.Builder"
+                    }
+                ]
+            },
+            "fields": {
+                "EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB": {
+                    "module": "androidx.security.crypto",
+                    "name": "EncryptedFile.FileEncryptionScheme"
+                },
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV": {
+                    "module": "androidx.security.crypto",
+                    "name": "EncryptedSharedPreferences.PrefKeyEncryptionScheme"
+                },
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM": {
+                    "module": "androidx.security.crypto",
+                    "name": "EncryptedSharedPreferences.PrefValueEncryptionScheme"
+                },
+                "MasterKey.KeyScheme.AES256_GCM": {
+                    "module": "androidx.security.crypto",
+                    "name": "MasterKey.KeyScheme"
+                },
+                "MasterKeys.AES256_GCM_SPEC": {
+                    "module": "android.security.keystore",
+                    "name": "KeyGenParameterSpec"
+                }
+            },
+            "values": {
+                "MasterKey.DEFAULT_AES_GCM_MASTER_KEY_SIZE": 256,
+                "MasterKey.DEFAULT_MASTER_KEY_ALIAS": "_androidx_security_master_key_"
+            }
+        }
+    }
+}

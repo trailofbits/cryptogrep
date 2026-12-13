@@ -84,3 +84,23 @@ def test_shared_modules_are_rejected(tmp_path: Path) -> None:
     result = run("x", a, b)
     assert result.returncode != 0
     assert result.stdout == ""
+
+
+def test_merge_keeps_every_table(tmp_path: Path) -> None:
+    key = {"module": "p", "name": "Key"}
+    full = {
+        "version": "1",
+        "symbols": ["Key", "Key.SIZE", "Key.load", "Key.of", "Key.spec"],
+        "types": {"Key": []},
+        "parameters": {"Key.of": ["a"]},
+        "parameter_types": {"Key.of": {"1": key}},
+        "argument_returns": {"Key.spec": {"argument": 2, "named_type": True}},
+        "values": {"Key.SIZE": 16},
+    }
+    first = write(tmp_path / "first.json", "L", {"p": full})
+    second = write(
+        tmp_path / "second.json", "L", {"q": {"version": "2", "symbols": ["X"]}}
+    )
+    result = run("L", first, second)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["modules"]["p"] == full

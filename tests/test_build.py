@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.build import build_catalog
+from cryptogrep.build import AmbiguousCaseError, build_catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
 from cryptogrep.model import Definition, TypeRef
@@ -1478,6 +1478,40 @@ def test_argument_returns_strings_match_without_regard_to_case(
         "argument": 1,
         "strings": {"aes-gcm": [ref("c", "CipherGCM")]},
     }
+
+
+def test_two_strings_differing_only_in_case_stop_the_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cipher = TypeRef("crypto", "Cipher")
+    gcm = TypeRef("crypto", "CipherGCM")
+    ccm = TypeRef("crypto", "CipherCCM")
+    files = {
+        "crypto.py": [
+            Definition("crypto", "Cipher", is_type=True),
+            Definition("crypto", "CipherGCM", is_type=True, bases=(cipher,)),
+            Definition("crypto", "CipherCCM", is_type=True, bases=(cipher,)),
+            Definition(
+                "crypto",
+                "createCipheriv",
+                returns=(gcm,),
+                literal_parameters=((1, "aes-128-gcm", gcm),),
+            ),
+            Definition(
+                "crypto",
+                "createCipheriv",
+                returns=(ccm,),
+                literal_parameters=((1, "AES-128-GCM", ccm),),
+            ),
+            Definition("crypto", "createCipheriv", returns=(cipher,)),
+        ]
+    }
+    with pytest.raises(AmbiguousCaseError) as e:
+        build_definitions(tmp_path, monkeypatch, files)
+    assert str(e.value) == (
+        "'crypto.createCipheriv' returns different types for 'aes-128-gcm' "
+        "and 'AES-128-GCM', which differ only in case"
+    )
 
 
 def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

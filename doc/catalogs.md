@@ -82,7 +82,8 @@ follow values through method calls and fields.
     `createCipheriv("aes-256-gcm", key, iv)` returns a `CipherGCM`.
   - These strings always match in any case. Example: Node.js passes cipher
     names to OpenSSL, so `createCipheriv("AES-256-GCM", ...)` also returns a
-    `CipherGCM`.
+    `CipherGCM`. `build` stops with an error if two of a function's strings
+    differ only in case and give different results.
 - `parameter_types`: for a function, method or type (its constructor), the
   one type that an object passed at a position has, by position. Example:
   `"connect": {"1": {"module": "node:tls", "name": "ConnectionOptions"}}`.

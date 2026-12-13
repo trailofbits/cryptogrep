@@ -19,7 +19,7 @@ from loguru import logger
 
 from . import log
 from . import report as reports
-from .build import build_catalog
+from .build import AmbiguousCaseError, build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
@@ -637,7 +637,7 @@ def build(
             constants,
             private,
         )
-    except NotFileOrDirectoryError as e:
+    except (NotFileOrDirectoryError, AmbiguousCaseError) as e:
         raise click.UsageError(str(e)) from e
     click.echo(result.catalog, nl=False)
     if summarise_unreadable(result.unreadable):

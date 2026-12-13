@@ -26,6 +26,22 @@ class BuildResult:
     unreadable: list[Path]
 
 
+class AmbiguousCaseError(Exception):
+    """
+    Two strings a function's overloads declare a parameter to take are the
+    same when case is ignored, but give different result types.
+    """
+
+    def __init__(self, owner: str, first: str, second: str) -> None:
+        super().__init__(
+            f"'{owner}' returns different types for '{first}' and "
+            f"'{second}', which differ only in case"
+        )
+        self.owner = owner
+        self.first = first
+        self.second = second
+
+
 def join_module(prefix: str, module: str) -> str:
     """Joins `prefix` and `module` with one slash, or none if either is empty."""
     return "/".join(part for part in (prefix.rstrip("/"), module) if part)
@@ -110,9 +126,11 @@ def build_catalog(
     inherits returns the subtype. Strings that overloads declare a
     parameter to take give result types by argument value (`argument_returns`),
     unless two overloads give a string different results; these strings
-    always match without regard to case and are written in lower case. A
-    position at which every overload accepts objects of one listed type only
-    is that callable's `parameter_types` entry.
+    always match without regard to case and are written in lower case, so
+    two strings that differ only in case and give different results raise
+    `AmbiguousCaseError`. A position at which every overload accepts
+    objects of one listed type only is that callable's `parameter_types`
+    entry.
     """
     unreadable: list[Path] = []
 
@@ -264,7 +282,9 @@ def build_catalog(
                 "argument": d.named_type,
                 "named_type": True,
             }
-        elif by_string := _string_results(d.literal_parameters, known, returns):
+        elif by_string := _string_results(
+            d.literal_parameters, known, returns, f"{d.module}.{d.name}"
+        ):
             position, strings = by_string
             entry.setdefault("argument_returns", {})[d.name] = {
                 "argument": position,
@@ -343,12 +363,14 @@ def _string_results(
     literal_parameters: Sequence[tuple[int, str, TypeRef | None]],
     known: Callable[[TypeRef | None], TypeRef | None],
     returns: Sequence[TypeRef | None],
+    owner: str,
 ) -> tuple[int, dict[str, TypeRef]] | None:
     """
     The result types of a function by the string passed at one position,
     read without regard to case: that of most overloads with strings, the
     first if they tie. Strings whose result is unknown, or the function's
-    result anyway, are left out.
+    result anyway, are left out. Raises `AmbiguousCaseError` if two strings
+    that differ only in case give different results.
     """
     if not literal_parameters:
         return None
@@ -357,10 +379,16 @@ def _string_results(
         counts[position] = counts.get(position, 0) + 1
     position = max(sorted(counts), key=lambda p: counts[p])
     strings: dict[str, TypeRef] = {}
+    originals: dict[str, str] = {}
     for p, value, result in literal_parameters:
         listed = known(result)
-        if p == position and listed is not None and list(returns) != [listed]:
-            strings[value.lower()] = listed
+        if p != position or listed is None or list(returns) == [listed]:
+            continue
+        key = value.lower()
+        if key in strings and strings[key] != listed:
+            raise AmbiguousCaseError(owner, originals[key], value)
+        strings[key] = listed
+        originals[key] = value
     return (position, dict(sorted(strings.items()))) if strings else None
 
 

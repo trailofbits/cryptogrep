@@ -153,6 +153,14 @@ When something goes wrong:
   gitignore-like pattern. The pattern is relative to each scanned directory.
   A pattern without a slash matches at any depth: `--exclude vendor` skips
   every `vendor` directory. Repeat it for several patterns.
+
+  Cryptogrep scans installed dependencies too. To scan only your own
+  code, leave out `node_modules`:
+
+  ```
+  cryptogrep scan --exclude node_modules/ .
+  ```
+
 - `--ignore-algorithms REGEX` drops findings whose Algorithm cell matches a
   regular expression. Case does not matter. Example:
   `--ignore-algorithms '^(MD5|SHA-1)$'`.
@@ -179,7 +187,7 @@ Cryptogrep knows these libraries:
 | C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
 | Java | Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
-| JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto |
+| JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`) |
 | Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
 
 For most libraries, cryptogrep knows what every function does:
@@ -272,31 +280,29 @@ Not supported:
 
 ### JavaScript and TypeScript
 
-`.js`, `.mjs`, `.cjs` and `.jsx` files are read as JavaScript, `.ts`, `.mts`
-and `.cts` as TypeScript, and `.tsx` as TSX. Declaration files (`.d.ts`)
-are skipped.
-
 Supported:
 
-- Imports: `import`, `require("...")`, `import("...")` with a literal
-  name, and TypeScript's `import x = require("...")`.
-- Globals, such as `crypto.subtle.digest(...)` and `window.crypto`.
+- Imports of every kind: `import`, `require("...")`, `import("...")`
+  with a literal name, and TypeScript's `import x = require("...")`.
+- The global `crypto` object, also as `window.crypto` and
+  `globalThis.crypto`.
 - Method calls on values of a known type, such as `hash.update(...)`.
-  Cryptogrep follows types through assignments, annotations, `as`,
-  `await`, destructuring, branches, loops and `try`.
-- Option objects written in the call. Example:
-  `generateKeyPairSync("rsa", { modulusLength: 1024 })` is reported as a
-  1024-bit RSA key.
-- Constructions and the file's own classes, with `extends` and
-  `implements`.
+  Cryptogrep follows types through assignments, TypeScript
+  annotations, `await`, branches, loops and `try`.
+- Constructions and the file's own classes.
+- Options written as objects, such as
+  `subtle.encrypt({ name: "AES-GCM", iv }, key, data)` or
+  `tls.connect({ minVersion: "TLSv1.2" })`.
+- Types in annotations, `extends`, `implements` and `as`.
 
 Not supported:
 
-- Names defined in another file of the project.
-- Path aliases from bundlers or `tsconfig.json`.
-- Computed property names, such as `obj[name]`.
-- Untyped callback parameters, such as `k` in `.then(k => k.export())`.
-- Element types of arrays.
+- Values whose type is unknown, such as untyped callback parameters
+  (`.then(key => ...)`) and elements of arrays.
+- Names computed at run time: `require(name)`, `crypto[name]`.
+- Names defined in another file of the project, and bundler or
+  `tsconfig.json` path aliases.
+- Prototype changes and `Object.assign` mixins.
 - Vue and Svelte files.
 
 ### Python

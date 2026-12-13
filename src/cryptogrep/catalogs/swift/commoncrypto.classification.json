@@ -1,0 +1,1107 @@
+{
+    "library": "CommonCrypto",
+    "version": 3,
+    "modules": {
+        "CommonCrypto": {
+            "version": "iOS 27.2 SDK, macOS 27.2 SDK",
+            "symbols": {
+                "CCCalibratePBKDF": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "4": {
+                            "table": "cc-prf-hashes"
+                        }
+                    },
+                    "note": "UNSURE: returns the number of rounds that take a given time; derives no key"
+                },
+                "CCCrypt": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "arguments": {
+                        "1": {
+                            "constants": {
+                                "kCCEncrypt": {
+                                    "operation": "encrypt"
+                                },
+                                "kCCDecrypt": {
+                                    "operation": "decrypt"
+                                }
+                            }
+                        },
+                        "2": {
+                            "table": "cc-algorithms"
+                        },
+                        "3": {
+                            "flags": {
+                                "constants": {
+                                    "kCCOptionECBMode": {
+                                        "mode": "ecb"
+                                    },
+                                    "kCCOptionPKCS7Padding": {
+                                        "padding": "pkcs7"
+                                    }
+                                }
+                            }
+                        },
+                        "5": {
+                            "table": "cc-key-sizes"
+                        }
+                    },
+                    "note": "without kCCOptionECBMode the mode is CBC by the library's default and is not recorded (D37)"
+                },
+                "CCCryptorCreate": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "arguments": {
+                        "1": {
+                            "constants": {
+                                "kCCEncrypt": {
+                                    "operation": "encrypt"
+                                },
+                                "kCCDecrypt": {
+                                    "operation": "decrypt"
+                                }
+                            }
+                        },
+                        "2": {
+                            "table": "cc-algorithms"
+                        },
+                        "3": {
+                            "flags": {
+                                "constants": {
+                                    "kCCOptionECBMode": {
+                                        "mode": "ecb"
+                                    },
+                                    "kCCOptionPKCS7Padding": {
+                                        "padding": "pkcs7"
+                                    }
+                                }
+                            }
+                        },
+                        "5": {
+                            "table": "cc-key-sizes"
+                        }
+                    },
+                    "note": "without kCCOptionECBMode the mode is CBC by the library's default and is not recorded (D37)"
+                },
+                "CCCryptorCreateFromData": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "arguments": {
+                        "1": {
+                            "constants": {
+                                "kCCEncrypt": {
+                                    "operation": "encrypt"
+                                },
+                                "kCCDecrypt": {
+                                    "operation": "decrypt"
+                                }
+                            }
+                        },
+                        "2": {
+                            "table": "cc-algorithms"
+                        },
+                        "3": {
+                            "flags": {
+                                "constants": {
+                                    "kCCOptionECBMode": {
+                                        "mode": "ecb"
+                                    },
+                                    "kCCOptionPKCS7Padding": {
+                                        "padding": "pkcs7"
+                                    }
+                                }
+                            }
+                        },
+                        "5": {
+                            "table": "cc-key-sizes"
+                        }
+                    },
+                    "note": "without kCCOptionECBMode the mode is CBC by the library's default and is not recorded (D37)"
+                },
+                "CCCryptorCreateWithMode": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 7
+                    },
+                    "note": "argument 11 (kCCModeOptionCTR_BE) selects nothing; with RC4 (kCCModeRC4) no mode applies",
+                    "arguments": {
+                        "1": {
+                            "constants": {
+                                "kCCEncrypt": {
+                                    "operation": "encrypt"
+                                },
+                                "kCCDecrypt": {
+                                    "operation": "decrypt"
+                                }
+                            }
+                        },
+                        "2": {
+                            "table": "cc-modes"
+                        },
+                        "3": {
+                            "table": "cc-algorithms"
+                        },
+                        "4": {
+                            "table": "cc-paddings"
+                        },
+                        "7": {
+                            "table": "cc-key-sizes"
+                        }
+                    }
+                },
+                "CCCryptorFinal": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the cryptor's creation picks the algorithm and the operation"
+                },
+                "CCCryptorGetOutputLength": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "the output buffer size of a cryptor"
+                },
+                "CCCryptorRelease": {
+                    "note": "frees a cryptor"
+                },
+                "CCCryptorReset": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "UNSURE: sets a new IV on a cryptor"
+                },
+                "CCCryptorUpdate": {
+                    "primitive": [
+                        "block-cipher",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the cryptor's creation picks the algorithm and the operation"
+                },
+                "CCHmac": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "authenticate",
+                    "arguments": {
+                        "1": {
+                            "table": "cc-hmac-hashes"
+                        }
+                    }
+                },
+                "CCHmacContext": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "HMAC state; CCHmacInit picks the hash"
+                },
+                "CCHmacFinal": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "CCHmacInit": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "authenticate",
+                    "arguments": {
+                        "2": {
+                            "table": "cc-hmac-hashes"
+                        }
+                    }
+                },
+                "CCHmacUpdate": {
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "authenticate"
+                },
+                "CCKeyDerivationPBKDF": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "operation": "derive-key",
+                    "arguments": {
+                        "6": {
+                            "table": "cc-prf-hashes"
+                        }
+                    },
+                    "note": "argument 1 is always kCCPBKDF2"
+                },
+                "CCRandomGenerateBytes": {
+                    "algorithm": "OS-RNG",
+                    "operation": "generate-random",
+                    "note": "the system's random generator (as Go's crypto/rand.Read)"
+                },
+                "CCSymmetricKeyUnwrap": {
+                    "algorithm": "AES-KW",
+                    "operation": "unwrap-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "arguments": {
+                        "5": {
+                            "integer": {
+                                "fact": "key_bits",
+                                "unit": "bytes"
+                            },
+                            "constants": {
+                                "kCCKeySizeAES128": {
+                                    "key_bits": 128
+                                },
+                                "kCCKeySizeAES192": {
+                                    "key_bits": 192
+                                },
+                                "kCCKeySizeAES256": {
+                                    "key_bits": 256
+                                }
+                            }
+                        }
+                    },
+                    "note": "argument 1 is always kCCWRAPAES; argument 5 is the KEK length"
+                },
+                "CCSymmetricKeyWrap": {
+                    "algorithm": "AES-KW",
+                    "operation": "wrap-key",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 5
+                    },
+                    "arguments": {
+                        "5": {
+                            "integer": {
+                                "fact": "key_bits",
+                                "unit": "bytes"
+                            },
+                            "constants": {
+                                "kCCKeySizeAES128": {
+                                    "key_bits": 128
+                                },
+                                "kCCKeySizeAES192": {
+                                    "key_bits": 192
+                                },
+                                "kCCKeySizeAES256": {
+                                    "key_bits": 256
+                                }
+                            }
+                        }
+                    },
+                    "note": "argument 1 is always kCCWRAPAES; argument 5 is the KEK length"
+                },
+                "CCSymmetricUnwrappedSize": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "the output size of a wrap or unwrap"
+                },
+                "CCSymmetricWrappedSize": {
+                    "algorithm": "AES-KW",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "inspect",
+                    "note": "the output size of a wrap or unwrap"
+                },
+                "CC_DIGEST_DEPRECATION_WARNING": {
+                    "note": "a deprecation message string"
+                },
+                "CC_HMAC_CONTEXT_SIZE": {
+                    "note": "the size of CCHmacContext in 32-bit words"
+                },
+                "CC_MD2": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "CC_MD2_BLOCK_BYTES": {
+                    "note": "the MD2 block size in bytes"
+                },
+                "CC_MD2_CTX": {
+                    "algorithm": "MD2",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_MD2_DIGEST_LENGTH": {
+                    "note": "the MD2 digest length in bytes"
+                },
+                "CC_MD2_Final": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "CC_MD2_Init": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "CC_MD2_Update": {
+                    "algorithm": "MD2",
+                    "operation": "hash"
+                },
+                "CC_MD2state_st": {
+                    "algorithm": "MD2",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_MD4": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "CC_MD4_BLOCK_BYTES": {
+                    "note": "the MD4 block size in bytes"
+                },
+                "CC_MD4_CTX": {
+                    "algorithm": "MD4",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_MD4_DIGEST_LENGTH": {
+                    "note": "the MD4 digest length in bytes"
+                },
+                "CC_MD4_Final": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "CC_MD4_Init": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "CC_MD4_Update": {
+                    "algorithm": "MD4",
+                    "operation": "hash"
+                },
+                "CC_MD4state_st": {
+                    "algorithm": "MD4",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_MD5": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "CC_MD5_BLOCK_BYTES": {
+                    "note": "the MD5 block size in bytes"
+                },
+                "CC_MD5_CTX": {
+                    "algorithm": "MD5",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_MD5_DIGEST_LENGTH": {
+                    "note": "the MD5 digest length in bytes"
+                },
+                "CC_MD5_Final": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "CC_MD5_Init": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "CC_MD5_Update": {
+                    "algorithm": "MD5",
+                    "operation": "hash"
+                },
+                "CC_MD5state_st": {
+                    "algorithm": "MD5",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_SHA1": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "CC_SHA1_BLOCK_BYTES": {
+                    "note": "the SHA-1 block size in bytes"
+                },
+                "CC_SHA1_CTX": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_SHA1_DIGEST_LENGTH": {
+                    "note": "the SHA-1 digest length in bytes"
+                },
+                "CC_SHA1_Final": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "CC_SHA1_Init": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "CC_SHA1_Update": {
+                    "algorithm": "SHA-1",
+                    "operation": "hash"
+                },
+                "CC_SHA1state_st": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash",
+                    "note": "hash state"
+                },
+                "CC_SHA224": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "CC_SHA224_BLOCK_BYTES": {
+                    "note": "the SHA-224 block size in bytes"
+                },
+                "CC_SHA224_DIGEST_LENGTH": {
+                    "note": "the SHA-224 digest length in bytes"
+                },
+                "CC_SHA224_Final": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "CC_SHA224_Init": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "CC_SHA224_Update": {
+                    "algorithm": "SHA-224",
+                    "operation": "hash"
+                },
+                "CC_SHA256": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "CC_SHA256_BLOCK_BYTES": {
+                    "note": "the SHA-256 block size in bytes"
+                },
+                "CC_SHA256_CTX": {
+                    "algorithm": [
+                        "SHA-224",
+                        "SHA-256"
+                    ],
+                    "primitive": "hash",
+                    "note": "hash state; the SHA-224 functions use it too"
+                },
+                "CC_SHA256_DIGEST_LENGTH": {
+                    "note": "the SHA-256 digest length in bytes"
+                },
+                "CC_SHA256_Final": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "CC_SHA256_Init": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "CC_SHA256_Update": {
+                    "algorithm": "SHA-256",
+                    "operation": "hash"
+                },
+                "CC_SHA256state_st": {
+                    "algorithm": [
+                        "SHA-224",
+                        "SHA-256"
+                    ],
+                    "primitive": "hash",
+                    "note": "hash state; the SHA-224 functions use it too"
+                },
+                "CC_SHA384": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "CC_SHA384_BLOCK_BYTES": {
+                    "note": "the SHA-384 block size in bytes"
+                },
+                "CC_SHA384_DIGEST_LENGTH": {
+                    "note": "the SHA-384 digest length in bytes"
+                },
+                "CC_SHA384_Final": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "CC_SHA384_Init": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "CC_SHA384_Update": {
+                    "algorithm": "SHA-384",
+                    "operation": "hash"
+                },
+                "CC_SHA512": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "CC_SHA512_BLOCK_BYTES": {
+                    "note": "the SHA-512 block size in bytes"
+                },
+                "CC_SHA512_CTX": {
+                    "algorithm": [
+                        "SHA-384",
+                        "SHA-512"
+                    ],
+                    "primitive": "hash",
+                    "note": "hash state; the SHA-384 functions use it too"
+                },
+                "CC_SHA512_DIGEST_LENGTH": {
+                    "note": "the SHA-512 digest length in bytes"
+                },
+                "CC_SHA512_Final": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "CC_SHA512_Init": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "CC_SHA512_Update": {
+                    "algorithm": "SHA-512",
+                    "operation": "hash"
+                },
+                "CC_SHA512state_st": {
+                    "algorithm": [
+                        "SHA-384",
+                        "SHA-512"
+                    ],
+                    "primitive": "hash",
+                    "note": "hash state; the SHA-384 functions use it too"
+                },
+                "CCrfc3394_iv": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "AES-KW",
+                    "note": "the default IV of RFC 3394"
+                },
+                "CCrfc3394_ivLen": {
+                    "note": "the length of CCrfc3394_iv in bytes"
+                },
+                "ccNoPadding": {
+                    "note": "a CCPadding value; the call's argument rule gives the padding"
+                },
+                "ccPKCS7Padding": {
+                    "note": "a CCPadding value; the call's argument rule gives the padding"
+                },
+                "kCCAlgorithm3DES": {
+                    "algorithm": "3DES-3KEY",
+                    "primitive": "block-cipher",
+                    "note": "three-key EDE (CommonCryptor.h)"
+                },
+                "kCCAlgorithmAES": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmAES128": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "note": "the deprecated name of kCCAlgorithmAES: AES with any key size; 128 is the block size"
+                },
+                "kCCAlgorithmBlowfish": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmCAST": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmDES": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmRC2": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmRC4": {
+                    "algorithm": "RC4",
+                    "primitive": "stream-cipher"
+                },
+                "kCCAlignmentError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCBlockSize3DES": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBlockSizeAES128": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBlockSizeBlowfish": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBlockSizeCAST": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBlockSizeDES": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBlockSizeRC2": {
+                    "note": "cipher block sizes in bytes"
+                },
+                "kCCBufferTooSmall": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCCallSequenceError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCContextSize3DES": {
+                    "note": "minimum context sizes in bytes for CCCryptorCreateFromData"
+                },
+                "kCCContextSizeAES128": {
+                    "note": "minimum context sizes in bytes for CCCryptorCreateFromData"
+                },
+                "kCCContextSizeCAST": {
+                    "note": "minimum context sizes in bytes for CCCryptorCreateFromData"
+                },
+                "kCCContextSizeDES": {
+                    "note": "minimum context sizes in bytes for CCCryptorCreateFromData"
+                },
+                "kCCContextSizeRC4": {
+                    "note": "minimum context sizes in bytes for CCCryptorCreateFromData"
+                },
+                "kCCDecodeError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCDecrypt": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "kCCEncrypt": {
+                    "note": "selects encryption or decryption; the call's argument rule gives the operation"
+                },
+                "kCCHmacAlgMD5": {
+                    "algorithm": "HMAC",
+                    "hash": "MD5"
+                },
+                "kCCHmacAlgSHA1": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1"
+                },
+                "kCCHmacAlgSHA224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-224"
+                },
+                "kCCHmacAlgSHA256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256"
+                },
+                "kCCHmacAlgSHA384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384"
+                },
+                "kCCHmacAlgSHA512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512"
+                },
+                "kCCInvalidKey": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCKeySize3DES": {
+                    "note": "a key size in bytes; the call's argument rule reads it as key_bits"
+                },
+                "kCCKeySizeAES128": {
+                    "note": "a key size in bytes; the call's argument rule reads it as key_bits"
+                },
+                "kCCKeySizeAES192": {
+                    "note": "a key size in bytes; the call's argument rule reads it as key_bits"
+                },
+                "kCCKeySizeAES256": {
+                    "note": "a key size in bytes; the call's argument rule reads it as key_bits"
+                },
+                "kCCKeySizeDES": {
+                    "note": "a key size in bytes; the call's argument rule reads it as key_bits"
+                },
+                "kCCKeySizeError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCKeySizeMaxBlowfish": {
+                    "note": "largest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMaxCAST": {
+                    "note": "largest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMaxRC2": {
+                    "note": "largest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMaxRC4": {
+                    "note": "largest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMinBlowfish": {
+                    "note": "smallest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMinCAST": {
+                    "note": "smallest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMinRC2": {
+                    "note": "smallest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCKeySizeMinRC4": {
+                    "note": "smallest key size in bytes of a cipher; the call's argument rule reads it as a key size"
+                },
+                "kCCMemoryFailure": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCModeCBC": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeCFB": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeCFB8": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeCTR": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeECB": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeOFB": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCModeOptionCTR_BE": {
+                    "note": "a CCModeOptions flag for big-endian CTR counters (deprecated)"
+                },
+                "kCCModeRC4": {
+                    "note": "a CCMode value; the call's argument rule gives the mode"
+                },
+                "kCCOptionECBMode": {
+                    "note": "a CCOptions flag; the call's argument rule gives the mode or padding"
+                },
+                "kCCOptionPKCS7Padding": {
+                    "note": "a CCOptions flag; the call's argument rule gives the mode or padding"
+                },
+                "kCCOverflow": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCPBKDF2": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2"
+                },
+                "kCCPRFHmacAlgSHA1": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1",
+                    "note": "the PRF of PBKDF2"
+                },
+                "kCCPRFHmacAlgSHA224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-224",
+                    "note": "the PRF of PBKDF2"
+                },
+                "kCCPRFHmacAlgSHA256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "note": "the PRF of PBKDF2"
+                },
+                "kCCPRFHmacAlgSHA384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384",
+                    "note": "the PRF of PBKDF2"
+                },
+                "kCCPRFHmacAlgSHA512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "note": "the PRF of PBKDF2"
+                },
+                "kCCParamError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCRNGFailure": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCSuccess": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCUnimplemented": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCUnspecifiedError": {
+                    "note": "a CCCryptorStatus result code"
+                },
+                "kCCWRAPAES": {
+                    "algorithm": "AES-KW"
+                }
+            }
+        }
+    },
+    "tables": {
+        "cc-algorithms": {
+            "constants": {
+                "kCCAlgorithmAES": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmAES128": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "note": "AES with any key size; 128 is the block size"
+                },
+                "kCCAlgorithmDES": {
+                    "algorithm": "DES",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithm3DES": {
+                    "algorithm": "3DES-3KEY",
+                    "primitive": "block-cipher",
+                    "note": "three-key EDE (CommonCryptor.h)"
+                },
+                "kCCAlgorithmCAST": {
+                    "algorithm": "CAST5",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmRC4": {
+                    "algorithm": "RC4",
+                    "primitive": "stream-cipher"
+                },
+                "kCCAlgorithmRC2": {
+                    "algorithm": "RC2",
+                    "primitive": "block-cipher"
+                },
+                "kCCAlgorithmBlowfish": {
+                    "algorithm": "Blowfish",
+                    "primitive": "block-cipher"
+                }
+            }
+        },
+        "cc-modes": {
+            "constants": {
+                "kCCModeECB": {
+                    "mode": "ecb"
+                },
+                "kCCModeCBC": {
+                    "mode": "cbc"
+                },
+                "kCCModeCFB": {
+                    "mode": "cfb"
+                },
+                "kCCModeCFB8": {
+                    "mode": "cfb",
+                    "note": "CFB with 8-bit feedback"
+                },
+                "kCCModeCTR": {
+                    "mode": "ctr"
+                },
+                "kCCModeOFB": {
+                    "mode": "ofb"
+                }
+            }
+        },
+        "cc-paddings": {
+            "constants": {
+                "ccNoPadding": {
+                    "padding": "none"
+                },
+                "ccPKCS7Padding": {
+                    "padding": "pkcs7"
+                }
+            }
+        },
+        "cc-key-sizes": {
+            "integer": {
+                "fact": "key_bits",
+                "unit": "bytes"
+            },
+            "constants": {
+                "kCCKeySizeAES128": {
+                    "key_bits": 128
+                },
+                "kCCKeySizeAES192": {
+                    "key_bits": 192
+                },
+                "kCCKeySizeAES256": {
+                    "key_bits": 256
+                },
+                "kCCKeySizeDES": {
+                    "key_bits": 56,
+                    "note": "8 bytes with parity bits"
+                },
+                "kCCKeySize3DES": {
+                    "key_bits": 168,
+                    "note": "24 bytes with parity bits"
+                },
+                "kCCKeySizeMinCAST": {
+                    "key_bits": 40
+                },
+                "kCCKeySizeMaxCAST": {
+                    "key_bits": 128
+                },
+                "kCCKeySizeMinRC4": {
+                    "key_bits": 8
+                },
+                "kCCKeySizeMaxRC4": {
+                    "key_bits": 4096
+                },
+                "kCCKeySizeMinRC2": {
+                    "key_bits": 8
+                },
+                "kCCKeySizeMaxRC2": {
+                    "key_bits": 1024
+                },
+                "kCCKeySizeMinBlowfish": {
+                    "key_bits": 64
+                },
+                "kCCKeySizeMaxBlowfish": {
+                    "key_bits": 448
+                }
+            }
+        },
+        "cc-hmac-hashes": {
+            "constants": {
+                "kCCHmacAlgMD5": {
+                    "hash": "MD5"
+                },
+                "kCCHmacAlgSHA1": {
+                    "hash": "SHA-1"
+                },
+                "kCCHmacAlgSHA224": {
+                    "hash": "SHA-224"
+                },
+                "kCCHmacAlgSHA256": {
+                    "hash": "SHA-256"
+                },
+                "kCCHmacAlgSHA384": {
+                    "hash": "SHA-384"
+                },
+                "kCCHmacAlgSHA512": {
+                    "hash": "SHA-512"
+                }
+            }
+        },
+        "cc-prf-hashes": {
+            "constants": {
+                "kCCPRFHmacAlgSHA1": {
+                    "hash": "SHA-1"
+                },
+                "kCCPRFHmacAlgSHA224": {
+                    "hash": "SHA-224"
+                },
+                "kCCPRFHmacAlgSHA256": {
+                    "hash": "SHA-256"
+                },
+                "kCCPRFHmacAlgSHA384": {
+                    "hash": "SHA-384"
+                },
+                "kCCPRFHmacAlgSHA512": {
+                    "hash": "SHA-512"
+                }
+            }
+        }
+    }
+}

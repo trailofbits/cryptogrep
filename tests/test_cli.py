@@ -438,7 +438,7 @@ def test_scan_continues_without_a_cache_that_is_busy(
         (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
         (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
         (["operation"], "hash (Matches by location)\n"),
-        (["operation"], "| Location                    | Algorithm "),
+        (["operation"], "| Location                     | Algorithm "),
         (["operation", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )

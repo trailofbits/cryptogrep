@@ -1,0 +1,1040 @@
+{
+    "library": "Web Crypto",
+    "version": 3,
+    "tables": {
+        "webcrypto-algorithm": {
+            "case": "insensitive",
+            "strings": {
+                "RSASSA-PKCS1-v1_5": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "primitive": "signature"
+                },
+                "RSA-PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "primitive": "signature"
+                },
+                "RSA-OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "primitive": "public-key-encryption"
+                },
+                "ECDSA": {
+                    "algorithm": "ECDSA",
+                    "primitive": "signature",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDH": {
+                    "algorithm": "ECDH",
+                    "primitive": "key-agreement"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519",
+                    "primitive": "signature"
+                },
+                "Ed448": {
+                    "algorithm": "Ed448",
+                    "primitive": "signature"
+                },
+                "X25519": {
+                    "algorithm": "X25519",
+                    "primitive": "key-agreement"
+                },
+                "X448": {
+                    "algorithm": "X448",
+                    "primitive": "key-agreement"
+                },
+                "AES-CTR": {
+                    "algorithm": "AES-CTR",
+                    "primitive": "block-cipher"
+                },
+                "AES-CBC": {
+                    "algorithm": "AES-CBC",
+                    "primitive": "block-cipher"
+                },
+                "AES-GCM": {
+                    "algorithm": "AES-GCM",
+                    "primitive": "aead"
+                },
+                "AES-OCB": {
+                    "algorithm": "AES-OCB",
+                    "primitive": "aead"
+                },
+                "AES-KW": {
+                    "algorithm": "AES-KW",
+                    "primitive": "key-wrap"
+                },
+                "ChaCha20-Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "primitive": "aead"
+                },
+                "HMAC": {
+                    "algorithm": "HMAC",
+                    "primitive": "mac"
+                },
+                "KMAC128": {
+                    "algorithm": "KMAC128",
+                    "primitive": "mac"
+                },
+                "KMAC256": {
+                    "algorithm": "KMAC256",
+                    "primitive": "mac"
+                },
+                "HKDF": {
+                    "algorithm": "HKDF",
+                    "primitive": "kdf"
+                },
+                "PBKDF2": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf"
+                },
+                "Argon2d": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf"
+                },
+                "Argon2i": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf"
+                },
+                "Argon2id": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf"
+                },
+                "ML-DSA-44": {
+                    "algorithm": "ML-DSA-44",
+                    "primitive": "signature"
+                },
+                "ML-DSA-65": {
+                    "algorithm": "ML-DSA-65",
+                    "primitive": "signature"
+                },
+                "ML-DSA-87": {
+                    "algorithm": "ML-DSA-87",
+                    "primitive": "signature"
+                },
+                "ML-KEM-512": {
+                    "algorithm": "ML-KEM-512",
+                    "primitive": "kem"
+                },
+                "ML-KEM-768": {
+                    "algorithm": "ML-KEM-768",
+                    "primitive": "kem"
+                },
+                "ML-KEM-1024": {
+                    "algorithm": "ML-KEM-1024",
+                    "primitive": "kem"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-algorithm"
+                },
+                "length": {
+                    "integer": "key_bits"
+                },
+                "modulusLength": {
+                    "integer": "key_bits"
+                },
+                "namedCurve": {
+                    "table": "webcrypto-curve"
+                },
+                "hash": {
+                    "table": "webcrypto-hash"
+                }
+            }
+        },
+        "webcrypto-ciphers": {
+            "case": "insensitive",
+            "strings": {
+                "RSA-OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "primitive": "public-key-encryption",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "AES-CTR": {
+                    "algorithm": "AES-CTR",
+                    "primitive": "block-cipher",
+                    "padding": "none"
+                },
+                "AES-CBC": {
+                    "algorithm": "AES-CBC",
+                    "primitive": "block-cipher",
+                    "padding": "pkcs7"
+                },
+                "AES-GCM": {
+                    "algorithm": "AES-GCM",
+                    "primitive": "aead"
+                },
+                "AES-OCB": {
+                    "algorithm": "AES-OCB",
+                    "primitive": "aead"
+                },
+                "ChaCha20-Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "primitive": "aead"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-ciphers"
+                }
+            }
+        },
+        "webcrypto-wrap": {
+            "case": "insensitive",
+            "strings": {
+                "RSA-OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "primitive": "public-key-encryption",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "AES-CTR": {
+                    "algorithm": "AES-CTR",
+                    "primitive": "block-cipher",
+                    "padding": "none"
+                },
+                "AES-CBC": {
+                    "algorithm": "AES-CBC",
+                    "primitive": "block-cipher",
+                    "padding": "pkcs7"
+                },
+                "AES-GCM": {
+                    "algorithm": "AES-GCM",
+                    "primitive": "aead"
+                },
+                "AES-OCB": {
+                    "algorithm": "AES-OCB",
+                    "primitive": "aead"
+                },
+                "ChaCha20-Poly1305": {
+                    "algorithm": "ChaCha20-Poly1305",
+                    "primitive": "aead"
+                },
+                "AES-KW": {
+                    "algorithm": "AES-KW",
+                    "primitive": "key-wrap"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-wrap"
+                }
+            }
+        },
+        "webcrypto-signatures": {
+            "case": "insensitive",
+            "strings": {
+                "RSASSA-PKCS1-v1_5": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "primitive": "signature",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "RSA-PSS": {
+                    "algorithm": "RSASSA-PSS",
+                    "primitive": "signature",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "ECDSA": {
+                    "algorithm": "ECDSA",
+                    "primitive": "signature"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519",
+                    "primitive": "signature"
+                },
+                "Ed448": {
+                    "algorithm": "Ed448",
+                    "primitive": "signature"
+                },
+                "HMAC": {
+                    "algorithm": "HMAC",
+                    "primitive": "mac",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "KMAC128": {
+                    "algorithm": "KMAC128",
+                    "primitive": "mac"
+                },
+                "KMAC256": {
+                    "algorithm": "KMAC256",
+                    "primitive": "mac"
+                },
+                "ML-DSA-44": {
+                    "algorithm": "ML-DSA-44",
+                    "primitive": "signature"
+                },
+                "ML-DSA-65": {
+                    "algorithm": "ML-DSA-65",
+                    "primitive": "signature"
+                },
+                "ML-DSA-87": {
+                    "algorithm": "ML-DSA-87",
+                    "primitive": "signature"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-signatures"
+                },
+                "hash": {
+                    "table": "webcrypto-hash"
+                }
+            }
+        },
+        "webcrypto-digests": {
+            "case": "insensitive",
+            "strings": {
+                "SHA-1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "SHA-256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "SHA-384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "SHA-512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "SHA3-256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "SHA3-384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "SHA3-512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
+                "cSHAKE128": {
+                    "algorithm": "cSHAKE128",
+                    "primitive": "xof"
+                },
+                "cSHAKE256": {
+                    "algorithm": "cSHAKE256",
+                    "primitive": "xof"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-digests"
+                }
+            }
+        },
+        "webcrypto-derivations": {
+            "case": "insensitive",
+            "strings": {
+                "ECDH": {
+                    "algorithm": "ECDH",
+                    "primitive": "key-agreement"
+                },
+                "X25519": {
+                    "algorithm": "X25519",
+                    "primitive": "key-agreement"
+                },
+                "X448": {
+                    "algorithm": "X448",
+                    "primitive": "key-agreement"
+                },
+                "HKDF": {
+                    "algorithm": "HKDF",
+                    "primitive": "kdf"
+                },
+                "PBKDF2": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf"
+                },
+                "Argon2d": {
+                    "algorithm": "Argon2d",
+                    "primitive": "kdf"
+                },
+                "Argon2i": {
+                    "algorithm": "Argon2i",
+                    "primitive": "kdf"
+                },
+                "Argon2id": {
+                    "algorithm": "Argon2id",
+                    "primitive": "kdf"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-derivations"
+                },
+                "hash": {
+                    "table": "webcrypto-hash"
+                }
+            }
+        },
+        "webcrypto-hash": {
+            "case": "insensitive",
+            "strings": {
+                "SHA-1": {
+                    "hash": "SHA-1"
+                },
+                "SHA-256": {
+                    "hash": "SHA-256"
+                },
+                "SHA-384": {
+                    "hash": "SHA-384"
+                },
+                "SHA-512": {
+                    "hash": "SHA-512"
+                },
+                "SHA3-256": {
+                    "hash": "SHA3-256"
+                },
+                "SHA3-384": {
+                    "hash": "SHA3-384"
+                },
+                "SHA3-512": {
+                    "hash": "SHA3-512"
+                }
+            },
+            "properties": {
+                "name": {
+                    "table": "webcrypto-hash"
+                }
+            }
+        },
+        "webcrypto-curve": {
+            "strings": {
+                "P-256": {
+                    "curve": "P-256"
+                },
+                "P-384": {
+                    "curve": "P-384"
+                },
+                "P-521": {
+                    "curve": "P-521"
+                }
+            }
+        },
+        "webcrypto-key-formats": {
+            "strings": {
+                "raw": {
+                    "material_format": "raw"
+                },
+                "raw-public": {
+                    "material_format": "raw"
+                },
+                "raw-private": {
+                    "material_format": "raw"
+                },
+                "raw-seed": {
+                    "material_format": "raw"
+                },
+                "raw-secret": {
+                    "material_format": "raw"
+                },
+                "pkcs8": {
+                    "material_format": "pkcs8"
+                },
+                "spki": {
+                    "material_format": "spki"
+                },
+                "jwk": {
+                    "material_format": "jwk"
+                }
+            }
+        }
+    },
+    "modules": {
+        "globalThis": {
+            "version": "5.9.3",
+            "prefixes": {
+                "CryptoKey.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "AesCbcParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "AesCtrParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "AesDerivedKeyParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "AesGcmParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "AesKeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "AesKeyGenParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "Algorithm": {
+                    "note": "names an algorithm; where it is passed, its name selects the algorithm"
+                },
+                "Crypto": {
+                    "note": "the type of the Web Crypto API object"
+                },
+                "Crypto.getRandomValues": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "operation": "generate-random"
+                },
+                "Crypto.randomUUID": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "library-default"
+                    },
+                    "operation": "generate-random"
+                },
+                "Crypto.subtle": {
+                    "note": "the object that holds the Web Crypto operations"
+                },
+                "CryptoKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "CryptoKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EcKeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "EcKeyGenParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "EcKeyImportParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "EcdhKeyDeriveParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "EcdsaParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "HkdfParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "HmacImportParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "HmacKeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "HmacKeyGenParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "JsonWebKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "material_format": "jwk"
+                },
+                "KeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "Pbkdf2Params": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "RsaHashedImportParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "RsaHashedKeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "RsaHashedKeyGenParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "RsaKeyAlgorithm": {
+                    "note": "describes the algorithm of a key"
+                },
+                "RsaKeyGenParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "RsaOaepParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "RsaPssParams": {
+                    "note": "holds the settings of an algorithm"
+                },
+                "SubtleCrypto": {
+                    "note": "the type of crypto.subtle, which holds the Web Crypto operations"
+                },
+                "SubtleCrypto.decrypt": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "public-key-encryption"
+                    ],
+                    "operation": "decrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-ciphers"
+                        }
+                    }
+                },
+                "SubtleCrypto.deriveBits": {
+                    "primitive": [
+                        "kdf",
+                        "key-agreement"
+                    ],
+                    "operation": "derive-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-derivations"
+                        }
+                    }
+                },
+                "SubtleCrypto.deriveKey": [
+                    {
+                        "primitive": [
+                            "kdf",
+                            "key-agreement"
+                        ],
+                        "operation": "derive-key",
+                        "algorithm": {
+                            "unknown": "selected-by-argument",
+                            "argument": 1
+                        },
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 1
+                        },
+                        "curve": {
+                            "unknown": "selected-by-argument",
+                            "argument": 2
+                        },
+                        "arguments": {
+                            "1": {
+                                "table": "webcrypto-derivations"
+                            }
+                        }
+                    },
+                    {
+                        "primitive": [
+                            "aead",
+                            "kdf",
+                            "block-cipher",
+                            "key-agreement",
+                            "key-wrap",
+                            "kem",
+                            "mac",
+                            "public-key-encryption",
+                            "signature"
+                        ],
+                        "operation": "derive-key",
+                        "algorithm": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        },
+                        "key_bits": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        },
+                        "curve": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        },
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        },
+                        "arguments": {
+                            "3": {
+                                "table": "webcrypto-algorithm"
+                            }
+                        }
+                    }
+                ],
+                "SubtleCrypto.digest": {
+                    "primitive": [
+                        "hash",
+                        "xof"
+                    ],
+                    "operation": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-digests"
+                        }
+                    }
+                },
+                "SubtleCrypto.encrypt": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "public-key-encryption"
+                    ],
+                    "operation": "encrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-ciphers"
+                        }
+                    }
+                },
+                "SubtleCrypto.exportKey": {
+                    "primitive": [
+                        "aead",
+                        "kdf",
+                        "block-cipher",
+                        "key-agreement",
+                        "key-wrap",
+                        "kem",
+                        "mac",
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "operation": "serialize",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-key-formats"
+                        }
+                    }
+                },
+                "SubtleCrypto.generateKey": {
+                    "primitive": [
+                        "aead",
+                        "kdf",
+                        "block-cipher",
+                        "key-agreement",
+                        "key-wrap",
+                        "kem",
+                        "mac",
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "operation": "generate-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-algorithm"
+                        }
+                    }
+                },
+                "SubtleCrypto.importKey": {
+                    "primitive": [
+                        "aead",
+                        "kdf",
+                        "block-cipher",
+                        "key-agreement",
+                        "key-wrap",
+                        "kem",
+                        "mac",
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "operation": "parse",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-key-formats"
+                        },
+                        "3": {
+                            "table": "webcrypto-algorithm"
+                        }
+                    }
+                },
+                "SubtleCrypto.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "sign",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-signatures"
+                        }
+                    }
+                },
+                "SubtleCrypto.unwrapKey": [
+                    {
+                        "primitive": [
+                            "aead",
+                            "block-cipher",
+                            "key-wrap",
+                            "public-key-encryption"
+                        ],
+                        "operation": "unwrap-key",
+                        "algorithm": {
+                            "unknown": "selected-by-argument",
+                            "argument": 4
+                        },
+                        "padding": {
+                            "unknown": "selected-by-argument",
+                            "argument": 4
+                        },
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 4
+                        },
+                        "key_bits": {
+                            "unknown": "selected-by-argument",
+                            "argument": 3
+                        },
+                        "material_format": {
+                            "unknown": "selected-by-argument",
+                            "argument": 1
+                        },
+                        "arguments": {
+                            "1": {
+                                "table": "webcrypto-key-formats"
+                            },
+                            "4": {
+                                "table": "webcrypto-wrap"
+                            }
+                        }
+                    },
+                    {
+                        "primitive": [
+                            "aead",
+                            "kdf",
+                            "block-cipher",
+                            "key-agreement",
+                            "key-wrap",
+                            "kem",
+                            "mac",
+                            "public-key-encryption",
+                            "signature"
+                        ],
+                        "operation": "parse",
+                        "algorithm": {
+                            "unknown": "selected-by-argument",
+                            "argument": 5
+                        },
+                        "key_bits": {
+                            "unknown": "selected-by-argument",
+                            "argument": 5
+                        },
+                        "curve": {
+                            "unknown": "selected-by-argument",
+                            "argument": 5
+                        },
+                        "hash": {
+                            "unknown": "selected-by-argument",
+                            "argument": 5
+                        },
+                        "arguments": {
+                            "5": {
+                                "table": "webcrypto-algorithm"
+                            }
+                        }
+                    }
+                ],
+                "SubtleCrypto.verify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "verify",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-signatures"
+                        }
+                    }
+                },
+                "SubtleCrypto.wrapKey": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "public-key-encryption"
+                    ],
+                    "operation": "wrap-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "material_format": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "webcrypto-key-formats"
+                        },
+                        "4": {
+                            "table": "webcrypto-wrap"
+                        }
+                    }
+                },
+                "crypto": {
+                    "note": "the Web Crypto API object"
+                }
+            }
+        }
+    }
+}

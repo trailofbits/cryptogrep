@@ -127,3 +127,56 @@ You classify the symbols of the library below for cryptogrep. Write
   `configure`.
 - `Provider`, `Security.addProvider` and similar plumbing are `{}` with a
   note.
+
+## JavaScript and TypeScript
+
+- A type's classification is what constructing it means (`new
+  SignJWT(c)`) and also what naming it means (`let k: CryptoKey`,
+  `implements`, `extends`). Members are `Type.member`, namespace members
+  `ns.Name`. Option interfaces are `{}` with a note: their fields carry
+  the facts.
+- Names that only hold the API are `{}` with a note: `crypto` (Web
+  Crypto), `Crypto.subtle`, Node's `webcrypto`, `subtle` and `constants`.
+  They are findings only when used on their own (`const s =
+  crypto.subtle`).
+- Node factories that take an algorithm name (`createHash`, `createHmac`,
+  `createCipheriv`, `createSign`, `getDiffieHellman`, `pbkdf2`, `hkdf`,
+  …) give the engine's primitives and the algorithm (mode, key bits,
+  hash, curve as they apply) `selected-by-argument` at the name's
+  position, through tables copied from OpenSSL's classification (Node
+  passes the names to OpenSSL; a test keeps the copies equal).
+- Engine methods (`Hash.update`/`digest`, `Cipheriv.update`/`final`,
+  `Sign.sign`, `ECDH.computeSecret`, …) take the algorithm
+  `selected-by-receiver` and their operation. The stream methods
+  `write`, `end` and `pipe` are classified like `update` and `final`;
+  AEAD subtypes (`CipherGCM`) keep their fixed mode.
+- `generateKeyPair(Sync)` and `generateKey(Sync)` are `generate-key`,
+  with the algorithm by argument 1 (`"rsa"`, `"ec"`, `"ed25519"`) and key
+  bits and curve by argument 2's properties (`modulusLength`,
+  `namedCurve`, `length`). A key type that serves several primitives
+  (RSA) has no primitive.
+- `publicEncrypt`/`privateDecrypt` read the padding from argument 1's
+  `padding` and `oaepHash`; `privateEncrypt`/`publicDecrypt` are
+  signatures with `sign`/`verify`.
+- Web Crypto `SubtleCrypto.*`: the operation by method, the algorithm by
+  argument 1 through one table per kind of operation (ciphers for
+  `encrypt`/`decrypt`, signatures for `sign`/`verify`, digests,
+  derivations, wrapping), because a property means different things in
+  each (`length` is a key size in `generateKey`, a counter size in AES-CTR
+  encryption). A table reads a name or an object (`properties`: `name`,
+  `length`, `hash`, `namedCurve`, …). `deriveKey` and `importKey` also
+  read argument 3, `unwrapKey` arguments 4 and 5. `importKey` is the
+  algorithm with `parse`.
+- TLS: `connect`, `createServer` and `TLSSocket` are protocol `tls` with
+  no operation; `createSecureContext` and option fields are `configure`.
+  `minVersion`/`maxVersion` take the version (`"TLSv1"` is TLS 1.0),
+  `secureProtocol` its method name, `ciphers` TLS 1.3 suite lists,
+  `ecdhCurve` groups.
+- JWT (jsonwebtoken, jose): signing a token is `sign` and checking it
+  `verify`, for MACs and signatures alike; builders and verify calls name
+  no primitive. An algorithm name (`HS256`, `RS256`, `ES256`, `EdDSA`,
+  `none`) gives the full algorithm with its hash and curve; a combined
+  JWE name (`ECDH-ES+A256KW`) gives one finding per algorithm. Header
+  keys (`alg`, `enc`) are `configure`; a list of accepted algorithms
+  takes the call's operation. Reading a token without checking it
+  (`decode`, `decodeJwt`) is `{}` with a note.

@@ -1,0 +1,335 @@
+{
+    "library": "Web Crypto",
+    "version": 3,
+    "modules": {
+        "globalThis": {
+            "version": "5.9.3",
+            "symbols": [
+                "AesCbcParams",
+                "AesCtrParams",
+                "AesDerivedKeyParams",
+                "AesGcmParams",
+                "AesKeyAlgorithm",
+                "AesKeyGenParams",
+                "Algorithm",
+                "Crypto",
+                "Crypto.getRandomValues",
+                "Crypto.randomUUID",
+                "Crypto.subtle",
+                "CryptoKey",
+                "CryptoKey.algorithm",
+                "CryptoKey.extractable",
+                "CryptoKey.type",
+                "CryptoKey.usages",
+                "CryptoKeyPair",
+                "EcKeyAlgorithm",
+                "EcKeyGenParams",
+                "EcKeyImportParams",
+                "EcdhKeyDeriveParams",
+                "EcdsaParams",
+                "HkdfParams",
+                "HmacImportParams",
+                "HmacKeyAlgorithm",
+                "HmacKeyGenParams",
+                "JsonWebKey",
+                "KeyAlgorithm",
+                "Pbkdf2Params",
+                "RsaHashedImportParams",
+                "RsaHashedKeyAlgorithm",
+                "RsaHashedKeyGenParams",
+                "RsaKeyAlgorithm",
+                "RsaKeyGenParams",
+                "RsaOaepParams",
+                "RsaPssParams",
+                "SubtleCrypto",
+                "SubtleCrypto.decrypt",
+                "SubtleCrypto.deriveBits",
+                "SubtleCrypto.deriveKey",
+                "SubtleCrypto.digest",
+                "SubtleCrypto.encrypt",
+                "SubtleCrypto.exportKey",
+                "SubtleCrypto.generateKey",
+                "SubtleCrypto.importKey",
+                "SubtleCrypto.sign",
+                "SubtleCrypto.unwrapKey",
+                "SubtleCrypto.verify",
+                "SubtleCrypto.wrapKey",
+                "crypto"
+            ],
+            "types": {
+                "AesCbcParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "AesCtrParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "AesDerivedKeyParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "AesGcmParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "AesKeyAlgorithm": [
+                    {
+                        "module": "globalThis",
+                        "name": "KeyAlgorithm"
+                    }
+                ],
+                "AesKeyGenParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "Algorithm": [],
+                "Crypto": [],
+                "CryptoKey": [],
+                "CryptoKeyPair": [],
+                "EcKeyAlgorithm": [
+                    {
+                        "module": "globalThis",
+                        "name": "KeyAlgorithm"
+                    }
+                ],
+                "EcKeyGenParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "EcKeyImportParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "EcdhKeyDeriveParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "EcdsaParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "HkdfParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "HmacImportParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "HmacKeyAlgorithm": [
+                    {
+                        "module": "globalThis",
+                        "name": "KeyAlgorithm"
+                    }
+                ],
+                "HmacKeyGenParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "JsonWebKey": [],
+                "KeyAlgorithm": [],
+                "Pbkdf2Params": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "RsaHashedImportParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "RsaHashedKeyAlgorithm": [
+                    {
+                        "module": "globalThis",
+                        "name": "RsaKeyAlgorithm"
+                    }
+                ],
+                "RsaHashedKeyGenParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "RsaKeyGenParams"
+                    }
+                ],
+                "RsaKeyAlgorithm": [
+                    {
+                        "module": "globalThis",
+                        "name": "KeyAlgorithm"
+                    }
+                ],
+                "RsaKeyGenParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "RsaOaepParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "RsaPssParams": [
+                    {
+                        "module": "globalThis",
+                        "name": "Algorithm"
+                    }
+                ],
+                "SubtleCrypto": []
+            },
+            "returns": {
+                "SubtleCrypto.deriveKey": [
+                    {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "SubtleCrypto.importKey": [
+                    {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "SubtleCrypto.unwrapKey": [
+                    {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                ]
+            },
+            "fields": {
+                "Crypto.subtle": {
+                    "module": "globalThis",
+                    "name": "SubtleCrypto"
+                },
+                "CryptoKey.algorithm": {
+                    "module": "globalThis",
+                    "name": "KeyAlgorithm"
+                },
+                "CryptoKeyPair.privateKey": {
+                    "module": "globalThis",
+                    "name": "CryptoKey"
+                },
+                "CryptoKeyPair.publicKey": {
+                    "module": "globalThis",
+                    "name": "CryptoKey"
+                },
+                "EcdhKeyDeriveParams.public": {
+                    "module": "globalThis",
+                    "name": "CryptoKey"
+                },
+                "HmacKeyAlgorithm.hash": {
+                    "module": "globalThis",
+                    "name": "KeyAlgorithm"
+                },
+                "RsaHashedKeyAlgorithm.hash": {
+                    "module": "globalThis",
+                    "name": "KeyAlgorithm"
+                },
+                "crypto": {
+                    "module": "globalThis",
+                    "name": "Crypto"
+                }
+            },
+            "parameter_types": {
+                "SubtleCrypto.decrypt": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.deriveBits": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.deriveKey": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.encrypt": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.exportKey": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.sign": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.unwrapKey": {
+                    "3": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.verify": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "SubtleCrypto.wrapKey": {
+                    "2": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    },
+                    "3": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                }
+            },
+            "argument_returns": {
+                "SubtleCrypto.exportKey": {
+                    "argument": 1,
+                    "strings": {
+                        "jwk": [
+                            {
+                                "module": "globalThis",
+                                "name": "JsonWebKey"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -62,6 +62,8 @@ PRIMITIVE_NAMES = {
     "combiner": "combiner",
     "non-cryptographic-hash": "non-cryptographic hash",
     "secret-sharing": "secret sharing",
+    "oprf": "OPRF",
+    "anonymous-credential": "anonymous credential",
 }
 MATERIAL_NAMES = {
     "private-key": "private key",

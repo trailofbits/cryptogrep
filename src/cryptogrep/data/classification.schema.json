@@ -203,7 +203,9 @@
                 "key-wrap",
                 "combiner",
                 "non-cryptographic-hash",
-                "secret-sharing"
+                "secret-sharing",
+                "oprf",
+                "anonymous-credential"
             ]
         },
         "operation": {
@@ -219,6 +221,11 @@
                 "verify",
                 "encapsulate",
                 "decapsulate",
+                "blind",
+                "evaluate",
+                "finalize",
+                "issue",
+                "present",
                 "inspect",
                 "parse",
                 "configure",

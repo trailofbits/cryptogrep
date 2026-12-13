@@ -37,6 +37,8 @@ PRIMITIVES = (
     "combiner",
     "non-cryptographic-hash",
     "secret-sharing",
+    "oprf",
+    "anonymous-credential",
 )
 
 # What a use does.
@@ -52,6 +54,11 @@ OPERATIONS = (
     "verify",
     "encapsulate",
     "decapsulate",
+    "blind",
+    "evaluate",
+    "finalize",
+    "issue",
+    "present",
     "inspect",
     "parse",
     "configure",

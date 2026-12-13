@@ -407,6 +407,8 @@ def test_columns(data: dict[str, Any], expected: tuple[str, str, str, str]) -> N
         ("combiner", "combiner"),
         ("non-cryptographic-hash", "non-cryptographic hash"),
         ("secret-sharing", "secret sharing"),
+        ("oprf", "OPRF"),
+        ("anonymous-credential", "anonymous credential"),
     ],
 )
 def test_primitive_types(primitive: str, expected: str) -> None:
@@ -898,3 +900,17 @@ def test_a_protocol_may_not_name_a_hash() -> None:
     assert check({"default": data}) == (
         "'f.json': modules.m.default: 'hash' needs asset_type 'algorithm'"
     )
+
+
+@pytest.mark.parametrize(
+    "operation", ["blind", "evaluate", "finalize", "issue", "present"]
+)
+def test_operations_of_blind_protocols(operation: str) -> None:
+    c = found(
+        {
+            "primitive": "oprf",
+            "algorithm": unknown("set-elsewhere"),
+            "operation": operation,
+        }
+    )
+    assert columns(c, default_registry()).operation == operation

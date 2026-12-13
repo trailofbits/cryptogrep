@@ -4,6 +4,8 @@ from pathlib import Path
 from javascript_catalog import NODE, scan_js, scanned_sites
 
 from cryptogrep.cache import Cache
+from cryptogrep.catalog import Catalog
+from cryptogrep.languages import load_plugin
 from cryptogrep.model import (
     MAX_ITEMS,
     MAX_PROPERTIES,
@@ -15,7 +17,7 @@ from cryptogrep.model import (
     SiteValue,
     SourceFile,
 )
-from cryptogrep.scanner import create_scanner
+from cryptogrep.scanner import Scanner
 
 IMPORT = (
     'import * as crypto from "crypto";\n'
@@ -413,7 +415,10 @@ def test_field_rule_resolves(tmp_path: Path) -> None:
         "const v = tls.DEFAULT_MIN_VERSION;\n",
         encoding="utf-8",
     )
-    scanner = create_scanner(["javascript"], [tmp_path / "catalogs"])
+    # Only this catalog, without the built-in one of the same library.
+    catalog = Catalog()
+    catalog.add_dirs([catalogs])
+    scanner = Scanner([load_plugin("javascript")], {"javascript": catalog})
     findings = scanner.scan([source]).findings
     assert [
         (f.location.start_line, f.symbol, f.columns.algorithm) for f in findings

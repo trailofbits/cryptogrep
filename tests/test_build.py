@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from cryptogrep.build import AmbiguousCaseError, build_catalog
+from cryptogrep.build import AmbiguousCaseError, _merge_parameters, build_catalog
 from cryptogrep.languages import load_plugin
 from cryptogrep.languages.cpp import header_module
 from cryptogrep.model import Definition, TypeRef
@@ -1575,3 +1575,12 @@ def test_build_reads_build_files(
     result = build_catalog(plugin, tmp_path, "lib", "1.0")
     assert sorted(p.name for p in read) == ["Lib.symbols.json", "a.h"]
     assert sorted(json.loads(result.catalog)["modules"]) == ["Lib", "lib/a.h"]
+
+
+def test_merge_parameters_ignores_underscore() -> None:
+    assert _merge_parameters(
+        [("_", "using", "nonce"), ("_", "using", "nonce", "authenticating")]
+    ) == ("_", "using", "nonce", "authenticating")
+    assert _merge_parameters([("_", "_", "x"), ("_", "x")]) == ("_", "_")
+    assert _merge_parameters([("_", "data"), ("data", "_")]) == ("_",)
+    assert _merge_parameters([("a", "_"), ("_", "b")]) == ("a", "_")

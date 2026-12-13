@@ -1026,7 +1026,9 @@ def _merge_parameters(lists: list[tuple[str, ...]]) -> tuple[str, ...]:
     The parameter names of overloads, numbered by the overload with the most
     parameters (names after "*" can only be given by name). A name that
     another overload has at a different position ends the list there, since
-    the positions from it on are not certain.
+    the positions from it on are not certain. The name "_" marks a
+    parameter that is given by position only (Swift's unlabeled
+    parameters), so it never conflicts.
     """
     longest = max(lists, key=lambda names: len([n for n in names if n != "*"]))
     names = [name for name in longest if name != "*"]
@@ -1035,6 +1037,6 @@ def _merge_parameters(lists: list[tuple[str, ...]]) -> tuple[str, ...]:
         if "*" in parameters:
             parameters = parameters[: parameters.index("*")]
         for index, name in enumerate(parameters):
-            if name in names and names.index(name) != index:
+            if name != "_" and name in names and names.index(name) != index:
                 end = min(end, names.index(name))
     return tuple(names[:end])

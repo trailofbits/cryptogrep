@@ -70,6 +70,10 @@ follow values through method calls and fields.
 - `parameters`: the parameter names of functions, methods and types (for
   their constructors), in order. Cryptogrep uses them to match keyword
   arguments to positions. Example: `"new": ["key", "msg", "digestmod"]`.
+  A parameter that is given by position only, such as Swift's unlabeled
+  parameters, is named `_`: `"AES.GCM.seal": ["_", "using", "nonce"]`.
+  Where overloads list different names at one position, the list ends
+  there; `_` never counts as different.
 - `argument_returns`: result types that depend on an argument's value. For a
   function, it gives the argument's position and, for each string, integer
   or constant value, the result types.

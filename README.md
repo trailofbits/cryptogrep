@@ -193,7 +193,7 @@ Cryptogrep knows these libraries:
 |---|---|
 | C/C++ | CommonCrypto, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Security, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
-| Java | Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
+| Java | Android (Keystore, biometrics, TLS), AndroidX Biometric, AndroidX Security, Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
 | JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`) |
 | Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
 | Swift | CommonCrypto, CryptoKit (also swift-crypto's `Crypto`), CryptoExtras, Security |
@@ -280,6 +280,12 @@ Supported:
 - Members that the file's own classes inherit from library classes.
 - `final` fields set to a literal, as argument values. Example:
   `Cipher.getInstance(TRANSFORMATION)` reads `TRANSFORMATION`.
+- Android's crypto APIs: the Android Keystore
+  (`KeyGenParameterSpec`, `KeyProperties`), biometric `CryptoObject`s,
+  `EncryptedSharedPreferences`, and Android's TLS helpers.
+- Library constants joined into a string. Example:
+  `KeyProperties.KEY_ALGORITHM_AES + "/" + KeyProperties.BLOCK_MODE_GCM + "/NoPadding"`
+  is read as `AES/GCM/NoPadding`.
 
 Not supported:
 

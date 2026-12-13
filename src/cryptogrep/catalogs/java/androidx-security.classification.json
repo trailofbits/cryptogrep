@@ -1,0 +1,174 @@
+{
+    "library": "AndroidX Security",
+    "version": 3,
+    "modules": {
+        "androidx.security.crypto": {
+            "version": "1.1.0",
+            "prefixes": {
+                "EncryptedFile.Builder.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "EncryptedSharedPreferences.": {
+                    "note": "reads or edits preferences; the values are encrypted and decrypted with the keys that create set up"
+                },
+                "MasterKey.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "inspect"
+                },
+                "MasterKey.Builder.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                }
+            },
+            "symbols": {
+                "EncryptedFile": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "streaming: HKDF-SHA-256 derives a per-stream AES-256-GCM key (Tink AES256_GCM_HKDF_4KB)"
+                },
+                "EncryptedFile.Builder": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "configure"
+                },
+                "EncryptedFile.Builder.build": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "streaming: HKDF-SHA-256 derives a per-stream AES-256-GCM key (Tink AES256_GCM_HKDF_4KB)"
+                },
+                "EncryptedFile.FileEncryptionScheme": {
+                    "note": "the schemes for files"
+                },
+                "EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "streaming: HKDF-SHA-256 derives a per-stream AES-256-GCM key (Tink AES256_GCM_HKDF_4KB)"
+                },
+                "EncryptedFile.openFileInput": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "decrypt"
+                },
+                "EncryptedFile.openFileOutput": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "encrypt"
+                },
+                "EncryptedSharedPreferences": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-SIV",
+                        "key_bits": 512,
+                        "note": "encrypts preference names (Tink AES256_SIV, deterministic)"
+                    },
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "encrypts preference values (Tink AES256_GCM)"
+                    }
+                ],
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme": {
+                    "note": "the schemes for preference names"
+                },
+                "EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV": {
+                    "primitive": "aead",
+                    "algorithm": "AES-SIV",
+                    "key_bits": 512
+                },
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme": {
+                    "note": "the schemes for preference values"
+                },
+                "EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "EncryptedSharedPreferences.create": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-SIV",
+                        "key_bits": 512,
+                        "note": "encrypts preference names (Tink AES256_SIV, deterministic)",
+                        "operation": "encrypt"
+                    },
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "encrypts preference values (Tink AES256_GCM)",
+                        "operation": "encrypt"
+                    }
+                ],
+                "MasterKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "an AES-256-GCM key in the Android Keystore that encrypts the keysets of EncryptedFile and EncryptedSharedPreferences"
+                },
+                "MasterKey.Builder": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "the properties of the master key in the Android Keystore"
+                },
+                "MasterKey.Builder.build": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "generate-key",
+                    "note": "UNSURE: makes the key, or uses the one that the alias already names"
+                },
+                "MasterKey.DEFAULT_AES_GCM_MASTER_KEY_SIZE": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "the size of the master key"
+                },
+                "MasterKey.DEFAULT_MASTER_KEY_ALIAS": {
+                    "note": "the default alias of the master key"
+                },
+                "MasterKey.KeyScheme": {
+                    "note": "the schemes of the master key"
+                },
+                "MasterKey.KeyScheme.AES256_GCM": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "MasterKey.toString": {
+                    "note": "a description of the master key"
+                },
+                "MasterKeys": {
+                    "note": "helpers for the master key (deprecated: MasterKey replaces them)"
+                },
+                "MasterKeys.AES256_GCM_SPEC": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "note": "a KeyGenParameterSpec for an AES-256-GCM key"
+                },
+                "MasterKeys.getOrCreate": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256,
+                    "operation": "generate-key",
+                    "note": "makes the key in the Android Keystore, or uses the existing one; returns its alias"
+                }
+            }
+        }
+    }
+}

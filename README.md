@@ -179,11 +179,13 @@ Cryptogrep knows these libraries:
 | C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
 | Java | Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
+| JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto |
 | Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
 
 For most libraries, cryptogrep knows what every function does:
 
-- Fully described: OpenSSL, and all the Go, Java and Python libraries.
+- Fully described: OpenSSL, and all the Go, Java, JavaScript and Python
+  libraries.
 - Partly described: the other C/C++ libraries. Cryptogrep finds their uses,
   but most show `unclassified` in the Type column.
 
@@ -268,6 +270,35 @@ Not supported:
   Lombok.
 - Kotlin, Scala and Groovy files.
 
+### JavaScript and TypeScript
+
+`.js`, `.mjs`, `.cjs` and `.jsx` files are read as JavaScript, `.ts`, `.mts`
+and `.cts` as TypeScript, and `.tsx` as TSX. Declaration files (`.d.ts`)
+are skipped.
+
+Supported:
+
+- Imports: `import`, `require("...")`, `import("...")` with a literal
+  name, and TypeScript's `import x = require("...")`.
+- Globals, such as `crypto.subtle.digest(...)` and `window.crypto`.
+- Method calls on values of a known type, such as `hash.update(...)`.
+  Cryptogrep follows types through assignments, annotations, `as`,
+  `await`, destructuring, branches, loops and `try`.
+- Option objects written in the call. Example:
+  `generateKeyPairSync("rsa", { modulusLength: 1024 })` is reported as a
+  1024-bit RSA key.
+- Constructions and the file's own classes, with `extends` and
+  `implements`.
+
+Not supported:
+
+- Names defined in another file of the project.
+- Path aliases from bundlers or `tsconfig.json`.
+- Computed property names, such as `obj[name]`.
+- Untyped callback parameters, such as `k` in `.then(k => k.export())`.
+- Element types of arrays.
+- Vue and Svelte files.
+
 ### Python
 
 Supported:
@@ -320,6 +351,7 @@ The `policies/` directory has three policies:
     signature, MAC or KDF), DES, RC2, RC4, A5/1, A5/2 and CMEA
   - 64-bit block ciphers (Sweet32)
   - TLS 1.1 and earlier
+  - JSON Web Tokens with the algorithm `none`, which have no signature
 - `policies/ecc-128.json` flags elliptic-curve and pairing-based
   cryptography with 128 bits of security or less (NIST SP 800-186,
   SP 800-57).

@@ -21,6 +21,7 @@ COMPLETE = {
     ("go", "crypto"),
     ("go", "tink"),
     ("go", "x-crypto"),
+    ("java", "android"),
     ("java", "bouncycastle"),
     ("java", "jdk"),
     ("python", "bcrypt"),

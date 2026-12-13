@@ -411,3 +411,41 @@ def test_legacy_policy_on_swift(name: str) -> None:
     findings = json.loads(result.stdout)
     actual = sorted((*key(f), status(f["policies"][0])) for f in findings)
     assert actual == sorted(SWIFT_VIOLATIONS[name])
+
+
+ANDROID = ROOT / "tests" / "fixtures" / "java"
+# Android's constants name 3DES, MD5 and RSA with PKCS #1 v1.5 padding, also
+# where code joins them into a transformation. Accepting a certificate
+# despite an error (SslErrorHandler.proceed) breaks no shipped policy:
+# they cover algorithms, not TLS certificate checks.
+ANDROID_VIOLATIONS: dict[tuple[int, str], str] = {
+    (41, "KeyGenerator.getInstance"): "TDEA",
+    (41, "KeyProperties.KEY_ALGORITHM_3DES"): "TDEA",
+    (
+        42,
+        'new KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (42, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+    (43, "Cipher.getInstance"): "RSA-PKCS1V15-ENCRYPTION",
+    (43, "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1"): "RSA-PKCS1V15-ENCRYPTION",
+}
+
+
+def test_legacy_policy_flags_android_names() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(ANDROID / "Android.java"),
+            str(ANDROID / "AndroidTls.java"),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == ANDROID_VIOLATIONS

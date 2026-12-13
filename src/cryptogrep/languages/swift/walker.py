@@ -334,8 +334,10 @@ class Walker:
         self.values: dict[NodeKey, Argument] = {}
         # Each type of the file by the scope of its body.
         self.type_scopes: dict[int, SwiftType] = {}
-        # The extensions of catalog types, by the type's name.
+        # The extensions of catalog types, by the type's name, and of types
+        # the file does not see, by their declaration.
         self.extensions: dict[str, SwiftType] = {}
+        self.unknown_extensions: dict[NodeKey, SwiftType] = {}
         # The names assigned in the function being walked: its locals with
         # these names are not known.
         self.assigned: frozenset[str] = frozenset()
@@ -538,7 +540,8 @@ class Walker:
         for node in nodes:
             if node.type in TYPE_DECLARATIONS and _keyword(node) == "extension":
                 self.extend(node, scope)
-        for cls in everything + list(self.extensions.values()):
+        extensions = [*self.extensions.values(), *self.unknown_extensions.values()]
+        for cls in everything + extensions:
             self.fill(cls)
         for node in nodes:
             self.fill_declaration(node, scope, None)
@@ -556,7 +559,12 @@ class Walker:
             found.nodes.append(node)
             return found
         if not isinstance(found, Symbol):
-            return None
+            # A type the file does not see: its members are still the
+            # file's, and its bodies are walked.
+            cls = SwiftType(name=self.text(name), scope=Scope(scope), nodes=[node])
+            self.type_scopes[id(cls.scope)] = cls
+            self.unknown_extensions[_key(node)] = cls
+            return cls
         cls = self.extensions.get(found.name)
         if cls is None:
             cls = SwiftType(name=found.name, scope=Scope(scope), extended=found)
@@ -735,15 +743,15 @@ class Walker:
         """
         if _keyword(node) == "extension":
             name = node.child_by_field_name("name")
+            found = None
             if name is not None:
                 found = self.type_of(name, scope, record=True)
-            cls = (
-                found
-                if isinstance(found, SwiftType)
-                else self.extensions.get(found.name)
-                if isinstance(found, Symbol)
-                else None
-            )
+            if isinstance(found, SwiftType):
+                cls = found
+            elif isinstance(found, Symbol):
+                cls = self.extensions.get(found.name)
+            else:
+                cls = self.unknown_extensions.get(_key(node))
         else:
             name = node.child_by_field_name("name")
             binding = scope.lookup(TYPE + self.text(name)) if name is not None else None

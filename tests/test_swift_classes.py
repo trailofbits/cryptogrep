@@ -185,3 +185,18 @@ def test_typealias(tmp_path: Path) -> None:
         ("Key", "SymmetricKey"),
         ("k.bitCount", "SymmetricKey.bitCount"),
     ]
+
+
+def test_extension_of_an_unknown_type_is_walked(tmp_path: Path) -> None:
+    code = CK + (
+        "extension SecIdentity {\n"
+        "  func hash(d: Data) -> Data { Data(SHA256.hash(data: d)) }\n"
+        "  var key: SymmetricKey { fatalError() }\n"
+        "  func f() { _ = key.bitCount }\n"
+        "}\n"
+    )
+    assert names_of(tmp_path, code) == [
+        ("SymmetricKey", "SymmetricKey"),
+        ("SHA256.hash", "SHA256.hash"),
+        ("key.bitCount", "SymmetricKey.bitCount"),
+    ]

@@ -841,9 +841,11 @@ class Walker:
             if value is not None:
                 found = yield from _nested(self.evaluate(value, Scope(scope), declared))
             identifiers = self.bound_names(name)
+            constant = self.is_let(node)
             if name.type == "pattern" and len(identifiers) == 1 and value is not None:
                 text = self.text(identifiers[0])
-                if text not in self.assigned:
+                # A `let` is never assigned again.
+                if constant or text not in self.assigned:
                     known = self.known(value, scope)
             if len(identifiers) != 1:
                 found = None
@@ -851,10 +853,16 @@ class Walker:
                 text = self.text(identifier)
                 bound = declared if annotation is not None else found
                 if cls is not None:
-                    constant = cls.constants.get(text)
+                    # A `let` property keeps its initial value, also a
+                    # library constant's (`static let algorithm =
+                    # SecKeyAlgorithm.rsaSignatureRaw`).
+                    if constant and known is not None:
+                        cls.constants.setdefault(text, known)
                     if annotation is None:
                         cls.fields[text] = bound
-                    cls.scope.bind(text, Value(cls.fields.get(text), constant))
+                    cls.scope.bind(
+                        text, Value(cls.fields.get(text), cls.constants.get(text))
+                    )
                 elif local or annotation is None or known is not None:
                     scope.bind(text, Value(bound, known))
             for child in node.named_children:

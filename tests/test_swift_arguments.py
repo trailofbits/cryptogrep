@@ -301,3 +301,28 @@ def test_field_write_carries_the_value(tmp_path: Path) -> None:
         ("SymmetricKey", ()),
         ("k.bitCount", (Literal(128),)),
     ]
+
+
+def test_let_property_set_to_a_library_constant(tmp_path: Path) -> None:
+    code = SEC + (
+        "struct S {\n"
+        "  private static let algorithm =\n"
+        "    SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256\n"
+        "  let other = SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256\n"
+        "  var changing = SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256\n"
+        "  func f(k: SecKey) {\n"
+        "    SecKeyCreateSignature(k, algorithm, d, nil)\n"
+        "    SecKeyCreateSignature(k, S.algorithm, d, nil)\n"
+        "    SecKeyCreateSignature(k, other, d, nil)\n"
+        "    SecKeyCreateSignature(k, changing, d, nil)\n"
+        "  }\n"
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, code)
+    calls = [s for s in sites if s.target.name == "SecKeyCreateSignature"]
+    assert [c.arguments for c in calls] == [
+        (None, SiteValue(0)),
+        (None, SiteValue(0)),
+        (None, SiteValue(1)),
+        (),
+    ]

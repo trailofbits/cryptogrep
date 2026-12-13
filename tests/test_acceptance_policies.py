@@ -354,3 +354,55 @@ def test_legacy_policy_on_javascript(name: str) -> None:
     findings = json.loads(result.stdout)
     actual = {key(f): status(f["policies"][0]) for f in findings}
     assert actual == JAVASCRIPT_VIOLATIONS[name]
+
+
+SWIFT = ROOT / "tests" / "fixtures" / "swift"
+# The legacy rules that hold for each Swift finding that violates a policy:
+# DES and MD5 through CommonCrypto, an RSA-1024 key and a SHA-1 signature
+# through Security, and TLS 1.0, 3DES, RC4 and RSA key transport through
+# Network and SecureTransport. A finding can break several rules; a suite
+# constant is one finding per algorithm.
+SWIFT_VIOLATIONS: dict[str, list[tuple[int, str, str]]] = {
+    "commoncrypto.swift": [
+        (11, "CCCrypt", "LOW-STRENGTH, BROKEN-CIPHER"),
+        (11, "kCCAlgorithmDES", "LOW-STRENGTH, BROKEN-CIPHER"),
+        (24, "CC_MD5", "BROKEN-HASH"),
+    ],
+    "security.swift": [
+        (10, "SecKeyCreateRandomKey", "LOW-STRENGTH"),
+        (19, "SecKeyCreateSignature", "SHA1-SIGNATURE"),
+    ],
+    "tls.swift": [
+        (6, "sec_protocol_options_set_min_tls_protocol_version", "OLD-TLS"),
+        (6, ".TLSv10", "OLD-TLS"),
+        (8, ".RSA_WITH_3DES_EDE_CBC_SHA", "RSA-PKCS1V15-ENCRYPTION"),
+        (8, ".RSA_WITH_3DES_EDE_CBC_SHA", "TDEA"),
+        (13, "SSLSetProtocolVersionMin", "OLD-TLS"),
+        (13, ".tlsProtocol1", "OLD-TLS"),
+        (14, "kSSLSessionConfig_RC4_fallback", "BROKEN-CIPHER"),
+        (14, "kSSLSessionConfig_RC4_fallback", "OLD-TLS"),
+        (14, "kSSLSessionConfig_RC4_fallback", "TDEA"),
+        (15, "TLS_RSA_WITH_RC4_128_SHA", "BROKEN-CIPHER"),
+        (15, "TLS_RSA_WITH_RC4_128_SHA", "RSA-PKCS1V15-ENCRYPTION"),
+    ],
+}
+
+
+@pytest.mark.parametrize("name", sorted(SWIFT_VIOLATIONS))
+def test_legacy_policy_on_swift(name: str) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(SWIFT / name),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = sorted((*key(f), status(f["policies"][0])) for f in findings)
+    assert actual == sorted(SWIFT_VIOLATIONS[name])

@@ -1,0 +1,228 @@
+CommonCrypto/CommonCrypto.h	CCCalibratePBKDF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:4	symbol
+CommonCrypto/CommonCrypto.h	CCCrypt					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreate					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateFromData					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorFinal					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorGetOutputLength			inspect		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorRelease		library				symbol
+CommonCrypto/CommonCrypto.h	CCCryptorReset			configure		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorUpdate					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCHmac	HMAC	MAC	authenticate		hash=selected-by-argument:1	symbol
+CommonCrypto/CommonCrypto.h	CCHmacContext	HMAC	MAC			hash=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCHmacFinal	HMAC	MAC	authenticate		hash=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCHmacInit	HMAC	MAC	authenticate		hash=selected-by-argument:2	symbol
+CommonCrypto/CommonCrypto.h	CCHmacUpdate	HMAC	MAC	authenticate		hash=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCKeyDerivationPBKDF	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
+CommonCrypto/CommonCrypto.h	CCRandomGenerateBytes	OS-RNG	RNG	generate-random			symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyUnwrap	AES-KW	key wrap	unwrap-key		key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyWrap	AES-KW	key wrap	wrap-key		key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricUnwrappedSize	AES-KW	key wrap	inspect		key_bits=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricWrappedSize	AES-KW	key wrap	inspect		key_bits=set-elsewhere	symbol
+CommonCrypto/CommonCrypto.h	CC_DIGEST_DEPRECATION_WARNING		library				symbol
+CommonCrypto/CommonCrypto.h	CC_HMAC_CONTEXT_SIZE		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD2	MD2	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_CTX	MD2	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_Final	MD2	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_Init	MD2	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD2_Update	MD2	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD2state_st	MD2	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_MD4	MD4	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_CTX	MD4	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_Final	MD4	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_Init	MD4	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD4_Update	MD4	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD4state_st	MD4	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_MD5	MD5	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_CTX	MD5	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_Final	MD5	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_Init	MD5	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD5_Update	MD5	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_MD5state_st	MD5	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1	SHA-1	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_CTX	SHA-1	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_Final	SHA-1	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_Init	SHA-1	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1_Update	SHA-1	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA1state_st	SHA-1	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224	SHA-224	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224_Final	SHA-224	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224_Init	SHA-224	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA224_Update	SHA-224	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256	SHA-256	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_CTX	SHA-224 or SHA-256	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_Final	SHA-256	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_Init	SHA-256	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256_Update	SHA-256	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA256state_st	SHA-224 or SHA-256	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384	SHA-384	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384_Final	SHA-384	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384_Init	SHA-384	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA384_Update	SHA-384	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512	SHA-512	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_BLOCK_BYTES		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_CTX	SHA-384 or SHA-512	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_DIGEST_LENGTH		library				symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_Final	SHA-512	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_Init	SHA-512	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512_Update	SHA-512	hash	hash			symbol
+CommonCrypto/CommonCrypto.h	CC_SHA512state_st	SHA-384 or SHA-512	hash			primitive=hash	symbol
+CommonCrypto/CommonCrypto.h	CCrfc3394_iv	AES-KW	IV			related_material=initialization-vector	symbol
+CommonCrypto/CommonCrypto.h	CCrfc3394_ivLen		library				symbol
+CommonCrypto/CommonCrypto.h	ccNoPadding		library				symbol
+CommonCrypto/CommonCrypto.h	ccPKCS7Padding		library				symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithm3DES	3DES-3KEY	block cipher		112	primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmAES	AES	block cipher			primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmAES128	AES	block cipher			primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmBlowfish	Blowfish	block cipher			primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmCAST	CAST5	block cipher			primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmDES	DES	block cipher		56	primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmRC2	RC2	block cipher			primitive=block-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlgorithmRC4	RC4	stream cipher			primitive=stream-cipher	symbol
+CommonCrypto/CommonCrypto.h	kCCAlignmentError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSize3DES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSizeAES128		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSizeBlowfish		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSizeCAST		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSizeDES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBlockSizeRC2		library				symbol
+CommonCrypto/CommonCrypto.h	kCCBufferTooSmall		library				symbol
+CommonCrypto/CommonCrypto.h	kCCCallSequenceError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCContextSize3DES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCContextSizeAES128		library				symbol
+CommonCrypto/CommonCrypto.h	kCCContextSizeCAST		library				symbol
+CommonCrypto/CommonCrypto.h	kCCContextSizeDES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCContextSizeRC4		library				symbol
+CommonCrypto/CommonCrypto.h	kCCDecodeError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCDecrypt		library				symbol
+CommonCrypto/CommonCrypto.h	kCCEncrypt		library				symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgMD5	HMAC-MD5	MAC			hash=MD5	symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgSHA1	HMAC-SHA-1	MAC			hash=SHA-1	symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgSHA224	HMAC-SHA-224	MAC			hash=SHA-224	symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgSHA256	HMAC-SHA-256	MAC			hash=SHA-256	symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgSHA384	HMAC-SHA-384	MAC			hash=SHA-384	symbol
+CommonCrypto/CommonCrypto.h	kCCHmacAlgSHA512	HMAC-SHA-512	MAC			hash=SHA-512	symbol
+CommonCrypto/CommonCrypto.h	kCCInvalidKey		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySize3DES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeAES128		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeAES192		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeAES256		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeDES		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMaxBlowfish		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMaxCAST		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMaxRC2		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMaxRC4		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMinBlowfish		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMinCAST		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMinRC2		library				symbol
+CommonCrypto/CommonCrypto.h	kCCKeySizeMinRC4		library				symbol
+CommonCrypto/CommonCrypto.h	kCCMemoryFailure		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeCBC		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeCFB		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeCFB8		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeCTR		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeECB		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeOFB		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeOptionCTR_BE		library				symbol
+CommonCrypto/CommonCrypto.h	kCCModeRC4		library				symbol
+CommonCrypto/CommonCrypto.h	kCCOptionECBMode		library				symbol
+CommonCrypto/CommonCrypto.h	kCCOptionPKCS7Padding		library				symbol
+CommonCrypto/CommonCrypto.h	kCCOverflow		library				symbol
+CommonCrypto/CommonCrypto.h	kCCPBKDF2	PBKDF2	KDF			primitive=kdf	symbol
+CommonCrypto/CommonCrypto.h	kCCPRFHmacAlgSHA1	HMAC-SHA-1	MAC			hash=SHA-1	symbol
+CommonCrypto/CommonCrypto.h	kCCPRFHmacAlgSHA224	HMAC-SHA-224	MAC			hash=SHA-224	symbol
+CommonCrypto/CommonCrypto.h	kCCPRFHmacAlgSHA256	HMAC-SHA-256	MAC			hash=SHA-256	symbol
+CommonCrypto/CommonCrypto.h	kCCPRFHmacAlgSHA384	HMAC-SHA-384	MAC			hash=SHA-384	symbol
+CommonCrypto/CommonCrypto.h	kCCPRFHmacAlgSHA512	HMAC-SHA-512	MAC			hash=SHA-512	symbol
+CommonCrypto/CommonCrypto.h	kCCParamError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCRNGFailure		library				symbol
+CommonCrypto/CommonCrypto.h	kCCSuccess		library				symbol
+CommonCrypto/CommonCrypto.h	kCCUnimplemented		library				symbol
+CommonCrypto/CommonCrypto.h	kCCUnspecifiedError		library				symbol
+CommonCrypto/CommonCrypto.h	kCCWRAPAES	AES-KW	key wrap				symbol
+CommonCrypto/CommonCrypto.h	CCCalibratePBKDF #4 table cc-prf-hashes	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:4	symbol
+CommonCrypto/CommonCrypto.h	CCCrypt #1 kCCDecrypt			decrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCrypt #1 kCCEncrypt			encrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCrypt #2 table cc-algorithms					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCrypt #5 table cc-key-sizes					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreate #1 kCCDecrypt			decrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreate #1 kCCEncrypt			encrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreate #2 table cc-algorithms					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreate #5 table cc-key-sizes					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateFromData #1 kCCDecrypt			decrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateFromData #1 kCCEncrypt			encrypt		primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateFromData #2 table cc-algorithms					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateFromData #5 table cc-key-sizes					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #1 kCCDecrypt			decrypt		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #1 kCCEncrypt			encrypt		primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #2 table cc-modes					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #3 table cc-algorithms					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #4 table cc-paddings					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCCryptorCreateWithMode #7 table cc-key-sizes					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	CCHmac #1 table cc-hmac-hashes	HMAC	MAC	authenticate		hash=selected-by-argument:1	symbol
+CommonCrypto/CommonCrypto.h	CCHmacInit #2 table cc-hmac-hashes	HMAC	MAC	authenticate		hash=selected-by-argument:2	symbol
+CommonCrypto/CommonCrypto.h	CCKeyDerivationPBKDF #6 table cc-prf-hashes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:6	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyUnwrap #5 kCCKeySizeAES128	AES-128-KW	key wrap	unwrap-key	128	key_bits=128	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyUnwrap #5 kCCKeySizeAES192	AES-192-KW	key wrap	unwrap-key	192	key_bits=192	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyUnwrap #5 kCCKeySizeAES256	AES-256-KW	key wrap	unwrap-key	256	key_bits=256	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyUnwrap #5 integer → key_bits	AES-KW	key wrap	unwrap-key		key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyWrap #5 kCCKeySizeAES128	AES-128-KW	key wrap	wrap-key	128	key_bits=128	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyWrap #5 kCCKeySizeAES192	AES-192-KW	key wrap	wrap-key	192	key_bits=192	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyWrap #5 kCCKeySizeAES256	AES-256-KW	key wrap	wrap-key	256	key_bits=256	symbol
+CommonCrypto/CommonCrypto.h	CCSymmetricKeyWrap #5 integer → key_bits	AES-KW	key wrap	wrap-key		key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithm3DES	3DES-3KEY	block cipher		112	primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmAES	AES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmAES128	AES	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmBlowfish	Blowfish	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmCAST	CAST5	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmDES	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmRC2	RC2	block cipher			primitive=block-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-algorithms: kCCAlgorithmRC4	RC4	stream cipher			primitive=stream-cipher;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgMD5	HMAC-MD5	MAC	authenticate		hash=MD5	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgSHA1	HMAC-SHA-1	MAC	authenticate		hash=SHA-1	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgSHA224	HMAC-SHA-224	MAC	authenticate		hash=SHA-224	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgSHA256	HMAC-SHA-256	MAC	authenticate		hash=SHA-256	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgSHA384	HMAC-SHA-384	MAC	authenticate		hash=SHA-384	symbol
+CommonCrypto/CommonCrypto.h	table cc-hmac-hashes: kCCHmacAlgSHA512	HMAC-SHA-512	MAC	authenticate		hash=SHA-512	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySize3DES					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=168	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeAES128					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=128	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeAES192					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=192	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeAES256					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=256	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeDES					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=56	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMaxBlowfish					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=448	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMaxCAST					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=128	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMaxRC2					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=1024	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMaxRC4					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=4096	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMinBlowfish					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=64	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMinCAST					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=40	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMinRC2					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=8	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: kCCKeySizeMinRC4					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=8	symbol
+CommonCrypto/CommonCrypto.h	table cc-key-sizes: integer → key_bits					primitive=selected-by-argument:2;algorithm=selected-by-argument:2;mode=selected-by-argument:3;padding=selected-by-argument:3;key_bits=selected-by-argument:5	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeCBC					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=cbc;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeCFB					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=cfb;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeCFB8					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=cfb;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeCTR					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=ctr;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeECB					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=ecb;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-modes: kCCModeOFB					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=ofb;padding=selected-by-argument:4;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-paddings: ccNoPadding					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=none;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-paddings: ccPKCS7Padding					primitive=selected-by-argument:3;algorithm=selected-by-argument:3;mode=selected-by-argument:2;padding=pkcs7;key_bits=selected-by-argument:7	symbol
+CommonCrypto/CommonCrypto.h	table cc-prf-hashes: kCCPRFHmacAlgSHA1	PBKDF2-SHA-1	KDF	configure		primitive=kdf;hash=SHA-1	symbol
+CommonCrypto/CommonCrypto.h	table cc-prf-hashes: kCCPRFHmacAlgSHA224	PBKDF2-SHA-224	KDF	configure		primitive=kdf;hash=SHA-224	symbol
+CommonCrypto/CommonCrypto.h	table cc-prf-hashes: kCCPRFHmacAlgSHA256	PBKDF2-SHA-256	KDF	configure		primitive=kdf;hash=SHA-256	symbol
+CommonCrypto/CommonCrypto.h	table cc-prf-hashes: kCCPRFHmacAlgSHA384	PBKDF2-SHA-384	KDF	configure		primitive=kdf;hash=SHA-384	symbol
+CommonCrypto/CommonCrypto.h	table cc-prf-hashes: kCCPRFHmacAlgSHA512	PBKDF2-SHA-512	KDF	configure		primitive=kdf;hash=SHA-512	symbol

@@ -1,6 +1,8 @@
 """The C catalogs of Apple's Security and CommonCrypto, for C and Objective-C."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -68,3 +70,27 @@ def test_objective_c_file_with_apple_catalogs(tmp_path: Path) -> None:
         ("Security", "SecRandomCopyBytes"),
         ("Security", "kSecRandomDefault"),
     ]
+
+
+def test_c_classifications_are_the_swift_ones() -> None:
+    # The C rules are made from the Swift rules by apple_c.py, one exact
+    # rule per C name, so that both say the same.
+    script = ROOT / "scripts" / "catalogs" / "apple_c.py"
+    for library in ("Security", "CommonCrypto"):
+        swift = SWIFT / f"{library.lower()}.classification.json"
+        module = f"{library}/{library}.h"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(script),
+                "classification",
+                str(NAMES),
+                str(swift),
+                module,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        c = CPP / f"{library.lower()}.classification.json"
+        assert json.loads(result.stdout) == json.loads(c.read_text()), library

@@ -38,6 +38,7 @@ APPLE: dict[str, dict[str, Any]] = {
                 "HashFunction.hash",
                 "HMAC",
                 "HMAC.authenticationCode",
+                "HMAC.update",
                 "SymmetricKey",
                 "SymmetricKey.bitCount",
                 "SymmetricKeySize",

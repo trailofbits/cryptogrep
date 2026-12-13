@@ -272,3 +272,27 @@ def test_every_statement_is_walked(tmp_path: Path) -> None:
         "}\n"
     )
     assert [name for _, name in names_of(tmp_path, code)] == ["SHA256"] * 12
+
+
+def test_type_arguments_of_an_annotation(tmp_path: Path) -> None:
+    code = CK + "let m: HMAC<SHA256> = x\n"
+    sites = scanned_sites(tmp_path, code)
+    assert [(s.text, s.target.name) for s in sites] == [
+        ("SHA256", "SHA256"),
+        ("HMAC<SHA256>", "HMAC"),
+    ]
+    assert sites[1].type_arguments == (SiteValue(0),)
+
+
+def test_type_arguments_carry_to_methods_of_the_value(tmp_path: Path) -> None:
+    code = CK + (
+        "func f(k: SymmetricKey) {\n"
+        "  var h = HMAC<SHA256>(key: k)\n"
+        "  h.update(data: d)\n"
+        "  let m = HMAC<SHA256>.authenticationCode(for: d, using: k)\n"
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, code)
+    names = [s.target.name for s in sites]
+    update = sites[names.index("HMAC.update")]
+    assert update.type_arguments == (SiteValue(names.index("SHA256")),)

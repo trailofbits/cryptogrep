@@ -409,6 +409,17 @@ class Walker:
                 self.sites[site.site], arguments=tuple(values)
             )
 
+    def type_arguments(
+        self, site: SiteValue, arguments: tuple[SiteValue | None, ...]
+    ) -> None:
+        values = list(arguments)
+        while values and values[-1] is None:
+            values.pop()
+        if values:
+            self.sites[site.site] = dataclasses.replace(
+                self.sites[site.site], type_arguments=tuple(values)
+            )
+
     def hint(self, value: Argument | None) -> str | int | Symbol | None:
         """An argument value as `Catalog.returns` takes it."""
         if isinstance(value, Literal):
@@ -1783,13 +1794,14 @@ class Walker:
         elif isinstance(target, Member) and self.catalog.declares(target.symbol):
             symbol = target.symbol
             site = self.record(symbol, callee_node, receiver=target.receiver, key=node)
-        if site is not None and any(t is not None for t in callee.type_arguments):
-            arguments = list(callee.type_arguments)
-            while arguments and arguments[-1] is None:
-                arguments.pop()
-            self.sites[site.site] = dataclasses.replace(
-                self.sites[site.site], type_arguments=tuple(arguments)
-            )
+        if site is not None:
+            arguments = callee.type_arguments
+            receiver = target.receiver if isinstance(target, Member) else None
+            if not arguments and receiver is not None:
+                # A method of a value of a generic type has its type
+                # arguments: `h.update` on `HMAC<SHA256>(key: k)`.
+                arguments = self.sites[receiver.site].type_arguments
+            self.type_arguments(site, arguments)
         values: list[Argument | None] = []
         if suffix is not None:
             values = yield from _nested(self.walk_arguments(suffix, scope, symbol))
@@ -1967,10 +1979,11 @@ class Walker:
         """
         kind = node.type
         if kind == "user_type":
-            found, _ = self.generic_type(node, scope, record)
+            found, arguments = self.generic_type(node, scope, record)
             if record and isinstance(found, Symbol) and self.catalog.is_type(found):
                 end = _last_type_identifier(node, self.text)
-                self.record(found, node, end, key=node)
+                site = self.record(found, node, end, key=node)
+                self.type_arguments(site, arguments)
             return found
         if kind == "type_identifier":
             found = self.simple_type(self.text(node), scope)

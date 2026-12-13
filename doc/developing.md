@@ -239,7 +239,9 @@ use:
   and the `switch` subject; a conversion with one unlabeled argument
   (`CCAlgorithm(kCCAlgorithmAES)`) carries that argument's value;
   `SHA256.self` and type arguments (`HMAC<SHA256>`) are type references
-  whose sites are values (`UsageSite.type_arguments`); a dictionary
+  whose sites are values (`UsageSite.type_arguments`), also in
+  annotations and for later method calls on a value of the generic type
+  (`h.update` on `HMAC<SHA256>(key: k)`); a dictionary
   literal keyed by library constants is an object value named by the
   constants; flag sets (`a | b`, `[.a, .b]`) are array values.
 - The walk is iterative (each part is a generator run from a stack), so
@@ -452,8 +454,7 @@ C++ name lookup and re-parsing macro bodies.
   without a type (`{ key in … }`, `$0`), elements of arrays and tuples,
   and the results of property wrappers and macros are not followed;
   overloads of a method are one symbol, so a result type is known only
-  where they agree; type arguments of a value's type (`HMAC<SHA256>`) are
-  not carried to its later method calls.
+  where they agree.
 - Java: overloads of a method are one symbol, and their result types
   merge; generic types are not inferred beyond type-parameter bounds and
   `Class<T>` arguments; elements of arrays and collections, untyped lambda

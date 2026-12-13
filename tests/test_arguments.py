@@ -1447,3 +1447,69 @@ def test_flags_rule_must_select() -> None:
         "'f.json': modules.m.symbols.Get.arguments.1: argument 1 selects no fact "
         "of this classification"
     )
+
+
+KEY_SYMBOLS: dict[str, Any] = {
+    "Generate": {
+        "asset_type": "related-crypto-material",
+        "related_material": "private-key",
+        "operation": "generate-key",
+        "algorithm": unknown(1),
+        "curve": unknown(2),
+        "key_bits": unknown(2),
+        "arguments": {
+            "1": {
+                "constants": {
+                    "RSAKey": {"algorithm": "RSA"},
+                    "ECKey": {"algorithm": "EC"},
+                }
+            },
+            "2": {
+                "integers": {"256": {"curve": "P-256", "key_bits": 256}},
+                "integer": "key_bits",
+            },
+        },
+    },
+    "RSAKey": {},
+    "ECKey": {},
+}
+
+
+def key_resolved(*sites: UsageSite) -> list[Resolved]:
+    catalog = Catalog()
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"version": "1", "symbols": sorted(KEY_SYMBOLS)}},
+        },
+        "'lib.json'",
+    )
+    catalog.add_classification(
+        {"library": "lib", "version": 3, "modules": {"m": {"symbols": KEY_SYMBOLS}}},
+        "'f.json'",
+    )
+    return resolve(catalog, list(sites))[-1]
+
+
+def key_cells(*sites: UsageSite) -> list[tuple[str, str, str]]:
+    return cells(key_resolved(*sites))
+
+
+def test_facts_the_algorithm_cannot_have_are_dropped() -> None:
+    # A size that picks a curve for EC keys is a key length for RSA keys.
+    assert key_cells(call("ECKey"), call("Generate", SiteValue(0), Literal(256))) == [
+        ("EC-P-256", "generate-key", "128")
+    ]
+    assert key_cells(call("RSAKey"), call("Generate", SiteValue(0), Literal(256))) == [
+        ("RSA-256", "generate-key", "80")
+    ]
+    [rsa] = key_resolved(call("RSAKey"), call("Generate", SiteValue(0), Literal(256)))
+    assert rsa.classification is not None
+    assert (rsa.classification.curve, rsa.classification.key_bits) == (None, 256)
+    [ec] = key_resolved(call("ECKey"), call("Generate", SiteValue(0), Literal(256)))
+    assert ec.classification is not None
+    assert (ec.classification.curve, ec.classification.key_bits) == ("P-256", None)
+    assert key_cells(call("RSAKey"), call("Generate", SiteValue(0), Literal(2048))) == [
+        ("RSA-2048", "generate-key", "112")
+    ]

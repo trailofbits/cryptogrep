@@ -192,15 +192,18 @@ class _Resolver:
         found = [c]
         for effect in effects + key_lengths:
             found = [result for one in found for result in effect(one)]
-        found = [self.settled(one) for one in found]
+        found = [self.settled(one, c) for one in found]
         shown = tuple(evidence)
         return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
 
-    def settled(self, c: Classification) -> Classification:
+    def settled(self, c: Classification, given: Classification) -> Classification:
         """
         `c` once all its arguments are read: a fact that still waits for an
         argument or the receiver does not apply if the algorithm cannot have
-        it (the curve of the key that `Ed25519` signs with).
+        it (the curve of the key that `Ed25519` signs with), and neither does
+        a curve, group or key length that a value set (`given` is the
+        classification before) where the algorithm cannot have it: a size
+        that picks a curve for EC keys is only a key length for RSA keys.
         """
         dropped = {
             name: None
@@ -209,7 +212,17 @@ class _Resolver:
             and value.reason in UNRESOLVED
             and _cannot_have(self.registry, c, name)
         }
-        return dataclasses.replace(c, **dropped) if dropped else c
+        c = dataclasses.replace(c, **dropped) if dropped else c
+        for name in ("curve", "group", "key_bits"):
+            value = getattr(c, name)
+            if (
+                value is not None
+                and not isinstance(value, Unknown)
+                and value != getattr(given, name)
+                and _cannot_have(self.registry, c, name)
+            ):
+                c = dataclasses.replace(c, **{name: None})
+        return c
 
     def value(
         self,

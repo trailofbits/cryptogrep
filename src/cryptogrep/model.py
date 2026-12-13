@@ -368,6 +368,9 @@ class Definition:
     # The object types each parameter accepts, by position: none for a
     # parameter that takes no object (a string), None where unknown.
     parameter_types: tuple[frozenset[TypeRef] | None, ...] = ()
+    # The literal value of a constant, e.g. "AES" for Java's
+    # `static final String KEY_ALGORITHM_AES = "AES"`.
+    value: str | int | None = None
 
 
 @dataclass(frozen=True)

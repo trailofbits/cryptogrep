@@ -127,7 +127,7 @@ class LanguagePlugin(ABC):
         (the scanner owns path normalisation). `catalog` is the language's
         catalog; plugins only call its type information queries
         (`declares`, `is_type`, `bases`, `returns`, `field_type`,
-        `parameters`, `parameter_type`), and the
+        `parameters`, `parameter_type`, `value`), and the
         scanner keys its cache on `catalog.fingerprint`.
         """
 

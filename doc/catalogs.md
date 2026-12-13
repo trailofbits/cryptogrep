@@ -94,6 +94,11 @@ follow values through method calls and fields.
   The keys of an object literal passed there are read as fields of that
   type: `tls.connect({ minVersion: "TLSv1" })` sets
   `ConnectionOptions.minVersion`.
+- `values`: the literal value of a constant, a string or an integer.
+  Example: `"KeyProperties.KEY_ALGORITHM_AES": "AES"`. Cryptogrep uses a
+  value only where the code joins constants into a string, as in
+  `KeyProperties.KEY_ALGORITHM_AES + "/GCM/NoPadding"`. A constant passed on
+  its own is reported as itself.
 
 ## Building a catalog
 

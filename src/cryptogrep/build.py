@@ -261,16 +261,19 @@ def build_catalog(
             paths = {*including.get(d.module, []), *resolved.paths.get(d.module, ())}
             if len(paths | {d.module}) > 1:
                 entry["paths"] = sorted(paths | {d.module})
-        if not d.is_field:
-            entry["symbols"].append(d.name)
-        elif matching := [
+        listed = not d.is_field
+        if matching := [
             pattern
             for pattern in fields
-            if fnmatch.fnmatchcase(f"{d.module}.{d.name}", pattern)
+            if d.is_field and fnmatch.fnmatchcase(f"{d.module}.{d.name}", pattern)
         ]:
-            entry["symbols"].append(d.name)
+            listed = True
             for pattern in matching:
                 unmatched.pop(pattern, None)
+        if listed:
+            entry["symbols"].append(d.name)
+        if listed and d.value is not None:
+            entry.setdefault("values", {})[d.name] = d.value
         if d.is_type:
             entry.setdefault("types", {})[d.name] = [
                 base for base in d.bases if known(base)
@@ -933,7 +936,8 @@ def _merge(
     Merges the definitions of one name in one module, such as overloads and
     version branches: a type has the bases of all, in order; a result type,
     and the type of a value, is kept if all agree and is otherwise their
-    nearest common base type, or unknown. The position of an argument that
+    nearest common base type, or unknown; a constant's value is kept if all
+    agree. The position of an argument that
     names the result's type is kept if every definition that has one
     agrees: `decode(String)` keeps `<S> S decode(String, Class<S>)`'s.
     """
@@ -964,6 +968,9 @@ def _merge(
         returns_this=all(d.returns_this for d in group),
         literal_parameters=_merge_literals([d.literal_parameters for d in group]),
         parameter_types=_merge_parameter_types([d.parameter_types for d in group]),
+        # Constants are not overloaded: definitions that disagree on the
+        # value (or do not all have one) give none.
+        value=group[0].value if len({d.value for d in group}) == 1 else None,
     )
 
 

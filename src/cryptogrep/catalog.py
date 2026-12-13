@@ -56,6 +56,8 @@ class ModuleEntry(TypedDict):
     # Function, method or type -> the one type an object passed at a
     # position (1-based) has.
     parameter_types: NotRequired[dict[str, dict[int, TypeRef]]]
+    # Constant -> its literal value.
+    values: NotRequired[dict[str, str | int]]
 
 
 class ArgumentReturns(TypedDict):
@@ -116,9 +118,17 @@ class Catalog:
             "fields": {"StreamReader.S": {"module": "crypto/cipher",
                                           "name": "Stream"}}}
 
+    A module may also give the literal values of its constants, so that
+    code that joins constants into a string can be read:
+
+        "android.security.keystore": {"version": "37.2-r2",
+            "symbols": ["KeyProperties.KEY_ALGORITHM_AES"],
+            "values": {"KeyProperties.KEY_ALGORITHM_AES": "AES"}}
+
     Plugins read the type information through `declares`, `is_type`, `bases`,
-    `returns`, `field_type`, `parameters` and `parameter_type`; members of a
-    type are named `Type<separator>member` with the language's separator.
+    `returns`, `field_type`, `parameters`, `parameter_type` and `value`;
+    members of a type are named `Type<separator>member` with the language's
+    separator.
 
     A classification file (`<library>.classification.json`, curated) says
     what the symbols are and do, by module default, prefix or exact symbol:
@@ -160,6 +170,7 @@ class Catalog:
         self._argument_returns: dict[tuple[str, str], _ByArgument] = {}
         self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
         self._parameter_types: dict[tuple[str, str], dict[int, TypeRef]] = {}
+        self._values: dict[tuple[str, str], str | int] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
         # The names that two or more modules of a library declare, by
@@ -233,6 +244,8 @@ class Catalog:
                 self._parameter_types[(module, name)] = {
                     int(position): _ref(ref) for position, ref in types.items()
                 }
+            for name, value in entry.get("values", {}).items():
+                self._values[(module, name)] = value
         self._libraries.add(library)
         self._hits.clear()
         self._shared.pop(library, None)
@@ -313,6 +326,7 @@ class Catalog:
                 "argument_returns",
                 "parameters",
                 "parameter_types",
+                "values",
             )
             data = [
                 [
@@ -344,6 +358,10 @@ class Catalog:
         """
         ref = (self._first(self._parameter_types, symbol) or {}).get(position)
         return None if ref is None else self._symbol(ref)
+
+    def value(self, symbol: Symbol) -> str | int | None:
+        """The literal value of the constant `symbol`, if the catalog records one."""
+        return self._first(self._values, symbol)
 
     def declares(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol.name` under one of its modules."""
@@ -474,11 +492,12 @@ def _validate(schema_name: str, data: object, source: str) -> None:
 
 def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     """
-    Checks that the types and the functions with result types or parameter
-    names are symbols of the module, as are the constants that result types
-    depend on, and that parameter names other than `_` are distinct. Fields
-    need not be: a field that is not a symbol has a type, for following
-    chains such as `cert.PublicKey.N`, but is not reported.
+    Checks that the types, the functions with result types or parameter
+    names and the constants with values are symbols of the module, as are
+    the constants that result types depend on, and that parameter names
+    other than `_` are distinct. Fields need not be: a field that is not a
+    symbol has a type, for following chains such as `cert.PublicKey.N`, but
+    is not reported.
     """
     symbols = set(entry["symbols"])
     for table in (
@@ -487,6 +506,7 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
         "argument_returns",
         "parameters",
         "parameter_types",
+        "values",
     ):
         for name in entry.get(table, {}):
             if name not in symbols:
@@ -622,6 +642,8 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
             name: {str(p): ref(t) for p, t in sorted(types.items())}
             for name, types in sorted(parameter_types.items())
         }
+    if values := entry.get("values"):
+        data["values"] = dict(sorted(values.items()))
     if argument_returns := entry.get("argument_returns"):
         data["argument_returns"] = {
             name: {

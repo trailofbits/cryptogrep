@@ -557,3 +557,60 @@ def test_dump_catalog_writes_parameter_types() -> None:
     assert list(dumped["parameter_types"]["f"]) == ["1", "2"]
     catalog = Catalog()
     catalog.add_symbols(json.loads(dump_catalog("x", modules)), "x")
+
+
+VALUES = "must be a non-empty object of constants and their string or integer values"
+
+
+@pytest.mark.parametrize(
+    "entry, message",
+    [
+        ({"values": {}}, f"modules.m.values: {VALUES}"),
+        ({"values": {"f": 1.5}}, f"modules.m.values.f: {VALUES}"),
+        ({"values": {"f": ["AES"]}}, f"modules.m.values.f: {VALUES}"),
+        ({"values": {"f": True}}, f"modules.m.values.f: {VALUES}"),
+        ({"values": {"g": "AES"}}, "modules.m.values.g: not a symbol of this module"),
+    ],
+)
+def test_invalid_values_are_rejected(entry: dict[str, Any], message: str) -> None:
+    with pytest.raises(CatalogError) as error:
+        Catalog().add_symbols(module(entry), "'x.json'")
+    assert str(error.value) == f"'x.json': {message}"
+
+
+def test_value_of_constant() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(module({"values": {"f": "AES", "T": 1}}), "x")
+    assert catalog.value(symbol("f", "m")) == "AES"
+    assert catalog.value(symbol("T", "m")) == 1
+    assert catalog.value(symbol("g", "m")) is None
+    assert catalog.value(symbol("f", "other")) is None
+
+
+def test_value_through_paths() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(module({"paths": ["m", "n"], "values": {"f": "AES"}}), "x")
+    assert catalog.value(symbol("f", "m")) == "AES"
+    assert catalog.value(symbol("f", "n")) == "AES"
+
+
+def test_the_fingerprint_covers_values() -> None:
+    def fingerprint(entry: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(module(entry), "x")
+        return catalog.fingerprint
+
+    assert fingerprint({"values": {"f": "AES"}}) != fingerprint({})
+    assert fingerprint({"values": {"f": "AES"}}) != fingerprint(
+        {"values": {"f": "DES"}}
+    )
+
+
+def test_dump_catalog_writes_values() -> None:
+    modules: dict[str, ModuleEntry] = {
+        "m": {"version": "1", "symbols": ["f", "T"], "values": {"f": "AES", "T": 1}}
+    }
+    dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
+    assert dumped["values"] == {"T": 1, "f": "AES"}
+    assert list(dumped["values"]) == ["T", "f"]
+    Catalog().add_symbols(json.loads(dump_catalog("x", modules)), "x")

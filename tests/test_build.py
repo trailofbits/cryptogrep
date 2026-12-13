@@ -1584,3 +1584,53 @@ def test_merge_parameters_ignores_underscore() -> None:
     assert _merge_parameters([("_", "_", "x"), ("_", "x")]) == ("_", "_")
     assert _merge_parameters([("_", "data"), ("data", "_")]) == ("_",)
     assert _merge_parameters([("a", "_"), ("_", "b")]) == ("a", "_")
+
+
+def test_build_writes_values(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "AES", value="AES"),
+            Definition("m", "MODE", value=1),
+            Definition("m", "other"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["m"] == {
+        "symbols": ["AES", "MODE", "other"],
+        "values": {"AES": "AES", "MODE": 1},
+    }
+
+
+def test_build_drops_conflicting_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "A", value="AES"),
+            Definition("m", "A", value="AES"),
+            Definition("m", "B", value="AES"),
+            Definition("m", "B", value="DES"),
+            Definition("m", "C", value="AES"),
+            Definition("m", "C"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["m"] == {
+        "symbols": ["A", "B", "C"],
+        "values": {"A": "AES"},
+    }
+
+
+def test_build_writes_no_values_for_unlisted_fields(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "T", is_type=True),
+            Definition("m", "T.a", is_field=True, value="AES"),
+            Definition("m", "T.b", is_field=True, value="GCM"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files, fields=("m.T.b",))["m"] == {
+        "symbols": ["T", "T.b"],
+        "types": {"T": []},
+        "values": {"T.b": "GCM"},
+    }

@@ -1920,9 +1920,9 @@ class Walker:
     ) -> tuple[Type | None, tuple[SiteValue | None, ...]]:
         """
         The type a type name (`HMAC<SHA256>`, `AES.GCM`) names, not
-        recorded, and the values of its last type arguments: the type
-        reference sites of the catalog types they name, which are recorded
-        with `record`.
+        recorded, and the values of its last type arguments, which its
+        nested types share (`HMAC<SHA256>.MAC`): the type reference sites
+        of the catalog types they name, which are recorded with `record`.
         """
         found: Type | None = None
         arguments: tuple[SiteValue | None, ...] = ()
@@ -1947,7 +1947,6 @@ class Walker:
             if child.type != "type_identifier":
                 continue
             name = self.text(child)
-            arguments = ()
             if first:
                 first = False
                 found = self.simple_type(name, scope)

@@ -296,3 +296,13 @@ def test_type_arguments_carry_to_methods_of_the_value(tmp_path: Path) -> None:
     names = [s.target.name for s in sites]
     update = sites[names.index("HMAC.update")]
     assert update.type_arguments == (SiteValue(names.index("SHA256")),)
+
+
+def test_nested_types_keep_the_type_arguments(tmp_path: Path) -> None:
+    code = CK + "let m: HMAC<SHA256>.MAC = x\n"
+    sites = scanned_sites(tmp_path, code)
+    assert [(s.text, s.target.name) for s in sites] == [
+        ("SHA256", "SHA256"),
+        ("HMAC<SHA256>.MAC", "HMAC.MAC"),
+    ]
+    assert sites[1].type_arguments == (SiteValue(0),)

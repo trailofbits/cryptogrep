@@ -55,6 +55,36 @@ def test_global_type_reference(tmp_path: Path) -> None:
     ]
 
 
+def test_type_parameters_hide_global_types(tmp_path: Path) -> None:
+    code = (
+        "function g<CryptoKey extends object>(k: CryptoKey): CryptoKey {\n"
+        "  const x: CryptoKey = k;\n"
+        "  return k;\n"
+        "}\n"
+        "const h = <CryptoKey,>(k: CryptoKey) => k;\n"
+        "class C<CryptoKey> { m(k: CryptoKey) {} n<Crypto>(c: Crypto) {} }\n"
+        "type A<CryptoKey> = { k: CryptoKey };\n"
+        "interface I<CryptoKey> { k: CryptoKey; m<Crypto>(c: Crypto): void }\n"
+        "type F = <CryptoKey>(k: CryptoKey) => void;\n"
+        "let k: CryptoKey;\n"
+    )
+    assert sites_of(tmp_path, code) == [("CryptoKey", "CryptoKey", GLOBAL)]
+
+
+def test_declare_binds_names(tmp_path: Path) -> None:
+    code = (
+        "export {};\n"
+        "declare const crypto: { subtle: { digest(a: string): void } };\n"
+        'crypto.subtle.digest("MD5");\n'
+        "declare var window: { crypto: number };\n"
+        "window.crypto;\n"
+        "declare class CryptoKey {}\n"
+        "let k: CryptoKey;\n"
+        "function f() { crypto.subtle; }\n"
+    )
+    assert sites_of(tmp_path, code) == []
+
+
 def test_let_rebinding_joins(tmp_path: Path) -> None:
     code = IMPORT + (
         'let h = createHash("a");\nif (c) h = other();\nh.update(d);\n'

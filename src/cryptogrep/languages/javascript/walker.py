@@ -344,6 +344,25 @@ class Walker:
             mutated = frozenset(mutated_names(nodes, self.data))
         return Frame(frozenset(names), suffix, self.function, captured, mutated)
 
+    def type_parameters(self, node: tree_sitter.Node) -> tuple[Frame, ...]:
+        """
+        Declares the type parameters of `node` (`<T>`), which hide types of
+        the same name, in a frame of their own; returns the frames before.
+        """
+        saved = self.frames
+        parameters = _field(node, "type_parameters")
+        if parameters is not None:
+            names = {
+                TYPE + self.text(name)
+                for parameter in parameters.named_children
+                if parameter.type == "type_parameter"
+                and (name := _field(parameter, "name")) is not None
+            }
+            if names:
+                frame = self.frame(names, parameters.start_byte, [parameters])
+                self.frames = (*self.frames, frame)
+        return saved
+
     # Sites.
 
     def record(
@@ -556,8 +575,15 @@ class Walker:
             return False
         if kind == "ambient_declaration":
             # `declare …` declares names for the type checker only: its
-            # types are type references.
-            yield from self.annotations(node, scope)
+            # types are type references, and its variables have their types.
+            inner = node.named_children[0] if node.named_children else None
+            if inner is not None and inner.type in (
+                "lexical_declaration",
+                "variable_declaration",
+            ):
+                yield from self.declaration(inner, scope)
+            else:
+                yield from self.annotations(node, scope)
             return False
         if kind in (
             "comment",
@@ -932,11 +958,13 @@ class Walker:
     def type_declaration(self, node: tree_sitter.Node, scope: Scope) -> Steps[None]:
         """`type A = T` (an alias of a catalog type), `interface I extends T`."""
         name = _field(node, "name")
+        saved = self.type_parameters(node)
         if node.type == "type_alias_declaration":
             value = _field(node, "value")
             found = None
             if value is not None:
                 found = yield from self.annotation(value, scope)
+            self.frames = saved
             if name is not None:
                 self.bind(TYPE + self.text(name), found or UNKNOWN, scope)
             return
@@ -949,6 +977,7 @@ class Walker:
                         local.embedded.append(found)
             elif child.type in ("object_type", "interface_body"):
                 yield from self.annotations(child, scope)
+        self.frames = saved
         if name is not None:
             self.bind(TYPE + self.text(name), local, scope)
 
@@ -1219,6 +1248,7 @@ class Walker:
         evaluates where it is defined, and schedules its body, which runs
         later.
         """
+        saved = self.type_parameters(node)
         parameters = _field(node, "parameters") or _field(node, "parameter")
         declared = yield from self.parameter_types(parameters, scope)
         returns: tuple[Type | None, ...] = ()
@@ -1241,6 +1271,7 @@ class Walker:
         function = Function(returns, key, infer)
         if self.recording:
             self.defer(node, scope, frames, declared, this, current)
+        self.frames = saved
         return function
 
     def parameter_types(
@@ -1418,6 +1449,7 @@ class Walker:
         """A class declaration or expression: a type of the file."""
         name = _field(node, "name")
         local = LocalType(self.text(name) if name is not None else "")
+        saved = self.type_parameters(node)
         for child in node.named_children:
             if child.type != "class_heritage":
                 continue
@@ -1466,6 +1498,7 @@ class Walker:
         if self.recording:
             self.uncollected.append((local, methods))
             self.deferred.extend(methods)
+        self.frames = saved
         return local
 
     def class_member(
@@ -1486,6 +1519,8 @@ class Walker:
             else:
                 name = self.property_name(name_node)
         if kind == "method_definition":
+            saved = self.type_parameters(member)
+            method_frames = self.frames
             parameters = _field(member, "parameters")
             declared = yield from self.parameter_types(parameters, scope)
             returns: tuple[Type | None, ...] = ()
@@ -1498,7 +1533,7 @@ class Walker:
 
                 def infer() -> Steps[Type | None]:
                     return self.infer(
-                        key, member, scope, frames, declared, instance, local
+                        key, member, scope, method_frames, declared, instance, local
                     )
 
             function = Function(returns, key, infer)
@@ -1513,7 +1548,10 @@ class Walker:
             elif name is not None and accessor is None:
                 local.methods[name] = function
             if self.recording:
-                self.defer(member, scope, frames, declared, instance, local, methods)
+                self.defer(
+                    member, scope, method_frames, declared, instance, local, methods
+                )
+            self.frames = saved
             return
         if kind in ("public_field_definition", "field_definition"):
             annotation = _field(member, "type")
@@ -2356,6 +2394,8 @@ class Walker:
             return None
         if kind == "type_query":
             return None
+        # Function types and method signatures may declare type parameters.
+        saved = self.type_parameters(node)
         for child in node.named_children:
             if child.type in ("identifier", "property_identifier", "type_parameter"):
                 if child.type == "type_parameter":
@@ -2364,6 +2404,7 @@ class Walker:
             if child.type in _STATEMENTS or child.type == "statement_block":
                 continue
             yield from self.annotation(child, scope)
+        self.frames = saved
         return None
 
     def nullish(self, node: tree_sitter.Node) -> bool:

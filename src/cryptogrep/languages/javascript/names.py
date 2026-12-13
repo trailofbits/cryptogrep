@@ -117,11 +117,13 @@ def parameter_names(node: tree_sitter.Node | None, data: bytes) -> list[str]:
 
 
 def _unwrapped(node: tree_sitter.Node) -> tree_sitter.Node:
-    """A declaration without the `export` around it."""
+    """A declaration without the `export` or `declare` around it."""
     if node.type == "export_statement":
         declaration = node.child_by_field_name("declaration")
         if declaration is not None:
-            return declaration
+            node = declaration
+    if node.type == "ambient_declaration" and node.named_children:
+        return node.named_children[0]
     return node
 
 
@@ -140,6 +142,7 @@ def block_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
         elif kind in CLASSES or kind in (
             "function_declaration",
             "generator_function_declaration",
+            "function_signature",
         ):
             if (name := node.child_by_field_name("name")) is not None:
                 names.add(node_text(data, name))
@@ -178,7 +181,7 @@ def var_names(nodes: list[tree_sitter.Node], data: bytes) -> set[str]:
             if declared is not None and declared.type == "var":
                 names.update(pattern_names(node.child_by_field_name("left"), data))
             pending.extend(node.named_children)
-        elif kind in NESTING:
+        elif kind in NESTING or kind == "ambient_declaration":
             pending.extend(node.named_children)
         elif kind == "for_statement":
             pending.extend(node.named_children)

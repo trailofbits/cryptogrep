@@ -307,3 +307,50 @@ def test_legacy_policy_flags_jca_names() -> None:
     assert code == 0
     actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
     assert actual == JAVA_STATUSES
+
+
+JAVASCRIPT = ROOT / "tests" / "fixtures" / "javascript"
+# The legacy rules that hold for each JavaScript finding that violates a
+# policy: old TLS versions, an RSA-1024 key, MD5, and JSON Web Tokens with
+# the algorithm none, also from options held in a variable.
+JAVASCRIPT_VIOLATIONS: dict[str, dict[tuple[int, str], str]] = {
+    "tls.mjs": {
+        (3, "tls.DEFAULT_MIN_VERSION"): "OLD-TLS",
+        (4, "minVersion"): "OLD-TLS",
+        (6, "minVersion"): "OLD-TLS",
+    },
+    "node.js": {
+        (5, 'createHash("md5").update(data).digest'): "BROKEN-HASH",
+        (5, 'createHash("md5").update'): "BROKEN-HASH",
+        (5, "createHash"): "BROKEN-HASH",
+        (14, "crypto.generateKeyPairSync"): "LOW-STRENGTH",
+        (15, "crypto.publicEncrypt"): "RSA-PKCS1V15-ENCRYPTION",
+    },
+    "jwt.ts": {
+        (6, "jwt.verify"): "UNSIGNED-JWT",
+        (13, 'new UnsecuredJWT({ sub: "1" }).encode'): "UNSIGNED-JWT",
+        (13, "UnsecuredJWT"): "UNSIGNED-JWT",
+        (18, "algorithm"): "UNSIGNED-JWT",
+        (18, "alg"): "UNSIGNED-JWT",
+    },
+}
+
+
+@pytest.mark.parametrize("name", sorted(JAVASCRIPT_VIOLATIONS))
+def test_legacy_policy_on_javascript(name: str) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(JAVASCRIPT / name),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == JAVASCRIPT_VIOLATIONS[name]

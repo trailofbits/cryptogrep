@@ -418,6 +418,24 @@ def test_changed_object_gives_no_field_sites(tmp_path: Path) -> None:
     assert [n for _, n, _ in field_sites(tmp_path, code)] == ["connect"]
 
 
+def test_intersection_with_one_catalog_type(tmp_path: Path) -> None:
+    code = (
+        "interface Extra { proxy: string }\n"
+        "const a: tls.ConnectionOptions & net.TcpNetConnectOpts & Extra = "
+        '{ host: "x", minVersion: "TLSv1" };\n'
+        "a.ciphers = c;\n"
+        "const b: tls.ConnectionOptions & tls.SecureContextOptions = "
+        '{ minVersion: "TLSv1" };\n'
+    )
+    assert field_sites(tmp_path, code) == [
+        ("tls.ConnectionOptions", "ConnectionOptions", ()),
+        ("minVersion", "ConnectionOptions.minVersion", (Literal("TLSv1"),)),
+        ("a.ciphers", "ConnectionOptions.ciphers", ()),
+        ("tls.ConnectionOptions", "ConnectionOptions", ()),
+        ("tls.SecureContextOptions", "SecureContextOptions", ()),
+    ]
+
+
 def test_field_write_carries_value(tmp_path: Path) -> None:
     code = (
         "let o: tls.ConnectionOptions;\n"

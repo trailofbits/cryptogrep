@@ -2278,8 +2278,9 @@ class Walker:
         """
         Walks a type annotation, recording the catalog types it names, and
         returns the type it gives a value: a catalog type or a class of the
-        file, also inside `T | undefined`, `Promise<T>` and the like. Other
-        unions, intersections and generic types give no type.
+        file, also inside `T | undefined`, `Promise<T>` and the like, or the
+        one catalog type of an intersection. Other unions, intersections and
+        generic types give no type.
         """
         return (yield from _nested(self.annotated(node, scope)))
 
@@ -2332,6 +2333,23 @@ class Walker:
                     continue
                 types.append((yield from self.annotation(member, scope)))
             return types[0] if len(types) == 1 else None
+        if kind == "intersection_type":
+            # A value of `A & B` is an A: with one catalog type among the
+            # members, its fields and methods are those of the value.
+            members = []
+            pending = [node]
+            while pending:
+                current = pending.pop()
+                if current.type == "intersection_type":
+                    pending.extend(reversed(current.named_children))
+                elif current.type != "comment":
+                    members.append(current)
+            listed: list[Symbol] = []
+            for member in members:
+                found = yield from self.annotation(member, scope)
+                if isinstance(found, Symbol) and self.catalog.is_type(found):
+                    listed.append(found)
+            return listed[0] if len(listed) == 1 else None
         if kind in ("predefined_type", "literal_type", "this_type", "comment"):
             if kind == "this_type":
                 return self.this

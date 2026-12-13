@@ -186,8 +186,8 @@ class Catalog:
         that a classification file covers symbols that catalogs in later
         directories add. Missing directories are ignored. Files in the
         `prevalidated` directories (the built-in catalogs, which the test
-        suite validates) skip the JSON Schema check, the slowest part of
-        loading.
+        suite validates) skip the JSON Schema check and the check of each
+        rule's facts against the registry, the slowest parts of loading.
         """
         existing = [directory for directory in directories if directory.is_dir()]
         for directory in existing:
@@ -292,6 +292,7 @@ class Catalog:
                 library,
                 library_symbols,
                 merged=check_schema,
+                facts=check_schema,
             )
             for rule in _rule_names(entry):
                 other = self._owners.get((key, rule))

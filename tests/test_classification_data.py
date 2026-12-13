@@ -56,8 +56,9 @@ def test_every_classification_file_loads() -> None:
 
 
 def test_every_classification_file_passes_the_full_checks() -> None:
-    # The scanner skips the schema and the checks of argument values merged
-    # with their classifications for the built-in catalogs; this runs both.
+    # The scanner skips the schema, the registry checks of facts and the
+    # checks of argument values merged with their classifications for the
+    # built-in catalogs; this runs them all.
     for language in available_languages():
         Catalog().add_dirs([BUILTIN_CATALOGS / language])
 

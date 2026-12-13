@@ -651,14 +651,16 @@ def check_rules(
     library: str = "",
     library_symbols: frozenset[str] = frozenset(),
     merged: bool = True,
+    facts: bool = True,
 ) -> None:
     """
     Checks a schema-valid module entry of a classification file against the
-    symbols that the library's catalogs declare for the module and against
-    the registry, and its argument rules against the file's `tables` and
-    the symbols of `library`. With `merged`, every argument value is also
-    checked merged with each classification that uses it. Raises
-    `CatalogError` with a message that starts with `source`.
+    symbols that the library's catalogs declare for the module and, with
+    `facts`, each rule's facts against the registry, and its argument rules
+    against the file's `tables` and the symbols of `library`. With
+    `merged`, every argument value is also checked merged with each
+    classification that uses it. Raises `CatalogError` with a message that
+    starts with `source`.
     """
     where = f"modules.{module}"
     for symbol in entry.get("symbols", {}):
@@ -684,7 +686,8 @@ def check_rules(
         else:
             rules.append((f"{where}.symbols.{name}", data))
     for path, data in rules:
-        _check_facts(data, registry, f"{source}: {path}")
+        if facts:
+            _check_facts(data, registry, f"{source}: {path}")
         if "arguments" in data:
             arguments = _Arguments(
                 tables or {}, library, library_symbols, registry, source, merged

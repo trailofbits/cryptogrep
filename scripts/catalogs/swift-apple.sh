@@ -5,13 +5,8 @@
 # symbol graphs of the iOS and macOS SDKs of the selected Xcode
 # (xcode-select). Each module's version names the SDKs; another Xcode gives
 # the API of its SDKs, and the diff shows what changed.
-# Run from the repository root on macOS: sh scripts/catalogs/swift-apple.sh
-#
-# Without Xcode, CryptoKit's names (except SecureEnclave's) can be had from
-# swift-crypto's Crypto module, which declares the same API (see
-# swift-cryptoextras.sh for building its symbol graphs). Security's and
-# CommonCrypto's Swift names cannot: Apple's open-source headers have the C
-# names only, and the Swift importer renames many Security names.
+# Run from the repository root on macOS with Xcode, which the build needs
+# (xcrun and the SDKs): sh scripts/catalogs/swift-apple.sh
 set -eu
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -19,7 +14,9 @@ ios=$(xcrun --show-sdk-path --sdk iphoneos)
 mac=$(xcrun --show-sdk-path --sdk macosx)
 iosv=$(xcrun --show-sdk-version --sdk iphoneos)
 macv=$(xcrun --show-sdk-version --sdk macosx)
-version="iOS $iosv SDK, macOS $macv SDK"
+iosb=$(xcrun --show-sdk-build-version --sdk iphoneos)
+macb=$(xcrun --show-sdk-build-version --sdk macosx)
+version="iOS $iosv SDK ($iosb), macOS $macv SDK ($macb)"
 for m in CryptoKit Security CommonCrypto; do
     mkdir -p "$tmp/graphs/$m/ios" "$tmp/graphs/$m/macos"
     xcrun swift-symbolgraph-extract -module-name $m -sdk "$ios" \
@@ -35,10 +32,10 @@ uv run cryptogrep build -l swift -n CommonCrypto --library-version "$version" \
     "$tmp/graphs/CommonCrypto" > "$tmp/commoncrypto-built.json"
 uv run cryptogrep build -l swift -n Security --library-version "$version" \
     "$tmp/graphs/Security" > "$tmp/security-all.json"
-# Security on macOS also has the CDSA APIs (with their OID tables, X.509
-# templates and GUIDs), code signing, authorization and sessions, and ASN.1
-# templates, which are not cryptographic uses; error codes are not uses
-# either.
+# Security on macOS also has the CDSA APIs (deprecated since macOS 10.7,
+# with their OID tables, X.509 templates and GUIDs), code signing,
+# authorization and sessions, and ASN.1 templates, which are left out;
+# error codes are not uses.
 uv run scripts/catalogs/edit.py drop "$tmp/security-all.json" \
     'Security.CSSM*' 'Security.cssm*' 'Security.kCSSM*' 'Security.MDS*' \
     'Security.oid*' 'Security.OID_*' 'Security.APPLE_*' 'Security.INTEL_*' \
@@ -46,9 +43,9 @@ uv run scripts/catalogs/edit.py drop "$tmp/security-all.json" \
     'Security.gGuid*' 'Security.SECURITY_TYPE_UNIFICATION' 'Security.SEC_OS_*' \
     'Security.SecCode*' 'Security.SecStaticCode*' 'Security.SecRequirement*' \
     'Security.SecCS*' 'Security.kSecCS*' 'Security.kSecCode*' \
-    'Security.SecGuest*' 'Security.kSecGuest*' 'Security.kSecCFError*' \
+    'Security.kSecGuest*' 'Security.kSecCFError*' \
     'Security.SecTask*' 'Security.Authorization*' 'Security.kAuthorization*' \
-    'Security.Session*' 'Security.SecAsn1*' 'Security.kSecAsn1*' \
+    'Security.Session*' 'Security.SecAsn1*' \
     'Security.SEC_ASN1*' 'Security.BER_*' 'Security.errSec*' 'Security.errSSL*' \
     'Security.errAuthorization*' 'Security.errSession*' \
     > "$tmp/security-built.json"
@@ -83,7 +80,19 @@ for name in security commoncrypto; do
     esac
     {
         grep "^$module/" "$tmp/headers.txt"
-        sed 's|.*|&/&.h|' "$tmp/$name-paths.txt"
+        # The umbrella header of each module that makes it visible, if the
+        # module has one (SwiftUI has none).
+        while read -r m; do
+            for frameworks in "$ios/System/Library/Frameworks" \
+                "$mac/System/Library/Frameworks" \
+                "$(xcrun --show-sdk-platform-path --sdk iphoneos)/Developer/Library/Frameworks" \
+                "$(xcrun --show-sdk-platform-path --sdk macosx)/Developer/Library/Frameworks"; do
+                if [ -f "$frameworks/$m.framework/Headers/$m.h" ]; then
+                    echo "$m/$m.h"
+                    break
+                fi
+            done
+        done < "$tmp/$name-paths.txt"
     } > "$tmp/$name-headers.txt"
     uv run scripts/catalogs/apple_c.py catalog "$tmp/graphs/$module" "$tmp/$name.json" \
         "$module/$module.h" "$tmp/$name-headers.txt" > "$tmp/cpp-$name.json"

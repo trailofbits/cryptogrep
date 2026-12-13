@@ -3,7 +3,7 @@
     "version": 3,
     "modules": {
         "CryptoKit": {
-            "version": "iOS 27.2 SDK, macOS 27.2 SDK",
+            "version": "iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)",
             "paths": [
                 "Crypto",
                 "CryptoKit"

@@ -251,7 +251,7 @@ Options for every language:
   outside the library (`CCAlgorithm = UInt32`). Deprecated symbols stay.
 - `scripts/catalogs/swift-apple.sh` builds the CryptoKit, Security and
   CommonCrypto catalogs from the iOS and macOS SDKs of the selected Xcode.
-  Each module's `version` names the SDKs (`iOS 27.2 SDK, macOS 27.2 SDK`).
+  Each module's `version` names the SDKs (`iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)`).
   Another Xcode gives the catalogs of its SDKs, and the diff shows the API
   change.
   - It drops the parts of Security that are not cryptographic uses: CDSA,

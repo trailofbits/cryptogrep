@@ -8,7 +8,7 @@ from cryptogrep.catalog import Catalog
 from cryptogrep.model import Symbol
 
 SWIFT = Path(__file__).parent.parent / "src" / "cryptogrep" / "catalogs" / "swift"
-VERSION = "iOS 27.2 SDK, macOS 27.2 SDK"
+VERSION = "iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)"
 
 
 def swift_catalog() -> Catalog:

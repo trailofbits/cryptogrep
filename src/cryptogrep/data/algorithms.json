@@ -419,7 +419,13 @@
                 "AES-SIV": {
                     "primitive": "aead",
                     "mode": "siv",
-                    "source": "RFC 5297"
+                    "strength": "double-length",
+                    "key_sizes": [
+                        256,
+                        384,
+                        512
+                    ],
+                    "source": "RFC 5297, section 2.2"
                 },
                 "AES-128-CBC-HMAC-SHA-256": {
                     "primitive": "aead",

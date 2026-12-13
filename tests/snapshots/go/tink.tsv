@@ -280,7 +280,7 @@ github.com/tink-crypto/tink-go/v2/core/registry	PrivateKeyManager.TypeURL		libra
 github.com/tink-crypto/tink-go/v2/core/registry	RegisterKMSClient		library				default
 github.com/tink-crypto/tink-go/v2/core/registry	RegisterKeyManager		library				default
 github.com/tink-crypto/tink-go/v2/core/registry	UnregisterKeyManager		library				default
-github.com/tink-crypto/tink-go/v2/daead	AESSIVKeyTemplate	AES-256-SIV	AEAD		256	primitive=aead;key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/daead	AESSIVKeyTemplate	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
 github.com/tink-crypto/tink-go/v2/daead	New		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:New
 github.com/tink-crypto/tink-go/v2/daead	NewWithConfig		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:New
 github.com/tink-crypto/tink-go/v2/daead/aessiv	Key	AES-SIV	secret key			key_bits=set-elsewhere;related_material=secret-key	symbol
@@ -304,11 +304,11 @@ github.com/tink-crypto/tink-go/v2/daead/aessiv	VariantCrunchy		library				symbol
 github.com/tink-crypto/tink-go/v2/daead/aessiv	VariantNoPrefix		library				symbol
 github.com/tink-crypto/tink-go/v2/daead/aessiv	VariantTink		library				symbol
 github.com/tink-crypto/tink-go/v2/daead/aessiv	VariantUnknown		library				symbol
-github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV	AES-256-SIV	AEAD		256	primitive=aead;key_bits=256	symbol
-github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV.DecryptDeterministically	AES-256-SIV	AEAD	decrypt	256	primitive=aead;key_bits=256	symbol
-github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV.EncryptDeterministically	AES-256-SIV	AEAD	encrypt	256	primitive=aead;key_bits=256	symbol
-github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIVKeySize	AES-256-SIV	AEAD	inspect	256	primitive=aead;key_bits=256	symbol
-github.com/tink-crypto/tink-go/v2/daead/subtle	NewAESSIV	AES-256-SIV	AEAD		256	primitive=aead;key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
+github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV.DecryptDeterministically	AES-256-SIV	AEAD	decrypt	256	primitive=aead;key_bits=512	symbol
+github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIV.EncryptDeterministically	AES-256-SIV	AEAD	encrypt	256	primitive=aead;key_bits=512	symbol
+github.com/tink-crypto/tink-go/v2/daead/subtle	AESSIVKeySize	AES-256-SIV	AEAD	inspect	256	primitive=aead;key_bits=512	symbol
+github.com/tink-crypto/tink-go/v2/daead/subtle	NewAESSIV	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
 github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Key_Template	HPKE-P-256-SHA-256	public-key encryption		128	primitive=public-key-encryption;curve=P-256;hash=SHA-256	symbol
 github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_128_GCM_Raw_Key_Template	HPKE-P-256-SHA-256	public-key encryption		128	primitive=public-key-encryption;curve=P-256;hash=SHA-256	symbol
 github.com/tink-crypto/tink-go/v2/hybrid	DHKEM_P256_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template	HPKE-P-256-SHA-256	public-key encryption		128	primitive=public-key-encryption;curve=P-256;hash=SHA-256	symbol
@@ -1528,9 +1528,9 @@ github.com/tink-crypto/tink-go/v2/tink	Version		library				symbol
 github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv	NewParameters #1 integer → key_bits	AES-GCM-SIV	AEAD			primitive=aead;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize #1 integer → key_bits	AES		validate		key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	Primitive #1 table type-urls					primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 32	AES-128-SIV	AEAD		128	primitive=aead;key_bits=128	symbol
-github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 48	AES-192-SIV	AEAD		192	primitive=aead;key_bits=192	symbol
-github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 64	AES-256-SIV	AEAD		256	primitive=aead;key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 32	AES-128-SIV	AEAD		128	primitive=aead;key_bits=256	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 48	AES-192-SIV	AEAD		192	primitive=aead;key_bits=384	symbol
+github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 64	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	GetCurve #1 'EllipticCurveType_NIST_P256'	P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	GetCurve #1 'EllipticCurveType_NIST_P384'	P-384	domain parameters		192	curve=P-384;related_material=domain-parameters	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	GetCurve #1 'EllipticCurveType_NIST_P521'	P-521	domain parameters		256	curve=P-521;related_material=domain-parameters	symbol

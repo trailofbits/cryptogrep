@@ -1739,7 +1739,7 @@
                 "AESSIVKeyTemplate": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
                 }
             }
@@ -1764,13 +1764,13 @@
                         "1": {
                             "integers": {
                                 "32": {
-                                    "key_bits": 128
+                                    "key_bits": 256
                                 },
                                 "48": {
-                                    "key_bits": 192
+                                    "key_bits": 384
                                 },
                                 "64": {
-                                    "key_bits": 256
+                                    "key_bits": 512
                                 }
                             }
                         }
@@ -1886,30 +1886,30 @@
                 "NewAESSIV": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
                 },
                 "AESSIV": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256
+                    "key_bits": 512
                 },
                 "AESSIV.DecryptDeterministically": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "operation": "decrypt"
                 },
                 "AESSIV.EncryptDeterministically": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "operation": "encrypt"
                 },
                 "AESSIVKeySize": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "operation": "inspect"
                 }
             }

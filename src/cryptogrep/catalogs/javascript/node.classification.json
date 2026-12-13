@@ -6423,7 +6423,7 @@
                 "AES-128-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 128
+                    "key_bits": 256
                 },
                 "AES-128-WRAP": {
                     "algorithm": "AES-KW",
@@ -6513,7 +6513,7 @@
                 "AES-192-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 192
+                    "key_bits": 384
                 },
                 "AES-192-WRAP": {
                     "algorithm": "AES-KW",
@@ -6608,7 +6608,7 @@
                 "AES-256-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 256
+                    "key_bits": 512
                 },
                 "AES-256-WRAP": {
                     "algorithm": "AES-KW",

@@ -49,8 +49,8 @@
             ]
         },
         "strength": {
-            "description": "How the security strength follows from the parameters: the effective key length (symmetric), the Triple DES keying option (tdea: SP 800-57 Part 1 Rev. 5, Table 2), the modulus length (modulus: Table 2) or the curve (curve).",
-            "enum": ["symmetric", "tdea", "modulus", "curve"]
+            "description": "How the security strength follows from the parameters: the effective key length (symmetric), half the key length for a key made of two keys of equal length (double-length: SIV), the Triple DES keying option (tdea: SP 800-57 Part 1 Rev. 5, Table 2), the modulus length (modulus: Table 2) or the curve (curve).",
+            "enum": ["symmetric", "double-length", "tdea", "modulus", "curve"]
         },
         "bits": {"description": "A length in bits. Key lengths are effective lengths, without parity bits (DES is 56).", "type": "integer", "minimum": 1},
         "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
@@ -122,6 +122,13 @@
                 "primitive": {
                     "description": "Narrows the family's primitives for this variant.",
                     "$ref": "#/$defs/primitive"
+                },
+                "key_sizes": {
+                    "description": "The key lengths of a variant whose keys differ from its family's (AES-SIV's are twice as long).",
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/bits"}
                 }
             }
         },

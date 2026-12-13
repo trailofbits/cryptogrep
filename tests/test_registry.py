@@ -278,6 +278,11 @@ def test_variants_inherit_family_facts() -> None:
         ("SHA-1", None, None, None),
         ("SHA-256", None, None, None),
         ("HMAC-SHA-256", None, None, None),
+        # RFC 5297, section 2.2: two keys of half the length each.
+        ("AES-SIV", 512, None, 256),
+        ("AES-SIV", 256, None, 128),
+        ("AES-SIV", 128, None, None),
+        ("AES-SIV", None, None, None),
     ],
 )
 def test_security_bits(
@@ -417,6 +422,9 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("AES-128-CBC-HMAC-SHA-256", 256, False),
         ("RSA", 1000, True),
         ("ECDSA", 256, True),
+        ("AES-SIV", 384, True),
+        ("AES-SIV", 512, True),
+        ("AES-SIV", 192, False),
     ],
 )
 def test_is_key_length(id: str, key_bits: int, expected: bool) -> None:
@@ -695,7 +703,7 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "AES-CBC-CTS": ("symmetric", None, None, None),
     "AES-OCB": ("symmetric", None, None, None),
     "AES-EAX": ("symmetric", None, None, None),
-    "AES-SIV": ("symmetric", None, None, None),
+    "AES-SIV": ("double-length", None, None, None),
     "AES-128-CBC-HMAC-SHA-256": ("symmetric", None, 128, None),
     "AES-192-CBC-HMAC-SHA-384": ("symmetric", None, 192, None),
     "AES-256-CBC-HMAC-SHA-512": ("symmetric", None, 256, None),
@@ -812,6 +820,7 @@ GROUP_KEY_BITS = {
 # algorithm accepts only its key_bits, or any length.
 KEY_LENGTHS = {
     "AES": ((128, 192, 256), None),
+    "AES-SIV": ((256, 384, 512), None),
     "ARIA": ((128, 192, 256), None),
     "CAMELLIA": ((128, 192, 256), None),
     "Twofish": ((128, 192, 256), None),

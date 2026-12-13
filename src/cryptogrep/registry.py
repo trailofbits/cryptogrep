@@ -253,6 +253,8 @@ class Registry:
             return None if key_bits is None else TDEA_STRENGTHS.get(key_bits)
         if algorithm.strength == "symmetric":
             return key_bits
+        if algorithm.strength == "double-length":
+            return None if key_bits is None else key_bits // 2
         if algorithm.strength == "modulus" and key_bits is not None:
             return modulus_strength(key_bits)
         if algorithm.strength == "curve" and curve is not None:
@@ -263,6 +265,7 @@ class Registry:
         """
         Whether `key_bits` is an effective key length of algorithm `id`: its
         own key length if it fixes one, else one its strength rule accepts.
+        A variant that lists its own key lengths (AES-SIV) accepts those.
         Algorithms whose strength depends on something else (a curve) or that
         list no key lengths accept any; a family with `max_key_bits` accepts
         any up to it.
@@ -272,6 +275,8 @@ class Registry:
             return key_bits == algorithm.key_bits
         if algorithm.strength == "tdea":
             return key_bits in TDEA_STRENGTHS
+        if algorithm.key_sizes:
+            return key_bits in algorithm.key_sizes
         if algorithm.strength == "symmetric":
             family = self._algorithms[algorithm.family]
             if family.max_key_bits is not None:
@@ -304,7 +309,7 @@ def _algorithm(
         family=family_id,
         primitives=frozenset(primitives),
         basis=frozenset([basis] if isinstance(basis, str) else basis),
-        key_sizes=tuple(family.get("key_sizes", ())) if id == family_id else (),
+        key_sizes=tuple(entry.get("key_sizes", ())),
         max_key_bits=family.get("max_key_bits") if id == family_id else None,
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),

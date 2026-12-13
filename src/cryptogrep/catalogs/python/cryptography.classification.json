@@ -3953,13 +3953,13 @@
                         "1": {
                             "integers": {
                                 "256": {
-                                    "key_bits": 128
+                                    "key_bits": 256
                                 },
                                 "384": {
-                                    "key_bits": 192
+                                    "key_bits": 384
                                 },
                                 "512": {
-                                    "key_bits": 256
+                                    "key_bits": 512
                                 }
                             }
                         }

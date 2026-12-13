@@ -381,6 +381,12 @@ def found(data: dict[str, Any]) -> Classification:
             {"asset_type": "utility", "operation": "compare"},
             ("", "utility", "compare", ""),
         ),
+        # An AES-SIV key is two AES keys: named by each, half the strength.
+        (
+            {"primitive": "aead", "algorithm": "AES-SIV", "key_bits": 512},
+            ("AES-256-SIV", "AEAD", "", "256"),
+        ),
+        ({"primitive": "aead", "algorithm": "AES-SIV"}, ("AES-SIV", "AEAD", "", "")),
         ({}, ("", "library", "", "")),
         ({"note": "memory management"}, ("", "library", "", "")),
     ],

@@ -13467,7 +13467,7 @@
                 "NID_aes_128_siv": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 128,
+                    "key_bits": 256,
                     "note": "identifies the cipher; two 128-bit AES keys"
                 },
                 "NID_aes_128_xts": {
@@ -13551,7 +13551,7 @@
                 "NID_aes_192_siv": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 192,
+                    "key_bits": 384,
                     "note": "identifies the cipher; two 192-bit AES keys"
                 },
                 "NID_aes_256_cbc": {
@@ -13629,7 +13629,7 @@
                 "NID_aes_256_siv": {
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
-                    "key_bits": 256,
+                    "key_bits": 512,
                     "note": "identifies the cipher; two 256-bit AES keys"
                 },
                 "NID_aes_256_xts": {
@@ -31192,7 +31192,7 @@
                 "AES-128-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 128
+                    "key_bits": 256
                 },
                 "AES-128-WRAP": {
                     "algorithm": "AES-KW",
@@ -31282,7 +31282,7 @@
                 "AES-192-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 192
+                    "key_bits": 384
                 },
                 "AES-192-WRAP": {
                     "algorithm": "AES-KW",
@@ -31377,7 +31377,7 @@
                 "AES-256-SIV": {
                     "algorithm": "AES-SIV",
                     "primitive": "aead",
-                    "key_bits": 256
+                    "key_bits": 512
                 },
                 "AES-256-WRAP": {
                     "algorithm": "AES-KW",

@@ -55,6 +55,8 @@ vocabulary.
 The security strength in bits. It comes from NIST where NIST gives one
 (SP 800-57, SP 800-186). A secret key that names no algorithm, such as
 CryptoKit's `SymmetricKey(size: .bits256)`, has its length: `256`.
+An AES-SIV key is two AES keys of equal length, so a 512-bit key shows
+as `AES-256-SIV` with `256` (RFC 5297, section 2.2).
 
 The cell is empty:
 

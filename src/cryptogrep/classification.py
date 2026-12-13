@@ -328,6 +328,7 @@ class Classification:
             return bits
         needs = {
             "symmetric": [self.key_bits],
+            "double-length": [self.key_bits],
             "tdea": [self.key_bits],
             "modulus": [self.key_bits, self.group],
             "curve": [self.curve],
@@ -1152,6 +1153,11 @@ def algorithm_name(c: Classification, id: str, registry: Registry) -> str:
             algorithm.family
         ):
             name = f"{algorithm.family}-{c.key_bits}{id[len(algorithm.family) :]}"
+        elif algorithm.strength == "double-length" and id.startswith(algorithm.family):
+            # Named by the length of each of its two keys: a 512-bit
+            # AES-SIV key is AES-256-SIV.
+            half = c.key_bits // 2
+            name = f"{algorithm.family}-{half}{id[len(algorithm.family) :]}"
         elif algorithm.strength == "modulus":
             name = f"{name}-{c.key_bits}"
     if isinstance(c.mode, str) and algorithm.mode is None:

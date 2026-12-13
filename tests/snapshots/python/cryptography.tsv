@@ -1125,9 +1125,9 @@ cryptography.hazmat.primitives.ciphers.aead	AESCCM.generate_key #1 integer → k
 cryptography.hazmat.primitives.ciphers.aead	AESGCM.generate_key #1 integer → key_bits	AES-GCM	AEAD	generate-key		primitive=aead;key_bits=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.ciphers.aead	AESGCMSIV.generate_key #1 integer → key_bits	AES-GCM-SIV	AEAD	generate-key		primitive=aead;key_bits=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.ciphers.aead	AESOCB3.generate_key #1 integer → key_bits	AES-OCB	AEAD	generate-key		primitive=aead;key_bits=selected-by-argument:1	symbol
-cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 256	AES-128-SIV	AEAD	generate-key	128	primitive=aead;key_bits=128	symbol
-cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 384	AES-192-SIV	AEAD	generate-key	192	primitive=aead;key_bits=192	symbol
-cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 512	AES-256-SIV	AEAD	generate-key	256	primitive=aead;key_bits=256	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 256	AES-128-SIV	AEAD	generate-key	128	primitive=aead;key_bits=256	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 384	AES-192-SIV	AEAD	generate-key	192	primitive=aead;key_bits=384	symbol
+cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 512	AES-256-SIV	AEAD	generate-key	256	primitive=aead;key_bits=512	symbol
 cryptography.hazmat.primitives.cmac	CMAC #1 AES	AES-CMAC	MAC	authenticate		primitive=mac;key_bits=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.cmac	CMAC #1 AES128	AES-128-CMAC	MAC	authenticate	128	primitive=mac;key_bits=128	symbol
 cryptography.hazmat.primitives.cmac	CMAC #1 AES256	AES-256-CMAC	MAC	authenticate	256	primitive=mac;key_bits=256	symbol

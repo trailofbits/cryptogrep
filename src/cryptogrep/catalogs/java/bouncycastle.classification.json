@@ -20841,6 +20841,9 @@
                 "OPRFHashToScalar": {
                     "note": "maps expanded bytes to a scalar for OPRFs (RFC 9497); the hash is recorded where the message is expanded"
                 },
+                "OPRFHashToScalar.process": {
+                    "note": "maps expanded bytes to a scalar for OPRFs (RFC 9497); the hash is recorded where the message is expanded"
+                },
                 "SqrtRatioCalculator": {
                     "note": "square roots in a field, for hashing to curves (RFC 9380)"
                 }

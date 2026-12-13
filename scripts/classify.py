@@ -158,7 +158,9 @@ def tokens(name: str) -> list[str]:
 
 
 # Registry names that are also ordinary words in symbols (`Capability.NONE`).
-WORDS = frozenset({normalise("none")})
+# Words that are also registry names: `none`, and `arc` (an OID arc, as in
+# Bouncy Castle's `TrustAnchorIDs.LOGS_ARC`, not the ARC credentials).
+WORDS = frozenset({normalise("none"), normalise("arc")})
 
 
 def named_algorithms(name: str, registry: Registry) -> list[str]:

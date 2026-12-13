@@ -4106,7 +4106,7 @@ org.bouncycastle.crypto.hash2curve	MapToCurve.process		library				prefix:MapToCu
 org.bouncycastle.crypto.hash2curve	MessageExpansion		hash			primitive=hash;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.hash2curve	MessageExpansion.expandMessage		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.hash2curve	OPRFHashToScalar		library				symbol
-org.bouncycastle.crypto.hash2curve	OPRFHashToScalar.process		library				prefix:OPRFHashToScalar.
+org.bouncycastle.crypto.hash2curve	OPRFHashToScalar.process		library				symbol
 org.bouncycastle.crypto.hash2curve	SqrtRatioCalculator		library				symbol
 org.bouncycastle.crypto.hash2curve	SqrtRatioCalculator.sqrtRatio		library				prefix:SqrtRatioCalculator.
 org.bouncycastle.crypto.hash2curve.data	AffineXY		library				symbol

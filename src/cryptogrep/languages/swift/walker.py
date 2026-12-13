@@ -1274,6 +1274,11 @@ class Walker:
             symbol = ref.symbol
             if self.catalog.declares(symbol):
                 site = self.record(symbol, node, receiver=ref.receiver)
+                if ref.receiver is not None:
+                    # A property of a value of a generic type has its type
+                    # arguments, as a method does.
+                    owner = self.sites[ref.receiver.site]
+                    self.type_arguments(site, owner.type_arguments)
                 return Value(self.catalog.field_type(symbol), site)
         return UNKNOWN
 
@@ -1798,8 +1803,8 @@ class Walker:
             arguments = callee.type_arguments
             receiver = target.receiver if isinstance(target, Member) else None
             if not arguments and receiver is not None:
-                # A method of a value of a generic type has its type
-                # arguments: `h.update` on `HMAC<SHA256>(key: k)`.
+                # A method of a value that a call with type arguments
+                # made has them: `h.update` on `HMAC<SHA256>(key: k)`.
                 arguments = self.sites[receiver.site].type_arguments
             self.type_arguments(site, arguments)
         values: list[Argument | None] = []

@@ -40,6 +40,7 @@ APPLE: dict[str, dict[str, Any]] = {
                 "HMAC.authenticationCode",
                 "HMAC.update",
                 "HMAC.MAC",
+                "HMAC.MAC.byteCount",
                 "SymmetricKey",
                 "SymmetricKey.bitCount",
                 "SymmetricKeySize",
@@ -95,6 +96,7 @@ APPLE: dict[str, dict[str, Any]] = {
             },
             "returns": {
                 "SHA256.hash": [ref(CRYPTOKIT, "SHA256Digest")],
+                "HMAC.authenticationCode": [ref(CRYPTOKIT, "HMAC.MAC")],
                 "SHA256.finalize": [ref(CRYPTOKIT, "SHA256Digest")],
                 "AES.GCM.seal": [ref(CRYPTOKIT, "AES.GCM.SealedBox")],
                 "P256.KeyAgreement.PrivateKey.sharedSecretFromKeyAgreement": [

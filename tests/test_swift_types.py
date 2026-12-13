@@ -306,3 +306,17 @@ def test_nested_types_keep_the_type_arguments(tmp_path: Path) -> None:
         ("HMAC<SHA256>.MAC", "HMAC.MAC"),
     ]
     assert sites[1].type_arguments == (SiteValue(0),)
+
+
+def test_type_arguments_carry_to_properties_of_the_value(tmp_path: Path) -> None:
+    code = CK + (
+        "let m = HMAC<SHA256>.authenticationCode(for: d, using: k)\n"
+        "let n = m.byteCount\n"
+    )
+    sites = scanned_sites(tmp_path, code)
+    assert [s.target.name for s in sites] == [
+        "SHA256",
+        "HMAC.authenticationCode",
+        "HMAC.MAC.byteCount",
+    ]
+    assert sites[2].type_arguments == (SiteValue(0),)

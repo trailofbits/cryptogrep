@@ -200,3 +200,27 @@ def test_extension_of_an_unknown_type_is_walked(tmp_path: Path) -> None:
         ("SHA256.hash", "SHA256.hash"),
         ("key.bitCount", "SymmetricKey.bitCount"),
     ]
+
+
+def test_types_nested_in_extensions_are_walked(tmp_path: Path) -> None:
+    code = CK + (
+        "extension Other {\n"
+        "  enum Inner { static func f() -> Data { Data(SHA256.hash(data: d)) } }\n"
+        "}\n"
+        "struct Local {}\n"
+        "extension Local {\n"
+        "  struct N { let k: SymmetricKey; func g() { _ = SHA512.hash(data: d) } }\n"
+        "}\n"
+        "extension SymmetricKey {\n"
+        "  struct M { func h() { _ = SHA256.hash(data: d) } }\n"
+        "}\n"
+        "func f(n: Local.N) { _ = n.k.bitCount }\n"
+    )
+    assert names_of(tmp_path, code) == [
+        ("SymmetricKey", "SymmetricKey"),
+        ("SymmetricKey", "SymmetricKey"),
+        ("SHA256.hash", "SHA256.hash"),
+        ("SHA512.hash", "HashFunction.hash"),
+        ("SHA256.hash", "SHA256.hash"),
+        ("n.k.bitCount", "SymmetricKey.bitCount"),
+    ]

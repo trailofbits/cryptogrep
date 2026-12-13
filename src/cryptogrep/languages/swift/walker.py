@@ -539,12 +539,6 @@ class Walker:
         `nodes`, and gives the file's functions and properties their
         declared types.
         """
-        everything: list[SwiftType] = []
-        pending = list(declared)
-        while pending:
-            cls = pending.pop(0)
-            everything.append(cls)
-            pending.extend(cls.types.values())
         for node in nodes:
             if node.type == "typealias_declaration":
                 self.alias(node, scope, record=False)
@@ -552,6 +546,14 @@ class Walker:
             if node.type in TYPE_DECLARATIONS and _keyword(node) == "extension":
                 self.extend(node, scope)
         extensions = [*self.extensions.values(), *self.unknown_extensions.values()]
+        # Types nested in extensions are declared by `extend`.
+        everything: list[SwiftType] = []
+        pending = [*declared, *(n for e in extensions for n in e.types.values())]
+        while pending:
+            cls = pending.pop(0)
+            if cls not in everything:
+                everything.append(cls)
+                pending.extend(cls.types.values())
         for cls in everything + extensions:
             self.fill(cls)
         for node in nodes:
@@ -567,23 +569,25 @@ class Walker:
             return None
         found = self.type_of(name, scope, record=False)
         if isinstance(found, SwiftType):
-            found.nodes.append(node)
-            return found
-        if not isinstance(found, Symbol):
+            cls = found
+        elif not isinstance(found, Symbol):
             # A type the file does not see: its members are still the
             # file's, and its bodies are walked.
-            cls = SwiftType(name=self.text(name), scope=Scope(scope), nodes=[node])
+            cls = SwiftType(name=self.text(name), scope=Scope(scope))
             self.type_scopes[id(cls.scope)] = cls
             self.unknown_extensions[_key(node)] = cls
-            return cls
-        cls = self.extensions.get(found.name)
-        if cls is None:
-            cls = SwiftType(name=found.name, scope=Scope(scope), extended=found)
-            cls.embedded.append(found)
-            self.type_scopes[id(cls.scope)] = cls
-            self.extensions[found.name] = cls
+        else:
+            existing = self.extensions.get(found.name)
+            if existing is None:
+                existing = SwiftType(
+                    name=found.name, scope=Scope(scope), extended=found
+                )
+                existing.embedded.append(found)
+                self.type_scopes[id(existing.scope)] = existing
+                self.extensions[found.name] = existing
+            cls = existing
+            self.declare_generics(node, cls.scope)
         cls.nodes.append(node)
-        self.declare_generics(node, cls.scope)
         for member in _members(_body(node)):
             if member.type in TYPE_DECLARATIONS and _keyword(member) != "extension":
                 nested = self.declare_type(member, cls.scope, cls.name)

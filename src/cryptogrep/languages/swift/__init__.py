@@ -52,10 +52,11 @@ class Plugin(LanguagePlugin):
             types: dict[str, GraphType] = {}
             extended: set[str] = set()
             for path in sorted(root.rglob("*.symbols.json")):
-                extended |= extended_modules(path)
                 try:
-                    types.update(graph_types(read_graph(path)))
+                    data = read_graph(path)
                 except OSError:
                     continue  # building reports the file when it reads it
+                types.update(graph_types(data))
+                extended |= extended_modules(path, data)
             self._types[root] = types, frozenset(extended)
         return self._types[root]

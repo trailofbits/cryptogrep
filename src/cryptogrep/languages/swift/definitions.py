@@ -53,9 +53,18 @@ class GraphType:
     alias_of: str | None = None
 
 
-def extended_modules(path: Path) -> frozenset[str]:
-    """The modules whose types a graph named `A@B.symbols.json` extends: B."""
-    return frozenset(path.name.removesuffix(".symbols.json").split("@")[1:])
+def extended_modules(path: Path, data: dict[str, Any]) -> frozenset[str]:
+    """
+    The modules whose types a graph named `A@B.symbols.json` extends: B,
+    if the graph adds public names to B's types (not only members that
+    the standard library gives them).
+    """
+    for symbol in data["symbols"]:
+        usr = symbol.get("identifier", {}).get("precise", "")
+        public = symbol.get("accessLevel", "public") in ("public", "open")
+        if public and SYNTHESIZED not in usr:
+            return frozenset(path.name.removesuffix(".symbols.json").split("@")[1:])
+    return frozenset()
 
 
 def read_graph(path: Path) -> dict[str, Any]:
@@ -146,7 +155,7 @@ class SymbolGraph:
         self.module: str = self.data["module"]["name"]
         own = graph_types(self.data)
         self.types = {**types, **own}
-        self.extended = extended | extended_modules(path)
+        self.extended = extended | extended_modules(path, self.data)
         platform = self.data["module"].get("platform", {})
         system = platform.get("operatingSystem", {}).get("name", "")
         self.platform = {"ios": "iOS", "macosx": "macOS", "macos": "macOS"}.get(
@@ -268,10 +277,15 @@ class SymbolGraph:
         return True
 
     def own_origin(self, usr: str) -> bool:
-        """Whether a USR is the graph's own module's or a C declaration."""
+        """
+        Whether a USR is a C declaration's, or the graph's own module's or
+        a module's that the library extends (CryptoKit's `HashFunction.hash`
+        on CryptoExtras' `SHA512256`).
+        """
         if usr.startswith("c:"):
             return True
-        return self.usr_module(usr) == self.module
+        module = self.usr_module(usr)
+        return module == self.module or module in self.extended
 
     @staticmethod
     def usr_module(usr: str) -> str | None:
@@ -313,7 +327,10 @@ class SymbolGraph:
                 0,
             )
             found = self.resolve(fragments[start:], owner)
-            types.append(frozenset() if found is None else frozenset({found}))
+            # Only the library's own types can be a catalog's parameter
+            # types; any other type is no object of it.
+            own = found is not None and found.module == self.module
+            types.append(frozenset({found}) if own and found else frozenset())
         return labels, tuple(types)
 
     def resolve(self, fragments: list[dict[str, Any]], owner: str) -> TypeRef | None:
@@ -327,7 +344,14 @@ class SymbolGraph:
         spelled = re.sub(r"^(inout |__owned |borrowing |consuming )", "", spelled)
         if not NAMED_TYPE.fullmatch(spelled):
             return None
-        names = [f for f in fragments if f.get("kind") == "typeIdentifier"]
+        names: list[dict[str, Any]] = []
+        depth = 0
+        for fragment in fragments:
+            if fragment.get("kind") == "typeIdentifier" and depth == 0:
+                names.append(fragment)
+            elif fragment.get("kind") == "text":
+                spelling = fragment.get("spelling", "")
+                depth += spelling.count("<") - spelling.count(">")
         if not names:
             return None
         if names[0].get("spelling") == "Self" and owner:
@@ -379,7 +403,15 @@ def _value_fragments(symbol: dict[str, Any]) -> list[dict[str, Any]]:
         elif start is not None and ("{" in spelling or "=" in spelling):
             end = index
             break
-    return [] if start is None else fragments[start:end]
+    if start is None:
+        return []
+    found = list(fragments[start:end])
+    if end < len(fragments):
+        spelling = fragments[end].get("spelling", "")
+        head = spelling.split("{")[0].split("=")[0]
+        if head.strip():
+            found.append({**fragments[end], "spelling": head})
+    return found
 
 
 def _void(symbol: dict[str, Any]) -> bool:

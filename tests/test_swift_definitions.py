@@ -655,3 +655,111 @@ def test_references_to_an_extended_module_from_any_graph(tmp_path: Path) -> None
     assert modules["CryptoExtras"]["returns"]["KDF.deriveKey"] == [
         {"module": "CryptoKit", "name": "SymmetricKey"}
     ]
+
+
+def test_modules_extended_only_by_hidden_members_do_not_count(tmp_path: Path) -> None:
+    rsa = "s:12CryptoExtras4_RSAO7SigningO10PrivateKeyV"
+    key_size = "s:12CryptoExtras4_RSAO7SigningO7KeySizeV"
+    own = graph(
+        "CryptoExtras",
+        [
+            symbol("swift.struct", ["_RSA", "Signing", "PrivateKey"], rsa),
+            symbol("swift.struct", ["_RSA", "Signing", "KeySize"], key_size),
+            symbol(
+                "swift.init",
+                ["_RSA", "Signing", "PrivateKey", "init(keySize:)"],
+                f"{rsa}7keySize",
+                parameters=[param("keySize", ref("KeySize", key_size))],
+            ),
+            symbol(
+                "swift.init",
+                ["_RSA", "Signing", "PrivateKey", "init(n:)"],
+                f"{rsa}1n",
+                parameters=[
+                    param(
+                        "n",
+                        frag("keyword", "some"),
+                        text(" "),
+                        ref("ContiguousBytes", "s:10Foundation15ContiguousBytesP"),
+                    )
+                ],
+            ),
+        ],
+    )
+    # Foundation's graph holds only members of the standard library.
+    foundation = graph(
+        "CryptoExtras",
+        [
+            symbol(
+                "swift.method",
+                ["Data", "popLast()"],
+                "s:SKs11SubSequenceQzRszrlE7popLast::SYNTHESIZED::s:10Foundation4DataV",
+            )
+        ],
+    )
+    modules = build(
+        tmp_path,
+        ("CryptoExtras.symbols.json", own),
+        ("CryptoExtras@Foundation.symbols.json", foundation),
+    )
+    assert modules["CryptoExtras"]["parameter_types"]["_RSA.Signing.PrivateKey"] == {
+        "1": {"module": "CryptoExtras", "name": "_RSA.Signing.KeySize"}
+    }
+
+
+def test_members_from_protocols_of_an_extended_module(tmp_path: Path) -> None:
+    sha = "s:12CryptoExtras9SHA512256V"
+    own = graph(
+        "CryptoExtras",
+        [
+            symbol("swift.struct", ["SHA512256"], sha),
+            symbol(
+                "swift.type.method",
+                ["SHA512256", "hash(data:)"],
+                f"{CK}12HashFunctionPAAE4hash::SYNTHESIZED::{sha}",
+                parameters=[param("data", ref("D"))],
+                returns=[],
+            ),
+        ],
+    )
+    modules = build(
+        tmp_path,
+        ("CryptoExtras.symbols.json", own),
+        ("CryptoExtras@CryptoKit.symbols.json", EXTRAS),
+    )
+    assert "SHA512256.hash" in modules["CryptoExtras"]["symbols"]
+
+
+def test_generic_result_types(tmp_path: Path) -> None:
+    key = "s:12CryptoExtras4_RSAO13BlindSigningO9PublicKeyV"
+    private = "s:12CryptoExtras4_RSAO13BlindSigningO10PrivateKeyV"
+    own = graph(
+        "CryptoExtras",
+        [
+            symbol("swift.struct", ["_RSA", "BlindSigning", "PublicKey"], key),
+            symbol("swift.struct", ["_RSA", "BlindSigning", "PrivateKey"], private),
+            symbol(
+                "swift.property",
+                ["_RSA", "BlindSigning", "PrivateKey", "publicKey"],
+                f"{private}9publicKey",
+                [
+                    text("var publicKey: "),
+                    ref("_RSA", "s:12CryptoExtras4_RSAO"),
+                    text("."),
+                    ref("BlindSigning", "s:12CryptoExtras4_RSAO13BlindSigningO"),
+                    text("."),
+                    ref("PublicKey", key),
+                    text("<"),
+                    ref("H"),
+                    text("> { get }"),
+                ],
+            ),
+        ],
+    )
+    modules = build(tmp_path, ("CryptoExtras.symbols.json", own), fields=["*"])
+    assert modules["CryptoExtras"]["fields"][
+        "_RSA.BlindSigning.PrivateKey.publicKey"
+    ] == {
+        "module": "CryptoExtras",
+        "name": "_RSA.BlindSigning.PublicKey",
+    }

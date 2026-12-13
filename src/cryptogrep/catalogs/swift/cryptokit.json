@@ -1656,6 +1656,12 @@
                         "name": "SymmetricKey"
                     }
                 ],
+                "HKDF.extract": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "HashedAuthenticationCode"
+                    }
+                ],
                 "HMAC.authenticationCode": [
                     {
                         "module": "CryptoKit",
@@ -2262,19 +2268,11 @@
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
                 },
-                "HPKE.AEAD.AllCases.allCases": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
                 "HPKE.AEAD.AllCases.chaChaPoly": {
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
                 },
                 "HPKE.AEAD.AllCases.exportOnly": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
-                "HPKE.AEAD.allCases": {
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
                 },
@@ -2362,10 +2360,6 @@
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
                 },
-                "HPKE.KDF.AllCases.allCases": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KDF"
-                },
                 "HPKE.KDF.HKDF_SHA256": {
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
@@ -2375,10 +2369,6 @@
                     "name": "HPKE.KDF"
                 },
                 "HPKE.KDF.HKDF_SHA512": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KDF"
-                },
-                "HPKE.KDF.allCases": {
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
                 },
@@ -2402,10 +2392,6 @@
                     "module": "CryptoKit",
                     "name": "HPKE.KEM"
                 },
-                "HPKE.KEM.AllCases.allCases": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
                     "module": "CryptoKit",
                     "name": "HPKE.KEM"
@@ -2423,10 +2409,6 @@
                     "name": "HPKE.KEM"
                 },
                 "HPKE.KEM.XWingMLKEM768X25519": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
-                "HPKE.KEM.allCases": {
                     "module": "CryptoKit",
                     "name": "HPKE.KEM"
                 },

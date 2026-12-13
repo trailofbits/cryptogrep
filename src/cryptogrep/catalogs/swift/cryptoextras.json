@@ -12,6 +12,8 @@
                 "AES.CMAC",
                 "AES.CMAC.MAC",
                 "AES.CMAC.MAC.byteCount",
+                "AES.CMAC.MAC.description",
+                "AES.CMAC.MAC.makeIterator",
                 "AES.CMAC.MAC.withUnsafeBytes",
                 "AES.CMAC.finalize",
                 "AES.CMAC.update",
@@ -154,11 +156,13 @@
                 "SHA512256",
                 "SHA512256.blockByteCount",
                 "SHA512256.finalize",
+                "SHA512256.hash",
                 "SHA512256.update",
                 "SHA512256Digest",
                 "SHA512256Digest.byteCount",
                 "SHA512256Digest.description",
                 "SHA512256Digest.hash",
+                "SHA512256Digest.makeIterator",
                 "SHA512256Digest.withUnsafeBytes",
                 "_CryptoRSAError",
                 "_CryptoRSAError.invalidPEMDocument",
@@ -357,58 +361,10 @@
                         "name": "AES.CMAC.MAC"
                     }
                 ],
-                "AES.GCM._SIV.open": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
                 "AES.GCM._SIV.seal": [
                     {
                         "module": "CryptoExtras",
                         "name": "AES.GCM._SIV.SealedBox"
-                    }
-                ],
-                "AES._CBC.decrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "AES._CBC.encrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "AES._CFB.decrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "AES._CFB.encrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "AES._CTR.decrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "AES._CTR.encrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "Insecure.ChaCha20CTR.encrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
                     }
                 ],
                 "KDF.Insecure.PBKDF2.deriveKey": [
@@ -465,16 +421,16 @@
                         "name": "P384._VOPRF.BlindedInput"
                     }
                 ],
-                "P384._VOPRF.PublicKey.finalize": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
                 "SHA512256.finalize": [
                     {
                         "module": "CryptoExtras",
                         "name": "SHA512256Digest"
+                    }
+                ],
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PrivateKey"
                     }
                 ],
                 "_RSA.BlindSigning.PrivateKey.blindSignature": [
@@ -513,18 +469,6 @@
                         "name": "_RSA.Encryption.PrivateKey"
                     }
                 ],
-                "_RSA.Encryption.PrivateKey.decrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
-                "_RSA.Encryption.PublicKey.encrypt": [
-                    {
-                        "module": "Foundation",
-                        "name": "Data"
-                    }
-                ],
                 "_RSA.Encryption.PublicKey.getKeyPrimitives": [
                     {
                         "module": "CryptoExtras",
@@ -551,45 +495,9 @@
                 ]
             },
             "fields": {
-                "AES.GCM._SIV.SealedBox.ciphertext": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "AES.GCM._SIV.SealedBox.combined": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "AES.GCM._SIV.SealedBox.nonce": {
                     "module": "CryptoExtras",
                     "name": "AES.GCM._SIV.Nonce"
-                },
-                "AES.GCM._SIV.SealedBox.tag": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.KeyAgreement.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.KeyAgreement.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.KeyAgreement.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.Signing.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.Signing.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "Curve25519.Signing.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "KDF.Insecure.PBKDF2.HashFunction.insecureMD5": {
                     "module": "CryptoExtras",
@@ -615,77 +523,21 @@
                     "module": "CryptoExtras",
                     "name": "KDF.Insecure.PBKDF2.HashFunction"
                 },
-                "P256.Signing.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P256._ARCV1.CredentialRequest.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P256._ARCV1.CredentialResponse.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "P256._ARCV1.Precredential.credentialRequest": {
                     "module": "CryptoExtras",
                     "name": "P256._ARCV1.CredentialRequest"
-                },
-                "P256._ARCV1.Presentation.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P256._ARCV1.Presentation.tag": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "P256._ARCV1.PrivateKey.publicKey": {
                     "module": "CryptoExtras",
                     "name": "P256._ARCV1.PublicKey"
                 },
-                "P256._ARCV1.PrivateKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P256._ARCV1.PublicKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384.Signing.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._ARCV1.CredentialRequest.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._ARCV1.CredentialResponse.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "P384._ARCV1.Precredential.credentialRequest": {
                     "module": "CryptoExtras",
                     "name": "P384._ARCV1.CredentialRequest"
                 },
-                "P384._ARCV1.Presentation.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._ARCV1.Presentation.tag": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "P384._ARCV1.PrivateKey.publicKey": {
                     "module": "CryptoExtras",
                     "name": "P384._ARCV1.PublicKey"
-                },
-                "P384._ARCV1.PrivateKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._ARCV1.PublicKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "P384._VOPRF.BlindEvaluation.evaluatedElement": {
                     "module": "CryptoExtras",
@@ -695,153 +547,73 @@
                     "module": "CryptoExtras",
                     "name": "P384._VOPRF.Proof"
                 },
-                "P384._VOPRF.BlindEvaluation.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.BlindedElement.oprfRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "P384._VOPRF.BlindedInput.blindedElement": {
                     "module": "CryptoExtras",
                     "name": "P384._VOPRF.BlindedElement"
-                },
-                "P384._VOPRF.EvaluatedElement.oprfRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "P384._VOPRF.PrivateKey.publicKey": {
                     "module": "CryptoExtras",
                     "name": "P384._VOPRF.PublicKey"
                 },
-                "P384._VOPRF.PrivateKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PrivateKey.x963Representation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.Proof.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.compactRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.compressedRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.oprfRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P384._VOPRF.PublicKey.x963Representation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "P521.Signing.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "_CryptoRSAError.invalidPEMDocument": {
                     "module": "CryptoExtras",
                     "name": "_CryptoRSAError"
-                },
-                "_RSA.BlindSigning.BlindSignature.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.BlindSigning.BlindingResult.blindedMessage": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "_RSA.BlindSigning.BlindingResult.inverse": {
                     "module": "CryptoExtras",
                     "name": "_RSA.BlindSigning.BlindingInverse"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
-                "_RSA.BlindSigning.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
+                "_RSA.BlindSigning.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.PublicKey"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
-                    "module": "CryptoKit",
-                    "name": "_RSA.BlindSigning.Parameters.SHA384"
-                },
-                "_RSA.BlindSigning.PublicKey.Primitives.modulus": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.BlindSigning.PublicKey.Primitives.publicExponent": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.BlindSigning.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.BlindSigning.PublicKey.pkcs1DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
                 },
                 "_RSA.Encryption.Padding.PKCS1_OAEP": {
                     "module": "CryptoExtras",
@@ -855,29 +627,9 @@
                     "module": "CryptoExtras",
                     "name": "_RSA.Encryption.Padding"
                 },
-                "_RSA.Encryption.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "_RSA.Encryption.PrivateKey.publicKey": {
                     "module": "CryptoExtras",
                     "name": "_RSA.Encryption.PublicKey"
-                },
-                "_RSA.Encryption.PublicKey.Primitives.modulus": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Encryption.PublicKey.Primitives.publicExponent": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Encryption.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Encryption.PublicKey.pkcs1DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
                 },
                 "_RSA.Signing.KeySize.bits2048": {
                     "module": "CryptoExtras",
@@ -899,37 +651,9 @@
                     "module": "CryptoExtras",
                     "name": "_RSA.Signing.Padding"
                 },
-                "_RSA.Signing.PrivateKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Signing.PrivateKey.pkcs8DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
                 "_RSA.Signing.PrivateKey.publicKey": {
                     "module": "CryptoExtras",
                     "name": "_RSA.Signing.PublicKey"
-                },
-                "_RSA.Signing.PublicKey.Primitives.modulus": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Signing.PublicKey.Primitives.publicExponent": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Signing.PublicKey.derRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Signing.PublicKey.pkcs1DERRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
-                },
-                "_RSA.Signing.RSASignature.rawRepresentation": {
-                    "module": "Foundation",
-                    "name": "Data"
                 }
             },
             "parameters": {
@@ -1158,8 +882,11 @@
                     "_",
                     "using"
                 ],
+                "SHA512256.hash": [
+                    "bytes"
+                ],
                 "SHA512256.update": [
-                    "bufferPointer"
+                    "bytes"
                 ],
                 "SHA512256Digest.hash": [
                     "into"
@@ -1414,6 +1141,14 @@
                     }
                 },
                 "_RSA.BlindSigning.PrivateKey": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    },
                     "6": {
                         "module": "CryptoExtras",
                         "name": "_RSA.BlindSigning.Parameters"
@@ -1426,6 +1161,10 @@
                     }
                 },
                 "_RSA.BlindSigning.PublicKey": {
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "_RSA.BlindSigning.Parameters"
@@ -1461,6 +1200,12 @@
                         "name": "_RSA.BlindSigning.PreparedMessage"
                     }
                 },
+                "_RSA.Encryption.PrivateKey": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    }
+                },
                 "_RSA.Encryption.PrivateKey.decrypt": {
                     "2": {
                         "module": "CryptoExtras",
@@ -1477,6 +1222,12 @@
                     "1": {
                         "module": "CryptoExtras",
                         "name": "_RSA.Encryption.Padding"
+                    }
+                },
+                "_RSA.Signing.PrivateKey": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
                     }
                 },
                 "_RSA.Signing.PrivateKey.signature": {

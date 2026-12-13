@@ -2154,22 +2154,10 @@
                         "name": "SecCertificate"
                     }
                 ],
-                "sec_certificate_copy_ref": [
-                    {
-                        "module": "Security",
-                        "name": "SecCertificate"
-                    }
-                ],
                 "sec_certificate_create": [
                     {
                         "module": "Security",
                         "name": "OS_sec_certificate"
-                    }
-                ],
-                "sec_identity_copy_ref": [
-                    {
-                        "module": "Security",
-                        "name": "SecIdentity"
                     }
                 ],
                 "sec_identity_create": [
@@ -2224,12 +2212,6 @@
                     {
                         "module": "Security",
                         "name": "tls_protocol_version_t"
-                    }
-                ],
-                "sec_trust_copy_ref": [
-                    {
-                        "module": "Security",
-                        "name": "SecTrust"
                     }
                 ],
                 "sec_trust_create": [
@@ -2812,10 +2794,6 @@
                     "module": "Security",
                     "name": "SecItemImportExportFlags"
                 },
-                "SecItemImportExportKeyParameters.accessRef": {
-                    "module": "Security",
-                    "name": "SecAccess"
-                },
                 "SecItemImportExportKeyParameters.flags": {
                     "module": "Security",
                     "name": "SecKeyImportExportFlags"
@@ -3180,10 +3158,6 @@
                     "module": "Security",
                     "name": "SecKeyImportExportFlags"
                 },
-                "SecKeyImportExportParameters.accessRef": {
-                    "module": "Security",
-                    "name": "SecAccess"
-                },
                 "SecKeyImportExportParameters.flags": {
                     "module": "Security",
                     "name": "SecKeyImportExportFlags"
@@ -3308,10 +3282,6 @@
                     "module": "Security",
                     "name": "SecKeyUsage"
                 },
-                "SecKeychainAttributeList.attr": {
-                    "module": "Security",
-                    "name": "SecKeychainAttribute"
-                },
                 "SecKeychainCallback.addEvent": {
                     "module": "Security",
                     "name": "SecKeychainEvent"
@@ -3351,14 +3321,6 @@
                 "SecKeychainCallback.updateEvent": {
                     "module": "Security",
                     "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallbackInfo.item": {
-                    "module": "Security",
-                    "name": "SecKeychainItem"
-                },
-                "SecKeychainCallbackInfo.keychain": {
-                    "module": "Security",
-                    "name": "SecKeychain"
                 },
                 "SecKeychainEvent.addEvent": {
                     "module": "Security",
@@ -5669,10 +5631,6 @@
                     "1": {
                         "module": "Security",
                         "name": "CMSDecoder"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecCertificate"
                     }
                 },
                 "CMSDecoderCopySignerEmailAddress": {
@@ -5691,14 +5649,6 @@
                     "1": {
                         "module": "Security",
                         "name": "CMSDecoder"
-                    },
-                    "5": {
-                        "module": "Security",
-                        "name": "CMSSignerStatus"
-                    },
-                    "6": {
-                        "module": "Security",
-                        "name": "SecTrust"
                     }
                 },
                 "CMSDecoderCopySignerTimestamp": {
@@ -5714,12 +5664,6 @@
                     }
                 },
                 "CMSDecoderCopySignerTimestampWithPolicy": {
-                    "1": {
-                        "module": "Security",
-                        "name": "CMSDecoder"
-                    }
-                },
-                "CMSDecoderCreate": {
                     "1": {
                         "module": "Security",
                         "name": "CMSDecoder"
@@ -5837,20 +5781,10 @@
                         "name": "CMSEncoder"
                     }
                 },
-                "CMSEncoderCreate": {
-                    "1": {
-                        "module": "Security",
-                        "name": "CMSEncoder"
-                    }
-                },
                 "CMSEncoderGetCertificateChainMode": {
                     "1": {
                         "module": "Security",
                         "name": "CMSEncoder"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "CMSCertificateChainMode"
                     }
                 },
                 "CMSEncoderGetHasDetachedContent": {
@@ -5927,10 +5861,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecTrust"
                     }
                 },
                 "SSLCopyRequestedPeerName": {
@@ -5965,10 +5895,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SSLClientCertificateState"
                     }
                 },
                 "SSLGetConnection": {
@@ -6011,10 +5937,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SSLProtocol"
                     }
                 },
                 "SSLGetNumberEnabledCiphers": {
@@ -6051,20 +5973,12 @@
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SSLProtocol"
                     }
                 },
                 "SSLGetProtocolVersionMin": {
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SSLProtocol"
                     }
                 },
                 "SSLGetSessionOption": {
@@ -6081,10 +5995,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SSLContext"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SSLSessionState"
                     }
                 },
                 "SSLGetSupportedCiphers": {
@@ -6263,10 +6173,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecACL"
-                    },
-                    "4": {
-                        "module": "Security",
-                        "name": "SecKeychainPromptSelector"
                     }
                 },
                 "SecACLCreateWithSimpleContents": {
@@ -6277,10 +6183,6 @@
                     "4": {
                         "module": "Security",
                         "name": "SecKeychainPromptSelector"
-                    },
-                    "5": {
-                        "module": "Security",
-                        "name": "SecACL"
                     }
                 },
                 "SecACLRemove": {
@@ -6325,12 +6227,6 @@
                 },
                 "SecAccessCopyOwnerAndACL": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecAccess"
-                    }
-                },
-                "SecAccessCreate": {
-                    "3": {
                         "module": "Security",
                         "name": "SecAccess"
                     }
@@ -6415,10 +6311,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecCertificate"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKey"
                     }
                 },
                 "SecCertificateCopySerialNumber": {
@@ -6473,24 +6365,10 @@
                     "1": {
                         "module": "Security",
                         "name": "SecIdentity"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecCertificate"
                     }
                 },
                 "SecIdentityCopyPrivateKey": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecIdentity"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKey"
-                    }
-                },
-                "SecIdentityCopySystemIdentity": {
-                    "2": {
                         "module": "Security",
                         "name": "SecIdentity"
                     }
@@ -6509,10 +6387,6 @@
                     "2": {
                         "module": "Security",
                         "name": "SecCertificate"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecIdentity"
                     }
                 },
                 "SecIdentitySetPreferred": {
@@ -6535,28 +6409,12 @@
                     "3": {
                         "module": "Security",
                         "name": "SecItemImportExportFlags"
-                    },
-                    "4": {
-                        "module": "Security",
-                        "name": "SecItemImportExportKeyParameters"
                     }
                 },
                 "SecItemImport": {
-                    "3": {
-                        "module": "Security",
-                        "name": "SecExternalFormat"
-                    },
-                    "4": {
-                        "module": "Security",
-                        "name": "SecExternalItemType"
-                    },
                     "5": {
                         "module": "Security",
                         "name": "SecItemImportExportFlags"
-                    },
-                    "6": {
-                        "module": "Security",
-                        "name": "SecItemImportExportKeyParameters"
                     },
                     "7": {
                         "module": "Security",
@@ -6567,10 +6425,6 @@
                     "2": {
                         "module": "Security",
                         "name": "SecKeyImportExportFlags"
-                    },
-                    "6": {
-                        "module": "Security",
-                        "name": "SecAccess"
                     }
                 },
                 "SecKeyCopyAttributes": {
@@ -6655,16 +6509,6 @@
                         "name": "SecPadding"
                     }
                 },
-                "SecKeyGeneratePair": {
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKey"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecKey"
-                    }
-                },
                 "SecKeyGeneratePairAsync": {
                     "3": {
                         "module": "Security",
@@ -6681,10 +6525,6 @@
                     "2": {
                         "module": "Security",
                         "name": "SecKeyImportExportFlags"
-                    },
-                    "6": {
-                        "module": "Security",
-                        "name": "SecAccess"
                     }
                 },
                 "SecKeyIsAlgorithmSupported": {
@@ -6761,10 +6601,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    },
-                    "8": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
                     }
                 },
                 "SecKeychainAddInternetPassword": {
@@ -6779,49 +6615,15 @@
                     "12": {
                         "module": "Security",
                         "name": "SecAuthenticationType"
-                    },
-                    "15": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
                     }
                 },
                 "SecKeychainAttributeInfoForItemID": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeInfo"
-                    }
-                },
-                "SecKeychainAttributeList": {
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainAttribute"
-                    }
-                },
-                "SecKeychainCallbackInfo": {
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecKeychain"
                     }
                 },
                 "SecKeychainCopyAccess": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychain"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecAccess"
-                    }
-                },
-                "SecKeychainCopyDefault": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
@@ -6831,10 +6633,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecPreferencesDomain"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychain"
                     }
                 },
                 "SecKeychainCopyDomainSearchList": {
@@ -6847,32 +6645,18 @@
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainSettings"
                     }
                 },
                 "SecKeychainCreate": {
                     "5": {
                         "module": "Security",
                         "name": "SecAccess"
-                    },
-                    "6": {
-                        "module": "Security",
-                        "name": "SecKeychain"
                     }
                 },
                 "SecKeychainDelete": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    }
-                },
-                "SecKeychainFindGenericPassword": {
-                    "8": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
                     }
                 },
                 "SecKeychainFindInternetPassword": {
@@ -6883,28 +6667,12 @@
                     "12": {
                         "module": "Security",
                         "name": "SecAuthenticationType"
-                    },
-                    "15": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
-                    }
-                },
-                "SecKeychainFreeAttributeInfo": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeInfo"
                     }
                 },
                 "SecKeychainGetPath": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    }
-                },
-                "SecKeychainGetPreferenceDomain": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecPreferencesDomain"
                     }
                 },
                 "SecKeychainGetStatus": {
@@ -6917,46 +6685,16 @@
                     "1": {
                         "module": "Security",
                         "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecAccess"
                     }
                 },
                 "SecKeychainItemCopyAttributesAndData": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeInfo"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecItemClass"
-                    },
-                    "4": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
                     }
                 },
                 "SecKeychainItemCopyContent": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecItemClass"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
-                    }
-                },
-                "SecKeychainItemCopyFromPersistentReference": {
-                    "2": {
                         "module": "Security",
                         "name": "SecKeychainItem"
                     }
@@ -6965,10 +6703,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychain"
                     }
                 },
                 "SecKeychainItemCreateCopy": {
@@ -6983,20 +6717,12 @@
                     "3": {
                         "module": "Security",
                         "name": "SecAccess"
-                    },
-                    "4": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
                     }
                 },
                 "SecKeychainItemCreateFromContent": {
                     "1": {
                         "module": "Security",
                         "name": "SecItemClass"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
                     },
                     "5": {
                         "module": "Security",
@@ -7005,10 +6731,6 @@
                     "6": {
                         "module": "Security",
                         "name": "SecAccess"
-                    },
-                    "7": {
-                        "module": "Security",
-                        "name": "SecKeychainItem"
                     }
                 },
                 "SecKeychainItemCreatePersistentReference": {
@@ -7023,36 +6745,16 @@
                         "name": "SecKeychainItem"
                     }
                 },
-                "SecKeychainItemFreeAttributesAndData": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
-                    }
-                },
-                "SecKeychainItemFreeContent": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
-                    }
-                },
                 "SecKeychainItemModifyAttributesAndData": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
                     }
                 },
                 "SecKeychainItemModifyContent": {
                     "1": {
                         "module": "Security",
                         "name": "SecKeychainItem"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainAttributeList"
                     }
                 },
                 "SecKeychainItemSetAccess": {
@@ -7067,12 +6769,6 @@
                 },
                 "SecKeychainLock": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecKeychain"
-                    }
-                },
-                "SecKeychainOpen": {
-                    "2": {
                         "module": "Security",
                         "name": "SecKeychain"
                     }
@@ -7125,10 +6821,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecKeychain"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecKeychainSettings"
                     }
                 },
                 "SecKeychainUnlock": {
@@ -7209,20 +6901,10 @@
                         "name": "SecTrust"
                     }
                 },
-                "SecTrustCreateWithCertificates": {
-                    "3": {
-                        "module": "Security",
-                        "name": "SecTrust"
-                    }
-                },
                 "SecTrustEvaluate": {
                     "1": {
                         "module": "Security",
                         "name": "SecTrust"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecTrustResultType"
                     }
                 },
                 "SecTrustEvaluateAsync": {
@@ -7273,10 +6955,6 @@
                     "1": {
                         "module": "Security",
                         "name": "SecTrust"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "SecTrustResultType"
                     }
                 },
                 "SecTrustGetVerifyTime": {
@@ -7409,12 +7087,6 @@
                 },
                 "SecTrustedApplicationCopyData": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecTrustedApplication"
-                    }
-                },
-                "SecTrustedApplicationCreateFromPath": {
-                    "2": {
                         "module": "Security",
                         "name": "SecTrustedApplication"
                     }

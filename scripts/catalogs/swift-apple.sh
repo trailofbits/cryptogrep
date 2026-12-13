@@ -1,6 +1,8 @@
 #!/bin/sh
-# Builds src/cryptogrep/catalogs/swift/{cryptokit,security,commoncrypto}.json
-# from the symbol graphs of the iOS and macOS SDKs of the selected Xcode
+# Builds src/cryptogrep/catalogs/swift/{cryptokit,security,commoncrypto}.json,
+# the C catalogs src/cryptogrep/catalogs/cpp/{security,commoncrypto}.json and
+# the table of their C names, scripts/catalogs/apple-c-names.tsv, from the
+# symbol graphs of the iOS and macOS SDKs of the selected Xcode
 # (xcode-select). Each module's version names the SDKs; another Xcode gives
 # the API of its SDKs, and the diff shows what changed.
 # Run from the repository root on macOS: sh scripts/catalogs/swift-apple.sh
@@ -61,6 +63,35 @@ uv run scripts/catalogs/edit.py paths "$tmp/commoncrypto-built.json" CommonCrypt
 # swift-crypto's Crypto module is CryptoKit's API.
 printf 'Crypto\nCryptoKit\n' | uv run scripts/catalogs/edit.py paths \
     "$tmp/cryptokit-built.json" CryptoKit - > "$tmp/cryptokit.json"
+# The C names of the Swift names, and the C catalogs for C and
+# Objective-C: one module per framework, visible through its headers and
+# the umbrella headers of the frameworks that make it visible to Swift.
+uv run scripts/catalogs/apple_c.py names "$tmp/graphs" "$tmp/security.json" \
+    "$tmp/commoncrypto.json" > "$tmp/apple-c-names.tsv"
+for sdk in "$ios" "$mac"; do
+    for header in "$sdk"/System/Library/Frameworks/Security.framework/Headers/*.h; do
+        echo "Security/${header##*/}"
+    done
+    for header in "$sdk"/usr/include/CommonCrypto/*.h; do
+        echo "CommonCrypto/${header##*/}"
+    done
+done > "$tmp/headers.txt"
+for name in security commoncrypto; do
+    case $name in
+        security) module=Security ;;
+        *) module=CommonCrypto ;;
+    esac
+    {
+        grep "^$module/" "$tmp/headers.txt"
+        sed 's|.*|&/&.h|' "$tmp/$name-paths.txt"
+    } > "$tmp/$name-headers.txt"
+    uv run scripts/catalogs/apple_c.py catalog "$tmp/graphs/$module" "$tmp/$name.json" \
+        "$module/$module.h" "$tmp/$name-headers.txt" > "$tmp/cpp-$name.json"
+done
 for name in cryptokit security commoncrypto; do
     mv "$tmp/$name.json" "src/cryptogrep/catalogs/swift/$name.json"
 done
+for name in security commoncrypto; do
+    mv "$tmp/cpp-$name.json" "src/cryptogrep/catalogs/cpp/$name.json"
+done
+mv "$tmp/apple-c-names.tsv" scripts/catalogs/apple-c-names.tsv

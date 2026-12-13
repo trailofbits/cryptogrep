@@ -537,3 +537,155 @@ def test_edit_paths_sets_the_paths_of_a_module(tmp_path: Path) -> None:
     module = json.loads(result.stdout)["modules"]["Security"]
     assert module["paths"] == ["Foundation", "Security", "UIKit"]
     assert list(module)[:2] == ["version", "paths"]
+
+
+def apple_graph(
+    directory: Path, module: str, symbols: list[tuple[str, list[str], str]]
+) -> None:
+    directory.mkdir(parents=True)
+    data = {
+        "module": {"name": module},
+        "symbols": [
+            {
+                "kind": {"identifier": kind},
+                "identifier": {"precise": usr},
+                "pathComponents": path,
+            }
+            for kind, path, usr in symbols
+        ],
+        "relationships": [],
+    }
+    (directory / f"{module}.symbols.json").write_text(json.dumps(data))
+
+
+SECURITY_GRAPH = [
+    ("swift.class", ["SecKey"], "c:@T@SecKeyRef"),
+    ("swift.func", ["SecKeyCreateRandomKey(_:_:)"], "c:@F@SecKeyCreateRandomKey"),
+    ("swift.struct", ["SecKeyAlgorithm"], "c:@T@SecKeyAlgorithm"),
+    (
+        "swift.type.property",
+        ["SecKeyAlgorithm", "rsaSignatureRaw"],
+        "c:@kSecKeyAlgorithmRSASignatureRaw",
+    ),
+    (
+        "swift.enum.case",
+        ["SecTrustResultType", "proceed"],
+        "c:@E@SecTrustResultType@kSecTrustResultProceed",
+    ),
+    ("swift.init", ["SecKeyAlgorithm", "init(rawValue:)"], "s:So15SecKeyAlgorithmV"),
+    ("swift.func", ["errSecSuccess"], "c:@Ea@errSecSuccess@errSecSuccess"),
+]
+
+
+def test_apple_c_names(tmp_path: Path) -> None:
+    apple_graph(tmp_path / "graphs" / "Security" / "ios", "Security", SECURITY_GRAPH)
+    result = run_script("apple_c.py", "names", str(tmp_path / "graphs"))
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == [
+        "Security\tSecKey\tSecKeyRef",
+        "Security\tSecKeyAlgorithm\tSecKeyAlgorithm",
+        "Security\tSecKeyAlgorithm.rsaSignatureRaw\tkSecKeyAlgorithmRSASignatureRaw",
+        "Security\tSecKeyCreateRandomKey\tSecKeyCreateRandomKey",
+        "Security\tSecTrustResultType.proceed\tkSecTrustResultProceed",
+        "Security\terrSecSuccess\terrSecSuccess",
+    ]
+
+
+def test_apple_c_catalog(tmp_path: Path) -> None:
+    apple_graph(tmp_path / "graphs" / "Security" / "ios", "Security", SECURITY_GRAPH)
+    swift = tmp_path / "security.json"
+    swift.write_text(
+        json.dumps(
+            {
+                "library": "Security",
+                "version": 3,
+                "modules": {
+                    "Security": {
+                        "version": "iOS 27.2 SDK",
+                        "symbols": [
+                            "SecKey",
+                            "SecKeyAlgorithm",
+                            "SecKeyAlgorithm.rsaSignatureRaw",
+                            "SecKeyCreateRandomKey",
+                        ],
+                    }
+                },
+            }
+        )
+    )
+    paths = tmp_path / "paths.txt"
+    paths.write_text("Security/SecKey.h\nFoundation/Foundation.h\n")
+    result = run_script(
+        "apple_c.py",
+        "catalog",
+        str(tmp_path / "graphs"),
+        str(swift),
+        "Security/Security.h",
+        str(paths),
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["modules"] == {
+        "Security/Security.h": {
+            "version": "iOS 27.2 SDK",
+            "paths": [
+                "Foundation/Foundation.h",
+                "Security/SecKey.h",
+                "Security/Security.h",
+            ],
+            "symbols": [
+                "SecKeyAlgorithm",
+                "SecKeyCreateRandomKey",
+                "SecKeyRef",
+                "kSecKeyAlgorithmRSASignatureRaw",
+            ],
+            "types": {"SecKeyAlgorithm": [], "SecKeyRef": []},
+        }
+    }
+
+
+def test_apple_c_classification(tmp_path: Path) -> None:
+    names = tmp_path / "names.tsv"
+    names.write_text(
+        "Security\tSecKeyAlgorithm.rsaSignatureRaw\tkSecKeyAlgorithmRSASignatureRaw\n"
+        "Security\tSecKeyCreateRandomKey\tSecKeyCreateRandomKey\n"
+        "Security\tSecRandomCopyBytes\tSecRandomCopyBytes\n"
+    )
+    rng = {"primitive": "rng", "operation": "generate-random"}
+    raw = {"algorithm": "RSA", "padding": "none"}
+    swift = tmp_path / "security.classification.json"
+    swift.write_text(
+        json.dumps(
+            {
+                "library": "Security",
+                "version": 3,
+                "tables": {
+                    "t": {"constants": {"SecKeyAlgorithm.rsaSignatureRaw": raw}}
+                },
+                "modules": {
+                    "Security": {
+                        "version": "iOS 27.2 SDK",
+                        "prefixes": {"SecKeyAlgorithm.": raw},
+                        "symbols": {"SecRandomCopyBytes": rng},
+                    }
+                },
+            }
+        )
+    )
+    result = run_script(
+        "apple_c.py", "classification", str(names), str(swift), "Security/Security.h"
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == {
+        "library": "Security",
+        "version": 3,
+        "tables": {"t": {"constants": {"kSecKeyAlgorithmRSASignatureRaw": raw}}},
+        "modules": {
+            "Security/Security.h": {
+                "version": "iOS 27.2 SDK",
+                "symbols": {
+                    "SecRandomCopyBytes": rng,
+                    "kSecKeyAlgorithmRSASignatureRaw": raw,
+                },
+            }
+        },
+    }

@@ -322,9 +322,10 @@ def test_properties_are_fields(tmp_path: Path) -> None:
 
 def test_inits_give_type_parameters(tmp_path: Path) -> None:
     module = cryptokit(tmp_path)
-    assert module["parameters"]["SymmetricKey"] == ["size"]
+    # `init(size:)` and `init(data:)`: each label has its own position.
+    assert module["parameters"]["SymmetricKey"] == ["data", "size"]
     assert module["parameter_types"]["SymmetricKey"] == {
-        "1": {"module": "CryptoKit", "name": "SymmetricKeySize"}
+        "2": {"module": "CryptoKit", "name": "SymmetricKeySize"}
     }
     assert "SymmetricKey.init" not in module["symbols"]
 
@@ -794,12 +795,14 @@ def test_overloads_share_the_labels_of_the_longest(tmp_path: Path) -> None:
     )
     module = build(tmp_path, ("CryptoKit.symbols.json", data))["CryptoKit"]
     # Swift passes these arguments by label, so every overload numbers them
-    # as the longest overload that the others agree with most does.
+    # as the longest overload that the others agree with most does, and
+    # labels it lacks come after its own.
     assert module["parameters"]["HKDF.deriveKey"] == [
         "inputKeyMaterial",
         "salt",
         "info",
         "outputByteCount",
+        "output",
     ]
     assert module["parameter_types"]["HKDF.deriveKey"] == {
         "1": {"module": "CryptoKit", "name": "SymmetricKey"}

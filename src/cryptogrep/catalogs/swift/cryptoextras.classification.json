@@ -1220,9 +1220,12 @@
                     "hash": "SHA-384",
                     "key_bits": {
                         "unknown": "selected-by-argument",
-                        "argument": 1
+                        "argument": [
+                            8,
+                            11
+                        ]
                     },
-                    "note": "keySize: and unsafeKeySize: (argument 1, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one; every Parameters variant uses SHA-384"
+                    "note": "keySize: and unsafeKeySize: (arguments 8 and 11, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one; every Parameters variant uses SHA-384"
                 },
                 "_RSA.BlindSigning.PrivateKey.Parameters": {
                     "algorithm": "RSABSSA",
@@ -1518,9 +1521,12 @@
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
-                        "argument": 1
+                        "argument": [
+                            7,
+                            10
+                        ]
                     },
-                    "note": "keySize: and unsafeKeySize: (argument 1, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
+                    "note": "keySize: and unsafeKeySize: (arguments 7 and 10, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
                 },
                 "_RSA.Encryption.PrivateKey._createFromNumbers": {
                     "asset_type": "related-crypto-material",
@@ -1785,9 +1791,12 @@
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
-                        "argument": 1
+                        "argument": [
+                            8,
+                            12
+                        ]
                     },
-                    "note": "keySize: and unsafeKeySize: (argument 1, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
+                    "note": "keySize: and unsafeKeySize: (arguments 8 and 12, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
                 },
                 "_RSA.Signing.PrivateKey._createFromNumbers": {
                     "asset_type": "related-crypto-material",

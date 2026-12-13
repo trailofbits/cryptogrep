@@ -2436,7 +2436,8 @@
             },
             "parameters": {
                 "AES.GCM.Nonce": [
-                    "copying"
+                    "copying",
+                    "data"
                 ],
                 "AES.GCM.Nonce.withUnsafeBytes": [
                     "_"
@@ -2444,7 +2445,8 @@
                 "AES.GCM.SealedBox": [
                     "nonce",
                     "ciphertext",
-                    "tag"
+                    "tag",
+                    "combined"
                 ],
                 "AES.GCM.open": [
                     "inPlace",
@@ -2468,7 +2470,8 @@
                     "using"
                 ],
                 "ChaChaPoly.Nonce": [
-                    "copying"
+                    "copying",
+                    "data"
                 ],
                 "ChaChaPoly.Nonce.withUnsafeBytes": [
                     "_"
@@ -2476,7 +2479,8 @@
                 "ChaChaPoly.SealedBox": [
                     "nonce",
                     "ciphertext",
-                    "tag"
+                    "tag",
+                    "combined"
                 ],
                 "ChaChaPoly.open": [
                     "inPlace",
@@ -2508,7 +2512,8 @@
                 ],
                 "Curve25519.KeyAgreement.PublicKey": [
                     "_",
-                    "kem"
+                    "kem",
+                    "rawRepresentation"
                 ],
                 "Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": [
                     "with"
@@ -2572,6 +2577,7 @@
                     "using"
                 ],
                 "HMAC.update": [
+                    "bytes",
                     "data"
                 ],
                 "HPKE.AEAD.hash": [
@@ -2650,10 +2656,13 @@
                     "kem"
                 ],
                 "HashFunction.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "HashFunction.update": [
-                    "bufferPointer"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "HashedAuthenticationCode.hash": [
                     "into"
@@ -2668,10 +2677,13 @@
                     "_"
                 ],
                 "Insecure.MD5.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "Insecure.MD5.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "Insecure.MD5Digest.hash": [
                     "into"
@@ -2686,10 +2698,13 @@
                     "_"
                 ],
                 "Insecure.SHA1.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "Insecure.SHA1.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "Insecure.SHA1Digest.hash": [
                     "into"
@@ -2712,7 +2727,8 @@
                 ],
                 "MLDSA65.PrivateKey": [
                     "seedRepresentation",
-                    "publicKey"
+                    "publicKey",
+                    "integrityCheckedRepresentation"
                 ],
                 "MLDSA65.PrivateKey.signature": [
                     "for",
@@ -2728,7 +2744,8 @@
                 ],
                 "MLDSA87.PrivateKey": [
                     "seedRepresentation",
-                    "publicKey"
+                    "publicKey",
+                    "integrityCheckedRepresentation"
                 ],
                 "MLDSA87.PrivateKey.signature": [
                     "for",
@@ -2747,7 +2764,8 @@
                 ],
                 "MLKEM1024.PrivateKey": [
                     "seedRepresentation",
-                    "publicKey"
+                    "publicKey",
+                    "integrityCheckedRepresentation"
                 ],
                 "MLKEM1024.PrivateKey.decapsulate": [
                     "_"
@@ -2760,7 +2778,8 @@
                 ],
                 "MLKEM768.PrivateKey": [
                     "seedRepresentation",
-                    "publicKey"
+                    "publicKey",
+                    "integrityCheckedRepresentation"
                 ],
                 "MLKEM768.PrivateKey.decapsulate": [
                     "_"
@@ -2769,7 +2788,11 @@
                     "rawRepresentation"
                 ],
                 "P256.KeyAgreement.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P256.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -2779,7 +2802,13 @@
                 ],
                 "P256.KeyAgreement.PublicKey": [
                     "_",
-                    "kem"
+                    "kem",
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P256.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": [
                     "with"
@@ -2791,26 +2820,40 @@
                     "kem"
                 ],
                 "P256.Signing.ECDSASignature": [
+                    "derRepresentation",
                     "rawRepresentation"
                 ],
                 "P256.Signing.ECDSASignature.withUnsafeBytes": [
                     "_"
                 ],
                 "P256.Signing.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P256.Signing.PrivateKey.signature": [
                     "for"
                 ],
                 "P256.Signing.PublicKey": [
-                    "rawRepresentation"
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P256.Signing.PublicKey.isValidSignature": [
                     "_",
                     "for"
                 ],
                 "P384.KeyAgreement.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -2820,7 +2863,13 @@
                 ],
                 "P384.KeyAgreement.PublicKey": [
                     "_",
-                    "kem"
+                    "kem",
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": [
                     "with"
@@ -2829,26 +2878,40 @@
                     "kem"
                 ],
                 "P384.Signing.ECDSASignature": [
+                    "derRepresentation",
                     "rawRepresentation"
                 ],
                 "P384.Signing.ECDSASignature.withUnsafeBytes": [
                     "_"
                 ],
                 "P384.Signing.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384.Signing.PrivateKey.signature": [
                     "for"
                 ],
                 "P384.Signing.PublicKey": [
-                    "rawRepresentation"
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384.Signing.PublicKey.isValidSignature": [
                     "_",
                     "for"
                 ],
                 "P521.KeyAgreement.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P521.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -2858,7 +2921,13 @@
                 ],
                 "P521.KeyAgreement.PublicKey": [
                     "_",
-                    "kem"
+                    "kem",
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P521.KeyAgreement.PublicKey.EphemeralPrivateKey.sharedSecretFromKeyAgreement": [
                     "with"
@@ -2870,19 +2939,29 @@
                     "kem"
                 ],
                 "P521.Signing.ECDSASignature": [
+                    "derRepresentation",
                     "rawRepresentation"
                 ],
                 "P521.Signing.ECDSASignature.withUnsafeBytes": [
                     "_"
                 ],
                 "P521.Signing.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P521.Signing.PrivateKey.signature": [
                     "for"
                 ],
                 "P521.Signing.PublicKey": [
-                    "rawRepresentation"
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P521.Signing.PublicKey.isValidSignature": [
                     "_",
@@ -2895,10 +2974,13 @@
                     "_"
                 ],
                 "SHA256.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA256.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA256Digest.hash": [
                     "into"
@@ -2907,22 +2989,31 @@
                     "_"
                 ],
                 "SHA2_256.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA2_256.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA2_384.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA2_384.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA2_512.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA2_512.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA384.Digest.hash": [
                     "into"
@@ -2931,10 +3022,13 @@
                     "_"
                 ],
                 "SHA384.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA384.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA384Digest.hash": [
                     "into"
@@ -2949,10 +3043,13 @@
                     "_"
                 ],
                 "SHA3_256.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_256.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_256Digest.hash": [
                     "into"
@@ -2967,10 +3064,13 @@
                     "_"
                 ],
                 "SHA3_384.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_384.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_384Digest.hash": [
                     "into"
@@ -2985,10 +3085,13 @@
                     "_"
                 ],
                 "SHA3_512.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_512.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA3_512Digest.hash": [
                     "into"
@@ -3003,10 +3106,13 @@
                     "_"
                 ],
                 "SHA512.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA512.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA512Digest.hash": [
                     "into"
@@ -3016,7 +3122,8 @@
                 ],
                 "SecureEnclave.MLDSA65.PrivateKey": [
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.MLDSA65.PrivateKey.signature": [
                     "for",
@@ -3024,7 +3131,8 @@
                 ],
                 "SecureEnclave.MLDSA87.PrivateKey": [
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.MLDSA87.PrivateKey.signature": [
                     "for",
@@ -3032,14 +3140,16 @@
                 ],
                 "SecureEnclave.MLKEM1024.PrivateKey": [
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.MLKEM1024.PrivateKey.decapsulate": [
                     "_"
                 ],
                 "SecureEnclave.MLKEM768.PrivateKey": [
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.MLKEM768.PrivateKey.decapsulate": [
                     "_"
@@ -3047,7 +3157,8 @@
                 "SecureEnclave.P256.KeyAgreement.PrivateKey": [
                     "compactRepresentable",
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -3058,7 +3169,8 @@
                 "SecureEnclave.P256.Signing.PrivateKey": [
                     "compactRepresentable",
                     "accessControl",
-                    "authenticationContext"
+                    "authenticationContext",
+                    "dataRepresentation"
                 ],
                 "SecureEnclave.P256.Signing.PrivateKey.signature": [
                     "for"
@@ -3082,7 +3194,10 @@
                 ],
                 "SymmetricKey": [
                     "size",
-                    "initializingWith"
+                    "initializingWith",
+                    "copying",
+                    "copyingWithZeroing",
+                    "data"
                 ],
                 "SymmetricKey.withUnsafeBytes": [
                     "_"
@@ -3098,7 +3213,8 @@
                 ],
                 "XWingMLKEM768X25519.PrivateKey": [
                     "seedRepresentation",
-                    "publicKey"
+                    "publicKey",
+                    "integrityCheckedRepresentation"
                 ],
                 "XWingMLKEM768X25519.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -3108,7 +3224,8 @@
                 ],
                 "XWingMLKEM768X25519.PublicKey": [
                     "_",
-                    "kem"
+                    "kem",
+                    "rawRepresentation"
                 ],
                 "XWingMLKEM768X25519.PublicKey.EphemeralPrivateKey.decapsulate": [
                     "_"

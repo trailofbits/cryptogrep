@@ -49,3 +49,36 @@ def test_bases_do_not_depend_on_the_order_of_relationships(tmp_path: Path) -> No
         {"module": "CryptoKit", "name": "HPKEDiffieHellmanPrivateKey"},
         {"module": "CryptoKit", "name": "HPKEDiffieHellmanPrivateKeyGeneration"},
     ]
+
+
+def test_every_label_has_a_position_of_its_own(tmp_path: Path) -> None:
+    module = build(tmp_path, "CryptoKit.symbols.json")["CryptoKit"]
+    # `init(size:)`, `init(size:initializingWith:)`, `init(data:)`,
+    # `init(copying:)`, `init(copyingWithZeroing:)`.
+    assert module["parameters"]["SymmetricKey"] == [
+        "size",
+        "initializingWith",
+        "copying",
+        "copyingWithZeroing",
+        "data",
+    ]
+    assert module["parameter_types"]["SymmetricKey"] == {
+        "1": {"module": "CryptoKit", "name": "SymmetricKeySize"}
+    }
+    # Five inits of one label each: the first in sorted order, then the rest.
+    assert module["parameters"]["P256.Signing.PrivateKey"] == [
+        "compactRepresentable",
+        "derRepresentation",
+        "pemRepresentation",
+        "rawRepresentation",
+        "x963Representation",
+    ]
+
+
+def test_labels_do_not_depend_on_the_order_of_symbols(tmp_path: Path) -> None:
+    data = json.loads((GRAPHS / "CryptoKit.symbols.json").read_text())
+    expected = build(tmp_path, "CryptoKit.symbols.json")["CryptoKit"]["parameters"]
+    data["symbols"].reverse()
+    (tmp_path / "CryptoKit.symbols.json").write_text(json.dumps(data))
+    result = build_catalog(load_plugin("swift"), tmp_path, "lib", "1")
+    assert json.loads(result.catalog)["modules"]["CryptoKit"]["parameters"] == expected

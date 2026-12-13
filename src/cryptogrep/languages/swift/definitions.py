@@ -445,12 +445,13 @@ def _shared_labels(definitions: list[Definition]) -> list[Definition]:
     """
     The definitions with one list of labels for all overloads of a name:
     the longest overload's (of equally long ones, the one whose labels the
-    other overloads share most), with each overload's parameter types at
-    its labels' positions there. A label the list lacks keeps its written
-    position, as calls do. Swift passes arguments by label, so the
-    overloads need not agree on positions:
-    `HKDF.deriveKey(inputKeyMaterial:outputByteCount:)` passes
-    `outputByteCount` at position 4 of
+    other overloads share most, then the first in sorted order), followed
+    by the labels it lacks, sorted, so that every label has a position of
+    its own. Each overload's parameter types are at its labels' positions
+    there; an unlabeled (`_`) parameter keeps its written position, as
+    calls do. Swift passes arguments by label, so the overloads need not
+    agree on positions: `HKDF.deriveKey(inputKeyMaterial:outputByteCount:)`
+    passes `outputByteCount` at position 4 of
     `deriveKey(inputKeyMaterial:salt:info:outputByteCount:)`.
     """
     overloads: dict[str, list[Definition]] = {}
@@ -459,7 +460,14 @@ def _shared_labels(definitions: list[Definition]) -> list[Definition]:
             overloads.setdefault(d.name, []).append(d)
     shared: dict[str, tuple[str, ...]] = {}
     for name, group in overloads.items():
-        shared[name] = max((d.parameters for d in group), key=_score(group))
+        longest = max(sorted({d.parameters for d in group}), key=_score(group))
+        missing = {
+            label
+            for d in group
+            for label in d.parameters
+            if label != "_" and label not in longest
+        }
+        shared[name] = (*longest, *sorted(missing))
     found: list[Definition] = []
     for d in definitions:
         labels = shared.get(d.name)
@@ -468,9 +476,7 @@ def _shared_labels(definitions: list[Definition]) -> list[Definition]:
             continue
         types: list[frozenset[TypeRef] | None] = [frozenset()] * len(labels)
         for index, label in enumerate(d.parameters):
-            position = index
-            if label != "_" and label in labels:
-                position = labels.index(label)
+            position = index if label == "_" else labels.index(label)
             if index < len(d.parameter_types) and position < len(types):
                 types[position] = _union(types[position], d.parameter_types[index])
         found.append(

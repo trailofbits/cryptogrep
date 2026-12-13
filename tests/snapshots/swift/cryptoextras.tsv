@@ -170,7 +170,7 @@ CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized	RSAB
 CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PreparedMessage	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
-CryptoExtras	_RSA.BlindSigning.PrivateKey	RSABSSA-SHA-384	private key			key_bits=selected-by-argument:1;hash=SHA-384;related_material=private-key	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey	RSABSSA-SHA-384	private key			key_bits=selected-by-argument:8,11;hash=SHA-384;related_material=private-key	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
@@ -207,7 +207,7 @@ CryptoExtras	_RSA.Encryption.Padding	RSAES-OAEP or RSAES-PKCS1	public-key encryp
 CryptoExtras	_RSA.Encryption.Padding.PKCS1_OAEP	RSAES-OAEP-SHA-1	public-key encryption			hash=SHA-1	symbol
 CryptoExtras	_RSA.Encryption.Padding.PKCS1_OAEP_SHA256	RSAES-OAEP-SHA-256	public-key encryption			hash=SHA-256	symbol
 CryptoExtras	_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5	RSAES-PKCS1	public-key encryption				symbol
-CryptoExtras	_RSA.Encryption.PrivateKey	RSA	private key			key_bits=selected-by-argument:1;related_material=private-key	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey	RSA	private key			key_bits=selected-by-argument:7,10;related_material=private-key	symbol
 CryptoExtras	_RSA.Encryption.PrivateKey._createFromNumbers	RSA	private key	parse		key_bits=runtime-value;related_material=private-key	symbol
 CryptoExtras	_RSA.Encryption.PrivateKey.decrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
 CryptoExtras	_RSA.Encryption.PrivateKey.derRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs1	symbol
@@ -236,7 +236,7 @@ CryptoExtras	_RSA.Signing.KeySize.bits4096	RSA-4096			128	key_bits=4096	symbol
 CryptoExtras	_RSA.Signing.Padding	RSASSA-PKCS1 or RSASSA-PSS	signature				symbol
 CryptoExtras	_RSA.Signing.Padding.PSS	RSASSA-PSS	signature				symbol
 CryptoExtras	_RSA.Signing.Padding.insecurePKCS1v1_5	RSASSA-PKCS1	signature				symbol
-CryptoExtras	_RSA.Signing.PrivateKey	RSA	private key			key_bits=selected-by-argument:1;related_material=private-key	symbol
+CryptoExtras	_RSA.Signing.PrivateKey	RSA	private key			key_bits=selected-by-argument:8,12;related_material=private-key	symbol
 CryptoExtras	_RSA.Signing.PrivateKey._createFromNumbers	RSA	private key	parse		key_bits=runtime-value;related_material=private-key	symbol
 CryptoExtras	_RSA.Signing.PrivateKey.derRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs1	symbol
 CryptoExtras	_RSA.Signing.PrivateKey.keySizeInBits	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol

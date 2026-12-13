@@ -666,7 +666,8 @@
                     "_"
                 ],
                 "AES.CMAC.update": [
-                    "bufferPointer"
+                    "bufferPointer",
+                    "data"
                 ],
                 "AES.GCM._SIV.Nonce": [
                     "data"
@@ -677,7 +678,8 @@
                 "AES.GCM._SIV.SealedBox": [
                     "nonce",
                     "ciphertext",
-                    "tag"
+                    "tag",
+                    "combined"
                 ],
                 "AES.GCM._SIV.open": [
                     "_",
@@ -756,7 +758,8 @@
                     "key"
                 ],
                 "Insecure.ChaCha20CTR.Counter": [
-                    "data"
+                    "data",
+                    "offset"
                 ],
                 "Insecure.ChaCha20CTR.Counter.withUnsafeBytes": [
                     "_"
@@ -778,7 +781,8 @@
                     "salt",
                     "using",
                     "outputByteCount",
-                    "rounds"
+                    "rounds",
+                    "unsafeUncheckedRounds"
                 ],
                 "KDF.Scrypt.deriveKey": [
                     "from",
@@ -868,13 +872,22 @@
                     "oprfRepresentation"
                 ],
                 "P384._VOPRF.PrivateKey": [
-                    "compactRepresentable"
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384._VOPRF.PrivateKey.evaluate": [
                     "_"
                 ],
                 "P384._VOPRF.PublicKey": [
-                    "rawRepresentation"
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
                 ],
                 "P384._VOPRF.PublicKey.blind": [
                     "_"
@@ -884,10 +897,13 @@
                     "using"
                 ],
                 "SHA512256.hash": [
-                    "bytes"
+                    "bytes",
+                    "data"
                 ],
                 "SHA512256.update": [
-                    "bytes"
+                    "bufferPointer",
+                    "bytes",
+                    "data"
                 ],
                 "SHA512256Digest.hash": [
                     "into"
@@ -907,7 +923,13 @@
                     "d",
                     "p",
                     "q",
-                    "parameters"
+                    "parameters",
+                    "derRepresentation",
+                    "keySize",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.BlindSigning.PrivateKey._createFromNumbers": [
                     "n",
@@ -921,7 +943,11 @@
                 "_RSA.BlindSigning.PublicKey": [
                     "n",
                     "e",
-                    "parameters"
+                    "parameters",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.BlindSigning.PublicKey.Primitives": [
                     "modulus",
@@ -947,7 +973,13 @@
                     "e",
                     "d",
                     "p",
-                    "q"
+                    "q",
+                    "derRepresentation",
+                    "keySize",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.Encryption.PrivateKey._createFromNumbers": [
                     "n",
@@ -960,7 +992,11 @@
                 ],
                 "_RSA.Encryption.PublicKey": [
                     "n",
-                    "e"
+                    "e",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.Encryption.PublicKey.Primitives": [
                     "modulus",
@@ -981,7 +1017,15 @@
                     "e",
                     "d",
                     "p",
-                    "q"
+                    "q",
+                    "derRepresentation",
+                    "encryptedPEMRepresentation",
+                    "keySize",
+                    "passphraseCallback",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.Signing.PrivateKey._createFromNumbers": [
                     "n",
@@ -994,7 +1038,11 @@
                 ],
                 "_RSA.Signing.PublicKey": [
                     "n",
-                    "e"
+                    "e",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
                 ],
                 "_RSA.Signing.PublicKey.Primitives": [
                     "modulus",
@@ -1144,13 +1192,17 @@
                     }
                 },
                 "_RSA.BlindSigning.PrivateKey": {
-                    "1": {
-                        "module": "CryptoExtras",
-                        "name": "_RSA.Signing.KeySize"
-                    },
                     "6": {
                         "module": "CryptoExtras",
                         "name": "_RSA.BlindSigning.Parameters"
+                    },
+                    "8": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "11": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
                     }
                 },
                 "_RSA.BlindSigning.PrivateKey._createFromNumbers": {
@@ -1196,7 +1248,11 @@
                     }
                 },
                 "_RSA.Encryption.PrivateKey": {
-                    "1": {
+                    "7": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "10": {
                         "module": "CryptoExtras",
                         "name": "_RSA.Signing.KeySize"
                     }
@@ -1220,7 +1276,11 @@
                     }
                 },
                 "_RSA.Signing.PrivateKey": {
-                    "1": {
+                    "8": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "12": {
                         "module": "CryptoExtras",
                         "name": "_RSA.Signing.KeySize"
                     }

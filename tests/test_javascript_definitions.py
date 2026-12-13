@@ -384,3 +384,110 @@ def test_other_files_are_not_read(tmp_path: Path) -> None:
     )
     assert PLUGIN.definitions(root / "index.js", root) == []
     assert PLUGIN.definitions(root / "a.ts", root) == []
+
+
+STREAM_TYPES = """\
+declare module "node:stream" {
+    import { EventEmitter } from "node:events";
+    class Stream extends EventEmitter {
+        pipe<T>(destination: T): T;
+    }
+    namespace Stream {
+        class Readable extends Stream {
+            read(): any;
+        }
+        class Writable extends Stream {
+            write(chunk: any): boolean;
+            end(): this;
+        }
+        class Duplex extends Stream {
+            constructor();
+        }
+        interface Duplex extends Readable, Writable {}
+        class Transform extends Duplex {}
+        function finished(stream: Stream): void;
+    }
+    export = Stream;
+}
+declare module "stream" {
+    import stream = require("node:stream");
+    export = stream;
+}
+"""
+
+EVENTS_TYPES = """\
+declare module "node:events" {
+    class EventEmitter {
+        on(event: string): this;
+    }
+    export = EventEmitter;
+}
+"""
+
+
+def test_export_equals_class_merged_with_namespace(tmp_path: Path) -> None:
+    root = package(
+        tmp_path / "node", {"name": "@types/node"}, {"stream.d.ts": STREAM_TYPES}
+    )
+    found = definitions(root, "stream.d.ts")
+    assert found["node:stream:Transform"].reexport_of == TypeRef(
+        "node:stream", "Stream.Transform"
+    )
+    assert found["node:stream:finished"].reexport_of == TypeRef(
+        "node:stream", "Stream.finished"
+    )
+    # The class's own members are not names of the module.
+    assert "node:stream:pipe" not in found
+
+
+def test_import_require_and_export_equals_of_it(tmp_path: Path) -> None:
+    root = package(
+        tmp_path / "node", {"name": "@types/node"}, {"stream.d.ts": STREAM_TYPES}
+    )
+    found = definitions(root, "stream.d.ts")
+    assert found["stream:*"].reexport_of == TypeRef("node:stream", "*")
+
+
+def test_import_require_names_a_module_in_types(tmp_path: Path) -> None:
+    root = package(
+        tmp_path / "node",
+        {"name": "@types/node"},
+        {
+            "crypto.d.ts": (
+                'declare module "node:crypto" {\n'
+                '    import stream = require("stream");\n'
+                "    class Hash extends stream.Transform {}\n"
+                "}\n"
+            )
+        },
+    )
+    found = definitions(root, "crypto.d.ts")
+    assert found["node:crypto:Hash"].bases == (TypeRef("stream", "Transform"),)
+
+
+def test_members_inherited_from_re_exported_type_sources(tmp_path: Path) -> None:
+    types = package(
+        tmp_path / "types",
+        {"name": "@types/node"},
+        {"stream.d.ts": STREAM_TYPES, "events.d.ts": EVENTS_TYPES},
+    )
+    library = package(
+        tmp_path / "lib",
+        {"name": "@types/node"},
+        {
+            "crypto.d.ts": (
+                'declare module "node:crypto" {\n'
+                '    import * as stream from "stream";\n'
+                "    class Hash extends stream.Transform { digest(): string; }\n"
+                "    class Sign extends stream.Writable { sign(): string; }\n"
+                "}\n"
+            )
+        },
+    )
+    built = build_catalog(PLUGIN, library, "Node.js", "1", type_roots=[types])
+    crypto = json.loads(built.catalog)["modules"]["node:crypto"]
+    symbols = set(crypto["symbols"])
+    assert {"Hash.write", "Hash.end", "Hash.pipe", "Hash.read", "Hash.on"} <= symbols
+    assert {"Sign.write", "Sign.end", "Sign.pipe"} <= symbols
+    assert "Sign.read" not in symbols
+    assert crypto["returns"]["Hash.end"] == [{"module": "node:crypto", "name": "Hash"}]

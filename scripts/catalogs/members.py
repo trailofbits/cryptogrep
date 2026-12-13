@@ -3,7 +3,8 @@ Prints a catalog with some members added from another build of it and
 some removed, in the modules given with `--module`: `--add NAME` adds each
 member `T.NAME` that the catalog given with `--from` has and CATALOG lacks
 (members that its types inherit from type sources), and `--remove NAME`
-removes each member `T.NAME` of CATALOG's types.
+removes each member `T.NAME` of CATALOG's types. A NAME of the form
+`T.NAME` names the member of type `T` only.
 
     uv run scripts/catalogs/members.py tls.json --module node:tls --remove on
 
@@ -42,7 +43,7 @@ def members(
             for s in source.get("symbols", [])
             if s not in symbols and _member(s, types, add)
         ]
-        removed = {s for s in symbols if _member(s, types, remove)}
+        removed = {s for s in [*symbols, *added] if _member(s, types, remove)}
         entry["symbols"] = sorted((symbols | set(added)) - removed)
         for table in TABLES:
             values = dict(entry.get(table, {}))
@@ -58,9 +59,12 @@ def members(
 
 
 def _member(symbol: str, types: frozenset[str], names: list[str]) -> bool:
-    """Whether `symbol` is a member named one of `names` of one of `types`."""
+    """
+    Whether `symbol` is a member of one of `types` that `names` names: by
+    its name, or by its type and name.
+    """
     owner, _, name = symbol.rpartition(".")
-    return owner in types and name in names
+    return owner in types and (name in names or symbol in names)
 
 
 def main() -> int:

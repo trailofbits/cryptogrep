@@ -436,3 +436,42 @@ def test_members_adds_and_removes_members(tmp_path: Path) -> None:
         "Socket.getCipher",
     ]
     assert module["returns"] == {"Hash.end": [hash_type], "Hash.update": [hash_type]}
+
+
+def test_members_takes_names_of_one_type(tmp_path: Path) -> None:
+    def catalog(symbols: list[str]) -> dict[str, Any]:
+        return {
+            "library": "Node.js",
+            "version": 3,
+            "modules": {
+                "m": {
+                    "version": "1",
+                    "symbols": symbols,
+                    "types": {"Hash": [], "Sign": []},
+                }
+            },
+        }
+
+    base = tmp_path / "base.json"
+    base.write_text(json.dumps(catalog(["Hash", "Sign"])))
+    full = tmp_path / "full.json"
+    full.write_text(
+        json.dumps(catalog(["Hash", "Hash.pipe", "Hash.write", "Sign", "Sign.pipe"]))
+    )
+    result = run_script(
+        "members.py",
+        str(base),
+        "--from",
+        str(full),
+        "--module",
+        "m",
+        "--add",
+        "pipe",
+        "--add",
+        "Hash.write",
+        "--remove",
+        "Sign.pipe",
+    )
+    assert result.returncode == 0, result.stderr
+    module = json.loads(result.stdout)["modules"]["m"]
+    assert module["symbols"] == ["Hash", "Hash.pipe", "Hash.write", "Sign"]

@@ -11,13 +11,13 @@ trap 'rm -rf "$tmp"' EXIT
 . scripts/catalogs/common.sh
 npm_package @types/node 26.6.12 'sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==' node
 # The library is crypto.d.ts and tls.d.ts. Their bases from other Node
-# modules (streams, sockets) are kept as bases but not copied: their
-# methods move bytes, not cryptography.
+# modules (streams, sockets) are kept as bases; their methods move bytes,
+# not cryptography, and only those added below are copied.
 mkdir "$tmp/lib"
 cp "$src/node/package.json" "$src/node/crypto.d.ts" "$src/node/tls.d.ts" "$tmp/lib/"
 # Options fields that select algorithms, key sizes, curves, protocol
 # versions, cipher suites or certificate checks.
-uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
+set -- \
     --field 'crypto.*KeyPairOptions.*' \
     --field 'crypto.*KeyExportOptions.*' \
     --field 'crypto.*KeyInput.*' \
@@ -28,11 +28,21 @@ uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
     --field 'node:tls.SecureContextOptions.*' \
     --field 'node:tls.CommonConnectionOptions.*' \
     --field 'node:tls.ConnectionOptions.*' \
-    --field 'node:tls.TlsOptions.*' \
-    "$tmp/lib" > "$tmp/built.json"
+    --field 'node:tls.TlsOptions.*'
+uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
+    "$@" "$tmp/lib" > "$tmp/built.json"
+# The same with the members the types inherit from the rest of Node.
+uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
+    "$@" --types-from "$src/node" "$tmp/lib" > "$tmp/full.json"
+# Hashes, HMACs, ciphers and deciphers are transform streams, signers and
+# verifiers writable streams: data written to them is hashed, encrypted or
+# signed. Of the stream methods, only those that pass data on are listed.
+uv run scripts/catalogs/members.py "$tmp/built.json" --from "$tmp/full.json" \
+    --module crypto --add write --add end --add pipe \
+    --remove Sign.pipe --remove Verify.pipe > "$tmp/streams.json"
 # TLS sockets and servers declare their event methods themselves; they
 # handle connections, not cryptography.
-uv run scripts/catalogs/members.py "$tmp/built.json" --module node:tls \
+uv run scripts/catalogs/members.py "$tmp/streams.json" --module node:tls \
     --remove addListener --remove emit --remove on --remove once \
     --remove prependListener --remove prependOnceListener > "$tmp/pruned.json"
 # Node's webcrypto namespace is the Web Crypto API: its types are the Web

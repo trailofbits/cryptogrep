@@ -496,17 +496,34 @@ class _TypeSources:
             ]
         return self._modules[module]
 
-    def type(self, ref: TypeRef) -> tuple[Definition, list[Definition]] | None:
-        """The type `ref` and its members, if a type root defines it."""
+    def type(
+        self, ref: TypeRef, seen: frozenset[TypeRef] = frozenset()
+    ) -> tuple[Definition, list[Definition]] | None:
+        """
+        The type `ref` and its members, if a type root defines it, through
+        re-exports. A type declared several times (a class and an interface
+        of the same name) has the bases of all its declarations.
+        """
+        if ref in seen:
+            return None
+        seen |= {ref}
         definitions = self.module(ref.module)
-        for definition in definitions:
-            if definition.is_type and definition.name == ref.name:
-                members = [
-                    d
-                    for d in definitions
-                    if d.name.startswith(f"{ref.name}{self.separator}")
-                ]
-                return definition, members
+        declared = [d for d in definitions if d.is_type and d.name == ref.name]
+        if declared:
+            prefix = f"{ref.name}{self.separator}"
+            members = [d for d in definitions if d.name.startswith(prefix)]
+            bases = tuple(dict.fromkeys(b for d in declared for b in d.bases))
+            return dataclasses.replace(declared[0], bases=bases), members
+        for d in definitions:
+            target = d.reexport_of
+            if target is None:
+                continue
+            if d.name == ref.name:
+                return self.type(target, seen)
+            if d.name == "*" and target.name == "*":
+                found = self.type(TypeRef(target.module, ref.name), seen)
+                if found is not None:
+                    return found
         return None
 
 
@@ -573,7 +590,7 @@ def _inherit(
             return library_types.get(ref)
         return sources.type(ref) if sources.roots else None
 
-    def copy(into: Definition, owner: TypeRef, members: list[Definition]) -> None:
+    def copy(into: Definition, owner: Definition, members: list[Definition]) -> None:
         for member in members:
             name = f"{into.name}{member.name[len(owner.name) :]}"
             if (into.module, name) not in names:
@@ -594,7 +611,7 @@ def _inherit(
             continue
         if d.defined_from and (source := find(d.defined_from)):
             fields = [member for member in source[1] if member.is_field]
-            copy(d, d.defined_from, fields)
+            copy(d, source[0], fields)
         kept: list[TypeRef] = []
         queue = deque(d.bases)
         seen: set[TypeRef] = {TypeRef(d.module, d.name)}
@@ -610,7 +627,7 @@ def _inherit(
             if source is None:
                 continue
             source_type, members = source
-            copy(d, base, members)
+            copy(d, source_type, members)
             queue.extend(source_type.bases)
         result.append(dataclasses.replace(d, bases=tuple(kept)))
     return result

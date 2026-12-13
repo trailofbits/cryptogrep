@@ -352,14 +352,31 @@ class Definitions:
             return
         children = [c for c in node.named_children if c.type == "identifier"]
         if source is None and _field(node, "declaration") is None and children:
-            # `export = N`: the members of namespace N are the module's names.
-            self.export_assignment(self.text(children[-1]), scope)
+            name = self.text(children[-1])
+            module = scope.namespaces.get(name)
+            if module is not None:
+                # `import m = require("m"); export = m`: m's names.
+                self.found.append(
+                    Definition(scope.module, "*", reexport_of=TypeRef(module, "*"))
+                )
+            else:
+                self.export_assignment(name, scope)
 
     def export_assignment(self, name: str, scope: _Scope) -> None:
+        """
+        `export = N`: the declarations of namespace N are the module's names,
+        with their members. The members of a class N merged with the
+        namespace are not.
+        """
         prefix = f"{name}."
         renamed = []
         for definition in self.found:
-            if definition.module == scope.module and definition.name.startswith(prefix):
+            if definition.module != scope.module or not definition.name.startswith(
+                prefix
+            ):
+                continue
+            declared = definition.name.removeprefix(prefix).split(".")[0]
+            if prefix + declared in scope.names:
                 renamed.append(definition)
         for definition in renamed:
             self.found.append(
@@ -372,6 +389,15 @@ class Definitions:
 
     def imported(self, node: tree_sitter.Node, scope: _Scope) -> None:
         """What the names an `import` declaration binds refer to."""
+        for clause in node.named_children:
+            if clause.type != "import_require_clause":
+                continue
+            # `import m = require("m")`.
+            source = _field(clause, "source")
+            module = None if source is None else self.specifier_module(source)
+            names = [c for c in clause.named_children if c.type == "identifier"]
+            if module is not None and names:
+                scope.namespaces[self.text(names[0])] = module
         source = _field(node, "source")
         module = None if source is None else self.specifier_module(source)
         if module is None:

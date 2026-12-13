@@ -775,11 +775,11 @@
                 "Curve25519.KeyAgreement.PrivateKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPrivateKey"
+                        "name": "DiffieHellmanKeyAgreement"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "DiffieHellmanKeyAgreement"
+                        "name": "HPKEDiffieHellmanPrivateKey"
                     },
                     {
                         "module": "CryptoKit",
@@ -807,11 +807,11 @@
                 "Curve25519.KeyAgreement.PublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEPublicKeySerialization"
+                        "name": "HPKEDiffieHellmanPublicKey"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPublicKey"
+                        "name": "HPKEPublicKeySerialization"
                     }
                 ],
                 "Curve25519.KeyAgreement.PublicKey.EphemeralPrivateKey": [
@@ -875,11 +875,11 @@
                 "HPKEDiffieHellmanPrivateKeyGeneration": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPrivateKey"
+                        "name": "DiffieHellmanKeyAgreement"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "DiffieHellmanKeyAgreement"
+                        "name": "HPKEDiffieHellmanPrivateKey"
                     }
                 ],
                 "HPKEDiffieHellmanPublicKey": [
@@ -907,11 +907,11 @@
                 "HPKEKEMPublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "KEMPublicKey"
+                        "name": "HPKEPublicKeySerialization"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEPublicKeySerialization"
+                        "name": "KEMPublicKey"
                     }
                 ],
                 "HPKEPublicKeySerialization": [],
@@ -1039,11 +1039,11 @@
                 "P256.KeyAgreement.PrivateKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPrivateKey"
+                        "name": "DiffieHellmanKeyAgreement"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "DiffieHellmanKeyAgreement"
+                        "name": "HPKEDiffieHellmanPrivateKey"
                     },
                     {
                         "module": "CryptoKit",
@@ -1071,11 +1071,11 @@
                 "P256.KeyAgreement.PublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEPublicKeySerialization"
+                        "name": "HPKEDiffieHellmanPublicKey"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPublicKey"
+                        "name": "HPKEPublicKeySerialization"
                     }
                 ],
                 "P256.KeyAgreement.PublicKey.EphemeralPrivateKey": [
@@ -1111,11 +1111,11 @@
                 "P384.KeyAgreement.PrivateKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPrivateKey"
+                        "name": "DiffieHellmanKeyAgreement"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "DiffieHellmanKeyAgreement"
+                        "name": "HPKEDiffieHellmanPrivateKey"
                     },
                     {
                         "module": "CryptoKit",
@@ -1137,11 +1137,11 @@
                 "P384.KeyAgreement.PublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEPublicKeySerialization"
+                        "name": "HPKEDiffieHellmanPublicKey"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPublicKey"
+                        "name": "HPKEPublicKeySerialization"
                     }
                 ],
                 "P384.KeyAgreement.PublicKey.EphemeralPrivateKey": [
@@ -1165,11 +1165,11 @@
                 "P521.KeyAgreement.PrivateKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPrivateKey"
+                        "name": "DiffieHellmanKeyAgreement"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "DiffieHellmanKeyAgreement"
+                        "name": "HPKEDiffieHellmanPrivateKey"
                     },
                     {
                         "module": "CryptoKit",
@@ -1197,11 +1197,11 @@
                 "P521.KeyAgreement.PublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEPublicKeySerialization"
+                        "name": "HPKEDiffieHellmanPublicKey"
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEDiffieHellmanPublicKey"
+                        "name": "HPKEPublicKeySerialization"
                     }
                 ],
                 "P521.KeyAgreement.PublicKey.EphemeralPrivateKey": [
@@ -1470,7 +1470,7 @@
                 "XWingMLKEM768X25519.PrivateKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "KEMPrivateKey"
+                        "name": "HPKEKEMPrivateKey"
                     },
                     {
                         "module": "CryptoKit",
@@ -1478,7 +1478,7 @@
                     },
                     {
                         "module": "CryptoKit",
-                        "name": "HPKEKEMPrivateKey"
+                        "name": "KEMPrivateKey"
                     }
                 ],
                 "XWingMLKEM768X25519.PrivateKey.PublicKey": [
@@ -1502,15 +1502,15 @@
                 "XWingMLKEM768X25519.PublicKey": [
                     {
                         "module": "CryptoKit",
-                        "name": "KEMPublicKey"
-                    },
-                    {
-                        "module": "CryptoKit",
                         "name": "HPKEKEMPublicKey"
                     },
                     {
                         "module": "CryptoKit",
                         "name": "HPKEPublicKeySerialization"
+                    },
+                    {
+                        "module": "CryptoKit",
+                        "name": "KEMPublicKey"
                     }
                 ],
                 "XWingMLKEM768X25519.PublicKey.EphemeralPrivateKey": [

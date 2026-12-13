@@ -195,6 +195,11 @@ class SymbolGraph:
             source = relationship.get("source")
             if target is not None and isinstance(source, str):
                 bases.setdefault(source, []).append(target)
+        # The extractor lists relationships in varying order, some twice.
+        bases = {
+            source: sorted(set(targets), key=lambda t: (t.module, t.name))
+            for source, targets in bases.items()
+        }
         found: list[Definition] = []
         returning: set[str] = set()
         void: set[int] = set()

@@ -32,3 +32,20 @@ def test_aliases_of_arrays_and_functions_are_no_types(tmp_path: Path) -> None:
     assert security["parameter_types"]["SecTrustEvaluateAsync"] == {
         "1": {"module": "Security", "name": "SecTrust"}
     }
+
+
+def test_bases_do_not_depend_on_the_order_of_relationships(tmp_path: Path) -> None:
+    # swift-symbolgraph-extract lists relationships in varying order, and
+    # some of them twice.
+    data = json.loads((GRAPHS / "CryptoKit.symbols.json").read_text())
+    expected = build(tmp_path, "CryptoKit.symbols.json")["CryptoKit"]["types"]
+    data["relationships"].reverse()
+    (tmp_path / "CryptoKit.symbols.json").write_text(json.dumps(data))
+    result = build_catalog(load_plugin("swift"), tmp_path, "lib", "1")
+    types = json.loads(result.catalog)["modules"]["CryptoKit"]["types"]
+    assert types == expected
+    assert expected["P256.KeyAgreement.PrivateKey"] == [
+        {"module": "CryptoKit", "name": "DiffieHellmanKeyAgreement"},
+        {"module": "CryptoKit", "name": "HPKEDiffieHellmanPrivateKey"},
+        {"module": "CryptoKit", "name": "HPKEDiffieHellmanPrivateKeyGeneration"},
+    ]

@@ -4,6 +4,7 @@
     "modules": {
         "CryptoExtras": {
             "version": "5.2.0",
+            "commit": "b0b1963823fe828065ef49c09c8c9489f43cf7be",
             "paths": [
                 "CryptoExtras",
                 "_CryptoExtras"

@@ -239,8 +239,10 @@ Options for every language:
   module `B`.
 - Names are symbol paths without labels: `AES.GCM.seal` for
   `seal(_:using:nonce:)`. The labels are the `parameters`, `_` for an
-  unlabeled one. An `init` is not a name: its labels and parameter types
-  are its type's.
+  unlabeled one. All overloads of a name share the labels of the longest
+  overload, since Swift passes arguments by label: `outputByteCount` is
+  argument 4 of every `HKDF.deriveKey`. An `init` is not a name: its
+  labels and parameter types are its type's.
 - Instance properties are fields, listed with `--field`. Type properties,
   global variables and enum cases are listed, with their type.
 - Left out: members that a type gets from another module's protocol (the

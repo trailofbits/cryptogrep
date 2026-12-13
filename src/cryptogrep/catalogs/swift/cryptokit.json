@@ -2560,7 +2560,9 @@
                 "AES.GCM.open": [
                     "inPlace",
                     "using",
-                    "nonce"
+                    "nonce",
+                    "authenticating",
+                    "tag"
                 ],
                 "AES.GCM.seal": [
                     "_",
@@ -2590,7 +2592,9 @@
                 "ChaChaPoly.open": [
                     "inPlace",
                     "using",
-                    "nonce"
+                    "nonce",
+                    "authenticating",
+                    "tag"
                 ],
                 "ChaChaPoly.seal": [
                     "_",
@@ -2644,7 +2648,9 @@
                 ],
                 "HKDF.deriveKey": [
                     "inputKeyMaterial",
-                    "salt"
+                    "salt",
+                    "info",
+                    "outputByteCount"
                 ],
                 "HKDF.expand": [
                     "pseudoRandomKey",
@@ -2710,7 +2716,9 @@
                     "ciphersuite",
                     "info",
                     "encapsulatedKey",
-                    "authenticatedBy"
+                    "authenticatedBy",
+                    "presharedKey",
+                    "presharedKeyIdentifier"
                 ],
                 "HPKE.Recipient.exportSecret": [
                     "context",
@@ -2724,7 +2732,9 @@
                     "recipientKey",
                     "ciphersuite",
                     "info",
-                    "authenticatedBy"
+                    "authenticatedBy",
+                    "presharedKey",
+                    "presharedKeyIdentifier"
                 ],
                 "HPKE.Sender.exportSecret": [
                     "context",
@@ -3156,7 +3166,8 @@
                 ],
                 "SecureEnclave.P256.KeyAgreement.PrivateKey": [
                     "compactRepresentable",
-                    "accessControl"
+                    "accessControl",
+                    "authenticationContext"
                 ],
                 "SecureEnclave.P256.KeyAgreement.PrivateKey.PublicKey.hpkeRepresentation": [
                     "kem"
@@ -3166,7 +3177,8 @@
                 ],
                 "SecureEnclave.P256.Signing.PrivateKey": [
                     "compactRepresentable",
-                    "accessControl"
+                    "accessControl",
+                    "authenticationContext"
                 ],
                 "SecureEnclave.P256.Signing.PrivateKey.signature": [
                     "for"
@@ -3394,10 +3406,6 @@
                         "module": "CryptoKit",
                         "name": "HPKE.Ciphersuite"
                     },
-                    "5": {
-                        "module": "CryptoKit",
-                        "name": "SymmetricKey"
-                    },
                     "6": {
                         "module": "CryptoKit",
                         "name": "SymmetricKey"
@@ -3407,10 +3415,6 @@
                     "2": {
                         "module": "CryptoKit",
                         "name": "HPKE.Ciphersuite"
-                    },
-                    "4": {
-                        "module": "CryptoKit",
-                        "name": "SymmetricKey"
                     },
                     "5": {
                         "module": "CryptoKit",

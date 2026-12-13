@@ -763,3 +763,44 @@ def test_generic_result_types(tmp_path: Path) -> None:
         "module": "CryptoExtras",
         "name": "_RSA.BlindSigning.PublicKey",
     }
+
+
+def test_overloads_share_the_labels_of_the_longest(tmp_path: Path) -> None:
+    hkdf = f"{CK}4HKDFV"
+    key = ref("SymmetricKey", KEY)
+
+    def derive(labels: list[str], suffix: str) -> dict[str, Any]:
+        types = {"inputKeyMaterial": key, "output": ref("Output")}
+        return symbol(
+            "swift.type.method",
+            ["HKDF", f"deriveKey({''.join(label + ':' for label in labels)})"],
+            f"{hkdf}9deriveKey{suffix}",
+            parameters=[
+                param(label, types.get(label, ref("Int", "s:Si"))) for label in labels
+            ],
+            returns=[key],
+        )
+
+    data = graph(
+        "CryptoKit",
+        [
+            symbol("swift.struct", ["HKDF"], hkdf),
+            symbol("swift.struct", ["SymmetricKey"], KEY),
+            derive(["inputKeyMaterial", "salt", "info", "output"], "a"),
+            derive(["inputKeyMaterial", "salt", "info", "outputByteCount"], "b"),
+            derive(["inputKeyMaterial", "info", "outputByteCount"], "c"),
+            derive(["inputKeyMaterial", "outputByteCount"], "d"),
+        ],
+    )
+    module = build(tmp_path, ("CryptoKit.symbols.json", data))["CryptoKit"]
+    # Swift passes these arguments by label, so every overload numbers them
+    # as the longest overload that the others agree with most does.
+    assert module["parameters"]["HKDF.deriveKey"] == [
+        "inputKeyMaterial",
+        "salt",
+        "info",
+        "outputByteCount",
+    ]
+    assert module["parameter_types"]["HKDF.deriveKey"] == {
+        "1": {"module": "CryptoKit", "name": "SymmetricKey"}
+    }

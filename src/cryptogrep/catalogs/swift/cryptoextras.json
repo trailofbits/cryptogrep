@@ -905,7 +905,8 @@
                     "e",
                     "d",
                     "p",
-                    "q"
+                    "q",
+                    "parameters"
                 ],
                 "_RSA.BlindSigning.PrivateKey._createFromNumbers": [
                     "n",
@@ -918,7 +919,8 @@
                 ],
                 "_RSA.BlindSigning.PublicKey": [
                     "n",
-                    "e"
+                    "e",
+                    "parameters"
                 ],
                 "_RSA.BlindSigning.PublicKey.Primitives": [
                     "modulus",
@@ -1145,10 +1147,6 @@
                         "module": "CryptoExtras",
                         "name": "_RSA.Signing.KeySize"
                     },
-                    "2": {
-                        "module": "CryptoExtras",
-                        "name": "_RSA.BlindSigning.Parameters"
-                    },
                     "6": {
                         "module": "CryptoExtras",
                         "name": "_RSA.BlindSigning.Parameters"
@@ -1161,10 +1159,6 @@
                     }
                 },
                 "_RSA.BlindSigning.PublicKey": {
-                    "2": {
-                        "module": "CryptoExtras",
-                        "name": "_RSA.BlindSigning.Parameters"
-                    },
                     "3": {
                         "module": "CryptoExtras",
                         "name": "_RSA.BlindSigning.Parameters"

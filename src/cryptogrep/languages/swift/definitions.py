@@ -8,9 +8,11 @@ declarations that a framework imports.
 
 from __future__ import annotations
 
+import dataclasses
 import errno
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -190,11 +192,13 @@ class SymbolGraph:
         # An overload that returns nothing (`seal(inPlace:…)`) cannot be
         # the one whose result code uses, so it does not make the others'
         # result unknown.
-        return [
-            d
-            for index, d in enumerate(found)
-            if index not in void or d.name not in returning
-        ]
+        return _shared_labels(
+            [
+                d
+                for index, d in enumerate(found)
+                if index not in void or d.name not in returning
+            ]
+        )
 
     def definition(
         self, symbol: dict[str, Any], bases: dict[str, list[TypeRef]]
@@ -412,6 +416,62 @@ def _value_fragments(symbol: dict[str, Any]) -> list[dict[str, Any]]:
         if head.strip():
             found.append({**fragments[end], "spelling": head})
     return found
+
+
+def _shared_labels(definitions: list[Definition]) -> list[Definition]:
+    """
+    The definitions with one list of labels for all overloads of a name:
+    the longest overload's (of equally long ones, the one whose labels the
+    other overloads share most), with each overload's parameter types at
+    its labels' positions there. A label the list lacks keeps its written
+    position, as calls do. Swift passes arguments by label, so the
+    overloads need not agree on positions:
+    `HKDF.deriveKey(inputKeyMaterial:outputByteCount:)` passes
+    `outputByteCount` at position 4 of
+    `deriveKey(inputKeyMaterial:salt:info:outputByteCount:)`.
+    """
+    overloads: dict[str, list[Definition]] = {}
+    for d in definitions:
+        if d.parameters:
+            overloads.setdefault(d.name, []).append(d)
+    shared: dict[str, tuple[str, ...]] = {}
+    for name, group in overloads.items():
+        shared[name] = max((d.parameters for d in group), key=_score(group))
+    found: list[Definition] = []
+    for d in definitions:
+        labels = shared.get(d.name)
+        if labels is None or labels == d.parameters:
+            found.append(d)
+            continue
+        types: list[frozenset[TypeRef] | None] = [frozenset()] * len(labels)
+        for index, label in enumerate(d.parameters):
+            position = index
+            if label != "_" and label in labels:
+                position = labels.index(label)
+            if index < len(d.parameter_types) and position < len(types):
+                types[position] = _union(types[position], d.parameter_types[index])
+        found.append(
+            dataclasses.replace(d, parameters=labels, parameter_types=tuple(types))
+        )
+    return found
+
+
+def _score(
+    group: list[Definition],
+) -> Callable[[tuple[str, ...]], tuple[int, int]]:
+    """Orders label lists by length, then by the labels other overloads share."""
+
+    def score(labels: tuple[str, ...]) -> tuple[int, int]:
+        named = {label for label in labels if label != "_"}
+        return len(labels), sum(len(named & set(d.parameters)) for d in group)
+
+    return score
+
+
+def _union(
+    a: frozenset[TypeRef] | None, b: frozenset[TypeRef] | None
+) -> frozenset[TypeRef] | None:
+    return None if a is None or b is None else a | b
 
 
 def _void(symbol: dict[str, Any]) -> bool:

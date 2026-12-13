@@ -277,7 +277,7 @@ highlighted:
     one of the reasons under [Unknown values](#unknown-values).
   - For `selected-by-argument` and `selected-by-type-argument`, it also has
     `"argument"`: the 1-based position of the argument or type argument
-    that selects the fact.
+    that selects the fact, or a list of them.
   - `classification` is `{}` for a call that is not a cryptographic asset.
     It is left out for an unclassified one.
 - `arguments`: the arguments whose values cryptogrep read for the finding.

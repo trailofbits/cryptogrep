@@ -130,22 +130,21 @@ class _Resolver:
             return [self.unresolved(hit)]
         positions = sorted(
             {
-                value.argument
+                position
                 for value in _facts(c).values()
-                if isinstance(value, Unknown)
-                and value.reason == "selected-by-argument"
-                and value.argument is not None
+                if isinstance(value, Unknown) and value.reason == "selected-by-argument"
+                for position in value.positions
             }
             | set(hit.arguments)
         )
         by_receiver = _selected(c, "selected-by-receiver", None)
         by_type = sorted(
             {
-                value.argument
+                position
                 for value in _facts(c).values()
                 if isinstance(value, Unknown)
                 and value.reason == "selected-by-type-argument"
-                and value.argument is not None
+                for position in value.positions
             }
         )
         if not positions and not by_receiver and not by_type:
@@ -553,7 +552,9 @@ def _selected(c: Classification, reason: str, position: int | None) -> list[str]
         for name, value in _facts(c).items()
         if isinstance(value, Unknown)
         and value.reason == reason
-        and value.argument == position
+        and (
+            position in value.positions if position is not None else not value.positions
+        )
     ]
 
 

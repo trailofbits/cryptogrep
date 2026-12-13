@@ -126,7 +126,7 @@
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*( [A-Za-z0-9_.+-]+)*$"
         },
         "unknown": {
-            "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it.",
+            "description": "A fact that is not known, with the reason. 'argument' is the 1-based position of the (type) argument that selects it, or a list of positions when overloads pass the value at different ones.",
             "type": "object",
             "required": [
                 "unknown"
@@ -146,9 +146,22 @@
                     ]
                 },
                 "argument": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "x-error": "must be a positive integer"
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        {
+                            "type": "array",
+                            "minItems": 1,
+                            "uniqueItems": true,
+                            "items": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        }
+                    ],
+                    "x-error": "must be a positive integer or a non-empty list of positive integers"
                 }
             },
             "if": {

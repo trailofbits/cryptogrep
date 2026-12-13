@@ -345,7 +345,9 @@ Rules for facts:
   as `{"unknown": "<reason>"}`, with one of the reasons in
   [`output.md`](output.md#unknown-values).
 - For `selected-by-argument` and `selected-by-type-argument`, add
-  `"argument"`: the 1-based position.
+  `"argument"`: the 1-based position, or a list of positions when
+  overloads pass the value at different ones (`keySize:` and
+  `unsafeKeySize:`).
 - `{}` means the symbol is not a cryptographic asset.
 
 ### Argument rules

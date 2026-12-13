@@ -106,11 +106,24 @@ class Unknown:
     """A fact that applies but is not known, and why."""
 
     reason: str
-    argument: int | None = None  # 1-based, for the selected-by-*argument reasons
+    # 1-based, for the selected-by-*argument reasons: a position, or several
+    # when overloads pass the value at different ones.
+    argument: int | tuple[int, ...] | None = None
+
+    @property
+    def positions(self) -> tuple[int, ...]:
+        """The positions of `argument`."""
+        if self.argument is None:
+            return ()
+        if isinstance(self.argument, int):
+            return (self.argument,)
+        return self.argument
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {"unknown": self.reason}
-        if self.argument is not None:
+        if isinstance(self.argument, tuple):
+            data["argument"] = list(self.argument)
+        elif self.argument is not None:
             data["argument"] = self.argument
         return data
 
@@ -717,7 +730,7 @@ class _Arguments:
                 for name, value in data.items()
                 if isinstance(value, dict)
                 and value.get("unknown") == "selected-by-argument"
-                and value.get("argument") == position
+                and position in _positions(value.get("argument"))
             }
             table, path, seen = argument, where, frozenset[str]()
             if "table" in argument:
@@ -1149,9 +1162,17 @@ def _single(values: frozenset[T]) -> T | frozenset[T]:
     return next(iter(values)) if len(values) == 1 else values
 
 
+def _positions(argument: object) -> tuple[object, ...]:
+    """The positions of an unknown's `argument` in a classification file."""
+    return tuple(argument) if isinstance(argument, list) else (argument,)
+
+
 def _fact(value: object) -> object:
     if isinstance(value, dict):
-        return Unknown(value["unknown"], value.get("argument"))
+        argument = value.get("argument")
+        if isinstance(argument, list):
+            argument = tuple(argument)
+        return Unknown(value["unknown"], argument)
     if isinstance(value, list):
         return frozenset(value)
     return value

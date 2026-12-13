@@ -34,7 +34,7 @@ SYMBOLS = [
 OTHER_MODULE_SYMBOLS = ["Other"]
 
 
-def unknown(argument: int) -> dict[str, Any]:
+def unknown(argument: int | list[int]) -> dict[str, Any]:
     return {"unknown": "selected-by-argument", "argument": argument}
 
 
@@ -1513,3 +1513,34 @@ def test_facts_the_algorithm_cannot_have_are_dropped() -> None:
     assert key_cells(call("RSAKey"), call("Generate", SiteValue(0), Literal(2048))) == [
         ("RSA-2048", "generate-key", "112")
     ]
+
+
+def test_a_fact_selected_by_several_arguments() -> None:
+    # Overloads that pass the key length at different positions.
+    rule = {
+        "algorithm": "RSA",
+        "key_bits": {"unknown": "selected-by-argument", "argument": [1, 3]},
+        "arguments": {"1": {"integer": "key_bits"}, "3": {"integer": "key_bits"}},
+    }
+    catalog = catalog_with({"Generate": rule})
+    for site in (
+        call("Generate", Literal(2048)),
+        call("Generate", None, None, Literal(2048)),
+    ):
+        [[found]] = resolve(catalog, [site])
+        assert found.classification is not None
+        assert found.classification.key_bits == 2048
+    [[found]] = resolve(catalog, [call("Generate")])
+    assert found.classification is not None
+    assert found.classification.key_bits == Unknown("selected-by-argument", (1, 3))
+    assert found.classification.key_bits.to_dict() == {
+        "unknown": "selected-by-argument",
+        "argument": [1, 3],
+    }
+
+
+def test_argument_lists_are_checked() -> None:
+    assert error({"Generate": {"algorithm": unknown([])}}) == (
+        "'f.json': modules.m.symbols.Generate.algorithm: must be a registry "
+        "algorithm, a list of two or more, or an unknown"
+    )

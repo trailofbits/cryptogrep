@@ -218,9 +218,10 @@ def other_facts(c: Classification) -> list[tuple[str, object]]:
 
 def _value(value: object, unknown: str) -> str:
     if isinstance(value, Unknown):
-        if value.argument is None:
+        if not value.positions:
             return value.reason
-        return unknown.format(reason=value.reason, argument=value.argument)
+        argument = ",".join(str(position) for position in value.positions)
+        return unknown.format(reason=value.reason, argument=argument)
     if isinstance(value, frozenset):
         return ",".join(sorted(value))
     return str(value)
@@ -368,9 +369,9 @@ def lint_arguments(library: Library) -> list[tuple[str, str, int, list[str]]]:
                     if (
                         isinstance(value, Unknown)
                         and value.reason == "selected-by-argument"
-                        and value.argument is not None
                     ):
-                        selected[value.argument].append(fact)
+                        for position in value.positions:
+                            selected[position].append(fact)
                 for position, facts in sorted(selected.items()):
                     if position not in rule_arguments:
                         subject = name if kind == "symbol" else _rule_key(kind, name)

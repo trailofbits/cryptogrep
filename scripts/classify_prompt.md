@@ -9,7 +9,8 @@ You classify the symbols of the library below for cryptogrep. Write
   classification, including symbols added later.
 - When a fact applies but is not fixed by the symbol, give it as unknown
   with a reason:
-  - `selected-by-argument` with the 1-based `argument`;
+  - `selected-by-argument` with the 1-based `argument` (a list of
+    positions when overloads pass it at different ones);
   - `selected-by-receiver` (a method on an object created elsewhere);
   - `set-elsewhere` (configured on a context or key);
   - `runtime-value` (a size taken from a buffer length);

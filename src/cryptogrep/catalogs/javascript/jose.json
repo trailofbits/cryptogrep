@@ -1,0 +1,1628 @@
+{
+    "library": "jose",
+    "version": 3,
+    "modules": {
+        "jose": {
+            "version": "6.3.1",
+            "paths": [
+                "jose",
+                "jose/decode/protected_header",
+                "jose/jwt/decode",
+                "jose/key/export",
+                "jose/key/generate/keypair",
+                "jose/key/generate/secret",
+                "jose/key/import"
+            ],
+            "symbols": [
+                "CompactDecryptGetKey",
+                "CompactDecryptResult",
+                "CompactEncrypt",
+                "CompactEncrypt.encrypt",
+                "CompactEncrypt.setContentEncryptionKey",
+                "CompactEncrypt.setInitializationVector",
+                "CompactEncrypt.setKeyManagementParameters",
+                "CompactEncrypt.setProtectedHeader",
+                "CompactJWEHeaderParameters",
+                "CompactJWEHeaderParameters.alg",
+                "CompactJWEHeaderParameters.enc",
+                "CompactJWSHeaderParameters",
+                "CompactJWSHeaderParameters.alg",
+                "CompactSign",
+                "CompactSign.setProtectedHeader",
+                "CompactSign.sign",
+                "CompactVerifyGetKey",
+                "CompactVerifyResult",
+                "CritOption",
+                "CryptoKey",
+                "DecryptOptions",
+                "DecryptOptions.contentEncryptionAlgorithms",
+                "DecryptOptions.keyManagementAlgorithms",
+                "EmbeddedJWK",
+                "EncryptJWT",
+                "EncryptJWT.encrypt",
+                "EncryptJWT.replicateAudienceAsHeader",
+                "EncryptJWT.replicateIssuerAsHeader",
+                "EncryptJWT.replicateSubjectAsHeader",
+                "EncryptJWT.setAudience",
+                "EncryptJWT.setContentEncryptionKey",
+                "EncryptJWT.setExpirationTime",
+                "EncryptJWT.setInitializationVector",
+                "EncryptJWT.setIssuedAt",
+                "EncryptJWT.setIssuer",
+                "EncryptJWT.setJti",
+                "EncryptJWT.setKeyManagementParameters",
+                "EncryptJWT.setNotBefore",
+                "EncryptJWT.setProtectedHeader",
+                "EncryptJWT.setSubject",
+                "EncryptOptions",
+                "ExportedJWKSCache",
+                "FlattenedDecryptGetKey",
+                "FlattenedDecryptResult",
+                "FlattenedEncrypt",
+                "FlattenedEncrypt.encrypt",
+                "FlattenedEncrypt.setAdditionalAuthenticatedData",
+                "FlattenedEncrypt.setContentEncryptionKey",
+                "FlattenedEncrypt.setInitializationVector",
+                "FlattenedEncrypt.setKeyManagementParameters",
+                "FlattenedEncrypt.setProtectedHeader",
+                "FlattenedEncrypt.setSharedUnprotectedHeader",
+                "FlattenedEncrypt.setUnprotectedHeader",
+                "FlattenedJWE",
+                "FlattenedJWS",
+                "FlattenedJWSInput",
+                "FlattenedSign",
+                "FlattenedSign.setProtectedHeader",
+                "FlattenedSign.setUnprotectedHeader",
+                "FlattenedSign.sign",
+                "FlattenedVerifyGetKey",
+                "FlattenedVerifyResult",
+                "GeneralDecryptGetKey",
+                "GeneralDecryptResult",
+                "GeneralEncrypt",
+                "GeneralEncrypt.addRecipient",
+                "GeneralEncrypt.encrypt",
+                "GeneralEncrypt.setAdditionalAuthenticatedData",
+                "GeneralEncrypt.setProtectedHeader",
+                "GeneralEncrypt.setSharedUnprotectedHeader",
+                "GeneralJWE",
+                "GeneralJWS",
+                "GeneralJWSInput",
+                "GeneralSign",
+                "GeneralSign.addSignature",
+                "GeneralSign.sign",
+                "GeneralVerifyGetKey",
+                "GeneralVerifyResult",
+                "GenerateKeyPairOptions",
+                "GenerateKeyPairOptions.crv",
+                "GenerateKeyPairOptions.extractable",
+                "GenerateKeyPairOptions.modulusLength",
+                "GenerateKeyPairResult",
+                "GenerateSecretOptions",
+                "GenerateSecretOptions.extractable",
+                "GetKeyFunction",
+                "JSONWebKeySet",
+                "JWEHeaderParameters",
+                "JWEHeaderParameters.alg",
+                "JWEHeaderParameters.enc",
+                "JWEKeyManagementHeaderParameters",
+                "JWK",
+                "JWKParameters",
+                "JWK_AKP_Private",
+                "JWK_AKP_Public",
+                "JWK_EC_Private",
+                "JWK_EC_Public",
+                "JWK_OKP_Private",
+                "JWK_OKP_Public",
+                "JWK_RSA_Private",
+                "JWK_RSA_Public",
+                "JWK_oct",
+                "JWSHeaderParameters",
+                "JWSHeaderParameters.alg",
+                "JWTClaimVerificationOptions",
+                "JWTDecryptGetKey",
+                "JWTDecryptOptions",
+                "JWTDecryptOptions.contentEncryptionAlgorithms",
+                "JWTDecryptOptions.keyManagementAlgorithms",
+                "JWTDecryptResult",
+                "JWTHeaderParameters",
+                "JWTHeaderParameters.alg",
+                "JWTPayload",
+                "JWTVerifyGetKey",
+                "JWTVerifyOptions",
+                "JWTVerifyOptions.algorithms",
+                "JWTVerifyResult",
+                "JoseHeaderParameters",
+                "KeyImportOptions",
+                "KeyObject",
+                "LocalJWKSet",
+                "ProduceJWT",
+                "ProduceJWT.setAudience",
+                "ProduceJWT.setExpirationTime",
+                "ProduceJWT.setIssuedAt",
+                "ProduceJWT.setIssuer",
+                "ProduceJWT.setJti",
+                "ProduceJWT.setNotBefore",
+                "ProduceJWT.setSubject",
+                "RawPublicKeyImportOptions",
+                "Recipient",
+                "Recipient.addRecipient",
+                "Recipient.done",
+                "Recipient.encrypt",
+                "Recipient.setKeyManagementParameters",
+                "Recipient.setUnprotectedHeader",
+                "RemoteJWKSet",
+                "RemoteJWKSetOptions",
+                "ResolvedKey",
+                "SignJWT",
+                "SignJWT.setAudience",
+                "SignJWT.setExpirationTime",
+                "SignJWT.setIssuedAt",
+                "SignJWT.setIssuer",
+                "SignJWT.setJti",
+                "SignJWT.setNotBefore",
+                "SignJWT.setProtectedHeader",
+                "SignJWT.setSubject",
+                "SignJWT.sign",
+                "SignOptions",
+                "Signature",
+                "Signature.addSignature",
+                "Signature.done",
+                "Signature.setProtectedHeader",
+                "Signature.setUnprotectedHeader",
+                "Signature.sign",
+                "UnsecuredJWT",
+                "UnsecuredJWT.decode",
+                "UnsecuredJWT.encode",
+                "UnsecuredJWT.setAudience",
+                "UnsecuredJWT.setExpirationTime",
+                "UnsecuredJWT.setIssuedAt",
+                "UnsecuredJWT.setIssuer",
+                "UnsecuredJWT.setJti",
+                "UnsecuredJWT.setNotBefore",
+                "UnsecuredJWT.setSubject",
+                "UnsecuredResult",
+                "VerifyOptions",
+                "VerifyOptions.algorithms",
+                "calculateJwkThumbprint",
+                "calculateJwkThumbprintUri",
+                "compactDecrypt",
+                "compactVerify",
+                "createLocalJWKSet",
+                "createRemoteJWKSet",
+                "cryptoRuntime",
+                "customFetch",
+                "decodeJwt",
+                "decodeProtectedHeader",
+                "exportJWK",
+                "exportPKCS8",
+                "exportSPKI",
+                "flattenedDecrypt",
+                "flattenedVerify",
+                "generalDecrypt",
+                "generalVerify",
+                "generateKeyPair",
+                "generateSecret",
+                "importJWK",
+                "importPKCS8",
+                "importRawPublic",
+                "importRawSeed",
+                "importSPKI",
+                "importX509",
+                "jwksCache",
+                "jwtDecrypt",
+                "jwtVerify"
+            ],
+            "types": {
+                "CompactDecryptGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "CompactDecryptResult": [],
+                "CompactEncrypt": [],
+                "CompactJWEHeaderParameters": [
+                    {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                ],
+                "CompactJWSHeaderParameters": [
+                    {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    }
+                ],
+                "CompactSign": [],
+                "CompactVerifyGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "CompactVerifyResult": [],
+                "CritOption": [],
+                "CryptoKey": [],
+                "DecryptOptions": [
+                    {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                ],
+                "EncryptJWT": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "EncryptOptions": [
+                    {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                ],
+                "ExportedJWKSCache": [],
+                "FlattenedDecryptGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "FlattenedDecryptResult": [],
+                "FlattenedEncrypt": [],
+                "FlattenedJWE": [],
+                "FlattenedJWS": [
+                    {
+                        "module": "globalThis",
+                        "name": "Partial"
+                    }
+                ],
+                "FlattenedJWSInput": [],
+                "FlattenedSign": [],
+                "FlattenedVerifyGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "FlattenedVerifyResult": [],
+                "GeneralDecryptGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "GeneralDecryptResult": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedDecryptResult"
+                    }
+                ],
+                "GeneralEncrypt": [],
+                "GeneralJWE": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedJWE"
+                    }
+                ],
+                "GeneralJWS": [],
+                "GeneralJWSInput": [],
+                "GeneralSign": [],
+                "GeneralVerifyGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "GeneralVerifyResult": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedVerifyResult"
+                    }
+                ],
+                "GenerateKeyPairOptions": [],
+                "GenerateKeyPairResult": [],
+                "GenerateSecretOptions": [],
+                "GetKeyFunction": [],
+                "JSONWebKeySet": [],
+                "JWEHeaderParameters": [
+                    {
+                        "module": "jose",
+                        "name": "JoseHeaderParameters"
+                    }
+                ],
+                "JWEKeyManagementHeaderParameters": [],
+                "JWK": [],
+                "JWKParameters": [],
+                "JWK_AKP_Private": [
+                    {
+                        "module": "jose",
+                        "name": "JWK_AKP_Public"
+                    }
+                ],
+                "JWK_AKP_Public": [
+                    {
+                        "module": "jose",
+                        "name": "JWKParameters"
+                    }
+                ],
+                "JWK_EC_Private": [
+                    {
+                        "module": "jose",
+                        "name": "JWK_EC_Public"
+                    }
+                ],
+                "JWK_EC_Public": [
+                    {
+                        "module": "jose",
+                        "name": "JWKParameters"
+                    }
+                ],
+                "JWK_OKP_Private": [
+                    {
+                        "module": "jose",
+                        "name": "JWK_OKP_Public"
+                    }
+                ],
+                "JWK_OKP_Public": [
+                    {
+                        "module": "jose",
+                        "name": "JWKParameters"
+                    }
+                ],
+                "JWK_RSA_Private": [
+                    {
+                        "module": "jose",
+                        "name": "JWK_RSA_Public"
+                    }
+                ],
+                "JWK_RSA_Public": [
+                    {
+                        "module": "jose",
+                        "name": "JWKParameters"
+                    }
+                ],
+                "JWK_oct": [
+                    {
+                        "module": "jose",
+                        "name": "JWKParameters"
+                    }
+                ],
+                "JWSHeaderParameters": [
+                    {
+                        "module": "jose",
+                        "name": "JoseHeaderParameters"
+                    }
+                ],
+                "JWTClaimVerificationOptions": [],
+                "JWTDecryptGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "JWTDecryptOptions": [
+                    {
+                        "module": "jose",
+                        "name": "DecryptOptions"
+                    },
+                    {
+                        "module": "jose",
+                        "name": "JWTClaimVerificationOptions"
+                    }
+                ],
+                "JWTDecryptResult": [],
+                "JWTHeaderParameters": [
+                    {
+                        "module": "jose",
+                        "name": "CompactJWSHeaderParameters"
+                    }
+                ],
+                "JWTPayload": [],
+                "JWTVerifyGetKey": [
+                    {
+                        "module": "jose",
+                        "name": "GetKeyFunction"
+                    }
+                ],
+                "JWTVerifyOptions": [
+                    {
+                        "module": "jose",
+                        "name": "VerifyOptions"
+                    },
+                    {
+                        "module": "jose",
+                        "name": "JWTClaimVerificationOptions"
+                    }
+                ],
+                "JWTVerifyResult": [],
+                "JoseHeaderParameters": [],
+                "KeyImportOptions": [],
+                "KeyObject": [],
+                "LocalJWKSet": [],
+                "ProduceJWT": [],
+                "RawPublicKeyImportOptions": [
+                    {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                ],
+                "Recipient": [],
+                "RemoteJWKSet": [],
+                "RemoteJWKSetOptions": [],
+                "ResolvedKey": [],
+                "SignJWT": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "SignOptions": [
+                    {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                ],
+                "Signature": [],
+                "UnsecuredJWT": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "UnsecuredResult": [],
+                "VerifyOptions": [
+                    {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                ]
+            },
+            "returns": {
+                "CompactEncrypt.setContentEncryptionKey": [
+                    {
+                        "module": "jose",
+                        "name": "CompactEncrypt"
+                    }
+                ],
+                "CompactEncrypt.setInitializationVector": [
+                    {
+                        "module": "jose",
+                        "name": "CompactEncrypt"
+                    }
+                ],
+                "CompactEncrypt.setKeyManagementParameters": [
+                    {
+                        "module": "jose",
+                        "name": "CompactEncrypt"
+                    }
+                ],
+                "CompactEncrypt.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "CompactEncrypt"
+                    }
+                ],
+                "CompactSign.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "CompactSign"
+                    }
+                ],
+                "EmbeddedJWK": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "EncryptJWT.replicateAudienceAsHeader": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.replicateIssuerAsHeader": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.replicateSubjectAsHeader": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setAudience": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setContentEncryptionKey": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setExpirationTime": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setInitializationVector": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setIssuedAt": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setIssuer": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setJti": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setKeyManagementParameters": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setNotBefore": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "EncryptJWT.setSubject": [
+                    {
+                        "module": "jose",
+                        "name": "EncryptJWT"
+                    }
+                ],
+                "FlattenedEncrypt.encrypt": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedJWE"
+                    }
+                ],
+                "FlattenedEncrypt.setAdditionalAuthenticatedData": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setContentEncryptionKey": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setInitializationVector": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setKeyManagementParameters": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setSharedUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedEncrypt.setUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedEncrypt"
+                    }
+                ],
+                "FlattenedSign.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedSign"
+                    }
+                ],
+                "FlattenedSign.setUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedSign"
+                    }
+                ],
+                "FlattenedSign.sign": [
+                    {
+                        "module": "jose",
+                        "name": "FlattenedJWS"
+                    }
+                ],
+                "GeneralEncrypt.addRecipient": [
+                    {
+                        "module": "jose",
+                        "name": "Recipient"
+                    }
+                ],
+                "GeneralEncrypt.encrypt": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralJWE"
+                    }
+                ],
+                "GeneralEncrypt.setAdditionalAuthenticatedData": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralEncrypt"
+                    }
+                ],
+                "GeneralEncrypt.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralEncrypt"
+                    }
+                ],
+                "GeneralEncrypt.setSharedUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralEncrypt"
+                    }
+                ],
+                "GeneralSign.addSignature": [
+                    {
+                        "module": "jose",
+                        "name": "Signature"
+                    }
+                ],
+                "GeneralSign.sign": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralJWS"
+                    }
+                ],
+                "ProduceJWT.setAudience": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setExpirationTime": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setIssuedAt": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setIssuer": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setJti": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setNotBefore": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "ProduceJWT.setSubject": [
+                    {
+                        "module": "jose",
+                        "name": "ProduceJWT"
+                    }
+                ],
+                "Recipient.addRecipient": [
+                    {
+                        "module": "jose",
+                        "name": "Recipient"
+                    }
+                ],
+                "Recipient.done": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralEncrypt"
+                    }
+                ],
+                "Recipient.encrypt": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralJWE"
+                    }
+                ],
+                "Recipient.setKeyManagementParameters": [
+                    {
+                        "module": "jose",
+                        "name": "Recipient"
+                    }
+                ],
+                "Recipient.setUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "Recipient"
+                    }
+                ],
+                "SignJWT.setAudience": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setExpirationTime": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setIssuedAt": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setIssuer": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setJti": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setNotBefore": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "SignJWT.setSubject": [
+                    {
+                        "module": "jose",
+                        "name": "SignJWT"
+                    }
+                ],
+                "Signature.addSignature": [
+                    {
+                        "module": "jose",
+                        "name": "Signature"
+                    }
+                ],
+                "Signature.done": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralSign"
+                    }
+                ],
+                "Signature.setProtectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "Signature"
+                    }
+                ],
+                "Signature.setUnprotectedHeader": [
+                    {
+                        "module": "jose",
+                        "name": "Signature"
+                    }
+                ],
+                "Signature.sign": [
+                    {
+                        "module": "jose",
+                        "name": "GeneralJWS"
+                    }
+                ],
+                "UnsecuredJWT.setAudience": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setExpirationTime": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setIssuedAt": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setIssuer": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setJti": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setNotBefore": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "UnsecuredJWT.setSubject": [
+                    {
+                        "module": "jose",
+                        "name": "UnsecuredJWT"
+                    }
+                ],
+                "createLocalJWKSet": [
+                    {
+                        "module": "jose",
+                        "name": "LocalJWKSet"
+                    }
+                ],
+                "createRemoteJWKSet": [
+                    {
+                        "module": "jose",
+                        "name": "RemoteJWKSet"
+                    }
+                ],
+                "exportJWK": [
+                    {
+                        "module": "jose",
+                        "name": "JWK"
+                    }
+                ],
+                "generateKeyPair": [
+                    {
+                        "module": "jose",
+                        "name": "GenerateKeyPairResult"
+                    }
+                ],
+                "importPKCS8": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "importRawPublic": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "importRawSeed": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "importSPKI": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "importX509": [
+                    {
+                        "module": "jose",
+                        "name": "CryptoKey"
+                    }
+                ]
+            },
+            "fields": {
+                "CompactDecryptResult.plaintext": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "CompactDecryptResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "CompactJWEHeaderParameters"
+                },
+                "CompactJWEHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "CompactJWSHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "CompactVerifyResult.payload": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "CompactVerifyResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "CompactJWSHeaderParameters"
+                },
+                "ExportedJWKSCache.jwks": {
+                    "module": "jose",
+                    "name": "JSONWebKeySet"
+                },
+                "FlattenedDecryptResult.additionalAuthenticatedData": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "FlattenedDecryptResult.plaintext": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "FlattenedDecryptResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "FlattenedDecryptResult.sharedUnprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "FlattenedDecryptResult.unprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "FlattenedJWE.header": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "FlattenedJWE.unprotected": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "FlattenedJWSInput.header": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                },
+                "FlattenedVerifyResult.payload": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "FlattenedVerifyResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                },
+                "FlattenedVerifyResult.unprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                },
+                "GeneralDecryptResult.additionalAuthenticatedData": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "GeneralDecryptResult.plaintext": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "GeneralDecryptResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "GeneralDecryptResult.sharedUnprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "GeneralDecryptResult.unprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "GeneralJWE.header": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "GeneralJWE.unprotected": {
+                    "module": "jose",
+                    "name": "JWEHeaderParameters"
+                },
+                "GeneralVerifyResult.payload": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "GeneralVerifyResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                },
+                "GeneralVerifyResult.unprotectedHeader": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                },
+                "GenerateKeyPairResult.privateKey": {
+                    "module": "jose",
+                    "name": "CryptoKey"
+                },
+                "GenerateKeyPairResult.publicKey": {
+                    "module": "jose",
+                    "name": "CryptoKey"
+                },
+                "JWEHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "JWEKeyManagementHeaderParameters.apu": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "JWEKeyManagementHeaderParameters.apv": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "JWEKeyManagementHeaderParameters.iv": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "JWEKeyManagementHeaderParameters.p2s": {
+                    "module": "globalThis",
+                    "name": "Uint8Array"
+                },
+                "JWK.oth": {
+                    "module": "globalThis",
+                    "name": "Array"
+                },
+                "JWSHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "JWTClaimVerificationOptions.currentDate": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "JWTDecryptOptions.currentDate": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "JWTDecryptResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "CompactJWEHeaderParameters"
+                },
+                "JWTHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "JWTVerifyOptions.currentDate": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "JWTVerifyResult.protectedHeader": {
+                    "module": "jose",
+                    "name": "JWTHeaderParameters"
+                },
+                "JoseHeaderParameters.jwk": {
+                    "module": "jose",
+                    "name": "JWK"
+                },
+                "RemoteJWKSetOptions.headers": {
+                    "module": "globalThis",
+                    "name": "Record"
+                },
+                "UnsecuredResult.header": {
+                    "module": "jose",
+                    "name": "JWSHeaderParameters"
+                }
+            },
+            "parameter_types": {
+                "CompactEncrypt.encrypt": {
+                    "2": {
+                        "module": "jose",
+                        "name": "EncryptOptions"
+                    }
+                },
+                "CompactEncrypt.setKeyManagementParameters": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEKeyManagementHeaderParameters"
+                    }
+                },
+                "CompactEncrypt.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "CompactJWEHeaderParameters"
+                    }
+                },
+                "CompactSign.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "CompactJWSHeaderParameters"
+                    }
+                },
+                "CompactSign.sign": {
+                    "2": {
+                        "module": "jose",
+                        "name": "SignOptions"
+                    }
+                },
+                "EmbeddedJWK": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    },
+                    "2": {
+                        "module": "jose",
+                        "name": "FlattenedJWSInput"
+                    }
+                },
+                "EncryptJWT.encrypt": {
+                    "2": {
+                        "module": "jose",
+                        "name": "EncryptOptions"
+                    }
+                },
+                "EncryptJWT.setKeyManagementParameters": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEKeyManagementHeaderParameters"
+                    }
+                },
+                "EncryptJWT.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "CompactJWEHeaderParameters"
+                    }
+                },
+                "FlattenedEncrypt.encrypt": {
+                    "2": {
+                        "module": "jose",
+                        "name": "EncryptOptions"
+                    }
+                },
+                "FlattenedEncrypt.setKeyManagementParameters": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEKeyManagementHeaderParameters"
+                    }
+                },
+                "FlattenedEncrypt.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "FlattenedEncrypt.setSharedUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "FlattenedEncrypt.setUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "FlattenedSign.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    }
+                },
+                "FlattenedSign.setUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    }
+                },
+                "FlattenedSign.sign": {
+                    "2": {
+                        "module": "jose",
+                        "name": "SignOptions"
+                    }
+                },
+                "GeneralEncrypt.addRecipient": {
+                    "2": {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                },
+                "GeneralEncrypt.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "GeneralEncrypt.setSharedUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "GeneralSign.addSignature": {
+                    "2": {
+                        "module": "jose",
+                        "name": "SignOptions"
+                    }
+                },
+                "Recipient.addRecipient": {
+                    "2": {
+                        "module": "jose",
+                        "name": "CritOption"
+                    }
+                },
+                "Recipient.setKeyManagementParameters": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEKeyManagementHeaderParameters"
+                    }
+                },
+                "Recipient.setUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWEHeaderParameters"
+                    }
+                },
+                "SignJWT.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWTHeaderParameters"
+                    }
+                },
+                "SignJWT.sign": {
+                    "2": {
+                        "module": "jose",
+                        "name": "SignOptions"
+                    }
+                },
+                "Signature.addSignature": {
+                    "2": {
+                        "module": "jose",
+                        "name": "SignOptions"
+                    }
+                },
+                "Signature.setProtectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    }
+                },
+                "Signature.setUnprotectedHeader": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JWSHeaderParameters"
+                    }
+                },
+                "UnsecuredJWT.decode": {
+                    "2": {
+                        "module": "jose",
+                        "name": "JWTClaimVerificationOptions"
+                    }
+                },
+                "compactDecrypt": {
+                    "3": {
+                        "module": "jose",
+                        "name": "DecryptOptions"
+                    }
+                },
+                "compactVerify": {
+                    "3": {
+                        "module": "jose",
+                        "name": "VerifyOptions"
+                    }
+                },
+                "createLocalJWKSet": {
+                    "1": {
+                        "module": "jose",
+                        "name": "JSONWebKeySet"
+                    }
+                },
+                "createRemoteJWKSet": {
+                    "2": {
+                        "module": "jose",
+                        "name": "RemoteJWKSetOptions"
+                    }
+                },
+                "flattenedDecrypt": {
+                    "1": {
+                        "module": "jose",
+                        "name": "FlattenedJWE"
+                    },
+                    "3": {
+                        "module": "jose",
+                        "name": "DecryptOptions"
+                    }
+                },
+                "flattenedVerify": {
+                    "1": {
+                        "module": "jose",
+                        "name": "FlattenedJWSInput"
+                    },
+                    "3": {
+                        "module": "jose",
+                        "name": "VerifyOptions"
+                    }
+                },
+                "generalDecrypt": {
+                    "1": {
+                        "module": "jose",
+                        "name": "GeneralJWE"
+                    },
+                    "3": {
+                        "module": "jose",
+                        "name": "DecryptOptions"
+                    }
+                },
+                "generalVerify": {
+                    "1": {
+                        "module": "jose",
+                        "name": "GeneralJWSInput"
+                    },
+                    "3": {
+                        "module": "jose",
+                        "name": "VerifyOptions"
+                    }
+                },
+                "generateKeyPair": {
+                    "2": {
+                        "module": "jose",
+                        "name": "GenerateKeyPairOptions"
+                    }
+                },
+                "generateSecret": {
+                    "2": {
+                        "module": "jose",
+                        "name": "GenerateSecretOptions"
+                    }
+                },
+                "importJWK": {
+                    "3": {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                },
+                "importPKCS8": {
+                    "3": {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                },
+                "importRawPublic": {
+                    "3": {
+                        "module": "jose",
+                        "name": "RawPublicKeyImportOptions"
+                    }
+                },
+                "importRawSeed": {
+                    "3": {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                },
+                "importSPKI": {
+                    "3": {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                },
+                "importX509": {
+                    "3": {
+                        "module": "jose",
+                        "name": "KeyImportOptions"
+                    }
+                },
+                "jwtDecrypt": {
+                    "3": {
+                        "module": "jose",
+                        "name": "JWTDecryptOptions"
+                    }
+                },
+                "jwtVerify": {
+                    "3": {
+                        "module": "jose",
+                        "name": "JWTVerifyOptions"
+                    }
+                }
+            }
+        },
+        "jose/base64url": {
+            "version": "6.3.1",
+            "symbols": [
+                "decode",
+                "encode"
+            ],
+            "returns": {
+                "decode": [
+                    {
+                        "module": "globalThis",
+                        "name": "Uint8Array"
+                    }
+                ]
+            }
+        },
+        "jose/errors": {
+            "version": "6.3.1",
+            "symbols": [
+                "JOSEAlgNotAllowed",
+                "JOSEError",
+                "JOSENotSupported",
+                "JWEDecryptionFailed",
+                "JWEInvalid",
+                "JWKInvalid",
+                "JWKSInvalid",
+                "JWKSMultipleMatchingKeys",
+                "JWKSNoMatchingKey",
+                "JWKSTimeout",
+                "JWSInvalid",
+                "JWSSignatureVerificationFailed",
+                "JWTClaimValidationFailed",
+                "JWTClaimValidationFailure",
+                "JWTExpired",
+                "JWTInvalid"
+            ],
+            "types": {
+                "JOSEAlgNotAllowed": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JOSEError": [
+                    {
+                        "module": "globalThis",
+                        "name": "Error"
+                    }
+                ],
+                "JOSENotSupported": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWEDecryptionFailed": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWEInvalid": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWKInvalid": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWKSInvalid": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWKSMultipleMatchingKeys": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWKSNoMatchingKey": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWKSTimeout": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWSInvalid": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWSSignatureVerificationFailed": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ],
+                "JWTClaimValidationFailed": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    },
+                    {
+                        "module": "jose/errors",
+                        "name": "JWTClaimValidationFailure"
+                    }
+                ],
+                "JWTClaimValidationFailure": [],
+                "JWTExpired": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    },
+                    {
+                        "module": "jose/errors",
+                        "name": "JWTClaimValidationFailure"
+                    }
+                ],
+                "JWTInvalid": [
+                    {
+                        "module": "jose/errors",
+                        "name": "JOSEError"
+                    }
+                ]
+            },
+            "fields": {
+                "JWTClaimValidationFailed.cause": {
+                    "module": "jose/errors",
+                    "name": "JWTClaimValidationFailure"
+                },
+                "JWTClaimValidationFailed.payload": {
+                    "module": "jose",
+                    "name": "JWTPayload"
+                },
+                "JWTClaimValidationFailure.payload": {
+                    "module": "jose",
+                    "name": "JWTPayload"
+                },
+                "JWTExpired.cause": {
+                    "module": "jose/errors",
+                    "name": "JWTClaimValidationFailure"
+                },
+                "JWTExpired.payload": {
+                    "module": "jose",
+                    "name": "JWTPayload"
+                }
+            },
+            "parameter_types": {
+                "JWTClaimValidationFailed": {
+                    "2": {
+                        "module": "jose",
+                        "name": "JWTPayload"
+                    }
+                },
+                "JWTExpired": {
+                    "2": {
+                        "module": "jose",
+                        "name": "JWTPayload"
+                    }
+                }
+            }
+        }
+    }
+}

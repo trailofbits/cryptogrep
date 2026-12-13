@@ -1,0 +1,2625 @@
+{
+    "library": "jose",
+    "version": 3,
+    "tables": {
+        "jws-algorithms": {
+            "strings": {
+                "HS256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-256",
+                    "hash": "SHA-256"
+                },
+                "HS384": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-384",
+                    "hash": "SHA-384"
+                },
+                "HS512": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-512",
+                    "hash": "SHA-512"
+                },
+                "RS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "RS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-384"
+                },
+                "RS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "PS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-256"
+                },
+                "PS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-384"
+                },
+                "PS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-512"
+                },
+                "ES256": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "ES384": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "ES512": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "EdDSA": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "note": "jose uses Ed25519 for 'EdDSA'"
+                },
+                "Ed25519": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519"
+                },
+                "ML-DSA-44": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-44"
+                },
+                "ML-DSA-65": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-65"
+                },
+                "ML-DSA-87": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-87"
+                },
+                "none": {
+                    "algorithm": "none",
+                    "note": "no signature: anyone can forge the token"
+                }
+            }
+        },
+        "jwe-algorithms": {
+            "split": {
+                "separator": "+",
+                "join": "list"
+            },
+            "strings": {
+                "A128KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 128
+                },
+                "A192KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 192
+                },
+                "A256KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 256
+                },
+                "A128GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A192GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A256GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "ECDH-ES": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH"
+                },
+                "RSA-OAEP": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-1"
+                },
+                "RSA-OAEP-256": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-256"
+                },
+                "RSA-OAEP-384": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-384"
+                },
+                "RSA-OAEP-512": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": "SHA-512"
+                },
+                "PBES2-HS256": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-256"
+                },
+                "PBES2-HS384": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-384"
+                },
+                "PBES2-HS512": {
+                    "primitive": "kdf",
+                    "algorithm": "PBKDF2",
+                    "hash": "SHA-512"
+                }
+            }
+        },
+        "jwe-encryption": {
+            "strings": {
+                "A128GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A192GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A256GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "A128CBC-HS256": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256"
+                },
+                "A192CBC-HS384": {
+                    "algorithm": "AES-192-CBC-HMAC-SHA-384"
+                },
+                "A256CBC-HS512": {
+                    "algorithm": "AES-256-CBC-HMAC-SHA-512"
+                }
+            }
+        },
+        "jose-key-algorithms": {
+            "strings": {
+                "HS256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256"
+                },
+                "RS256": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "PS256": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-256"
+                },
+                "ES256": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "HS384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384"
+                },
+                "RS384": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-384"
+                },
+                "PS384": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-384"
+                },
+                "ES384": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "HS512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512"
+                },
+                "RS512": {
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "PS512": {
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-512"
+                },
+                "ES512": {
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "EdDSA": {
+                    "algorithm": "Ed25519",
+                    "note": "jose uses Ed25519 for 'EdDSA'"
+                },
+                "Ed25519": {
+                    "algorithm": "Ed25519"
+                },
+                "ML-DSA-44": {
+                    "algorithm": "ML-DSA-44"
+                },
+                "ML-DSA-65": {
+                    "algorithm": "ML-DSA-65"
+                },
+                "ML-DSA-87": {
+                    "algorithm": "ML-DSA-87"
+                },
+                "RSA-OAEP": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-1"
+                },
+                "RSA-OAEP-256": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-256"
+                },
+                "RSA-OAEP-384": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-384"
+                },
+                "RSA-OAEP-512": {
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-512"
+                },
+                "ECDH-ES": {
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A128KW": {
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A192KW": {
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A256KW": {
+                    "algorithm": "ECDH"
+                },
+                "A128KW": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 128
+                },
+                "A128GCMKW": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A128GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A192KW": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 192
+                },
+                "A192GCMKW": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A192GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A256KW": {
+                    "algorithm": "AES-KW",
+                    "key_bits": 256
+                },
+                "A256GCMKW": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "A256GCM": {
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "A128CBC-HS256": {
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256"
+                },
+                "A192CBC-HS384": {
+                    "algorithm": "AES-192-CBC-HMAC-SHA-384"
+                },
+                "A256CBC-HS512": {
+                    "algorithm": "AES-256-CBC-HMAC-SHA-512"
+                }
+            }
+        },
+        "jose-key-pair-algorithms": {
+            "strings": {
+                "RS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "PS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-256"
+                },
+                "ES256": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "RS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-384"
+                },
+                "PS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-384"
+                },
+                "ES384": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "RS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "PS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-512"
+                },
+                "ES512": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "EdDSA": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "note": "jose uses Ed25519 for 'EdDSA'"
+                },
+                "Ed25519": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519"
+                },
+                "ML-DSA-44": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-44"
+                },
+                "ML-DSA-65": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-65"
+                },
+                "ML-DSA-87": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-87"
+                },
+                "RSA-OAEP": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-1"
+                },
+                "RSA-OAEP-256": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-256"
+                },
+                "RSA-OAEP-384": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-384"
+                },
+                "RSA-OAEP-512": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-512"
+                },
+                "ECDH-ES": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A128KW": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A192KW": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH"
+                },
+                "ECDH-ES+A256KW": {
+                    "primitive": "key-agreement",
+                    "algorithm": "ECDH"
+                }
+            }
+        },
+        "jose-secret-algorithms": {
+            "strings": {
+                "HS256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256"
+                },
+                "HS384": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384"
+                },
+                "HS512": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512"
+                },
+                "A128KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 128
+                },
+                "A128GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A128GCM": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 128
+                },
+                "A192KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 192
+                },
+                "A192GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A192GCM": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 192
+                },
+                "A256KW": {
+                    "primitive": "key-wrap",
+                    "algorithm": "AES-KW",
+                    "key_bits": 256
+                },
+                "A256GCMKW": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "A256GCM": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": 256
+                },
+                "A128CBC-HS256": {
+                    "primitive": "aead",
+                    "algorithm": "AES-128-CBC-HMAC-SHA-256"
+                },
+                "A192CBC-HS384": {
+                    "primitive": "aead",
+                    "algorithm": "AES-192-CBC-HMAC-SHA-384"
+                },
+                "A256CBC-HS512": {
+                    "primitive": "aead",
+                    "algorithm": "AES-256-CBC-HMAC-SHA-512"
+                }
+            }
+        },
+        "jose-curves": {
+            "strings": {
+                "P-256": {
+                    "curve": "P-256"
+                },
+                "P-384": {
+                    "curve": "P-384"
+                },
+                "P-521": {
+                    "curve": "P-521"
+                },
+                "X25519": {
+                    "curve": "Curve25519"
+                }
+            }
+        },
+        "jwk-thumbprint-digests": {
+            "strings": {
+                "sha256": {
+                    "algorithm": "SHA-256"
+                },
+                "sha384": {
+                    "algorithm": "SHA-384"
+                },
+                "sha512": {
+                    "algorithm": "SHA-512"
+                }
+            }
+        }
+    },
+    "modules": {
+        "jose": {
+            "version": "6.3.1",
+            "symbols": {
+                "CompactDecryptGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "CompactDecryptResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "CompactEncrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'enc' header picks the algorithm"
+                },
+                "CompactEncrypt.encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "CompactEncrypt.setContentEncryptionKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "sets the content encryption key"
+                },
+                "CompactEncrypt.setInitializationVector": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "sets the content encryption IV"
+                },
+                "CompactEncrypt.setKeyManagementParameters": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "sets ECDH-ES party information, the PBES2 salt and count, or the AES-GCM key wrap IV"
+                },
+                "CompactEncrypt.setProtectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "CompactJWEHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "CompactJWEHeaderParameters.alg": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jwe-algorithms"
+                        }
+                    }
+                },
+                "CompactJWEHeaderParameters.enc": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jwe-encryption"
+                        }
+                    }
+                },
+                "CompactJWSHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "CompactJWSHeaderParameters.alg": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jws-algorithms"
+                        }
+                    }
+                },
+                "CompactSign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'alg' header picks the algorithm"
+                },
+                "CompactSign.setProtectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "CompactSign.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "CompactVerifyGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "CompactVerifyResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "CritOption": {
+                    "note": "options; their fields hold the settings"
+                },
+                "CryptoKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "DecryptOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "DecryptOptions.contentEncryptionAlgorithms": {
+                    "primitive": "aead",
+                    "operation": "decrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jwe-encryption"
+                            }
+                        }
+                    }
+                },
+                "DecryptOptions.keyManagementAlgorithms": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "operation": "decrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jwe-algorithms"
+                            }
+                        }
+                    }
+                },
+                "EmbeddedJWK": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "verifies with the public key in the token's own header"
+                },
+                "EncryptJWT": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'enc' header picks the algorithm"
+                },
+                "EncryptJWT.encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "EncryptJWT.replicateAudienceAsHeader": {
+                    "note": "copies a JWT claim into the header"
+                },
+                "EncryptJWT.replicateIssuerAsHeader": {
+                    "note": "copies a JWT claim into the header"
+                },
+                "EncryptJWT.replicateSubjectAsHeader": {
+                    "note": "copies a JWT claim into the header"
+                },
+                "EncryptJWT.setAudience": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setContentEncryptionKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "sets the content encryption key"
+                },
+                "EncryptJWT.setExpirationTime": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setInitializationVector": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "sets the content encryption IV"
+                },
+                "EncryptJWT.setIssuedAt": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setIssuer": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setJti": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setKeyManagementParameters": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "sets ECDH-ES party information, the PBES2 salt and count, or the AES-GCM key wrap IV"
+                },
+                "EncryptJWT.setNotBefore": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptJWT.setProtectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "EncryptJWT.setSubject": {
+                    "note": "sets a JWT claim"
+                },
+                "EncryptOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "ExportedJWKSCache": {
+                    "note": "a set of keys or its options"
+                },
+                "FlattenedDecryptGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "FlattenedDecryptResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "FlattenedEncrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'enc' header picks the algorithm"
+                },
+                "FlattenedEncrypt.encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "FlattenedEncrypt.setAdditionalAuthenticatedData": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "additional-data",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "FlattenedEncrypt.setContentEncryptionKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "sets the content encryption key"
+                },
+                "FlattenedEncrypt.setInitializationVector": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "sets the content encryption IV"
+                },
+                "FlattenedEncrypt.setKeyManagementParameters": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "sets ECDH-ES party information, the PBES2 salt and count, or the AES-GCM key wrap IV"
+                },
+                "FlattenedEncrypt.setProtectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "FlattenedEncrypt.setSharedUnprotectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "FlattenedEncrypt.setUnprotectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "FlattenedJWE": {
+                    "note": "a token in JSON form"
+                },
+                "FlattenedJWS": {
+                    "note": "a token in JSON form"
+                },
+                "FlattenedJWSInput": {
+                    "note": "a token in JSON form"
+                },
+                "FlattenedSign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'alg' header picks the algorithm"
+                },
+                "FlattenedSign.setProtectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "FlattenedSign.setUnprotectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "FlattenedSign.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "FlattenedVerifyGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "FlattenedVerifyResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "GeneralDecryptGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "GeneralDecryptResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "GeneralEncrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'enc' header picks the algorithm"
+                },
+                "GeneralEncrypt.addRecipient": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "adds a recipient; its 'alg' header picks the key management algorithm"
+                },
+                "GeneralEncrypt.encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "GeneralEncrypt.setAdditionalAuthenticatedData": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "additional-data",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "GeneralEncrypt.setProtectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "GeneralEncrypt.setSharedUnprotectedHeader": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "enc": {
+                                    "table": "jwe-encryption"
+                                }
+                            }
+                        }
+                    },
+                    "note": "shows the 'enc' header; the 'alg' key shows the key management algorithm"
+                },
+                "GeneralJWE": {
+                    "note": "a token in JSON form"
+                },
+                "GeneralJWS": {
+                    "note": "a token in JSON form"
+                },
+                "GeneralJWSInput": {
+                    "note": "a token in JSON form"
+                },
+                "GeneralSign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'alg' header picks the algorithm"
+                },
+                "GeneralSign.addSignature": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "adds a signer; its 'alg' header picks the algorithm"
+                },
+                "GeneralSign.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "GeneralVerifyGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "GeneralVerifyResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "GenerateKeyPairOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "GenerateKeyPairOptions.crv": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "domain-parameters",
+                    "operation": "configure",
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jose-curves"
+                        }
+                    }
+                },
+                "GenerateKeyPairOptions.extractable": {
+                    "note": "whether the new key can be exported"
+                },
+                "GenerateKeyPairOptions.modulusLength": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "GenerateKeyPairResult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "GenerateSecretOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "GenerateSecretOptions.extractable": {
+                    "note": "whether the new key can be exported"
+                },
+                "GetKeyFunction": {
+                    "note": "a function that picks the key"
+                },
+                "JSONWebKeySet": {
+                    "note": "a set of keys or its options"
+                },
+                "JWEHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "JWEHeaderParameters.alg": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jwe-algorithms"
+                        }
+                    }
+                },
+                "JWEHeaderParameters.enc": {
+                    "primitive": "aead",
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jwe-encryption"
+                        }
+                    }
+                },
+                "JWEKeyManagementHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "JWK": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWKParameters": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_AKP_Private": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_AKP_Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_EC_Private": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "material_format": "jwk",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_EC_Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "material_format": "jwk",
+                    "algorithm": "EC",
+                    "curve": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_OKP_Private": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_OKP_Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_RSA_Private": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "material_format": "jwk",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_RSA_Public": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "material_format": "jwk",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWK_oct": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "secret-key",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    }
+                },
+                "JWSHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "JWSHeaderParameters.alg": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jws-algorithms"
+                        }
+                    }
+                },
+                "JWTClaimVerificationOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "JWTDecryptGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "JWTDecryptOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "JWTDecryptOptions.contentEncryptionAlgorithms": {
+                    "primitive": "aead",
+                    "operation": "decrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jwe-encryption"
+                            }
+                        }
+                    }
+                },
+                "JWTDecryptOptions.keyManagementAlgorithms": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "operation": "decrypt",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jwe-algorithms"
+                            }
+                        }
+                    }
+                },
+                "JWTDecryptResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "JWTHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "JWTHeaderParameters.alg": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jws-algorithms"
+                        }
+                    }
+                },
+                "JWTPayload": {
+                    "note": "the claims of a token"
+                },
+                "JWTVerifyGetKey": {
+                    "note": "a function that picks the key"
+                },
+                "JWTVerifyOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "JWTVerifyOptions.algorithms": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "verify",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jws-algorithms"
+                            }
+                        }
+                    }
+                },
+                "JWTVerifyResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "JoseHeaderParameters": {
+                    "note": "header parameters; the 'alg' and 'enc' fields name algorithms"
+                },
+                "KeyImportOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "KeyObject": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "LocalJWKSet": {
+                    "note": "a set of keys that verify picks from; the keys hold the algorithms"
+                },
+                "ProduceJWT": {
+                    "note": "the base of the JWT builders; holds claims"
+                },
+                "ProduceJWT.setAudience": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setExpirationTime": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setIssuedAt": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setIssuer": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setJti": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setNotBefore": {
+                    "note": "sets a JWT claim"
+                },
+                "ProduceJWT.setSubject": {
+                    "note": "sets a JWT claim"
+                },
+                "RawPublicKeyImportOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "Recipient": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "a recipient; its 'alg' header picks the key management algorithm"
+                },
+                "Recipient.addRecipient": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "adds a recipient; its 'alg' header picks the key management algorithm"
+                },
+                "Recipient.done": {
+                    "note": "returns to the GeneralEncrypt builder"
+                },
+                "Recipient.encrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "encrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "Recipient.setKeyManagementParameters": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "configure",
+                    "note": "sets ECDH-ES party information, the PBES2 salt and count, or the AES-GCM key wrap IV"
+                },
+                "Recipient.setUnprotectedHeader": {
+                    "primitive": [
+                        "key-agreement",
+                        "key-wrap",
+                        "aead",
+                        "public-key-encryption",
+                        "kdf"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jwe-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "RemoteJWKSet": {
+                    "note": "a set of keys that verify picks from; the keys hold the algorithms"
+                },
+                "RemoteJWKSetOptions": {
+                    "note": "a set of keys or its options"
+                },
+                "ResolvedKey": {
+                    "note": "a result of verify or decrypt"
+                },
+                "SignJWT": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'alg' header picks the algorithm"
+                },
+                "SignJWT.setAudience": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setExpirationTime": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setIssuedAt": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setIssuer": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setJti": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setNotBefore": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.setProtectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "SignJWT.setSubject": {
+                    "note": "sets a JWT claim"
+                },
+                "SignJWT.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "SignOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "Signature": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'alg' header picks the algorithm"
+                },
+                "Signature.addSignature": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "adds a signer; its 'alg' header picks the algorithm"
+                },
+                "Signature.done": {
+                    "note": "returns to the GeneralSign builder"
+                },
+                "Signature.setProtectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "Signature.setUnprotectedHeader": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "properties": {
+                                "alg": {
+                                    "table": "jws-algorithms"
+                                }
+                            }
+                        }
+                    }
+                },
+                "Signature.sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "UnsecuredJWT": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": "none",
+                    "note": "a token without a signature"
+                },
+                "UnsecuredJWT.decode": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": "none",
+                    "operation": "verify",
+                    "note": "reads a token without a signature"
+                },
+                "UnsecuredJWT.encode": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": "none",
+                    "operation": "sign",
+                    "note": "makes a token without a signature"
+                },
+                "UnsecuredJWT.setAudience": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setExpirationTime": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setIssuedAt": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setIssuer": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setJti": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setNotBefore": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredJWT.setSubject": {
+                    "note": "sets a JWT claim"
+                },
+                "UnsecuredResult": {
+                    "note": "a result of verify or decrypt"
+                },
+                "VerifyOptions": {
+                    "note": "options; their fields hold the settings"
+                },
+                "VerifyOptions.algorithms": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "verify",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jws-algorithms"
+                            }
+                        }
+                    }
+                },
+                "calculateJwkThumbprint": {
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jwk-thumbprint-digests"
+                        }
+                    },
+                    "note": "SHA-256 unless the second argument names another hash"
+                },
+                "calculateJwkThumbprintUri": {
+                    "primitive": "hash",
+                    "operation": "hash",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jwk-thumbprint-digests"
+                        }
+                    },
+                    "note": "SHA-256 unless the second argument names another hash"
+                },
+                "compactDecrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' and 'enc' headers and the key pick the algorithms"
+                },
+                "compactVerify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' header and the key pick the algorithm"
+                },
+                "createLocalJWKSet": {
+                    "note": "a set of keys that verify picks from; the keys hold the algorithms"
+                },
+                "createRemoteJWKSet": {
+                    "note": "a set of keys that verify picks from; the keys hold the algorithms"
+                },
+                "cryptoRuntime": {
+                    "note": "names the crypto runtime"
+                },
+                "customFetch": {
+                    "note": "the fetch function of a remote key set"
+                },
+                "decodeJwt": {
+                    "note": "reads a token's claims without verifying its signature"
+                },
+                "decodeProtectedHeader": {
+                    "note": "reads a token's header without verifying it"
+                },
+                "exportJWK": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "serialize",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "exportPKCS8": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "operation": "serialize",
+                    "material_format": "pkcs8",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "exportSPKI": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "serialize",
+                    "material_format": "spki",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "flattenedDecrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' and 'enc' headers and the key pick the algorithms"
+                },
+                "flattenedVerify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' header and the key pick the algorithm"
+                },
+                "generalDecrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' and 'enc' headers and the key pick the algorithms"
+                },
+                "generalVerify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' header and the key pick the algorithm"
+                },
+                "generateKeyPair": {
+                    "primitive": [
+                        "signature",
+                        "key-agreement",
+                        "public-key-encryption"
+                    ],
+                    "operation": "generate-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jose-key-pair-algorithms"
+                        },
+                        "2": {
+                            "properties": {
+                                "modulusLength": {
+                                    "integer": "key_bits"
+                                }
+                            }
+                        }
+                    },
+                    "note": "the 'crv' option picks the curve for ECDH-ES"
+                },
+                "generateSecret": {
+                    "primitive": [
+                        "mac",
+                        "aead",
+                        "key-wrap"
+                    ],
+                    "operation": "generate-key",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jose-secret-algorithms"
+                        }
+                    }
+                },
+                "importJWK": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "operation": "parse",
+                    "material_format": "jwk",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    },
+                    "note": "the JWK may hold a private, public or secret key"
+                },
+                "importPKCS8": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "operation": "parse",
+                    "material_format": "pkcs8",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    }
+                },
+                "importRawPublic": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    }
+                },
+                "importRawSeed": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "operation": "parse",
+                    "material_format": "raw",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    }
+                },
+                "importSPKI": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "material_format": "spki",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    }
+                },
+                "importX509": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "operation": "parse",
+                    "material_format": "x509",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "arguments": {
+                        "2": {
+                            "table": "jose-key-algorithms"
+                        }
+                    },
+                    "note": "reads the public key of an X.509 certificate"
+                },
+                "jwksCache": {
+                    "note": "the cache of a remote key set"
+                },
+                "jwtDecrypt": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "decrypt",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' and 'enc' headers and the key pick the algorithms"
+                },
+                "jwtVerify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "verify",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the token's 'alg' header and the key pick the algorithm"
+                }
+            }
+        },
+        "jose/base64url": {
+            "version": "6.3.1",
+            "default": {
+                "note": "base64url encoding"
+            }
+        },
+        "jose/errors": {
+            "version": "6.3.1",
+            "default": {
+                "note": "error type"
+            }
+        }
+    }
+}

@@ -386,3 +386,18 @@ def test_build_java_library(tmp_path: Path) -> None:
     ]
     assert modules["javax.net.ssl"]["types"]["SSLSocketFactory"] == []
     assert modules["javax.crypto"] == {"symbols": ["Cipher"], "types": {"Cipher": []}}
+
+
+def test_type_use_annotations_are_left_out_of_type_names(tmp_path: Path) -> None:
+    code = (
+        "package p;\n"
+        "public class A {\n"
+        "  public javax.crypto.@Nullable Cipher cipher() { return null; }\n"
+        "  public java.security.@A.B(1) Signature signature() { return null; }\n"
+        "  public @Nullable javax.crypto.Mac mac() { return null; }\n"
+        "}\n"
+    )
+    found = {d.name: d.returns for d in definitions(tmp_path, "p/A.java", code)}
+    assert found["A.cipher"] == (TypeRef("javax.crypto", "Cipher"),)
+    assert found["A.signature"] == (TypeRef("java.security", "Signature"),)
+    assert found["A.mac"] == (TypeRef("javax.crypto", "Mac"),)

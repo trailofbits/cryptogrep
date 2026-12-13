@@ -346,7 +346,7 @@ class Definitions:
             return self.resolve(inner[-1], owner, parameters) if inner else None
         if node.type not in ("type_identifier", "scoped_type_identifier"):
             return None
-        text = SPACE.sub("", self.text(node))
+        text = SPACE.sub("", self.type_text(node))
         while "<" in text:
             text, count = GENERIC.subn("", text)
             if not count:
@@ -362,6 +362,17 @@ class Definitions:
         if len(parts) == 1:
             return None
         return self.qualified(parts)
+
+    def type_text(self, node: tree_sitter.Node) -> str:
+        """
+        The text of a type without its type-use annotations, which a
+        qualified name may hold: `javax.crypto.@Nullable Cipher`.
+        """
+        if node.type in ("marker_annotation", "annotation"):
+            return ""
+        if node.child_count == 0:
+            return self.text(node)
+        return "".join(self.type_text(child) for child in node.children)
 
     def simple(self, name: str, owner: str) -> TypeRef | None:
         """A simple type name, in Java's order (see `resolve`)."""

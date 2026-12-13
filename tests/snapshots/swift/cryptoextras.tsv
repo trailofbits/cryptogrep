@@ -1,0 +1,264 @@
+CryptoExtras	AES.CMAC	AES-CMAC	MAC	authenticate		key_bits=selected-by-argument:1	symbol
+CryptoExtras	AES.CMAC.MAC	AES-CMAC	tag			related_material=tag	symbol
+CryptoExtras	AES.CMAC.MAC.byteCount	AES-CMAC	tag	inspect		related_material=tag	symbol
+CryptoExtras	AES.CMAC.MAC.description	AES-CMAC	tag	serialize		related_material=tag	symbol
+CryptoExtras	AES.CMAC.MAC.makeIterator	AES-CMAC	tag	inspect		related_material=tag	symbol
+CryptoExtras	AES.CMAC.MAC.withUnsafeBytes	AES-CMAC	tag	inspect		related_material=tag	symbol
+CryptoExtras	AES.CMAC.finalize	AES-CMAC	MAC	authenticate		key_bits=selected-by-receiver	symbol
+CryptoExtras	AES.CMAC.update	AES-CMAC	MAC	authenticate		key_bits=selected-by-receiver	symbol
+CryptoExtras	AES.GCM._SIV	AES-GCM-SIV	AEAD				symbol
+CryptoExtras	AES.GCM._SIV.Nonce	AES-GCM-SIV	nonce			related_material=nonce	symbol
+CryptoExtras	AES.GCM._SIV.Nonce.makeIterator	AES-GCM-SIV	nonce	inspect		related_material=nonce	symbol
+CryptoExtras	AES.GCM._SIV.Nonce.withUnsafeBytes	AES-GCM-SIV	nonce	inspect		related_material=nonce	symbol
+CryptoExtras	AES.GCM._SIV.SealedBox	AES-GCM-SIV	ciphertext			related_material=ciphertext	symbol
+CryptoExtras	AES.GCM._SIV.SealedBox.ciphertext	AES-GCM-SIV	ciphertext	inspect		related_material=ciphertext	symbol
+CryptoExtras	AES.GCM._SIV.SealedBox.combined	AES-GCM-SIV	ciphertext	serialize		related_material=ciphertext;material_format=raw	symbol
+CryptoExtras	AES.GCM._SIV.SealedBox.nonce	AES-GCM-SIV	nonce	inspect		related_material=nonce	symbol
+CryptoExtras	AES.GCM._SIV.SealedBox.tag	AES-GCM-SIV	tag	inspect		related_material=tag	symbol
+CryptoExtras	AES.GCM._SIV.open	AES-GCM-SIV	AEAD	decrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES.GCM._SIV.seal	AES-GCM-SIV	AEAD	encrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES.GCM._open	AES-GCM	AEAD	decrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES.GCM._seal	AES-GCM	AEAD	encrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CBC	AES-CBC	block cipher				symbol
+CryptoExtras	AES._CBC.IV	AES-CBC	IV			related_material=initialization-vector	symbol
+CryptoExtras	AES._CBC.IV.makeIterator	AES-CBC	IV	inspect		related_material=initialization-vector	symbol
+CryptoExtras	AES._CBC.decrypt	AES-CBC	block cipher	decrypt		padding=selected-by-argument:4;key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CBC.encrypt	AES-CBC	block cipher	encrypt		padding=selected-by-argument:4;key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CFB	AES-CFB	block cipher				symbol
+CryptoExtras	AES._CFB.IV	AES-CFB	IV			related_material=initialization-vector	symbol
+CryptoExtras	AES._CFB.decrypt	AES-CFB	block cipher	decrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CFB.encrypt	AES-CFB	block cipher	encrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CTR	AES-CTR	block cipher				symbol
+CryptoExtras	AES._CTR.Nonce	AES-CTR	nonce			related_material=nonce	symbol
+CryptoExtras	AES._CTR.decrypt	AES-CTR	block cipher	decrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES._CTR.encrypt	AES-CTR	block cipher	encrypt		key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES.inversePermute	AES	block cipher	decrypt		primitive=block-cipher;key_bits=selected-by-argument:2	symbol
+CryptoExtras	AES.permute	AES	block cipher	encrypt		primitive=block-cipher;key_bits=selected-by-argument:2	symbol
+CryptoExtras	Curve25519.KeyAgreement.PrivateKey.derRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	Curve25519.KeyAgreement.PrivateKey.pemRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=pem	symbol
+CryptoExtras	Curve25519.KeyAgreement.PrivateKey.pkcs8DERRepresentation	X25519	private key	serialize	128	related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	Curve25519.KeyAgreement.PublicKey.derRepresentation	X25519	public key	serialize	128	related_material=public-key;material_format=spki	symbol
+CryptoExtras	Curve25519.KeyAgreement.PublicKey.pemRepresentation	X25519	public key	serialize	128	related_material=public-key;material_format=pem	symbol
+CryptoExtras	Curve25519.Signing.PrivateKey.derRepresentation	Ed25519	private key	serialize	128	related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	Curve25519.Signing.PrivateKey.pemRepresentation	Ed25519	private key	serialize	128	related_material=private-key;material_format=pem	symbol
+CryptoExtras	Curve25519.Signing.PrivateKey.pkcs8DERRepresentation	Ed25519	private key	serialize	128	related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	Curve25519.Signing.PublicKey.derRepresentation	Ed25519	public key	serialize	128	related_material=public-key;material_format=spki	symbol
+CryptoExtras	Curve25519.Signing.PublicKey.pemRepresentation	Ed25519	public key	serialize	128	related_material=public-key;material_format=pem	symbol
+CryptoExtras	Insecure.ChaCha20CTR	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
+CryptoExtras	Insecure.ChaCha20CTR.Counter	ChaCha20	IV		256	related_material=initialization-vector	symbol
+CryptoExtras	Insecure.ChaCha20CTR.Counter.withUnsafeBytes	ChaCha20	IV	inspect	256	related_material=initialization-vector	symbol
+CryptoExtras	Insecure.ChaCha20CTR.Nonce	ChaCha20	nonce		256	related_material=nonce	symbol
+CryptoExtras	Insecure.ChaCha20CTR.Nonce.makeIterator	ChaCha20	nonce	inspect	256	related_material=nonce	symbol
+CryptoExtras	Insecure.ChaCha20CTR.Nonce.withUnsafeBytes	ChaCha20	nonce	inspect	256	related_material=nonce	symbol
+CryptoExtras	Insecure.ChaCha20CTR.encrypt	ChaCha20	stream cipher	encrypt	256	primitive=stream-cipher	symbol
+CryptoExtras	KDF		library				symbol
+CryptoExtras	KDF.Insecure		library				symbol
+CryptoExtras	KDF.Insecure.PBKDF2	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction	PBKDF2	KDF			primitive=kdf;hash=set-elsewhere	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureMD5	PBKDF2-MD5	KDF			primitive=kdf;hash=MD5	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA1	PBKDF2-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.insecureSHA224	PBKDF2-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha256	PBKDF2-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha384	PBKDF2-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.HashFunction.sha512	PBKDF2-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.deriveKey	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
+CryptoExtras	KDF.Scrypt	scrypt	KDF			primitive=kdf	symbol
+CryptoExtras	KDF.Scrypt.deriveKey	scrypt	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+CryptoExtras	P256.Signing.PrivateKey.pkcs8DERRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	P256._ARCV1	ARC-P-256	anonymous credential		128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.Credential	ARC-P-256	credential		128	curve=P-256;related_material=credential	symbol
+CryptoExtras	P256._ARCV1.Credential.makePresentation	ARC-P-256	anonymous credential	present	128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.CredentialRequest	ARC-P-256	token		128	curve=P-256;related_material=token	symbol
+CryptoExtras	P256._ARCV1.CredentialRequest.rawRepresentation	ARC-P-256	token	serialize	128	curve=P-256;related_material=token;material_format=raw	symbol
+CryptoExtras	P256._ARCV1.CredentialResponse	ARC-P-256	token		128	curve=P-256;related_material=token	symbol
+CryptoExtras	P256._ARCV1.CredentialResponse.rawRepresentation	ARC-P-256	token	serialize	128	curve=P-256;related_material=token;material_format=raw	symbol
+CryptoExtras	P256._ARCV1.Precredential	ARC-P-256	token		128	curve=P-256;related_material=token	symbol
+CryptoExtras	P256._ARCV1.Precredential.credentialRequest	ARC-P-256	token	inspect	128	curve=P-256;related_material=token	symbol
+CryptoExtras	P256._ARCV1.Presentation	ARC-P-256	token		128	curve=P-256;related_material=token	symbol
+CryptoExtras	P256._ARCV1.Presentation.rawRepresentation	ARC-P-256	token	serialize	128	curve=P-256;related_material=token;material_format=raw	symbol
+CryptoExtras	P256._ARCV1.Presentation.tag	ARC-P-256	tag	inspect	128	curve=P-256;related_material=tag	symbol
+CryptoExtras	P256._ARCV1.PrivateKey	ARC-P-256	private key		128	curve=P-256;related_material=private-key	symbol
+CryptoExtras	P256._ARCV1.PrivateKey.issue	ARC-P-256	anonymous credential	issue	128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.PrivateKey.publicKey	ARC-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
+CryptoExtras	P256._ARCV1.PrivateKey.rawRepresentation	ARC-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
+CryptoExtras	P256._ARCV1.PrivateKey.verify	ARC-P-256	anonymous credential	verify	128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.PublicKey	ARC-P-256	public key		128	curve=P-256;related_material=public-key	symbol
+CryptoExtras	P256._ARCV1.PublicKey.finalize	ARC-P-256	anonymous credential	finalize	128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.PublicKey.prepareCredentialRequest	ARC-P-256	anonymous credential	blind	128	curve=P-256	symbol
+CryptoExtras	P256._ARCV1.PublicKey.rawRepresentation	ARC-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
+CryptoExtras	P384.Signing.PrivateKey.pkcs8DERRepresentation	ECDSA-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	P384._ARCV1	ARC-P-384	anonymous credential		192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.Credential	ARC-P-384	credential		192	curve=P-384;related_material=credential	symbol
+CryptoExtras	P384._ARCV1.Credential.makePresentation	ARC-P-384	anonymous credential	present	192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.CredentialRequest	ARC-P-384	token		192	curve=P-384;related_material=token	symbol
+CryptoExtras	P384._ARCV1.CredentialRequest.rawRepresentation	ARC-P-384	token	serialize	192	curve=P-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._ARCV1.CredentialResponse	ARC-P-384	token		192	curve=P-384;related_material=token	symbol
+CryptoExtras	P384._ARCV1.CredentialResponse.rawRepresentation	ARC-P-384	token	serialize	192	curve=P-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._ARCV1.Precredential	ARC-P-384	token		192	curve=P-384;related_material=token	symbol
+CryptoExtras	P384._ARCV1.Precredential.credentialRequest	ARC-P-384	token	inspect	192	curve=P-384;related_material=token	symbol
+CryptoExtras	P384._ARCV1.Presentation	ARC-P-384	token		192	curve=P-384;related_material=token	symbol
+CryptoExtras	P384._ARCV1.Presentation.rawRepresentation	ARC-P-384	token	serialize	192	curve=P-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._ARCV1.Presentation.tag	ARC-P-384	tag	inspect	192	curve=P-384;related_material=tag	symbol
+CryptoExtras	P384._ARCV1.PrivateKey	ARC-P-384	private key		192	curve=P-384;related_material=private-key	symbol
+CryptoExtras	P384._ARCV1.PrivateKey.issue	ARC-P-384	anonymous credential	issue	192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.PrivateKey.publicKey	ARC-P-384	public key	inspect	192	curve=P-384;related_material=public-key	symbol
+CryptoExtras	P384._ARCV1.PrivateKey.rawRepresentation	ARC-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
+CryptoExtras	P384._ARCV1.PrivateKey.verify	ARC-P-384	anonymous credential	verify	192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.PublicKey	ARC-P-384	public key		192	curve=P-384;related_material=public-key	symbol
+CryptoExtras	P384._ARCV1.PublicKey.finalize	ARC-P-384	anonymous credential	finalize	192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.PublicKey.prepareCredentialRequest	ARC-P-384	anonymous credential	blind	192	curve=P-384	symbol
+CryptoExtras	P384._ARCV1.PublicKey.rawRepresentation	ARC-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
+CryptoExtras	P384._VOPRF	VOPRF-P-384-SHA-384	OPRF		192	curve=P-384;hash=SHA-384	symbol
+CryptoExtras	P384._VOPRF.Blind	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindEvaluation	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindEvaluation.evaluatedElement	VOPRF-P-384-SHA-384	token	inspect	192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindEvaluation.proof	VOPRF-P-384-SHA-384	token	inspect	192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindEvaluation.rawRepresentation	VOPRF-P-384-SHA-384	token	serialize	192	curve=P-384;hash=SHA-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.BlindedElement	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindedElement.oprfRepresentation	VOPRF-P-384-SHA-384	token	serialize	192	curve=P-384;hash=SHA-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.BlindedInput	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.BlindedInput.blindedElement	VOPRF-P-384-SHA-384	token	inspect	192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.EvaluatedElement	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.EvaluatedElement.oprfRepresentation	VOPRF-P-384-SHA-384	token	serialize	192	curve=P-384;hash=SHA-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.PrivateKey	VOPRF-P-384-SHA-384	private key		192	curve=P-384;hash=SHA-384;related_material=private-key	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.derRepresentation	VOPRF-P-384-SHA-384	private key	serialize	192	curve=P-384;hash=SHA-384;related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.evaluate	VOPRF-P-384-SHA-384	OPRF	evaluate	192	curve=P-384;hash=SHA-384	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.pemRepresentation	VOPRF-P-384-SHA-384	private key	serialize	192	curve=P-384;hash=SHA-384;related_material=private-key;material_format=pem	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.publicKey	VOPRF-P-384-SHA-384	public key	inspect	192	curve=P-384;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.rawRepresentation	VOPRF-P-384-SHA-384	private key	serialize	192	curve=P-384;hash=SHA-384;related_material=private-key;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.PrivateKey.x963Representation	VOPRF-P-384-SHA-384	private key	serialize	192	curve=P-384;hash=SHA-384;related_material=private-key;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.Proof	VOPRF-P-384-SHA-384	token		192	curve=P-384;hash=SHA-384;related_material=token	symbol
+CryptoExtras	P384._VOPRF.Proof.rawRepresentation	VOPRF-P-384-SHA-384	token	serialize	192	curve=P-384;hash=SHA-384;related_material=token;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.PublicKey	VOPRF-P-384-SHA-384	public key		192	curve=P-384;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	P384._VOPRF.PublicKey.blind	VOPRF-P-384-SHA-384	OPRF	blind	192	curve=P-384;hash=SHA-384	symbol
+CryptoExtras	P384._VOPRF.PublicKey.compactRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.PublicKey.compressedRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=sec1	symbol
+CryptoExtras	P384._VOPRF.PublicKey.derRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=spki	symbol
+CryptoExtras	P384._VOPRF.PublicKey.finalize	VOPRF-P-384-SHA-384	OPRF	finalize	192	curve=P-384;hash=SHA-384	symbol
+CryptoExtras	P384._VOPRF.PublicKey.oprfRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=sec1	symbol
+CryptoExtras	P384._VOPRF.PublicKey.pemRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=pem	symbol
+CryptoExtras	P384._VOPRF.PublicKey.rawRepresentation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=raw	symbol
+CryptoExtras	P384._VOPRF.PublicKey.x963Representation	VOPRF-P-384-SHA-384	public key	serialize	192	curve=P-384;hash=SHA-384;related_material=public-key;material_format=sec1	symbol
+CryptoExtras	P521.Signing.PrivateKey.pkcs8DERRepresentation	ECDSA-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	Proof.challenge		library				symbol
+CryptoExtras	Proof.responses		library				symbol
+CryptoExtras	SHA512256	SHA-512-256	hash				symbol
+CryptoExtras	SHA512256.blockByteCount	SHA-512-256	hash	inspect			symbol
+CryptoExtras	SHA512256.finalize	SHA-512-256	hash	hash			symbol
+CryptoExtras	SHA512256.hash	SHA-512-256	hash	hash			symbol
+CryptoExtras	SHA512256.update	SHA-512-256	hash	hash			symbol
+CryptoExtras	SHA512256Digest	SHA-512-256	digest			related_material=digest	symbol
+CryptoExtras	SHA512256Digest.byteCount	SHA-512-256	digest	inspect		related_material=digest	symbol
+CryptoExtras	SHA512256Digest.description	SHA-512-256	digest	serialize		related_material=digest	symbol
+CryptoExtras	SHA512256Digest.hash		library				symbol
+CryptoExtras	SHA512256Digest.makeIterator	SHA-512-256	digest	inspect		related_material=digest	symbol
+CryptoExtras	SHA512256Digest.withUnsafeBytes	SHA-512-256	digest	inspect		related_material=digest	symbol
+CryptoExtras	_CryptoRSAError		library				symbol
+CryptoExtras	_CryptoRSAError.invalidPEMDocument		library				symbol
+CryptoExtras	_RSA	RSA					symbol
+CryptoExtras	_RSA.BlindSigning	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.BlindSignature	RSABSSA-SHA-384	signature value			hash=SHA-384;related_material=signature	symbol
+CryptoExtras	_RSA.BlindSigning.BlindSignature.rawRepresentation	RSABSSA-SHA-384	signature value	serialize		hash=SHA-384;related_material=signature;material_format=raw	symbol
+CryptoExtras	_RSA.BlindSigning.BlindSignature.withUnsafeBytes	RSABSSA-SHA-384	signature value	serialize		hash=SHA-384;related_material=signature;material_format=raw	symbol
+CryptoExtras	_RSA.BlindSigning.BlindingInverse	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
+CryptoExtras	_RSA.BlindSigning.BlindingResult	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
+CryptoExtras	_RSA.BlindSigning.BlindingResult.blindedMessage	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
+CryptoExtras	_RSA.BlindSigning.BlindingResult.inverse	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
+CryptoExtras	_RSA.BlindSigning.Parameters	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PreparedMessage	RSABSSA-SHA-384	token			hash=SHA-384;related_material=token	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey	RSABSSA-SHA-384	private key			key_bits=selected-by-argument:1;hash=SHA-384;related_material=private-key	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey._createFromNumbers	RSABSSA-SHA-384	private key	parse		key_bits=runtime-value;hash=SHA-384;related_material=private-key	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.blindSignature	RSABSSA-SHA-384	signature	sign		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.derRepresentation	RSABSSA-SHA-384	private key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.keySizeInBits	RSABSSA-SHA-384	private key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.pemRepresentation	RSABSSA-SHA-384	private key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.pkcs8PEMRepresentation	RSABSSA-SHA-384	private key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.publicKey	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey	RSABSSA-SHA-384	public key			key_bits=runtime-value;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Parameters	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Primitives	RSABSSA-SHA-384	public key			key_bits=runtime-value;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Primitives.modulus	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.Primitives.publicExponent	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.blind	RSABSSA-SHA-384	signature	blind		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.derRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=spki	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.finalize	RSABSSA-SHA-384	signature	finalize		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.getKeyPrimitives	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.isValidSignature	RSABSSA-SHA-384	signature	verify		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.keySizeInBits	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.pemRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.pkcs1DERRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.pkcs1PEMRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.prepare	RSABSSA-SHA-384	signature	blind		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.Encryption	RSAES-OAEP or RSAES-PKCS1	public-key encryption				symbol
+CryptoExtras	_RSA.Encryption.Padding	RSAES-OAEP or RSAES-PKCS1	public-key encryption				symbol
+CryptoExtras	_RSA.Encryption.Padding.PKCS1_OAEP	RSAES-OAEP-SHA-1	public-key encryption			hash=SHA-1	symbol
+CryptoExtras	_RSA.Encryption.Padding.PKCS1_OAEP_SHA256	RSAES-OAEP-SHA-256	public-key encryption			hash=SHA-256	symbol
+CryptoExtras	_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5	RSAES-PKCS1	public-key encryption				symbol
+CryptoExtras	_RSA.Encryption.PrivateKey	RSA	private key			key_bits=selected-by-argument:1;related_material=private-key	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey._createFromNumbers	RSA	private key	parse		key_bits=runtime-value;related_material=private-key	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.decrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.derRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.keySizeInBits	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.pemRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.pkcs8PEMRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.Encryption.PrivateKey.publicKey	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey	RSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.Primitives	RSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.Primitives.modulus	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.Primitives.publicExponent	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.derRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=spki	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.encrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.getKeyPrimitives	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.keySizeInBits	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.maximumEncryptSize		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-argument:1;key_bits=selected-by-receiver;hash=selected-by-argument:1	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.pemRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.pkcs1DERRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.Encryption.PublicKey.pkcs1PEMRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.Signing	RSASSA-PKCS1 or RSASSA-PSS	signature				symbol
+CryptoExtras	_RSA.Signing.KeySize	RSA				key_bits=selected-by-argument:1	symbol
+CryptoExtras	_RSA.Signing.KeySize.bitCount	RSA		inspect		key_bits=selected-by-receiver	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits2048	RSA-2048			112	key_bits=2048	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits3072	RSA-3072			128	key_bits=3072	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits4096	RSA-4096			128	key_bits=4096	symbol
+CryptoExtras	_RSA.Signing.Padding	RSASSA-PKCS1 or RSASSA-PSS	signature				symbol
+CryptoExtras	_RSA.Signing.Padding.PSS	RSASSA-PSS	signature				symbol
+CryptoExtras	_RSA.Signing.Padding.insecurePKCS1v1_5	RSASSA-PKCS1	signature				symbol
+CryptoExtras	_RSA.Signing.PrivateKey	RSA	private key			key_bits=selected-by-argument:1;related_material=private-key	symbol
+CryptoExtras	_RSA.Signing.PrivateKey._createFromNumbers	RSA	private key	parse		key_bits=runtime-value;related_material=private-key	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.derRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.keySizeInBits	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.pemRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.pkcs8DERRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pkcs8	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.pkcs8PEMRepresentation	RSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=pem	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.publicKey	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PrivateKey.signature		signature	sign		primitive=signature;algorithm=selected-by-argument:2;key_bits=selected-by-receiver;hash=selected-by-argument:1	symbol
+CryptoExtras	_RSA.Signing.PublicKey	RSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.Primitives	RSA	public key			key_bits=runtime-value;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.Primitives.modulus	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.Primitives.publicExponent	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.derRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=spki	symbol
+CryptoExtras	_RSA.Signing.PublicKey.getKeyPrimitives	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.isValidSignature		signature	verify		primitive=signature;algorithm=selected-by-argument:3;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+CryptoExtras	_RSA.Signing.PublicKey.keySizeInBits	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
+CryptoExtras	_RSA.Signing.PublicKey.pemRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.Signing.PublicKey.pkcs1DERRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pkcs1	symbol
+CryptoExtras	_RSA.Signing.PublicKey.pkcs1PEMRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pem	symbol
+CryptoExtras	_RSA.Signing.RSASignature	RSA	signature value			related_material=signature	symbol
+CryptoExtras	_RSA.Signing.RSASignature.rawRepresentation	RSA	signature value	serialize		related_material=signature;material_format=raw	symbol
+CryptoExtras	_RSA.Signing.RSASignature.withUnsafeBytes	RSA	signature value	serialize		related_material=signature;material_format=raw	symbol
+CryptoExtras	KDF.Insecure.PBKDF2.deriveKey #4 integer → key_bits	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
+CryptoExtras	KDF.Scrypt.deriveKey #3 integer → key_bits	scrypt	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+CryptoExtras	_RSA.Signing.KeySize #1 integer → key_bits	RSA				key_bits=selected-by-argument:1	symbol

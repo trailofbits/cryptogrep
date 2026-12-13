@@ -332,6 +332,7 @@ SNAPSHOTTED = [
     ("python", "secrets"),
     ("python", "ssl"),
     ("swift", "cryptokit"),
+    ("swift", "cryptoextras"),
 ]
 
 

@@ -151,8 +151,10 @@ def test_grammar_is_chosen_by_extension() -> None:
     assert plugin.grammar_of(Path("a.h")) == "cpp"
     assert plugin.grammar_of(Path("a.cc")) == "cpp"
     assert plugin.grammar_of(Path("a.unknown")) == "cpp"
+    assert plugin.grammar_of(Path("a.m")) == "objc"
     assert plugin.extensions == {
         "c",
+        "m",
         "h",
         "hh",
         "hpp",

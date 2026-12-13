@@ -142,6 +142,13 @@ class Plugin(LanguagePlugin):
                 node = capture["import.path"][0]
                 name = node_text(data, node).strip('<>"')
                 includes.append(Include(name, node.type == "system_lib_string"))
+            elif "import.module" in capture:
+                # `@import Security;` is `#import <Security/Security.h>`.
+                node = capture["import.module"][0]
+                framework = node.child_by_field_name("path")
+                if framework is not None:
+                    name = node_text(data, framework)
+                    includes.append(Include(f"{name}/{name}.h", True))
         return includes
 
     def _header_includes(self, header: Path) -> tuple[str, list[Include]] | None:

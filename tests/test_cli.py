@@ -612,7 +612,7 @@ def test_build_rejects_an_unknown_grammar(tmp_path: Path) -> None:
         ],
     )
     assert result.exit_code == 2
-    assert "Error: 'rust' is not a grammar of cpp (use cpp or c)" in result.stderr
+    assert "Error: 'rust' is not a grammar of cpp (use cpp, c or objc)" in result.stderr
 
 
 def test_grammar_help() -> None:

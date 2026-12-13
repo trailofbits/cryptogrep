@@ -53,7 +53,8 @@ vocabulary.
 ### Bits
 
 The security strength in bits. It comes from NIST where NIST gives one
-(SP 800-57, SP 800-186).
+(SP 800-57, SP 800-186). A secret key that names no algorithm, such as
+CryptoKit's `SymmetricKey(size: .bits256)`, has its length: `256`.
 
 The cell is empty:
 

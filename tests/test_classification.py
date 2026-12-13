@@ -914,3 +914,33 @@ def test_operations_of_blind_protocols(operation: str) -> None:
         }
     )
     assert columns(c, default_registry()).operation == operation
+
+
+@pytest.mark.parametrize(
+    ("key_bits", "bits"),
+    [(128, 128), (256, 256), (unknown("runtime-value"), Unknown("runtime-value"))],
+)
+def test_secret_key_without_algorithm_has_its_size(
+    key_bits: object, bits: object
+) -> None:
+    c = found(
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "secret-key",
+            "key_bits": key_bits,
+        }
+    )
+    assert c.security_bits(default_registry()) == bits
+    shown = "" if isinstance(bits, Unknown) else str(bits)
+    assert columns(c, default_registry()).bits == shown
+
+
+def test_other_material_without_algorithm_shows_no_bits() -> None:
+    c = found(
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "key",
+            "key_bits": 128,
+        }
+    )
+    assert columns(c, default_registry()).bits == ""

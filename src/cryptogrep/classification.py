@@ -255,18 +255,22 @@ class Classification:
 
     def security_bits(self, registry: Registry) -> Derived[int]:
         """
-        The classical security strength: from the algorithm and its key
-        length, curve or group; for keys, domain parameters and other related
-        material, the same when they name their algorithm, else from their
-        curve or group. Unknown when a parameter it needs is unknown or not
-        given (a catalog that does not state a key length, or the parameter
-        set of a family such as ML-DSA, means it is chosen at run time).
-        None when nothing here has a strength (hashes, MACs, keys without an
-        algorithm, curve or group).
+        The classical security strength: from the algorithm and its key length,
+        curve or group; for keys, domain parameters and other related material,
+        the same when they name their algorithm, else from their curve or group;
+        a secret key without an algorithm has its length. Unknown when a
+        parameter it needs is unknown or not given (a catalog that does not
+        state a key length, or the parameter set of a family such as ML-DSA,
+        means it is chosen at run time). None when nothing here has a strength
+        (hashes, MACs, keys without an algorithm, curve or group).
         """
         if self.algorithm is None or self._by_parameter():
             if self.asset_type != "related-crypto-material":
                 return None
+            if self.algorithm is None and self.related_material == "secret-key":
+                # A symmetric key that any cipher or MAC may use is as
+                # strong as it is long.
+                return self.key_bits
             if isinstance(self.curve, str):
                 return registry.curve(self.curve).security_bits
             if isinstance(self.group, str):

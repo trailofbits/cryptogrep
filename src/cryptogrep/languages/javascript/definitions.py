@@ -39,6 +39,10 @@ ANY_OBJECT = frozenset({"any", "unknown", "object", "Object", "Record"})
 # Type aliases are followed this many times, at most.
 MAX_ALIASES = 8
 CLASSES = frozenset({"class_declaration", "abstract_class_declaration"})
+# Type alias values that declare a type of their own: `type JWK = { … }`
+# is read as an interface. A conditional type is one only without type
+# parameters, which would make it depend on its type arguments.
+OWN_TYPES = frozenset({"object_type", "conditional_type"})
 
 
 @dataclass(frozen=True)
@@ -134,6 +138,9 @@ class _Scope:
     aliases: dict[str, tuple[tree_sitter.Node, _Scope]] = field(default_factory=dict)
     imports: dict[str, TypeRef] = field(default_factory=dict)
     namespaces: dict[str, str] = field(default_factory=dict)
+    # Constants of a constructor type (`const B: new () => T`), by
+    # qualified name: the type they construct.
+    constructors: dict[str, tree_sitter.Node] = field(default_factory=dict)
     parent: _Scope | None = None
     parameters: frozenset[str] = frozenset()
     private: bool = False
@@ -183,10 +190,18 @@ class Definitions:
             elif kind in ("lexical_declaration", "variable_declaration"):
                 for declarator in node.named_children:
                     if (name := _field(declarator, "name")) is not None:
-                        scope.names.add(scope.prefix + self.text(name))
+                        qualified = scope.prefix + self.text(name)
+                        scope.names.add(qualified)
+                        declared = _type(_field(declarator, "type"))
+                        if declared is not None and declared.type == "constructor_type":
+                            constructed = _field(declared, "type")
+                            if constructed is not None:
+                                scope.constructors[qualified] = constructed
             elif kind == "type_alias_declaration" and name is not None:
-                value = _field(node, "value")
-                if value is not None:
+                value = _type(_field(node, "value"))
+                if _own_type(node, value):
+                    scope.names.add(scope.prefix + self.text(name))
+                elif value is not None:
                     scope.aliases[self.text(name)] = (value, scope)
             elif kind == "internal_module" and name is not None:
                 qualified = scope.prefix + self.text(name)
@@ -278,7 +293,16 @@ class Definitions:
                         Definition(scope.module, f"{name}.{self.text(member_name)}")
                     )
         elif kind == "type_alias_declaration":
-            value = _field(node, "value")
+            value = _type(_field(node, "value"))
+            if value is not None and _own_type(node, value):
+                self.found.append(
+                    Definition(scope.module, name, is_type=True, private=private)
+                )
+                members = value.named_children if value.type == "object_type" else []
+                inner = self.with_parameters(node, scope)
+                for member in members:
+                    self.member(member, name, inner, private)
+                return
             target = self.type_ref(value, scope) if value is not None else None
             if target is not None:
                 # `type A = B`: A is B under another name.
@@ -482,7 +506,7 @@ class Definitions:
             if child.type == "class_heritage":
                 for clause in child.named_children:
                     for base in clause.named_children:
-                        found = self.type_ref(base, inner)
+                        found = self.base_ref(base, inner)
                         if found is not None:
                             bases.append(found)
             elif child.type == "extends_type_clause":
@@ -579,6 +603,7 @@ class Definitions:
             aliases=scope.aliases,
             imports=scope.imports,
             namespaces=scope.namespaces,
+            constructors=scope.constructors,
             parent=scope.parent,
             parameters=scope.parameters | names,
             private=scope.private,
@@ -653,6 +678,21 @@ class Definitions:
             parts = self.text(node).replace(" ", "").split(".")
             return self.resolve_path(parts, scope)
         return None
+
+    def base_ref(self, node: tree_sitter.Node, scope: _Scope) -> TypeRef | None:
+        """
+        The type a class extends: the type that a constant of a constructor
+        type constructs (`class C extends B`, `const B: new () => T`), or
+        the type `node` names.
+        """
+        if node.type == "identifier":
+            current: _Scope | None = scope
+            while current is not None:
+                constructed = current.constructors.get(current.prefix + self.text(node))
+                if constructed is not None:
+                    return self.type_ref(constructed, current)
+                current = current.parent
+        return self.type_ref(node, scope)
 
     def resolve(self, name: str, scope: _Scope) -> TypeRef | None:
         """
@@ -849,6 +889,13 @@ def _hidden(member: tree_sitter.Node, data: bytes) -> bool:
         child.type == "accessibility_modifier" and node_text(data, child) == "private"
         for child in member.children
     )
+
+
+def _own_type(alias: tree_sitter.Node, value: tree_sitter.Node | None) -> bool:
+    """Whether the type alias `alias`, of type `value`, declares a type of its own."""
+    if value is None or value.type not in OWN_TYPES:
+        return False
+    return value.type != "conditional_type" or _field(alias, "type_parameters") is None
 
 
 def _type(node: tree_sitter.Node | None) -> tree_sitter.Node | None:

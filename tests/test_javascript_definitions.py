@@ -525,3 +525,55 @@ def test_omit_has_the_members_of_its_type(tmp_path: Path) -> None:
     assert crypto["returns"]["getDiffieHellman"] == [
         {"module": "node:crypto", "name": "DiffieHellmanGroup"}
     ]
+
+
+def test_base_from_a_constructor_constant(tmp_path: Path) -> None:
+    # jose declares its JWT builders on a base made by a constructor type.
+    root = package(
+        tmp_path / "jose",
+        {"name": "jose", "types": "index.d.ts"},
+        {
+            "index.d.ts": (
+                "export interface ProduceJWT { setIssuer(issuer: string): this }\n"
+                "declare const SignJWT_base: new (payload?: object) => ProduceJWT;\n"
+                "export declare class SignJWT extends SignJWT_base {\n"
+                "    sign(key: string): Promise<string>;\n"
+                "}\n"
+            )
+        },
+    )
+    found = definitions(root, "index.d.ts")
+    assert found["jose:SignJWT"].bases == (TypeRef("jose", "ProduceJWT"),)
+    jose = json.loads(build_catalog(PLUGIN, root, "jose", "1").catalog)["modules"][
+        "jose"
+    ]
+    assert "SignJWT.setIssuer" in jose["symbols"]
+    assert jose["returns"]["SignJWT.setIssuer"] == [
+        {"module": "jose", "name": "SignJWT"}
+    ]
+
+
+def test_type_aliases_of_object_and_conditional_types(tmp_path: Path) -> None:
+    root = package(
+        tmp_path / "jose",
+        {"name": "jose", "types": "index.d.ts"},
+        {
+            "index.d.ts": (
+                "export type JWK = { kty?: string; alg?: string };\n"
+                "export type CryptoKey = typeof globalThis extends {\n"
+                "    CryptoKey: infer T } ? T : never;\n"
+                "export type KeyInput = CryptoKey | JWK;\n"
+                "export type Secret<A extends string> =\n"
+                "    A extends 'dir' ? JWK : CryptoKey;\n"
+                "export declare function importJWK(jwk: JWK): Promise<CryptoKey>;\n"
+            )
+        },
+    )
+    found = definitions(root, "index.d.ts")
+    assert found["jose:JWK"].is_type
+    assert found["jose:JWK.alg"].is_field
+    assert found["jose:CryptoKey"].is_type
+    assert "jose:KeyInput" not in found
+    # A generic conditional type depends on its type argument.
+    assert "jose:Secret" not in found
+    assert found["jose:importJWK"].returns == (TypeRef("jose", "CryptoKey"),)

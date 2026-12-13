@@ -190,7 +190,11 @@ def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
         },
         "Six": {"algorithm": "ECDSA", "curve": "brainpoolP256r1"},
         "Seven": {"algorithm": "HMAC", "hash": "SHA-256"},
-        "Eight": {"asset_type": "certificate"},
+        "Eight": {
+            "asset_type": "related-crypto-material",
+            "related_material": "digest",
+            "algorithm": "SHA-256",
+        },
     }
     assert check_rules_of(catalogs, symbols) == (0, "")
 

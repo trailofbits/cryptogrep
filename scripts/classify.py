@@ -472,7 +472,8 @@ def contradictions(library: Library) -> list[tuple[str, str, str]]:
     algorithm asset without an algorithm, a curve or group that none of the
     algorithms takes, a curve other than the one an algorithm fixes or than
     the EdDSA curves, a key length that only curve algorithms are given,
-    related material that names a hash, or facts without an asset type.
+    related material other than a digest that names a hash, or facts
+    without an asset type.
     """
     hits = []
     for module in sorted(library.rules):
@@ -527,7 +528,9 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
         ]
     if isinstance(c.key_bits, int) and all(a.strength == "curve" for a in algorithms):
         problems.append(f"key_bits {c.key_bits} does not apply to {' or '.join(ids)}")
-    if c.asset_type == "related-crypto-material":
+    # A digest is its hash's output, so it names the hash as its algorithm;
+    # other material that names a hash (a key) is a mistake.
+    if c.asset_type == "related-crypto-material" and c.related_material != "digest":
         problems += [
             f"related material names the hash {a.id}"
             for a in algorithms

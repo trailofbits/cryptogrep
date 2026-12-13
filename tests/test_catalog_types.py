@@ -437,6 +437,12 @@ def test_invalid_parameters_are_rejected(entry: dict[str, Any], message: str) ->
     assert str(error.value) == f"'x.json': {message}"
 
 
+def test_positional_parameters_may_repeat() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(module({"parameters": {"f": ["_", "_", "using"]}}), "x")
+    assert catalog.parameters(symbol("f", "m")) == ("_", "_", "using")
+
+
 def test_parameters() -> None:
     catalog = Catalog()
     catalog.add_symbols(module({"parameters": {"f": ["key", "msg"], "T": ["x"]}}), "x")

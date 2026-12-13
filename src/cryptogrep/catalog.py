@@ -476,7 +476,7 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     """
     Checks that the types and the functions with result types or parameter
     names are symbols of the module, as are the constants that result types
-    depend on. Fields
+    depend on, and that parameter names other than `_` are distinct. Fields
     need not be: a field that is not a symbol has a type, for following
     chains such as `cert.PublicKey.N`, but is not reported.
     """
@@ -494,6 +494,14 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
                     f"{source}: modules.{module}.{table}.{name}: "
                     "not a symbol of this module"
                 )
+    for name, names in entry.get("parameters", {}).items():
+        # `_` marks a parameter given by position only, so it may repeat.
+        named = [n for n in names if n != "_"]
+        if len(set(named)) != len(named):
+            raise CatalogError(
+                f"{source}: modules.{module}.parameters.{name}: "
+                "must be a non-empty list of distinct parameter names"
+            )
     for name, by_argument in entry.get("argument_returns", {}).items():
         for constant in by_argument.get("constants", {}):
             if constant not in symbols:

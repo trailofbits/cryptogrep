@@ -351,6 +351,73 @@ def test_typed_literal_of_a_method_parameter(tmp_path: Path) -> None:
     assert names == ["SignJWT", "SignJWT.setProtectedHeader", "JWTHeaderParameters.alg"]
 
 
+def test_typed_keys_replaced_later_carry_no_value(tmp_path: Path) -> None:
+    code = (
+        "tls.connect({\n"
+        '  minVersion: "TLSv1.2", ...extra, ciphers: "a",\n'
+        '  secureContext: c, secureContext: { minVersion: "TLSv1.3" },\n'
+        "});\n"
+    )
+    assert field_sites(tmp_path, code)[1:] == [
+        ("minVersion", "ConnectionOptions.minVersion", ()),
+        ("ciphers", "ConnectionOptions.ciphers", (Literal("a"),)),
+        ("secureContext", "ConnectionOptions.secureContext", ()),
+        (
+            "secureContext",
+            "ConnectionOptions.secureContext",
+            (ObjectValue((("minVersion", Literal("TLSv1.3")),)),),
+        ),
+        ("minVersion", "SecureContextOptions.minVersion", (Literal("TLSv1.3"),)),
+    ]
+
+
+def test_literal_held_in_a_variable_gives_field_sites(tmp_path: Path) -> None:
+    code = (
+        'const o = { host, minVersion: "TLSv1" };\n'
+        "tls.connect(o);\n"
+        "tls.connect(o);\n"
+        'const s = { ...x, minVersion: "TLSv1.1", ciphers: "a", ...y };\n'
+        "tls.connect(s);\n"
+    )
+    options = ObjectValue((("host", None), ("minVersion", Literal("TLSv1"))))
+    sites = scanned_sites(tmp_path, TLS_IMPORT + code)
+    assert [(s.location.start_line, s.target.name, s.arguments) for s in sites] == [
+        (3, "connect", (options,)),
+        (2, "ConnectionOptions.minVersion", (Literal("TLSv1"),)),
+        (4, "connect", (options,)),
+        (6, "connect", (ObjectValue(()),)),
+        (5, "ConnectionOptions.minVersion", ()),
+        (5, "ConnectionOptions.ciphers", ()),
+    ]
+
+
+def test_nested_literals_held_in_variables(tmp_path: Path) -> None:
+    code = (
+        'const c = { minVersion: "TLSv1.1" };\n'
+        "const o = { secureContext: c };\n"
+        "tls.connect(o);\n"
+    )
+    context = ObjectValue((("minVersion", Literal("TLSv1.1")),))
+    assert field_sites(tmp_path, code) == [
+        ("tls.connect", "connect", (ObjectValue((("secureContext", context),)),)),
+        ("secureContext", "ConnectionOptions.secureContext", (context,)),
+        ("minVersion", "SecureContextOptions.minVersion", (Literal("TLSv1.1"),)),
+    ]
+
+
+def test_typed_literal_passed_on_is_one_site(tmp_path: Path) -> None:
+    code = (
+        'const o: tls.ConnectionOptions = { minVersion: "TLSv1.2" };\ntls.connect(o);\n'
+    )
+    names = [n for _, n, _ in field_sites(tmp_path, code)]
+    assert names == ["ConnectionOptions", "ConnectionOptions.minVersion", "connect"]
+
+
+def test_changed_object_gives_no_field_sites(tmp_path: Path) -> None:
+    code = 'const o = { minVersion: "TLSv1" };\no.x = 1;\ntls.connect(o);\n'
+    assert [n for _, n, _ in field_sites(tmp_path, code)] == ["connect"]
+
+
 def test_field_write_carries_value(tmp_path: Path) -> None:
     code = (
         "let o: tls.ConnectionOptions;\n"

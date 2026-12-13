@@ -121,6 +121,9 @@ class Evaluated:
 
 NOTHING = Evaluated()
 
+# A key of an object literal: its name, its node and the value it gives.
+_ObjectKey = tuple[str, tree_sitter.Node, Argument | None]
+
 T = TypeVar("T")
 
 
@@ -259,6 +262,14 @@ class Walker:
         self.uncollected: list[tuple[LocalType, list[Callable[[], None]]]] = []
         self.collected: set[LocalType] = set()
         self.annotated_names: dict[LocalType, set[str]] = {}
+        # The keys of each object literal's value, by the value's identity
+        # (the value is kept so that its identity is not reused): a key's
+        # name, its node and the value it gives, None for a key that a later
+        # spread or key of the same name may replace.
+        self.literals: dict[int, tuple[ObjectValue, list[_ObjectKey]]] = {}
+        # The object keys that are already sites of a field: a literal used
+        # in several places, or as several types, gives one site per key.
+        self.typed_keys: set[NodeKey] = set()
         # How many object and array literals the expression being walked is
         # nested in.
         self.depth = 0
@@ -1757,16 +1768,17 @@ class Walker:
         value (see `ObjectValue`), None if it is too large or nested too deep.
         An object literal of the catalog type `owner` sets its fields: each
         key that names a field the catalogs list is a site, which carries
-        the key's value.
+        the key's value unless a later spread or key may replace it.
         """
-        properties: dict[str, Argument | None] = {}
+        keys: list[tuple[str, tree_sitter.Node, Argument | None, Evaluated]] = []
+        # The number of keys before the last spread.
+        replaced = 0
         children = [c for c in node.named_children if c.type != "comment"]
         self.depth += 1
         for child in children:
-            name: str | None = None
-            value = NOTHING
             if child.type == "pair":
                 key = _field(child, "key")
+                name: str | None = None
                 if key is not None and key.type == "computed_property_name":
                     yield from self.walk(key, scope)
                 elif key is not None:
@@ -1774,41 +1786,73 @@ class Walker:
                 field = NOTHING
                 if owner is not None and name is not None and key is not None:
                     field = self.typed_key(owner, name, key)
+                value = NOTHING
                 if (inner := _field(child, "value")) is not None:
                     value = yield from self.evaluate_as(inner, scope, field.type)
-                self.carry(field, value.known)
+                if name is not None and key is not None:
+                    keys.append((name, key, value.known, field))
             elif child.type == "method_definition":
                 yield from self.define_function(child, scope)
-                continue
             elif child.type == "shorthand_property_identifier":
                 name = self.text(child)
                 field = NOTHING
                 if owner is not None:
                     field = self.typed_key(owner, name, child)
                 value = self.identifier(child, scope)
-                self.carry(field, value.known)
+                keys.append((name, child, value.known, field))
             elif child.type == "spread_element":
                 yield from self.walk(child, scope)
-                # The spread may replace any property written before it.
-                properties.clear()
-                continue
+                replaced = len(keys)
             else:
                 yield from self.evaluate(child, scope)
-                continue
-            if name is not None:
-                properties.pop(name, None)
-                properties[name] = value.known
         self.depth -= 1
+        last = {name: index for index, (name, *_) in enumerate(keys)}
+        given: list[_ObjectKey] = []
+        for index, (name, key, known, field) in enumerate(keys):
+            if index < replaced or last[name] != index:
+                known = None
+            self.carry(field, known)
+            given.append((name, key, known))
         if len(children) > MAX_PROPERTIES or self.depth >= MAX_DEPTH:
             return None
-        return ObjectValue(tuple(properties.items()))
+        result = ObjectValue(
+            tuple(
+                (name, known)
+                for index, (name, _, known) in enumerate(given)
+                if index >= replaced and last[name] == index
+            )
+        )
+        self.literals[id(result)] = (result, given)
+        return result
+
+    def literal_fields(self, owner: Symbol, value: Argument | None) -> None:
+        """
+        The object literal whose value is `value` sets fields of the catalog
+        type `owner`, where it is used: its keys that name fields are sites,
+        as if the literal were written there.
+        """
+        if not isinstance(value, ObjectValue):
+            return
+        literal = self.literals.get(id(value))
+        if literal is None or literal[0] is not value:
+            return
+        for name, key, known in literal[1]:
+            field = self.typed_key(owner, name, key)
+            self.carry(field, known)
+            if isinstance(field.type, Symbol):
+                self.literal_fields(field.type, known)
 
     def typed_key(self, owner: Symbol, name: str, key: tree_sitter.Node) -> Evaluated:
         """The field `name` of the catalog type `owner` that an object key sets."""
         found = find_member(self.catalog, owner, name, SEPARATOR)
         if found is None:
             return NOTHING
-        return self.named(found, key)
+        if _key(key) in self.typed_keys:
+            return Evaluated(found, self.catalog.field_type(found))
+        field = self.named(found, key)
+        if field.known is not None:
+            self.typed_keys.add(_key(key))
+        return field
 
     def array(self, node: tree_sitter.Node, scope: Scope) -> Steps[ArrayValue | None]:
         """
@@ -2217,6 +2261,8 @@ class Walker:
             if isinstance(referent, Symbol) and not spread:
                 expected = self.catalog.parameter_type(referent, len(values) + 1)
             value = yield from self.evaluate_as(child, scope, expected)
+            if isinstance(expected, Symbol):
+                self.literal_fields(expected, value.known)
             values.append(None if spread else value.known)
         while values and values[-1] is None:
             values.pop()

@@ -180,3 +180,83 @@ You classify the symbols of the library below for cryptogrep. Write
   keys (`alg`, `enc`) are `configure`; a list of accepted algorithms
   takes the call's operation. Reading a token without checking it
   (`decode`, `decodeJwt`) is `{}` with a note.
+
+## Swift and Apple frameworks
+
+- A type's classification is what constructing it means (`SHA256()`,
+  `SymmetricKey(size: .bits256)`, `P256.Signing.PrivateKey()`) and also
+  what naming it means (`let k: SymmetricKey`). Members are
+  `Type.member`, nested types `AES.GCM.SealedBox`. Arguments are numbered
+  by the catalog's `parameters`: a labeled argument takes its parameter's
+  position, and `_` is an unlabeled one.
+- CryptoKit types name their algorithm: `SHA256`, `SHA384`, `SHA512`,
+  `Insecure.MD5`, `Insecure.SHA1`, `SHA3_256` are hashes, and their
+  `hash`, `update`, `finalize` hash; digest types (`SHA256Digest`,
+  `SHA256.Digest`) are related material `digest` with the hash as their
+  algorithm.
+- `AES.GCM.seal`/`open` are AES-GCM `encrypt`/`decrypt` with `key_bits`
+  selected by argument 2 (the `using:` key: a `SymmetricKey(size:)` site
+  carries its size); `ChaChaPoly` is ChaCha20-Poly1305; `AES.KeyWrap` is
+  AES-KW `wrap-key`/`unwrap-key`; sealed boxes are `ciphertext`, nonces
+  `nonce`. `HPKE.Sender`/`Recipient` are HPKE with the ciphersuite by
+  argument (`HPKE.Ciphersuite.P256_SHA256_AES_GCM_256`).
+- `HMAC<H>`, `HKDF<H>` and `HashedAuthenticationCode<H>` take the hash
+  `selected-by-type-argument` 1. `SharedSecret.hkdfDerivedSymmetricKey`
+  and `x963DerivedSymmetricKey` take the hash from argument 1 (a metatype
+  such as `SHA256.self`, which carries its facts) and the key length from
+  `outputByteCount` (`{"integer": {"fact": "key_bits", "unit":
+  "bytes"}}`).
+- Curve namespaces: `P256.Signing.PrivateKey` is related material
+  `private-key` with algorithm ECDSA and curve P-256; `signature(for:)`
+  signs, `PublicKey.isValidSignature` verifies; `P256.KeyAgreement.*` is
+  ECDH; `Curve25519.Signing` is Ed25519 and `Curve25519.KeyAgreement`
+  X25519; `MLKEM768`/`MLKEM1024` ML-KEM, `MLDSA65`/`MLDSA87` ML-DSA,
+  `XWingMLKEM768X25519` X-Wing. `SecureEnclave.*` keys have the same
+  algorithms, with a note that the key is in the Secure Enclave.
+- `SymmetricKey(size:)` is `generate-key` of a `secret-key`, with
+  `key_bits` by argument 1 through `SymmetricKeySize.bits128/192/256`;
+  `SymmetricKey(data:)` is `parse` with `key_bits` `runtime-value`.
+- CommonCrypto: `CC_MD5`, `CC_SHA1_Init`, … hash with their algorithm;
+  `CCCrypt` and `CCCryptorCreate(WithMode)` take the operation, algorithm,
+  options (mode ECB, padding PKCS #7: a `flags` rule) and key size by
+  argument; a call without `kCCOptionECBMode` records no mode, since only
+  the library's default would make it CBC. `CCHmac` is HMAC with the hash
+  by argument 1 (`kCCHmacAlgSHA256`), `CCKeyDerivationPBKDF` PBKDF2 with
+  the hash by argument 6, `CCRandomGenerateBytes` rng, `CCSymmetricKeyWrap`
+  AES-KW. Constants are classified by what they name (`kCCAlgorithmDES`
+  is DES); size constants (`CC_SHA256_DIGEST_LENGTH`) are `{}` with a
+  note.
+- Security keys: `SecKeyCreateRandomKey` is `generate-key`, with the
+  algorithm from argument 1's property `kSecAttrKeyType` and `key_bits`
+  from `kSecAttrKeySizeInBits` (an integer); for EC keys a size of 256,
+  384 or 521 selects the curve P-256, P-384 or P-521.
+  `SecKeyCreateWithData` is `parse` with the same rule.
+  `SecKeyCreateSignature`/`SecKeyVerifySignature` sign/verify with the
+  algorithm, padding and hash by argument 2 (a `SecKeyAlgorithm`
+  constant: `.rsaSignatureMessagePSSSHA256` is RSASSA-PSS with SHA-256,
+  `.ecdsaSignatureMessageX962SHA256` ECDSA with SHA-256,
+  `.rsaSignatureRaw` RSA without padding); `SecKeyCreateEncryptedData`/
+  `DecryptedData` encrypt/decrypt (RSAES-OAEP, RSAES-PKCS1, ECIES) and
+  `SecKeyCopyKeyExchangeResult` is ECDH, both by argument 2.
+  `SecKeyAlgorithm.*` constants and `kSecAttrKeyType*` name their
+  algorithm; `SecRandomCopyBytes` is rng.
+- Keychain items (`SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate`,
+  `SecItemDelete`, `kSecClass*`) are related material `credential` with
+  no algorithm and no operation; protection classes
+  (`kSecAttrAccessible*`) are `{}` with a note naming them.
+- Trust and TLS: `SecTrustEvaluateWithError`, `SecTrustEvaluate` and
+  `SecPolicyCreateSSL` are `validate`, with protocol `tls` for SSL
+  policies; `SecCertificate*` is certificate material. Network's
+  `sec_protocol_options_set_min_tls_protocol_version` and SecureTransport's
+  `SSLSetProtocolVersionMin` are protocol `tls` with the version by
+  argument 2 (`tls_protocol_version_t.TLSv10` is TLS 1.0); cipher-suite
+  constants are a use of each algorithm of the suite.
+- swift-crypto's blind protocols use the operations of their steps: an
+  OPRF (`P384._VOPRF`) is `blind` (client), `evaluate` (server) and
+  `finalize` (client); ARC credentials (`P256._ARCV1`) are `blind` (the
+  credential request), `issue`, `finalize`, `present` and `verify`; RSA
+  blind signatures (`_RSA.BlindSigning`) are `blind` (Prepare and Blind),
+  `sign` (the server's BlindSign) and `finalize`. Values passed between
+  the steps are related material `token`.
+- Integer and string type aliases, helper types and sizes are `{}` with a
+  note.

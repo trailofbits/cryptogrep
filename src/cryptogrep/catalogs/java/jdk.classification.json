@@ -3004,6 +3004,31 @@
                     "hash": "SHA-1",
                     "primitive": "kdf",
                     "note": "the PBKDF2 OID; the SunJCE registers it for PBKDF2WithHmacSHA1"
+                },
+                "HmacSHA1": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1",
+                    "primitive": "mac"
+                },
+                "HmacSHA224": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-224",
+                    "primitive": "mac"
+                },
+                "HmacSHA256": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256",
+                    "primitive": "mac"
+                },
+                "HmacSHA384": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384",
+                    "primitive": "mac"
+                },
+                "HmacSHA512": {
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512",
+                    "primitive": "mac"
                 }
             }
         },
@@ -12662,6 +12687,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -12676,6 +12704,10 @@
                         "stream-cipher"
                     ],
                     "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
@@ -12698,6 +12730,9 @@
                         "stream-cipher"
                     ],
                     "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     },
                     "key_bits": {
@@ -12723,6 +12758,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -12737,6 +12775,9 @@
                         "stream-cipher"
                     ],
                     "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     },
                     "key_bits": {
@@ -12758,6 +12799,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -12774,6 +12818,9 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -12788,6 +12835,9 @@
                         "stream-cipher"
                     ],
                     "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
                         "unknown": "selected-by-receiver"
                     },
                     "key_bits": {
@@ -12923,6 +12973,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -12937,6 +12988,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -12958,6 +13010,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -12976,6 +13029,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -12990,6 +13044,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -13004,6 +13059,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -13021,6 +13077,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -13035,6 +13092,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -13053,6 +13111,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {
@@ -13067,6 +13126,7 @@
                     "primitive": [
                         "block-cipher",
                         "kdf",
+                        "mac",
                         "stream-cipher"
                     ],
                     "algorithm": {

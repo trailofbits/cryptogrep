@@ -8,6 +8,7 @@ import java.security.spec.RSAPublicKeySpec;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.Mac;
+import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 class JdkArguments {
@@ -25,6 +26,8 @@ class JdkArguments {
         Signature.getInstance("SHA1withRSA");  // expect: RSASSA-PKCS1-SHA-1 | signature |  |
         Mac.getInstance("HmacSHA256");  // expect: HMAC-SHA-256 | MAC |  |
         KeyGenerator.getInstance("AES").init(128);  // expect: AES | |  |, AES-128 | | configure | 128
+        KeyGenerator.getInstance("HmacSHA256").generateKey();  // expect: HMAC-SHA-256 | MAC |  |, HMAC-SHA-256 | MAC | generate-key |
+        SecretKeyFactory.getInstance("HmacSHA256");  // expect: HMAC-SHA-256 | MAC |  |
         KeyPairGenerator.getInstance("EC").initialize(new ECGenParameterSpec("secp256r1"));  // expect: EC | |  |, EC-P-256 | | configure | 128, EC-P-256 | domain parameters |  | 128
         new PBEKeySpec(pw, salt, 1000, 256);  // expect:  | password |  |
         KeyFactory.getInstance("RSA").getKeySpec(k, RSAPublicKeySpec.class).getModulus();  // expect: RSA | |  |, RSA | key | serialize |, RSA | public key | inspect |, RSA | public key |  |

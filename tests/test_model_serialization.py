@@ -189,3 +189,18 @@ def test_a_site_without_arguments_has_no_argument_keys() -> None:
     data = site(file).to_dict()
     assert "arguments" not in data
     assert "receiver" not in data
+
+
+def test_type_arguments_round_trip() -> None:
+    file = SourceFile(Path("/src/a.swift"), LocalOrigin())
+    site = UsageSite(
+        Symbol("HMAC.authenticationCode", frozenset({"CryptoKit"})),
+        "HMAC<SHA256>.authenticationCode",
+        Location(file, 1, 1, 1, 30),
+        type_arguments=(SiteValue(0), None),
+    )
+    data = site.to_dict()
+    assert data["type_arguments"] == [0, None]
+    assert UsageSite.from_dict(data, file) == site
+    plain = dataclasses.replace(site, type_arguments=())
+    assert "type_arguments" not in plain.to_dict()

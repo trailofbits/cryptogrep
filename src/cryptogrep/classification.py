@@ -379,7 +379,9 @@ class ValueTable:
     do not add up to their meaning. `properties` are the rules for the
     properties of an object argument, by name, whose results together fill
     the facts; `items` is the rule for each element of an array argument,
-    each element that it finds a use of its own.
+    each element that it finds a use of its own. `flags` is the rule for
+    each flag of a set of flags (an array, or a single value), whose
+    results together fill the facts.
     """
 
     strings: Mapping[str, Outcome]
@@ -393,6 +395,7 @@ class ValueTable:
     whole: Mapping[str, Outcome] = dataclasses.field(default_factory=dict)
     properties: Mapping[str, Rule] = dataclasses.field(default_factory=dict)
     items: Rule | None = None
+    flags: Rule | None = None
 
     @staticmethod
     def from_data(
@@ -411,6 +414,7 @@ class ValueTable:
             unit = 8 if isinstance(integer, dict) and integer["unit"] == "bytes" else 1
         split = data.get("split")
         items = data.get("items")
+        flags = data.get("flags")
         return ValueTable(
             strings={
                 key.casefold() if insensitive else key: _outcome(value)
@@ -439,6 +443,7 @@ class ValueTable:
                 for name, rule in data.get("properties", {}).items()
             },
             items=None if items is None else _rule(items, tables),
+            flags=None if flags is None else _rule(flags, tables),
         )
 
     def string(self, text: str) -> Outcome | None:
@@ -720,6 +725,7 @@ class _Arguments:
                 "integer" not in table
                 and "properties" not in table
                 and "items" not in table
+                and "flags" not in table
                 and all(
                     isinstance(value, list)
                     for kind in VALUE_KINDS
@@ -770,6 +776,10 @@ class _Arguments:
             raise CatalogError(
                 f"{source}: {path}.whole: only used together with 'split'"
             )
+        if "flags" in table and ("items" in table or "split" in table):
+            raise CatalogError(
+                f"{source}: {path}: 'flags' cannot be combined with 'items' or 'split'"
+            )
         if "items" in table and "split" in table:
             raise CatalogError(
                 f"{source}: {path}.items: not used together with 'split'"
@@ -791,8 +801,9 @@ class _Arguments:
             (f"{path}.properties.{name}", inner)
             for name, inner in table.get("properties", {}).items()
         ]
-        if "items" in table:
-            rules.append((f"{path}.items", table["items"]))
+        for kind in ("items", "flags"):
+            if kind in table:
+                rules.append((f"{path}.{kind}", table[kind]))
         for where, inner in rules:
             if "table" not in inner:
                 self.check_table(inner, where, rule, data, position, selected, seen)
@@ -821,8 +832,7 @@ class _Arguments:
         if "integer" in table or any(table.get(kind) for kind in VALUE_KINDS):
             return True
         inner = list(table.get("properties", {}).values())
-        if "items" in table:
-            inner.append(table["items"])
+        inner += [table[kind] for kind in ("items", "flags") if kind in table]
         for rule in inner:
             if "table" not in rule:
                 if self.gives_values(rule, seen):

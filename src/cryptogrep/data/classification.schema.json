@@ -534,7 +534,7 @@
             }
         },
         "value_table": {
-            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names, with 'parts' the allowed numbers of names; 'whole' lists names that are looked up as a whole before a string is split. 'properties' reads an object argument: each listed property's value is looked up with its own rule, and the results together fill the facts. 'items' reads an array argument: each element is looked up, and each one found is a use of its own.",
+            "description": "Maps argument values to facts. 'strings', 'integers' and 'constants' map literals and library constants; 'case': 'insensitive' compares strings without regard to case; 'split' reads a string as a list of names, with 'parts' the allowed numbers of names; 'whole' lists names that are looked up as a whole before a string is split. 'properties' reads an object argument: each listed property's value is looked up with its own rule, and the results together fill the facts. 'items' reads an array argument: each element is looked up, and each one found is a use of its own. 'flags' reads a set of flags (an array, or a single value): each flag is looked up, and the results together fill the facts.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -564,7 +564,11 @@
                 },
                 "items": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                },
+                "flags": {
+                    "$ref": "#/$defs/argument_rule",
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
                 }
             },
             "anyOf": [
@@ -597,9 +601,14 @@
                     "required": [
                         "items"
                     ]
+                },
+                {
+                    "required": [
+                        "flags"
+                    ]
                 }
             ],
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
         },
         "argument_rule": {
             "type": "object",
@@ -635,7 +644,11 @@
                 },
                 "items": {
                     "$ref": "#/$defs/argument_rule",
-                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
+                },
+                "flags": {
+                    "$ref": "#/$defs/argument_rule",
+                    "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
                 }
             },
             "if": {
@@ -677,10 +690,15 @@
                         "required": [
                             "items"
                         ]
+                    },
+                    {
+                        "required": [
+                            "flags"
+                        ]
                     }
                 ]
             },
-            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties' or 'items'"
+            "x-error": "must be {\"table\": \"<name>\"} or an object with 'strings', 'whole', 'integers', 'constants', 'integer', 'case', 'split', 'properties', 'items' or 'flags'"
         },
         "values": {
             "type": "object",

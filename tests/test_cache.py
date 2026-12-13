@@ -476,3 +476,23 @@ def test_cache_stores_object_values(tmp_path: Path) -> None:
     with Cache(tmp_path / "cache.db") as cache:
         cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))
         assert cache.get(file, "v1") == sites
+
+
+def test_cache_stores_type_arguments(tmp_path: Path) -> None:
+    file = write(tmp_path / "a.swift", "")
+    sites = [
+        UsageSite(
+            Symbol("SHA256", frozenset({"CryptoKit"})),
+            "SHA256",
+            Location(file, 1, 6, 1, 12),
+        ),
+        UsageSite(
+            Symbol("HMAC.authenticationCode", frozenset({"CryptoKit"})),
+            "HMAC<SHA256>.authenticationCode",
+            Location(file, 1, 1, 1, 32),
+            type_arguments=(SiteValue(0), None),
+        ),
+    ]
+    with Cache(tmp_path / "cache.db") as cache:
+        cache.put(file, "v1", FileScan(sites, {file.path: digest(file.path)}))
+        assert cache.get(file, "v1") == sites

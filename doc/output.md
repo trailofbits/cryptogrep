@@ -281,6 +281,8 @@ highlighted:
     It is left out for an unclassified one.
 - `arguments`: the arguments whose values cryptogrep read for the finding.
   Each has `position` (1-based, not counting a method's receiver),
+  `type_argument: true` when the value is a type argument, such as
+  `SHA256` in `HMAC<SHA256>` (then `position` counts type arguments),
   `property` when the value was a property of an object argument (with dots
   for nested objects: `hash.name`), and either:
   - `value`: the literal or constant's value as written, or

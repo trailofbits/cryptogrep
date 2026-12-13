@@ -1203,7 +1203,7 @@ def test_items_with_split_is_an_error() -> None:
             {"case": "insensitive"},
             'modules.m.symbols.Get.arguments.1: must be {"table": "<name>"} or '
             "an object with 'strings', 'whole', 'integers', 'constants', 'integer', "
-            "'case', 'split', 'properties' or 'items'",
+            "'case', 'split', 'properties', 'items' or 'flags'",
         ),
     ],
 )
@@ -1290,3 +1290,160 @@ def test_a_receiver_fact_the_algorithm_cannot_have_is_dropped() -> None:
     [[found]] = resolve(catalog, [call("Get")])
     assert found.classification is not None
     assert found.classification.hash is None
+
+
+GENERIC_SYMBOLS: dict[str, Any] = {
+    "Sha256": {"primitive": "hash", "algorithm": "SHA-256", "operation": "hash"},
+    "Hmac": {
+        "primitive": "mac",
+        "algorithm": "HMAC",
+        "operation": "authenticate",
+        "hash": {"unknown": "selected-by-type-argument", "argument": 1},
+    },
+    "Crypt": {
+        "primitive": "block-cipher",
+        "algorithm": "AES",
+        "operation": "encrypt",
+        "mode": unknown(1),
+        "padding": unknown(1),
+        "arguments": {
+            "1": {
+                "flags": {
+                    "constants": {
+                        "ECB": {"mode": "ecb"},
+                        "PKCS7": {"padding": "pkcs7"},
+                    },
+                    "integers": {"2": {"mode": "ecb"}},
+                }
+            }
+        },
+    },
+    "ECB": {},
+    "PKCS7": {},
+    "Other": {},
+}
+
+
+FILE_LOCATION = Location(FILE, 1, 1, 1, 2)
+
+
+def generic_catalog() -> Catalog:
+    catalog = Catalog()
+    catalog.add_symbols(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"version": "1", "symbols": sorted(GENERIC_SYMBOLS)}},
+        },
+        "'lib.json'",
+    )
+    catalog.add_classification(
+        {
+            "library": "lib",
+            "version": 3,
+            "modules": {"m": {"symbols": GENERIC_SYMBOLS}},
+        },
+        "'f.json'",
+    )
+    return catalog
+
+
+def generic_resolved(*sites: UsageSite) -> list[list[Resolved]]:
+    return resolve(generic_catalog(), list(sites))
+
+
+def with_type_arguments(site: UsageSite, *types: SiteValue | None) -> UsageSite:
+    return UsageSite(
+        site.target, site.text, site.location, site.arguments, type_arguments=types
+    )
+
+
+def test_type_argument_fills_hash() -> None:
+    hmac = with_type_arguments(call("Hmac"), SiteValue(0))
+    [found] = generic_resolved(call("Sha256"), hmac)[1]
+    assert (found.columns.algorithm, found.columns.operation) == (
+        "HMAC-SHA-256",
+        "authenticate",
+    )
+    assert found.evidence == (
+        Evidence(1, None, FILE_LOCATION, "m.Sha256", type_argument=True),
+    )
+    assert found.evidence[0].to_dict() == {
+        "position": 1,
+        "type_argument": True,
+        "uri": str(FILE_LOCATION),
+        "text": "m.Sha256",
+    }
+
+
+def test_unknown_type_argument_stays_unknown() -> None:
+    for hmac in (call("Hmac"), with_type_arguments(call("Hmac"), None)):
+        [found] = generic_resolved(hmac)[0]
+        assert found.columns.algorithm == "HMAC"
+        assert found.classification is not None
+        assert found.classification.hash == Unknown("selected-by-type-argument", 1)
+        assert found.evidence == ()
+
+
+def test_flags_merge() -> None:
+    both = ArrayValue((SiteValue(0), SiteValue(1)))
+    [found] = generic_resolved(call("ECB"), call("PKCS7"), call("Crypt", both))[2]
+    assert found.classification is not None
+    assert (found.classification.mode, found.classification.padding) == (
+        "ecb",
+        "pkcs7",
+    )
+    assert len(found.evidence) == 2
+
+
+def test_flags_of_a_single_value() -> None:
+    [found] = generic_resolved(call("PKCS7"), call("Crypt", SiteValue(0)))[1]
+    assert found.classification is not None
+    assert found.classification.padding == "pkcs7"
+    assert found.classification.mode == Unknown("selected-by-argument", 1)
+    [found] = generic_resolved(call("Crypt", Literal(2)))[0]
+    assert found.classification is not None
+    assert found.classification.mode == "ecb"
+
+
+def test_flags_that_match_nothing_are_ignored() -> None:
+    flags = ArrayValue((SiteValue(0), None, Literal(7), SiteValue(1)))
+    [found] = generic_resolved(call("Other"), call("PKCS7"), call("Crypt", flags))[2]
+    assert found.classification is not None
+    assert found.classification.padding == "pkcs7"
+    assert found.classification.mode == Unknown("selected-by-argument", 1)
+    assert len(found.evidence) == 1
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        {"items": {"strings": {"a": {"mode": "ecb"}}}},
+        {
+            "split": {"separator": ":", "join": "list"},
+            "strings": {"a": [{"algorithm": "AES"}]},
+        },
+    ],
+)
+def test_flags_with_items_or_split_is_an_error(other: dict[str, Any]) -> None:
+    rule = {"flags": {"strings": {"a": {"mode": "ecb"}}}, **other}
+    assert error(
+        {"Get": {"algorithm": unknown(1), "mode": unknown(1), "arguments": {"1": rule}}}
+    ) == (
+        "'f.json': modules.m.symbols.Get.arguments.1: "
+        "'flags' cannot be combined with 'items' or 'split'"
+    )
+
+
+def test_flags_rule_must_select() -> None:
+    assert error(
+        {
+            "Get": {
+                "algorithm": "AES",
+                "arguments": {"1": {"flags": {"strings": {"x": {"mode": "ecb"}}}}},
+            }
+        }
+    ) == (
+        "'f.json': modules.m.symbols.Get.arguments.1: argument 1 selects no fact "
+        "of this classification"
+    )

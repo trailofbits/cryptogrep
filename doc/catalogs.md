@@ -338,6 +338,19 @@ The rules:
   rule, and each one found is a use of its own. Example:
   `jwt.verify(t, k, { algorithms: ["HS256", "RS256"] })` gives two
   findings.
+- `"flags"`: read a set of flags, such as `a | b` or `[.a, .b]` in Swift.
+  Each flag is looked up with the rule, and the results together fill the
+  facts. A single flag works the same way. Flags the rule does not list
+  are ignored. Example:
+  `CCOptions(kCCOptionPKCS7Padding | kCCOptionECBMode)` with
+
+  ```json
+  "flags": {"constants": {"kCCOptionECBMode": {"mode": "ecb"},
+                          "kCCOptionPKCS7Padding": {"padding": "pkcs7"}}}
+  ```
+
+  gives mode ECB and padding PKCS #7. `"flags"` cannot be combined with
+  `"items"` or `"split"`.
 
 A field that code writes carries the written value as its argument 1. So
 does a key of an object literal whose type the catalog knows. Example: in
@@ -350,6 +363,8 @@ Some arguments need no rule:
 - An argument that is a library call or constant fills a fact from that
   call's or constant's own facts.
 - A hash function argument (`crypto.SHA256`, `sha256.New`) fills `hash`.
+- A type argument fills the facts marked `selected-by-type-argument` the
+  same way. Example: `HMAC<SHA256>` fills `hash` from `SHA256`.
 
 ## Using your own catalogs
 

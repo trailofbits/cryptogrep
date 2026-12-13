@@ -203,7 +203,10 @@ class UsageSite:
     the receiver of a member (`gcm` in `gcm.Seal`), if known.
     `construction` is set when the site constructs a value of the type it
     names, like a call (`new T(...)`, `T x(...)` in C++), rather than only
-    naming the type.
+    naming the type. `type_arguments` holds the type arguments of a generic
+    type or function that the site names (`HMAC<SHA256>`): the value of the
+    site of each catalog type given, None where an argument names no
+    catalog type, without trailing Nones.
     """
 
     target: Symbol
@@ -212,6 +215,7 @@ class UsageSite:
     arguments: tuple[Argument | None, ...] = ()
     receiver: SiteValue | None = None
     construction: bool = False
+    type_arguments: tuple[SiteValue | None, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         """
@@ -237,6 +241,10 @@ class UsageSite:
             data["receiver"] = self.receiver.site
         if self.construction:
             data["construction"] = True
+        if self.type_arguments:
+            data["type_arguments"] = [
+                None if t is None else t.site for t in self.type_arguments
+            ]
         return data
 
     @staticmethod
@@ -256,6 +264,10 @@ class UsageSite:
             arguments=tuple(map(_argument, data.get("arguments", ()))),
             receiver=SiteValue(data["receiver"]) if "receiver" in data else None,
             construction=data.get("construction", False),
+            type_arguments=tuple(
+                None if t is None else SiteValue(t)
+                for t in data.get("type_arguments", ())
+            ),
         )
 
 
@@ -383,6 +395,8 @@ class Evidence:
     `text` of the site whose value it is. `property` is the property of an
     object argument that held the value, with dots for nested objects
     (`hash.name`), None when the value is the whole argument.
+    `type_argument` is set when `position` counts type arguments, as in
+    `HMAC<SHA256>`.
     """
 
     position: int | None
@@ -390,11 +404,14 @@ class Evidence:
     location: Location | None
     text: str | None
     property: str | None = None
+    type_argument: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         data: dict[str, Any] = {}
         if self.position is not None:
             data["position"] = self.position
+        if self.type_argument:
+            data["type_argument"] = True
         if self.property is not None:
             data["property"] = self.property
         if self.value is not None:

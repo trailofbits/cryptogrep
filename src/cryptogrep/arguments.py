@@ -57,7 +57,11 @@ TRANSFERRED = (
 NARROWED = ("primitive", "algorithm", "operation")
 # Unknowns that say only where a value would come from: a source fact that
 # is still one of these says nothing.
-UNRESOLVED = ("selected-by-argument", "selected-by-receiver")
+UNRESOLVED = (
+    "selected-by-argument",
+    "selected-by-receiver",
+    "selected-by-type-argument",
+)
 
 # A fact value that leaves the classification's fact as it is.
 KEEP = object()
@@ -135,7 +139,16 @@ class _Resolver:
             | set(hit.arguments)
         )
         by_receiver = _selected(c, "selected-by-receiver", None)
-        if not positions and not by_receiver:
+        by_type = sorted(
+            {
+                value.argument
+                for value in _facts(c).values()
+                if isinstance(value, Unknown)
+                and value.reason == "selected-by-type-argument"
+                and value.argument is not None
+            }
+        )
+        if not positions and not by_receiver and not by_type:
             return [self.unresolved(hit)]
         site = self.sites[index]
         effects: list[Effect] = []
@@ -161,6 +174,21 @@ class _Resolver:
             if effect is not None:
                 effects.append(effect)
                 evidence.append(self.evidence(None, site.receiver))
+        for position in by_type:
+            offset = position - 1
+            types = site.type_arguments
+            type_argument = types[offset] if offset < len(types) else None
+            if type_argument is None:
+                continue
+            selected = _selected(c, "selected-by-type-argument", position)
+            effect = self.transfer(selected, type_argument.site)
+            if effect is not None:
+                effects.append(effect)
+                evidence.append(
+                    dataclasses.replace(
+                        self.evidence(position, type_argument), type_argument=True
+                    )
+                )
         found = [c]
         for effect in effects + key_lengths:
             found = [result for one in found for result in effect(one)]
@@ -200,7 +228,9 @@ class _Resolver:
         that the rule lists, key lengths, the facts of another site, and the
         properties and elements of objects and arrays, each with its rule.
         """
-        if isinstance(value, Literal):
+        if table is not None and table.flags is not None and depth < MAX_DEPTH:
+            self.flags(hit, rule_table(table.flags), position, value, found, path)
+        elif isinstance(value, Literal):
             self.literal(table, position, value, found, path)
         elif isinstance(value, SiteValue):
             outcome = None if table is None else self.constant(hit, table, value)
@@ -250,6 +280,35 @@ class _Resolver:
                     found.evidence += one.evidence
             if uses:
                 found.effects.append(_each(uses))
+
+    def flags(
+        self,
+        hit: Hit,
+        table: ValueTable,
+        position: int,
+        value: Argument,
+        found: _Found,
+        path: str | None,
+    ) -> None:
+        """
+        A set of flags (`a | b`, `[.a, .b]`) or one flag: each that `table`
+        lists adds its facts, which fill the classification together;
+        flags it does not list are ignored.
+        """
+        items = value.items if isinstance(value, ArrayValue) else (value,)
+        for item in items:
+            if isinstance(item, SiteValue):
+                outcome = self.constant(hit, table, item)
+                if outcome is not None:
+                    found.add(outcome, None, self.evidence(position, item, path))
+            elif isinstance(item, Literal):
+                if isinstance(item.value, str):
+                    outcome = table.string(item.value)
+                else:
+                    outcome = table.integers.get(item.value)
+                if outcome is not None:
+                    evidence = Evidence(position, item.value, None, None, path)
+                    found.add(outcome, None, evidence)
 
     def literal(
         self,

@@ -106,12 +106,30 @@ def graph_types(data: dict[str, Any]) -> dict[str, GraphType]:
 
 def _alias_target(symbol: dict[str, Any]) -> str | None:
     """
-    The USR of the type a type alias stands for: the last name of a dotted
-    type (`Insecure.MD5Digest`).
+    The USR of the type a type alias stands for, if it stands for one named
+    type: the last name of a dotted type (`Insecure.MD5Digest`), the type
+    of a generic one (`HashedAuthenticationCode<SHA256>`). Arrays,
+    dictionaries, tuples, functions and compositions give None.
     """
+    fragments = symbol.get("declarationFragments", [])
+    start = next(
+        (
+            index
+            for index, fragment in enumerate(fragments)
+            if fragment.get("kind") == "text" and "=" in fragment.get("spelling", "")
+        ),
+        None,
+    )
+    if start is None:
+        return None
+    spelled = fragments[start]["spelling"].split("=", 1)[1]
+    spelled += "".join(f.get("spelling", "") for f in fragments[start + 1 :])
+    spelled = spelled.strip()
+    if not NAMED_TYPE.fullmatch(spelled) or any(c in spelled for c in "[(&-"):
+        return None
     found: str | None = None
     after = False
-    for fragment in symbol.get("declarationFragments", []):
+    for fragment in fragments:
         kind = fragment.get("kind")
         spelling = fragment.get("spelling", "")
         if not after:

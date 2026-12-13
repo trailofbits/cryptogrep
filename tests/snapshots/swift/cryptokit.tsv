@@ -113,15 +113,6 @@ CryptoKit	HPKE	HPKE	public-key encryption			curve=set-elsewhere;hash=set-elsewhe
 CryptoKit	HPKE.AEAD		AEAD			primitive=aead;algorithm=selected-by-receiver	symbol
 CryptoKit	HPKE.AEAD.AES_GCM_128	AES-128-GCM	AEAD		128	key_bits=128	symbol
 CryptoKit	HPKE.AEAD.AES_GCM_256	AES-256-GCM	AEAD		256	key_bits=256	symbol
-CryptoKit	HPKE.AEAD.AllCases		library				symbol
-CryptoKit	HPKE.AEAD.AllCases.AES_GCM_128	AES-128-GCM	AEAD		128	key_bits=128	symbol
-CryptoKit	HPKE.AEAD.AllCases.AES_GCM_256	AES-256-GCM	AEAD		256	key_bits=256	symbol
-CryptoKit	HPKE.AEAD.AllCases.AllCases		library				symbol
-CryptoKit	HPKE.AEAD.AllCases.allCases		library				symbol
-CryptoKit	HPKE.AEAD.AllCases.chaChaPoly	ChaCha20-Poly1305	AEAD		256		symbol
-CryptoKit	HPKE.AEAD.AllCases.exportOnly	HPKE	public-key encryption			curve=set-elsewhere;hash=set-elsewhere	symbol
-CryptoKit	HPKE.AEAD.AllCases.hash		library				symbol
-CryptoKit	HPKE.AEAD.AllCases.hashValue		library				symbol
 CryptoKit	HPKE.AEAD.allCases		library				symbol
 CryptoKit	HPKE.AEAD.chaChaPoly	ChaCha20-Poly1305	AEAD		256		symbol
 CryptoKit	HPKE.AEAD.exportOnly	HPKE	public-key encryption			curve=set-elsewhere;hash=set-elsewhere	symbol
@@ -149,14 +140,6 @@ CryptoKit	HPKE.Errors.inconsistentParameters		library				symbol
 CryptoKit	HPKE.Errors.outOfRangeSequenceNumber		library				symbol
 CryptoKit	HPKE.Errors.unexpectedPSK		library				symbol
 CryptoKit	HPKE.KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.KDF.AllCases		library				symbol
-CryptoKit	HPKE.KDF.AllCases.AllCases		library				symbol
-CryptoKit	HPKE.KDF.AllCases.HKDF_SHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-CryptoKit	HPKE.KDF.AllCases.HKDF_SHA384	HKDF-SHA-384	KDF			hash=SHA-384	symbol
-CryptoKit	HPKE.KDF.AllCases.HKDF_SHA512	HKDF-SHA-512	KDF			hash=SHA-512	symbol
-CryptoKit	HPKE.KDF.AllCases.allCases		library				symbol
-CryptoKit	HPKE.KDF.AllCases.hash		library				symbol
-CryptoKit	HPKE.KDF.AllCases.hashValue		library				symbol
 CryptoKit	HPKE.KDF.HKDF_SHA256	HKDF-SHA-256	KDF			hash=SHA-256	symbol
 CryptoKit	HPKE.KDF.HKDF_SHA384	HKDF-SHA-384	KDF			hash=SHA-384	symbol
 CryptoKit	HPKE.KDF.HKDF_SHA512	HKDF-SHA-512	KDF			hash=SHA-512	symbol
@@ -164,16 +147,6 @@ CryptoKit	HPKE.KDF.allCases		library				symbol
 CryptoKit	HPKE.KDF.hash		library				symbol
 CryptoKit	HPKE.KDF.hashValue		library				symbol
 CryptoKit	HPKE.KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.KEM.AllCases		library				symbol
-CryptoKit	HPKE.KEM.AllCases.AllCases		library				symbol
-CryptoKit	HPKE.KEM.AllCases.Curve25519_HKDF_SHA256	DHKEM-Curve25519-SHA-256	KEM		128	curve=Curve25519;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.AllCases.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	curve=P-256;hash=SHA-256	symbol
-CryptoKit	HPKE.KEM.AllCases.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	curve=P-384;hash=SHA-384	symbol
-CryptoKit	HPKE.KEM.AllCases.P521_HKDF_SHA512	DHKEM-P-521-SHA-512	KEM		256	curve=P-521;hash=SHA-512	symbol
-CryptoKit	HPKE.KEM.AllCases.XWingMLKEM768X25519	X-Wing					symbol
-CryptoKit	HPKE.KEM.AllCases.allCases		library				symbol
-CryptoKit	HPKE.KEM.AllCases.hash		library				symbol
-CryptoKit	HPKE.KEM.AllCases.hashValue		library				symbol
 CryptoKit	HPKE.KEM.Curve25519_HKDF_SHA256	DHKEM-Curve25519-SHA-256	KEM		128	curve=Curve25519;hash=SHA-256	symbol
 CryptoKit	HPKE.KEM.P256_HKDF_SHA256	DHKEM-P-256-SHA-256	KEM		128	curve=P-256;hash=SHA-256	symbol
 CryptoKit	HPKE.KEM.P384_HKDF_SHA384	DHKEM-P-384-SHA-384	KEM		192	curve=P-384;hash=SHA-384	symbol

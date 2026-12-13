@@ -3523,9 +3523,6 @@
                     },
                     "note": "argument 1's kSecAttrKeyType and kSecAttrKeySizeInBits; an EC key of 256, 384 or 521 bits is on P-256, P-384 or P-521"
                 },
-                "SecKeyGeneratePairBlock": {
-                    "note": "callback type: SecKeyGeneratePairAsync calls it with the new keys"
-                },
                 "SecKeyGenerateSymmetric": {
                     "asset_type": "related-crypto-material",
                     "related_material": "secret-key",
@@ -3735,9 +3732,6 @@
                     "note": "attribute metadata of legacy keychain items"
                 },
                 "SecKeychainAttributeList": {
-                    "note": "legacy keychain plumbing: attributes, events, settings, item classes"
-                },
-                "SecKeychainCallback": {
                     "note": "legacy keychain plumbing: attributes, events, settings, item classes"
                 },
                 "SecKeychainCallbackInfo": {
@@ -4133,9 +4127,6 @@
                 "SecTransformSetTransformAction": {
                     "note": "transform plumbing: attribute names, errors and actions; the create calls are the uses"
                 },
-                "SecTrustCallback": {
-                    "note": "callback type: SecTrustEvaluateAsync calls it with the result"
-                },
                 "SecTrustCopyAnchorCertificates": {
                     "asset_type": "certificate",
                     "algorithm": {
@@ -4419,9 +4410,6 @@
                     },
                     "operation": "configure",
                     "note": "sets the user's or admin's trust in a certificate"
-                },
-                "SecTrustWithErrorCallback": {
-                    "note": "callback type: SecTrustEvaluateAsyncWithError calls it with the result"
                 },
                 "SecTrustedApplicationCopyData": {
                     "note": "access control lists of legacy keychain items"
@@ -11496,33 +11484,6 @@
                 "sec_object_t": {
                     "note": "Objective-C base types and reference counting of the Network security objects"
                 },
-                "sec_protocol_challenge_complete_t": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "operation": "configure",
-                    "note": "block type of a TLS option"
-                },
-                "sec_protocol_challenge_t": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "operation": "configure",
-                    "note": "block type of a TLS option"
-                },
-                "sec_protocol_key_update_t": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "operation": "configure",
-                    "note": "block type of a TLS option"
-                },
                 "sec_protocol_metadata_access_distinguished_names": {
                     "asset_type": "protocol",
                     "protocol": "tls",
@@ -11966,24 +11927,6 @@
                         "unknown": "negotiated"
                     },
                     "note": "TLS options of a Network connection"
-                },
-                "sec_protocol_pre_shared_key_selection_t": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "operation": "configure",
-                    "note": "block type of a TLS option"
-                },
-                "sec_protocol_verify_t": {
-                    "asset_type": "protocol",
-                    "protocol": "tls",
-                    "version": {
-                        "unknown": "negotiated"
-                    },
-                    "operation": "validate",
-                    "note": "block type: evaluates the peer's trust"
                 },
                 "sec_release": {
                     "note": "Objective-C base types and reference counting of the Network security objects"

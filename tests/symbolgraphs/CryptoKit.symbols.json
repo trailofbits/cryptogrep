@@ -1,0 +1,3356 @@
+{
+ "metadata": {
+  "formatVersion": {
+   "major": 0,
+   "minor": 6,
+   "patch": 0
+  },
+  "generator": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+ },
+ "module": {
+  "name": "CryptoKit",
+  "platform": {
+   "architecture": "aarch64",
+   "vendor": "apple",
+   "operatingSystem": {
+    "name": "ios",
+    "minimumVersion": {
+     "major": 27,
+     "minor": 2
+    }
+   }
+  }
+ },
+ "symbols": [
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "P256"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "P256",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "P256"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "P256"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4HPKEO4AEADO",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "HPKE",
+    "AEAD"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "AEAD"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "HPKE.AEAD",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "AEAD"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "AEAD"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.typealias",
+    "displayName": "Type Alias"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4HPKEO4AEADO8AllCasesa",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "HPKE",
+    "AEAD",
+    "AllCases"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "typealias"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "AllCases"
+    },
+    {
+     "kind": "text",
+     "spelling": " = ["
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "HPKE",
+     "preciseIdentifier": "s:9CryptoKit4HPKEO"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "AEAD",
+     "preciseIdentifier": "s:9CryptoKit4HPKEO4AEADO"
+    },
+    {
+     "kind": "text",
+     "spelling": "]"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "HPKE.AEAD.AllCases",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "AllCases"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "typealias"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "AllCases"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.protocol",
+    "displayName": "Protocol"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "HPKEDiffieHellmanPrivateKey"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "attribute",
+     "spelling": "@preconcurrency"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "protocol"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "HPKEDiffieHellmanPrivateKey"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "DiffieHellmanKeyAgreement",
+     "preciseIdentifier": "s:9CryptoKit25DiffieHellmanKeyAgreementP"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Self"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "PublicKey",
+     "preciseIdentifier": "s:9CryptoKit25DiffieHellmanKeyAgreementP06PublicE0Qa"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "HPKEDiffieHellmanPublicKey",
+     "preciseIdentifier": "s:9CryptoKit26HPKEDiffieHellmanPublicKeyP"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "HPKEDiffieHellmanPrivateKey",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "HPKEDiffieHellmanPrivateKey"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "protocol"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "HPKEDiffieHellmanPrivateKey"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.protocol",
+    "displayName": "Protocol"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "HPKEDiffieHellmanPrivateKeyGeneration"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "attribute",
+     "spelling": "@preconcurrency"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "protocol"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "HPKEDiffieHellmanPrivateKeyGeneration"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "HPKEDiffieHellmanPrivateKey",
+     "preciseIdentifier": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "HPKEDiffieHellmanPrivateKeyGeneration",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "HPKEDiffieHellmanPrivateKeyGeneration"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "protocol"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "HPKEDiffieHellmanPrivateKeyGeneration"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit16SymmetricKeySizeV",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKeySize"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SymmetricKeySize"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "SymmetricKeySize",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SymmetricKeySize"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SymmetricKeySize"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SymmetricKey"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "SymmetricKey",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SymmetricKey"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SymmetricKey"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV4dataACx_tc10Foundation15ContiguousBytesRzlufc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey",
+    "init(data:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "data"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "D"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "ContiguousBytes",
+     "preciseIdentifier": "s:10Foundation15ContiguousBytesP"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "data",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "data"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "D"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(data:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "D"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "data"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "D"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV7copyingACs7RawSpanV_tcfc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey",
+    "init(copying:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "attribute",
+     "spelling": "@export(implementation)"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "copying"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "RawSpan",
+     "preciseIdentifier": "s:s7RawSpanV"
+    },
+    {
+     "kind": "text",
+     "spelling": ")"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "copying",
+      "internalName": "bytes",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "bytes"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "RawSpan",
+        "preciseIdentifier": "s:s7RawSpanV"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(copying:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "copying"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "RawSpan",
+      "preciseIdentifier": "s:s7RawSpanV"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV18copyingWithZeroingACs14MutableRawSpanVz_tcfc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey",
+    "init(copyingWithZeroing:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "copyingWithZeroing"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "inout"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "MutableRawSpan",
+     "preciseIdentifier": "s:s14MutableRawSpanV"
+    },
+    {
+     "kind": "text",
+     "spelling": ")"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "copyingWithZeroing",
+      "internalName": "bytes",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "bytes"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "MutableRawSpan",
+        "preciseIdentifier": "s:s14MutableRawSpanV"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "visionOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(copyingWithZeroing:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "copyingWithZeroing"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "inout"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "MutableRawSpan",
+      "preciseIdentifier": "s:s14MutableRawSpanV"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV4sizeAcA0cD4SizeV_tcfc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey",
+    "init(size:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "size"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SymmetricKeySize",
+     "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+    },
+    {
+     "kind": "text",
+     "spelling": ")"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "size",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "size"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SymmetricKeySize",
+        "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(size:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "size"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SymmetricKeySize",
+      "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit12SymmetricKeyV4size16initializingWithAcA0cD4SizeV_ys13OutputRawSpanVzxYKXEtxYKcs5ErrorRzlufc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SymmetricKey",
+    "init(size:initializingWith:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "E"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "size"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SymmetricKeySize",
+     "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "initializingWith"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "callback"
+    },
+    {
+     "kind": "text",
+     "spelling": ": @_lifetime(0: copy 0) ("
+    },
+    {
+     "kind": "keyword",
+     "spelling": "inout"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "OutputRawSpan",
+     "preciseIdentifier": "s:s13OutputRawSpanV"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "E"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Void",
+     "preciseIdentifier": "s:s4Voida"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "E"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "E"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Error",
+     "preciseIdentifier": "s:s5ErrorP"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "size",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "size"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SymmetricKeySize",
+        "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+       }
+      ]
+     },
+     {
+      "name": "initializingWith",
+      "internalName": "callback",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "callback"
+       },
+       {
+        "kind": "text",
+        "spelling": ": @_lifetime(0: copy 0) ("
+       },
+       {
+        "kind": "keyword",
+        "spelling": "inout"
+       },
+       {
+        "kind": "text",
+        "spelling": " "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "OutputRawSpan",
+        "preciseIdentifier": "s:s13OutputRawSpanV"
+       },
+       {
+        "kind": "text",
+        "spelling": ") "
+       },
+       {
+        "kind": "keyword",
+        "spelling": "throws"
+       },
+       {
+        "kind": "text",
+        "spelling": "("
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "E"
+       },
+       {
+        "kind": "text",
+        "spelling": ") -> "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "Void",
+        "preciseIdentifier": "s:s4Voida"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "visionOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 27,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(size:initializingWith:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "E"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "size"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SymmetricKeySize",
+      "preciseIdentifier": "s:9CryptoKit16SymmetricKeySizeV"
+     },
+     {
+      "kind": "text",
+      "spelling": ", "
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "initializingWith"
+     },
+     {
+      "kind": "text",
+      "spelling": ": ("
+     },
+     {
+      "kind": "keyword",
+      "spelling": "inout"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "OutputRawSpan",
+      "preciseIdentifier": "s:s13OutputRawSpanV"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "E"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Void",
+      "preciseIdentifier": "s:s4Voida"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "E"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.protocol",
+    "displayName": "Protocol"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit25DiffieHellmanKeyAgreementP",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "DiffieHellmanKeyAgreement"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "attribute",
+     "spelling": "@preconcurrency"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "protocol"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "DiffieHellmanKeyAgreement"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Sendable",
+     "preciseIdentifier": "s:s8SendableP"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "DiffieHellmanKeyAgreement",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "DiffieHellmanKeyAgreement"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "protocol"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "DiffieHellmanKeyAgreement"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4HPKEO",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "HPKE"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "HPKE"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 17,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "HPKE",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "HPKE"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "HPKE"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "Signing"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "P256.Signing",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "Signing"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "Signing"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "PrivateKey"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "P256.Signing.PrivateKey",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "PrivateKey"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "PrivateKey"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV20compactRepresentableAGSb_tcfc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey",
+    "init(compactRepresentable:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "compactRepresentable"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bool",
+     "preciseIdentifier": "s:Sb"
+    },
+    {
+     "kind": "text",
+     "spelling": " = true)"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "compactRepresentable",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "compactRepresentable"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "Bool",
+        "preciseIdentifier": "s:Sb"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(compactRepresentable:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "compactRepresentable"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Bool",
+      "preciseIdentifier": "s:Sb"
+     },
+     {
+      "kind": "text",
+      "spelling": ")"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV18x963RepresentationAGx_tKc10Foundation15ContiguousBytesRzlufc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey",
+    "init(x963Representation:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "x963Representation"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "ContiguousBytes",
+     "preciseIdentifier": "s:10Foundation15ContiguousBytesP"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "x963Representation",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "x963Representation"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "Bytes"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(x963Representation:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "x963Representation"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV17rawRepresentationAGx_tKc10Foundation15ContiguousBytesRzlufc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey",
+    "init(rawRepresentation:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "rawRepresentation"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "ContiguousBytes",
+     "preciseIdentifier": "s:10Foundation15ContiguousBytesP"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "rawRepresentation",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "rawRepresentation"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "Bytes"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(rawRepresentation:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "rawRepresentation"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV17pemRepresentationAGSS_tKcfc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey",
+    "init(pemRepresentation:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "pemRepresentation"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "String",
+     "preciseIdentifier": "s:SS"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "pemRepresentation",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "pemRepresentation"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "String",
+        "preciseIdentifier": "s:SS"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 11,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 7,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(pemRepresentation:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "pemRepresentation"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "String",
+      "preciseIdentifier": "s:SS"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.init",
+    "displayName": "Initializer"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O7SigningO10PrivateKeyV17derRepresentationAGx_tKcSkRzs5UInt8V7ElementRtzlufc",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "Signing",
+    "PrivateKey",
+    "init(derRepresentation:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "init"
+    },
+    {
+     "kind": "text",
+     "spelling": "<"
+    },
+    {
+     "kind": "genericParameter",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ">("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "derRepresentation"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": ") "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "throws"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "keyword",
+     "spelling": "where"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": " : "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "RandomAccessCollection",
+     "preciseIdentifier": "s:Sk"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bytes"
+    },
+    {
+     "kind": "text",
+     "spelling": "."
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Element",
+     "preciseIdentifier": "s:ST7ElementQa"
+    },
+    {
+     "kind": "text",
+     "spelling": " == "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "UInt8",
+     "preciseIdentifier": "s:s5UInt8V"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "derRepresentation",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "derRepresentation"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "Bytes"
+       }
+      ]
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 11,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 14,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 7,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "init(derRepresentation:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "init"
+     },
+     {
+      "kind": "text",
+      "spelling": "<"
+     },
+     {
+      "kind": "genericParameter",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ">("
+     },
+     {
+      "kind": "externalParam",
+      "spelling": "derRepresentation"
+     },
+     {
+      "kind": "text",
+      "spelling": ": "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "Bytes"
+     },
+     {
+      "kind": "text",
+      "spelling": ") "
+     },
+     {
+      "kind": "keyword",
+      "spelling": "throws"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O12KeyAgreementO",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "KeyAgreement"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "KeyAgreement"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "P256.KeyAgreement",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "KeyAgreement"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "KeyAgreement"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.struct",
+    "displayName": "Structure"
+   },
+   "identifier": {
+    "precise": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "P256",
+    "KeyAgreement",
+    "PrivateKey"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "struct"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "PrivateKey"
+    }
+   ],
+   "accessLevel": "public",
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macCatalyst",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "macOS",
+     "introduced": {
+      "major": 10,
+      "minor": 15
+     }
+    },
+    {
+     "domain": "tvOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    },
+    {
+     "domain": "watchOS",
+     "introduced": {
+      "major": 6,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "P256.KeyAgreement.PrivateKey",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "PrivateKey"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "struct"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "PrivateKey"
+     }
+    ]
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO4AEADO",
+   "target": "s:SQ",
+   "targetFallback": "Swift.Equatable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO4AEADO",
+   "target": "s:s12CaseIterableP",
+   "targetFallback": "Swift.CaseIterable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO4AEADO",
+   "target": "s:SH",
+   "targetFallback": "Swift.Hashable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO4AEADO",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO4AEADO",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP",
+   "target": "s:9CryptoKit25DiffieHellmanKeyAgreementP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP",
+   "target": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP",
+   "target": "s:9CryptoKit25DiffieHellmanKeyAgreementP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit16SymmetricKeySizeV",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit16SymmetricKeySizeV",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit12SymmetricKeyV",
+   "target": "s:10Foundation15ContiguousBytesP",
+   "targetFallback": "Foundation.ContiguousBytes"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit12SymmetricKeyV",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit12SymmetricKeyV",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit12SymmetricKeyV",
+   "target": "s:SQ",
+   "targetFallback": "Swift.Equatable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit25DiffieHellmanKeyAgreementP",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit25DiffieHellmanKeyAgreementP",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4HPKEO",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s9EscapableP",
+   "targetFallback": "Swift.Escapable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:9CryptoKit27HPKEDiffieHellmanPrivateKeyP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:9CryptoKit25DiffieHellmanKeyAgreementP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:9CryptoKit37HPKEDiffieHellmanPrivateKeyGenerationP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s8CopyableP",
+   "targetFallback": "Swift.Copyable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O7SigningO",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O7SigningO",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O7SigningO10PrivateKeyV",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O7SigningO10PrivateKeyV",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:9CryptoKit25DiffieHellmanKeyAgreementP"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s9EscapableP",
+   "targetFallback": "Swift.Escapable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "s:9CryptoKit4P256O12KeyAgreementO07PrivateD0V",
+   "target": "s:s8CopyableP",
+   "targetFallback": "Swift.Copyable"
+  }
+ ]
+}

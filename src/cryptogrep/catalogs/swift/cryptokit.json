@@ -124,15 +124,6 @@
                 "HPKE.AEAD",
                 "HPKE.AEAD.AES_GCM_128",
                 "HPKE.AEAD.AES_GCM_256",
-                "HPKE.AEAD.AllCases",
-                "HPKE.AEAD.AllCases.AES_GCM_128",
-                "HPKE.AEAD.AllCases.AES_GCM_256",
-                "HPKE.AEAD.AllCases.AllCases",
-                "HPKE.AEAD.AllCases.allCases",
-                "HPKE.AEAD.AllCases.chaChaPoly",
-                "HPKE.AEAD.AllCases.exportOnly",
-                "HPKE.AEAD.AllCases.hash",
-                "HPKE.AEAD.AllCases.hashValue",
                 "HPKE.AEAD.allCases",
                 "HPKE.AEAD.chaChaPoly",
                 "HPKE.AEAD.exportOnly",
@@ -160,14 +151,6 @@
                 "HPKE.Errors.outOfRangeSequenceNumber",
                 "HPKE.Errors.unexpectedPSK",
                 "HPKE.KDF",
-                "HPKE.KDF.AllCases",
-                "HPKE.KDF.AllCases.AllCases",
-                "HPKE.KDF.AllCases.HKDF_SHA256",
-                "HPKE.KDF.AllCases.HKDF_SHA384",
-                "HPKE.KDF.AllCases.HKDF_SHA512",
-                "HPKE.KDF.AllCases.allCases",
-                "HPKE.KDF.AllCases.hash",
-                "HPKE.KDF.AllCases.hashValue",
                 "HPKE.KDF.HKDF_SHA256",
                 "HPKE.KDF.HKDF_SHA384",
                 "HPKE.KDF.HKDF_SHA512",
@@ -175,16 +158,6 @@
                 "HPKE.KDF.hash",
                 "HPKE.KDF.hashValue",
                 "HPKE.KEM",
-                "HPKE.KEM.AllCases",
-                "HPKE.KEM.AllCases.AllCases",
-                "HPKE.KEM.AllCases.Curve25519_HKDF_SHA256",
-                "HPKE.KEM.AllCases.P256_HKDF_SHA256",
-                "HPKE.KEM.AllCases.P384_HKDF_SHA384",
-                "HPKE.KEM.AllCases.P521_HKDF_SHA512",
-                "HPKE.KEM.AllCases.XWingMLKEM768X25519",
-                "HPKE.KEM.AllCases.allCases",
-                "HPKE.KEM.AllCases.hash",
-                "HPKE.KEM.AllCases.hashValue",
                 "HPKE.KEM.Curve25519_HKDF_SHA256",
                 "HPKE.KEM.P256_HKDF_SHA256",
                 "HPKE.KEM.P384_HKDF_SHA384",
@@ -886,47 +859,11 @@
                 ],
                 "HPKE": [],
                 "HPKE.AEAD": [],
-                "HPKE.AEAD.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.AEAD"
-                    }
-                ],
-                "HPKE.AEAD.AllCases.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.AEAD"
-                    }
-                ],
                 "HPKE.Ciphersuite": [],
                 "HPKE.DHKEM": [],
                 "HPKE.Errors": [],
                 "HPKE.KDF": [],
-                "HPKE.KDF.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.KDF"
-                    }
-                ],
-                "HPKE.KDF.AllCases.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.KDF"
-                    }
-                ],
                 "HPKE.KEM": [],
-                "HPKE.KEM.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.KEM"
-                    }
-                ],
-                "HPKE.KEM.AllCases.AllCases": [
-                    {
-                        "module": "CryptoKit",
-                        "name": "HPKE.KEM"
-                    }
-                ],
                 "HPKE.Recipient": [],
                 "HPKE.Sender": [],
                 "HPKEDiffieHellmanPrivateKey": [
@@ -2260,22 +2197,6 @@
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
                 },
-                "HPKE.AEAD.AllCases.AES_GCM_128": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
-                "HPKE.AEAD.AllCases.AES_GCM_256": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
-                "HPKE.AEAD.AllCases.chaChaPoly": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
-                "HPKE.AEAD.AllCases.exportOnly": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.AEAD"
-                },
                 "HPKE.AEAD.chaChaPoly": {
                     "module": "CryptoKit",
                     "name": "HPKE.AEAD"
@@ -2348,18 +2269,6 @@
                     "module": "CryptoKit",
                     "name": "HPKE.Errors"
                 },
-                "HPKE.KDF.AllCases.HKDF_SHA256": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KDF"
-                },
-                "HPKE.KDF.AllCases.HKDF_SHA384": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KDF"
-                },
-                "HPKE.KDF.AllCases.HKDF_SHA512": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KDF"
-                },
                 "HPKE.KDF.HKDF_SHA256": {
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
@@ -2371,26 +2280,6 @@
                 "HPKE.KDF.HKDF_SHA512": {
                     "module": "CryptoKit",
                     "name": "HPKE.KDF"
-                },
-                "HPKE.KEM.AllCases.Curve25519_HKDF_SHA256": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
-                "HPKE.KEM.AllCases.P256_HKDF_SHA256": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
-                "HPKE.KEM.AllCases.P384_HKDF_SHA384": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
-                "HPKE.KEM.AllCases.P521_HKDF_SHA512": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
-                },
-                "HPKE.KEM.AllCases.XWingMLKEM768X25519": {
-                    "module": "CryptoKit",
-                    "name": "HPKE.KEM"
                 },
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
                     "module": "CryptoKit",
@@ -2685,9 +2574,6 @@
                 "HMAC.update": [
                     "data"
                 ],
-                "HPKE.AEAD.AllCases.hash": [
-                    "into"
-                ],
                 "HPKE.AEAD.hash": [
                     "into"
                 ],
@@ -2699,13 +2585,7 @@
                 "HPKE.Errors.hash": [
                     "into"
                 ],
-                "HPKE.KDF.AllCases.hash": [
-                    "into"
-                ],
                 "HPKE.KDF.hash": [
-                    "into"
-                ],
-                "HPKE.KEM.AllCases.hash": [
                     "into"
                 ],
                 "HPKE.KEM.hash": [

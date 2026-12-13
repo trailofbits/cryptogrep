@@ -749,7 +749,6 @@
                 "SecKeyEncrypt",
                 "SecKeyGeneratePair",
                 "SecKeyGeneratePairAsync",
-                "SecKeyGeneratePairBlock",
                 "SecKeyGenerateSymmetric",
                 "SecKeyGetBlockSize",
                 "SecKeyGetTypeID",
@@ -806,17 +805,6 @@
                 "SecKeychainAttributeInfo",
                 "SecKeychainAttributeInfoForItemID",
                 "SecKeychainAttributeList",
-                "SecKeychainCallback",
-                "SecKeychainCallback.addEvent",
-                "SecKeychainCallback.dataAccessEvent",
-                "SecKeychainCallback.defaultChangedEvent",
-                "SecKeychainCallback.deleteEvent",
-                "SecKeychainCallback.keychainListChangedEvent",
-                "SecKeychainCallback.lockEvent",
-                "SecKeychainCallback.passwordChangedEvent",
-                "SecKeychainCallback.trustSettingsChangedEvent",
-                "SecKeychainCallback.unlockEvent",
-                "SecKeychainCallback.updateEvent",
                 "SecKeychainCallbackInfo",
                 "SecKeychainCopyAccess",
                 "SecKeychainCopyDefault",
@@ -993,7 +981,6 @@
                 "SecTransformSetDataAction",
                 "SecTransformSetTransformAction",
                 "SecTrust",
-                "SecTrustCallback",
                 "SecTrustCopyAnchorCertificates",
                 "SecTrustCopyCertificateChain",
                 "SecTrustCopyCustomAnchorCertificates",
@@ -1065,7 +1052,6 @@
                 "SecTrustSettingsResult.trustRoot",
                 "SecTrustSettingsResult.unspecified",
                 "SecTrustSettingsSetTrustSettings",
-                "SecTrustWithErrorCallback",
                 "SecTrustedApplication",
                 "SecTrustedApplicationCopyData",
                 "SecTrustedApplicationCreateFromPath",
@@ -1753,9 +1739,6 @@
                 "sec_identity_create_with_certificates",
                 "sec_identity_t",
                 "sec_object_t",
-                "sec_protocol_challenge_complete_t",
-                "sec_protocol_challenge_t",
-                "sec_protocol_key_update_t",
                 "sec_protocol_metadata_access_distinguished_names",
                 "sec_protocol_metadata_access_ocsp_response",
                 "sec_protocol_metadata_access_peer_certificate_chain",
@@ -1808,8 +1791,6 @@
                 "sec_protocol_options_set_tls_tickets_enabled",
                 "sec_protocol_options_set_verify_block",
                 "sec_protocol_options_t",
-                "sec_protocol_pre_shared_key_selection_t",
-                "sec_protocol_verify_t",
                 "sec_release",
                 "sec_retain",
                 "sec_trust_copy_ref",
@@ -1895,12 +1876,6 @@
                 "SecItemImportExportKeyParameters": [],
                 "SecKey": [],
                 "SecKeyAlgorithm": [],
-                "SecKeyGeneratePairBlock": [
-                    {
-                        "module": "Security",
-                        "name": "SecKey"
-                    }
-                ],
                 "SecKeyImportExportFlags": [],
                 "SecKeyImportExportParameters": [],
                 "SecKeyKeyExchangeParameter": [],
@@ -1911,12 +1886,6 @@
                 "SecKeychainAttribute": [],
                 "SecKeychainAttributeInfo": [],
                 "SecKeychainAttributeList": [],
-                "SecKeychainCallback": [
-                    {
-                        "module": "Security",
-                        "name": "SecKeychainEvent"
-                    }
-                ],
                 "SecKeychainCallbackInfo": [],
                 "SecKeychainEvent": [],
                 "SecKeychainEventMask": [],
@@ -1932,23 +1901,11 @@
                 "SecProtocolType": [],
                 "SecTransformMetaAttributeType": [],
                 "SecTrust": [],
-                "SecTrustCallback": [
-                    {
-                        "module": "Security",
-                        "name": "SecTrust"
-                    }
-                ],
                 "SecTrustOptionFlags": [],
                 "SecTrustResultType": [],
                 "SecTrustSettingsDomain": [],
                 "SecTrustSettingsKeyUsage": [],
                 "SecTrustSettingsResult": [],
-                "SecTrustWithErrorCallback": [
-                    {
-                        "module": "Security",
-                        "name": "SecTrust"
-                    }
-                ],
                 "SecTrustedApplication": [],
                 "extension_data_format": [],
                 "sec_certificate_t": [
@@ -1969,24 +1926,6 @@
                         "name": "OS_sec_object"
                     }
                 ],
-                "sec_protocol_challenge_complete_t": [
-                    {
-                        "module": "Security",
-                        "name": "OS_sec_identity"
-                    }
-                ],
-                "sec_protocol_challenge_t": [
-                    {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
-                    }
-                ],
-                "sec_protocol_key_update_t": [
-                    {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
-                    }
-                ],
                 "sec_protocol_metadata_t": [
                     {
                         "module": "Security",
@@ -1997,18 +1936,6 @@
                     {
                         "module": "Security",
                         "name": "OS_sec_protocol_options"
-                    }
-                ],
-                "sec_protocol_pre_shared_key_selection_t": [
-                    {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
-                    }
-                ],
-                "sec_protocol_verify_t": [
-                    {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
                     }
                 ],
                 "sec_trust_t": [
@@ -3281,46 +3208,6 @@
                 "SecKeyUsage.nonRepudiation": {
                     "module": "Security",
                     "name": "SecKeyUsage"
-                },
-                "SecKeychainCallback.addEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.dataAccessEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.defaultChangedEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.deleteEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.keychainListChangedEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.lockEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.passwordChangedEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.trustSettingsChangedEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.unlockEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
-                },
-                "SecKeychainCallback.updateEvent": {
-                    "module": "Security",
-                    "name": "SecKeychainEvent"
                 },
                 "SecKeychainEvent.addEvent": {
                     "module": "Security",
@@ -6509,12 +6396,6 @@
                         "name": "SecPadding"
                     }
                 },
-                "SecKeyGeneratePairAsync": {
-                    "3": {
-                        "module": "Security",
-                        "name": "SecKey"
-                    }
-                },
                 "SecKeyGetBlockSize": {
                     "1": {
                         "module": "Security",
@@ -6588,10 +6469,6 @@
                     }
                 },
                 "SecKeychainAddCallback": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychainEvent"
-                    },
                     "2": {
                         "module": "Security",
                         "name": "SecKeychainEventMask"
@@ -6773,12 +6650,6 @@
                         "name": "SecKeychain"
                     }
                 },
-                "SecKeychainRemoveCallback": {
-                    "1": {
-                        "module": "Security",
-                        "name": "SecKeychainEvent"
-                    }
-                },
                 "SecKeychainSetAccess": {
                     "1": {
                         "module": "Security",
@@ -6911,18 +6782,10 @@
                     "1": {
                         "module": "Security",
                         "name": "SecTrust"
-                    },
-                    "3": {
-                        "module": "Security",
-                        "name": "SecTrust"
                     }
                 },
                 "SecTrustEvaluateAsyncWithError": {
                     "1": {
-                        "module": "Security",
-                        "name": "SecTrust"
-                    },
-                    "3": {
                         "module": "Security",
                         "name": "SecTrust"
                     }
@@ -7329,20 +7192,12 @@
                     "1": {
                         "module": "Security",
                         "name": "OS_sec_protocol_options"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
                     }
                 },
                 "sec_protocol_options_set_key_update_block": {
                     "1": {
                         "module": "Security",
                         "name": "OS_sec_protocol_options"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
                     }
                 },
                 "sec_protocol_options_set_local_identity": {
@@ -7385,10 +7240,6 @@
                     "1": {
                         "module": "Security",
                         "name": "OS_sec_protocol_options"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
                     }
                 },
                 "sec_protocol_options_set_tls_diffie_hellman_parameters": {
@@ -7475,10 +7326,6 @@
                     "1": {
                         "module": "Security",
                         "name": "OS_sec_protocol_options"
-                    },
-                    "2": {
-                        "module": "Security",
-                        "name": "OS_sec_protocol_metadata"
                     }
                 },
                 "sec_trust_copy_ref": {

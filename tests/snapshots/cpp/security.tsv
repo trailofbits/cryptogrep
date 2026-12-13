@@ -310,7 +310,6 @@ Security/Security.h	SecKeyDeriveFromPassword	PBKDF2	KDF	derive-key		primitive=kd
 Security/Security.h	SecKeyEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyGeneratePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyGeneratePairAsync			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
-Security/Security.h	SecKeyGeneratePairBlock		library				symbol
 Security/Security.h	SecKeyGenerateSymmetric		secret key	generate-key		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;related_material=secret-key	symbol
 Security/Security.h	SecKeyGetBlockSize		key	inspect		algorithm=selected-by-argument:1;related_material=key	symbol
 Security/Security.h	SecKeyGetTypeID		library				symbol
@@ -334,7 +333,6 @@ Security/Security.h	SecKeychainAttribute		library				symbol
 Security/Security.h	SecKeychainAttributeInfo		library				symbol
 Security/Security.h	SecKeychainAttributeInfoForItemID		library				symbol
 Security/Security.h	SecKeychainAttributeList		library				symbol
-Security/Security.h	SecKeychainCallback		library				symbol
 Security/Security.h	SecKeychainCallbackInfo		library				symbol
 Security/Security.h	SecKeychainCopyAccess		library				symbol
 Security/Security.h	SecKeychainCopyDefault		key storage	inspect			symbol
@@ -425,7 +423,6 @@ Security/Security.h	SecTransformSetAttribute		library				symbol
 Security/Security.h	SecTransformSetAttributeAction		library				symbol
 Security/Security.h	SecTransformSetDataAction		library				symbol
 Security/Security.h	SecTransformSetTransformAction		library				symbol
-Security/Security.h	SecTrustCallback		library				symbol
 Security/Security.h	SecTrustCopyAnchorCertificates		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustCopyCertificateChain		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustCopyCustomAnchorCertificates		certificate	inspect		algorithm=runtime-value	symbol
@@ -469,7 +466,6 @@ Security/Security.h	SecTrustSettingsKeyUsage		library				symbol
 Security/Security.h	SecTrustSettingsRemoveTrustSettings		certificate	configure		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustSettingsResult		library				symbol
 Security/Security.h	SecTrustSettingsSetTrustSettings		certificate	configure		algorithm=runtime-value	symbol
-Security/Security.h	SecTrustWithErrorCallback		library				symbol
 Security/Security.h	SecTrustedApplicationCopyData		library				symbol
 Security/Security.h	SecTrustedApplicationCreateFromPath		library				symbol
 Security/Security.h	SecTrustedApplicationGetTypeID		library				symbol
@@ -1868,9 +1864,6 @@ Security/Security.h	sec_identity_create		key pair			algorithm=runtime-value;rela
 Security/Security.h	sec_identity_create_with_certificates		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 Security/Security.h	sec_identity_t		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 Security/Security.h	sec_object_t		library				symbol
-Security/Security.h	sec_protocol_challenge_complete_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security/Security.h	sec_protocol_challenge_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security/Security.h	sec_protocol_key_update_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_protocol_metadata_access_distinguished_names	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_protocol_metadata_access_ocsp_response	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_protocol_metadata_access_peer_certificate_chain		certificate	inspect		algorithm=runtime-value	symbol
@@ -1923,8 +1916,6 @@ Security/Security.h	sec_protocol_options_set_tls_server_name	TLS	protocol	config
 Security/Security.h	sec_protocol_options_set_tls_tickets_enabled	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_protocol_options_set_verify_block	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_protocol_options_t	TLS	protocol			protocol=tls;version=negotiated	symbol
-Security/Security.h	sec_protocol_pre_shared_key_selection_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security/Security.h	sec_protocol_verify_t	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 Security/Security.h	sec_release		library				symbol
 Security/Security.h	sec_retain		library				symbol
 Security/Security.h	sec_trust_copy_ref		certificate			algorithm=runtime-value	symbol

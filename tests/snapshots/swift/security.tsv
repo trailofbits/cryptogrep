@@ -570,7 +570,6 @@ Security	SecKeyDeriveFromPassword	PBKDF2	KDF	derive-key		primitive=kdf;hash=sele
 Security	SecKeyEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	SecKeyGeneratePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security	SecKeyGeneratePairAsync			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
-Security	SecKeyGeneratePairBlock		library				symbol
 Security	SecKeyGenerateSymmetric		secret key	generate-key		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;related_material=secret-key	symbol
 Security	SecKeyGetBlockSize		key	inspect		algorithm=selected-by-argument:1;related_material=key	symbol
 Security	SecKeyGetTypeID		library				symbol
@@ -627,17 +626,6 @@ Security	SecKeychainAttribute		library				symbol
 Security	SecKeychainAttributeInfo		library				symbol
 Security	SecKeychainAttributeInfoForItemID		library				symbol
 Security	SecKeychainAttributeList		library				symbol
-Security	SecKeychainCallback		library				symbol
-Security	SecKeychainCallback.addEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.dataAccessEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.defaultChangedEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.deleteEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.keychainListChangedEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.lockEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.passwordChangedEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.trustSettingsChangedEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.unlockEvent		library				prefix:SecKeychainCallback.
-Security	SecKeychainCallback.updateEvent		library				prefix:SecKeychainCallback.
 Security	SecKeychainCallbackInfo		library				symbol
 Security	SecKeychainCopyAccess		library				symbol
 Security	SecKeychainCopyDefault		key storage	inspect			symbol
@@ -814,7 +802,6 @@ Security	SecTransformSetAttributeAction		library				prefix:SecTransform
 Security	SecTransformSetDataAction		library				prefix:SecTransform
 Security	SecTransformSetTransformAction		library				prefix:SecTransform
 Security	SecTrust		certificate			algorithm=runtime-value	symbol
-Security	SecTrustCallback		library				symbol
 Security	SecTrustCopyAnchorCertificates		certificate	inspect		algorithm=runtime-value	symbol
 Security	SecTrustCopyCertificateChain		certificate	inspect		algorithm=runtime-value	symbol
 Security	SecTrustCopyCustomAnchorCertificates		certificate	inspect		algorithm=runtime-value	symbol
@@ -886,7 +873,6 @@ Security	SecTrustSettingsResult.trustAsRoot		library				prefix:SecTrustSettingsR
 Security	SecTrustSettingsResult.trustRoot		library				prefix:SecTrustSettingsResult.
 Security	SecTrustSettingsResult.unspecified		library				prefix:SecTrustSettingsResult.
 Security	SecTrustSettingsSetTrustSettings		certificate	configure		algorithm=runtime-value	symbol
-Security	SecTrustWithErrorCallback		library				symbol
 Security	SecTrustedApplication		library				prefix:SecTrusted
 Security	SecTrustedApplicationCopyData		library				prefix:SecTrusted
 Security	SecTrustedApplicationCreateFromPath		library				prefix:SecTrusted
@@ -1884,9 +1870,6 @@ Security	sec_identity_create		key pair			algorithm=runtime-value;related_materia
 Security	sec_identity_create_with_certificates		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 Security	sec_identity_t		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 Security	sec_object_t		library				symbol
-Security	sec_protocol_challenge_complete_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security	sec_protocol_challenge_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security	sec_protocol_key_update_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security	sec_protocol_metadata_access_distinguished_names	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security	sec_protocol_metadata_access_ocsp_response	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security	sec_protocol_metadata_access_peer_certificate_chain		certificate	inspect		algorithm=runtime-value	symbol
@@ -1939,8 +1922,6 @@ Security	sec_protocol_options_set_tls_server_name	TLS	protocol	configure		protoc
 Security	sec_protocol_options_set_tls_tickets_enabled	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security	sec_protocol_options_set_verify_block	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 Security	sec_protocol_options_t	TLS	protocol			protocol=tls;version=negotiated	symbol
-Security	sec_protocol_pre_shared_key_selection_t	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
-Security	sec_protocol_verify_t	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
 Security	sec_release		library				symbol
 Security	sec_retain		library				symbol
 Security	sec_trust_copy_ref		certificate			algorithm=runtime-value	prefix:sec_trust_

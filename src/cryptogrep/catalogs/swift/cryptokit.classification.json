@@ -744,45 +744,6 @@
                     "key_bits": 256,
                     "note": "HPKE AEAD"
                 },
-                "HPKE.AEAD.AllCases": {
-                    "note": "the list of all HPKE AEAD identifiers"
-                },
-                "HPKE.AEAD.AllCases.AES_GCM_128": {
-                    "algorithm": "AES-GCM",
-                    "key_bits": 128,
-                    "note": "HPKE AEAD"
-                },
-                "HPKE.AEAD.AllCases.AES_GCM_256": {
-                    "algorithm": "AES-GCM",
-                    "key_bits": 256,
-                    "note": "HPKE AEAD"
-                },
-                "HPKE.AEAD.AllCases.AllCases": {
-                    "note": "the list of all HPKE AEAD identifiers"
-                },
-                "HPKE.AEAD.AllCases.allCases": {
-                    "note": "the list of all HPKE AEAD identifiers"
-                },
-                "HPKE.AEAD.AllCases.chaChaPoly": {
-                    "algorithm": "ChaCha20-Poly1305",
-                    "note": "HPKE AEAD"
-                },
-                "HPKE.AEAD.AllCases.exportOnly": {
-                    "algorithm": "HPKE",
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "hash": {
-                        "unknown": "set-elsewhere"
-                    },
-                    "note": "the export-only HPKE AEAD: no encryption, only exported secrets"
-                },
-                "HPKE.AEAD.AllCases.hash": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
-                },
-                "HPKE.AEAD.AllCases.hashValue": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
-                },
                 "HPKE.AEAD.allCases": {
                     "note": "the list of all HPKE AEAD identifiers"
                 },
@@ -928,36 +889,6 @@
                     },
                     "note": "an HPKE KDF identifier"
                 },
-                "HPKE.KDF.AllCases": {
-                    "note": "the list of all HPKE KDF identifiers"
-                },
-                "HPKE.KDF.AllCases.AllCases": {
-                    "note": "the list of all HPKE KDF identifiers"
-                },
-                "HPKE.KDF.AllCases.HKDF_SHA256": {
-                    "algorithm": "HKDF",
-                    "hash": "SHA-256",
-                    "note": "HPKE KDF"
-                },
-                "HPKE.KDF.AllCases.HKDF_SHA384": {
-                    "algorithm": "HKDF",
-                    "hash": "SHA-384",
-                    "note": "HPKE KDF"
-                },
-                "HPKE.KDF.AllCases.HKDF_SHA512": {
-                    "algorithm": "HKDF",
-                    "hash": "SHA-512",
-                    "note": "HPKE KDF"
-                },
-                "HPKE.KDF.AllCases.allCases": {
-                    "note": "the list of all HPKE KDF identifiers"
-                },
-                "HPKE.KDF.AllCases.hash": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
-                },
-                "HPKE.KDF.AllCases.hashValue": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
-                },
                 "HPKE.KDF.HKDF_SHA256": {
                     "algorithm": "HKDF",
                     "hash": "SHA-256",
@@ -988,49 +919,6 @@
                         "unknown": "selected-by-receiver"
                     },
                     "note": "an HPKE KEM identifier"
-                },
-                "HPKE.KEM.AllCases": {
-                    "note": "the list of all HPKE KEM identifiers"
-                },
-                "HPKE.KEM.AllCases.AllCases": {
-                    "note": "the list of all HPKE KEM identifiers"
-                },
-                "HPKE.KEM.AllCases.Curve25519_HKDF_SHA256": {
-                    "algorithm": "DHKEM",
-                    "curve": "Curve25519",
-                    "hash": "SHA-256",
-                    "note": "HPKE KEM"
-                },
-                "HPKE.KEM.AllCases.P256_HKDF_SHA256": {
-                    "algorithm": "DHKEM",
-                    "curve": "P-256",
-                    "hash": "SHA-256",
-                    "note": "HPKE KEM"
-                },
-                "HPKE.KEM.AllCases.P384_HKDF_SHA384": {
-                    "algorithm": "DHKEM",
-                    "curve": "P-384",
-                    "hash": "SHA-384",
-                    "note": "HPKE KEM"
-                },
-                "HPKE.KEM.AllCases.P521_HKDF_SHA512": {
-                    "algorithm": "DHKEM",
-                    "curve": "P-521",
-                    "hash": "SHA-512",
-                    "note": "HPKE KEM"
-                },
-                "HPKE.KEM.AllCases.XWingMLKEM768X25519": {
-                    "algorithm": "X-Wing",
-                    "note": "HPKE KEM"
-                },
-                "HPKE.KEM.AllCases.allCases": {
-                    "note": "the list of all HPKE KEM identifiers"
-                },
-                "HPKE.KEM.AllCases.hash": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
-                },
-                "HPKE.KEM.AllCases.hashValue": {
-                    "note": "Swift's Hashable conformance (a hash code for hash tables, not a cryptographic hash)"
                 },
                 "HPKE.KEM.Curve25519_HKDF_SHA256": {
                     "algorithm": "DHKEM",

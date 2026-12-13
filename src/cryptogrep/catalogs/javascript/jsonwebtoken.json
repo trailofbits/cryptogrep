@@ -1,0 +1,100 @@
+{
+    "library": "jsonwebtoken",
+    "version": 3,
+    "modules": {
+        "jsonwebtoken": {
+            "version": "9.0.10",
+            "symbols": [
+                "DecodeOptions",
+                "JsonWebTokenError",
+                "Jwt",
+                "JwtHeader",
+                "JwtHeader.alg",
+                "JwtPayload",
+                "NotBeforeError",
+                "SignOptions",
+                "SignOptions.algorithm",
+                "TokenExpiredError",
+                "VerifyOptions",
+                "VerifyOptions.algorithms",
+                "decode",
+                "sign",
+                "verify"
+            ],
+            "types": {
+                "DecodeOptions": [],
+                "JsonWebTokenError": [
+                    {
+                        "module": "globalThis",
+                        "name": "Error"
+                    }
+                ],
+                "Jwt": [],
+                "JwtHeader": [],
+                "JwtPayload": [],
+                "NotBeforeError": [
+                    {
+                        "module": "jsonwebtoken",
+                        "name": "JsonWebTokenError"
+                    }
+                ],
+                "SignOptions": [],
+                "TokenExpiredError": [
+                    {
+                        "module": "jsonwebtoken",
+                        "name": "JsonWebTokenError"
+                    }
+                ],
+                "VerifyOptions": []
+            },
+            "fields": {
+                "JsonWebTokenError.inner": {
+                    "module": "globalThis",
+                    "name": "Error"
+                },
+                "Jwt.header": {
+                    "module": "jsonwebtoken",
+                    "name": "JwtHeader"
+                },
+                "JwtHeader.crit": {
+                    "module": "globalThis",
+                    "name": "Array"
+                },
+                "NotBeforeError.date": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "NotBeforeError.inner": {
+                    "module": "globalThis",
+                    "name": "Error"
+                },
+                "SignOptions.header": {
+                    "module": "jsonwebtoken",
+                    "name": "JwtHeader"
+                },
+                "TokenExpiredError.expiredAt": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "TokenExpiredError.inner": {
+                    "module": "globalThis",
+                    "name": "Error"
+                }
+            },
+            "parameter_types": {
+                "decode": {
+                    "2": {
+                        "module": "jsonwebtoken",
+                        "name": "DecodeOptions"
+                    }
+                },
+                "sign": {
+                    "3": {
+                        "module": "jsonwebtoken",
+                        "name": "SignOptions"
+                    }
+                }
+            }
+        }
+    }
+}

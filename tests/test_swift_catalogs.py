@@ -79,3 +79,36 @@ def test_commoncrypto_catalog() -> None:
         assert name in entry["symbols"], name
     # Integer type aliases are left out: their conversions carry values.
     assert "CCAlgorithm" not in entry["symbols"]
+
+
+def test_cryptoextras_catalog() -> None:
+    entry = module("CryptoExtras")
+    assert entry["version"] == "5.2.0"
+    assert entry["paths"] == ["CryptoExtras", "_CryptoExtras"]
+    for name in (
+        "_RSA.Signing.PrivateKey.signature",
+        "AES._CBC.encrypt",
+        "KDF.Insecure.PBKDF2.deriveKey",
+        "AES.CMAC",
+    ):
+        assert name in entry["symbols"], name
+
+
+def test_cryptoextras_extends_cryptokit_types() -> None:
+    catalog = swift_catalog()
+    # AES is CryptoKit's; _CBC is what CryptoExtras adds to it.
+    imported = ("CryptoKit", "_CryptoExtras")
+    assert catalog.is_type(symbol("AES", *imported))
+    assert catalog.is_type(symbol("AES._CBC", *imported))
+    assert catalog.parameter_type(
+        symbol("_RSA.Signing.PrivateKey.signature", "CryptoExtras"), 2
+    ) == symbol("_RSA.Signing.Padding", "CryptoExtras", "_CryptoExtras")
+    references = [
+        ref
+        for refs in module("CryptoExtras").get("returns", {}).values()
+        for ref in refs
+        if ref and ref["module"] == "CryptoKit"
+    ]
+    assert references
+    for ref in references:
+        assert catalog.is_type(symbol(ref["name"], "CryptoKit")), ref

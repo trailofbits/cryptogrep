@@ -53,6 +53,11 @@ class GraphType:
     alias_of: str | None = None
 
 
+def extended_modules(path: Path) -> frozenset[str]:
+    """The modules whose types a graph named `A@B.symbols.json` extends: B."""
+    return frozenset(path.name.removesuffix(".symbols.json").split("@")[1:])
+
+
 def read_graph(path: Path) -> dict[str, Any]:
     try:
         data = json.loads(path.read_bytes())
@@ -120,6 +125,7 @@ class SymbolGraph:
       its type's.
     - Instance properties are fields; type properties, global variables
       and enum cases are values of their type.
+    - Only public and open symbols are names.
     - Members that a type gets from a protocol of another module (the
       standard library's `map`, `contains`) are left out, as are
       operators, subscripts, associated types and unavailable symbols.
@@ -127,16 +133,20 @@ class SymbolGraph:
       other aliases (`CCAlgorithm = UInt32`) are left out.
     - A graph named `A@B.symbols.json` holds module `A`'s extensions of
       module `B`'s types: they are `A`'s names, and references to `B`'s
-      types keep module `B`.
+      types (`extended`, the modules the library extends) keep module `B`.
     """
 
-    def __init__(self, path: Path, types: dict[str, GraphType]) -> None:
+    def __init__(
+        self,
+        path: Path,
+        types: dict[str, GraphType],
+        extended: frozenset[str] = frozenset(),
+    ) -> None:
         self.data = read_graph(path)
         self.module: str = self.data["module"]["name"]
         own = graph_types(self.data)
         self.types = {**types, **own}
-        stem = path.name.removesuffix(".symbols.json")
-        self.extended = frozenset(stem.split("@")[1:])
+        self.extended = extended | extended_modules(path)
         platform = self.data["module"].get("platform", {})
         system = platform.get("operatingSystem", {}).get("name", "")
         self.platform = {"ios": "iOS", "macosx": "macOS", "macos": "macOS"}.get(
@@ -184,6 +194,10 @@ class SymbolGraph:
         usr = symbol.get("identifier", {}).get("precise", "")
         path = symbol.get("pathComponents")
         if not isinstance(path, list) or not path or not self.available(symbol):
+            return None
+        # Graphs extracted with internal symbols (which also keeps public
+        # names that start with `_`, such as `AES._CBC`) list them too.
+        if symbol.get("accessLevel", "public") not in ("public", "open"):
             return None
         if SYNTHESIZED in usr and not self.own_origin(usr.split(SYNTHESIZED)[0]):
             return None

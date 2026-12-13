@@ -621,3 +621,37 @@ def test_alias_of_a_nested_type(tmp_path: Path) -> None:
     digest_ref = {"module": "CryptoKit", "name": "Insecure.MD5Digest"}
     assert module["returns"]["Insecure.MD5.hash"] == [digest_ref]
     assert module["types"]["Insecure.MD5.Digest"] == [digest_ref]
+
+
+def test_only_public_symbols(tmp_path: Path) -> None:
+    hidden = symbol("swift.struct", ["AES", "Helper"], f"{AES}6HelperV")
+    hidden["accessLevel"] = "internal"
+    opened = symbol("swift.class", ["AES", "Box"], f"{AES}3BoxC")
+    opened["accessLevel"] = "open"
+    data = graph("CryptoKit", [symbol("swift.enum", ["AES"], AES), hidden, opened])
+    symbols = build(tmp_path, ("CryptoKit.symbols.json", data))["CryptoKit"]["symbols"]
+    assert symbols == ["AES", "AES.Box"]
+
+
+def test_references_to_an_extended_module_from_any_graph(tmp_path: Path) -> None:
+    own = graph(
+        "CryptoExtras",
+        [
+            symbol("swift.enum", ["KDF"], "s:12CryptoExtras3KDFO"),
+            symbol(
+                "swift.type.method",
+                ["KDF", "deriveKey()"],
+                "s:12CryptoExtras3KDFO9deriveKey",
+                parameters=[],
+                returns=[ref("SymmetricKey", KEY)],
+            ),
+        ],
+    )
+    modules = build(
+        tmp_path,
+        ("CryptoExtras.symbols.json", own),
+        ("CryptoExtras@CryptoKit.symbols.json", EXTRAS),
+    )
+    assert modules["CryptoExtras"]["returns"]["KDF.deriveKey"] == [
+        {"module": "CryptoKit", "name": "SymmetricKey"}
+    ]

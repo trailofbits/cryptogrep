@@ -8,6 +8,7 @@ from ...plugin import LanguagePlugin
 from .definitions import (
     GraphType,
     SymbolGraph,
+    extended_modules,
     graph_types,
     read_graph,
 )
@@ -19,7 +20,7 @@ class Plugin(LanguagePlugin):
     def __init__(self) -> None:
         super().__init__()
         # The types of every symbol graph under a library's root, by USR.
-        self._types: dict[Path, dict[str, GraphType]] = {}
+        self._types: dict[Path, tuple[dict[str, GraphType], frozenset[str]]] = {}
 
     def scan_file(self, file: SourceFile, catalog: Catalog) -> FileScan:
         # A file without imports sees only the standard library, which no
@@ -38,19 +39,23 @@ class Plugin(LanguagePlugin):
         self, path: Path, root: Path, grammar: str | None = None
     ) -> list[Definition]:
         """What the symbol graph at `path` declares (see `SymbolGraph`)."""
-        return SymbolGraph(path, self.library_types(root)).definitions()
+        types, extended = self.library_types(root)
+        return SymbolGraph(path, types, extended).definitions()
 
-    def library_types(self, root: Path) -> dict[str, GraphType]:
+    def library_types(self, root: Path) -> tuple[dict[str, GraphType], frozenset[str]]:
         """
         The types that the symbol graphs under `root` declare, so that a
-        graph's references to another module of the library resolve.
+        graph's references to another module of the library resolve, and
+        the modules whose types the library extends.
         """
         if root not in self._types:
             types: dict[str, GraphType] = {}
+            extended: set[str] = set()
             for path in sorted(root.rglob("*.symbols.json")):
+                extended |= extended_modules(path)
                 try:
                     types.update(graph_types(read_graph(path)))
                 except OSError:
                     continue  # building reports the file when it reads it
-            self._types[root] = types
+            self._types[root] = types, frozenset(extended)
         return self._types[root]

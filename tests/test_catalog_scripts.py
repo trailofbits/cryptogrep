@@ -475,3 +475,65 @@ def test_members_takes_names_of_one_type(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stderr
     module = json.loads(result.stdout)["modules"]["m"]
     assert module["symbols"] == ["Hash", "Hash.pipe", "Hash.write", "Sign"]
+
+
+def apple_catalog() -> dict[str, Any]:
+    key = {"module": "Security", "name": "SecKey"}
+    code = {"module": "Security", "name": "SecCode"}
+    return {
+        "library": "Security",
+        "version": 3,
+        "modules": {
+            "Security": {
+                "version": "1",
+                "symbols": [
+                    "SecCode",
+                    "SecCode.check",
+                    "SecCodeCopyPath",
+                    "SecKey",
+                    "SecKeyCreateRandomKey",
+                    "SecKeyFromCode",
+                    "errSecSuccess",
+                ],
+                "types": {"SecCode": [], "SecKey": [code]},
+                "returns": {
+                    "SecCodeCopyPath": [code],
+                    "SecKeyCreateRandomKey": [key],
+                    "SecKeyFromCode": [key],
+                },
+                "fields": {"errSecSuccess": key},
+                "parameters": {"SecKeyFromCode": ["_"]},
+                "parameter_types": {"SecKeyFromCode": {"1": code}},
+            }
+        },
+    }
+
+
+def test_edit_drop_removes_names_and_their_members(tmp_path: Path) -> None:
+    catalog = tmp_path / "security.json"
+    catalog.write_text(json.dumps(apple_catalog()))
+    result = run_script(
+        "edit.py", "drop", str(catalog), "Security.SecCode*", "Security.errSec*"
+    )
+    assert result.returncode == 0, result.stderr
+    module = json.loads(result.stdout)["modules"]["Security"]
+    key = {"module": "Security", "name": "SecKey"}
+    assert module == {
+        "version": "1",
+        "symbols": ["SecKey", "SecKeyCreateRandomKey", "SecKeyFromCode"],
+        "types": {"SecKey": []},
+        "returns": {"SecKeyCreateRandomKey": [key], "SecKeyFromCode": [key]},
+        "parameters": {"SecKeyFromCode": ["_"]},
+    }
+
+
+def test_edit_paths_sets_the_paths_of_a_module(tmp_path: Path) -> None:
+    catalog = tmp_path / "security.json"
+    catalog.write_text(json.dumps(apple_catalog()))
+    paths = tmp_path / "paths.txt"
+    paths.write_text("Foundation\nSecurity\n\nUIKit\n")
+    result = run_script("edit.py", "paths", str(catalog), "Security", str(paths))
+    assert result.returncode == 0, result.stderr
+    module = json.loads(result.stdout)["modules"]["Security"]
+    assert module["paths"] == ["Foundation", "Security", "UIKit"]
+    assert list(module)[:2] == ["version", "paths"]

@@ -161,6 +161,13 @@ When something goes wrong:
   cryptogrep scan --exclude node_modules/ .
   ```
 
+  Cryptogrep scans dependencies that are checked out in the project
+  too. To scan only your own code, leave them out:
+
+  ```
+  cryptogrep scan --exclude Pods/ --exclude Carthage/ --exclude .build/ .
+  ```
+
 - `--ignore-algorithms REGEX` drops findings whose Algorithm cell matches a
   regular expression. Case does not matter. Example:
   `--ignore-algorithms '^(MD5|SHA-1)$'`.
@@ -184,16 +191,17 @@ Cryptogrep knows these libraries:
 
 | Language | Libraries |
 |---|---|
-| C/C++ | GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Sweet B, tweetnacl, Windows Crypto API |
+| C/C++ | CommonCrypto, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Security, Sweet B, tweetnacl, Windows Crypto API |
 | Go | `crypto` (standard library), Tink, x/crypto |
 | Java | Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
 | JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`) |
 | Python | bcrypt, cryptography, `hashlib`, `hmac`, `secrets`, `ssl` (standard library) |
+| Swift | CommonCrypto, CryptoKit (also swift-crypto's `Crypto`), CryptoExtras, Security |
 
 For most libraries, cryptogrep knows what every function does:
 
-- Fully described: OpenSSL, and all the Go, Java, JavaScript and Python
-  libraries.
+- Fully described: OpenSSL, CommonCrypto, Security, and all the Go,
+  Java, JavaScript, Python and Swift libraries.
 - Partly described: the other C/C++ libraries. Cryptogrep finds their uses,
   but most show `unclassified` in the Type column.
 
@@ -210,6 +218,10 @@ known gaps are in [`doc/developing.md`](doc/developing.md).
 ### C/C++
 
 C files are parsed as C. All other files are parsed as C++.
+
+Objective-C files (`.m`) are read like C: calls of C functions, such as
+CommonCrypto's and the Security framework's, are found; Objective-C
+messages (`[object method]`) and `.mm` files are not.
 
 Supported:
 
@@ -330,6 +342,32 @@ Not supported:
 - Values returned as tuples.
 - `__getattr__` and monkey-patching.
 - Names defined in another file of the project.
+
+### Swift
+
+Supported:
+
+- Imports, also of frameworks that bring in others: `import Foundation`
+  or `import UIKit` makes the Security functions visible, as in Swift.
+- Method calls on values of a known type, such as `AES.GCM.seal(...)` or
+  `hash.update(data:)`. Cryptogrep follows types through declarations,
+  `try`, `await`, optionals, `if let`, `guard let` and casts.
+- The file's own types and extensions, and generic code such as
+  `func f<H: HashFunction>(...)`.
+- Values that choose an algorithm: labeled arguments, members such as
+  `.bits256` or `.ecdsaSignatureMessageX962SHA256`, type arguments such as
+  `HMAC<SHA256>`, and dictionaries of Security attributes such as
+  `[kSecAttrKeyType: kSecAttrKeyTypeRSA]`.
+
+Not supported:
+
+- C functions made visible by a bridging header or a framework's umbrella
+  header instead of an `import`.
+- Names defined in another file of the project, including a project type
+  with the same name as a library type.
+- Values whose type is unknown, such as closure parameters without a type
+  (`{ key in ... }`, `$0`) and array elements.
+- Other Swift libraries, such as CryptoSwift.
 
 ## Policies
 

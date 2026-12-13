@@ -579,8 +579,9 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     resolved: its key length is fixed by a known curve or group, a known
     group leaves no curve (and a curve no group), or the
     registry says that its algorithm has no use for the fact, because it
-    fixes the fact itself (AES-GCM's mode) or the fact does not apply to its
-    kind (a mode of ChaCha20-Poly1305, a curve of RSA, a hash of AES).
+    fixes the fact itself (AES-GCM's mode), does not take it (a hash of
+    ML-DSA) or the fact does not apply to its kind (a mode of
+    ChaCha20-Poly1305, a curve of RSA, a hash of AES).
     """
     if fact == "key_bits" and (isinstance(c.curve, str) or isinstance(c.group, str)):
         return True
@@ -594,6 +595,8 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     if not isinstance(algorithm, str) or algorithm not in registry:
         return False
     a = registry.algorithm(algorithm)
+    if fact in a.no_parameters:
+        return True
     primitives = a.primitives
     match fact:
         case "mode":

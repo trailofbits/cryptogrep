@@ -1228,6 +1228,12 @@ SIGN = {
                 "Ed25519": {"algorithm": "Ed25519", "primitive": "signature"},
                 "Ed448": {"algorithm": "Ed448", "primitive": "signature"},
                 "ECDSA": {"algorithm": "ECDSA", "primitive": "signature"},
+                "ML-DSA-65": {"algorithm": "ML-DSA-65", "primitive": "signature"},
+                "SLH-DSA-SHA2-128s": {
+                    "algorithm": "SLH-DSA-SHA2-128s",
+                    "primitive": "signature",
+                },
+                "none": {"algorithm": "none"},
             }
         }
     },
@@ -1250,6 +1256,17 @@ def test_an_algorithm_that_fixes_its_hash_and_curve_drops_them(name: str) -> Non
     assert (c.hash, c.curve, c.key_bits) == (None, None, None)
     c = signed(name)
     assert (c.hash, c.curve, c.key_bits) == (None, None, None)
+
+
+def test_registry_facts_that_do_not_apply_are_dropped() -> None:
+    # ML-DSA takes neither a hash nor a key length; SLH-DSA and the JWS
+    # algorithm none take no hash.
+    c = signed("ML-DSA-65", None)
+    assert (c.hash, c.key_bits) == (None, None)
+    c = signed("SLH-DSA-SHA2-128s", None)
+    assert (c.hash, c.key_bits) == (None, Unknown("selected-by-argument", 2))
+    c = signed("none", None)
+    assert c.hash is None
 
 
 def test_facts_the_algorithm_can_have_stay_selected() -> None:

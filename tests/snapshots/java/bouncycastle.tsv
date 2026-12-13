@@ -9688,11 +9688,11 @@ org.bouncycastle.jcajce.spec	Argon2KeySpec #1 Argon2KeySpec.ARGON2_id	Argon2id	p
 org.bouncycastle.jcajce.spec	EdDSAParameterSpec #1 'ed25519'	Ed25519	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	EdDSAParameterSpec #1 'ed448'	Ed448	signature		224	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	GOST3410ParameterSpec #1 table bc-gost-curves	GOSTR3410-2001 or GOSTR3410-2012	domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44-with-sha512'	ML-DSA-44-SHA-512	signature		128	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65-with-sha512'	ML-DSA-65-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87-with-sha512'	ML-DSA-87-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'kyber1024'	ML-KEM-1024	KEM		256	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'kyber512'	ML-KEM-512	KEM		128	primitive=kem	symbol
@@ -9701,53 +9701,53 @@ org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-1024'	ML-KEM
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-512'	ML-KEM-512	KEM		128	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-768'	ML-KEM-768	KEM		192	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	PBKDF2KeySpec #4 integer → key_bits	PBKDF2	password			key_bits=selected-by-argument:4;hash=selected-by-argument:5;related_material=password	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.jcajce.spec	ScryptKeySpec #6 integer → key_bits	scrypt	password			key_bits=selected-by-argument:6;related_material=password	symbol
 org.bouncycastle.jcajce.spec	XDHParameterSpec #1 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
@@ -9988,9 +9988,9 @@ org.bouncycastle.operator	table bc-macs: 'hmacsha512-256'	HMAC-SHA-512-256	MAC		
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P256-SHA256'	ECDSA-P-256-SHA-256	signature		128	primitive=signature;curve=P-256;hash=SHA-256	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P384-SHA384'	ECDSA-P-384-SHA-384	signature		192	primitive=signature;curve=P-384;hash=SHA-384	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'Ed25519'	Ed25519	signature		128	primitive=signature	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-44'	ML-DSA-44	signature		128	primitive=signature	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-65'	ML-DSA-65	signature		192	primitive=signature	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-87'	ML-DSA-87	signature		256	primitive=signature	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha1'	PBMAC1-SHA-1	MAC			primitive=mac;hash=SHA-1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha224'	PBMAC1-SHA-224	MAC			primitive=mac;hash=SHA-224;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha256'	PBMAC1-SHA-256	MAC			primitive=mac;hash=SHA-256;material_format=pkcs12	symbol
@@ -10072,8 +10072,8 @@ org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2001'	GOSTR
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2012-256'	GOSTR3410-2012-GOSTR3411-2012	signature			primitive=signature;hash=GOSTR3411-2012	symbol
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2012-512'	GOSTR3410-2012-GOSTR3411-2012	signature			primitive=signature;hash=GOSTR3411-2012	symbol
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-94'	GOSTR3410-94-GOSTR3411-94	signature			primitive=signature;hash=GOSTR3411-94	symbol
-org.bouncycastle.operator	table bc-signatures: 'hash-ml-dsa'	ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator	table bc-signatures: 'hash-slh-dsa'	SLH-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'hash-ml-dsa'	ML-DSA	signature			primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'hash-slh-dsa'	SLH-DSA	signature			primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'lms'	LMS	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mayo-1'		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mayo-2'		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -10087,12 +10087,12 @@ org.bouncycastle.operator	table bc-signatures: 'md2withrsa'	RSASSA-PKCS1-MD2	sig
 org.bouncycastle.operator	table bc-signatures: 'md2withrsaencryption'	RSASSA-PKCS1-MD2	signature			primitive=signature;hash=MD2	symbol
 org.bouncycastle.operator	table bc-signatures: 'md5withrsa'	RSASSA-PKCS1-MD5	signature			primitive=signature;hash=MD5	symbol
 org.bouncycastle.operator	table bc-signatures: 'md5withrsaencryption'	RSASSA-PKCS1-MD5	signature			primitive=signature;hash=MD5	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa'	ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa'	ML-DSA	signature			primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44-with-sha512'	ML-DSA-44-SHA-512	signature		128	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65-with-sha512'	ML-DSA-65-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87-with-sha512'	ML-DSA-87-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
 org.bouncycastle.operator	table bc-signatures: 'mldsa44-ecdsa-p256-sha256'	Composite-ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mldsa44-ed25519-sha512'	Composite-ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
@@ -10223,30 +10223,30 @@ org.bouncycastle.operator	table bc-signatures: 'shake256withxmss'	XMSS-SHAKE256	
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmss-shake256'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmssmt'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmssmt-shake256'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa'	SLH-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa'	SLH-DSA	signature			primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'sm3withsm2'	SM2-SM3	signature		128	primitive=signature;hash=SM3	symbol
 org.bouncycastle.operator	table bc-signatures: 'sphincs+'	SPHINCS+	signature			primitive=signature;hash=selected-by-argument:1	symbol

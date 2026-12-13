@@ -84,9 +84,9 @@ globalThis	table webcrypto-algorithm: 'hkdf'	HKDF	KDF	derive-key		primitive=kdf;
 globalThis	table webcrypto-algorithm: 'hmac'	HMAC	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'kmac128'	KMAC128	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'kmac256'	KMAC256	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-dsa-44'	ML-DSA-44	signature	derive-key	128	primitive=signature;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-dsa-65'	ML-DSA-65	signature	derive-key	192	primitive=signature;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-dsa-87'	ML-DSA-87	signature	derive-key	256	primitive=signature;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'ml-dsa-44'	ML-DSA-44	signature	derive-key	128	primitive=signature	symbol
+globalThis	table webcrypto-algorithm: 'ml-dsa-65'	ML-DSA-65	signature	derive-key	192	primitive=signature	symbol
+globalThis	table webcrypto-algorithm: 'ml-dsa-87'	ML-DSA-87	signature	derive-key	256	primitive=signature	symbol
 globalThis	table webcrypto-algorithm: 'ml-kem-1024'	ML-KEM-1024	KEM	derive-key	256	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ml-kem-512'	ML-KEM-512	KEM	derive-key	128	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ml-kem-768'	ML-KEM-768	KEM	derive-key	192	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
@@ -133,9 +133,9 @@ globalThis	table webcrypto-signatures: 'ed448'	Ed448	signature	sign	224	primitiv
 globalThis	table webcrypto-signatures: 'hmac'	HMAC	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=set-elsewhere	symbol
 globalThis	table webcrypto-signatures: 'kmac128'	KMAC128	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-signatures: 'kmac256'	KMAC256	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-signatures: 'ml-dsa-44'	ML-DSA-44	signature	sign	128	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-signatures: 'ml-dsa-65'	ML-DSA-65	signature	sign	192	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-signatures: 'ml-dsa-87'	ML-DSA-87	signature	sign	256	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+globalThis	table webcrypto-signatures: 'ml-dsa-44'	ML-DSA-44	signature	sign	128	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
+globalThis	table webcrypto-signatures: 'ml-dsa-65'	ML-DSA-65	signature	sign	192	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
+globalThis	table webcrypto-signatures: 'ml-dsa-87'	ML-DSA-87	signature	sign	256	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
 globalThis	table webcrypto-signatures: 'rsa-pss'	RSASSA-PSS	signature	sign		primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=set-elsewhere	symbol
 globalThis	table webcrypto-signatures: 'rsassa-pkcs1-v1_5'	RSASSA-PKCS1	signature	sign		primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=set-elsewhere	symbol
 globalThis	table webcrypto-wrap: 'aes-cbc'	AES-CBC	block cipher	unwrap-key		primitive=block-cipher;padding=pkcs7;key_bits=selected-by-argument:3;material_format=selected-by-argument:1	symbol

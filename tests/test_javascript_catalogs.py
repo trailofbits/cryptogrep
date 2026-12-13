@@ -96,3 +96,24 @@ def test_result_type_by_name_ignores_case(tmp_path: Path) -> None:
 def test_ed25519_has_no_separate_hash(tmp_path: Path) -> None:
     source = 'await crypto.subtle.sign("Ed25519", key, data);\n'
     assert hashes(tmp_path, source) == [None]
+
+
+def test_facts_that_cannot_apply_are_dropped(tmp_path: Path) -> None:
+    path = tmp_path / "main.ts"
+    path.write_text(
+        'import jwt from "jsonwebtoken";\n'
+        'jwt.sign(p, k, { header: { alg: "none" } });\n'
+        'crypto.subtle.generateKey("ML-DSA-65", false, ["sign"]);\n',
+        encoding="utf-8",
+    )
+    findings = create_scanner(["javascript"]).scan([path]).findings
+    facts = {
+        f.symbol: (f.classification.hash, f.classification.key_bits)
+        for f in findings
+        if f.classification is not None
+        and f.symbol in ("JwtHeader.alg", "SubtleCrypto.generateKey")
+    }
+    assert facts == {
+        "JwtHeader.alg": (None, None),
+        "SubtleCrypto.generateKey": (None, None),
+    }

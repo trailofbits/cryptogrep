@@ -23,13 +23,13 @@ jsonwebtoken	table jws-algorithms: 'EdDSA'	Ed25519	signature	configure	128	primi
 jsonwebtoken	table jws-algorithms: 'HS256'	HMAC-SHA-256	MAC	configure		primitive=mac;hash=SHA-256	symbol
 jsonwebtoken	table jws-algorithms: 'HS384'	HMAC-SHA-384	MAC	configure		primitive=mac;hash=SHA-384	symbol
 jsonwebtoken	table jws-algorithms: 'HS512'	HMAC-SHA-512	MAC	configure		primitive=mac;hash=SHA-512	symbol
-jsonwebtoken	table jws-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	configure	128	primitive=signature;hash=selected-by-argument:1	symbol
-jsonwebtoken	table jws-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	configure	192	primitive=signature;hash=selected-by-argument:1	symbol
-jsonwebtoken	table jws-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	configure	256	primitive=signature;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	configure	128	primitive=signature	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	configure	192	primitive=signature	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	configure	256	primitive=signature	symbol
 jsonwebtoken	table jws-algorithms: 'PS256'	RSASSA-PSS-SHA-256	signature	configure		primitive=signature;hash=SHA-256	symbol
 jsonwebtoken	table jws-algorithms: 'PS384'	RSASSA-PSS-SHA-384	signature	configure		primitive=signature;hash=SHA-384	symbol
 jsonwebtoken	table jws-algorithms: 'PS512'	RSASSA-PSS-SHA-512	signature	configure		primitive=signature;hash=SHA-512	symbol
 jsonwebtoken	table jws-algorithms: 'RS256'	RSASSA-PKCS1-SHA-256	signature	configure		primitive=signature;hash=SHA-256	symbol
 jsonwebtoken	table jws-algorithms: 'RS384'	RSASSA-PKCS1-SHA-384	signature	configure		primitive=signature;hash=SHA-384	symbol
 jsonwebtoken	table jws-algorithms: 'RS512'	RSASSA-PKCS1-SHA-512	signature	configure		primitive=signature;hash=SHA-512	symbol
-jsonwebtoken	table jws-algorithms: 'none'	none		configure		primitive=mac,signature;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'none'	none		configure		primitive=mac,signature	symbol

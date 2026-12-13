@@ -989,9 +989,9 @@ golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'sk-ecdsa-sha2-nistp256@
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'sk-ssh-ed25519@openssh.com'	Ed25519	signature	sign	128	primitive=signature	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-dss'	DSA-SHA-1	signature	sign		primitive=signature;hash=SHA-1	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-ed25519'	Ed25519	signature	sign	128	primitive=signature	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-44'	ML-DSA-44	signature	sign	128	primitive=signature;hash=selected-by-argument:3	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-65'	ML-DSA-65	signature	sign	192	primitive=signature;hash=selected-by-argument:3	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-87'	ML-DSA-87	signature	sign	256	primitive=signature;hash=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-44'	ML-DSA-44	signature	sign	128	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-65'	ML-DSA-65	signature	sign	192	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa-87'	ML-DSA-87	signature	sign	256	primitive=signature	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-mldsa44-ed25519'	Composite-ML-DSA	signature	sign		primitive=signature;hash=selected-by-argument:3	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: 'ssh-rsa'	RSASSA-PKCS1-SHA-1	signature	sign		primitive=signature;hash=SHA-1	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: InsecureKeyAlgoDSA	DSA-SHA-1	signature	sign		primitive=signature;hash=SHA-1	symbol
@@ -1000,10 +1000,10 @@ golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA256	ECDSA-P-
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA384	ECDSA-P-384-SHA-384	signature	sign	192	primitive=signature;curve=P-384;hash=SHA-384	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoECDSA521	ECDSA-P-521-SHA-512	signature	sign	256	primitive=signature;curve=P-521;hash=SHA-512	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoED25519	Ed25519	signature	sign	128	primitive=signature	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA44	ML-DSA-44	signature	sign	128	primitive=signature;hash=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA44	ML-DSA-44	signature	sign	128	primitive=signature	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA44Ed25519	Composite-ML-DSA	signature	sign		primitive=signature;hash=selected-by-argument:3	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA65	ML-DSA-65	signature	sign	192	primitive=signature;hash=selected-by-argument:3	symbol
-golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA87	ML-DSA-87	signature	sign	256	primitive=signature;hash=selected-by-argument:3	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA65	ML-DSA-65	signature	sign	192	primitive=signature	symbol
+golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoMLDSA87	ML-DSA-87	signature	sign	256	primitive=signature	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSA	RSASSA-PKCS1-SHA-1	signature	sign		primitive=signature;hash=SHA-1	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSASHA256	RSASSA-PKCS1-SHA-256	signature	sign		primitive=signature;hash=SHA-256	symbol
 golang.org/x/crypto/ssh	table ssh-signature-algorithms: KeyAlgoRSASHA512	RSASSA-PKCS1-SHA-512	signature	sign		primitive=signature;hash=SHA-512	symbol

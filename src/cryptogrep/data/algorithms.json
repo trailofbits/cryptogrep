@@ -730,6 +730,10 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 204",
+            "no_parameters": [
+                "hash",
+                "key_bits"
+            ],
             "variants": {
                 "ML-DSA-44": {
                     "security_bits": 128,
@@ -767,6 +771,9 @@
             ],
             "quantum_safe": true,
             "source": "FIPS 205",
+            "no_parameters": [
+                "hash"
+            ],
             "variants": {
                 "SLH-DSA-SHA2-128s": {
                     "security_bits": 128,
@@ -1734,6 +1741,9 @@
             ],
             "quantum_safe": true,
             "source": "RFC 7518, section 3.6",
+            "no_parameters": [
+                "hash"
+            ],
             "addition": "the JWS algorithm 'none' of unsecured JSON Web Tokens, which have neither a signature nor a MAC",
             "basis": "symmetric"
         },

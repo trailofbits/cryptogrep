@@ -88,6 +88,8 @@ class Algorithm:
     padding: str | None = None
     hash: str | None = None
     security_bits: int | None = None
+    # Parameters the algorithm does not take: "hash", "key_bits".
+    no_parameters: frozenset[str] = frozenset()
     components: tuple[str, ...] = ()
     aliases: tuple[str, ...] = ()
 
@@ -306,6 +308,9 @@ def _algorithm(
         max_key_bits=family.get("max_key_bits") if id == family_id else None,
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),
+        no_parameters=frozenset(
+            variant.get("no_parameters", family.get("no_parameters", ()))
+        ),
         **facts,
     )
 

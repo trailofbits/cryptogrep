@@ -60,6 +60,8 @@ def module_entry(data: dict[str, Any]) -> ModuleEntry:
         }
     if "values" in data:
         entry["values"] = data["values"]
+    if "varargs" in data:
+        entry["varargs"] = data["varargs"]
     return entry
 
 

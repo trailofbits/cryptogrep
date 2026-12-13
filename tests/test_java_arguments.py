@@ -1,10 +1,18 @@
+import json
 from pathlib import Path
 from typing import Any
 
 from java_catalog import JCA, in_method, scan_java, scanned_sites
 
 from cryptogrep.cache import Cache
-from cryptogrep.model import Argument, Literal, LocalOrigin, SiteValue, SourceFile
+from cryptogrep.model import (
+    Argument,
+    ArrayValue,
+    Literal,
+    LocalOrigin,
+    SiteValue,
+    SourceFile,
+)
 
 IMPORTS = (
     "import javax.crypto.*;\nimport javax.crypto.spec.*;\nimport java.security.*;\n"
@@ -299,3 +307,29 @@ def test_library_constant_alone_stays_a_site(tmp_path: Path) -> None:
         "KeyProperties.KEY_ALGORITHM_AES",
     ]
     assert sites[0].arguments == (SiteValue(1),)
+
+
+def test_varargs_values_are_one_list(tmp_path: Path) -> None:
+    data = json.loads(json.dumps(ANDROID))
+    data["modules"][KEYSTORE]["symbols"] += ["Spec", "Spec.setDigests", "Spec.join"]
+    data["modules"][KEYSTORE]["types"]["Spec"] = []
+    data["modules"][KEYSTORE]["varargs"] = {"Spec.setDigests": 1, "Spec.join": 2}
+    code = in_method(
+        "Spec s = null;\n"
+        's.setDigests("SHA-1", KeyProperties.KEY_ALGORITHM_AES);\n'
+        's.setDigests("SHA-1");\n'
+        "s.setDigests();\n"
+        's.join(1, "a", "b");\n'
+        "s.join(1);",
+        f"import {KEYSTORE}.Spec;",
+    )
+    sites = scan_java(tmp_path, ANDROID_IMPORTS + code, data).sites
+    calls = [s.arguments for s in sites if s.target.name.startswith("Spec.")]
+    constant = next(i for i, s in enumerate(sites) if s.target.name.endswith("_AES"))
+    assert calls == [
+        (ArrayValue((Literal("SHA-1"), SiteValue(constant))),),
+        (ArrayValue((Literal("SHA-1"),)),),
+        (),
+        (Literal(1), ArrayValue((Literal("a"), Literal("b")))),
+        (Literal(1),),
+    ]

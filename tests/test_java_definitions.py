@@ -401,3 +401,16 @@ def test_type_use_annotations_are_left_out_of_type_names(tmp_path: Path) -> None
     assert found["A.cipher"] == (TypeRef("javax.crypto", "Cipher"),)
     assert found["A.signature"] == (TypeRef("java.security", "Signature"),)
     assert found["A.mac"] == (TypeRef("javax.crypto", "Mac"),)
+
+
+def test_varargs_methods(tmp_path: Path) -> None:
+    code = (
+        "package p;\n"
+        "public class B {\n"
+        "  public B setDigests(String... digests) { return this; }\n"
+        "  public void join(int n, final String @A ... parts) {}\n"
+        "  public void plain(String[] parts) {}\n"
+        "}\n"
+    )
+    found = {d.name: d.varargs for d in definitions(tmp_path, "p/B.java", code)}
+    assert found == {"B": None, "B.setDigests": 1, "B.join": 2, "B.plain": None}

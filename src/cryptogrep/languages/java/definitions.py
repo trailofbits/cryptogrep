@@ -227,11 +227,16 @@ class Definitions:
         named_type = None
         if type_node is not None and self.text(type_node) in own:
             named_type = self.class_parameter(node, self.text(type_node))
+        formals = _named(node.child_by_field_name("parameters"))
+        varargs = None
+        if formals and formals[-1].type == "spread_parameter":
+            varargs = len(formals)
         self.add(
             f"{owner}.{self.text(name)}",
             private,
             returns=(result,),
             named_type=named_type,
+            varargs=varargs,
         )
 
     def class_parameter(self, node: tree_sitter.Node, parameter: str) -> int | None:
@@ -312,6 +317,7 @@ class Definitions:
         is_field: bool = False,
         named_type: int | None = None,
         value: str | int | None = None,
+        varargs: int | None = None,
     ) -> None:
         self.found.append(
             Definition(
@@ -323,6 +329,7 @@ class Definitions:
                 named_type=named_type,
                 private=private,
                 value=value,
+                varargs=varargs,
             )
         )
 

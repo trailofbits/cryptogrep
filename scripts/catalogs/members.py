@@ -27,6 +27,7 @@ TABLES = (
     "argument_returns",
     "parameters",
     "values",
+    "varargs",
 )
 
 

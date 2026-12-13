@@ -772,6 +772,7 @@ def java_catalog() -> dict[str, Any]:
                     "BiometricPrompt.Builder.BIOMETRIC": 1,
                     "BiometricPrompt.BIOMETRIC_ERROR": 2,
                 },
+                "varargs": {"BiometricPrompt.Builder.build": 1},
             }
         },
     }

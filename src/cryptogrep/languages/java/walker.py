@@ -16,6 +16,7 @@ import tree_sitter
 from ...catalog import Catalog
 from ...model import (
     Argument,
+    ArrayValue,
     Literal,
     Location,
     SiteValue,
@@ -267,6 +268,13 @@ class Walker:
         return value
 
     def arguments(self, site: SiteValue, values: list[Argument | None]) -> None:
+        """
+        Gives the site its argument values. The values passed to a
+        variable-length parameter become one list at its position.
+        """
+        varargs = self.catalog.varargs(self.sites[site.site].target)
+        if varargs is not None and len(values) >= varargs:
+            values = [*values[: varargs - 1], ArrayValue(tuple(values[varargs - 1 :]))]
         while values and values[-1] is None:
             values.pop()
         if values:

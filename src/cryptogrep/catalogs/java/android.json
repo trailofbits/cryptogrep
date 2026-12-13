@@ -1531,6 +1531,18 @@
                 "KeyProperties.SIGNATURE_PADDING_RSA_PSS": "PSS",
                 "KeyProperties.UNRESTRICTED_USAGE_COUNT": -1,
                 "KeyStoreManager.MODULE_HASH": -1879047468
+            },
+            "varargs": {
+                "KeyGenParameterSpec.Builder.setBlockModes": 1,
+                "KeyGenParameterSpec.Builder.setDigests": 1,
+                "KeyGenParameterSpec.Builder.setEncryptionPaddings": 1,
+                "KeyGenParameterSpec.Builder.setMgf1Digests": 1,
+                "KeyGenParameterSpec.Builder.setSignaturePaddings": 1,
+                "KeyProtection.Builder.setBlockModes": 1,
+                "KeyProtection.Builder.setDigests": 1,
+                "KeyProtection.Builder.setEncryptionPaddings": 1,
+                "KeyProtection.Builder.setMgf1Digests": 1,
+                "KeyProtection.Builder.setSignaturePaddings": 1
             }
         },
         "android.security.net.config": {

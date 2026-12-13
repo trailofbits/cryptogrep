@@ -1637,3 +1637,19 @@ def test_build_writes_no_values_for_unlisted_fields(
         "types": {"T": []},
         "values": {"T.b": "GCM"},
     }
+
+
+def test_build_writes_varargs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    files = {
+        "m.py": [
+            Definition("m", "join", varargs=2),
+            Definition("m", "join", varargs=2),
+            Definition("m", "pick", varargs=1),
+            Definition("m", "pick"),
+            Definition("m", "other"),
+        ]
+    }
+    assert build_definitions(tmp_path, monkeypatch, files)["m"] == {
+        "symbols": ["join", "other", "pick"],
+        "varargs": {"join": 2},
+    }

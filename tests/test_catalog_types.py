@@ -614,3 +614,49 @@ def test_dump_catalog_writes_values() -> None:
     assert dumped["values"] == {"T": 1, "f": "AES"}
     assert list(dumped["values"]) == ["T", "f"]
     Catalog().add_symbols(json.loads(dump_catalog("x", modules)), "x")
+
+
+VARARGS = (
+    "must be a non-empty object of methods and the positions (1, 2, …) of their "
+    "variable-length parameters"
+)
+
+
+@pytest.mark.parametrize(
+    "entry, message",
+    [
+        ({"varargs": {}}, f"modules.m.varargs: {VARARGS}"),
+        ({"varargs": {"f": 0}}, f"modules.m.varargs.f: {VARARGS}"),
+        ({"varargs": {"f": "1"}}, f"modules.m.varargs.f: {VARARGS}"),
+        ({"varargs": {"g": 1}}, "modules.m.varargs.g: not a symbol of this module"),
+    ],
+)
+def test_invalid_varargs_are_rejected(entry: dict[str, Any], message: str) -> None:
+    with pytest.raises(CatalogError) as error:
+        Catalog().add_symbols(module(entry), "'x.json'")
+    assert str(error.value) == f"'x.json': {message}"
+
+
+def test_varargs_query() -> None:
+    catalog = Catalog()
+    catalog.add_symbols(module({"paths": ["m", "n"], "varargs": {"f": 2}}), "x")
+    assert catalog.varargs(symbol("f", "n")) == 2
+    assert catalog.varargs(symbol("T", "m")) is None
+
+
+def test_the_fingerprint_covers_varargs() -> None:
+    def fingerprint(entry: dict[str, Any]) -> str:
+        catalog = Catalog()
+        catalog.add_symbols(module(entry), "x")
+        return catalog.fingerprint
+
+    assert fingerprint({"varargs": {"f": 1}}) != fingerprint({})
+
+
+def test_dump_catalog_writes_varargs() -> None:
+    modules: dict[str, ModuleEntry] = {
+        "m": {"version": "1", "symbols": ["f", "T"], "varargs": {"f": 1, "T": 2}}
+    }
+    dumped = json.loads(dump_catalog("x", modules))["modules"]["m"]
+    assert list(dumped["varargs"].items()) == [("T", 2), ("f", 1)]
+    Catalog().add_symbols(json.loads(dump_catalog("x", modules)), "x")

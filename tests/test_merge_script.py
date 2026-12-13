@@ -96,6 +96,7 @@ def test_merge_keeps_every_table(tmp_path: Path) -> None:
         "parameter_types": {"Key.of": {"1": key}},
         "argument_returns": {"Key.spec": {"argument": 2, "named_type": True}},
         "values": {"Key.SIZE": 16},
+        "varargs": {"Key.of": 1},
     }
     first = write(tmp_path / "first.json", "L", {"p": full})
     second = write(

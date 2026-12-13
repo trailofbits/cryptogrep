@@ -274,6 +274,8 @@ def build_catalog(
             entry["symbols"].append(d.name)
         if listed and d.value is not None:
             entry.setdefault("values", {})[d.name] = d.value
+        if listed and d.varargs is not None:
+            entry.setdefault("varargs", {})[d.name] = d.varargs
         if d.is_type:
             entry.setdefault("types", {})[d.name] = [
                 base for base in d.bases if known(base)
@@ -936,10 +938,11 @@ def _merge(
     Merges the definitions of one name in one module, such as overloads and
     version branches: a type has the bases of all, in order; a result type,
     and the type of a value, is kept if all agree and is otherwise their
-    nearest common base type, or unknown; a constant's value is kept if all
-    agree. The position of an argument that
-    names the result's type is kept if every definition that has one
-    agrees: `decode(String)` keeps `<S> S decode(String, Class<S>)`'s.
+    nearest common base type, or unknown; a constant's value and the
+    position of a variable-length parameter are kept if all agree. The
+    position of an argument that names the result's type is kept if every
+    definition that has one agrees: `decode(String)` keeps
+    `<S> S decode(String, Class<S>)`'s.
     """
     if len(group) == 1:
         return group[0]
@@ -971,6 +974,9 @@ def _merge(
         # Constants are not overloaded: definitions that disagree on the
         # value (or do not all have one) give none.
         value=group[0].value if len({d.value for d in group}) == 1 else None,
+        # A variable-length parameter is read only where every overload has
+        # it at the same position.
+        varargs=group[0].varargs if len({d.varargs for d in group}) == 1 else None,
     )
 
 

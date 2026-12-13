@@ -99,6 +99,11 @@ follow values through method calls and fields.
   value only where the code joins constants into a string, as in
   `KeyProperties.KEY_ALGORITHM_AES + "/GCM/NoPadding"`. A constant passed on
   its own is reported as itself.
+- `varargs`: the position (1-based) of a method's variable-length
+  parameter. Example: `"KeyGenParameterSpec.Builder.setDigests": 1` for
+  `setDigests(String... digests)`. The values passed there are read as one
+  list, so a rule with `"items"` reads each of them:
+  `setDigests(DIGEST_SHA256, DIGEST_SHA512)` gives SHA-256 and SHA-512.
 
 ## Building a catalog
 
@@ -195,6 +200,8 @@ Options for every language:
 - A `static final` field (or an interface field) of type `String` or an
   integer type, set to a string or integer literal, is recorded in
   `values`: `public static final String KEY_ALGORITHM_AES = "AES";`.
+- A method whose last parameter takes any number of values
+  (`String... digests`) is recorded in `varargs`.
 - `build` skips `META-INF` directories (copies of classes for other Java
   versions in multi-release sources jars), `module-info.java` and
   `package-info.java`.

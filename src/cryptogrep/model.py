@@ -371,6 +371,9 @@ class Definition:
     # The literal value of a constant, e.g. "AES" for Java's
     # `static final String KEY_ALGORITHM_AES = "AES"`.
     value: str | int | None = None
+    # The 1-based position of a method's variable-length parameter, e.g. 1
+    # for Java's `setDigests(String... digests)`.
+    varargs: int | None = None
 
 
 @dataclass(frozen=True)

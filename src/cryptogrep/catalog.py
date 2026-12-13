@@ -58,6 +58,8 @@ class ModuleEntry(TypedDict):
     parameter_types: NotRequired[dict[str, dict[int, TypeRef]]]
     # Constant -> its literal value.
     values: NotRequired[dict[str, str | int]]
+    # Method -> the position (1-based) of its variable-length parameter.
+    varargs: NotRequired[dict[str, int]]
 
 
 class ArgumentReturns(TypedDict):
@@ -126,7 +128,8 @@ class Catalog:
             "values": {"KeyProperties.KEY_ALGORITHM_AES": "AES"}}
 
     Plugins read the type information through `declares`, `is_type`, `bases`,
-    `returns`, `field_type`, `parameters`, `parameter_type` and `value`;
+    `returns`, `field_type`, `parameters`, `parameter_type`, `value` and
+    `varargs`;
     members of a type are named `Type<separator>member` with the language's
     separator.
 
@@ -171,6 +174,7 @@ class Catalog:
         self._parameters: dict[tuple[str, str], tuple[str, ...]] = {}
         self._parameter_types: dict[tuple[str, str], dict[int, TypeRef]] = {}
         self._values: dict[tuple[str, str], str | int] = {}
+        self._varargs: dict[tuple[str, str], int] = {}
         self._fingerprint_data: list[tuple[str, dict[str, Any]]] = []
         self._fingerprint: str | None = None
         # The names that two or more modules of a library declare, by
@@ -246,6 +250,8 @@ class Catalog:
                 }
             for name, value in entry.get("values", {}).items():
                 self._values[(module, name)] = value
+            for name, position in entry.get("varargs", {}).items():
+                self._varargs[(module, name)] = position
         self._libraries.add(library)
         self._hits.clear()
         self._shared.pop(library, None)
@@ -328,6 +334,7 @@ class Catalog:
                 "parameters",
                 "parameter_types",
                 "values",
+                "varargs",
             )
             data = [
                 [
@@ -363,6 +370,13 @@ class Catalog:
     def value(self, symbol: Symbol) -> str | int | None:
         """The literal value of the constant `symbol`, if the catalog records one."""
         return self._first(self._values, symbol)
+
+    def varargs(self, symbol: Symbol) -> int | None:
+        """
+        The position (1-based) of the variable-length parameter of the method
+        `symbol`, whose values plugins pass as one list, if it has one.
+        """
+        return self._first(self._varargs, symbol)
 
     def declares(self, symbol: Symbol) -> bool:
         """Whether a catalog lists `symbol.name` under one of its modules."""
@@ -493,8 +507,8 @@ def _validate(schema_name: str, data: object, source: str) -> None:
 
 def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
     """
-    Checks that the types, the functions with result types or parameter
-    names and the constants with values are symbols of the module, as are
+    Checks that the types, the functions with result types, parameter names
+    or varargs and the constants with values are symbols of the module, as are
     the constants that result types depend on, and that parameter names
     other than `_` are distinct. Fields need not be: a field that is not a
     symbol has a type, for following chains such as `cert.PublicKey.N`, but
@@ -508,6 +522,7 @@ def _check_types(entry: Mapping[str, Any], source: str, module: str) -> None:
         "parameters",
         "parameter_types",
         "values",
+        "varargs",
     ):
         for name in entry.get(table, {}):
             if name not in symbols:
@@ -645,6 +660,8 @@ def _dump_module(entry: ModuleEntry) -> dict[str, Any]:
         }
     if values := entry.get("values"):
         data["values"] = dict(sorted(values.items()))
+    if varargs := entry.get("varargs"):
+        data["varargs"] = dict(sorted(varargs.items()))
     if argument_returns := entry.get("argument_returns"):
         data["argument_returns"] = {
             name: {

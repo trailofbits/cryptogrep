@@ -79,6 +79,8 @@ def _entry(data: dict[str, Any]) -> ModuleEntry:
         }
     if "values" in data:
         entry["values"] = dict(data["values"])
+    if "varargs" in data:
+        entry["varargs"] = dict(data["varargs"])
     return entry
 
 
@@ -140,6 +142,10 @@ def drop(data: dict[str, Any], patterns: list[str]) -> dict[str, ModuleEntry]:
         if "values" in entry:
             entry["values"] = {
                 n: v for n, v in entry["values"].items() if n not in gone
+            }
+        if "varargs" in entry:
+            entry["varargs"] = {
+                n: v for n, v in entry["varargs"].items() if n not in gone
             }
     return modules
 

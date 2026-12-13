@@ -5007,6 +5007,11 @@
                 "TrustAnchorIDs.LANDMARK_GROUPS_ARC": 2,
                 "TrustAnchorIDs.LOGS_ARC": 0,
                 "TrustAnchorIDs.MAX_ID_LENGTH": 32
+            },
+            "varargs": {
+                "CosignerRequirement.allOf": 1,
+                "CosignerRequirement.anyOf": 1,
+                "CosignerRequirement.atLeast": 2
             }
         },
         "org.bouncycastle.cert.plants.bc": {
@@ -6121,6 +6126,10 @@
                 "CryptoServicesPermission.DEFAULT_RANDOM": "defaultRandomConfig",
                 "CryptoServicesPermission.GLOBAL_CONFIG": "globalConfig",
                 "CryptoServicesPermission.THREAD_LOCAL_CONFIG": "threadLocalConfig"
+            },
+            "varargs": {
+                "CryptoServicesRegistrar.setGlobalProperty": 2,
+                "CryptoServicesRegistrar.setThreadProperty": 2
             }
         },
         "org.bouncycastle.crypto.agreement": {

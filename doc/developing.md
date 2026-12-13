@@ -396,9 +396,10 @@ C++ name lookup and re-parsing macro bodies.
   globals of other scripts), bundler and `tsconfig.json` path aliases,
   prototype changes and `Object.assign` mixins, computed property names
   (`obj[name]`), JSX props, Vue and Svelte files, untyped callback
-  parameters (`.then(k => k.export())`), element types of arrays and
-  `export = Class` typings are not followed. An object passed to another
-  function is assumed unchanged. The result of a function without a result
+  parameters (`.then(k => k.export())`) and element types of arrays are
+  not followed. `export = Class` typings of a class without a namespace
+  are not followed. An object passed to another function, or changed
+  through another name, is assumed unchanged. The result of a function without a result
   annotation is known only where it is called in a function body.
 - Java: overloads of a method are one symbol, and their result types
   merge; generic types are not inferred beyond type-parameter bounds and

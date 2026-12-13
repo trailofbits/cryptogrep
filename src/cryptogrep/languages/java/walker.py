@@ -469,10 +469,19 @@ class Walker:
                     cls.scope.bind(field_name, Value(cls.fields.get(field_name), known))
 
     def constant(self, node: tree_sitter.Node, cls: JavaClass) -> Literal | None:
-        """The value of a constant expression in the body of `cls`."""
+        """
+        The value of a constant expression in the body of `cls`. A library
+        constant has its catalog value only where strings are joined.
+        """
         operands = self.concatenation(node)
         if operands is not None:
-            return _joined([self.constant(o, cls) for o in operands])
+            values = [self.constant(o, cls) for o in operands]
+            return _joined(
+                [
+                    self.library_value(o, cls) if v is None else v
+                    for o, v in zip(operands, values, strict=True)
+                ]
+            )
         node = self.unwrap(node)
         literal = self.literal(node)
         if literal is not None:
@@ -496,6 +505,51 @@ class Walker:
                 found = target.constants.get(self.text(name))
                 return found if isinstance(found, Literal) else None
         return None
+
+    def library_value(self, node: tree_sitter.Node, cls: JavaClass) -> Literal | None:
+        """
+        The catalog value of the library constant that the expression `node`
+        in the body of `cls` names, before the body is walked: an inherited
+        or statically imported constant, or a constant of a type named by a
+        simple, dotted or fully qualified name.
+        """
+        node = self.unwrap(node)
+        symbol: Symbol | None = None
+        if node.type == "identifier":
+            name = self.text(node)
+            found = self.variable(name, cls.scope)
+            symbol = found if isinstance(found, Symbol) else None
+            if found is None:
+                symbol = self.names.static_member(name)
+        elif node.type == "field_access":
+            owner = node.child_by_field_name("object")
+            name_node = node.child_by_field_name("field")
+            parts = self.dotted_parts(owner)
+            if parts is None or name_node is None:
+                return None
+            owner_type = self.dotted_type(parts, cls.scope)
+            if isinstance(owner_type, Symbol):
+                found = find_member(
+                    self.catalog, owner_type, self.text(name_node), SEPARATOR
+                )
+                symbol = found if isinstance(found, Symbol) else None
+        value = None if symbol is None else self.catalog.value(symbol)
+        return None if value is None else Literal(value)
+
+    def dotted_parts(self, node: tree_sitter.Node | None) -> list[str] | None:
+        """The names of `a.b.c` written as identifiers and field accesses."""
+        parts: list[str] = []
+        while node is not None and node.type == "field_access":
+            field = node.child_by_field_name("field")
+            if field is None or field.type != "identifier":
+                return None
+            parts.append(self.text(field))
+            node = node.child_by_field_name("object")
+        if node is None or node.type != "identifier":
+            return None
+        parts.append(self.text(node))
+        parts.reverse()
+        return parts
 
     def walk_class(self, cls: JavaClass) -> None:
         """Walks the declaration of `cls`: its header, members and nested types."""
@@ -1470,6 +1524,10 @@ class Walker:
                 parts.append(self.text(current))
         if not parts:
             return None
+        return self.dotted_type(parts, scope)
+
+    def dotted_type(self, parts: list[str], scope: Scope) -> Type | None:
+        """The type named `parts[0].parts[1]…`: nested types or a package's."""
         found: Type | None = self.simple_type(parts[0], scope)
         if found is None:
             return self.names.resolve_dotted(".".join(parts))
@@ -1493,7 +1551,7 @@ class Walker:
         operands = self.concatenation(node)
         if operands is not None:
             values = [self.known(operand, scope) for operand in operands]
-            return _joined([v if isinstance(v, Literal) else None for v in values])
+            return _joined([self.joined_value(v) for v in values])
         node = self.unwrap(node)
         found = self.values.get(_key(node))
         if found is not None:
@@ -1505,6 +1563,18 @@ class Walker:
             found = self.variable(self.text(node), scope)
             if isinstance(found, Value):
                 return found.known
+        return None
+
+    def joined_value(self, value: Argument | None) -> Literal | None:
+        """
+        The value of an operand of `+`: a literal, or the catalog value of a
+        library constant that the operand reads.
+        """
+        if isinstance(value, Literal):
+            return value
+        if isinstance(value, SiteValue):
+            found = self.catalog.value(self.sites[value.site].target)
+            return None if found is None else Literal(found)
         return None
 
     def unwrap(self, node: tree_sitter.Node) -> tree_sitter.Node:

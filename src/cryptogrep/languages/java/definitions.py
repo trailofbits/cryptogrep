@@ -9,6 +9,7 @@ import tree_sitter
 
 from ...model import Definition, TypeRef
 from ...treesitter import node_text
+from .literals import integer_value, string_value
 
 SPACE = re.compile(r"\s+")
 # Innermost type arguments: `<String>` in `Map<String, List<String>>`.
@@ -66,6 +67,17 @@ JAVA_LANG = frozenset(
 )
 PRIMITIVE = frozenset(
     {"integral_type", "floating_point_type", "boolean_type", "void_type"}
+)
+# The declared types of constants whose literal values catalogs record.
+STRING_TYPES = frozenset({"String", "java.lang.String"})
+INTEGER_TYPES = frozenset({"byte", "short", "int", "long"})
+INTEGER_LITERALS = frozenset(
+    {
+        "decimal_integer_literal",
+        "hex_integer_literal",
+        "octal_integer_literal",
+        "binary_integer_literal",
+    }
 )
 
 
@@ -241,20 +253,55 @@ class Definitions:
         interface: bool,
         private: bool,
     ) -> None:
-        static = interface or "static" in _modifiers(node)
-        found = self.resolve(node.child_by_field_name("type"), owner, parameters)
+        modifiers = _modifiers(node)
+        static = interface or "static" in modifiers
+        constant = interface or {"static", "final"} <= modifiers
+        type_node = node.child_by_field_name("type")
+        found = self.resolve(type_node, owner, parameters)
         for declarator in node.children_by_field_name("declarator"):
             name = declarator.child_by_field_name("name")
             # Serialization's version number is not part of the API.
             if name is None or self.text(name) == "serialVersionUID":
                 continue
             array = declarator.child_by_field_name("dimensions") is not None
+            value = None
+            if constant and not array and type_node is not None:
+                value = self.constant_value(
+                    type_node, declarator.child_by_field_name("value")
+                )
             self.add(
                 f"{owner}.{self.text(name)}",
                 private,
                 value_type=None if array else found,
                 is_field=not static,
+                value=value,
             )
+
+    def constant_value(
+        self, type_node: tree_sitter.Node, node: tree_sitter.Node | None
+    ) -> str | int | None:
+        """
+        The value of a constant of type `type_node` initialized with `node`:
+        a string literal for a `String`, an integer literal (optionally
+        negated) for an integral type other than `char`.
+        """
+        if node is None:
+            return None
+        declared = SPACE.sub("", self.text(type_node))
+        if declared in STRING_TYPES and node.type == "string_literal":
+            return string_value(self.text(node))
+        if declared not in INTEGER_TYPES:
+            return None
+        sign = 1
+        if node.type == "unary_expression" and self.text(node).startswith("-"):
+            operand = node.child_by_field_name("operand")
+            if operand is None:
+                return None
+            sign, node = -1, operand
+        if node.type not in INTEGER_LITERALS:
+            return None
+        value = integer_value(self.text(node))
+        return None if value is None else sign * value
 
     def add(
         self,
@@ -264,6 +311,7 @@ class Definitions:
         value_type: TypeRef | None = None,
         is_field: bool = False,
         named_type: int | None = None,
+        value: str | int | None = None,
     ) -> None:
         self.found.append(
             Definition(
@@ -274,6 +322,7 @@ class Definitions:
                 is_field=is_field,
                 named_type=named_type,
                 private=private,
+                value=value,
             )
         )
 

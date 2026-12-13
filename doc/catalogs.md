@@ -192,6 +192,9 @@ Options for every language:
 - Type arguments are left out of type names.
 - A generic method that returns the type of its `Class<T>` parameter is
   recorded with `named_type`.
+- A `static final` field (or an interface field) of type `String` or an
+  integer type, set to a string or integer literal, is recorded in
+  `values`: `public static final String KEY_ALGORITHM_AES = "AES";`.
 - `build` skips `META-INF` directories (copies of classes for other Java
   versions in multi-release sources jars), `module-info.java` and
   `package-info.java`.

@@ -1,6 +1,7 @@
 from pathlib import Path
+from typing import Any
 
-from java_catalog import in_method, scan_java, scanned_sites
+from java_catalog import JCA, in_method, scan_java, scanned_sites
 
 from cryptogrep.cache import Cache
 from cryptogrep.model import Argument, Literal, LocalOrigin, SiteValue, SourceFile
@@ -219,3 +220,82 @@ def test_arguments_round_trip_the_cache(tmp_path: Path) -> None:
     with Cache(tmp_path / "cache.db") as cache:
         assert cache.get(source, "key") == sites
     assert any(s.arguments for s in sites) and any(s.receiver for s in sites)
+
+
+KEYSTORE = "android.security.keystore"
+ANDROID: dict[str, Any] = {
+    **JCA,
+    "modules": {
+        **JCA["modules"],
+        KEYSTORE: {
+            "version": "1",
+            "symbols": [
+                "KeyProperties",
+                "KeyProperties.KEY_ALGORITHM_AES",
+                "KeyProperties.BLOCK_MODE_CBC",
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7",
+                "KeyProperties.PURPOSE_ENCRYPT",
+                "KeyProperties.UNKNOWN",
+            ],
+            "types": {"KeyProperties": []},
+            "values": {
+                "KeyProperties.KEY_ALGORITHM_AES": "AES",
+                "KeyProperties.BLOCK_MODE_CBC": "CBC",
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7": "PKCS7Padding",
+                "KeyProperties.PURPOSE_ENCRYPT": 1,
+            },
+        },
+    },
+}
+ANDROID_IMPORTS = IMPORTS + f"import {KEYSTORE}.KeyProperties;\n"
+
+
+def android_arguments(tmp_path: Path, code: str) -> list[tuple[Argument | None, ...]]:
+    """The arguments of every `getInstance` site."""
+    sites = scan_java(tmp_path, ANDROID_IMPORTS + code, ANDROID).sites
+    return [s.arguments for s in sites if s.target.name.endswith(".getInstance")]
+
+
+def test_library_constants_in_concatenation(tmp_path: Path) -> None:
+    code = in_method(
+        'Cipher.getInstance(KeyProperties.KEY_ALGORITHM_AES + "/"\n'
+        '    + KeyProperties.BLOCK_MODE_CBC + "/" + '
+        "KeyProperties.ENCRYPTION_PADDING_PKCS7);\n"
+        "Cipher.getInstance(android.security.keystore.KeyProperties"
+        '.KEY_ALGORITHM_AES + "/GCM/NoPadding");\n'
+        'Cipher.getInstance("AES_" + KeyProperties.PURPOSE_ENCRYPT);\n'
+        'Cipher.getInstance(KeyProperties.UNKNOWN + "/GCM/NoPadding");'
+    )
+    assert android_arguments(tmp_path, code) == [
+        (Literal("AES/CBC/PKCS7Padding"),),
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES_1"),),
+        (),
+    ]
+
+
+def test_library_constants_in_constant_fields(tmp_path: Path) -> None:
+    code = (
+        "import static android.security.keystore.KeyProperties.BLOCK_MODE_CBC;\n"
+        "class A {\n"
+        "  static final String T = KeyProperties.KEY_ALGORITHM_AES + "
+        '"/GCM/NoPadding";\n'
+        "  static final String U = android.security.keystore.KeyProperties"
+        '.KEY_ALGORITHM_AES + "/" + BLOCK_MODE_CBC + "/NoPadding";\n'
+        "  void f() { Cipher.getInstance(T); Cipher.getInstance(U); }\n"
+        "}\n"
+    )
+    assert android_arguments(tmp_path, code) == [
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES/CBC/NoPadding"),),
+    ]
+
+
+def test_library_constant_alone_stays_a_site(tmp_path: Path) -> None:
+    code = in_method("Cipher.getInstance(KeyProperties.KEY_ALGORITHM_AES);")
+    sites = scan_java(tmp_path, ANDROID_IMPORTS + code, ANDROID).sites
+    assert [s.target.name for s in sites] == [
+        "Cipher.getInstance",
+        "KeyProperties.KEY_ALGORITHM_AES",
+    ]
+    assert sites[0].arguments == (SiteValue(1),)

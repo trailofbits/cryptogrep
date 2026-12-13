@@ -69,6 +69,7 @@ def test_public_types_methods_fields(tmp_path: Path) -> None:
                 "Spec.f",
             ],
             "types": {"Cipher": [], "Spec": []},
+            "values": {"Cipher.ENCRYPT_MODE": 1, "Spec.SIZE": 1},
         }
     }
 
@@ -243,6 +244,41 @@ def test_static_fields_and_constants(tmp_path: Path) -> None:
     assert found["E.f"].is_field
     assert found["R.key"].returns == (a,)
     assert found["R.n"].returns == (None,)
+
+
+def test_constant_values(tmp_path: Path) -> None:
+    code = (
+        "package p;\n"
+        "public class K {\n"
+        '  public static final String A = "AES";\n'
+        '  public static final java.lang.String Q = "A\\u0042\\n";\n'
+        "  public static final int P = 1; // 0x1\n"
+        "  public static final int H = 0xFFFFFFFF;\n"
+        "  public static final long L = 3L, N = -2;\n"
+        "  public static final short S = -(4);\n"
+        '  public static String NOT_FINAL = "x";\n'
+        '  public final String INSTANCE = "x";\n'
+        '  public static final String COMPUTED = A + "x";\n'
+        "  public static final char C = 'c';\n"
+        "  public static final int CHAR_CODE = 'c';\n"
+        "  public static final double D = 1;\n"
+        '  public static final Object O = "x";\n'
+        '  public static final String[] ARRAY = {"x"};\n'
+        "  public static final String NONE = null;\n"
+        "}\n"
+        'public interface I { String B = "GCM"; int M = -0x10; }\n'
+    )
+    values = {d.name: d.value for d in definitions(tmp_path, "p/K.java", code)}
+    assert {name: value for name, value in values.items() if value is not None} == {
+        "K.A": "AES",
+        "K.Q": "AB\n",
+        "K.P": 1,
+        "K.H": -1,
+        "K.L": 3,
+        "K.N": -2,
+        "I.B": "GCM",
+        "I.M": -16,
+    }
 
 
 def test_serial_version_uid_is_not_api(tmp_path: Path) -> None:

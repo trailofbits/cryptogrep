@@ -16,19 +16,37 @@ npm_package @types/node 26.6.12 'sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDs
 mkdir "$tmp/lib"
 cp "$src/node/package.json" "$src/node/crypto.d.ts" "$src/node/tls.d.ts" "$tmp/lib/"
 # Options fields that select algorithms, key sizes, curves, protocol
-# versions, cipher suites or certificate checks.
+# versions, cipher suites or certificate checks. The scrypt and TLS options
+# are listed by name: the others (addresses, ports, sockets, timeouts,
+# OpenSSL engines, scrypt's memory limit) do not concern cryptography.
 set -- \
     --field 'crypto.*KeyPairOptions.*' \
     --field 'crypto.*KeyExportOptions.*' \
     --field 'crypto.*KeyInput.*' \
     --field 'crypto.CipherInfoOptions.*' \
-    --field 'crypto.ScryptOptions.*' \
     --field 'crypto.KeyObject.asymmetricKey*' \
-    --field 'crypto.KeyObject.symmetricKeySize' \
-    --field 'node:tls.SecureContextOptions.*' \
-    --field 'node:tls.CommonConnectionOptions.*' \
-    --field 'node:tls.ConnectionOptions.*' \
-    --field 'node:tls.TlsOptions.*'
+    --field 'crypto.KeyObject.symmetricKeySize'
+for name in N blockSize cost p parallelization r; do
+    set -- "$@" --field "crypto.ScryptOptions.$name"
+done
+secure='ALPNCallback allowPartialTrustChain ca cert ciphers crl dhparam
+    ecdhCurve honorCipherOrder key maxVersion minVersion passphrase pfx
+    privateKeyIdentifier secureOptions secureProtocol sessionIdContext
+    sessionTimeout sigalgs ticketKeys'
+common='ALPNProtocols SNICallback enableTrace rejectUnauthorized requestCert
+    requestOCSP secureContext'
+for name in $secure; do
+    set -- "$@" --field "node:tls.SecureContextOptions.$name"
+done
+for name in $common; do
+    set -- "$@" --field "node:tls.CommonConnectionOptions.$name"
+done
+for name in $secure $common checkServerIdentity minDHSize pskCallback servername session; do
+    set -- "$@" --field "node:tls.ConnectionOptions.$name"
+done
+for name in $secure $common pskCallback pskIdentityHint; do
+    set -- "$@" --field "node:tls.TlsOptions.$name"
+done
 uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
     "$@" "$tmp/lib" > "$tmp/built.json"
 # The same with the members the types inherit from the rest of Node.

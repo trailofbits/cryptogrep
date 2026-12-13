@@ -596,3 +596,15 @@ def test_constructions_are_not_type_references(tmp_path: Path) -> None:
         (2, True),
         (3, False),
     ]
+
+
+def test_scan_skips_build_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "Lib.symbols.json").write_text("{}")
+    (tmp_path / "a.c").write_text("int x;\n")
+    plugin = load_plugin("cpp")
+    monkeypatch.setattr(plugin, "build_files", ("*.symbols.json",))
+    scanner = Scanner([plugin], {"cpp": Catalog()})
+    assert [path.name for _, path, _ in scanner.walk([tmp_path])] == ["a.c"]
+    assert scanner.scan([tmp_path]).findings == []

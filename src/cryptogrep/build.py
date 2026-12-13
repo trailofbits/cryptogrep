@@ -88,8 +88,10 @@ def build_catalog(
     module records the version and, if `root` is in a Git checkout, its
     commit. `prefix` is joined to every module name with a
     slash, e.g. a Go module path. Paths matching the plugin's
-    `library_excludes` or `excludes` are skipped. Files that cannot be read
-    are logged, skipped and listed in the result.
+    `library_excludes` or `excludes` are skipped. Besides the files of the
+    plugin's extensions, files whose names match its `build_files` are
+    read. Files that cannot be read are logged, skipped and listed in the
+    result.
 
     Members that the library's types inherit are copied onto them: from
     the library's own types (e.g. `hash.Hash.Sum`, inherited by
@@ -147,7 +149,11 @@ def build_catalog(
             return []
 
     scanner = Scanner(
-        [plugin], {}, [*plugin.library_excludes, *excludes], default_plugin=plugin
+        [plugin],
+        {},
+        [*plugin.library_excludes, *excludes],
+        default_plugin=plugin,
+        build_files=True,
     )
     found: list[Definition] = []
     includes: dict[str, list[str]] = {}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import fnmatch
 import os
 import re
 from collections.abc import Callable, Iterator, Sequence
@@ -70,7 +71,9 @@ class Scanner:
     """
     Scans files with language plugins and matches their usage sites against
     each language's catalog. `default_plugin`, if given, scans explicitly
-    named files whose extension no plugin claims.
+    named files whose extension no plugin claims. With `build_files`, the
+    files whose names match a plugin's `build_files` patterns are its files
+    too (for building catalogs); scans leave them out.
     """
 
     def __init__(
@@ -79,6 +82,7 @@ class Scanner:
         catalogs: dict[str, Catalog],
         excludes: Sequence[str] = (),
         default_plugin: LanguagePlugin | None = None,
+        build_files: bool = False,
     ) -> None:
         self._plugins = list(plugins)
         self._catalogs = catalogs
@@ -89,6 +93,12 @@ class Scanner:
             for plugin in self._plugins
             for extension in plugin.extensions
         }
+        self._build_files = [
+            (pattern, plugin)
+            for plugin in self._plugins
+            if build_files
+            for pattern in plugin.build_files
+        ]
 
     def walk(
         self, roots: Sequence[Root], on_error: ErrorHandler = _warn
@@ -282,6 +292,9 @@ class Scanner:
         return result.sites
 
     def _plugin_for(self, path: Path) -> LanguagePlugin | None:
+        for pattern, plugin in self._build_files:
+            if fnmatch.fnmatchcase(path.name, pattern):
+                return plugin
         return self._by_extension.get(path.suffix.removeprefix("."))
 
 

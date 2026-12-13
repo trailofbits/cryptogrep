@@ -1550,3 +1550,28 @@ def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         },
         "g": {"1": ref("t", "ConnectionOptions")},
     }
+
+
+def test_build_reads_build_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    graph = write(tmp_path / "lib" / "Lib.symbols.json", "{}")
+    write(tmp_path / "lib" / "other.json", "{}")
+    write(tmp_path / "lib" / "a.h", "int lib_sha256(void);\n")
+    plugin = load_plugin("cpp")
+    monkeypatch.setattr(plugin, "build_files", ("*.symbols.json",))
+    definitions = plugin.definitions
+    read: list[Path] = []
+
+    def recording(
+        path: Path, root: Path, grammar: str | None = None
+    ) -> list[Definition]:
+        read.append(path)
+        if path == graph:
+            return [Definition("Lib", "Lib_hash")]
+        return definitions(path, root, grammar)
+
+    monkeypatch.setattr(plugin, "definitions", recording)
+    result = build_catalog(plugin, tmp_path, "lib", "1.0")
+    assert sorted(p.name for p in read) == ["Lib.symbols.json", "a.h"]
+    assert sorted(json.loads(result.catalog)["modules"]) == ["Lib", "lib/a.h"]

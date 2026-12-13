@@ -48,9 +48,11 @@ class LanguagePlugin(ABC):
         maps each tree-sitter-language-pack grammar the plugin uses to the
         file extensions it parses (the first grammar also parses files
         with other extensions), optionally `separator` (between a type and
-        its members in catalog names, `.` by default) and `library_excludes`, exclude
+        its members in catalog names, `.` by default), `library_excludes`, exclude
         patterns for paths in a library's source that are not part of its
-        API (used to build catalogs)
+        API (used to build catalogs), and `build_files`, patterns for the
+        names of files that describe a library's API, which `build` reads
+        with `definitions` and scans never read (e.g. `*.symbols.json`)
       - `queries/<grammar>.scm` with the tree-sitter queries the plugin
         runs on files of each grammar
       - `__init__.py` defining `Plugin`, a subclass of this class
@@ -85,6 +87,7 @@ class LanguagePlugin(ABC):
         self.library_excludes: tuple[str, ...] = tuple(
             config.get("library_excludes", ())
         )
+        self.build_files: tuple[str, ...] = tuple(config.get("build_files", ()))
         self.fingerprint = fingerprint(directory)
 
     def grammar_of(self, path: Path) -> str:

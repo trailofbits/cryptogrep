@@ -2590,6 +2590,34 @@
             "basis": "symmetric",
             "source": "Bouncy Castle documentation: org.bouncycastle.crypto.prng.ThreadedSeedGenerator (seed bits from thread scheduling jitter)",
             "addition": "in Bouncy Castle 1.87"
+        },
+        "OPRF": {
+            "primitives": [
+                "oprf"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "variants": {
+                "VOPRF": {
+                    "source": "RFC 9497, Section 3.3.2"
+                },
+                "POPRF": {
+                    "source": "RFC 9497, Section 3.3.3"
+                }
+            },
+            "addition": "Oblivious pseudorandom functions over prime-order groups, in swift-crypto's CryptoExtras (P384._VOPRF).",
+            "source": "RFC 9497"
+        },
+        "ARC": {
+            "primitives": [
+                "anonymous-credential"
+            ],
+            "quantum_safe": false,
+            "strength": "curve",
+            "basis": "elliptic-curve",
+            "addition": "Anonymous Rate-Limited Credentials, keyed-verification anonymous credentials, in swift-crypto's CryptoExtras (P256._ARCV1).",
+            "source": "draft-yun-cfrg-arc"
         }
     },
     "curves": {

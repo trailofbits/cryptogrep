@@ -897,6 +897,13 @@ STRENGTH_FACTS |= {
     "EC-ElGamal": ("curve", None, None, None),
     "ISO9796-2": ("modulus", None, None, None),
 }
+# Swift's CryptoExtras (phase 12): oblivious pseudorandom functions and
+# anonymous credentials, both on curves.
+SWIFT_ADDITIONS = {"OPRF", "VOPRF", "POPRF", "ARC"}
+QUANTUM_VULNERABLE |= SWIFT_ADDITIONS
+CURVE_BASED |= SWIFT_ADDITIONS
+FAMILY_STRENGTHS["curve"] |= {"OPRF", "ARC"}
+STRENGTH_FACTS |= {id: ("curve", None, None, None) for id in SWIFT_ADDITIONS}
 KEY_LENGTHS |= {
     "Kalyna": ((128, 256, 512), None),
     "LEA": ((128, 192, 256), None),
@@ -1089,3 +1096,12 @@ def test_java_registry_additions() -> None:
     assert not registry.algorithm("Dual_EC_DRBG").quantum_safe
     for curve, bits in (("secp192k1", 80), ("secp224k1", 112), ("FRP256v1", 128)):
         assert registry.curve(curve).security_bits == bits
+
+
+def test_swift_registry_additions() -> None:
+    registry = default_registry()
+    assert registry.algorithm("VOPRF").family == "OPRF"
+    assert registry.algorithm("POPRF").family == "OPRF"
+    assert registry.algorithm("OPRF").primitives == {"oprf"}
+    assert registry.algorithm("ARC").primitives == {"anonymous-credential"}
+    assert registry.algorithm("RSABSSA").family == "RSA"

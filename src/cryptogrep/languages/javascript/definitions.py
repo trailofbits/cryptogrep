@@ -29,6 +29,9 @@ DECLARATION_SUFFIXES = (".d.ts", ".d.mts", ".d.cts")
 # Result types that hold a value of their first type argument: catalogs
 # record a function's result unwrapped from its promise.
 TRANSPARENT = frozenset({"Promise", "PromiseLike", "Readonly", "NonNullable"})
+# Types with the members of their first type argument, less some:
+# `Omit<DiffieHellman, "setPublicKey">`.
+NARROWING = frozenset({"Omit"})
 # Types that stand for no value: `T | undefined` holds a T.
 NULLISH = frozenset({"null", "undefined", "void", "never"})
 # Types that accept any object: a parameter of such a type has no one type.
@@ -623,14 +626,27 @@ class Definitions:
         )
 
     def type_ref(self, node: tree_sitter.Node | None, scope: _Scope) -> TypeRef | None:
-        """The type a named type expression refers to: `T`, `ns.T`, `G<…>`."""
+        """
+        The type a named type expression refers to: `T`, `ns.T`, `G<…>`, and
+        `T` for `Omit<T, …>`.
+        """
         node = _type(node)
         if node is None:
             return None
         if node.type == "generic_type":
-            node = _field(node, "name")
-            if node is None:
+            name = _field(node, "name")
+            arguments = _field(node, "type_arguments")
+            if name is None:
                 return None
+            text = self.text(name)
+            if (
+                text in NARROWING
+                and arguments is not None
+                and arguments.named_children
+                and self.resolve(text, scope) == TypeRef(GLOBAL, text)
+            ):
+                return self.type_ref(arguments.named_children[0], scope)
+            node = name
         if node.type in ("type_identifier", "identifier"):
             return self.resolve(self.text(node), scope)
         if node.type in ("nested_type_identifier", "member_expression"):

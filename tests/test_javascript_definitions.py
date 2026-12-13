@@ -491,3 +491,37 @@ def test_members_inherited_from_re_exported_type_sources(tmp_path: Path) -> None
     assert {"Sign.write", "Sign.end", "Sign.pipe"} <= symbols
     assert "Sign.read" not in symbols
     assert crypto["returns"]["Hash.end"] == [{"module": "node:crypto", "name": "Hash"}]
+
+
+def test_omit_has_the_members_of_its_type(tmp_path: Path) -> None:
+    root = package(
+        tmp_path / "node",
+        {"name": "@types/node"},
+        {
+            "crypto.d.ts": (
+                'declare module "node:crypto" {\n'
+                "    class DiffieHellman {\n"
+                "        generateKeys(): Buffer;\n"
+                "        setPublicKey(key: Buffer): void;\n"
+                "    }\n"
+                "    const DiffieHellmanGroup: DiffieHellmanGroupConstructor;\n"
+                "    interface DiffieHellmanGroupConstructor {\n"
+                "        new (name: string): DiffieHellmanGroup;\n"
+                "    }\n"
+                '    type DiffieHellmanGroup = Omit<DiffieHellman, "setPublicKey">;\n'
+                "    function getDiffieHellman(name: string): DiffieHellmanGroup;\n"
+                "}\n"
+            )
+        },
+    )
+    found = definitions(root, "crypto.d.ts")
+    assert found["node:crypto:DiffieHellmanGroup"].bases == (
+        TypeRef("node:crypto", "DiffieHellman"),
+    )
+    crypto = json.loads(build_catalog(PLUGIN, root, "Node.js", "1").catalog)["modules"][
+        "node:crypto"
+    ]
+    assert "DiffieHellmanGroup.generateKeys" in crypto["symbols"]
+    assert crypto["returns"]["getDiffieHellman"] == [
+        {"module": "node:crypto", "name": "DiffieHellmanGroup"}
+    ]

@@ -37,9 +37,12 @@ uv run cryptogrep build -l javascript -n Node.js --library-version 26.6.12 \
 # Hashes, HMACs, ciphers and deciphers are transform streams, signers and
 # verifiers writable streams: data written to them is hashed, encrypted or
 # signed. Of the stream methods, only those that pass data on are listed.
+# DiffieHellmanGroup is DiffieHellman without its two setters.
 uv run scripts/catalogs/members.py "$tmp/built.json" --from "$tmp/full.json" \
     --module crypto --add write --add end --add pipe \
-    --remove Sign.pipe --remove Verify.pipe > "$tmp/streams.json"
+    --remove Sign.pipe --remove Verify.pipe \
+    --remove DiffieHellmanGroup.setPublicKey \
+    --remove DiffieHellmanGroup.setPrivateKey > "$tmp/streams.json"
 # TLS sockets and servers declare their event methods themselves; they
 # handle connections, not cryptography.
 uv run scripts/catalogs/members.py "$tmp/streams.json" --module node:tls \

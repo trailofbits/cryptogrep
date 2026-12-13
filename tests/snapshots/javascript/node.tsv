@@ -1181,6 +1181,11 @@ crypto	table evp-digests: 'blake2b-512'	BLAKE2b	hash			primitive=hash	symbol
 crypto	table evp-digests: 'blake2b512'	BLAKE2b	hash			primitive=hash	symbol
 crypto	table evp-digests: 'blake2s-256'	BLAKE2s	hash			primitive=hash	symbol
 crypto	table evp-digests: 'blake2s256'	BLAKE2s	hash			primitive=hash	symbol
+crypto	table evp-digests: 'dss1'	SHA-1	hash			primitive=hash	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-224'	SHA3-224	hash			primitive=hash	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-256'	SHA3-256	hash			primitive=hash	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-384'	SHA3-384	hash			primitive=hash	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-512'	SHA3-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'keccak-224'	Keccak-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'keccak-256'	Keccak-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'keccak-384'	Keccak-384	hash			primitive=hash	symbol
@@ -1189,11 +1194,15 @@ crypto	table evp-digests: 'md2'	MD2	hash			primitive=hash	symbol
 crypto	table evp-digests: 'md4'	MD4	hash			primitive=hash	symbol
 crypto	table evp-digests: 'md5'	MD5	hash			primitive=hash	symbol
 crypto	table evp-digests: 'md5-sha1'	MD5-SHA1	hash			primitive=hash	symbol
+crypto	table evp-digests: 'md5withrsaencryption'	MD5	hash			primitive=hash	symbol
 crypto	table evp-digests: 'mdc2'	MDC2	hash			primitive=hash	symbol
 crypto	table evp-digests: 'ripemd'	RIPEMD-160	hash			primitive=hash	symbol
 crypto	table evp-digests: 'ripemd-160'	RIPEMD-160	hash			primitive=hash	symbol
 crypto	table evp-digests: 'ripemd160'	RIPEMD-160	hash			primitive=hash	symbol
+crypto	table evp-digests: 'ripemd160withrsa'	RIPEMD-160	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rmd160'	RIPEMD-160	hash			primitive=hash	symbol
+crypto	table evp-digests: 'rsa-md5'	MD5	hash			primitive=hash	symbol
+crypto	table evp-digests: 'rsa-ripemd160'	RIPEMD-160	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha1'	SHA-1	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha1-2'	SHA-1	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha224'	SHA-224	hash			primitive=hash	symbol
@@ -1206,6 +1215,7 @@ crypto	table evp-digests: 'rsa-sha384'	SHA-384	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha512'	SHA-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha512/224'	SHA-512-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'rsa-sha512/256'	SHA-512-256	hash			primitive=hash	symbol
+crypto	table evp-digests: 'rsa-sm3'	SM3	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha-1'	SHA-1	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha-224'	SHA-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha-256'	SHA-256	hash			primitive=hash	symbol
@@ -1214,6 +1224,7 @@ crypto	table evp-digests: 'sha-512'	SHA-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha-512/224'	SHA-512-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha-512/256'	SHA-512-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha1'	SHA-1	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha1withrsaencryption'	SHA-1	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha2-224'	SHA-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha2-256'	SHA-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha2-384'	SHA-384	hash			primitive=hash	symbol
@@ -1221,20 +1232,27 @@ crypto	table evp-digests: 'sha2-512'	SHA-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha2-512/224'	SHA-512-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha2-512/256'	SHA-512-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha224'	SHA-224	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha224withrsaencryption'	SHA-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha256'	SHA-256	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha256withrsaencryption'	SHA-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha3-224'	SHA3-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha3-256'	SHA3-256	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha3-384'	SHA3-384	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha3-512'	SHA3-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha384'	SHA-384	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha384withrsaencryption'	SHA-384	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha512'	SHA-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha512-224'	SHA-512-224	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha512-224withrsaencryption'	SHA-512-224	hash			primitive=hash	symbol
 crypto	table evp-digests: 'sha512-256'	SHA-512-256	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha512-256withrsaencryption'	SHA-512-256	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sha512withrsaencryption'	SHA-512	hash			primitive=hash	symbol
 crypto	table evp-digests: 'shake-128'	SHAKE128	XOF			primitive=xof	symbol
 crypto	table evp-digests: 'shake-256'	SHAKE256	XOF			primitive=xof	symbol
 crypto	table evp-digests: 'shake128'	SHAKE128	XOF			primitive=xof	symbol
 crypto	table evp-digests: 'shake256'	SHAKE256	XOF			primitive=xof	symbol
 crypto	table evp-digests: 'sm3'	SM3	hash			primitive=hash	symbol
+crypto	table evp-digests: 'sm3withrsaencryption'	SM3	hash			primitive=hash	symbol
 crypto	table evp-digests: 'ssl3-md5'	MD5	hash			primitive=hash	symbol
 crypto	table evp-digests: 'ssl3-sha1'	SHA-1	hash			primitive=hash	symbol
 crypto	table evp-digests: 'whirlpool'	Whirlpool	hash			primitive=hash	symbol
@@ -1264,6 +1282,11 @@ crypto	table evp-hashes: 'blake2b-512'	RSAES-OAEP-BLAKE2b	public-key encryption	
 crypto	table evp-hashes: 'blake2b512'	RSAES-OAEP-BLAKE2b	public-key encryption			primitive=public-key-encryption;hash=BLAKE2b	symbol
 crypto	table evp-hashes: 'blake2s-256'	RSAES-OAEP-BLAKE2s	public-key encryption			primitive=public-key-encryption;hash=BLAKE2s	symbol
 crypto	table evp-hashes: 'blake2s256'	RSAES-OAEP-BLAKE2s	public-key encryption			primitive=public-key-encryption;hash=BLAKE2s	symbol
+crypto	table evp-hashes: 'dss1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
+crypto	table evp-hashes: 'id-rsassa-pkcs1-v1_5-with-sha3-224'	RSAES-OAEP-SHA3-224	public-key encryption			primitive=public-key-encryption;hash=SHA3-224	symbol
+crypto	table evp-hashes: 'id-rsassa-pkcs1-v1_5-with-sha3-256'	RSAES-OAEP-SHA3-256	public-key encryption			primitive=public-key-encryption;hash=SHA3-256	symbol
+crypto	table evp-hashes: 'id-rsassa-pkcs1-v1_5-with-sha3-384'	RSAES-OAEP-SHA3-384	public-key encryption			primitive=public-key-encryption;hash=SHA3-384	symbol
+crypto	table evp-hashes: 'id-rsassa-pkcs1-v1_5-with-sha3-512'	RSAES-OAEP-SHA3-512	public-key encryption			primitive=public-key-encryption;hash=SHA3-512	symbol
 crypto	table evp-hashes: 'keccak-224'	RSAES-OAEP-Keccak-224	public-key encryption			primitive=public-key-encryption;hash=Keccak-224	symbol
 crypto	table evp-hashes: 'keccak-256'	RSAES-OAEP-Keccak-256	public-key encryption			primitive=public-key-encryption;hash=Keccak-256	symbol
 crypto	table evp-hashes: 'keccak-384'	RSAES-OAEP-Keccak-384	public-key encryption			primitive=public-key-encryption;hash=Keccak-384	symbol
@@ -1272,11 +1295,15 @@ crypto	table evp-hashes: 'md2'	RSAES-OAEP-MD2	public-key encryption			primitive=
 crypto	table evp-hashes: 'md4'	RSAES-OAEP-MD4	public-key encryption			primitive=public-key-encryption;hash=MD4	symbol
 crypto	table evp-hashes: 'md5'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
 crypto	table evp-hashes: 'md5-sha1'	RSAES-OAEP-MD5-SHA1	public-key encryption			primitive=public-key-encryption;hash=MD5-SHA1	symbol
+crypto	table evp-hashes: 'md5withrsaencryption'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
 crypto	table evp-hashes: 'mdc2'	RSAES-OAEP-MDC2	public-key encryption			primitive=public-key-encryption;hash=MDC2	symbol
 crypto	table evp-hashes: 'ripemd'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
 crypto	table evp-hashes: 'ripemd-160'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
 crypto	table evp-hashes: 'ripemd160'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
+crypto	table evp-hashes: 'ripemd160withrsa'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
 crypto	table evp-hashes: 'rmd160'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
+crypto	table evp-hashes: 'rsa-md5'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
+crypto	table evp-hashes: 'rsa-ripemd160'	RSAES-OAEP-RIPEMD-160	public-key encryption			primitive=public-key-encryption;hash=RIPEMD-160	symbol
 crypto	table evp-hashes: 'rsa-sha1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'rsa-sha1-2'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'rsa-sha224'	RSAES-OAEP-SHA-224	public-key encryption			primitive=public-key-encryption;hash=SHA-224	symbol
@@ -1289,6 +1316,7 @@ crypto	table evp-hashes: 'rsa-sha384'	RSAES-OAEP-SHA-384	public-key encryption		
 crypto	table evp-hashes: 'rsa-sha512'	RSAES-OAEP-SHA-512	public-key encryption			primitive=public-key-encryption;hash=SHA-512	symbol
 crypto	table evp-hashes: 'rsa-sha512/224'	RSAES-OAEP-SHA-512-224	public-key encryption			primitive=public-key-encryption;hash=SHA-512-224	symbol
 crypto	table evp-hashes: 'rsa-sha512/256'	RSAES-OAEP-SHA-512-256	public-key encryption			primitive=public-key-encryption;hash=SHA-512-256	symbol
+crypto	table evp-hashes: 'rsa-sm3'	RSAES-OAEP-SM3	public-key encryption			primitive=public-key-encryption;hash=SM3	symbol
 crypto	table evp-hashes: 'sha-1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'sha-224'	RSAES-OAEP-SHA-224	public-key encryption			primitive=public-key-encryption;hash=SHA-224	symbol
 crypto	table evp-hashes: 'sha-256'	RSAES-OAEP-SHA-256	public-key encryption			primitive=public-key-encryption;hash=SHA-256	symbol
@@ -1297,6 +1325,7 @@ crypto	table evp-hashes: 'sha-512'	RSAES-OAEP-SHA-512	public-key encryption			pr
 crypto	table evp-hashes: 'sha-512/224'	RSAES-OAEP-SHA-512-224	public-key encryption			primitive=public-key-encryption;hash=SHA-512-224	symbol
 crypto	table evp-hashes: 'sha-512/256'	RSAES-OAEP-SHA-512-256	public-key encryption			primitive=public-key-encryption;hash=SHA-512-256	symbol
 crypto	table evp-hashes: 'sha1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
+crypto	table evp-hashes: 'sha1withrsaencryption'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'sha2-224'	RSAES-OAEP-SHA-224	public-key encryption			primitive=public-key-encryption;hash=SHA-224	symbol
 crypto	table evp-hashes: 'sha2-256'	RSAES-OAEP-SHA-256	public-key encryption			primitive=public-key-encryption;hash=SHA-256	symbol
 crypto	table evp-hashes: 'sha2-384'	RSAES-OAEP-SHA-384	public-key encryption			primitive=public-key-encryption;hash=SHA-384	symbol
@@ -1304,20 +1333,27 @@ crypto	table evp-hashes: 'sha2-512'	RSAES-OAEP-SHA-512	public-key encryption			p
 crypto	table evp-hashes: 'sha2-512/224'	RSAES-OAEP-SHA-512-224	public-key encryption			primitive=public-key-encryption;hash=SHA-512-224	symbol
 crypto	table evp-hashes: 'sha2-512/256'	RSAES-OAEP-SHA-512-256	public-key encryption			primitive=public-key-encryption;hash=SHA-512-256	symbol
 crypto	table evp-hashes: 'sha224'	RSAES-OAEP-SHA-224	public-key encryption			primitive=public-key-encryption;hash=SHA-224	symbol
+crypto	table evp-hashes: 'sha224withrsaencryption'	RSAES-OAEP-SHA-224	public-key encryption			primitive=public-key-encryption;hash=SHA-224	symbol
 crypto	table evp-hashes: 'sha256'	RSAES-OAEP-SHA-256	public-key encryption			primitive=public-key-encryption;hash=SHA-256	symbol
+crypto	table evp-hashes: 'sha256withrsaencryption'	RSAES-OAEP-SHA-256	public-key encryption			primitive=public-key-encryption;hash=SHA-256	symbol
 crypto	table evp-hashes: 'sha3-224'	RSAES-OAEP-SHA3-224	public-key encryption			primitive=public-key-encryption;hash=SHA3-224	symbol
 crypto	table evp-hashes: 'sha3-256'	RSAES-OAEP-SHA3-256	public-key encryption			primitive=public-key-encryption;hash=SHA3-256	symbol
 crypto	table evp-hashes: 'sha3-384'	RSAES-OAEP-SHA3-384	public-key encryption			primitive=public-key-encryption;hash=SHA3-384	symbol
 crypto	table evp-hashes: 'sha3-512'	RSAES-OAEP-SHA3-512	public-key encryption			primitive=public-key-encryption;hash=SHA3-512	symbol
 crypto	table evp-hashes: 'sha384'	RSAES-OAEP-SHA-384	public-key encryption			primitive=public-key-encryption;hash=SHA-384	symbol
+crypto	table evp-hashes: 'sha384withrsaencryption'	RSAES-OAEP-SHA-384	public-key encryption			primitive=public-key-encryption;hash=SHA-384	symbol
 crypto	table evp-hashes: 'sha512'	RSAES-OAEP-SHA-512	public-key encryption			primitive=public-key-encryption;hash=SHA-512	symbol
 crypto	table evp-hashes: 'sha512-224'	RSAES-OAEP-SHA-512-224	public-key encryption			primitive=public-key-encryption;hash=SHA-512-224	symbol
+crypto	table evp-hashes: 'sha512-224withrsaencryption'	RSAES-OAEP-SHA-512-224	public-key encryption			primitive=public-key-encryption;hash=SHA-512-224	symbol
 crypto	table evp-hashes: 'sha512-256'	RSAES-OAEP-SHA-512-256	public-key encryption			primitive=public-key-encryption;hash=SHA-512-256	symbol
+crypto	table evp-hashes: 'sha512-256withrsaencryption'	RSAES-OAEP-SHA-512-256	public-key encryption			primitive=public-key-encryption;hash=SHA-512-256	symbol
+crypto	table evp-hashes: 'sha512withrsaencryption'	RSAES-OAEP-SHA-512	public-key encryption			primitive=public-key-encryption;hash=SHA-512	symbol
 crypto	table evp-hashes: 'shake-128'	RSAES-OAEP-SHAKE128	public-key encryption			primitive=public-key-encryption;hash=SHAKE128	symbol
 crypto	table evp-hashes: 'shake-256'	RSAES-OAEP-SHAKE256	public-key encryption			primitive=public-key-encryption;hash=SHAKE256	symbol
 crypto	table evp-hashes: 'shake128'	RSAES-OAEP-SHAKE128	public-key encryption			primitive=public-key-encryption;hash=SHAKE128	symbol
 crypto	table evp-hashes: 'shake256'	RSAES-OAEP-SHAKE256	public-key encryption			primitive=public-key-encryption;hash=SHAKE256	symbol
 crypto	table evp-hashes: 'sm3'	RSAES-OAEP-SM3	public-key encryption			primitive=public-key-encryption;hash=SM3	symbol
+crypto	table evp-hashes: 'sm3withrsaencryption'	RSAES-OAEP-SM3	public-key encryption			primitive=public-key-encryption;hash=SM3	symbol
 crypto	table evp-hashes: 'ssl3-md5'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
 crypto	table evp-hashes: 'ssl3-sha1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'whirlpool'	RSAES-OAEP-Whirlpool	public-key encryption			primitive=public-key-encryption;hash=Whirlpool	symbol

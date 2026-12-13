@@ -59,6 +59,26 @@ def test_rsa_digest_names_give_the_hash(tmp_path: Path) -> None:
     assert hashes(tmp_path, source) == ["SHA-256"]
 
 
+@pytest.mark.parametrize(
+    ("name", "hash"),
+    [
+        ("sha256WithRSAEncryption", "SHA-256"),
+        ("SHA512-224WITHRSAENCRYPTION", "SHA-512-224"),
+        ("id-rsassa-pkcs1-v1_5-with-sha3-384", "SHA3-384"),
+        ("md5WithRSAEncryption", "MD5"),
+        ("RSA-MD5", "MD5"),
+        ("ripemd160WithRSA", "RIPEMD-160"),
+        ("RSA-SM3", "SM3"),
+        ("DSS1", "SHA-1"),
+    ],
+)
+def test_signature_digest_names_give_the_hash(
+    tmp_path: Path, name: str, hash: str
+) -> None:
+    source = f'import {{ createVerify }} from "node:crypto";\ncreateVerify("{name}");\n'
+    assert hashes(tmp_path, source) == [hash]
+
+
 def test_ed25519_has_no_separate_hash(tmp_path: Path) -> None:
     source = 'await crypto.subtle.sign("Ed25519", key, data);\n'
     assert hashes(tmp_path, source) == [None]

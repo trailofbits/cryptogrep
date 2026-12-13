@@ -20,6 +20,7 @@ void f(RSA *r, BIGNUM *e, EVP_MD_CTX *ctx, EVP_CIPHER_CTX *cctx, EVP_PKEY_CTX *p
   EVP_get_digestbyname("sha256");  // expect: SHA-256 | hash | |
   EVP_MD_fetch(NULL, "SHA2-256", NULL);  // expect: SHA-256 | hash | |
   EVP_get_digestbyname("RSA-SHA256");  // expect: SHA-256 | hash | |
+  EVP_get_digestbyname("sha256WithRSAEncryption");  // expect: SHA-256 | hash | |
   EVP_PKEY_CTX_set_rsa_oaep_md_name(pctx, "RSA-SHA512/256", NULL);  // expect: RSAES-OAEP-SHA-512-256 | public-key encryption | configure |
   EVP_MD_fetch(NULL, "SHAKE128", NULL);  // expect: SHAKE128 | XOF | |
   EVP_MAC_fetch(NULL, "HMAC", NULL);  // expect: HMAC | MAC | |

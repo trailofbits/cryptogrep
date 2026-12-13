@@ -32019,6 +32019,26 @@
                     "algorithm": "BLAKE2s",
                     "primitive": "hash"
                 },
+                "DSS1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-224": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
                 "KECCAK-224": {
                     "algorithm": "Keccak-224",
                     "primitive": "hash"
@@ -32051,6 +32071,10 @@
                     "algorithm": "MD5-SHA1",
                     "primitive": "hash"
                 },
+                "md5WithRSAEncryption": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
                 "MDC2": {
                     "algorithm": "MDC2",
                     "primitive": "hash"
@@ -32067,7 +32091,19 @@
                     "algorithm": "RIPEMD-160",
                     "primitive": "hash"
                 },
+                "ripemd160WithRSA": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
                 "RMD160": {
+                    "algorithm": "RIPEMD-160",
+                    "primitive": "hash"
+                },
+                "RSA-MD5": {
+                    "algorithm": "MD5",
+                    "primitive": "hash"
+                },
+                "RSA-RIPEMD160": {
                     "algorithm": "RIPEMD-160",
                     "primitive": "hash"
                 },
@@ -32119,6 +32155,10 @@
                     "algorithm": "SHA-512-256",
                     "primitive": "hash"
                 },
+                "RSA-SM3": {
+                    "algorithm": "SM3",
+                    "primitive": "hash"
+                },
                 "SHA-1": {
                     "algorithm": "SHA-1",
                     "primitive": "hash"
@@ -32151,6 +32191,10 @@
                     "algorithm": "SHA-1",
                     "primitive": "hash"
                 },
+                "sha1WithRSAEncryption": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
                 "SHA2-224": {
                     "algorithm": "SHA-224",
                     "primitive": "hash"
@@ -32179,7 +32223,15 @@
                     "algorithm": "SHA-224",
                     "primitive": "hash"
                 },
+                "sha224WithRSAEncryption": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
                 "SHA256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "sha256WithRSAEncryption": {
                     "algorithm": "SHA-256",
                     "primitive": "hash"
                 },
@@ -32203,6 +32255,10 @@
                     "algorithm": "SHA-384",
                     "primitive": "hash"
                 },
+                "sha384WithRSAEncryption": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
                 "SHA512": {
                     "algorithm": "SHA-512",
                     "primitive": "hash"
@@ -32211,8 +32267,20 @@
                     "algorithm": "SHA-512-224",
                     "primitive": "hash"
                 },
+                "sha512-224WithRSAEncryption": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
                 "SHA512-256": {
                     "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha512-256WithRSAEncryption": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
+                "sha512WithRSAEncryption": {
+                    "algorithm": "SHA-512",
                     "primitive": "hash"
                 },
                 "SHAKE-128": {
@@ -32232,6 +32300,10 @@
                     "primitive": "xof"
                 },
                 "SM3": {
+                    "algorithm": "SM3",
+                    "primitive": "hash"
+                },
+                "sm3WithRSAEncryption": {
                     "algorithm": "SM3",
                     "primitive": "hash"
                 },
@@ -32517,6 +32589,21 @@
                 "BLAKE2s256": {
                     "hash": "BLAKE2s"
                 },
+                "DSS1": {
+                    "hash": "SHA-1"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-224": {
+                    "hash": "SHA3-224"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-256": {
+                    "hash": "SHA3-256"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-384": {
+                    "hash": "SHA3-384"
+                },
+                "id-rsassa-pkcs1-v1_5-with-sha3-512": {
+                    "hash": "SHA3-512"
+                },
                 "KECCAK-224": {
                     "hash": "Keccak-224"
                 },
@@ -32541,6 +32628,9 @@
                 "MD5-SHA1": {
                     "hash": "MD5-SHA1"
                 },
+                "md5WithRSAEncryption": {
+                    "hash": "MD5"
+                },
                 "MDC2": {
                     "hash": "MDC2"
                 },
@@ -32553,7 +32643,16 @@
                 "RIPEMD160": {
                     "hash": "RIPEMD-160"
                 },
+                "ripemd160WithRSA": {
+                    "hash": "RIPEMD-160"
+                },
                 "RMD160": {
+                    "hash": "RIPEMD-160"
+                },
+                "RSA-MD5": {
+                    "hash": "MD5"
+                },
+                "RSA-RIPEMD160": {
                     "hash": "RIPEMD-160"
                 },
                 "RSA-SHA1": {
@@ -32592,6 +32691,9 @@
                 "RSA-SHA512/256": {
                     "hash": "SHA-512-256"
                 },
+                "RSA-SM3": {
+                    "hash": "SM3"
+                },
                 "SHA-1": {
                     "hash": "SHA-1"
                 },
@@ -32616,6 +32718,9 @@
                 "SHA1": {
                     "hash": "SHA-1"
                 },
+                "sha1WithRSAEncryption": {
+                    "hash": "SHA-1"
+                },
                 "SHA2-224": {
                     "hash": "SHA-224"
                 },
@@ -32637,7 +32742,13 @@
                 "SHA224": {
                     "hash": "SHA-224"
                 },
+                "sha224WithRSAEncryption": {
+                    "hash": "SHA-224"
+                },
                 "SHA256": {
+                    "hash": "SHA-256"
+                },
+                "sha256WithRSAEncryption": {
                     "hash": "SHA-256"
                 },
                 "SHA3-224": {
@@ -32655,14 +32766,26 @@
                 "SHA384": {
                     "hash": "SHA-384"
                 },
+                "sha384WithRSAEncryption": {
+                    "hash": "SHA-384"
+                },
                 "SHA512": {
                     "hash": "SHA-512"
                 },
                 "SHA512-224": {
                     "hash": "SHA-512-224"
                 },
+                "sha512-224WithRSAEncryption": {
+                    "hash": "SHA-512-224"
+                },
                 "SHA512-256": {
                     "hash": "SHA-512-256"
+                },
+                "sha512-256WithRSAEncryption": {
+                    "hash": "SHA-512-256"
+                },
+                "sha512WithRSAEncryption": {
+                    "hash": "SHA-512"
                 },
                 "SHAKE-128": {
                     "hash": "SHAKE128"
@@ -32677,6 +32800,9 @@
                     "hash": "SHAKE256"
                 },
                 "SM3": {
+                    "hash": "SM3"
+                },
+                "sm3WithRSAEncryption": {
                     "hash": "SM3"
                 },
                 "SSL3-MD5": {

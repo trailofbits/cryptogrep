@@ -334,6 +334,7 @@ SNAPSHOTTED = [
     ("swift", "cryptokit"),
     ("swift", "cryptoextras"),
     ("swift", "commoncrypto"),
+    ("swift", "security"),
 ]
 
 

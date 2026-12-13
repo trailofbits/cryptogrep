@@ -164,8 +164,24 @@ class _Resolver:
         found = [c]
         for effect in effects + key_lengths:
             found = [result for one in found for result in effect(one)]
+        found = [self.settled(one) for one in found]
         shown = tuple(evidence)
         return [Resolved(hit, one, columns(one, self.registry), shown) for one in found]
+
+    def settled(self, c: Classification) -> Classification:
+        """
+        `c` once all its arguments are read: a fact that still waits for an
+        argument or the receiver does not apply if the algorithm cannot have
+        it (the curve of the key that `Ed25519` signs with).
+        """
+        dropped = {
+            name: None
+            for name, value in _facts(c).items()
+            if isinstance(value, Unknown)
+            and value.reason in UNRESOLVED
+            and _cannot_have(self.registry, c, name)
+        }
+        return dataclasses.replace(c, **dropped) if dropped else c
 
     def value(
         self,

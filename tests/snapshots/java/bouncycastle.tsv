@@ -9987,7 +9987,7 @@ org.bouncycastle.operator	table bc-macs: 'hmacsha512-224'	HMAC-SHA-512-224	MAC		
 org.bouncycastle.operator	table bc-macs: 'hmacsha512-256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P256-SHA256'	ECDSA-P-256-SHA-256	signature		128	primitive=signature;curve=P-256;hash=SHA-256	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P384-SHA384'	ECDSA-P-384-SHA-384	signature		192	primitive=signature;curve=P-384;hash=SHA-384	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'Ed25519'	Ed25519	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'Ed25519'	Ed25519	signature		128	primitive=signature	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
@@ -10055,8 +10055,8 @@ org.bouncycastle.operator	table bc-signatures: 'dilithium3'	Dilithium3	signature
 org.bouncycastle.operator	table bc-signatures: 'dilithium5'	Dilithium5	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'dsawithsha1'	DSA-SHA-1	signature			primitive=signature;hash=SHA-1	symbol
 org.bouncycastle.operator	table bc-signatures: 'ecdsawithsha1'	ECDSA-SHA-1	signature			primitive=signature;hash=SHA-1	symbol
-org.bouncycastle.operator	table bc-signatures: 'ed25519'	Ed25519	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator	table bc-signatures: 'ed448'	Ed448	signature		224	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'ed25519'	Ed25519	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'ed448'	Ed448	signature		224	primitive=signature	symbol
 org.bouncycastle.operator	table bc-signatures: 'falcon-1024'	Falcon-1024	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'falcon-512'	Falcon-512	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'gost3411-2012-256withecgost3410-2012-256'	GOSTR3410-2012-GOSTR3411-2012	signature			primitive=signature;hash=GOSTR3411-2012	symbol

@@ -60,10 +60,12 @@
             "source": "FIPS 186-5",
             "variants": {
                 "Ed25519": {
-                    "curve": "Edwards25519"
+                    "curve": "Edwards25519",
+                    "hash": "SHA-512"
                 },
                 "Ed448": {
-                    "curve": "Edwards448"
+                    "curve": "Edwards448",
+                    "hash": "SHAKE256"
                 }
             },
             "basis": "elliptic-curve"

@@ -1211,3 +1211,65 @@ def test_schema_messages_for_properties(rule: dict[str, Any], message: str) -> N
     assert error({"Get": {"algorithm": unknown(1), "arguments": {"1": rule}}}) == (
         f"'f.json': {message}"
     )
+
+
+# Facts the chosen algorithm cannot have -------------------------------------
+
+SIGN = {
+    "primitive": ["mac", "signature"],
+    "operation": "sign",
+    "algorithm": unknown(1),
+    "hash": unknown(1),
+    "key_bits": unknown(2),
+    "curve": unknown(2),
+    "arguments": {
+        "1": {
+            "strings": {
+                "Ed25519": {"algorithm": "Ed25519", "primitive": "signature"},
+                "Ed448": {"algorithm": "Ed448", "primitive": "signature"},
+                "ECDSA": {"algorithm": "ECDSA", "primitive": "signature"},
+            }
+        }
+    },
+}
+
+
+def signed(name: str, *rest: Argument | None) -> Classification:
+    catalog = catalog_with({"Get": SIGN})
+    [[found]] = resolve(catalog, [call("Get", Literal(name), *rest)])
+    assert found.classification is not None
+    return found.classification
+
+
+@pytest.mark.parametrize("name", ["Ed25519", "Ed448"])
+def test_an_algorithm_that_fixes_its_hash_and_curve_drops_them(name: str) -> None:
+    # The key, argument 2, is not read: its curve and key length do not
+    # apply to an algorithm that fixes its curve, nor a hash to one that
+    # fixes its hash.
+    c = signed(name, None)
+    assert (c.hash, c.curve, c.key_bits) == (None, None, None)
+    c = signed(name)
+    assert (c.hash, c.curve, c.key_bits) == (None, None, None)
+
+
+def test_facts_the_algorithm_can_have_stay_selected() -> None:
+    c = signed("ECDSA", None)
+    assert c.hash == Unknown("selected-by-argument", 1)
+    assert c.curve == Unknown("selected-by-argument", 2)
+    # ECDSA's curve gives its key length.
+    assert c.key_bits is None
+
+
+def test_a_receiver_fact_the_algorithm_cannot_have_is_dropped() -> None:
+    catalog = catalog_with(
+        {
+            "Get": {
+                "algorithm": "Ed25519",
+                "operation": "sign",
+                "hash": {"unknown": "selected-by-receiver"},
+            }
+        }
+    )
+    [[found]] = resolve(catalog, [call("Get")])
+    assert found.classification is not None
+    assert found.classification.hash is None

@@ -80,6 +80,10 @@ follow values through method calls and fields.
     `Class<T>` parameter.
   - For JavaScript, `build` writes it for overloads that take fixed strings:
     `createCipheriv("aes-256-gcm", key, iv)` returns a `CipherGCM`.
+  - With `"case": "insensitive"`, strings match in any case.
+    `build --any-case PATTERN` sets it. Example: Node.js passes cipher names
+    to OpenSSL, so `createCipheriv("AES-256-GCM", ...)` returns a
+    `CipherGCM`.
 - `parameter_types`: for a function, method or type (its constructor), the
   one type that an object passed at a position has, by position. Example:
   `"connect": {"1": {"module": "node:tls", "name": "ConnectionOptions"}}`.

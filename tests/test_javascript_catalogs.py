@@ -79,6 +79,20 @@ def test_signature_digest_names_give_the_hash(
     assert hashes(tmp_path, source) == [hash]
 
 
+def test_result_type_by_name_ignores_case(tmp_path: Path) -> None:
+    path = tmp_path / "main.ts"
+    path.write_text(
+        'import { createCipheriv } from "node:crypto";\n'
+        'createCipheriv("AES-256-GCM", k, iv).getAuthTag();\n',
+        encoding="utf-8",
+    )
+    findings = create_scanner(["javascript"]).scan([path]).findings
+    assert [(f.symbol, f.columns.algorithm) for f in findings] == [
+        ("CipherGCM.getAuthTag", "AES-256-GCM"),
+        ("createCipheriv", "AES-256-GCM"),
+    ]
+
+
 def test_ed25519_has_no_separate_hash(tmp_path: Path) -> None:
     source = 'await crypto.subtle.sign("Ed25519", key, data);\n'
     assert hashes(tmp_path, source) == [None]

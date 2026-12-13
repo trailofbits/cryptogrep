@@ -232,6 +232,21 @@ def test_returns_by_argument_value() -> None:
     assert catalog.returns(symbol("D.Other", PKG), [None, "x"]) == ()
 
 
+def test_returns_by_argument_value_in_any_case() -> None:
+    data = json.loads(json.dumps(ARGUMENT_RETURNS))
+    data["modules"][PKG]["argument_returns"]["New"]["case"] = "insensitive"
+    data["modules"][PKG]["argument_returns"]["New"]["strings"] = {
+        "Aes-X": [ref(PKG, "X"), None]
+    }
+    catalog = Catalog()
+    catalog.add_symbols(data, "test")
+    new, x = symbol("New", PKG), symbol("X", PKG)
+    assert catalog.returns(new, ["k", "AES-X"]) == (x, None)
+    assert catalog.returns(new, ["k", "aes-x"]) == (x, None)
+    assert catalog.returns(new, ["k", 7]) == (x, None)
+    assert catalog.returns(new, ["k", "x"]) == (symbol("D", PKG), None)
+
+
 @pytest.mark.parametrize(
     ("table", "message"),
     [
@@ -281,6 +296,16 @@ def test_argument_returns_schema(table: object) -> None:
     assert str(e.value).endswith(ARGUMENT_RETURNS_ERROR)
 
 
+def test_argument_returns_case_schema() -> None:
+    data = json.loads(json.dumps(ARGUMENT_RETURNS))
+    data["modules"][PKG]["argument_returns"]["New"]["case"] = "sensitive"
+    with pytest.raises(CatalogError) as e:
+        Catalog().add_symbols(data, "'f.json'")
+    assert str(e.value) == (
+        f"'f.json': modules.{PKG}.argument_returns.New.case: must be \"insensitive\""
+    )
+
+
 def test_argument_returns_need_the_argument() -> None:
     data = json.loads(json.dumps(ARGUMENT_RETURNS))
     data["modules"][PKG]["argument_returns"] = {"New": {"strings": {"a": []}}}
@@ -311,6 +336,7 @@ def test_dump_catalog_keeps_argument_returns() -> None:
             "argument_returns": {
                 "New": {
                     "argument": 2,
+                    "case": "insensitive",
                     "constants": {"ModeX": [TypeRef(PKG, "X"), None]},
                 }
             },
@@ -318,7 +344,11 @@ def test_dump_catalog_keeps_argument_returns() -> None:
     }
     dumped = json.loads(dump_catalog("pkg", modules))["modules"][PKG]
     assert dumped["argument_returns"] == {
-        "New": {"argument": 2, "constants": {"ModeX": [ref(PKG, "X"), None]}}
+        "New": {
+            "argument": 2,
+            "case": "insensitive",
+            "constants": {"ModeX": [ref(PKG, "X"), None]},
+        }
     }
 
 

@@ -32071,6 +32071,54 @@
                     "algorithm": "RIPEMD-160",
                     "primitive": "hash"
                 },
+                "RSA-SHA1": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "RSA-SHA1-2": {
+                    "algorithm": "SHA-1",
+                    "primitive": "hash"
+                },
+                "RSA-SHA224": {
+                    "algorithm": "SHA-224",
+                    "primitive": "hash"
+                },
+                "RSA-SHA256": {
+                    "algorithm": "SHA-256",
+                    "primitive": "hash"
+                },
+                "RSA-SHA3-224": {
+                    "algorithm": "SHA3-224",
+                    "primitive": "hash"
+                },
+                "RSA-SHA3-256": {
+                    "algorithm": "SHA3-256",
+                    "primitive": "hash"
+                },
+                "RSA-SHA3-384": {
+                    "algorithm": "SHA3-384",
+                    "primitive": "hash"
+                },
+                "RSA-SHA3-512": {
+                    "algorithm": "SHA3-512",
+                    "primitive": "hash"
+                },
+                "RSA-SHA384": {
+                    "algorithm": "SHA-384",
+                    "primitive": "hash"
+                },
+                "RSA-SHA512": {
+                    "algorithm": "SHA-512",
+                    "primitive": "hash"
+                },
+                "RSA-SHA512/224": {
+                    "algorithm": "SHA-512-224",
+                    "primitive": "hash"
+                },
+                "RSA-SHA512/256": {
+                    "algorithm": "SHA-512-256",
+                    "primitive": "hash"
+                },
                 "SHA-1": {
                     "algorithm": "SHA-1",
                     "primitive": "hash"
@@ -32507,6 +32555,42 @@
                 },
                 "RMD160": {
                     "hash": "RIPEMD-160"
+                },
+                "RSA-SHA1": {
+                    "hash": "SHA-1"
+                },
+                "RSA-SHA1-2": {
+                    "hash": "SHA-1"
+                },
+                "RSA-SHA224": {
+                    "hash": "SHA-224"
+                },
+                "RSA-SHA256": {
+                    "hash": "SHA-256"
+                },
+                "RSA-SHA3-224": {
+                    "hash": "SHA3-224"
+                },
+                "RSA-SHA3-256": {
+                    "hash": "SHA3-256"
+                },
+                "RSA-SHA3-384": {
+                    "hash": "SHA3-384"
+                },
+                "RSA-SHA3-512": {
+                    "hash": "SHA3-512"
+                },
+                "RSA-SHA384": {
+                    "hash": "SHA-384"
+                },
+                "RSA-SHA512": {
+                    "hash": "SHA-512"
+                },
+                "RSA-SHA512/224": {
+                    "hash": "SHA-512-224"
+                },
+                "RSA-SHA512/256": {
+                    "hash": "SHA-512-256"
                 },
                 "SHA-1": {
                     "hash": "SHA-1"

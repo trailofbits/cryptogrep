@@ -1439,6 +1439,22 @@ def test_literal_overloads_make_argument_returns(
     assert modules["c"]["returns"] == {"createCipheriv": [ref("c", "Cipheriv")]}
 
 
+def test_parameter_type_with_an_unlisted_member_is_unknown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    options = TypeRef("t", "Options")
+    hidden = TypeRef("t", "Hidden")
+    files = {
+        "t.py": [
+            Definition("t", "Options", is_type=True),
+            Definition("t", "Hidden", is_type=True, private=True),
+            Definition("t", "f", parameter_types=(frozenset({options, hidden}),)),
+        ]
+    }
+    modules = build_definitions(tmp_path, monkeypatch, files)
+    assert "parameter_types" not in modules["t"]
+
+
 def test_parameter_types_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     options = TypeRef("t", "ConnectionOptions")
     other = TypeRef("t", "Other")

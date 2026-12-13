@@ -839,6 +839,13 @@ def _resolve_reexports(
         # type, but types based on it get its members.
         return ref if base or key not in merged else None
 
+    def rewrite_types(types: frozenset[TypeRef] | None) -> frozenset[TypeRef] | None:
+        """The types a parameter takes: unknown if one of them is not listed."""
+        if types is None:
+            return None
+        found = [rewrite(t) for t in types]
+        return None if None in found else frozenset(filter(None, found))
+
     def rewritten(d: Definition, module: str, name: str) -> Definition:
         return dataclasses.replace(
             d,
@@ -852,10 +859,7 @@ def _resolve_reexports(
             literal_parameters=tuple(
                 (p, v, rewrite(r)) for p, v, r in d.literal_parameters
             ),
-            parameter_types=tuple(
-                None if t is None else frozenset(filter(None, map(rewrite, t)))
-                for t in d.parameter_types
-            ),
+            parameter_types=tuple(map(rewrite_types, d.parameter_types)),
         )
 
     result: list[Definition] = []

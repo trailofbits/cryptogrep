@@ -55,6 +55,8 @@ def test_security_catalog() -> None:
     entry = module("Security")
     assert entry["version"] == VERSION
     assert {"Foundation", "UIKit", "SwiftUI", "Security"} <= set(entry["paths"])
+    # A developer framework: test files that import only XCTest.
+    assert "XCTest" in entry["paths"]
     assert "CryptoKit" not in entry["paths"]
     catalog = swift_catalog()
     sec = "Security"

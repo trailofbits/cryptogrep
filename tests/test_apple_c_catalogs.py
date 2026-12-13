@@ -24,7 +24,11 @@ def module(name: str) -> tuple[str, dict[str, Any]]:
 def test_security_c_catalog() -> None:
     key, entry = module("Security")
     assert key == "Security/Security.h"
-    assert {"Security/SecKey.h", "Foundation/Foundation.h"} <= set(entry["paths"])
+    assert {
+        "Security/SecKey.h",
+        "Foundation/Foundation.h",
+        "XCTest/XCTest.h",
+    } <= set(entry["paths"])
     for name in (
         "SecKeyCreateRandomKey",
         "kSecKeyAlgorithmRSASignatureRaw",

@@ -209,7 +209,39 @@ def test_receiver_lambda_lookup_order(tmp_path: Path) -> None:
         "  g(iv, blockSize)\n"
         "}"
     )
-    assert names(tmp_path, body) == ["Cipher.getInstance", "Cipher.getIV"]
+    # A local wins over a member of an implicit receiver.
+    assert names(tmp_path, body) == ["Cipher.getInstance"]
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        'val iv = 1\nwith(Cipher.getInstance("A")) { g(iv) }',
+        'val iv = 1\nCipher.getInstance("A").run { g(iv) }',
+        'val iv = 1\nCipher.getInstance("A").apply { run { g(iv) } }',
+        "val iv = 1\nobject : Cipher() { fun h() = g(iv) }",
+        "val iv = 1\nclass L : Cipher() { fun h() = g(iv) }",
+    ],
+)
+def test_local_wins_over_receiver_member(tmp_path: Path, body: str) -> None:
+    assert "Cipher.getIV" not in names(tmp_path, body)
+
+
+def test_local_function_wins_over_receiver_member(tmp_path: Path) -> None:
+    body = 'fun doFinal() = 1\nCipher.getInstance("A").apply { doFinal() }'
+    assert names(tmp_path, body) == ["Cipher.getInstance"]
+
+
+def test_receiver_member_wins_over_file_property(tmp_path: Path) -> None:
+    code = 'val iv = 1\nfun f() = Cipher.getInstance("A").run { g(iv) }'
+    assert file_names(tmp_path, code) == ["Cipher.getInstance", "Cipher.getIV"]
+
+
+def test_inner_receiver_wins_over_class_member(tmp_path: Path) -> None:
+    code = (
+        'class A(val iv: Int) {\n  fun f() = Cipher.getInstance("A").run { g(iv) }\n}'
+    )
+    assert file_names(tmp_path, code) == ["Cipher.getInstance", "Cipher.getIV"]
 
 
 def test_setter_in_apply(tmp_path: Path) -> None:

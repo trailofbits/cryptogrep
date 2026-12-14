@@ -33,6 +33,7 @@ from ...model import (
 )
 from ...scopes import (
     UNKNOWN,
+    Binding,
     LocalFunction,
     LocalType,
     Scope,
@@ -2089,12 +2090,15 @@ class Walker:
     def first_name(self, node: Node, scope: Scope) -> Ref:
         """
         A simple name in an expression: a local, a member of an implicit
-        receiver, a type of the file, an imported name, or else a package.
+        receiver, a type or property of the file, an imported name, or else
+        a package.
         """
         name = self.text(node)
+        binding = self.local(name, scope, Value)
         current: Scope | None = scope
         while current is not None:
-            binding = current.get(name)
+            if current.parent is None:
+                binding = binding or current.get(name)
             if isinstance(binding, Value):
                 if binding.known is not None:
                     self.values[_key(node)] = binding.known
@@ -2115,6 +2119,22 @@ class Walker:
                 return TypeName(imported)
             return self.field_read(imported, node)
         return Package(name)
+
+    def local(
+        self, name: str, scope: Scope, kinds: type | tuple[type, ...]
+    ) -> Binding | None:
+        """
+        The local binding of `name` of one of `kinds` in `scope` or an
+        enclosing function, lambda or block, if any. A local wins over the
+        members of every implicit receiver; the file's own bindings do not.
+        """
+        current: Scope | None = scope
+        while current is not None and current.parent is not None:
+            binding = current.get(name)
+            if isinstance(binding, kinds):
+                return binding
+            current = current.parent
+        return None
 
     def implicit_owners(self, receiver: Receiver) -> list[Type]:
         """
@@ -2441,9 +2461,11 @@ class Walker:
         type.
         """
         name = self.text(node)
+        binding = self.local(name, scope, (LocalFunction, Value))
         current: Scope | None = scope
         while current is not None:
-            binding = current.get(name)
+            if current.parent is None:
+                binding = binding or current.get(name)
             if isinstance(binding, LocalFunction):
                 return binding, None
             if isinstance(binding, Value):

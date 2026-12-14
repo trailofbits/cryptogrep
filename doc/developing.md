@@ -219,9 +219,9 @@ use:
   followed; a member of a type wins over an extension of the same name.
 - The standard library's `let`, `also`, `apply`, `run`, `with`, `use`,
   `takeIf`, `takeUnless` and `by lazy` are known, unless a function of
-  the file or an import of that name hides them. In a lambda with a
-  receiver, a name is looked up in the lambda's own locals, then in the
-  receiver's members, then outward.
+  the file or an import of that name hides them. A local variable,
+  parameter or local function wins over a member of an implicit receiver;
+  among receivers, the innermost wins.
 - Argument values: literals, templates and `+` joins of known parts,
   `const val`s and `val`s that cannot be overridden, local `val`s, and
   local `var`s that are never assigned. A library constant gives its

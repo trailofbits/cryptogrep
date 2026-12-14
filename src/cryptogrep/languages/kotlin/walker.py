@@ -1450,6 +1450,9 @@ class Walker:
             return Value((yield from _nested(self.when_expression(node, scope))))
         if kind == "try_expression":
             return Value((yield from _nested(self.try_expression(node, scope))))
+        if kind == "for_statement":
+            yield from _nested(self.for_statement(node, scope))
+            return None
         if kind == "elvis_expression":
             types: list[Type | None] = []
             for child in _named(node):
@@ -1756,6 +1759,34 @@ class Walker:
                 if statements is not None:
                     yield from _nested(self.statements_of(statements, scope))
         return _join(types)
+
+    def for_statement(self, node: Node, scope: Scope) -> Steps[None]:
+        """
+        `for (x in xs) …`: the iterable is walked in `scope`, and the loop
+        variables are bound in the body's scope with their declared types.
+        An untyped loop variable is unknown: element types are not tracked.
+        """
+        inner = Scope(scope)
+        body = None
+        for child in _named(node):
+            if child.type == "variable_declaration":
+                self.loop_variable(child, inner)
+            elif child.type == "multi_variable_declaration":
+                for item in _named(child):
+                    self.loop_variable(item, inner)
+            elif child.type == "control_structure_body":
+                body = child
+            else:
+                yield from _nested(self.evaluate(child, scope))
+        yield from _nested(self.statements_of(body, inner))
+
+    def loop_variable(self, node: Node, scope: Scope) -> None:
+        """Binds the loop variable `node` (`x` or `x: T`) in `scope`."""
+        name = _child(node, "simple_identifier")
+        type_node = next((c for c in _named(node) if c.type in TYPE_NODES), None)
+        found = self.type_of(type_node, scope) if type_node is not None else None
+        if name is not None:
+            scope.bind(self.text(name), Value(found))
 
     def is_val(self, node: Node) -> bool:
         """Whether the property declaration `node` is a `val`."""

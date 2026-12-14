@@ -549,7 +549,8 @@ C++ name lookup and re-parsing macro bodies.
   catalogs cannot be built from `.kt` files. Declarations in other files
   of the package are not seen, so a project type with a library type's
   name, declared in another file, is reported as the library type.
-  Overloads of a method are one symbol. Coroutines and `Flow` element
+  Overloads of a method are one symbol. Untyped loop variables and
+  elements of collections are not known. Coroutines and `Flow` element
   types, destructuring, delegated properties other than `lazy`, generic
   types beyond bounds and `Class<T>` arguments, untyped lambda parameters
   of other functions, annotation processors (Hilt, Room) and compiler

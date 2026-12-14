@@ -157,6 +157,36 @@ def test_smart_cast_does_not_leak(tmp_path: Path) -> None:
     assert names(tmp_path, body) == ["Cipher", "Cipher.getIV"]
 
 
+def test_for_loop_variable_hides_outer_name(tmp_path: Path) -> None:
+    code = (
+        f"{JCA_IMPORTS}\n"
+        "class N(val c: Cipher) {\n"
+        "  fun l(ms: List<Mac>) { for (c in ms) c.doFinal() }\n"
+        "  fun p(ms: List<Mac>) { for ((c, i) in ms) c.doFinal() }\n"
+        "}\n"
+    )
+    assert [name for _, name, _ in sites_of(tmp_path, code)] == [
+        "Cipher",
+        "Mac",
+        "Mac",
+    ]
+
+
+def test_for_loop_variable_with_declared_type(tmp_path: Path) -> None:
+    body = "val ms = make()\nfor (c: Mac in ms) c.doFinal()\nc.update(d)"
+    assert names(tmp_path, body) == ["Mac", "Mac.doFinal"]
+
+
+def test_for_loop_iterable_in_outer_scope(tmp_path: Path) -> None:
+    body = 'val c = Cipher.getInstance("A")\nfor (c in c.doFinal()) c.update(d)'
+    assert names(tmp_path, body) == ["Cipher.getInstance", "Cipher.doFinal"]
+
+
+def test_smart_cast_of_for_loop_variable(tmp_path: Path) -> None:
+    body = "for (m in os) {\n  if (m !is Mac) continue\n  m.doFinal()\n}"
+    assert names(tmp_path, body) == ["Mac", "Mac.doFinal"]
+
+
 def test_if_and_elvis_join(tmp_path: Path) -> None:
     body = (
         'fun g(a: Cipher?, b: Boolean) {\n  val x = a ?: Cipher.getInstance("A")\n'

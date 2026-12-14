@@ -88,6 +88,15 @@ explain why in a comment when you do.
   (`src/cryptogrep/languages/<name>/`), library knowledge in catalogs
   (`src/cryptogrep/catalogs/<language>/`). The core should not know about
   any specific language or library.
+- Catalogs and classification files hold everything that is known before a
+  scan. Do not derive at scan time what could have been written in them.
+  When a classification lacks a fact that follows from the library itself,
+  fix the classification and add a check that catches the gap; do not fill
+  it in at run time. Example: some `RSASSA-PKCS1` classifications lacked
+  `"primitive": "signature"`; the fix is to add it to those classifications,
+  not to derive the primitive from the algorithm when a policy is checked.
+  Only facts that depend on the scanned code, such as argument values and
+  receiver types, are worked out during the scan.
 - Matching is exact: a usage site either names a catalog symbol under one of
   its candidate modules or it does not. Do not add fuzzy or heuristic
   matching.

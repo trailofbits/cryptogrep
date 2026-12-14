@@ -131,7 +131,7 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
     )
 
 
-NEUTRAL = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"]
+NEUTRAL = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 
 
 def check_rules_of(catalogs: Path, symbols: dict[str, Any]) -> tuple[int, str]:
@@ -195,6 +195,8 @@ def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
             "related_material": "digest",
             "algorithm": "SHA-256",
         },
+        # A certificate names no algorithm of its own.
+        "Nine": {"asset_type": "certificate"},
     }
     assert check_rules_of(catalogs, symbols) == (0, "")
 

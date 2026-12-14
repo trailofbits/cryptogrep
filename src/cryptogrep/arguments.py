@@ -383,7 +383,8 @@ class _Resolver:
         An integer literal that the rule reads as a key length (one it does
         not list as a value). The length is kept only if the registry
         accepts it for the algorithm of the classification it is applied
-        to, after the other arguments.
+        to, after the other arguments, or if another call names that
+        algorithm (Android's `setKeySize`): the length is then as given.
         """
         assert table.key_bits_unit is not None
         bits = value * table.key_bits_unit
@@ -396,8 +397,10 @@ class _Resolver:
                 if isinstance(c.algorithm, frozenset)
                 else []
             )
-            if algorithms and all(
-                self.registry.is_key_length(id, bits) for id in algorithms
+            elsewhere = c.algorithm == Unknown("set-elsewhere")
+            if elsewhere or (
+                algorithms
+                and all(self.registry.is_key_length(id, bits) for id in algorithms)
             ):
                 return [dataclasses.replace(c, key_bits=bits)]
             return [c]

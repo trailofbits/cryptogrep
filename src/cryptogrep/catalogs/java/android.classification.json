@@ -747,8 +747,7 @@
                         "1": {
                             "integer": "key_bits"
                         }
-                    },
-                    "note": "UNSURE: the key size in bits; the length is not shown because setKeyType or KeyPairGenerator names the algorithm"
+                    }
                 },
                 "KeyPairGeneratorSpec.Builder.setKeyType": {
                     "primitive": {
@@ -970,8 +969,7 @@
                         "1": {
                             "integer": "key_bits"
                         }
-                    },
-                    "note": "UNSURE: the key size in bits (for EC keys it picks the curve); the length is not shown because KeyGenerator or KeyPairGenerator names the algorithm"
+                    }
                 },
                 "KeyGenParameterSpec.Builder.setMgf1Digests": {
                     "primitive": "public-key-encryption",

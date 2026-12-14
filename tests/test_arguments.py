@@ -387,6 +387,12 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "key_bits": unknown(1),
         "arguments": {"1": {"integer": {"fact": "key_bits", "unit": "bytes"}}},
     },
+    "SetKeySize": {
+        "algorithm": {"unknown": "set-elsewhere"},
+        "key_bits": unknown(1),
+        "operation": "configure",
+        "arguments": {"1": {"integer": "key_bits"}},
+    },
     "Encrypt": {
         "primitive": "public-key-encryption",
         "algorithm": unknown(2),
@@ -683,6 +689,13 @@ def test_integer_key_lengths() -> None:
     assert last(call("Wrap", Literal(32))) == [("AES-256", "", "256")]
     # Not a key length of AES: stays unknown.
     assert last(call("Wrap", Literal(7))) == [("AES", "", "")]
+
+
+def test_a_key_length_is_kept_where_the_algorithm_is_set_elsewhere() -> None:
+    # A setter's algorithm is named by another call, which checks the length.
+    [[found]] = resolved(call("SetKeySize", Literal(256)))
+    assert found.classification is not None
+    assert found.classification.key_bits == 256
 
 
 def test_constants() -> None:

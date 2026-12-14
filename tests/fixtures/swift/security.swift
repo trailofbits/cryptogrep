@@ -24,7 +24,7 @@ func seal(_ key: SecKey, _ data: Data) -> CFData? {  // expect:  | key |  |
 }
 
 func agree(_ mine: SecKey, _ theirs: SecKey) -> CFData? {  // expect:  | key |  |,  | key |  |
-    SecKeyCopyKeyExchangeResult(mine, .ecdhKeyExchangeStandardX963SHA256, theirs, [:] as CFDictionary, nil)  // expect: ECDH-SHA-256 | key agreement | derive-key |, ECDH-SHA-256 | key agreement |  |
+    SecKeyCopyKeyExchangeResult(mine, .ecdhKeyExchangeStandardX963SHA256, theirs, [:] as CFDictionary, nil)  // expect: ECDH | key agreement | derive-key |, ANSI-KDF-SHA-256 | KDF | derive-key |, ECDH | key agreement |  |, ANSI-KDF-SHA-256 | KDF |  |
 }
 
 func store(_ password: Data) -> OSStatus {

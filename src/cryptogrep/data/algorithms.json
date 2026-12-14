@@ -208,8 +208,7 @@
                 "key-agreement"
             ],
             "parameters": [
-                "curve",
-                "hash"
+                "curve"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -232,8 +231,7 @@
             ],
             "parameters": [
                 "key_bits",
-                "group",
-                "hash"
+                "group"
             ],
             "quantum_safe": false,
             "strength": "modulus",
@@ -332,76 +330,73 @@
                 "mac",
                 "xof"
             ],
-            "parameters": [
-                "key_bits"
-            ],
             "quantum_safe": true,
             "source": "FIPS 202",
             "variants": {
                 "SHA3-224": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-256": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-384": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHA3-512": {
-                    "primitive": "hash",
-                    "parameters": []
+                    "primitive": "hash"
                 },
                 "SHAKE128": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "SHAKE256": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "cSHAKE128": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "cSHAKE256": {
-                    "primitive": "xof",
-                    "parameters": []
+                    "primitive": "xof"
                 },
                 "KMAC128": {
-                    "primitive": "mac"
+                    "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ]
                 },
                 "KMAC256": {
-                    "primitive": "mac"
+                    "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ]
                 },
                 "KMACXOF128": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-185"
                 },
                 "KMACXOF256": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-185"
                 },
                 "TupleHash128": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "TupleHash256": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash128": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash256": {
                     "primitive": "hash",
-                    "parameters": [],
                     "source": "SP 800-185"
                 }
             },
@@ -459,14 +454,23 @@
                 },
                 "AES-CFB": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cfb"
                 },
                 "AES-OFB": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ofb"
                 },
                 "AES-CTR": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ctr"
                 },
                 "AES-GCM": {
@@ -525,6 +529,9 @@
                 },
                 "AES-XTS": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "xts",
                     "strength": "double-length",
                     "key_sizes": [
@@ -535,6 +542,9 @@
                 },
                 "AES-CBC-CTS": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cbc-cts",
                     "source": "SP 800-38A Addendum"
                 },
@@ -2227,10 +2237,6 @@
                 "mac",
                 "signature"
             ],
-            "parameters": [
-                "padding",
-                "key_bits"
-            ],
             "quantum_safe": true,
             "source": "RFC 7518, section 3.6",
             "addition": "the JWS algorithm 'none' of unsecured JSON Web Tokens, which have neither a signature nor a MAC",
@@ -2615,7 +2621,11 @@
             "addition": "The Unix crypt(3) password hashing schemes, in commons-codec and passlib.",
             "source": "Drepper, Unix crypt using SHA-256 and SHA-512 (2007)",
             "variants": {
-                "DES-crypt": {},
+                "DES-crypt": {
+                    "parameters": [
+                        "key_bits"
+                    ]
+                },
                 "MD5-crypt": {},
                 "SHA256-crypt": {},
                 "SHA512-crypt": {}

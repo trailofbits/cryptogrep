@@ -155,8 +155,7 @@
                 },
                 "AES-CTR": {
                     "algorithm": "AES-CTR",
-                    "primitive": "block-cipher",
-                    "padding": "none"
+                    "primitive": "block-cipher"
                 },
                 "AES-CBC": {
                     "algorithm": "AES-CBC",
@@ -194,8 +193,7 @@
                 },
                 "AES-CTR": {
                     "algorithm": "AES-CTR",
-                    "primitive": "block-cipher",
-                    "padding": "none"
+                    "primitive": "block-cipher"
                 },
                 "AES-CBC": {
                     "algorithm": "AES-CBC",

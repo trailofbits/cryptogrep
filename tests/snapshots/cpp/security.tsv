@@ -1281,17 +1281,27 @@ Security/Security.h	kSecItemTypePublicKey		library				symbol
 Security/Security.h	kSecItemTypeSessionKey		library				symbol
 Security/Security.h	kSecItemTypeUnknown		library				symbol
 Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactor	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-1	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-224	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-256	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-384	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-512	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandard	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-1	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-224	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-256	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-384	symbol
-Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-512	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security/Security.h	kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=runtime-value	symbol
 Security/Security.h	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature			primitive=signature;curve=set-elsewhere;hash=SHA-1	symbol
 Security/Security.h	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature			primitive=signature;curve=set-elsewhere;hash=SHA-224	symbol
@@ -2126,18 +2136,28 @@ Security/Security.h	table sec-external-formats: kSecFormatSSH		key	serialize		al
 Security/Security.h	table sec-external-formats: kSecFormatSSHv2		key	serialize		algorithm=runtime-value;related_material=key;material_format=openssh	symbol
 Security/Security.h	table sec-external-formats: kSecFormatWrappedPKCS8		key	serialize		algorithm=runtime-value;related_material=key;material_format=pkcs8	symbol
 Security/Security.h	table sec-external-formats: kSecFormatX509Cert		key	serialize		algorithm=runtime-value;related_material=key;material_format=x509	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactor	ECDH	key agreement	inspect		primitive=key-agreement;hash=selected-by-argument:3	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement	inspect		primitive=key-agreement;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement	inspect		primitive=key-agreement;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandard	ECDH	key agreement	inspect		primitive=key-agreement;hash=selected-by-argument:3	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement	inspect		primitive=key-agreement;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement	inspect		primitive=key-agreement;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactor	ECDH	key agreement	inspect		primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandard	ECDH	key agreement	inspect		primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH	key agreement			primitive=key-agreement	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
@@ -2213,18 +2233,28 @@ Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmRSASignatureMe
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmRSASignatureMessagePSSSHA384	RSASSA-PSS-SHA-384	signature	inspect		primitive=signature;padding=pss;hash=SHA-384	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmRSASignatureMessagePSSSHA512	RSASSA-PSS-SHA-512	signature	inspect		primitive=signature;padding=pss;hash=SHA-512	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmRSASignatureRaw	RSA	signature	inspect		primitive=signature;padding=raw;hash=selected-by-argument:3	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactor	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandard	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactor	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandard	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol

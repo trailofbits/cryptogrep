@@ -230,10 +230,39 @@ def test_parameters(id: str, parameters: set[str]) -> None:
         ("ML-KEM", "key_bits"),
         ("ML-KEM", "hash"),
         ("X-Wing", "key_bits"),
+        # Raw Diffie-Hellman: a KDF that hashes the shared secret comes
+        # after it, not inside it.
+        ("ECDH", "hash"),
+        ("X25519", "hash"),
+        ("X448", "hash"),
+        ("FFDH", "hash"),
+        # JWT "none" has no key and no padding.
+        ("none", "key_bits"),
+        ("none", "padding"),
+        # DES-crypt is built on DES, not on a hash.
+        ("DES-crypt", "hash"),
+        # Hashes and XOFs of SHA-3 take no key; KMAC does.
+        ("SHA-3", "key_bits"),
     ],
 )
 def test_parameters_an_algorithm_does_not_take(id: str, fact: str) -> None:
     assert fact not in default_registry().algorithm(id).parameters
+
+
+def test_kmac_takes_a_key_length() -> None:
+    for id in ("KMAC128", "KMAC256", "KMACXOF128", "KMACXOF256"):
+        assert default_registry().algorithm(id).parameters == {"key_bits"}
+
+
+def test_only_ecb_and_cbc_take_a_padding() -> None:
+    # Stream modes (CTR, OFB, CFB), XTS, ciphertext stealing, AEAD and key
+    # wrap modes encrypt messages of any length without padding.
+    pads = {
+        a.id
+        for a in default_registry().algorithms()
+        if a.mode is not None and "padding" in a.parameters
+    }
+    assert {default_registry().algorithm(id).mode for id in pads} <= {"ecb", "cbc"}
 
 
 def test_kems_take_no_hash_or_key_length() -> None:

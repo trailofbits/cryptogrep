@@ -248,10 +248,10 @@ jose	table jose-key-algorithms: 'A256CBC-HS512'	AES-256-CBC-HMAC-SHA-512	key	par
 jose	table jose-key-algorithms: 'A256GCM'	AES-256-GCM	key	parse	256	key_bits=256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'A256GCMKW'	AES-256-GCM	key	parse	256	key_bits=256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'A256KW'	AES-256-KW	key	parse	256	key_bits=256;related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ECDH-ES'	ECDH	key	parse		curve=selected-by-argument:2;hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ECDH-ES+A128KW'	ECDH	key	parse		curve=selected-by-argument:2;hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ECDH-ES+A192KW'	ECDH	key	parse		curve=selected-by-argument:2;hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ECDH-ES+A256KW'	ECDH	key	parse		curve=selected-by-argument:2;hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ECDH-ES'	ECDH	key	parse		curve=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ECDH-ES+A128KW'	ECDH	key	parse		curve=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ECDH-ES+A192KW'	ECDH	key	parse		curve=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ECDH-ES+A256KW'	ECDH	key	parse		curve=selected-by-argument:2;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'ES256'	ECDSA-P-256-SHA-256	key	parse	128	curve=P-256;hash=SHA-256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'ES384'	ECDSA-P-384-SHA-384	key	parse	192	curve=P-384;hash=SHA-384;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'ES512'	ECDSA-P-521-SHA-512	key	parse	256	curve=P-521;hash=SHA-512;related_material=key;material_format=jwk	symbol
@@ -273,10 +273,10 @@ jose	table jose-key-algorithms: 'RSA-OAEP'	RSAES-OAEP-SHA-1	key	parse		key_bits=
 jose	table jose-key-algorithms: 'RSA-OAEP-256'	RSAES-OAEP-SHA-256	key	parse		key_bits=selected-by-argument:2;hash=SHA-256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'RSA-OAEP-384'	RSAES-OAEP-SHA-384	key	parse		key_bits=selected-by-argument:2;hash=SHA-384;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'RSA-OAEP-512'	RSAES-OAEP-SHA-512	key	parse		key_bits=selected-by-argument:2;hash=SHA-512;related_material=key;material_format=jwk	symbol
-jose	table jose-key-pair-algorithms: 'ECDH-ES'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-jose	table jose-key-pair-algorithms: 'ECDH-ES+A128KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-jose	table jose-key-pair-algorithms: 'ECDH-ES+A192KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-jose	table jose-key-pair-algorithms: 'ECDH-ES+A256KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ECDH-ES'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ECDH-ES+A128KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ECDH-ES+A192KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ECDH-ES+A256KW'	ECDH	key agreement	generate-key		primitive=key-agreement;key_bits=selected-by-argument:2;curve=selected-by-argument:1	symbol
 jose	table jose-key-pair-algorithms: 'ES256'	ECDSA-P-256-SHA-256	signature	generate-key	128	primitive=signature;key_bits=selected-by-argument:2;curve=P-256;hash=SHA-256	symbol
 jose	table jose-key-pair-algorithms: 'ES384'	ECDSA-P-384-SHA-384	signature	generate-key	192	primitive=signature;key_bits=selected-by-argument:2;curve=P-384;hash=SHA-384	symbol
 jose	table jose-key-pair-algorithms: 'ES512'	ECDSA-P-521-SHA-512	signature	generate-key	256	primitive=signature;key_bits=selected-by-argument:2;curve=P-521;hash=SHA-512	symbol
@@ -316,7 +316,7 @@ jose	table jwe-algorithms: 'A192GCMKW'	AES-192-GCM	AEAD	configure	192	primitive=
 jose	table jwe-algorithms: 'A192KW'	AES-192-KW	key wrap	configure	192	primitive=key-wrap;key_bits=192	symbol
 jose	table jwe-algorithms: 'A256GCMKW'	AES-256-GCM	AEAD	configure	256	primitive=aead;key_bits=256	symbol
 jose	table jwe-algorithms: 'A256KW'	AES-256-KW	key wrap	configure	256	primitive=key-wrap;key_bits=256	symbol
-jose	table jwe-algorithms: 'ECDH-ES'	ECDH	key agreement	configure		primitive=key-agreement;hash=selected-by-argument:1	symbol
+jose	table jwe-algorithms: 'ECDH-ES'	ECDH	key agreement	configure		primitive=key-agreement	symbol
 jose	table jwe-algorithms: 'PBES2-HS256'	PBKDF2-SHA-256	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-256	symbol
 jose	table jwe-algorithms: 'PBES2-HS384'	PBKDF2-SHA-384	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-384	symbol
 jose	table jwe-algorithms: 'PBES2-HS512'	PBKDF2-SHA-512	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-512	symbol

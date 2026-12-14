@@ -446,17 +446,27 @@ Security	SecItemUpdate		credential			related_material=credential	symbol
 Security	SecKey		key			algorithm=set-elsewhere;related_material=key	symbol
 Security	SecKeyAlgorithm		library				symbol
 Security	SecKeyAlgorithm.ecdhKeyExchangeCofactor	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-1	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-224	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-256	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-384	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-512	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security	SecKeyAlgorithm.ecdhKeyExchangeStandard	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-1	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-224	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-256	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-384	symbol
-Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=SHA-512	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH	key agreement			primitive=key-agreement;curve=set-elsewhere	symbol
+Security	SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security	SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature			primitive=signature;curve=set-elsewhere;hash=runtime-value	symbol
 Security	SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature			primitive=signature;curve=set-elsewhere;hash=SHA-1	symbol
 Security	SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature			primitive=signature;curve=set-elsewhere;hash=SHA-224	symbol
@@ -2106,18 +2116,28 @@ Security	table sec-external-formats: SecExternalFormat.formatSSH		key	serialize	
 Security	table sec-external-formats: SecExternalFormat.formatSSHv2		key	serialize		algorithm=runtime-value;related_material=key;material_format=openssh	symbol
 Security	table sec-external-formats: SecExternalFormat.formatWrappedPKCS8		key	serialize		algorithm=runtime-value;related_material=key;material_format=pkcs8	symbol
 Security	table sec-external-formats: SecExternalFormat.formatX509Cert		key	serialize		algorithm=runtime-value;related_material=key;material_format=x509	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactor	ECDH	key agreement	inspect		primitive=key-agreement;hash=selected-by-argument:3	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement	inspect		primitive=key-agreement;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement	inspect		primitive=key-agreement;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandard	ECDH	key agreement	inspect		primitive=key-agreement;hash=selected-by-argument:3	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement	inspect		primitive=key-agreement;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement	inspect		primitive=key-agreement;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactor	ECDH	key agreement	inspect		primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandard	ECDH	key agreement	inspect		primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF			primitive=kdf;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH	key agreement			primitive=key-agreement	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
@@ -2193,18 +2213,28 @@ Security	table sec-key-algorithms-any: SecKeyAlgorithm.rsaSignatureMessagePSSSHA
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.rsaSignatureMessagePSSSHA384	RSASSA-PSS-SHA-384	signature	inspect		primitive=signature;padding=pss;hash=SHA-384	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.rsaSignatureMessagePSSSHA512	RSASSA-PSS-SHA-512	signature	inspect		primitive=signature;padding=pss;hash=SHA-512	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.rsaSignatureRaw	RSA	signature	inspect		primitive=signature;padding=raw;hash=selected-by-argument:3	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactor	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH-SHA-1	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH-SHA-224	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandard	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH-SHA-1	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH-SHA-224	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactor	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA1	ANSI-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA224	ANSI-KDF-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA256	ANSI-KDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA384	ANSI-KDF-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeCofactorX963SHA512	ANSI-KDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandard	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA1	ANSI-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA224	ANSI-KDF-SHA-224	KDF	derive-key		primitive=kdf;hash=SHA-224	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ANSI-KDF-SHA-256	KDF	derive-key		primitive=kdf;hash=SHA-256	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ANSI-KDF-SHA-384	KDF	derive-key		primitive=kdf;hash=SHA-384	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
+Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ANSI-KDF-SHA-512	KDF	derive-key		primitive=kdf;hash=SHA-512	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol

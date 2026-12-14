@@ -240,6 +240,9 @@ Unless the rule has `flag_unknown`, two changes to this table:
   match. Example: an RSA signature whose hash is SHA-1 or SHA-256 is not a
   SHA-1 signature.
 
+These two changes apply only to parameters: a condition on an unknown
+algorithm, family, primitive, basis or `quantum_safe` stays unknown.
+
 With `"flag_unknown": true` on the rule or its policy, the table holds as
 it is. Examples:
 
@@ -249,17 +252,15 @@ it is. Examples:
   because no padding applies there.
 
 With `flag_unknown`, a rule for a finding with an unknown algorithm and a
-known primitive is checked with every algorithm that has the primitive. It
-is false if it is false for all of them, true if it is true for all of
-them, and unknown otherwise. Examples:
+known primitive is checked with every algorithm that has the primitive
+(and the basis, if the classification states one). If there is none, the
+rule stays unknown. It is false if it is false for all of them, true if it
+is true for all of them, and unknown otherwise. Examples:
 
 - `ecc-128` with `"flag_unknown": true` does not flag a block cipher chosen
   at run time, because no block cipher uses an elliptic curve.
 - `{"family": "AES", "mode": "ecb"}` is unknown for a block cipher chosen at
   run time, because it may be AES in ECB mode.
-
-An unknown algorithm, family, primitive, basis or `quantum_safe` stays
-unknown.
 
 ### Rules and status
 

@@ -707,7 +707,7 @@ Security	SecKeychainUnlock		key storage				symbol
 Security	SecPKCS12Import		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 Security	SecPadding		library				symbol
 Security	SecPadding.OAEP	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=SHA-1	symbol
-Security	SecPadding.PKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
+Security	SecPadding.PKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
 Security	SecPadding.PKCS1MD2	ECDSA-MD2 or RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
 Security	SecPadding.PKCS1MD5	ECDSA-MD5 or RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
 Security	SecPadding.PKCS1SHA1	ECDSA-SHA-1 or RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
@@ -1714,7 +1714,7 @@ Security	kSecOIDX509V3SignedCertificateCStruct		library				prefix:kSecOID
 Security	kSecPaddingKey		library				symbol
 Security	kSecPaddingNoneKey		library				symbol
 Security	kSecPaddingOAEPKey	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-Security	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
+Security	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
 Security	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs5	symbol
 Security	kSecPaddingPKCS7Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security	kSecPolicyAppleCodeSigning		library				symbol

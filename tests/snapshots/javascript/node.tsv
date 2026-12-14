@@ -1436,70 +1436,70 @@ node:tls	table node-tls-versions: 'TLSv1'	TLS 1.0	protocol	configure		protocol=t
 node:tls	table node-tls-versions: 'TLSv1.1'	TLS 1.1	protocol	configure		protocol=tls;version=1.1	symbol
 node:tls	table node-tls-versions: 'TLSv1.2'	TLS 1.2	protocol	configure		protocol=tls;version=1.2	symbol
 node:tls	table node-tls-versions: 'TLSv1.3'	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
-node:tls	table tls-groups: 'b-163'	ECDH-B-163	key agreement		80	curve=B-163	symbol
-node:tls	table tls-groups: 'b-233'	ECDH-B-233	key agreement		112	curve=B-233	symbol
-node:tls	table tls-groups: 'b-283'	ECDH-B-283	key agreement		128	curve=B-283	symbol
-node:tls	table tls-groups: 'b-409'	ECDH-B-409	key agreement		192	curve=B-409	symbol
-node:tls	table tls-groups: 'b-571'	ECDH-B-571	key agreement		256	curve=B-571	symbol
-node:tls	table tls-groups: 'brainpoolp256r1'	ECDH-brainpoolP256r1	key agreement		128	curve=brainpoolP256r1	symbol
-node:tls	table tls-groups: 'brainpoolp256r1tls13'	ECDH-brainpoolP256r1	key agreement		128	curve=brainpoolP256r1	symbol
-node:tls	table tls-groups: 'brainpoolp384r1'	ECDH-brainpoolP384r1	key agreement		192	curve=brainpoolP384r1	symbol
-node:tls	table tls-groups: 'brainpoolp384r1tls13'	ECDH-brainpoolP384r1	key agreement		192	curve=brainpoolP384r1	symbol
-node:tls	table tls-groups: 'brainpoolp512r1'	ECDH-brainpoolP512r1	key agreement		256	curve=brainpoolP512r1	symbol
-node:tls	table tls-groups: 'brainpoolp512r1tls13'	ECDH-brainpoolP512r1	key agreement		256	curve=brainpoolP512r1	symbol
-node:tls	table tls-groups: 'ffdhe2048'	FFDH-ffdhe2048	key agreement		112	group=ffdhe2048	symbol
-node:tls	table tls-groups: 'ffdhe3072'	FFDH-ffdhe3072	key agreement		128	group=ffdhe3072	symbol
-node:tls	table tls-groups: 'ffdhe4096'	FFDH-ffdhe4096	key agreement		128	group=ffdhe4096	symbol
-node:tls	table tls-groups: 'ffdhe6144'	FFDH-ffdhe6144	key agreement		128	group=ffdhe6144	symbol
-node:tls	table tls-groups: 'ffdhe8192'	FFDH-ffdhe8192	key agreement		192	group=ffdhe8192	symbol
-node:tls	table tls-groups: 'k-163'	ECDH-K-163	key agreement		80	curve=K-163	symbol
-node:tls	table tls-groups: 'k-233'	ECDH-K-233	key agreement		112	curve=K-233	symbol
-node:tls	table tls-groups: 'k-283'	ECDH-K-283	key agreement		128	curve=K-283	symbol
-node:tls	table tls-groups: 'k-409'	ECDH-K-409	key agreement		192	curve=K-409	symbol
-node:tls	table tls-groups: 'k-571'	ECDH-K-571	key agreement		256	curve=K-571	symbol
-node:tls	table tls-groups: 'mlkem1024'	ML-KEM-1024	KEM		256		symbol
-node:tls	table tls-groups: 'mlkem512'	ML-KEM-512	KEM		128		symbol
-node:tls	table tls-groups: 'mlkem768'	ML-KEM-768	KEM		192		symbol
-node:tls	table tls-groups: 'p-192'	ECDH-P-192	key agreement		80	curve=P-192	symbol
-node:tls	table tls-groups: 'p-224'	ECDH-P-224	key agreement		112	curve=P-224	symbol
-node:tls	table tls-groups: 'p-256'	ECDH-P-256	key agreement		128	curve=P-256	symbol
-node:tls	table tls-groups: 'p-384'	ECDH-P-384	key agreement		192	curve=P-384	symbol
-node:tls	table tls-groups: 'p-521'	ECDH-P-521	key agreement		256	curve=P-521	symbol
-node:tls	table tls-groups: 'prime192v1'	ECDH-P-192	key agreement		80	curve=P-192	symbol
-node:tls	table tls-groups: 'prime256v1'	ECDH-P-256	key agreement		128	curve=P-256	symbol
-node:tls	table tls-groups: 'secp160r1'	ECDH-secp160r1	key agreement		80	curve=secp160r1	symbol
-node:tls	table tls-groups: 'secp192r1'	ECDH-P-192	key agreement		80	curve=P-192	symbol
-node:tls	table tls-groups: 'secp224r1'	ECDH-P-224	key agreement		112	curve=P-224	symbol
-node:tls	table tls-groups: 'secp256k1'	ECDH-secp256k1	key agreement		128	curve=secp256k1	symbol
-node:tls	table tls-groups: 'secp256r1'	ECDH-P-256	key agreement		128	curve=P-256	symbol
-node:tls	table tls-groups: 'secp256r1mlkem768'	SecP256r1MLKEM768	KEM				symbol
-node:tls	table tls-groups: 'secp384r1'	ECDH-P-384	key agreement		192	curve=P-384	symbol
-node:tls	table tls-groups: 'secp384r1mlkem1024'	SecP384r1MLKEM1024	KEM				symbol
-node:tls	table tls-groups: 'secp521r1'	ECDH-P-521	key agreement		256	curve=P-521	symbol
-node:tls	table tls-groups: 'sect163k1'	ECDH-K-163	key agreement		80	curve=K-163	symbol
-node:tls	table tls-groups: 'sect163r2'	ECDH-B-163	key agreement		80	curve=B-163	symbol
-node:tls	table tls-groups: 'sect233k1'	ECDH-K-233	key agreement		112	curve=K-233	symbol
-node:tls	table tls-groups: 'sect233r1'	ECDH-B-233	key agreement		112	curve=B-233	symbol
-node:tls	table tls-groups: 'sect283k1'	ECDH-K-283	key agreement		128	curve=K-283	symbol
-node:tls	table tls-groups: 'sect283r1'	ECDH-B-283	key agreement		128	curve=B-283	symbol
-node:tls	table tls-groups: 'sect409k1'	ECDH-K-409	key agreement		192	curve=K-409	symbol
-node:tls	table tls-groups: 'sect409r1'	ECDH-B-409	key agreement		192	curve=B-409	symbol
-node:tls	table tls-groups: 'sect571k1'	ECDH-K-571	key agreement		256	curve=K-571	symbol
-node:tls	table tls-groups: 'sect571r1'	ECDH-B-571	key agreement		256	curve=B-571	symbol
-node:tls	table tls-groups: 'x25519'	X25519	key agreement		128		symbol
-node:tls	table tls-groups: 'x25519mlkem768'	X25519MLKEM768	KEM				symbol
-node:tls	table tls-groups: 'x448'	X448	key agreement		224		symbol
-node:tls	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	AES-128-CCM	AEAD		128	key_bits=128	symbol
-node:tls	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	AES-128-CCM	AEAD		128	key_bits=128	symbol
-node:tls	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	AES-128-GCM	AEAD		128	key_bits=128	symbol
-node:tls	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	AES-256-GCM	AEAD		256	key_bits=256	symbol
-node:tls	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	HKDF-SHA-384	KDF			hash=SHA-384	symbol
-node:tls	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	ChaCha20-Poly1305	AEAD		256		symbol
-node:tls	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_SHA256_SHA256'	HMAC-SHA-256	MAC			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_SHA256_SHA256'	HKDF-SHA-256	KDF			hash=SHA-256	symbol
-node:tls	table tls13-suites: 'TLS_SHA384_SHA384'	HMAC-SHA-384	MAC			hash=SHA-384	symbol
-node:tls	table tls13-suites: 'TLS_SHA384_SHA384'	HKDF-SHA-384	KDF			hash=SHA-384	symbol
+node:tls	table tls-groups: 'b-163'	ECDH-B-163	key agreement		80	primitive=key-agreement;curve=B-163	symbol
+node:tls	table tls-groups: 'b-233'	ECDH-B-233	key agreement		112	primitive=key-agreement;curve=B-233	symbol
+node:tls	table tls-groups: 'b-283'	ECDH-B-283	key agreement		128	primitive=key-agreement;curve=B-283	symbol
+node:tls	table tls-groups: 'b-409'	ECDH-B-409	key agreement		192	primitive=key-agreement;curve=B-409	symbol
+node:tls	table tls-groups: 'b-571'	ECDH-B-571	key agreement		256	primitive=key-agreement;curve=B-571	symbol
+node:tls	table tls-groups: 'brainpoolp256r1'	ECDH-brainpoolP256r1	key agreement		128	primitive=key-agreement;curve=brainpoolP256r1	symbol
+node:tls	table tls-groups: 'brainpoolp256r1tls13'	ECDH-brainpoolP256r1	key agreement		128	primitive=key-agreement;curve=brainpoolP256r1	symbol
+node:tls	table tls-groups: 'brainpoolp384r1'	ECDH-brainpoolP384r1	key agreement		192	primitive=key-agreement;curve=brainpoolP384r1	symbol
+node:tls	table tls-groups: 'brainpoolp384r1tls13'	ECDH-brainpoolP384r1	key agreement		192	primitive=key-agreement;curve=brainpoolP384r1	symbol
+node:tls	table tls-groups: 'brainpoolp512r1'	ECDH-brainpoolP512r1	key agreement		256	primitive=key-agreement;curve=brainpoolP512r1	symbol
+node:tls	table tls-groups: 'brainpoolp512r1tls13'	ECDH-brainpoolP512r1	key agreement		256	primitive=key-agreement;curve=brainpoolP512r1	symbol
+node:tls	table tls-groups: 'ffdhe2048'	FFDH-ffdhe2048	key agreement		112	primitive=key-agreement;group=ffdhe2048	symbol
+node:tls	table tls-groups: 'ffdhe3072'	FFDH-ffdhe3072	key agreement		128	primitive=key-agreement;group=ffdhe3072	symbol
+node:tls	table tls-groups: 'ffdhe4096'	FFDH-ffdhe4096	key agreement		128	primitive=key-agreement;group=ffdhe4096	symbol
+node:tls	table tls-groups: 'ffdhe6144'	FFDH-ffdhe6144	key agreement		128	primitive=key-agreement;group=ffdhe6144	symbol
+node:tls	table tls-groups: 'ffdhe8192'	FFDH-ffdhe8192	key agreement		192	primitive=key-agreement;group=ffdhe8192	symbol
+node:tls	table tls-groups: 'k-163'	ECDH-K-163	key agreement		80	primitive=key-agreement;curve=K-163	symbol
+node:tls	table tls-groups: 'k-233'	ECDH-K-233	key agreement		112	primitive=key-agreement;curve=K-233	symbol
+node:tls	table tls-groups: 'k-283'	ECDH-K-283	key agreement		128	primitive=key-agreement;curve=K-283	symbol
+node:tls	table tls-groups: 'k-409'	ECDH-K-409	key agreement		192	primitive=key-agreement;curve=K-409	symbol
+node:tls	table tls-groups: 'k-571'	ECDH-K-571	key agreement		256	primitive=key-agreement;curve=K-571	symbol
+node:tls	table tls-groups: 'mlkem1024'	ML-KEM-1024	KEM		256	primitive=kem	symbol
+node:tls	table tls-groups: 'mlkem512'	ML-KEM-512	KEM		128	primitive=kem	symbol
+node:tls	table tls-groups: 'mlkem768'	ML-KEM-768	KEM		192	primitive=kem	symbol
+node:tls	table tls-groups: 'p-192'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+node:tls	table tls-groups: 'p-224'	ECDH-P-224	key agreement		112	primitive=key-agreement;curve=P-224	symbol
+node:tls	table tls-groups: 'p-256'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+node:tls	table tls-groups: 'p-384'	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
+node:tls	table tls-groups: 'p-521'	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
+node:tls	table tls-groups: 'prime192v1'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+node:tls	table tls-groups: 'prime256v1'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+node:tls	table tls-groups: 'secp160r1'	ECDH-secp160r1	key agreement		80	primitive=key-agreement;curve=secp160r1	symbol
+node:tls	table tls-groups: 'secp192r1'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+node:tls	table tls-groups: 'secp224r1'	ECDH-P-224	key agreement		112	primitive=key-agreement;curve=P-224	symbol
+node:tls	table tls-groups: 'secp256k1'	ECDH-secp256k1	key agreement		128	primitive=key-agreement;curve=secp256k1	symbol
+node:tls	table tls-groups: 'secp256r1'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+node:tls	table tls-groups: 'secp256r1mlkem768'	SecP256r1MLKEM768	KEM			primitive=kem	symbol
+node:tls	table tls-groups: 'secp384r1'	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
+node:tls	table tls-groups: 'secp384r1mlkem1024'	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
+node:tls	table tls-groups: 'secp521r1'	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
+node:tls	table tls-groups: 'sect163k1'	ECDH-K-163	key agreement		80	primitive=key-agreement;curve=K-163	symbol
+node:tls	table tls-groups: 'sect163r2'	ECDH-B-163	key agreement		80	primitive=key-agreement;curve=B-163	symbol
+node:tls	table tls-groups: 'sect233k1'	ECDH-K-233	key agreement		112	primitive=key-agreement;curve=K-233	symbol
+node:tls	table tls-groups: 'sect233r1'	ECDH-B-233	key agreement		112	primitive=key-agreement;curve=B-233	symbol
+node:tls	table tls-groups: 'sect283k1'	ECDH-K-283	key agreement		128	primitive=key-agreement;curve=K-283	symbol
+node:tls	table tls-groups: 'sect283r1'	ECDH-B-283	key agreement		128	primitive=key-agreement;curve=B-283	symbol
+node:tls	table tls-groups: 'sect409k1'	ECDH-K-409	key agreement		192	primitive=key-agreement;curve=K-409	symbol
+node:tls	table tls-groups: 'sect409r1'	ECDH-B-409	key agreement		192	primitive=key-agreement;curve=B-409	symbol
+node:tls	table tls-groups: 'sect571k1'	ECDH-K-571	key agreement		256	primitive=key-agreement;curve=K-571	symbol
+node:tls	table tls-groups: 'sect571r1'	ECDH-B-571	key agreement		256	primitive=key-agreement;curve=B-571	symbol
+node:tls	table tls-groups: 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
+node:tls	table tls-groups: 'x25519mlkem768'	X25519MLKEM768	KEM			primitive=kem	symbol
+node:tls	table tls-groups: 'x448'	X448	key agreement		224	primitive=key-agreement	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+node:tls	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+node:tls	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+node:tls	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+node:tls	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_SHA256_SHA256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_SHA256_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+node:tls	table tls13-suites: 'TLS_SHA384_SHA384'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
+node:tls	table tls13-suites: 'TLS_SHA384_SHA384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol

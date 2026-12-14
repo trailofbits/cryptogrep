@@ -1511,6 +1511,10 @@
                     "operation": "decrypt"
                 },
                 "OpenAfterPrecomputation": {
+                    "primitive": [
+                        "aead",
+                        "public-key-encryption"
+                    ],
                     "algorithm": "NaCl-box",
                     "operation": "decrypt"
                 },
@@ -1525,6 +1529,10 @@
                     "operation": "inspect"
                 },
                 "Precompute": {
+                    "primitive": [
+                        "aead",
+                        "public-key-encryption"
+                    ],
                     "algorithm": "NaCl-box",
                     "operation": "derive-key",
                     "note": "computes the X25519 shared key for the *AfterPrecomputation functions"
@@ -1535,6 +1543,10 @@
                     "operation": "encrypt"
                 },
                 "SealAfterPrecomputation": {
+                    "primitive": [
+                        "aead",
+                        "public-key-encryption"
+                    ],
                     "algorithm": "NaCl-box",
                     "operation": "encrypt"
                 },

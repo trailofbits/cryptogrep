@@ -5390,6 +5390,10 @@
                     "note": "SecKeyEncrypt padding: OAEP with SHA-1"
                 },
                 "SecPadding.PKCS1": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "ECDSA",
                         "RSAES-PKCS1",
@@ -9985,6 +9989,10 @@
                     "note": "OAEP padding for kSecPaddingKey of an RSA transform; kSecOAEPMGF1DigestAlgorithmAttributeName sets the hash"
                 },
                 "kSecPaddingPKCS1Key": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-PKCS1",
                         "RSASSA-PKCS1"

@@ -204,7 +204,7 @@ github.com/tink-crypto/tink-go/v2/aead/subtle	Polyval		utility				symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	Polyval.Finish		utility				symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	Polyval.Update		utility				symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	PolyvalBlockSize		utility				symbol
-github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize	AES		validate		key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize	AES	AEAD	validate		primitive=aead;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	XChaCha20Poly1305	XChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	XChaCha20Poly1305.Decrypt	XChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
 github.com/tink-crypto/tink-go/v2/aead/subtle	XChaCha20Poly1305.Encrypt	XChaCha20-Poly1305	AEAD	encrypt	256	primitive=aead	symbol
@@ -763,7 +763,7 @@ github.com/tink-crypto/tink-go/v2/jwt/jwtrsassapss	UnknownKIDStrategy		library		
 github.com/tink-crypto/tink-go/v2/key	Key		key			algorithm=set-elsewhere;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/key	Key.Equal		key	compare		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;related_material=key	symbol
 github.com/tink-crypto/tink-go/v2/key	Key.IDRequirement		library				symbol
-github.com/tink-crypto/tink-go/v2/key	Key.Parameters			inspect		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/key	Key.Parameters			inspect		primitive=selected-by-receiver;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
 github.com/tink-crypto/tink-go/v2/key	Parameters					algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/key	Parameters.Equal		library				symbol
 github.com/tink-crypto/tink-go/v2/key	Parameters.HasIDRequirement		library				symbol
@@ -1526,7 +1526,7 @@ github.com/tink-crypto/tink-go/v2/tink	Verifier		signature			primitive=signature
 github.com/tink-crypto/tink-go/v2/tink	Verifier.Verify		signature	verify		primitive=signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
 github.com/tink-crypto/tink-go/v2/tink	Version		library				symbol
 github.com/tink-crypto/tink-go/v2/aead/aesgcmsiv	NewParameters #1 integer → key_bits	AES-GCM-SIV	AEAD			primitive=aead;key_bits=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize #1 integer → key_bits	AES		validate		key_bits=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/aead/subtle	ValidateAESKeySize #1 integer → key_bits	AES	AEAD	validate		primitive=aead;key_bits=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/core/registry	Primitive #1 table type-urls					primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 32	AES-128-SIV	AEAD		128	primitive=aead;key_bits=256	symbol
 github.com/tink-crypto/tink-go/v2/daead/aessiv	NewParameters #1 48	AES-192-SIV	AEAD		192	primitive=aead;key_bits=384	symbol

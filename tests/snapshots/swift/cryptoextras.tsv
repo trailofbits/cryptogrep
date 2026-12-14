@@ -155,7 +155,7 @@ CryptoExtras	SHA512256Digest.makeIterator	SHA-512-256	digest	inspect		related_ma
 CryptoExtras	SHA512256Digest.withUnsafeBytes	SHA-512-256	digest	inspect		related_material=digest	symbol
 CryptoExtras	_CryptoRSAError		library				symbol
 CryptoExtras	_CryptoRSAError.invalidPEMDocument		library				symbol
-CryptoExtras	_RSA	RSA					symbol
+CryptoExtras	_RSA	RSA				primitive=public-key-encryption,signature	symbol
 CryptoExtras	_RSA.BlindSigning	RSABSSA-SHA-384	signature			primitive=signature;hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.BlindSignature	RSABSSA-SHA-384	signature value			hash=SHA-384;related_material=signature	symbol
 CryptoExtras	_RSA.BlindSigning.BlindSignature.rawRepresentation	RSABSSA-SHA-384	signature value	serialize		hash=SHA-384;related_material=signature;material_format=raw	symbol
@@ -228,11 +228,11 @@ CryptoExtras	_RSA.Encryption.PublicKey.pemRepresentation	RSA	public key	serializ
 CryptoExtras	_RSA.Encryption.PublicKey.pkcs1DERRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pkcs1	symbol
 CryptoExtras	_RSA.Encryption.PublicKey.pkcs1PEMRepresentation	RSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=pem	symbol
 CryptoExtras	_RSA.Signing	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature	symbol
-CryptoExtras	_RSA.Signing.KeySize	RSA				key_bits=selected-by-argument:1	symbol
-CryptoExtras	_RSA.Signing.KeySize.bitCount	RSA		inspect		key_bits=selected-by-receiver	symbol
-CryptoExtras	_RSA.Signing.KeySize.bits2048	RSA-2048			112	key_bits=2048	symbol
-CryptoExtras	_RSA.Signing.KeySize.bits3072	RSA-3072			128	key_bits=3072	symbol
-CryptoExtras	_RSA.Signing.KeySize.bits4096	RSA-4096			128	key_bits=4096	symbol
+CryptoExtras	_RSA.Signing.KeySize	RSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol
+CryptoExtras	_RSA.Signing.KeySize.bitCount	RSA	signature	inspect		primitive=signature;key_bits=selected-by-receiver	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits2048	RSA-2048	signature		112	primitive=signature;key_bits=2048	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits3072	RSA-3072	signature		128	primitive=signature;key_bits=3072	symbol
+CryptoExtras	_RSA.Signing.KeySize.bits4096	RSA-4096	signature		128	primitive=signature;key_bits=4096	symbol
 CryptoExtras	_RSA.Signing.Padding	RSASSA-PKCS1 or RSASSA-PSS	signature			primitive=signature	symbol
 CryptoExtras	_RSA.Signing.Padding.PSS	RSASSA-PSS	signature			primitive=signature	symbol
 CryptoExtras	_RSA.Signing.Padding.insecurePKCS1v1_5	RSASSA-PKCS1	signature			primitive=signature	symbol
@@ -261,4 +261,4 @@ CryptoExtras	_RSA.Signing.RSASignature.rawRepresentation	RSA	signature value	ser
 CryptoExtras	_RSA.Signing.RSASignature.withUnsafeBytes	RSA	signature value	serialize		related_material=signature;material_format=raw	symbol
 CryptoExtras	KDF.Insecure.PBKDF2.deriveKey #4 integer → key_bits	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:4;hash=selected-by-argument:3	symbol
 CryptoExtras	KDF.Scrypt.deriveKey #3 integer → key_bits	scrypt	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
-CryptoExtras	_RSA.Signing.KeySize #1 integer → key_bits	RSA				key_bits=selected-by-argument:1	symbol
+CryptoExtras	_RSA.Signing.KeySize #1 integer → key_bits	RSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol

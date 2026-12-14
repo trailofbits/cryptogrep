@@ -1678,6 +1678,10 @@
                     "note": "builds a private key from its secret scalar"
                 },
                 "generate_private_key": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -2411,6 +2415,10 @@
             "version": "51.0.1",
             "symbols": {
                 "AsymmetricPadding": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSAES-PKCS1",
@@ -2423,6 +2431,10 @@
                     "note": "the base type of the RSA padding objects"
                 },
                 "MGF": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -2436,6 +2448,10 @@
                     "note": "the base type of mask generation functions"
                 },
                 "MGF1": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -2462,6 +2478,10 @@
                     "note": "argument 2 is the OAEP hash; argument 1 is the MGF"
                 },
                 "PKCS1v15": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-PKCS1",
                         "RSASSA-PKCS1"
@@ -2981,6 +3001,10 @@
                     "note": "builds a key object from its numbers"
                 },
                 "generate_private_key": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -5612,6 +5636,10 @@
                     "note": "UNSURE: PKCS #12 pbeWithSHAAnd3-KeyTripleDES-CBC: the PKCS #12 KDF with SHA-1 and 3DES-CBC; one algorithm fact cannot name both"
                 },
                 "PBES.PBESv2SHA256AndAES256CBC": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "hash": "SHA-256",
                     "note": "PBES2 with PBKDF2-HMAC-SHA-256 and AES-256-CBC"
@@ -6990,6 +7018,10 @@
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.EC_PUBLIC_KEY": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -6997,6 +7029,10 @@
                     "note": "certificate public key algorithm OID"
                 },
                 "PublicKeyAlgorithmOID.RSAES_PKCS1_v1_5": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"

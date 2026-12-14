@@ -1012,12 +1012,6 @@ def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> Non
                 raise CatalogError(
                     f"{where}.key_bits: {key_bits} is not a key length of '{id}'"
                 )
-    for primitive in _values(data.get("primitive")):
-        for id in algorithms:
-            if primitive not in registry.algorithm(id).primitives:
-                raise CatalogError(
-                    f"{where}.primitive: '{primitive}' is not a primitive of '{id}'"
-                )
     curve = data.get("curve")
     if isinstance(curve, str) and not registry.has_curve(curve):
         raise CatalogError(f"{where}.curve: unknown curve '{curve}'")
@@ -1035,6 +1029,51 @@ def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> Non
         if version not in versions:
             raise CatalogError(
                 f"{where}.version: '{version}' is not a version of '{protocol}'"
+            )
+    _check_primitive(data, asset_type, algorithms, registry, where)
+
+
+def _check_primitive(
+    data: Mapping[str, Any],
+    asset_type: object,
+    algorithms: list[str],
+    registry: Registry,
+    where: str,
+) -> None:
+    """
+    Checks that a use of known algorithms names its primitive, and that the
+    primitives and algorithms fit: each primitive is one of some algorithm,
+    and each algorithm has one of the primitives.
+    """
+    if asset_type != "algorithm" or not algorithms:
+        return
+    if "primitive" not in data:
+        # Facts known before a scan are written down, not derived at run time.
+        primitives = sorted(
+            {p for id in algorithms for p in registry.algorithm(id).primitives}
+        )
+        have = "has" if len(algorithms) == 1 else "have"
+        if len(primitives) == 1:
+            known = f"only the primitive {primitives[0]}"
+        else:
+            known = f"the primitives {', '.join(primitives[:-1])} and {primitives[-1]}"
+        raise CatalogError(
+            f"{where}: names no primitive, but {' and '.join(algorithms)} {have} "
+            f"{known}"
+        )
+    given = _values(data.get("primitive"))
+    if not given:
+        return
+    for primitive in given:
+        if not any(primitive in registry.algorithm(id).primitives for id in algorithms):
+            raise CatalogError(
+                f"{where}.primitive: '{primitive}' is not a primitive of "
+                f"'{algorithms[0]}'"
+            )
+    for id in algorithms:
+        if registry.algorithm(id).primitives.isdisjoint(given):
+            raise CatalogError(
+                f"{where}.primitive: '{given[0]}' is not a primitive of '{id}'"
             )
 
 
@@ -1071,7 +1110,7 @@ def columns(classification: Classification | None, registry: Registry) -> Column
         bits = _show(classification.security_bits(registry))
     return Columns(
         _algorithm_column(classification, registry),
-        _type_column(classification, registry),
+        _type_column(classification),
         operation,
         bits,
     )
@@ -1098,30 +1137,16 @@ def _algorithm_column(c: Classification, registry: Registry) -> str:
     return ""
 
 
-def _type_column(c: Classification, registry: Registry) -> str:
+def _type_column(c: Classification) -> str:
     """
     What kind of thing the finding uses: an algorithm's primitive, the kind
     of related material, or the asset type. Empty unless exactly one is
-    possible: the primitive given; of a set given, the one its known
-    algorithms narrow it to; with none given, the one of its algorithms.
+    given.
     """
     match c.asset_type:
         case "algorithm":
-            possible = _over_algorithms(
-                c.algorithm,
-                lambda a: _single(frozenset(registry.algorithm(a).primitives)),
-            )
-            primitive = c.primitive
-            if primitive is None:
-                primitive = possible
-            elif isinstance(primitive, frozenset) and isinstance(
-                possible, str | frozenset
-            ):
-                narrowed = primitive & _as_set(possible)
-                if narrowed:
-                    primitive = _single(narrowed)
-            if isinstance(primitive, str):
-                return PRIMITIVE_NAMES[primitive]
+            if isinstance(c.primitive, str):
+                return PRIMITIVE_NAMES[c.primitive]
             return ""
         case "related-crypto-material":
             if isinstance(c.related_material, str):
@@ -1216,10 +1241,6 @@ def _flatten(values: Iterable[T | frozenset[T]]) -> Iterator[T]:
             yield from value
         else:
             yield value
-
-
-def _as_set(value: T | frozenset[T]) -> frozenset[T]:
-    return value if isinstance(value, frozenset) else frozenset({value})
 
 
 def _single(values: frozenset[T]) -> T | frozenset[T]:

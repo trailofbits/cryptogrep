@@ -1084,20 +1084,20 @@ java.security.spec	EncodedKeySpec.getAlgorithm		key	inspect		algorithm=selected-
 java.security.spec	EncodedKeySpec.getEncoded		key	inspect		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-receiver	prefix:EncodedKeySpec.
 java.security.spec	EncodedKeySpec.getFormat		key	inspect		algorithm=selected-by-receiver;related_material=key;material_format=selected-by-receiver	prefix:EncodedKeySpec.
 java.security.spec	KeySpec		library				symbol
-java.security.spec	MGF1ParameterSpec	RSAES-OAEP or RSASSA-PSS				key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-java.security.spec	MGF1ParameterSpec.SHA1	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	MGF1ParameterSpec.SHA224	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA256	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	MGF1ParameterSpec.SHA384	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_224	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_256	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_384	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	MGF1ParameterSpec.SHA3_512	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	MGF1ParameterSpec.SHA512	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	MGF1ParameterSpec.SHA512_224	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	MGF1ParameterSpec.SHA512_256	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	MGF1ParameterSpec.getDigestAlgorithm	RSAES-OAEP or RSASSA-PSS		inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
-java.security.spec	MGF1ParameterSpec.toString	RSAES-OAEP or RSASSA-PSS		inspect		key_bits=set-elsewhere;hash=selected-by-receiver	symbol
+java.security.spec	MGF1ParameterSpec	RSAES-OAEP or RSASSA-PSS				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	MGF1ParameterSpec.SHA1	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	MGF1ParameterSpec.SHA224	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA256	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	MGF1ParameterSpec.SHA384	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_224	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_256	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_384	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	MGF1ParameterSpec.SHA3_512	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	MGF1ParameterSpec.SHA512	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	MGF1ParameterSpec.SHA512_224	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	MGF1ParameterSpec.SHA512_256	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	MGF1ParameterSpec.getDigestAlgorithm	RSAES-OAEP or RSASSA-PSS		inspect		primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=selected-by-receiver	symbol
+java.security.spec	MGF1ParameterSpec.toString	RSAES-OAEP or RSASSA-PSS		inspect		primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=selected-by-receiver	symbol
 java.security.spec	NamedParameterSpec		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	NamedParameterSpec.ED25519	Ed25519	domain parameters		128	curve=Edwards25519;related_material=domain-parameters	symbol
 java.security.spec	NamedParameterSpec.ED448	Ed448	domain parameters		224	curve=Edwards448;related_material=domain-parameters	symbol
@@ -1123,12 +1123,12 @@ java.security.spec	PSSParameterSpec.getMGFParameters	RSASSA-PSS	signature	inspec
 java.security.spec	PSSParameterSpec.getSaltLength	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
 java.security.spec	PSSParameterSpec.getTrailerField	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
 java.security.spec	PSSParameterSpec.toString	RSASSA-PSS	signature	inspect		primitive=signature;key_bits=set-elsewhere;hash=selected-by-receiver	prefix:PSSParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec	RSA				key_bits=selected-by-argument:1	symbol
-java.security.spec	RSAKeyGenParameterSpec.F0	RSA				key_bits=set-elsewhere	symbol
-java.security.spec	RSAKeyGenParameterSpec.F4	RSA				key_bits=set-elsewhere	symbol
-java.security.spec	RSAKeyGenParameterSpec.getKeyParams	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec.getKeysize	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
-java.security.spec	RSAKeyGenParameterSpec.getPublicExponent	RSA		inspect		key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec	RSA				primitive=public-key-encryption,signature;key_bits=selected-by-argument:1	symbol
+java.security.spec	RSAKeyGenParameterSpec.F0	RSA				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
+java.security.spec	RSAKeyGenParameterSpec.F4	RSA				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
+java.security.spec	RSAKeyGenParameterSpec.getKeyParams	RSA		inspect		primitive=public-key-encryption,signature;key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec.getKeysize	RSA		inspect		primitive=public-key-encryption,signature;key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
+java.security.spec	RSAKeyGenParameterSpec.getPublicExponent	RSA		inspect		primitive=public-key-encryption,signature;key_bits=selected-by-receiver	prefix:RSAKeyGenParameterSpec.
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec	RSA	private key			key_bits=runtime-value;related_material=private-key	symbol
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec.getCrtCoefficient	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	prefix:RSAMultiPrimePrivateCrtKeySpec.
 java.security.spec	RSAMultiPrimePrivateCrtKeySpec.getModulus	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	prefix:RSAMultiPrimePrivateCrtKeySpec.
@@ -1391,7 +1391,7 @@ javax.crypto.interfaces	PBEKey.getPassword		password	inspect		related_material=p
 javax.crypto.interfaces	PBEKey.getSalt		salt	inspect		related_material=salt	symbol
 javax.crypto.interfaces	PBEKey.isDestroyed		library				symbol
 javax.crypto.spec	ChaCha20ParameterSpec	ChaCha20	nonce		256	related_material=nonce	symbol
-javax.crypto.spec	ChaCha20ParameterSpec.getCounter	ChaCha20		inspect	256		symbol
+javax.crypto.spec	ChaCha20ParameterSpec.getCounter	ChaCha20	stream cipher	inspect	256	primitive=stream-cipher	symbol
 javax.crypto.spec	ChaCha20ParameterSpec.getNonce	ChaCha20	nonce	inspect	256	related_material=nonce	symbol
 javax.crypto.spec	DESKeySpec	DES	secret key		56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.DES_KEY_LEN	DES	block cipher	inspect	56	primitive=block-cipher	symbol
@@ -1399,7 +1399,7 @@ javax.crypto.spec	DESKeySpec.getKey	DES	secret key	inspect	56	related_material=s
 javax.crypto.spec	DESKeySpec.isParityAdjusted	DES	secret key	validate	56	related_material=secret-key	symbol
 javax.crypto.spec	DESKeySpec.isWeak	DES	secret key	validate	56	related_material=secret-key	symbol
 javax.crypto.spec	DESedeKeySpec	3DES	secret key			key_bits=runtime-value;related_material=secret-key	symbol
-javax.crypto.spec	DESedeKeySpec.DES_EDE_KEY_LEN	3DES		inspect			symbol
+javax.crypto.spec	DESedeKeySpec.DES_EDE_KEY_LEN	3DES		inspect		primitive=block-cipher,key-wrap	symbol
 javax.crypto.spec	DESedeKeySpec.getKey	3DES	secret key	inspect		key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	DESedeKeySpec.isParityAdjusted	3DES	secret key	validate		key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	DHGenParameterSpec	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
@@ -1871,11 +1871,11 @@ java.security.cert	CertificateFactory.getInstance #1 table jca-certificate-facto
 java.security.interfaces	DSAKeyPairGenerator.initialize #1 integer → key_bits	DSA	signature	configure		primitive=signature;key_bits=selected-by-argument:1	symbol
 java.security.spec	DSAGenParameterSpec #1 integer → key_bits	DSA	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	ECGenParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
-java.security.spec	MGF1ParameterSpec #1 table jca-digest-hashes	RSAES-OAEP or RSASSA-PSS				key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+java.security.spec	MGF1ParameterSpec #1 table jca-digest-hashes	RSAES-OAEP or RSASSA-PSS				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 java.security.spec	NamedParameterSpec #1 table jca-curves		domain parameters			algorithm=selected-by-argument:1;curve=selected-by-argument:1;related_material=domain-parameters	symbol
 java.security.spec	PKCS8EncodedKeySpec #2 table jca-key-algorithm-names		private key			algorithm=selected-by-argument:2;related_material=private-key;material_format=pkcs8	symbol
 java.security.spec	PSSParameterSpec #1 table jca-digest-hashes	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-java.security.spec	RSAKeyGenParameterSpec #1 integer → key_bits	RSA				key_bits=selected-by-argument:1	symbol
+java.security.spec	RSAKeyGenParameterSpec #1 integer → key_bits	RSA				primitive=public-key-encryption,signature;key_bits=selected-by-argument:1	symbol
 java.security.spec	X509EncodedKeySpec #2 table jca-key-algorithm-names		public key			algorithm=selected-by-argument:2;related_material=public-key;material_format=spki	symbol
 javax.crypto	Cipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	Cipher.init #1 table cipher-modes					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
@@ -1909,8 +1909,8 @@ javax.crypto	table cipher-modes: NullCipher.UNWRAP_MODE			unwrap-key		primitive=
 javax.crypto	table cipher-modes: NullCipher.WRAP_MODE			wrap-key		primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.10040.4.1'	DSA	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.10045.2.1'	EC	domain parameters			related_material=domain-parameters	symbol
-java.security	table jca-algorithm-parameters: '1.2.840.113549.1.1.10'	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
-java.security	table jca-algorithm-parameters: '1.2.840.113549.1.1.7'	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: '1.2.840.113549.1.1.10'	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: '1.2.840.113549.1.1.7'	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.113549.1.12.1.1'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.113549.1.12.1.2'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: '1.2.840.113549.1.12.1.3'	PKCS12-KDF	salt			related_material=salt	symbol
@@ -1933,11 +1933,11 @@ java.security	table jca-algorithm-parameters: 'dsa'	DSA	domain parameters			rela
 java.security	table jca-algorithm-parameters: 'ec'	EC	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: 'ellipticcurve'	EC	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: 'gcm'		nonce			related_material=nonce	symbol
-java.security	table jca-algorithm-parameters: 'oaep'	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: 'oaep'	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 java.security	table jca-algorithm-parameters: 'oid.1.2.840.10040.4.1'	DSA	domain parameters			related_material=domain-parameters	symbol
 java.security	table jca-algorithm-parameters: 'oid.1.2.840.10045.2.1'	EC	domain parameters			related_material=domain-parameters	symbol
-java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.1.10'	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
-java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.1.7'	RSAES-OAEP	public-key encryption			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.1.10'	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.1.7'	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.12.1.1'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.12.1.2'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: 'oid.1.2.840.113549.1.12.1.3'	PKCS12-KDF	salt			related_material=salt	symbol
@@ -1972,9 +1972,9 @@ java.security	table jca-algorithm-parameters: 'pbewithsha1andrc2_128'	PKCS12-KDF
 java.security	table jca-algorithm-parameters: 'pbewithsha1andrc2_40'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: 'pbewithsha1andrc4_128'	PKCS12-KDF	salt			related_material=salt	symbol
 java.security	table jca-algorithm-parameters: 'pbewithsha1andrc4_40'	PKCS12-KDF	salt			related_material=salt	symbol
-java.security	table jca-algorithm-parameters: 'pss'	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: 'pss'	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 java.security	table jca-algorithm-parameters: 'rc2'	RC2	IV			related_material=initialization-vector	symbol
-java.security	table jca-algorithm-parameters: 'rsassa-pss'	RSASSA-PSS	signature			key_bits=set-elsewhere;hash=set-elsewhere	symbol
+java.security	table jca-algorithm-parameters: 'rsassa-pss'	RSASSA-PSS	signature			primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 java.security	table jca-algorithm-parameters: 'tripledes'	3DES	IV			related_material=initialization-vector	symbol
 java.security.cert	table jca-cert-paths: 'pkix'		certificate			algorithm=runtime-value	symbol
 java.security.cert	table jca-certificate-factories: 'x.509'		certificate			algorithm=runtime-value;material_format=x509	symbol
@@ -2091,61 +2091,61 @@ java.security.spec	table jca-curves: 'x25519'	X25519	domain parameters		128	curv
 java.security.spec	table jca-curves: 'x448'	X448	domain parameters		224	curve=Curve448;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x9.62 prime192v1'	EC-P-192	domain parameters		80	curve=P-192;related_material=domain-parameters	symbol
 java.security.spec	table jca-curves: 'x9.62 prime256v1'	EC-P-256	domain parameters		128	curve=P-256;related_material=domain-parameters	symbol
-java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: '1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'md2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: 'md5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				key_bits=set-elsewhere;hash=MD2	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				key_bits=set-elsewhere;hash=MD5	symbol
-java.security.spec	table jca-digest-hashes: 'oid.1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha-1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha-224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha-256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha-384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha-512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				key_bits=set-elsewhere;hash=SHA-1	symbol
-java.security.spec	table jca-digest-hashes: 'sha224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				key_bits=set-elsewhere;hash=SHA-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				key_bits=set-elsewhere;hash=SHA-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-224'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				key_bits=set-elsewhere;hash=SHA3-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-256'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				key_bits=set-elsewhere;hash=SHA3-256	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-384'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				key_bits=set-elsewhere;hash=SHA3-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha3-512'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				key_bits=set-elsewhere;hash=SHA3-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				key_bits=set-elsewhere;hash=SHA-384	symbol
-java.security.spec	table jca-digest-hashes: 'sha512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				key_bits=set-elsewhere;hash=SHA-512	symbol
-java.security.spec	table jca-digest-hashes: 'sha512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				key_bits=set-elsewhere;hash=SHA-512-224	symbol
-java.security.spec	table jca-digest-hashes: 'sha512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				key_bits=set-elsewhere;hash=SHA-512-256	symbol
-java.security.spec	table jca-digest-hashes: 'shake128'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'shake128-256'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				key_bits=set-elsewhere;hash=SHAKE128	symbol
-java.security.spec	table jca-digest-hashes: 'shake256'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security.spec	table jca-digest-hashes: 'shake256-512'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: '1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: '1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: '2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'md2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: 'md5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.2'	RSAES-OAEP-MD2 or RSASSA-PSS-MD2				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD2	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.2.840.113549.2.5'	RSAES-OAEP-MD5 or RSASSA-PSS-MD5				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=MD5	symbol
+java.security.spec	table jca-digest-hashes: 'oid.1.3.14.3.2.26'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.1'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.10'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.11'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.12'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.2'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.3'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.4'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.5'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.6'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.7'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.8'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: 'oid.2.16.840.1.101.3.4.2.9'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha-1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha-224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha-256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha-384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha-512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha1'	RSAES-OAEP-SHA-1 or RSASSA-PSS-SHA-1				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+java.security.spec	table jca-digest-hashes: 'sha224'	RSAES-OAEP-SHA-224 or RSASSA-PSS-SHA-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha256'	RSAES-OAEP-SHA-256 or RSASSA-PSS-SHA-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-224'	RSAES-OAEP-SHA3-224 or RSASSA-PSS-SHA3-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-256'	RSAES-OAEP-SHA3-256 or RSASSA-PSS-SHA3-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-256	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-384'	RSAES-OAEP-SHA3-384 or RSASSA-PSS-SHA3-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha3-512'	RSAES-OAEP-SHA3-512 or RSASSA-PSS-SHA3-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA3-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha384'	RSAES-OAEP-SHA-384 or RSASSA-PSS-SHA-384				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+java.security.spec	table jca-digest-hashes: 'sha512'	RSAES-OAEP-SHA-512 or RSASSA-PSS-SHA-512				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+java.security.spec	table jca-digest-hashes: 'sha512/224'	RSAES-OAEP-SHA-512-224 or RSASSA-PSS-SHA-512-224				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-224	symbol
+java.security.spec	table jca-digest-hashes: 'sha512/256'	RSAES-OAEP-SHA-512-256 or RSASSA-PSS-SHA-512-256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHA-512-256	symbol
+java.security.spec	table jca-digest-hashes: 'shake128'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'shake128-256'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE128	symbol
+java.security.spec	table jca-digest-hashes: 'shake256'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
+java.security.spec	table jca-digest-hashes: 'shake256-512'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
 java.security	table jca-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol
 java.security	table jca-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash	symbol
 java.security	table jca-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash	symbol
@@ -2837,16 +2837,16 @@ javax.crypto	table jca-transformations: '1.2.840.113549.1.12.1.5'	RC2-CBC	block 
 javax.crypto	table jca-transformations: '1.2.840.113549.1.12.1.6'	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=selected-by-argument:1;key_bits=40	symbol
 javax.crypto	table jca-transformations: '1.2.840.113549.1.9.16.3.18'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 javax.crypto	table jca-transformations: '1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'aes'	AES				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'aes_128'	AES-128			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=128	symbol
-javax.crypto	table jca-transformations: 'aes_192'	AES-192			192	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=192	symbol
-javax.crypto	table jca-transformations: 'aes_256'	AES-256			256	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=256	symbol
+javax.crypto	table jca-transformations: 'aes'	AES				primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'aes_128'	AES-128			128	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=128	symbol
+javax.crypto	table jca-transformations: 'aes_192'	AES-192			192	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=192	symbol
+javax.crypto	table jca-transformations: 'aes_256'	AES-256			256	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=256	symbol
 javax.crypto	table jca-transformations: 'arcfour'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'aria'	ARIA				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'blowfish'	Blowfish				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'camellia'	CAMELLIA				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'cast5'	CAST5				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'cast6'	CAST6				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'aria'	ARIA				primitive=aead,block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'blowfish'	Blowfish	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'camellia'	CAMELLIA				primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'cast5'	CAST5	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'cast6'	CAST6	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'cbc'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'ccm'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=ccm;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'cfb'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cfb;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
@@ -2870,15 +2870,15 @@ javax.crypto	table jca-transformations: 'chacha20'	ChaCha20	stream cipher		256	p
 javax.crypto	table jca-transformations: 'chacha20-poly1305'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
 javax.crypto	table jca-transformations: 'ctr'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ctr;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'cts'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=cbc-cts;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'des'	DES			56	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'desede'	3DES				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'des'	DES	block cipher		56	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
+javax.crypto	table jca-transformations: 'desede'	3DES				primitive=block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'desedewrap'	3DES-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=none;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'eax'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=eax;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'ecb'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ecb;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'gcm'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'gcm-siv'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm-siv;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'gost28147'	GOST28147			256	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'idea'	IDEA			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'gost28147'	GOST28147	block cipher		256	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'idea'	IDEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'iso10126-2padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso10126;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'iso10126padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso10126;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'iso7816-4padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso7816-4;key_bits=selected-by-argument:1	symbol
@@ -2920,21 +2920,21 @@ javax.crypto	table jca-transformations: 'pbewithsha1andrc4_40'	RC4	stream cipher
 javax.crypto	table jca-transformations: 'pcbc'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'pkcs5padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=pkcs5;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'pkcs7padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=pkcs7;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'rc2'	RC2				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'rc2'	RC2				primitive=block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'rc4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'rc5'	RC5				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'rc6'	RC6				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'seed'	SEED			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'serpent'	Serpent				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'rc5'	RC5	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'rc6'	RC6	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'seed'	SEED			128	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'serpent'	Serpent	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'sic'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ctr;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'skipjack'	Skipjack			80	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'sm4'	SM4			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'tea'	TEA			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'tripledes'	3DES				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'twofish'	Twofish				primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'skipjack'	Skipjack	block cipher		80	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'sm4'	SM4			128	primitive=aead,block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'tea'	TEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'tripledes'	3DES				primitive=block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'twofish'	Twofish	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'x9.23padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=ansi-x923;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'x923padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=ansi-x923;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'xtea'	XTEA			128	primitive=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'xtea'	XTEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'zerobytepadding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=zero;key_bits=selected-by-argument:1	symbol
 javax.net.ssl	table jsse-managers: 'newsunx509'	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 javax.net.ssl	table jsse-managers: 'pkix'	TLS	protocol	configure		protocol=tls;version=negotiated	symbol

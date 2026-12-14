@@ -1164,6 +1164,10 @@
                     "note": "an error value"
                 },
                 "_RSA": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "note": "namespace of the RSA types"
                 },
@@ -1805,6 +1809,7 @@
                     "note": "namespace of the RSA signature types"
                 },
                 "_RSA.Signing.KeySize": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1818,6 +1823,7 @@
                     }
                 },
                 "_RSA.Signing.KeySize.bitCount": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1825,14 +1831,17 @@
                     "operation": "inspect"
                 },
                 "_RSA.Signing.KeySize.bits2048": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": 2048
                 },
                 "_RSA.Signing.KeySize.bits3072": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": 3072
                 },
                 "_RSA.Signing.KeySize.bits4096": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": 4096
                 },

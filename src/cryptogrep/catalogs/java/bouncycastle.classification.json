@@ -6519,6 +6519,9 @@
                     "note": "a key pair; the generator that made it picks the algorithm"
                 },
                 "AsymmetricCipherKeyPairGenerator.": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -6926,6 +6929,9 @@
                     "operation": "inspect"
                 },
                 "AsymmetricCipherKeyPairGenerator": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -6933,6 +6939,9 @@
                     "note": "a key pair generator; the implementation picks the algorithm"
                 },
                 "AsymmetricCipherKeyPairGenerator.generateKeyPair": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -6940,6 +6949,9 @@
                     "operation": "generate-key"
                 },
                 "AsymmetricCipherKeyPairGenerator.init": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -19394,6 +19406,7 @@
                     "note": "the hash is SHA-1 when no Digest is given"
                 },
                 "RSABlindingFactorGenerator.": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19629,9 +19642,17 @@
                     "operation": "configure"
                 },
                 "DESedeKeyGenerator": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES"
                 },
                 "DESedeKeyGenerator.init": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES",
                     "operation": "configure"
                 },
@@ -19786,6 +19807,10 @@
                     "algorithm": "ECCSI"
                 },
                 "ECKeyPairGenerator": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -19804,6 +19829,10 @@
                     "operation": "generate-key"
                 },
                 "ECKeyPairGenerator.init": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -19812,6 +19841,10 @@
                     "operation": "configure"
                 },
                 "ECKeyPairGenerator.isOutOfRangeD": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -20543,12 +20576,14 @@
                     "operation": "configure"
                 },
                 "RSABlindingFactorGenerator": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "RSABlindingFactorGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20556,12 +20591,22 @@
                     "operation": "configure"
                 },
                 "RSAKeyPairGenerator": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "RSAKeyPairGenerator.chooseRandomPrime": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20578,6 +20623,11 @@
                     "operation": "generate-key"
                 },
                 "RSAKeyPairGenerator.init": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -20586,6 +20636,11 @@
                     "operation": "configure"
                 },
                 "RSAKeyPairGenerator.isProbablePrime": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20624,6 +20679,11 @@
                     "operation": "generate-key"
                 },
                 "SM2KeyPairGenerator": {
+                    "primitive": [
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM2"
                 },
                 "SM2KeyPairGenerator.createBasePointMultiplier": {
@@ -20636,47 +20696,91 @@
                     "operation": "generate-key"
                 },
                 "SM2KeyPairGenerator.init": {
+                    "primitive": [
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM2",
                     "operation": "configure"
                 },
                 "SM2KeyPairGenerator.isOutOfRangeD": {
+                    "primitive": [
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM2",
                     "operation": "validate"
                 },
                 "SM9EncMasterKeyPairGenerator": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption"
+                    ],
                     "algorithm": "SM9",
                     "note": "the master key pair of SM9 encryption (a key generation centre key)"
                 },
                 "SM9EncMasterKeyPairGenerator.init": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption"
+                    ],
                     "algorithm": "SM9",
                     "operation": "configure"
                 },
                 "SM9SigMasterKeyPairGenerator": {
+                    "primitive": "signature",
                     "algorithm": "SM9",
                     "note": "the master key pair of SM9 signatures (a key generation centre key)"
                 },
                 "SM9SigMasterKeyPairGenerator.init": {
+                    "primitive": "signature",
                     "algorithm": "SM9",
                     "operation": "configure"
                 },
                 "SM9Sm3": {
+                    "primitive": [
+                        "kem",
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM9",
                     "hash": "SM3",
                     "note": "the SM3-based functions of SM9"
                 },
                 "SM9Sm3.h1": {
+                    "primitive": [
+                        "kem",
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM9",
                     "hash": "SM3",
                     "operation": "hash",
                     "note": "the SM3-based functions of SM9"
                 },
                 "SM9Sm3.h2": {
+                    "primitive": [
+                        "kem",
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM9",
                     "hash": "SM3",
                     "operation": "hash",
                     "note": "the SM3-based functions of SM9"
                 },
                 "SM9Sm3.kdf": {
+                    "primitive": [
+                        "kem",
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM9",
                     "hash": "SM3",
                     "operation": "derive-key",
@@ -22529,14 +22633,17 @@
                     "primitive": "mac"
                 },
                 "Blake3Mac.getAlgorithmName": {
+                    "primitive": "mac",
                     "algorithm": "BLAKE3",
                     "operation": "inspect"
                 },
                 "Blake3Mac.getMacSize": {
+                    "primitive": "mac",
                     "algorithm": "BLAKE3",
                     "operation": "inspect"
                 },
                 "Blake3Mac.init": {
+                    "primitive": "mac",
                     "algorithm": "BLAKE3",
                     "operation": "configure"
                 },
@@ -27609,6 +27716,10 @@
                     "related_material": "domain-parameters"
                 },
                 "ECKeyGenerationParameters.": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -28028,6 +28139,11 @@
                     "related_material": "public-key"
                 },
                 "RSAKeyGenerationParameters.": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -28338,12 +28454,24 @@
                     "note": "Argon2 settings made by Argon2Parameters.Builder"
                 },
                 "Argon2Parameters.ARGON2_d": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2d"
                 },
                 "Argon2Parameters.ARGON2_i": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2i"
                 },
                 "Argon2Parameters.ARGON2_id": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2id"
                 },
                 "Argon2Parameters.Builder": {
@@ -29267,6 +29395,10 @@
                     "operation": "validate"
                 },
                 "ECKeyGenerationParameters": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -30612,6 +30744,11 @@
                     "note": "an RSA public key and blinding factor"
                 },
                 "RSAKeyGenerationParameters": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -39440,6 +39577,7 @@
                     "related_material": "private-key"
                 },
                 "SM9KeyExchangeSpec.": {
+                    "primitive": "key-agreement",
                     "algorithm": "SM9",
                     "note": "settings for SM9 key exchange",
                     "operation": "inspect"
@@ -39564,12 +39702,24 @@
                     "note": "an int constant naming an Argon2 version"
                 },
                 "Argon2KeySpec.ARGON2_d": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2d"
                 },
                 "Argon2KeySpec.ARGON2_i": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2i"
                 },
                 "Argon2KeySpec.ARGON2_id": {
+                    "primitive": [
+                        "kdf",
+                        "password-hash"
+                    ],
                     "algorithm": "Argon2id"
                 },
                 "Argon2KeySpec.getAdditional": {
@@ -40165,6 +40315,9 @@
                     "note": "argument 1 is an MLDSAParameterSpec"
                 },
                 "MLDSAPrivateKeySpec.getParameterSpec": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -40212,6 +40365,9 @@
                     "note": "argument 1 is an MLDSAParameterSpec"
                 },
                 "MLDSAPublicKeySpec.getParameterSpec": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -40291,6 +40447,9 @@
                     "note": "argument 1 is an MLKEMParameterSpec"
                 },
                 "MLKEMPrivateKeySpec.getParameterSpec": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -40338,6 +40497,9 @@
                     "note": "argument 1 is an MLKEMParameterSpec"
                 },
                 "MLKEMPublicKeySpec.getParameterSpec": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
@@ -40818,6 +40980,7 @@
                     "note": "an int constant naming a key usage"
                 },
                 "SM9KeyExchangeSpec": {
+                    "primitive": "key-agreement",
                     "algorithm": "SM9",
                     "note": "settings for SM9 key exchange"
                 },
@@ -41866,18 +42029,21 @@
                     "primitive": "block-cipher"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42208,12 +42374,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42226,6 +42394,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42367,12 +42536,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42385,6 +42556,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42505,6 +42677,7 @@
                     "operation": "wrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42525,12 +42698,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42543,6 +42718,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42575,6 +42751,7 @@
                     "note": "makes keys for BC's broken legacy PBE ciphers (internal)"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineDoFinal": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42583,30 +42760,35 @@
                     }
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetMode": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetPadding": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUnwrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUpdate": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42615,12 +42797,14 @@
                     }
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineWrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "wrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42641,12 +42825,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42659,6 +42845,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42691,6 +42878,7 @@
                     "note": "makes keys for BC's broken legacy PBE ciphers (internal)"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineDoFinal": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42699,30 +42887,35 @@
                     }
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetMode": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetPadding": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUnwrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUpdate": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42731,6 +42924,7 @@
                     }
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineWrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42744,6 +42938,7 @@
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42764,12 +42959,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42782,6 +42979,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42814,6 +43012,7 @@
                     "note": "makes keys for BC's broken legacy PBE ciphers (internal)"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineDoFinal": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42822,30 +43021,35 @@
                     }
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetMode": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetPadding": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUnwrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUpdate": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42854,6 +43058,7 @@
                     }
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineWrap": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42882,12 +43087,14 @@
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
                     "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",
@@ -42900,6 +43107,7 @@
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key": {
+                    "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
                     "hash": "SHA-1",
                     "mode": "cbc",

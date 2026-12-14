@@ -610,23 +610,38 @@ def _strings(
 
 def _merged(parts: list[Facts]) -> Facts:
     """
-    The facts of the parts of one value together. A fact that two parts
-    give different values is left out, and stays as the classification has
-    it.
+    The facts of the parts of one value together. A part narrows a set
+    that another gives (`AES` may be an AEAD or a block cipher, `GCM` says
+    which); otherwise a fact that two parts give different values is left
+    out, and stays as the classification has it.
     """
     values: dict[str, object] = {}
     conflicting: set[str] = set()
     for part in parts:
         for name, value in part.facts:
-            if name in values and values[name] != value:
+            if name not in values or values[name] == value:
+                values[name] = value
+                continue
+            common = _as_set(values[name]) & _as_set(value)
+            if name in NARROWED and common:
+                values[name] = next(iter(common)) if len(common) == 1 else common
+            else:
                 conflicting.add(name)
-            values.setdefault(name, value)
     return Facts(
         tuple(
             (name, value) for name, value in values.items() if name not in conflicting
         )
         + tuple((name, KEEP) for name in sorted(conflicting))
     )
+
+
+def _as_set(value: object) -> frozenset[object]:
+    """A fact's values: a set as it is, a known value alone, else none."""
+    if isinstance(value, frozenset):
+        return value
+    if isinstance(value, str):
+        return frozenset({value})
+    return frozenset()
 
 
 def apply(

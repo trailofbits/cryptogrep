@@ -185,7 +185,7 @@ You classify the symbols of the library below for cryptogrep. Write
   with the algorithm by argument 1 (`"rsa"`, `"ec"`, `"ed25519"`) and key
   bits and curve by argument 2's properties (`modulusLength`,
   `namedCurve`, `length`). A key type that serves several primitives
-  (RSA) has no primitive.
+  (RSA) lists them.
 - `publicEncrypt`/`privateDecrypt` read the padding from argument 1's
   `padding` and `oaepHash`; `privateEncrypt`/`publicDecrypt` are
   signatures with `sign`/`verify`.

@@ -104,6 +104,7 @@
                 ],
                 "OAEP": [
                     {
+                        "primitive": "public-key-encryption",
                         "algorithm": "RSAES-OAEP",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -116,6 +117,7 @@
                 ],
                 "RSASSA-PSS": [
                     {
+                        "primitive": "signature",
                         "algorithm": "RSASSA-PSS",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -128,6 +130,7 @@
                 ],
                 "PSS": [
                     {
+                        "primitive": "signature",
                         "algorithm": "RSASSA-PSS",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -256,6 +259,7 @@
                 },
                 "1.2.840.113549.1.1.7": [
                     {
+                        "primitive": "public-key-encryption",
                         "algorithm": "RSAES-OAEP",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -268,6 +272,7 @@
                 ],
                 "OID.1.2.840.113549.1.1.7": [
                     {
+                        "primitive": "public-key-encryption",
                         "algorithm": "RSAES-OAEP",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -280,6 +285,7 @@
                 ],
                 "1.2.840.113549.1.1.10": [
                     {
+                        "primitive": "signature",
                         "algorithm": "RSASSA-PSS",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -292,6 +298,7 @@
                 ],
                 "OID.1.2.840.113549.1.1.10": [
                     {
+                        "primitive": "signature",
                         "algorithm": "RSASSA-PSS",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -5076,45 +5083,79 @@
             },
             "strings": {
                 "AES": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "AES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "AES_128": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "AES",
                     "key_bits": 128
                 },
                 "AES_192": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "AES",
                     "key_bits": 192
                 },
                 "AES_256": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "AES",
                     "key_bits": 256
                 },
                 "DES": {
+                    "primitive": "block-cipher",
                     "algorithm": "DES"
                 },
                 "DESede": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "TripleDES": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "Blowfish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Blowfish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     }
                 },
                 "RC2": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "RC2",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5280,6 +5321,7 @@
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1"
                 },
                 "Twofish": {
+                    "primitive": "block-cipher",
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5287,6 +5329,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "Serpent": {
+                    "primitive": "block-cipher",
                     "algorithm": "Serpent",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5294,6 +5337,11 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "Camellia": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "CAMELLIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5301,6 +5349,10 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "ARIA": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "ARIA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5308,6 +5360,10 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "SM4": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "SM4",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5315,6 +5371,11 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "SEED": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "SEED",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5322,6 +5383,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "CAST5": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST5",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5329,6 +5391,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "CAST6": {
+                    "primitive": "block-cipher",
                     "algorithm": "CAST6",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5336,6 +5399,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "IDEA": {
+                    "primitive": "block-cipher",
                     "algorithm": "IDEA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5343,6 +5407,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "RC5": {
+                    "primitive": "block-cipher",
                     "algorithm": "RC5",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5350,6 +5415,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "RC6": {
+                    "primitive": "block-cipher",
                     "algorithm": "RC6",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5357,6 +5423,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "Skipjack": {
+                    "primitive": "block-cipher",
                     "algorithm": "Skipjack",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5364,6 +5431,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "TEA": {
+                    "primitive": "block-cipher",
                     "algorithm": "TEA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5371,6 +5439,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "XTEA": {
+                    "primitive": "block-cipher",
                     "algorithm": "XTEA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5378,6 +5447,7 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "GOST28147": {
+                    "primitive": "block-cipher",
                     "algorithm": "GOST28147",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -10775,6 +10845,10 @@
                     "operation": "inspect"
                 },
                 "RSAKeyGenParameterSpec.": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -11297,6 +11371,10 @@
                     }
                 },
                 "MGF1ParameterSpec": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11316,6 +11394,10 @@
                     }
                 },
                 "MGF1ParameterSpec.SHA1": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11326,6 +11408,10 @@
                     "hash": "SHA-1"
                 },
                 "MGF1ParameterSpec.SHA224": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11336,6 +11422,10 @@
                     "hash": "SHA-224"
                 },
                 "MGF1ParameterSpec.SHA256": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11346,6 +11436,10 @@
                     "hash": "SHA-256"
                 },
                 "MGF1ParameterSpec.SHA384": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11356,6 +11450,10 @@
                     "hash": "SHA-384"
                 },
                 "MGF1ParameterSpec.SHA512": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11366,6 +11464,10 @@
                     "hash": "SHA-512"
                 },
                 "MGF1ParameterSpec.SHA512_224": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11376,6 +11478,10 @@
                     "hash": "SHA-512-224"
                 },
                 "MGF1ParameterSpec.SHA512_256": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11386,6 +11492,10 @@
                     "hash": "SHA-512-256"
                 },
                 "MGF1ParameterSpec.SHA3_224": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11396,6 +11506,10 @@
                     "hash": "SHA3-224"
                 },
                 "MGF1ParameterSpec.SHA3_256": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11406,6 +11520,10 @@
                     "hash": "SHA3-256"
                 },
                 "MGF1ParameterSpec.SHA3_384": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11416,6 +11534,10 @@
                     "hash": "SHA3-384"
                 },
                 "MGF1ParameterSpec.SHA3_512": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11426,6 +11548,10 @@
                     "hash": "SHA3-512"
                 },
                 "MGF1ParameterSpec.getDigestAlgorithm": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11439,6 +11565,10 @@
                     "operation": "inspect"
                 },
                 "MGF1ParameterSpec.toString": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": [
                         "RSAES-OAEP",
                         "RSASSA-PSS"
@@ -11481,6 +11611,10 @@
                     "note": "the trailer field value 1 (0xBC)"
                 },
                 "RSAKeyGenParameterSpec": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -11494,6 +11628,10 @@
                     }
                 },
                 "RSAKeyGenParameterSpec.F0": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -11501,6 +11639,10 @@
                     "note": "the public exponent 3"
                 },
                 "RSAKeyGenParameterSpec.F4": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -13966,6 +14108,7 @@
                     "operation": "inspect"
                 },
                 "ChaCha20ParameterSpec.getCounter": {
+                    "primitive": "stream-cipher",
                     "algorithm": "ChaCha20",
                     "operation": "inspect",
                     "note": "the initial block counter"
@@ -14073,6 +14216,10 @@
                     "operation": "inspect"
                 },
                 "DESedeKeySpec.DES_EDE_KEY_LEN": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES",
                     "operation": "inspect",
                     "note": "the Triple DES key length in bytes (24)"

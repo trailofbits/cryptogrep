@@ -11,7 +11,6 @@ import pytest
 from cryptogrep.catalog import Catalog
 from cryptogrep.classification import Rules, ValueTable
 from cryptogrep.languages import available_languages
-from cryptogrep.registry import default_registry
 from cryptogrep.scanner import BUILTIN_CATALOGS
 from cryptogrep.validate import validate
 
@@ -98,11 +97,10 @@ def _classifications(entry: dict[str, Any]) -> Iterator[tuple[str, dict[str, Any
         yield "default", entry["default"]
 
 
-def test_algorithm_uses_name_their_primitive() -> None:
-    # Facts known before a scan are written in the classification: a use
-    # whose known algorithms all have the same single primitive names it
-    # (policies read the primitive from the classification only).
-    registry = default_registry()
+def test_uses_whose_algorithm_another_site_gives_take_its_primitive() -> None:
+    # The receiver or type argument that gives the algorithm also gives the
+    # primitive; nothing derives it from the algorithm during a scan.
+    selected = ("selected-by-receiver", "selected-by-type-argument")
     missing: list[str] = []
     for language, path in catalog_files():
         if not path.name.endswith(".classification.json"):
@@ -111,17 +109,12 @@ def test_algorithm_uses_name_their_primitive() -> None:
         for module, entry in data["modules"].items():
             for name, c in _classifications(entry):
                 algorithm = c.get("algorithm")
-                given = algorithm if isinstance(algorithm, list) else [algorithm]
-                algorithms = [a for a in given if isinstance(a, str)]
                 if (
-                    c.get("asset_type", "algorithm") != "algorithm"
-                    or "primitive" in c
-                    or not algorithms
-                    or len(algorithms) != len(given)
+                    c.get("asset_type", "algorithm") == "algorithm"
+                    and isinstance(algorithm, dict)
+                    and algorithm["unknown"] in selected
+                    and "primitive" not in c
                 ):
-                    continue
-                primitives = {registry.algorithm(a).primitives for a in algorithms}
-                if len(primitives) == 1 and len(next(iter(primitives))) == 1:
                     missing.append(f"{language}/{path.name} {module} {name}")
     assert missing == []
 

@@ -27,7 +27,10 @@ def found(data: dict[str, Any]) -> Classification:
     ("data", "expected"),
     [
         # The algorithm, with the parameters its ID does not fix.
-        ({"algorithm": "AES-GCM", "key_bits": 256}, ("AES-256-GCM", "AEAD", "", "256")),
+        (
+            {"primitive": "aead", "algorithm": "AES-GCM", "key_bits": 256},
+            ("AES-256-GCM", "AEAD", "", "256"),
+        ),
         (
             {"algorithm": "AES", "mode": "cbc", "key_bits": 128},
             ("AES-128-CBC", "", "", "128"),
@@ -54,6 +57,7 @@ def found(data: dict[str, Any]) -> Classification:
         ),
         (
             {
+                "primitive": "signature",
                 "algorithm": "ECDSA",
                 "curve": "P-256",
                 "hash": "SHA-256",
@@ -63,6 +67,7 @@ def found(data: dict[str, Any]) -> Classification:
         ),
         (
             {
+                "primitive": "signature",
                 "algorithm": "ECDSA",
                 "curve": unknown("set-elsewhere"),
                 "operation": "sign",
@@ -70,42 +75,70 @@ def found(data: dict[str, Any]) -> Classification:
             ("ECDSA", "signature", "sign", ""),
         ),
         (
-            {"algorithm": "FFDH", "group": "ffdhe2048"},
+            {"primitive": "key-agreement", "algorithm": "FFDH", "group": "ffdhe2048"},
             ("FFDH-ffdhe2048", "key agreement", "", "112"),
         ),
         # HPKE's strength is its DHKEM's curve (RFC 9180, Section 7.1).
         (
-            {"algorithm": "HPKE", "curve": "P-256", "hash": "SHA-256"},
+            {
+                "primitive": "public-key-encryption",
+                "algorithm": "HPKE",
+                "curve": "P-256",
+                "hash": "SHA-256",
+            },
             ("HPKE-P-256-SHA-256", "public-key encryption", "", "128"),
         ),
         (
-            {"algorithm": "HPKE", "curve": "Curve25519", "hash": "SHA-256"},
+            {
+                "primitive": "public-key-encryption",
+                "algorithm": "HPKE",
+                "curve": "Curve25519",
+                "hash": "SHA-256",
+            },
             ("HPKE-Curve25519-SHA-256", "public-key encryption", "", "128"),
         ),
         (
-            {"algorithm": "HPKE", "hash": "SHA-256"},
+            {
+                "primitive": "public-key-encryption",
+                "algorithm": "HPKE",
+                "hash": "SHA-256",
+            },
             ("HPKE-SHA-256", "public-key encryption", "", ""),
         ),
-        ({"algorithm": "HMAC", "hash": "SHA-256"}, ("HMAC-SHA-256", "MAC", "", "")),
+        (
+            {"primitive": "mac", "algorithm": "HMAC", "hash": "SHA-256"},
+            ("HMAC-SHA-256", "MAC", "", ""),
+        ),
         (
             {"algorithm": "3DES", "key_bits": 112},
             ("3DES-112", "", "", "80"),
         ),
-        ({"algorithm": "DES"}, ("DES", "block cipher", "", "56")),
         (
-            {"algorithm": "Ed25519", "operation": ["sign", "verify"]},
+            {"primitive": "block-cipher", "algorithm": "DES"},
+            ("DES", "block cipher", "", "56"),
+        ),
+        (
+            {
+                "primitive": "signature",
+                "algorithm": "Ed25519",
+                "operation": ["sign", "verify"],
+            },
             ("Ed25519", "signature", "sign or verify", "128"),
         ),
         (
-            {"algorithm": "SHA-256", "operation": "hash"},
+            {"primitive": "hash", "algorithm": "SHA-256", "operation": "hash"},
             ("SHA-256", "hash", "hash", ""),
         ),
         (
-            {"algorithm": "SHA-256", "operation": unknown("set-elsewhere")},
+            {
+                "primitive": "hash",
+                "algorithm": "SHA-256",
+                "operation": unknown("set-elsewhere"),
+            },
             ("SHA-256", "hash", "", ""),
         ),
         (
-            {"algorithm": "OS-RNG", "operation": "generate-random"},
+            {"primitive": "rng", "algorithm": "OS-RNG", "operation": "generate-random"},
             ("OS-RNG", "RNG", "generate-random", ""),
         ),
         (
@@ -113,7 +146,10 @@ def found(data: dict[str, Any]) -> Classification:
             ("ECDSA or RSA", "", "", ""),
         ),
         # Bits are unknown when a key length does not decide them.
-        ({"algorithm": "ECDSA", "key_bits": 256}, ("ECDSA", "signature", "", "")),
+        (
+            {"primitive": "signature", "algorithm": "ECDSA", "key_bits": 256},
+            ("ECDSA", "signature", "", ""),
+        ),
         (
             {"algorithm": "AES", "key_bits": 100},
             ("AES-100", "", "", ""),
@@ -143,26 +179,12 @@ def found(data: dict[str, Any]) -> Classification:
             },
             ("", "", "", ""),
         ),
-        # A known algorithm keeps only the primitives of the set it can be.
-        (
-            {
-                "primitive": ["aead", "block-cipher", "stream-cipher"],
-                "algorithm": "AES-GCM",
-                "key_bits": 256,
-                "operation": "encrypt",
-            },
-            ("AES-256-GCM", "AEAD", "encrypt", "256"),
-        ),
         (
             {
                 "primitive": ["aead", "block-cipher", "stream-cipher"],
                 "algorithm": ["AES-GCM", "ChaCha20"],
             },
             ("AES-GCM or ChaCha20", "", "", ""),
-        ),
-        (
-            {"primitive": ["kdf", "password-hash"], "algorithm": "HKDF"},
-            ("HKDF", "KDF", "", ""),
         ),
         # Kinds that are not algorithms.
         (
@@ -434,6 +456,19 @@ def test_every_primitive_and_related_material_has_a_type() -> None:
         assert columns(c, registry).type
 
 
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        # The Type cell shows only the primitive written in the classification.
+        ({"algorithm": "HMAC"}, ""),
+        ({"primitive": ["hash", "mac"], "algorithm": "BLAKE2b"}, ""),
+        ({"primitive": "mac", "algorithm": "HMAC"}, "MAC"),
+    ],
+)
+def test_type_shows_the_written_primitive(data: dict[str, Any], expected: str) -> None:
+    assert columns(found(data), default_registry()).type == expected
+
+
 def test_unclassified_columns() -> None:
     assert columns(None, default_registry()) == Columns("", "unclassified", "", "")
 
@@ -674,7 +709,7 @@ def test_to_dict_round_trips_the_facts() -> None:
     assert Classification.from_data(facts) == Classification.from_data(data)
 
 
-D = {"algorithm": "AES"}
+D = {"primitive": "block-cipher", "algorithm": "AES"}
 P = {"algorithm": "AES", "mode": "ctr"}
 Q = {"algorithm": "AES", "mode": "cbc"}
 S = {"algorithm": "AES", "mode": "cbc", "operation": "encrypt"}
@@ -728,7 +763,7 @@ def test_check_accepts_valid_rules() -> None:
         "default": {"algorithm": "AES", "primitive": "block-cipher"},
         "prefixes": {"New": {"asset_type": "protocol", "protocol": "tls"}},
         "symbols": {
-            "NewGCM": {"algorithm": "HMAC", "hash": "SHA-256"},
+            "NewGCM": {"primitive": "mac", "algorithm": "HMAC", "hash": "SHA-256"},
             "NewCipher": {
                 "asset_type": "related-crypto-material",
                 "related_material": "private-key",
@@ -800,7 +835,7 @@ def test_check_hash_not_a_hash(hash: str) -> None:
 
 
 def test_check_shake_is_a_hash() -> None:
-    entry = {"default": {"algorithm": "HMAC", "hash": "SHAKE128"}}
+    entry = {"default": {"primitive": "mac", "algorithm": "HMAC", "hash": "SHAKE128"}}
     check_rules(entry, DECLARED, default_registry(), "'f.json'", "m")
 
 
@@ -808,6 +843,95 @@ def test_check_primitive_of_algorithm() -> None:
     entry = {"default": {"algorithm": ["AES", "SHA-256"], "primitive": "hash"}}
     assert check(entry) == (
         "'f.json': modules.m.default.primitive: 'hash' is not a primitive of 'AES'"
+    )
+
+
+@pytest.mark.parametrize(
+    ("algorithm", "message"),
+    [
+        ("RSASSA-PKCS1", "RSASSA-PKCS1 has only the primitive signature"),
+        (
+            ["ECDSA", "RSASSA-PKCS1"],
+            "ECDSA and RSASSA-PKCS1 have only the primitive signature",
+        ),
+        ("RSA", "RSA has the primitives kem, public-key-encryption and signature"),
+        (
+            ["ECDSA", "RSAES-PKCS1"],
+            "ECDSA and RSAES-PKCS1 have the primitives public-key-encryption "
+            "and signature",
+        ),
+    ],
+)
+def test_check_algorithm_without_primitive(algorithm: object, message: str) -> None:
+    # Facts known before a scan are written in the classification.
+    assert check({"default": {"algorithm": algorithm}}) == (
+        f"'f.json': modules.m.default: names no primitive, but {message}"
+    )
+
+
+def test_check_merged_argument_value_without_primitive() -> None:
+    entry = {
+        "default": {
+            "primitive": unknown("selected-by-argument", 1),
+            "algorithm": unknown("selected-by-argument", 1),
+            "arguments": {
+                "1": {
+                    "strings": {
+                        "a": {"primitive": "hash", "algorithm": "SHA-256"},
+                        "b": {"algorithm": "SHA-1"},
+                    }
+                }
+            },
+        }
+    }
+    assert check(entry) == (
+        "'f.json': modules.m.default.arguments.1.strings.b: names no primitive, "
+        "but SHA-1 has only the primitive hash"
+    )
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        {"algorithm": unknown("set-elsewhere")},
+        {
+            "asset_type": "related-crypto-material",
+            "related_material": "key",
+            "algorithm": "RSA",
+        },
+        {
+            "primitive": ["public-key-encryption", "signature"],
+            "algorithm": ["RSAES-OAEP", "RSASSA-PSS"],
+        },
+    ],
+)
+def test_check_accepts_primitives(facts: dict[str, Any]) -> None:
+    check_rules({"default": facts}, DECLARED, default_registry(), "'f.json'", "m")
+
+
+@pytest.mark.parametrize(
+    ("facts", "message"),
+    [
+        # A primitive that none of the algorithms has.
+        (
+            {
+                "primitive": ["hash", "signature"],
+                "algorithm": ["RSAES-OAEP", "RSASSA-PSS"],
+            },
+            "'hash' is not a primitive of 'RSAES-OAEP'",
+        ),
+        # An algorithm that has none of the primitives.
+        (
+            {"primitive": "signature", "algorithm": ["RSAES-OAEP", "RSASSA-PSS"]},
+            "'signature' is not a primitive of 'RSAES-OAEP'",
+        ),
+    ],
+)
+def test_check_primitives_of_several_algorithms(
+    facts: dict[str, Any], message: str
+) -> None:
+    assert (
+        check({"default": facts}) == f"'f.json': modules.m.default.primitive: {message}"
     )
 
 
@@ -833,9 +957,13 @@ def test_check_key_length(algorithm: object, key_bits: int, id: str) -> None:
 @pytest.mark.parametrize(
     "facts",
     [
-        {"algorithm": "ECDSA", "key_bits": 256},
-        {"algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
-        {"algorithm": "AES", "key_bits": unknown("runtime-value")},
+        {"primitive": "signature", "algorithm": "ECDSA", "key_bits": 256},
+        {"primitive": "signature", "algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
+        {
+            "primitive": "block-cipher",
+            "algorithm": "AES",
+            "key_bits": unknown("runtime-value"),
+        },
     ],
 )
 def test_check_accepts_key_length(facts: dict[str, Any]) -> None:

@@ -979,6 +979,11 @@
                     "note": "big-number arithmetic"
                 },
                 "BN_X931_derive_prime_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -987,6 +992,11 @@
                     "note": "derives an ANSI X9.31 prime for an RSA key"
                 },
                 "BN_X931_generate_Xpq": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -996,6 +1006,11 @@
                     "note": "generates the ANSI X9.31 prime seeds for an RSA key"
                 },
                 "BN_X931_generate_prime_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -5180,6 +5195,10 @@
         "openssl/ec.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": [
+                    "key-agreement",
+                    "signature"
+                ],
                 "algorithm": "EC",
                 "curve": {
                     "unknown": "set-elsewhere"
@@ -5200,6 +5219,10 @@
                     }
                 },
                 "EC_KEY_METHOD_": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "note": "a custom EC method table, for plugging in an implementation",
                     "curve": {
@@ -5564,6 +5587,10 @@
                     "note": "the curve's generation seed, not the SEED cipher"
                 },
                 "EC_KEY_OpenSSL": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "note": "a custom EC method table, for plugging in an implementation",
                     "curve": {
@@ -5571,6 +5598,10 @@
                     }
                 },
                 "EC_KEY_check_key": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5578,6 +5609,10 @@
                     "operation": "validate"
                 },
                 "EC_KEY_generate_key": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5585,6 +5620,10 @@
                     "operation": "generate-key"
                 },
                 "EC_KEY_get_conv_form": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5593,6 +5632,10 @@
                     "note": "the public key's point encoding"
                 },
                 "EC_KEY_get_default_method": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "note": "a custom EC method table, for plugging in an implementation",
                     "curve": {
@@ -5603,6 +5646,10 @@
                     "note": "allocates an application-data index"
                 },
                 "EC_KEY_get_method": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "note": "a custom EC method table, for plugging in an implementation",
                     "curve": {
@@ -5620,6 +5667,10 @@
                     }
                 },
                 "EC_KEY_new_by_curve_name": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -5627,6 +5678,10 @@
                     }
                 },
                 "EC_KEY_new_by_curve_name_ex": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -5654,6 +5709,10 @@
                     }
                 },
                 "EC_KEY_print": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5661,6 +5720,10 @@
                     "operation": "inspect"
                 },
                 "EC_KEY_print_fp": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5694,6 +5757,10 @@
                     "note": "field type of an arithmetic method"
                 },
                 "EC_POINT": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5718,6 +5785,10 @@
                     "note": "lists the built-in curves"
                 },
                 "EVP_EC_gen": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -5779,6 +5850,10 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_ec_param_enc": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "operation": "configure",
                     "curve": {
@@ -5786,6 +5861,10 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_ec_paramgen_curve_nid": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "operation": "configure",
                     "curve": {
@@ -8815,6 +8894,10 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_EC": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -8883,6 +8966,11 @@
                     }
                 },
                 "EVP_PKEY_RSA": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8890,6 +8978,11 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_RSA2": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -8978,6 +9071,11 @@
                     "note": "identifies the key type"
                 },
                 "EVP_PKEY_SM2": {
+                    "primitive": [
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM2",
                     "note": "identifies the key type"
                 },
@@ -13374,6 +13472,10 @@
                     "note": "identifies the key type and TLS group"
                 },
                 "NID_X9_62_id_ecPublicKey": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -15045,6 +15147,10 @@
                     }
                 ],
                 "NID_pbes2": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "identifies the password-based encryption scheme; the KDF and cipher are set elsewhere"
                 },
@@ -15161,6 +15267,11 @@
                     "note": "identifies the signature algorithm"
                 },
                 "NID_rsa": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15168,6 +15279,11 @@
                     "note": "identifies the key type (X.500 OID)"
                 },
                 "NID_rsaEncryption": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -15453,6 +15569,11 @@
                     "note": "identifies the MAC"
                 },
                 "NID_sm2": {
+                    "primitive": [
+                        "key-agreement",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "SM2",
                     "curve": "SM2-P256",
                     "note": "identifies the key type; also the curve name of SM2"
@@ -19481,6 +19602,11 @@
         "openssl/rsa.h": {
             "version": "3.6.5",
             "default": {
+                "primitive": [
+                    "kem",
+                    "public-key-encryption",
+                    "signature"
+                ],
                 "algorithm": "RSA",
                 "key_bits": {
                     "unknown": "set-elsewhere"
@@ -19488,6 +19614,11 @@
             },
             "prefixes": {
                 "RSA_meth_": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "note": "a custom RSA method table, for plugging in an implementation",
                     "key_bits": {
@@ -19502,10 +19633,20 @@
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_rsa_mgf1_md": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "inspect"
                 },
                 "EVP_PKEY_CTX_get_rsa_mgf1_md_name": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "inspect"
                 },
@@ -19526,6 +19667,11 @@
                     }
                 },
                 "EVP_PKEY_CTX_get_rsa_padding": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "inspect"
                 },
@@ -19540,10 +19686,20 @@
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set1_rsa_keygen_pubexp": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_rsa_keygen_bits": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure",
                     "key_bits": {
@@ -19557,19 +19713,39 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_keygen_primes": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_rsa_keygen_pubexp": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure"
                 },
                 "EVP_PKEY_CTX_set_rsa_mgf1_md": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure",
                     "note": "argument 2 selects the MGF1 hash (OAEP or PSS)"
                 },
                 "EVP_PKEY_CTX_set_rsa_mgf1_md_name": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure",
                     "note": "argument 2 selects the MGF1 hash (OAEP or PSS)"
@@ -19598,6 +19774,11 @@
                     }
                 },
                 "EVP_PKEY_CTX_set_rsa_padding": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure",
                     "padding": {
@@ -19675,6 +19856,11 @@
                     "operation": "configure"
                 },
                 "EVP_RSA_gen": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19785,6 +19971,11 @@
                     "note": "selects the RSA padding of a call; the call's argument rule gives the padding"
                 },
                 "RSA_X931_derive_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19793,6 +19984,11 @@
                     "note": "derives an ANSI X9.31 key from given prime seeds"
                 },
                 "RSA_X931_generate_key_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19810,6 +20006,11 @@
                     "note": "maps a digest NID to its X9.31 hash identifier"
                 },
                 "RSA_bits": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19817,6 +20018,11 @@
                     "operation": "inspect"
                 },
                 "RSA_check_key": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19824,6 +20030,11 @@
                     "operation": "validate"
                 },
                 "RSA_check_key_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19831,6 +20042,11 @@
                     "operation": "validate"
                 },
                 "RSA_generate_key": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19844,6 +20060,11 @@
                     }
                 },
                 "RSA_generate_key_ex": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19857,6 +20078,11 @@
                     }
                 },
                 "RSA_generate_multi_prime_key": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -19939,6 +20165,11 @@
                     "note": "X9.31 signature padding"
                 },
                 "RSA_padding_add_none": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "padding": "none",
                     "note": "no padding (raw RSA)"
@@ -19974,15 +20205,30 @@
                     "note": "X9.31 signature padding"
                 },
                 "RSA_padding_check_none": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "padding": "none",
                     "note": "no padding (raw RSA)"
                 },
                 "RSA_pkey_ctx_ctrl": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "operation": "configure"
                 },
                 "RSA_print": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19990,6 +20236,11 @@
                     "operation": "inspect"
                 },
                 "RSA_print_fp": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20129,6 +20380,11 @@
                     }
                 },
                 "RSA_security_bits": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20139,6 +20395,11 @@
                     "note": "application data on an RSA key"
                 },
                 "RSA_setup_blinding": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -20167,6 +20428,11 @@
                     "note": "signs an OCTET STRING instead of a DigestInfo"
                 },
                 "RSA_size": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -25595,6 +25861,10 @@
                     }
                 },
                 "EC_KEY_METHOD": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -25847,6 +26117,11 @@
                     }
                 },
                 "RSA_METHOD": {
+                    "primitive": [
+                        "kem",
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -26091,6 +26366,10 @@
                     "note": "a Netscape signed public key and challenge (SPKAC)"
                 },
                 "PBE2PARAM": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -26660,10 +26939,18 @@
                     "note": "frees a list of certificates"
                 },
                 "PBE2PARAM": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
                 "PBE2PARAM_free": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -26671,6 +26958,10 @@
                     "note": "ASN.1 item table"
                 },
                 "PBE2PARAM_new": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters"
                 },
@@ -26749,21 +27040,37 @@
                     "operation": "inspect"
                 },
                 "PKCS5_pbe2_set": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher"
                 },
                 "PKCS5_pbe2_set_iv": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_iv_ex": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "argument 1 selects the cipher and argument 6 the PRF"
                 },
                 "PKCS5_pbe2_set_scrypt": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "operation": "configure",
                     "note": "PBES2 with scrypt; argument 1 selects the cipher"
@@ -28054,6 +28361,10 @@
                     "material_format": "der"
                 },
                 "d2i_PBE2PARAM": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "parse",
@@ -28557,6 +28868,10 @@
                     "material_format": "der"
                 },
                 "i2d_PBE2PARAM": {
+                    "primitive": [
+                        "block-cipher",
+                        "kdf"
+                    ],
                     "algorithm": "PBES2",
                     "note": "PBES2 parameters",
                     "operation": "serialize",
@@ -34673,6 +34988,7 @@
             "strings": {
                 "B-163": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-163",
                         "note": "TLS key exchange group"
@@ -34680,6 +34996,7 @@
                 ],
                 "B-233": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-233",
                         "note": "TLS key exchange group"
@@ -34687,6 +35004,7 @@
                 ],
                 "B-283": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-283",
                         "note": "TLS key exchange group"
@@ -34694,6 +35012,7 @@
                 ],
                 "B-409": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-409",
                         "note": "TLS key exchange group"
@@ -34701,6 +35020,7 @@
                 ],
                 "B-571": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-571",
                         "note": "TLS key exchange group"
@@ -34708,6 +35028,7 @@
                 ],
                 "brainpoolP256r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP256r1",
                         "note": "TLS key exchange group"
@@ -34715,6 +35036,7 @@
                 ],
                 "brainpoolP256r1tls13": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP256r1",
                         "note": "TLS key exchange group"
@@ -34722,6 +35044,7 @@
                 ],
                 "brainpoolP384r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP384r1",
                         "note": "TLS key exchange group"
@@ -34729,6 +35052,7 @@
                 ],
                 "brainpoolP384r1tls13": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP384r1",
                         "note": "TLS key exchange group"
@@ -34736,6 +35060,7 @@
                 ],
                 "brainpoolP512r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP512r1",
                         "note": "TLS key exchange group"
@@ -34743,6 +35068,7 @@
                 ],
                 "brainpoolP512r1tls13": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "brainpoolP512r1",
                         "note": "TLS key exchange group"
@@ -34750,6 +35076,7 @@
                 ],
                 "ffdhe2048": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "ffdhe2048",
                         "note": "TLS key exchange group"
@@ -34757,6 +35084,7 @@
                 ],
                 "ffdhe3072": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "ffdhe3072",
                         "note": "TLS key exchange group"
@@ -34764,6 +35092,7 @@
                 ],
                 "ffdhe4096": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "ffdhe4096",
                         "note": "TLS key exchange group"
@@ -34771,6 +35100,7 @@
                 ],
                 "ffdhe6144": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "ffdhe6144",
                         "note": "TLS key exchange group"
@@ -34778,6 +35108,7 @@
                 ],
                 "ffdhe8192": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "FFDH",
                         "group": "ffdhe8192",
                         "note": "TLS key exchange group"
@@ -34785,6 +35116,7 @@
                 ],
                 "K-163": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-163",
                         "note": "TLS key exchange group"
@@ -34792,6 +35124,7 @@
                 ],
                 "K-233": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-233",
                         "note": "TLS key exchange group"
@@ -34799,6 +35132,7 @@
                 ],
                 "K-283": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-283",
                         "note": "TLS key exchange group"
@@ -34806,6 +35140,7 @@
                 ],
                 "K-409": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-409",
                         "note": "TLS key exchange group"
@@ -34813,6 +35148,7 @@
                 ],
                 "K-571": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-571",
                         "note": "TLS key exchange group"
@@ -34820,24 +35156,28 @@
                 ],
                 "MLKEM1024": [
                     {
+                        "primitive": "kem",
                         "algorithm": "ML-KEM-1024",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "MLKEM512": [
                     {
+                        "primitive": "kem",
                         "algorithm": "ML-KEM-512",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "MLKEM768": [
                     {
+                        "primitive": "kem",
                         "algorithm": "ML-KEM-768",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "P-192": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-192",
                         "note": "TLS key exchange group"
@@ -34845,6 +35185,7 @@
                 ],
                 "P-224": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-224",
                         "note": "TLS key exchange group"
@@ -34852,6 +35193,7 @@
                 ],
                 "P-256": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-256",
                         "note": "TLS key exchange group"
@@ -34859,6 +35201,7 @@
                 ],
                 "P-384": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-384",
                         "note": "TLS key exchange group"
@@ -34866,6 +35209,7 @@
                 ],
                 "P-521": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-521",
                         "note": "TLS key exchange group"
@@ -34873,6 +35217,7 @@
                 ],
                 "prime192v1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-192",
                         "note": "TLS key exchange group"
@@ -34880,6 +35225,7 @@
                 ],
                 "prime256v1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-256",
                         "note": "TLS key exchange group"
@@ -34887,6 +35233,7 @@
                 ],
                 "secp160r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "secp160r1",
                         "note": "TLS key exchange group"
@@ -34894,6 +35241,7 @@
                 ],
                 "secp192r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-192",
                         "note": "TLS key exchange group"
@@ -34901,6 +35249,7 @@
                 ],
                 "secp224r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-224",
                         "note": "TLS key exchange group"
@@ -34908,6 +35257,7 @@
                 ],
                 "secp256k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "secp256k1",
                         "note": "TLS key exchange group"
@@ -34915,6 +35265,7 @@
                 ],
                 "secp256r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-256",
                         "note": "TLS key exchange group"
@@ -34922,12 +35273,14 @@
                 ],
                 "SecP256r1MLKEM768": [
                     {
+                        "primitive": "kem",
                         "algorithm": "SecP256r1MLKEM768",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "secp384r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-384",
                         "note": "TLS key exchange group"
@@ -34935,12 +35288,14 @@
                 ],
                 "SecP384r1MLKEM1024": [
                     {
+                        "primitive": "kem",
                         "algorithm": "SecP384r1MLKEM1024",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "secp521r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "P-521",
                         "note": "TLS key exchange group"
@@ -34948,6 +35303,7 @@
                 ],
                 "sect163k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-163",
                         "note": "TLS key exchange group"
@@ -34955,6 +35311,7 @@
                 ],
                 "sect163r2": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-163",
                         "note": "TLS key exchange group"
@@ -34962,6 +35319,7 @@
                 ],
                 "sect233k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-233",
                         "note": "TLS key exchange group"
@@ -34969,6 +35327,7 @@
                 ],
                 "sect233r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-233",
                         "note": "TLS key exchange group"
@@ -34976,6 +35335,7 @@
                 ],
                 "sect283k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-283",
                         "note": "TLS key exchange group"
@@ -34983,6 +35343,7 @@
                 ],
                 "sect283r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-283",
                         "note": "TLS key exchange group"
@@ -34990,6 +35351,7 @@
                 ],
                 "sect409k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-409",
                         "note": "TLS key exchange group"
@@ -34997,6 +35359,7 @@
                 ],
                 "sect409r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-409",
                         "note": "TLS key exchange group"
@@ -35004,6 +35367,7 @@
                 ],
                 "sect571k1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "K-571",
                         "note": "TLS key exchange group"
@@ -35011,6 +35375,7 @@
                 ],
                 "sect571r1": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "ECDH",
                         "curve": "B-571",
                         "note": "TLS key exchange group"
@@ -35018,18 +35383,21 @@
                 ],
                 "x25519": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "X25519",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "X25519MLKEM768": [
                     {
+                        "primitive": "kem",
                         "algorithm": "X25519MLKEM768",
                         "note": "TLS key exchange group"
                     }
                 ],
                 "x448": [
                     {
+                        "primitive": "key-agreement",
                         "algorithm": "X448",
                         "note": "TLS key exchange group"
                     }
@@ -35044,11 +35412,13 @@
             "strings": {
                 "TLS_AES_128_GCM_SHA256": [
                     {
+                        "primitive": "aead",
                         "algorithm": "AES-GCM",
                         "key_bits": 128,
                         "note": "TLS record protection"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-256",
                         "note": "TLS 1.3 key schedule"
@@ -35056,11 +35426,13 @@
                 ],
                 "TLS_AES_256_GCM_SHA384": [
                     {
+                        "primitive": "aead",
                         "algorithm": "AES-GCM",
                         "key_bits": 256,
                         "note": "TLS record protection"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-384",
                         "note": "TLS 1.3 key schedule"
@@ -35068,10 +35440,12 @@
                 ],
                 "TLS_CHACHA20_POLY1305_SHA256": [
                     {
+                        "primitive": "aead",
                         "algorithm": "ChaCha20-Poly1305",
                         "note": "TLS record protection"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-256",
                         "note": "TLS 1.3 key schedule"
@@ -35079,11 +35453,13 @@
                 ],
                 "TLS_AES_128_CCM_SHA256": [
                     {
+                        "primitive": "aead",
                         "algorithm": "AES-CCM",
                         "key_bits": 128,
                         "note": "TLS record protection"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-256",
                         "note": "TLS 1.3 key schedule"
@@ -35091,11 +35467,13 @@
                 ],
                 "TLS_AES_128_CCM_8_SHA256": [
                     {
+                        "primitive": "aead",
                         "algorithm": "AES-CCM",
                         "key_bits": 128,
                         "note": "TLS record protection with an 8-byte tag"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-256",
                         "note": "TLS 1.3 key schedule"
@@ -35103,11 +35481,13 @@
                 ],
                 "TLS_SHA256_SHA256": [
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-256",
                         "note": "TLS record integrity without encryption (RFC 9150)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-256",
                         "note": "TLS 1.3 key schedule"
@@ -35115,11 +35495,13 @@
                 ],
                 "TLS_SHA384_SHA384": [
                     {
+                        "primitive": "mac",
                         "algorithm": "HMAC",
                         "hash": "SHA-384",
                         "note": "TLS record integrity without encryption (RFC 9150)"
                     },
                     {
+                        "primitive": "kdf",
                         "algorithm": "HKDF",
                         "hash": "SHA-384",
                         "note": "TLS 1.3 key schedule"

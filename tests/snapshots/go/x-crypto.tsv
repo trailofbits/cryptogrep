@@ -332,12 +332,12 @@ golang.org/x/crypto/nacl/auth	Verify	HMAC-SHA-512	MAC	verify		primitive=mac;hash
 golang.org/x/crypto/nacl/box	AnonymousOverhead	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	GenerateKey	NaCl-box	public-key encryption	generate-key	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	Open	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	OpenAfterPrecomputation	NaCl-box		decrypt	128		symbol
+golang.org/x/crypto/nacl/box	OpenAfterPrecomputation	NaCl-box		decrypt	128	primitive=aead,public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	OpenAnonymous	NaCl-box	public-key encryption	decrypt	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	Overhead	NaCl-box	public-key encryption	inspect	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	Precompute	NaCl-box		derive-key	128		symbol
+golang.org/x/crypto/nacl/box	Precompute	NaCl-box		derive-key	128	primitive=aead,public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	Seal	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
-golang.org/x/crypto/nacl/box	SealAfterPrecomputation	NaCl-box		encrypt	128		symbol
+golang.org/x/crypto/nacl/box	SealAfterPrecomputation	NaCl-box		encrypt	128	primitive=aead,public-key-encryption	symbol
 golang.org/x/crypto/nacl/box	SealAnonymous	NaCl-box	public-key encryption	encrypt	128	primitive=public-key-encryption	symbol
 golang.org/x/crypto/nacl/secretbox	Open	XSalsa20-Poly1305	AEAD	decrypt	256	primitive=aead	symbol
 golang.org/x/crypto/nacl/secretbox	Overhead	XSalsa20-Poly1305	AEAD	inspect	256	primitive=aead	symbol

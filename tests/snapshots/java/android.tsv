@@ -244,9 +244,9 @@ android.security.keystore	KeyProperties.ENCRYPTION_PADDING_NONE					primitive=bl
 android.security.keystore	KeyProperties.ENCRYPTION_PADDING_PKCS7		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 android.security.keystore	KeyProperties.ENCRYPTION_PADDING_RSA_OAEP	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 android.security.keystore	KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
-android.security.keystore	KeyProperties.KEY_ALGORITHM_3DES	3DES					symbol
-android.security.keystore	KeyProperties.KEY_ALGORITHM_AES	AES					symbol
-android.security.keystore	KeyProperties.KEY_ALGORITHM_EC	EC					symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_3DES	3DES				primitive=block-cipher,key-wrap	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_AES	AES				primitive=aead,block-cipher,key-wrap,mac	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_EC	EC				primitive=key-agreement,signature	symbol
 android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA1	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
 android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
 android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA256	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
@@ -255,7 +255,7 @@ android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA512	HMAC-SHA-512	M
 android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA	ML-DSA	signature			primitive=signature	symbol
 android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA_65	ML-DSA-65	signature		192	primitive=signature	symbol
 android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA_87	ML-DSA-87	signature		256	primitive=signature	symbol
-android.security.keystore	KeyProperties.KEY_ALGORITHM_RSA	RSA					symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_RSA	RSA				primitive=public-key-encryption,signature	symbol
 android.security.keystore	KeyProperties.ORIGIN_GENERATED		library				prefix:KeyProperties.ORIGIN_
 android.security.keystore	KeyProperties.ORIGIN_IMPORTED		library				prefix:KeyProperties.ORIGIN_
 android.security.keystore	KeyProperties.ORIGIN_SECURELY_IMPORTED		library				prefix:KeyProperties.ORIGIN_

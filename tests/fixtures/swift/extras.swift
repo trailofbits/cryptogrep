@@ -3,8 +3,8 @@ import Crypto
 import Foundation
 
 func rsaSign(_ message: Data) throws -> Bool {
-    let key = try _RSA.Signing.PrivateKey(keySize: _RSA.Signing.KeySize.bits2048)  // expect: RSA-2048 | private key |  | 112, RSA-2048 |  |  | 112
-    let weak = try _RSA.Signing.PrivateKey(unsafeKeySize: _RSA.Signing.KeySize(bitCount: 1024))  // expect: RSA-1024 | private key |  | 80, RSA-1024 |  |  | 80
+    let key = try _RSA.Signing.PrivateKey(keySize: _RSA.Signing.KeySize.bits2048)  // expect: RSA-2048 | private key |  | 112, RSA-2048 | signature |  | 112
+    let weak = try _RSA.Signing.PrivateKey(unsafeKeySize: _RSA.Signing.KeySize(bitCount: 1024))  // expect: RSA-1024 | private key |  | 80, RSA-1024 | signature |  | 80
     let pss = try key.signature(for: message, padding: .PSS)  // expect: RSASSA-PSS-2048 | signature | sign | 112, RSASSA-PSS | signature |  |
     let old = try weak.signature(for: message, padding: .insecurePKCS1v1_5)  // expect: RSASSA-PKCS1-1024 | signature | sign | 80, RSASSA-PKCS1 | signature |  |
     _ = key.pemRepresentation  // expect: RSA-2048 | private key | serialize | 112
@@ -35,7 +35,7 @@ func derive(_ password: Data, _ salt: Data) throws -> [SymmetricKey] {  // expec
 }
 
 func misc(_ message: Data, _ key: SymmetricKey) throws -> Data {  // expect:  | secret key |  |
-    let blind = try _RSA.BlindSigning.PrivateKey(keySize: _RSA.Signing.KeySize.bits4096, parameters: .RSABSSA_SHA384_PSS_Randomized)  // expect: RSABSSA-4096-SHA-384 | private key |  | 128, RSA-4096 |  |  | 128, RSABSSA-SHA-384 | signature |  |
+    let blind = try _RSA.BlindSigning.PrivateKey(keySize: _RSA.Signing.KeySize.bits4096, parameters: .RSABSSA_SHA384_PSS_Randomized)  // expect: RSABSSA-4096-SHA-384 | private key |  | 128, RSA-4096 | signature |  | 128, RSABSSA-SHA-384 | signature |  |
     let voprf = P384._VOPRF.PrivateKey()  // expect: VOPRF-P-384-SHA-384 | private key |  | 192
     let stream = try Insecure.ChaCha20CTR.encrypt(message, using: key, nonce: Insecure.ChaCha20CTR.Nonce())  // expect: ChaCha20 | stream cipher | encrypt | 256, ChaCha20 | nonce |  | 256
     var sha = SHA512256()  // expect: SHA-512-256 | hash |  |
@@ -51,7 +51,7 @@ func blindProtocols(_ input: Data, _ request: P256._ARCV1.CredentialRequest) thr
     let output = try client.finalize(blinded, using: evaluation)  // expect: VOPRF-P-384-SHA-384 | OPRF | finalize | 192
     let issuer = P256._ARCV1.PrivateKey()  // expect: ARC-P-256 | private key |  | 128
     _ = try issuer.issue(request)  // expect: ARC-P-256 | anonymous credential | issue | 128
-    let signer = try _RSA.BlindSigning.PrivateKey(keySize: .bits2048)  // expect: RSABSSA-2048-SHA-384 | private key |  | 112, RSA-2048 |  |  | 112
+    let signer = try _RSA.BlindSigning.PrivateKey(keySize: .bits2048)  // expect: RSABSSA-2048-SHA-384 | private key |  | 112, RSA-2048 | signature |  | 112
     let prepared = signer.publicKey.prepare(input)  // expect: RSABSSA-2048-SHA-384 | public key | inspect | 112, RSABSSA-2048-SHA-384 | signature | blind | 112
     let blinding = try signer.publicKey.blind(prepared)  // expect: RSABSSA-2048-SHA-384 | public key | inspect | 112, RSABSSA-2048-SHA-384 | signature | blind | 112
     _ = try signer.blindSignature(for: blinding.blindedMessage)  // expect: RSABSSA-2048-SHA-384 | signature | sign | 112, RSABSSA-SHA-384 | token |  |

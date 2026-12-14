@@ -240,16 +240,25 @@ def synthetic_findings() -> list[Finding]:
         for line in range(1, 3 + index % 4)
     ]
     findings += [
-        finding("b.c", 7, {"algorithm": "DES", "operation": "encrypt"}, "OpenSSL"),
-        finding("a.c", 3, {"algorithm": "SHA-256"}, "OpenSSL"),
+        finding(
+            "b.c",
+            7,
+            {"primitive": "block-cipher", "algorithm": "DES", "operation": "encrypt"},
+            "OpenSSL",
+        ),
+        finding("a.c", 3, {"primitive": "hash", "algorithm": "SHA-256"}, "OpenSSL"),
         finding("a.c", 3, AES_256_GCM, "OpenSSL"),
-        finding("a-b/c.c", 1, {"algorithm": "SHA-256"}, "OpenSSL"),
-        finding("a/b.c", 1, {"algorithm": "SHA-256"}, "OpenSSL"),
-        finding("c.c", 2, {"algorithm": "AES"}, "OpenSSL"),
+        finding("a-b/c.c", 1, {"primitive": "hash", "algorithm": "SHA-256"}, "OpenSSL"),
+        finding("a/b.c", 1, {"primitive": "hash", "algorithm": "SHA-256"}, "OpenSSL"),
+        finding("c.c", 2, {"primitive": "block-cipher", "algorithm": "AES"}, "OpenSSL"),
         finding(
             "a/very/long/path/to/some/deeply/nested/source/file/main.cpp",
             123,
-            {"algorithm": "ECDSA", "operation": ["sign", "verify"]},
+            {
+                "primitive": "signature",
+                "algorithm": "ECDSA",
+                "operation": ["sign", "verify"],
+            },
             "A library with a long name",
             "Botan::PK_Signer::sign_message_with_a_long_name",
         ),
@@ -258,8 +267,13 @@ def synthetic_findings() -> list[Finding]:
     return findings
 
 
-SHA1 = {"algorithm": "SHA-1", "operation": "hash"}
-AES_256_GCM = {"algorithm": "AES-GCM", "key_bits": 256, "operation": "encrypt"}
+SHA1 = {"primitive": "hash", "algorithm": "SHA-1", "operation": "hash"}
+AES_256_GCM = {
+    "primitive": "aead",
+    "algorithm": "AES-GCM",
+    "key_bits": 256,
+    "operation": "encrypt",
+}
 # Wider than the headers of the libraries report's columns.
 WIDE = {
     "algorithm": ["ECDSA", "RSA"],

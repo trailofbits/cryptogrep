@@ -1609,8 +1609,8 @@ Security/Security.h	kSecPaddingNone	RSA				primitive=public-key-encryption,signa
 Security/Security.h	kSecPaddingNoneKey		library				symbol
 Security/Security.h	kSecPaddingOAEP	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=SHA-1	symbol
 Security/Security.h	kSecPaddingOAEPKey	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-Security/Security.h	kSecPaddingPKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
-Security/Security.h	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
+Security/Security.h	kSecPaddingPKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
+Security/Security.h	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				primitive=public-key-encryption,signature;key_bits=set-elsewhere	symbol
 Security/Security.h	kSecPaddingPKCS1MD2	ECDSA-MD2 or RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
 Security/Security.h	kSecPaddingPKCS1MD5	ECDSA-MD5 or RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
 Security/Security.h	kSecPaddingPKCS1SHA1	ECDSA-SHA-1 or RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol

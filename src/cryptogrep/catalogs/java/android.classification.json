@@ -1133,12 +1133,26 @@
                     }
                 },
                 "KeyProperties.KEY_ALGORITHM_3DES": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
                     "algorithm": "3DES"
                 },
                 "KeyProperties.KEY_ALGORITHM_AES": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "mac"
+                    ],
                     "algorithm": "AES"
                 },
                 "KeyProperties.KEY_ALGORITHM_EC": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
                     "algorithm": "EC"
                 },
                 "KeyProperties.KEY_ALGORITHM_HMAC_SHA1": {
@@ -1179,6 +1193,10 @@
                     "algorithm": "ML-DSA-87"
                 },
                 "KeyProperties.KEY_ALGORITHM_RSA": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
                     "algorithm": "RSA"
                 },
                 "KeyProperties.SIGNATURE_PADDING_RSA_PKCS1": {

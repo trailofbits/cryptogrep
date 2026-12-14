@@ -83,11 +83,13 @@ def test_valid_rules_load() -> None:
         {
             "Get": {**CIPHER, "arguments": {"1": {"table": "ciphers"}}},
             "Generate": {
+                "primitive": ["public-key-encryption", "signature"],
                 "algorithm": "RSA",
                 "key_bits": unknown(2),
                 "arguments": {"2": {"integer": "key_bits"}},
             },
             "Encrypt": {
+                "primitive": "public-key-encryption",
                 "algorithm": unknown(5),
                 "padding": unknown(5),
                 "operation": "encrypt",
@@ -128,7 +130,13 @@ def test_valid_rules_load() -> None:
 
 def test_a_position_that_selects_no_fact() -> None:
     assert error(
-        {"Generate": {"algorithm": "RSA", "arguments": {"2": {"integer": "key_bits"}}}}
+        {
+            "Generate": {
+                "primitive": "signature",
+                "algorithm": "RSA",
+                "arguments": {"2": {"integer": "key_bits"}},
+            }
+        }
     ) == (
         "'f.json': modules.m.symbols.Generate.arguments.2: "
         "argument 2 selects no fact of this classification"
@@ -209,7 +217,11 @@ def test_a_merged_value_that_fails_a_check(
 
 
 def test_a_replacement_list_is_checked() -> None:
-    rule = {"strings": {"x": [{"algorithm": "AES"}, {"algorithm": "Nope"}]}}
+    rule = {
+        "strings": {
+            "x": [{"primitive": "aead", "algorithm": "AES"}, {"algorithm": "Nope"}]
+        }
+    }
     assert error({"Get": {**CIPHER, "arguments": {"1": rule}}}) == (
         "'f.json': modules.m.symbols.Get.arguments.1.strings.x.1.algorithm: "
         "unknown algorithm 'Nope'"
@@ -274,7 +286,7 @@ def test_names_equal_without_case_are_rejected(kind: str) -> None:
     names = {"SHA-1": {"algorithm": "SHA-1"}, "sha-1": {"algorithm": "SHA-1"}}
     rule: dict[str, Any] = {"case": "insensitive", "split": MERGE, "strings": {"x": {}}}
     rule[kind] = names
-    entry = {"algorithm": unknown(1), "arguments": {"1": rule}}
+    entry = {"primitive": "hash", "algorithm": unknown(1), "arguments": {"1": rule}}
     assert error({"Get": entry}) == (
         f"'f.json': modules.m.symbols.Get.arguments.1.{kind}.sha-1: "
         "the same name as 'SHA-1' when case is ignored"
@@ -345,7 +357,7 @@ def test_hits_carry_their_argument_rules() -> None:
         {
             "Get": [
                 {**CIPHER, "arguments": {"1": {"table": "t"}}},
-                {"algorithm": "AES"},
+                {"primitive": "block-cipher", "algorithm": "AES"},
             ]
         },
         tables={"t": {"case": "insensitive", "strings": {"AES-128-GCM": {}}}},
@@ -363,6 +375,7 @@ RECEIVER = {"unknown": "selected-by-receiver"}
 RESOLUTION_SYMBOLS: dict[str, Any] = {
     "Get": {**CIPHER, "arguments": {"1": {"table": "ciphers"}}},
     "Generate": {
+        "primitive": ["public-key-encryption", "signature"],
         "algorithm": "RSA",
         "operation": "generate-key",
         "key_bits": unknown(2),
@@ -375,6 +388,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "arguments": {"1": {"integer": {"fact": "key_bits", "unit": "bytes"}}},
     },
     "Encrypt": {
+        "primitive": "public-key-encryption",
         "algorithm": unknown(2),
         "padding": unknown(2),
         "operation": "encrypt",
@@ -422,6 +436,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         "curve": "P-224",
     },
     "GenKey": {
+        "primitive": "signature",
         "algorithm": "ECDSA",
         "operation": "generate-key",
         "curve": unknown(1),
@@ -435,8 +450,14 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
             "1": {
                 "split": {"separator": ":", "join": "list"},
                 "strings": {
-                    "X25519": [{"algorithm": "X25519"}],
-                    "P-256": [{"algorithm": "ECDH", "curve": "P-256"}],
+                    "X25519": [{"primitive": "key-agreement", "algorithm": "X25519"}],
+                    "P-256": [
+                        {
+                            "primitive": "key-agreement",
+                            "algorithm": "ECDH",
+                            "curve": "P-256",
+                        }
+                    ],
                 },
             }
         },
@@ -459,7 +480,7 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
         },
     },
     "Jca": {
-        "primitive": ["aead", "block-cipher", "public-key-encryption"],
+        "primitive": ["aead", "block-cipher", "key-wrap", "public-key-encryption"],
         "algorithm": unknown(1),
         "mode": unknown(1),
         "padding": unknown(1),
@@ -483,13 +504,17 @@ RESOLUTION_SYMBOLS: dict[str, Any] = {
                     },
                 },
                 "strings": {
-                    "AES": {"primitive": ["aead", "block-cipher"], "algorithm": "AES"},
+                    "AES": {
+                        "primitive": ["aead", "block-cipher", "key-wrap"],
+                        "algorithm": "AES",
+                    },
                     "RSA": {
                         "primitive": "public-key-encryption",
                         "algorithm": "RSAES-PKCS1",
                     },
                     "ECB": {"mode": "ecb"},
                     "GCM": {"mode": "gcm"},
+                    "KW": {"primitive": "key-wrap", "mode": "kw"},
                     "NoPadding": {"padding": "none"},
                 },
             }
@@ -567,9 +592,14 @@ def resolution_catalog() -> Catalog:
             "tables": CIPHERS,
             "modules": {
                 "m": {
-                    "symbols": {**RESOLUTION_SYMBOLS, "Dual": {"algorithm": "SHA-1"}}
+                    "symbols": {
+                        **RESOLUTION_SYMBOLS,
+                        "Dual": {"primitive": "hash", "algorithm": "SHA-1"},
+                    }
                 },
-                "other": {"symbols": {"Dual": {"algorithm": "MD5"}}},
+                "other": {
+                    "symbols": {"Dual": {"primitive": "hash", "algorithm": "MD5"}}
+                },
             },
         },
         "'f.json'",
@@ -786,7 +816,7 @@ def test_whole_entry_wins_over_split() -> None:
     }
     # The part "AES" of a longer name is looked up alone, without ECB.
     assert jca("AES/GCM/NoPadding") == {
-        "primitive": frozenset({"aead", "block-cipher"}),
+        "primitive": frozenset({"aead", "block-cipher", "key-wrap"}),
         "algorithm": "AES",
         "mode": "gcm",
         "padding": "none",
@@ -794,12 +824,23 @@ def test_whole_entry_wins_over_split() -> None:
     }
 
 
+def test_a_part_narrows_the_primitives_of_another() -> None:
+    # The cipher can be one of several primitives; its mode says which.
+    assert jca("AES/KW/NoPadding")["primitive"] == "key-wrap"
+    # Two parts with no primitive in common leave it as the rule has it.
+    assert jca("RSA/KW/NoPadding")["primitive"] == frozenset(
+        {"aead", "block-cipher", "key-wrap", "public-key-encryption"}
+    )
+
+
 def test_split_parts_limits_how_many_parts_a_name_has() -> None:
     assert jca("RSA")["algorithm"] == "RSAES-PKCS1"
     assert jca("AES/ECB/NoPadding")["mode"] == "ecb"
     # Two parts are not allowed: the name selects nothing.
     assert jca("AES/ECB") == {
-        "primitive": frozenset({"aead", "block-cipher", "public-key-encryption"}),
+        "primitive": frozenset(
+            {"aead", "block-cipher", "key-wrap", "public-key-encryption"}
+        ),
         "algorithm": Unknown("selected-by-argument", 1),
         "mode": Unknown("selected-by-argument", 1),
         "padding": Unknown("selected-by-argument", 1),
@@ -848,6 +889,7 @@ def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
                 "m": {
                     "symbols": {
                         "Keygen": {
+                            "primitive": "signature",
                             "operation": "generate-key",
                             "algorithm": unknown(1),
                             "key_bits": unknown(2),
@@ -864,7 +906,7 @@ def test_a_key_length_is_checked_against_the_resolved_algorithm() -> None:
     )
     site = call("Keygen", Literal("RSA"), Literal(2048))
     [[found]] = resolve(catalog, [site])
-    assert found.columns == Columns("RSA-2048", "", "generate-key", "112")
+    assert found.columns == Columns("RSA-2048", "signature", "generate-key", "112")
 
 
 def test_a_rule_whose_values_replace_the_classification_needs_no_selected_fact() -> (
@@ -878,8 +920,14 @@ def test_a_rule_whose_values_replace_the_classification_needs_no_selected_fact()
             "2": {
                 "split": {"separator": ":", "join": "list"},
                 "strings": {
-                    "X25519": [{"algorithm": "X25519"}],
-                    "P-256": [{"algorithm": "ECDH", "curve": "P-256"}],
+                    "X25519": [{"primitive": "key-agreement", "algorithm": "X25519"}],
+                    "P-256": [
+                        {
+                            "primitive": "key-agreement",
+                            "algorithm": "ECDH",
+                            "curve": "P-256",
+                        }
+                    ],
                 },
             }
         },
@@ -954,6 +1002,7 @@ OBJECT_SYMBOLS: dict[str, Any] = {
         "arguments": {"1": {"properties": {"algorithms": {"items": {"table": "jws"}}}}},
     },
     "Encrypt": {
+        "primitive": "public-key-encryption",
         "algorithm": unknown(1),
         "padding": unknown(1),
         "hash": unknown(1),
@@ -974,7 +1023,7 @@ OBJECT_SYMBOLS: dict[str, Any] = {
             }
         },
     },
-    "Sha256": {"algorithm": "SHA-256", "operation": "hash"},
+    "Sha256": {"primitive": "hash", "algorithm": "SHA-256", "operation": "hash"},
     "PAD_PKCS1": {},
 }
 OBJECT_TABLES: dict[str, Any] = {
@@ -1285,6 +1334,7 @@ def test_a_receiver_fact_the_algorithm_cannot_have_is_dropped() -> None:
     catalog = catalog_with(
         {
             "Get": {
+                "primitive": "signature",
                 "algorithm": "Ed25519",
                 "operation": "sign",
                 "hash": {"unknown": "selected-by-receiver"},
@@ -1451,6 +1501,7 @@ def test_flags_rule_must_select() -> None:
     assert error(
         {
             "Get": {
+                "primitive": "block-cipher",
                 "algorithm": "AES",
                 "arguments": {"1": {"flags": {"strings": {"x": {"mode": "ecb"}}}}},
             }
@@ -1530,6 +1581,7 @@ def test_facts_the_algorithm_cannot_have_are_dropped() -> None:
 def test_a_fact_selected_by_several_arguments() -> None:
     # Overloads that pass the key length at different positions.
     rule = {
+        "primitive": "signature",
         "algorithm": "RSA",
         "key_bits": {"unknown": "selected-by-argument", "argument": [1, 3]},
         "arguments": {"1": {"integer": "key_bits"}, "3": {"integer": "key_bits"}},

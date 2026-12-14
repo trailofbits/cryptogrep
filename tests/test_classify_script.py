@@ -29,10 +29,15 @@ CLASSIFICATION = {
             "version": "1.0",
             "default": {"note": "helpers"},
             "prefixes": {
-                "New": {"algorithm": "AES", "key_bits": {"unknown": "runtime-value"}}
+                "New": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES",
+                    "key_bits": {"unknown": "runtime-value"},
+                }
             },
             "symbols": {
                 "Open": {
+                    "primitive": "aead",
                     "algorithm": "AES-GCM",
                     "operation": "decrypt",
                     "note": "UNSURE: maybe encrypt",
@@ -71,11 +76,11 @@ def test_snapshot(catalogs: Path) -> None:
     assert result.returncode == 0, result.stderr
     assert result.stdout == (
         "x/cipher\tHelper\t\tlibrary\t\t\t\tdefault\n"
-        f"x/cipher\tNewAES\tAES\t{AES_TYPES}\t\t\tkey_bits=runtime-value"
-        "\tprefix:New\n"
-        f"x/cipher\tNewDES\tAES\t{AES_TYPES}\t\t\tkey_bits=runtime-value"
-        "\tprefix:New\n"
-        "x/cipher\tOpen\tAES-GCM\tAEAD\tdecrypt\t\t\tsymbol\n"
+        "x/cipher\tNewAES\tAES\tblock cipher\t\t\t"
+        "primitive=block-cipher;key_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tNewDES\tAES\tblock cipher\t\t\t"
+        "primitive=block-cipher;key_bits=runtime-value\tprefix:New\n"
+        "x/cipher\tOpen\tAES-GCM\tAEAD\tdecrypt\t\tprimitive=aead\tsymbol\n"
         "x/hash\tSHA256Sum\t\tunclassified\t\t\t\t\n"
     )
 
@@ -99,12 +104,21 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
                 "symbols": {
                     "Helper": {"operation": "compare"},
                     "NewAES": {
+                        "primitive": "signature",
                         "algorithm": "RSA",
                         "key_bits": 2048,
                         "group": "ffdhe2048",
                     },
-                    "NewDES": {"algorithm": "Ed25519", "curve": "P-256"},
-                    "Open": {"algorithm": ["ECDSA", "RSA"], "curve": "P-256"},
+                    "NewDES": {
+                        "primitive": "signature",
+                        "algorithm": "Ed25519",
+                        "curve": "P-256",
+                    },
+                    "Open": {
+                        "primitive": "signature",
+                        "algorithm": ["ECDSA", "RSA"],
+                        "curve": "P-256",
+                    },
                 },
             },
             "x/hash": {
@@ -157,10 +171,15 @@ def test_check_reports_facts_that_do_not_fit_the_algorithm(catalogs: Path) -> No
     symbols = {
         "One": {"primitive": "block-cipher"},
         "Two": {"key_bits": 128},
-        "Three": {"algorithm": "ECDSA", "curve": "BLS12-381"},
-        "Four": {"algorithm": "BLS", "curve": "P-256"},
-        "Five": {"algorithm": "EdDSA", "curve": "P-256"},
-        "Six": {"algorithm": "ECDSA", "key_bits": 256, "curve": "P-256"},
+        "Three": {"primitive": "signature", "algorithm": "ECDSA", "curve": "BLS12-381"},
+        "Four": {"primitive": "signature", "algorithm": "BLS", "curve": "P-256"},
+        "Five": {"primitive": "signature", "algorithm": "EdDSA", "curve": "P-256"},
+        "Six": {
+            "primitive": "signature",
+            "algorithm": "ECDSA",
+            "key_bits": 256,
+            "curve": "P-256",
+        },
         "Seven": {**private_key, "algorithm": "SHA-256"},
         "Eight": {**private_key, "algorithm": ["HMAC", "SHA3-256"]},
     }
@@ -180,16 +199,29 @@ def test_check_reports_facts_that_do_not_fit_the_algorithm(catalogs: Path) -> No
 def test_check_accepts_facts_that_fit_the_algorithm(catalogs: Path) -> None:
     symbols = {
         "One": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}},
-        "Two": {"algorithm": "BLS", "curve": "BLS12-381"},
-        "Three": {"algorithm": "EdDSA", "curve": "Edwards448"},
-        "Four": {"algorithm": ["ECDSA", "RSA"], "key_bits": 2048, "curve": "P-256"},
+        "Two": {"primitive": "signature", "algorithm": "BLS", "curve": "BLS12-381"},
+        "Three": {
+            "primitive": "signature",
+            "algorithm": "EdDSA",
+            "curve": "Edwards448",
+        },
+        "Four": {
+            "primitive": "signature",
+            "algorithm": ["ECDSA", "RSA"],
+            "key_bits": 2048,
+            "curve": "P-256",
+        },
         "Five": {
             "asset_type": "related-crypto-material",
             "related_material": "key",
             "algorithm": "HMAC",
         },
-        "Six": {"algorithm": "ECDSA", "curve": "brainpoolP256r1"},
-        "Seven": {"algorithm": "HMAC", "hash": "SHA-256"},
+        "Six": {
+            "primitive": "signature",
+            "algorithm": "ECDSA",
+            "curve": "brainpoolP256r1",
+        },
+        "Seven": {"primitive": "mac", "algorithm": "HMAC", "hash": "SHA-256"},
         "Eight": {
             "asset_type": "related-crypto-material",
             "related_material": "digest",
@@ -228,10 +260,13 @@ def test_check_runs_acceptance_queries(catalogs: Path, tmp_path: Path) -> None:
 
 def test_check_passes_a_complete_library(catalogs: Path) -> None:
     complete = json.loads(json.dumps(CLASSIFICATION))
-    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {"algorithm": "DES"}
+    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {
+        "primitive": "block-cipher",
+        "algorithm": "DES",
+    }
     complete["modules"]["x/hash"] = {
         "version": "1.0",
-        "default": {"algorithm": "SHA-256"},
+        "default": {"primitive": "hash", "algorithm": "SHA-256"},
     }
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(complete))
     result = run("check", "go", "x", "--catalogs", catalogs)
@@ -243,8 +278,13 @@ def test_check_reports_modules_reviewed_against_another_version(
 ) -> None:
     complete = json.loads(json.dumps(CLASSIFICATION))
     complete["modules"]["x/cipher"]["version"] = "0.9"
-    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {"algorithm": "DES"}
-    complete["modules"]["x/hash"] = {"default": {"algorithm": "SHA-256"}}
+    complete["modules"]["x/cipher"]["symbols"]["NewDES"] = {
+        "primitive": "block-cipher",
+        "algorithm": "DES",
+    }
+    complete["modules"]["x/hash"] = {
+        "default": {"primitive": "hash", "algorithm": "SHA-256"}
+    }
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(complete))
     result = run("check", "go", "x", "--catalogs", catalogs)
     assert result.returncode == 1
@@ -264,7 +304,8 @@ def test_review(catalogs: Path) -> None:
         "\n"
         "| # | Module | Symbol | Rule | Algorithm | Type | Why |\n"
         "|---|---|---|---|---|---|---|\n"
-        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES | | names DES |\n"
+        "| 1 | `x/cipher` | `NewDES` | prefix `New` | AES | block cipher "
+        "| names DES |\n"
         "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM | AEAD "
         "| UNSURE: maybe encrypt |\n"
         "| 3 | `x/hash` | `SHA256Sum` | | | unclassified | no rule |\n"
@@ -276,10 +317,11 @@ def test_review(catalogs: Path) -> None:
         "|---|---|---|---|---|---|---|---|---|---|---|\n"
         "| 4 | `x/cipher` | default | | library | | | | 1 | `Helper` "
         "| helpers |\n"
-        "| 5 | `x/cipher` | prefix `New` | AES | | | "
-        "| key_bits: runtime-value | 2 | `NewAES`, `NewDES` | |\n"
-        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | AEAD | decrypt | | | 1 | "
-        "| UNSURE: maybe encrypt |\n"
+        "| 5 | `x/cipher` | prefix `New` | AES | block cipher | | "
+        "| primitive: block-cipher, key_bits: runtime-value | 2 "
+        "| `NewAES`, `NewDES` | |\n"
+        "| 6 | `x/cipher` | symbol `Open` | AES-GCM | AEAD | decrypt | "
+        "| primitive: aead | 1 | | UNSURE: maybe encrypt |\n"
     )
 
 
@@ -444,14 +486,14 @@ def test_snapshot_and_review_list_each_of_several_classifications(
 ) -> None:
     several = json.loads(json.dumps(CLASSIFICATION))
     several["modules"]["x/cipher"]["symbols"]["NewDES"] = [
-        {"algorithm": "DES"},
-        {"algorithm": "SHA-1", "note": "the suite's hash"},
+        {"primitive": "block-cipher", "algorithm": "DES"},
+        {"primitive": "hash", "algorithm": "SHA-1", "note": "the suite's hash"},
     ]
     (catalogs / "go" / "x.classification.json").write_text(json.dumps(several))
     result = run("snapshot", "go", "x", "--catalogs", catalogs)
     assert (
-        "x/cipher\tNewDES\tDES\tblock cipher\t\t56\t\tsymbol\n"
-        "x/cipher\tNewDES\tSHA-1\thash\t\t\t\tsymbol\n"
+        "x/cipher\tNewDES\tDES\tblock cipher\t\t56\tprimitive=block-cipher\tsymbol\n"
+        "x/cipher\tNewDES\tSHA-1\thash\t\t\tprimitive=hash\tsymbol\n"
     ) in result.stdout
     review = run("review", "go", "x", "--catalogs", catalogs).stdout
     assert "| symbol `NewDES` | DES | block cipher |" in review
@@ -560,12 +602,14 @@ ARGUMENT_CLASSIFICATION = {
                     "arguments": {"1": {"table": "ciphers"}},
                 },
                 "Generate": {
+                    "primitive": ["public-key-encryption", "signature"],
                     "algorithm": "RSA",
                     "operation": "generate-key",
                     "key_bits": {"unknown": "selected-by-argument", "argument": 2},
                     "arguments": {"2": {"integer": "key_bits", "integers": {"0": {}}}},
                 },
                 "Encrypt": {
+                    "primitive": "public-key-encryption",
                     "algorithm": SELECTED,
                     "operation": "encrypt",
                     "arguments": {
@@ -602,7 +646,7 @@ def test_snapshot_lists_argument_rules_and_table_values(
     lines = result.stdout.splitlines()
     assert (
         "x/evp\tEncrypt #1 PAD_OAEP\tRSAES-OAEP\tpublic-key encryption\tencrypt"
-        "\t\t\tsymbol"
+        "\t\tprimitive=public-key-encryption\tsymbol"
     ) in lines
     assert (
         "x/evp\tFetch #1 table ciphers\t\t\t\t\t"
@@ -613,13 +657,15 @@ def test_snapshot_lists_argument_rules_and_table_values(
     assert (
         f"x/evp\tGenerate #2 integer → key_bits\tRSA\t{RSA_TYPES}"
         "\tgenerate-key\t"
-        "\tkey_bits=selected-by-argument:2\tsymbol"
+        "\tprimitive=public-key-encryption,signature;"
+        "key_bits=selected-by-argument:2\tsymbol"
     ) in lines
     # A value that says nothing about the key length leaves it unknown.
     assert (
         f"x/evp\tGenerate #2 0\tRSA\t{RSA_TYPES}"
         "\tgenerate-key\t"
-        "\tkey_bits=selected-by-argument:2\tsymbol"
+        "\tprimitive=public-key-encryption,signature;"
+        "key_bits=selected-by-argument:2\tsymbol"
     ) in lines
     assert (
         "x/evp\ttable ciphers: 'des-ede3-cbc'\t3DES-168-CBC\tblock cipher\t\t112"
@@ -690,6 +736,7 @@ def test_tables_named_by_properties_and_items_are_used(tmp_path: Path) -> None:
         "arguments": {"1": {"table": "names"}},
     }
     classification["modules"]["x/evp"]["symbols"]["Generate"] = {
+        "primitive": "stream-cipher",
         "algorithm": SELECTED,
         "arguments": {"1": {"items": {"table": "each"}}},
     }
@@ -701,3 +748,15 @@ def test_tables_named_by_properties_and_items_are_used(tmp_path: Path) -> None:
     assert not [
         line for line in result.stdout.splitlines() if "used by no rule" in line
     ]
+
+
+def test_check_stops_at_a_primitive_left_to_the_algorithm(catalogs: Path) -> None:
+    # Facts known before a scan are written in the classification.
+    status, output = check_rules_of(
+        catalogs, {"One": {"algorithm": "RSASSA-PKCS1", "operation": "sign"}}
+    )
+    assert status == 1
+    assert output.endswith(
+        "modules.x/k.symbols.One: names no primitive, but RSASSA-PKCS1 has only "
+        "the primitive signature\n"
+    )

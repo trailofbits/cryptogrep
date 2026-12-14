@@ -23,7 +23,7 @@ MODULES: dict[str, ModuleEntry] = {
     },
 }
 CATALOG = {"library": "crypto", "version": 3, "modules": MODULES}
-SHA512 = {"algorithm": "SHA-512", "operation": "hash"}
+SHA512 = {"primitive": "hash", "algorithm": "SHA-512", "operation": "hash"}
 CLASSIFICATION = {
     "library": "crypto",
     "version": 3,
@@ -31,6 +31,7 @@ CLASSIFICATION = {
         "crypto/sha512": {"prefixes": {"S": SHA512}, "symbols": {"New": SHA512}},
         "crypto/hmac": {
             "default": {
+                "primitive": "mac",
                 "algorithm": "HMAC",
                 "hash": {"unknown": "selected-by-argument", "argument": 1},
             }
@@ -306,7 +307,11 @@ def test_classification_file_errors_name_the_file(tmp_path: Path) -> None:
 def test_a_symbol_with_several_classifications_has_one_hit_each() -> None:
     result = Catalog()
     result.add_symbols(CATALOG, "'crypto.json'")
-    suite = [{"algorithm": "RSA"}, {"algorithm": "RC4"}, {"algorithm": "SHA-1"}]
+    suite = [
+        {"primitive": "signature", "algorithm": "RSA"},
+        {"primitive": "stream-cipher", "algorithm": "RC4"},
+        {"primitive": "hash", "algorithm": "SHA-1"},
+    ]
     modules = {"crypto/sha512": {"symbols": {"Sum512": suite}}}
     result.add_classification(
         {"library": "crypto", "version": 3, "modules": modules}, "'c.json'"

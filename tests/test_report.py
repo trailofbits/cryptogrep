@@ -27,7 +27,7 @@ from cryptogrep.report import (
     policy_report,
 )
 
-MD5 = {"algorithm": "MD5", "operation": "hash"}
+MD5 = {"primitive": "hash", "algorithm": "MD5", "operation": "hash"}
 AES = {
     "algorithm": "AES",
     "primitive": "block-cipher",
@@ -85,7 +85,10 @@ def test_libraries_report_colors_and_flags() -> None:
 
 
 def test_libraries_report_counts_rows_by_all_four_columns() -> None:
-    findings = [finding("a.go", 1, MD5), finding("a.go", 2, {"algorithm": "MD5"})]
+    findings = [
+        finding("a.go", 1, MD5),
+        finding("a.go", 2, {"primitive": "hash", "algorithm": "MD5"}),
+    ]
     report = click.unstyle(libraries_report(findings))
     assert "| MD5       | hash | hash      |" in report
     assert "| MD5       | hash |           |" in report
@@ -247,11 +250,27 @@ def test_operation_report() -> None:
 
 def test_operation_report_orders_operations_as_the_vocabulary() -> None:
     findings = [
-        finding("a.go", 1, {"algorithm": "MD5", "operation": {"unknown": "x"}}),
-        finding("a.go", 2, {"algorithm": "Ed25519", "operation": "verify"}),
-        finding("a.go", 3, {"algorithm": "Ed25519", "operation": "sign"}),
+        finding(
+            "a.go",
+            1,
+            {"primitive": "hash", "algorithm": "MD5", "operation": {"unknown": "x"}},
+        ),
+        finding(
+            "a.go",
+            2,
+            {"primitive": "signature", "algorithm": "Ed25519", "operation": "verify"},
+        ),
+        finding(
+            "a.go",
+            3,
+            {"primitive": "signature", "algorithm": "Ed25519", "operation": "sign"},
+        ),
         finding("a.go", 4, MD5),
-        finding("a.go", 5, {"algorithm": "AES", "operation": "encrypt"}),
+        finding(
+            "a.go",
+            5,
+            {"primitive": "block-cipher", "algorithm": "AES", "operation": "encrypt"},
+        ),
     ]
     report = click.unstyle(operation_report(findings))
     titles = [line for line in report.split("\n") if "(Matches by location)" in line]
@@ -262,7 +281,11 @@ def test_operation_report_orders_operations_as_the_vocabulary() -> None:
 
 
 def test_operation_report_lists_uses_under_each_possible_operation() -> None:
-    signs = {"algorithm": "Ed25519", "operation": ["sign", "verify"]}
+    signs = {
+        "primitive": "signature",
+        "algorithm": "Ed25519",
+        "operation": ["sign", "verify"],
+    }
     report = click.unstyle(operation_report([finding("b.go", 7, signs)]))
     row = "| b.go#L7  | Ed25519   | signature |  128 |"
     assert report.count(row) == 2
@@ -292,9 +315,21 @@ def test_operation_report_sorts_rows_by_location() -> None:
 
 def test_operation_report_filters_by_pattern() -> None:
     findings = [
-        finding("a.go", 1, {"algorithm": "Ed25519", "operation": "sign"}),
-        finding("a.go", 2, {"algorithm": "Ed25519", "operation": "verify"}),
-        finding("a.go", 3, {"algorithm": "MD5", "operation": {"unknown": "x"}}),
+        finding(
+            "a.go",
+            1,
+            {"primitive": "signature", "algorithm": "Ed25519", "operation": "sign"},
+        ),
+        finding(
+            "a.go",
+            2,
+            {"primitive": "signature", "algorithm": "Ed25519", "operation": "verify"},
+        ),
+        finding(
+            "a.go",
+            3,
+            {"primitive": "hash", "algorithm": "MD5", "operation": {"unknown": "x"}},
+        ),
     ]
     report = click.unstyle(operation_report(findings, "[su]*"))
     assert "\n  sign (Matches by location)\n" in report
@@ -348,7 +383,11 @@ def test_operation_report_marks_flagged_rows() -> None:
 
 
 def test_operation_report_flags_a_finding_in_each_of_its_operations() -> None:
-    both = {"algorithm": "ECDSA", "operation": ["sign", "verify"]}
+    both = {
+        "primitive": "signature",
+        "algorithm": "ECDSA",
+        "operation": ["sign", "verify"],
+    }
     report = operation_report([finding("a.go", 1, both)], flagged=lambda f: True)
     assert "\x1b[31m\n  sign\x1b[0m (Matches by location) 💥\n" in report
     assert "\x1b[31m\n  verify\x1b[0m (Matches by location) 💥\n" in report
@@ -399,7 +438,11 @@ EITHER = {
 POLICY_FINDINGS = [
     finding("c.go", 2, AES),
     finding("a.go", 3, MD5),
-    finding("b.go", 1, {"algorithm": "DES", "operation": "encrypt"}),
+    finding(
+        "b.go",
+        1,
+        {"primitive": "block-cipher", "algorithm": "DES", "operation": "encrypt"},
+    ),
     finding("d.go", 5, EITHER),
     finding("e.go", 9, None),
 ]
@@ -445,7 +488,7 @@ def test_policy_report_shows_only_the_given_statuses() -> None:
 
 def test_policy_report_empty() -> None:
     assert policy_report([], policy_results(ALPHA)) == ""
-    ok = [finding("a.go", 1, {"algorithm": "SHA-256"})]
+    ok = [finding("a.go", 1, {"primitive": "hash", "algorithm": "SHA-256"})]
     assert policy_report(ok, policy_results(ALPHA)) == ""
 
 

@@ -1223,6 +1223,7 @@
                     "note": "POLYVAL, the universal hash inside AES-GCM-SIV (RFC 8452); not in the registry and not a MAC on its own"
                 },
                 "ValidateAESKeySize": {
+                    "primitive": "aead",
                     "algorithm": "AES",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -9906,6 +9907,9 @@
                     "note": "the key's ID requirement"
                 },
                 "Key.Parameters": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },

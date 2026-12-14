@@ -138,7 +138,10 @@ def test_the_fingerprint_covers_what_plugins_read() -> None:
         catalog.add_symbols(data, "test")
         if classify:
             modules = {
-                "crypto/aes": {"version": "go1", "default": {"algorithm": "AES"}}
+                "crypto/aes": {
+                    "version": "go1",
+                    "default": {"primitive": "block-cipher", "algorithm": "AES"},
+                }
             }
             catalog.add_classification(
                 {"library": "crypto", "version": 3, "modules": modules}, "test"

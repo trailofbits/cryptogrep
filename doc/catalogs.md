@@ -299,7 +299,7 @@ The classification file says what each symbol is and does.
                 }
             },
             "symbols": {
-                "NewAESGCM": {"algorithm": "AES-GCM", "key_bits": 256},
+                "NewAESGCM": {"primitive": "aead", "algorithm": "AES-GCM", "key_bits": 256},
                 "Seal": {"primitive": "aead", "algorithm": {"unknown": "set-elsewhere"}, "operation": "encrypt"}
             }
         }
@@ -346,6 +346,9 @@ Rules for facts:
 
 - `primitive`, `algorithm` and `operation` can be a list of two or more
   values.
+- A classification that names an algorithm gives its `primitive`, or a
+  list when the library allows several uses
+  (`["public-key-encryption", "signature"]` for an RSA key generator).
 - Leave out facts that do not apply.
 - A fact that applies but that the symbol does not fix is unknown. Give it
   as `{"unknown": "<reason>"}`, with one of the reasons in

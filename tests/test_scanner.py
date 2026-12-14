@@ -24,7 +24,9 @@ from cryptogrep.scanner import (
 )
 
 GO_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
-MD5: dict[str, Any] = {"default": {"algorithm": "MD5", "operation": "hash"}}
+MD5: dict[str, Any] = {
+    "default": {"primitive": "hash", "algorithm": "MD5", "operation": "hash"}
+}
 
 
 def go_catalog(
@@ -421,7 +423,9 @@ def test_the_catalog_data_is_part_of_the_cache_key(
     with Cache(tmp_path / "cache.db") as cache:
         Scanner([plugin], {"go": go_catalog()}).scan([source], cache)
         # Classification files and ignored algorithms are not part of it.
-        reclassified = go_catalog(md5={"symbols": {"Sum": {"algorithm": "SHA-1"}}})
+        reclassified = go_catalog(
+            md5={"symbols": {"Sum": {"primitive": "hash", "algorithm": "SHA-1"}}}
+        )
         Scanner([plugin], {"go": reclassified}).scan([source], cache)
         ignoring = go_catalog(ignore=re.compile("MD5"))
         assert Scanner([plugin], {"go": ignoring}).scan([source], cache).findings == []
@@ -564,7 +568,11 @@ def test_scan_does_not_cache_files_with_another_origin(
 
 def test_a_site_gives_one_finding_per_classification(tmp_path: Path) -> None:
     source = write(tmp_path / "main.go", GO_SOURCE)
-    suite = [{"algorithm": "RSA"}, {"algorithm": "RC4"}, {"algorithm": "SHA-1"}]
+    suite = [
+        {"primitive": "signature", "algorithm": "RSA"},
+        {"primitive": "stream-cipher", "algorithm": "RC4"},
+        {"primitive": "hash", "algorithm": "SHA-1"},
+    ]
     catalog = go_catalog(md5={"symbols": {"Sum": suite}})
     findings = Scanner([load_plugin("go")], {"go": catalog}).scan([source]).findings
     assert [(f.text, f.columns.algorithm) for f in findings] == [
@@ -583,7 +591,7 @@ def test_constructions_are_not_type_references(tmp_path: Path) -> None:
     modules = {"botan/c.h": {"version": "1.0", "symbols": ["Botan::C"], "types": {}}}
     modules["botan/c.h"]["types"] = {"Botan::C": []}
     catalog.add_symbols({"library": "botan", "version": 3, "modules": modules}, "")
-    c = {"symbols": {"Botan::C": {"algorithm": "AES"}}}
+    c = {"symbols": {"Botan::C": {"primitive": "block-cipher", "algorithm": "AES"}}}
     classification = {"library": "botan", "version": 3, "modules": {"botan/c.h": c}}
     catalog.add_classification(classification, "")
     write(

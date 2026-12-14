@@ -37,6 +37,7 @@ from ...scopes import (
     Type,
     Value,
     find_member,
+    join_types,
 )
 from ...treesitter import node_text
 from .names import SEPARATOR, Names
@@ -183,6 +184,60 @@ def _modifiers(node: Node) -> set[str]:
             for modifier in modifiers.named_children:
                 found.update(token.type for token in modifier.children)
     return found
+
+
+# The type of an expression that never completes (`return`, `throw`): it
+# joins with any other type as that type.
+NOTHING = LocalType("Nothing")
+
+
+def _real(found: Type | None) -> Type | None:
+    """`found`, unknown if it is the type of an expression that never completes."""
+    return None if found is NOTHING else found
+
+
+def _join(types: list[Type | None]) -> Type | None:
+    """
+    The type of `if`, `when`, `?:` or `try` with branches of `types`:
+    their common type, leaving out branches that never complete.
+    """
+    found = [t for t in types if t is not NOTHING]
+    if not found:
+        return NOTHING if types else None
+    joined = found[0]
+    for other in found[1:]:
+        joined = join_types(joined, other)
+    return joined
+
+
+JUMPS = frozenset({"return", "throw", "break", "continue"})
+
+
+def _completes(node: Node) -> bool:
+    """
+    Whether the statement or body `node` may complete normally. Only plain
+    cases are recognised as not completing: `return`, `throw`, `break` and
+    `continue`, a block that ends in one, and an `if` whose branches both
+    end so.
+    """
+    current = node
+    while True:
+        kind = current.type
+        if kind == "jump_expression":
+            return _operator(current).split("@")[0] not in JUMPS
+        if kind in ("control_structure_body", "statements"):
+            children = _named(current)
+            if not children:
+                return True
+            current = children[-1]
+        elif kind == "if_expression":
+            consequence = current.child_by_field_name("consequence")
+            alternative = current.child_by_field_name("alternative")
+            if consequence is None or alternative is None or _completes(consequence):
+                return True
+            current = alternative
+        else:
+            return True
 
 
 def _operator(node: Node) -> str:
@@ -659,8 +714,9 @@ class Walker:
             ),
             None,
         )
+        found: Type | None = None
         if value is not None:
-            yield from _nested(self.evaluate(value, Scope(inner)))
+            found = yield from _nested(self.evaluate(value, Scope(inner)))
         delegate = _child(node, "property_delegate")
         if delegate is not None:
             for child in _named(delegate):
@@ -668,10 +724,17 @@ class Walker:
         for accessor in _named(node):
             if accessor.type in ("getter", "setter"):
                 self.defer(partial(self.accessor, accessor, inner, receiver))
-        if cls is None and declaration is not None and receiver_node is None:
-            name = _child(declaration, "simple_identifier")
-            if name is not None:
-                scope.bind(self.text(name), Value(declared))
+        if type_node is None and delegate is None:
+            declared = _real(found)
+        name = _child(declaration, "simple_identifier") if declaration else None
+        if name is not None and receiver_node is None:
+            if cls is None:
+                known = None
+                if value is not None and self.is_val(node):
+                    known = self.known(value, inner)
+                scope.bind(self.text(name), Value(declared, known))
+            elif type_node is None:
+                cls.fields[self.text(name)] = declared
         if cls is None and several is not None:
             for item in _named(several):
                 name = _child(item, "simple_identifier")
@@ -864,6 +927,37 @@ class Walker:
             if len(inner) != 1:
                 return None
             return Value((yield from _nested(self.evaluate(inner[0], scope))))
+        if kind == "postfix_expression":
+            inner = next(iter(_named(node)), None)
+            if inner is None:
+                return None
+            found = yield from _nested(self.evaluate(inner, scope))
+            return Value(found) if _operator(node) == "!!" else None
+        if kind == "as_expression":
+            children = _named(node)
+            type_node = next((c for c in children if c.type in TYPE_NODES), None)
+            for child in children:
+                if child is not type_node:
+                    yield from _nested(self.evaluate(child, scope))
+            return Value(self.type_of(type_node, scope) if type_node else None)
+        if kind == "jump_expression":
+            for child in _named(node):
+                yield from _nested(self.evaluate(child, scope))
+            return Value(NOTHING)
+        if kind == "if_expression":
+            return Value((yield from _nested(self.if_expression(node, scope))))
+        if kind == "when_expression":
+            return Value((yield from _nested(self.when_expression(node, scope))))
+        if kind == "try_expression":
+            return Value((yield from _nested(self.try_expression(node, scope))))
+        if kind == "elvis_expression":
+            types: list[Type | None] = []
+            for child in _named(node):
+                types.append((yield from _nested(self.evaluate(child, scope))))
+            return Value(_join(types))
+        if kind in ("conjunction_expression", "disjunction_expression"):
+            yield from _nested(self.condition(node, scope))
+            return None
         if kind == "lambda_literal":
             yield from _nested(self.lambda_(node, scope))
             return None
@@ -905,6 +999,230 @@ class Walker:
             else:
                 yield from _nested(self.evaluate(child, scope))
         return None
+
+    def condition(self, node: Node, scope: Scope) -> Steps[None]:
+        """
+        A condition: in `a && b`, `b` sees the smart casts of `a` being
+        true, in `a || b` those of `a` being false.
+        """
+        children = _named(node)
+        if node.type not in ("conjunction_expression", "disjunction_expression"):
+            yield from _nested(self.evaluate(node, scope))
+            return
+        if len(children) != 2:
+            for child in children:
+                yield from _nested(self.evaluate(child, scope))
+            return
+        left, right = children
+        yield from _nested(self.condition(left, scope))
+        when_true, when_false = self.introduced(left, scope)
+        casts = when_true if node.type == "conjunction_expression" else when_false
+        yield from _nested(self.condition(right, self.narrowed(scope, casts)))
+
+    def introduced(
+        self, node: Node | None, scope: Scope
+    ) -> tuple[dict[str, Type], dict[str, Type]]:
+        """
+        The smart casts the condition `node` makes when it is true and when
+        it is false: `x is T` casts the local `x` to `T`.
+        """
+        if node is None:
+            return {}, {}
+        kind = node.type
+        children = _named(node)
+        if kind == "parenthesized_expression" and len(children) == 1:
+            return self.introduced(children[0], scope)
+        if kind == "prefix_expression" and _operator(node) == "!" and children:
+            when_true, when_false = self.introduced(children[-1], scope)
+            return when_false, when_true
+        if kind in ("conjunction_expression", "disjunction_expression"):
+            if len(children) != 2:
+                return {}, {}
+            left = self.introduced(children[0], scope)
+            right = self.introduced(children[1], scope)
+            if kind == "conjunction_expression":
+                return {**left[0], **right[0]}, {}
+            return {}, {**left[1], **right[1]}
+        if kind == "check_expression" and len(children) == 2:
+            subject, type_node = children
+            operator = "".join(c.type for c in node.children if not c.is_named)
+            if subject.type != "simple_identifier" or type_node.type not in TYPE_NODES:
+                return {}, {}
+            if operator not in ("is", "!is"):
+                return {}, {}
+            if not isinstance(scope.lookup(self.text(subject)), Value):
+                return {}, {}
+            found = self.type_of(type_node, scope, record=False)
+            if found is None:
+                return {}, {}
+            casts = {self.text(subject): found}
+            return (casts, {}) if operator == "is" else ({}, casts)
+        return {}, {}
+
+    def narrowed(self, scope: Scope, casts: dict[str, Type]) -> Scope:
+        """A scope inside `scope` where the locals `casts` names have new types."""
+        inner = Scope(scope)
+        self.cast(inner, casts)
+        return inner
+
+    def cast(self, scope: Scope, casts: dict[str, Type]) -> None:
+        """Gives the locals `casts` names their new types in `scope`."""
+        for name, found in casts.items():
+            binding = scope.lookup(name)
+            known = binding.known if isinstance(binding, Value) else None
+            scope.bind(name, Value(found, known))
+
+    def if_expression(self, node: Node, scope: Scope) -> Steps[Type | None]:
+        """
+        `if`: each branch sees the smart casts of its outcome of the
+        condition, and the code after it those of the branch that is not
+        left when the other never completes (`if (o !is Mac) return`).
+        """
+        condition = node.child_by_field_name("condition")
+        consequence = node.child_by_field_name("consequence")
+        alternative = node.child_by_field_name("alternative")
+        if condition is not None:
+            yield from _nested(self.condition(condition, scope))
+        when_true, when_false = self.introduced(condition, scope)
+        types: list[Type | None] = []
+        if consequence is not None:
+            inner = self.narrowed(scope, when_true)
+            types.append((yield from _nested(self.statements_of(consequence, inner))))
+        if alternative is not None:
+            inner = self.narrowed(scope, when_false)
+            types.append((yield from _nested(self.statements_of(alternative, inner))))
+        if consequence is not None and not _completes(consequence):
+            self.cast(scope, when_false)
+        elif alternative is not None and not _completes(alternative):
+            self.cast(scope, when_true)
+        if consequence is None or alternative is None:
+            return None
+        return _join(types)
+
+    def when_expression(self, node: Node, scope: Scope) -> Steps[Type | None]:
+        """
+        `when`: an entry `is T ->` casts the subject (a local, or one that
+        `when (val x = …)` declares) to `T` in its body; an entry without
+        a subject casts as an `if` condition does.
+        """
+        inner = Scope(scope)
+        subject_node = _child(node, "when_subject")
+        subject: str | None = None
+        if subject_node is not None:
+            declaration = _child(subject_node, "variable_declaration")
+            value = next(
+                (c for c in _named(subject_node) if c is not declaration), None
+            )
+            found = None
+            if value is not None:
+                found = yield from _nested(self.evaluate(value, inner))
+            if declaration is not None:
+                name = _child(declaration, "simple_identifier")
+                type_node = next(
+                    (c for c in _named(declaration) if c.type in TYPE_NODES), None
+                )
+                if type_node is not None:
+                    found = self.type_of(type_node, inner)
+                if name is not None:
+                    subject = self.text(name)
+                    inner.bind(subject, Value(_real(found)))
+            elif value is not None and value.type == "simple_identifier":
+                subject = self.text(value)
+        types: list[Type | None] = []
+        otherwise = False
+        for entry in _named(node):
+            if entry.type != "when_entry":
+                continue
+            casts: dict[str, Type] = {}
+            conditions = [c for c in _named(entry) if c.type == "when_condition"]
+            otherwise = otherwise or not conditions
+            for condition in conditions:
+                for part in _named(condition):
+                    if part.type == "type_test":
+                        type_node = next(
+                            (c for c in _named(part) if c.type in TYPE_NODES), None
+                        )
+                        if type_node is None:
+                            continue
+                        found = self.type_of(type_node, inner)
+                        if (
+                            subject is not None
+                            and found is not None
+                            and _operator(part) == "is"
+                            and len(conditions) == 1
+                            and isinstance(inner.lookup(subject), Value)
+                        ):
+                            casts[subject] = found
+                    else:
+                        yield from _nested(self.condition(part, inner))
+                        if subject_node is None and len(conditions) == 1:
+                            casts.update(self.introduced(part, inner)[0])
+            body = _child(entry, "control_structure_body")
+            branch = self.narrowed(inner, casts)
+            types.append((yield from _nested(self.statements_of(body, branch))))
+        return _join(types) if otherwise else None
+
+    def try_expression(self, node: Node, scope: Scope) -> Steps[Type | None]:
+        """`try`: the types of the `try` block and of each `catch` block, joined."""
+        types: list[Type | None] = []
+        for child in _named(node):
+            if child.type == "statements":
+                types.append((yield from _nested(self.statements_of(child, scope))))
+            elif child.type == "catch_block":
+                inner = Scope(scope)
+                name = _child(child, "simple_identifier")
+                type_node = next(
+                    (c for c in _named(child) if c.type in TYPE_NODES), None
+                )
+                found = (
+                    self.type_of(type_node, inner) if type_node is not None else None
+                )
+                if name is not None:
+                    inner.bind(self.text(name), Value(found))
+                statements = _child(child, "statements")
+                types.append(
+                    (yield from _nested(self.statements_of(statements, inner)))
+                    if statements is not None
+                    else None
+                )
+            elif child.type == "finally_block":
+                statements = _child(child, "statements")
+                if statements is not None:
+                    yield from _nested(self.statements_of(statements, scope))
+        return _join(types)
+
+    def is_val(self, node: Node) -> bool:
+        """Whether the property declaration `node` is a `val`."""
+        kind = _child(node, "binding_pattern_kind")
+        return kind is not None and self.text(kind) == "val"
+
+    def known(self, node: Node, scope: Scope) -> Argument | None:
+        """
+        The value of the expression `node`, already walked, if it is known:
+        a site's value, or a local initialised with a known value.
+        """
+        node = self.unwrap(node)
+        found = self.values.get(_key(node))
+        if found is not None:
+            return found
+        if node.type == "simple_identifier":
+            binding = scope.lookup(self.text(node))
+            if isinstance(binding, Value):
+                return binding.known
+        return None
+
+    def unwrap(self, node: Node) -> Node:
+        """`node` without parentheses, casts and `!!`, which keep its value."""
+        while True:
+            children = _named(node)
+            if node.type == "parenthesized_expression" and len(children) == 1:
+                node = children[0]
+            elif node.type == "as_expression" and children:
+                node = children[0]
+            elif node.type == "postfix_expression" and _operator(node) == "!!":
+                node = children[0]
+            else:
+                return node
 
     def operands(self, node: Node) -> list[Node]:
         """
@@ -1200,7 +1518,7 @@ class Walker:
                 ref = yield from _nested(self.reference(owner, scope))
                 target = self.method_of(ref, self.text(name))
                 if isinstance(ref, Value) and isinstance(target, Symbol):
-                    known = self.values.get(_key(owner))
+                    known = self.known(owner, scope)
                     receiver = known if isinstance(known, SiteValue) else None
                 start, end = owner, name
         else:

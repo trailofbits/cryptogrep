@@ -90,45 +90,45 @@ java.security	CryptoPrimitive.SECURE_RANDOM		library				prefix:CryptoPrimitive.
 java.security	CryptoPrimitive.SIGNATURE		library				prefix:CryptoPrimitive.
 java.security	CryptoPrimitive.STREAM_CIPHER		library				prefix:CryptoPrimitive.
 java.security	DEREncodable		library				symbol
-java.security	DigestInputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-java.security	DigestInputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.read			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestInputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	DigestInputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2	symbol
-java.security	DigestOutputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	DigestOutputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	DigestOutputStream.write			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	DigestInputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2;basis=symmetric	symbol
+java.security	DigestInputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestInputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestInputStream.read			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestInputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+java.security	DigestInputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestOutputStream			hash		primitive=hash,xof;algorithm=selected-by-argument:2;basis=symmetric	symbol
+java.security	DigestOutputStream.getMessageDigest			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestOutputStream.on			configure		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestOutputStream.setMessageDigest			configure		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+java.security	DigestOutputStream.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	DigestOutputStream.write			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 java.security	DomainLoadStoreParameter		key storage				symbol
 java.security	DomainLoadStoreParameter.getConfiguration		key storage				prefix:DomainLoadStoreParameter.
 java.security	DomainLoadStoreParameter.getProtectionParameter		key storage				prefix:DomainLoadStoreParameter.
 java.security	DomainLoadStoreParameter.getProtectionParams		key storage				prefix:DomainLoadStoreParameter.
-java.security	DrbgParameters		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.Capability		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.Capability.NONE		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
-java.security	DrbgParameters.Capability.PR_AND_RESEED		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
-java.security	DrbgParameters.Capability.RESEED_ONLY		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
-java.security	DrbgParameters.Capability.supportsPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Capability.supports
-java.security	DrbgParameters.Capability.supportsReseeding		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Capability.supports
-java.security	DrbgParameters.Capability.toString		RNG	inspect		primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.Instantiation		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.Instantiation.getCapability		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Instantiation.
-java.security	DrbgParameters.Instantiation.getPersonalizationString		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Instantiation.
-java.security	DrbgParameters.Instantiation.getStrength		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Instantiation.
-java.security	DrbgParameters.Instantiation.toString		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Instantiation.
-java.security	DrbgParameters.NextBytes		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.NextBytes.getAdditionalInput		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.NextBytes.
-java.security	DrbgParameters.NextBytes.getPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.NextBytes.
-java.security	DrbgParameters.NextBytes.getStrength		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.NextBytes.
-java.security	DrbgParameters.Reseed		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	DrbgParameters.Reseed.getAdditionalInput		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Reseed.
-java.security	DrbgParameters.Reseed.getPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default	prefix:DrbgParameters.Reseed.
-java.security	DrbgParameters.instantiation		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
-java.security	DrbgParameters.nextBytes		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
-java.security	DrbgParameters.reseed		RNG	configure		primitive=rng;algorithm=library-default	prefix:DrbgParameters.
+java.security	DrbgParameters		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.Capability		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.Capability.NONE		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
+java.security	DrbgParameters.Capability.PR_AND_RESEED		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
+java.security	DrbgParameters.Capability.RESEED_ONLY		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
+java.security	DrbgParameters.Capability.supportsPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Capability.supports
+java.security	DrbgParameters.Capability.supportsReseeding		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Capability.supports
+java.security	DrbgParameters.Capability.toString		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.Instantiation		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.Instantiation.getCapability		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Instantiation.
+java.security	DrbgParameters.Instantiation.getPersonalizationString		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Instantiation.
+java.security	DrbgParameters.Instantiation.getStrength		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Instantiation.
+java.security	DrbgParameters.Instantiation.toString		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Instantiation.
+java.security	DrbgParameters.NextBytes		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.NextBytes.getAdditionalInput		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.NextBytes.
+java.security	DrbgParameters.NextBytes.getPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.NextBytes.
+java.security	DrbgParameters.NextBytes.getStrength		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.NextBytes.
+java.security	DrbgParameters.Reseed		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	DrbgParameters.Reseed.getAdditionalInput		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Reseed.
+java.security	DrbgParameters.Reseed.getPredictionResistance		RNG	inspect		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.Reseed.
+java.security	DrbgParameters.instantiation		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
+java.security	DrbgParameters.nextBytes		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
+java.security	DrbgParameters.reseed		RNG	configure		primitive=rng;algorithm=library-default;basis=symmetric	prefix:DrbgParameters.
 java.security	Identity		key storage				symbol
 java.security	Identity.addCertificate		key storage				prefix:Identity.
 java.security	Identity.certificates		key storage				prefix:Identity.
@@ -284,27 +284,27 @@ java.security	KeyStoreSpi.engineSetEntry		key			related_material=key;material_fo
 java.security	KeyStoreSpi.engineSetKeyEntry		key			related_material=key;material_format=selected-by-receiver	prefix:KeyStoreSpi.
 java.security	KeyStoreSpi.engineSize		key			related_material=key;material_format=selected-by-receiver	prefix:KeyStoreSpi.
 java.security	KeyStoreSpi.engineStore		key	serialize		related_material=key;material_format=selected-by-receiver	symbol
-java.security	MessageDigest					primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest					primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 java.security	MessageDigest.clone		library				symbol
-java.security	MessageDigest.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getAlgorithm			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.getInstance					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	MessageDigest.getProvider			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.getAlgorithm			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.getDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.getInstance					primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+java.security	MessageDigest.getProvider			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 java.security	MessageDigest.isEqual		utility	compare			symbol
-java.security	MessageDigest.reset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigest.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi					primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigest.reset			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.toString			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigest.update			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigestSpi					primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 java.security	MessageDigestSpi.clone		library				symbol
-java.security	MessageDigestSpi.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-java.security	MessageDigestSpi.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+java.security	MessageDigestSpi.engineDigest			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigestSpi.engineGetDigestLength			inspect		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigestSpi.engineReset			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+java.security	MessageDigestSpi.engineUpdate			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 java.security	PEMDecoder					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 java.security	PEMDecoder.decode			parse		algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
 java.security	PEMDecoder.of					algorithm=runtime-value;related_material=runtime-value;material_format=pem	symbol
@@ -387,27 +387,27 @@ java.security	PublicKey.getAlgorithm		public key	inspect		algorithm=selected-by-
 java.security	PublicKey.getEncoded		public key	serialize		algorithm=selected-by-receiver;related_material=public-key;material_format=spki	symbol
 java.security	PublicKey.getFormat		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 java.security	PublicKey.getParams		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
-java.security	SecureRandom		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	SecureRandom.generateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.getAlgorithm		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.getInstance		RNG			primitive=rng;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-java.security	SecureRandom.getInstanceStrong		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	SecureRandom.getParameters		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.getProvider		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.getSeed		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-java.security	SecureRandom.next		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.reseed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.setSeed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandom.toString		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomParameters		RNG			primitive=rng;algorithm=library-default	symbol
-java.security	SecureRandomSpi		RNG			primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.engineGenerateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.engineGetParameters		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.engineNextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.engineReseed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.engineSetSeed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-java.security	SecureRandomSpi.toString		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+java.security	SecureRandom		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	SecureRandom.generateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.getAlgorithm		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.getInstance		RNG			primitive=rng;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+java.security	SecureRandom.getInstanceStrong		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	SecureRandom.getParameters		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.getProvider		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.getSeed		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	SecureRandom.next		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.reseed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.setSeed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandom.toString		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomParameters		RNG			primitive=rng;algorithm=library-default;basis=symmetric	symbol
+java.security	SecureRandomSpi		RNG			primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.engineGenerateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.engineGetParameters		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.engineNextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.engineReseed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.engineSetSeed		RNG	configure		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+java.security	SecureRandomSpi.toString		RNG	inspect		primitive=rng;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 java.security	Security		library				symbol
 java.security	Security.addProvider		library				symbol
 java.security	Security.getAlgorithmProperty		library				prefix:Security.
@@ -1241,18 +1241,18 @@ javax.crypto	ExemptionMechanismSpi		library				symbol
 javax.crypto	ExemptionMechanismSpi.engineGenExemptionBlob		library				prefix:ExemptionMechanismSpi.engine
 javax.crypto	ExemptionMechanismSpi.engineGetOutputSize		library				prefix:ExemptionMechanismSpi.engine
 javax.crypto	ExemptionMechanismSpi.engineInit		library				prefix:ExemptionMechanismSpi.engine
-javax.crypto	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDF.deriveData		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDF.deriveKey		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDF.getAlgorithm		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDF.getInstance		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-javax.crypto	KDF.getParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDF.deriveData		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDF.deriveKey		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDF.getAlgorithm		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDF.getInstance		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+javax.crypto	KDF.getParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 javax.crypto	KDF.getProviderName		library				symbol
 javax.crypto	KDFParameters		library				symbol
-javax.crypto	KDFSpi		KDF			primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDFSpi.engineDeriveData		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDFSpi.engineDeriveKey		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	KDFSpi.engineGetParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	KDFSpi		KDF			primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDFSpi.engineDeriveData		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDFSpi.engineDeriveKey		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	KDFSpi.engineGetParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 javax.crypto	KEM		KEM			primitive=kem;algorithm=selected-by-receiver;curve=selected-by-receiver	symbol
 javax.crypto	KEM.Decapsulator		KEM			primitive=kem;algorithm=selected-by-receiver;curve=selected-by-receiver	symbol
 javax.crypto	KEM.Decapsulator.decapsulate		KEM	decapsulate		primitive=kem;algorithm=selected-by-receiver;curve=selected-by-receiver	symbol
@@ -1303,23 +1303,23 @@ javax.crypto	KeyGenerator.init			configure		primitive=aead,block-cipher,key-wrap
 javax.crypto	KeyGeneratorSpi					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto	KeyGeneratorSpi.engineGenerateKey			generate-key		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto	KeyGeneratorSpi.engineInit			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	Mac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	Mac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 javax.crypto	Mac.clone		library				symbol
-javax.crypto	Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	Mac.getAlgorithm		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	Mac.getInstance		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-javax.crypto	Mac.getMacLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	Mac.getAlgorithm		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	Mac.getInstance		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+javax.crypto	Mac.getMacLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 javax.crypto	Mac.getProvider		library				symbol
-javax.crypto	Mac.init		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	Mac.reset		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	MacSpi		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	Mac.init		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	Mac.reset		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	MacSpi		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 javax.crypto	MacSpi.clone		library				symbol
-javax.crypto	MacSpi.engineDoFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	prefix:MacSpi.engine
-javax.crypto	MacSpi.engineGetMacLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	MacSpi.engineInit		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	prefix:MacSpi.engine
-javax.crypto	MacSpi.engineReset		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	prefix:MacSpi.engine
-javax.crypto	MacSpi.engineUpdate		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver	prefix:MacSpi.engine
+javax.crypto	MacSpi.engineDoFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	prefix:MacSpi.engine
+javax.crypto	MacSpi.engineGetMacLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+javax.crypto	MacSpi.engineInit		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	prefix:MacSpi.engine
+javax.crypto	MacSpi.engineReset		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	prefix:MacSpi.engine
+javax.crypto	MacSpi.engineUpdate		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	prefix:MacSpi.engine
 javax.crypto	NullCipher		library				symbol
 javax.crypto	NullCipher.DECRYPT_MODE		library				prefix:NullCipher.
 javax.crypto	NullCipher.ENCRYPT_MODE		library				prefix:NullCipher.
@@ -1862,8 +1862,8 @@ java.security	KeyRep #3 'RAW'		key			algorithm=selected-by-argument:2;related_ma
 java.security	KeyRep #3 'X.509'		key			algorithm=selected-by-argument:2;related_material=key;material_format=spki	symbol
 java.security	KeyStore.Builder.newInstance #1 table jca-keystores		key			related_material=key;material_format=selected-by-argument:1	symbol
 java.security	KeyStore.getInstance #1 table jca-keystores		key			related_material=key;material_format=selected-by-argument:1	symbol
-java.security	MessageDigest.getInstance #1 table jca-digests					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-java.security	SecureRandom.getInstance #1 table jca-random		RNG			primitive=rng;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+java.security	MessageDigest.getInstance #1 table jca-digests					primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+java.security	SecureRandom.getInstance #1 table jca-random		RNG			primitive=rng;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 java.security	Signature.getInstance #1 table jca-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 java.security.cert	CertPathBuilder.getInstance #1 table jca-cert-paths		certificate			algorithm=runtime-value	symbol
 java.security.cert	CertPathValidator.getInstance #1 table jca-cert-paths		certificate			algorithm=runtime-value	symbol
@@ -1880,12 +1880,12 @@ java.security.spec	X509EncodedKeySpec #2 table jca-key-algorithm-names		public k
 javax.crypto	Cipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	Cipher.init #1 table cipher-modes					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
 javax.crypto	CipherSpi.engineInit #1 table cipher-modes					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
-javax.crypto	KDF.getInstance #1 table jca-kdfs		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	KDF.getInstance #1 table jca-kdfs		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 javax.crypto	KEM.getInstance #1 table jca-kems		KEM			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
 javax.crypto	KeyAgreement.getInstance #1 table jca-key-agreements		key agreement			primitive=key-agreement;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1	symbol
 javax.crypto	KeyGenerator.getInstance #1 table jca-key-generators					primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
 javax.crypto	KeyGenerator.init #1 integer → key_bits			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;hash=selected-by-receiver	symbol
-javax.crypto	Mac.getInstance #1 table jca-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	Mac.getInstance #1 table jca-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 javax.crypto	NullCipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories					primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 javax.crypto.spec	DHGenParameterSpec #1 integer → key_bits	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
@@ -2146,64 +2146,64 @@ java.security.spec	table jca-digest-hashes: 'shake128'	RSAES-OAEP-SHAKE128 or RS
 java.security.spec	table jca-digest-hashes: 'shake128-256'	RSAES-OAEP-SHAKE128 or RSASSA-PSS-SHAKE128				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE128	symbol
 java.security.spec	table jca-digest-hashes: 'shake256'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
 java.security.spec	table jca-digest-hashes: 'shake256-512'	RSAES-OAEP-SHAKE256 or RSASSA-PSS-SHAKE256				primitive=public-key-encryption,signature;key_bits=set-elsewhere;hash=SHAKE256	symbol
-java.security	table jca-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol
-java.security	table jca-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash	symbol
-java.security	table jca-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash	symbol
-java.security	table jca-digests: '2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'md2'	MD2	hash			primitive=hash	symbol
-java.security	table jca-digests: 'md5'	MD5	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.1.2.840.113549.2.5'	MD5	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.1.3.14.3.2.26'	SHA-1	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha'	SHA-1	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-1'	SHA-1	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-224'	SHA-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-256'	SHA-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-384'	SHA-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-512'	SHA-512	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-512/224'	SHA-512-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha-512/256'	SHA-512-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha1'	SHA-1	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha224'	SHA-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha256'	SHA-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha3-224'	SHA3-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha3-256'	SHA3-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha3-384'	SHA3-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha3-512'	SHA3-512	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha384'	SHA-384	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha512'	SHA-512	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha512/224'	SHA-512-224	hash			primitive=hash	symbol
-java.security	table jca-digests: 'sha512/256'	SHA-512-256	hash			primitive=hash	symbol
-java.security	table jca-digests: 'shake128'	SHAKE128	XOF			primitive=xof	symbol
-java.security	table jca-digests: 'shake128-256'	SHAKE128	XOF			primitive=xof	symbol
-java.security	table jca-digests: 'shake256'	SHAKE256	XOF			primitive=xof	symbol
-java.security	table jca-digests: 'shake256-512'	SHAKE256	XOF			primitive=xof	symbol
-javax.crypto	table jca-kdfs: 'hkdf-sha256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
-javax.crypto	table jca-kdfs: 'hkdf-sha384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
-javax.crypto	table jca-kdfs: 'hkdf-sha512'	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+java.security	table jca-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: '2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'md2'	MD2	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'md5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.1.2.840.113549.2.2'	MD2	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.1.2.840.113549.2.5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.1.3.14.3.2.26'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'oid.2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-512/224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha-512/256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha3-224'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha3-256'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha3-384'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha3-512'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha512/224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'sha512/256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+java.security	table jca-digests: 'shake128'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: 'shake128-256'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: 'shake256'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+java.security	table jca-digests: 'shake256-512'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+javax.crypto	table jca-kdfs: 'hkdf-sha256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-kdfs: 'hkdf-sha384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384;basis=symmetric	symbol
+javax.crypto	table jca-kdfs: 'hkdf-sha512'	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512;basis=symmetric	symbol
 javax.crypto	table jca-kems: '2.16.840.1.101.3.4.4.1'	ML-KEM-512	KEM		128	primitive=kem	symbol
 javax.crypto	table jca-kems: '2.16.840.1.101.3.4.4.2'	ML-KEM-768	KEM		192	primitive=kem	symbol
 javax.crypto	table jca-kems: '2.16.840.1.101.3.4.4.3'	ML-KEM-1024	KEM		256	primitive=kem	symbol
@@ -2408,58 +2408,58 @@ java.security	table jca-keystores: 'windows-my-localmachine'		key storage				sym
 java.security	table jca-keystores: 'windows-root'		key storage				symbol
 java.security	table jca-keystores: 'windows-root-currentuser'		key storage				symbol
 java.security	table jca-keystores: 'windows-root-localmachine'		key storage				symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.10'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.11'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.12'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.13'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.7'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-javax.crypto	table jca-macs: '1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
-javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224	symbol
-javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
-javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
-javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
-javax.crypto	table jca-macs: 'hmacmd5'	HMAC-MD5	MAC			primitive=mac;hash=MD5	symbol
-javax.crypto	table jca-macs: 'hmacpbesha1'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
-javax.crypto	table jca-macs: 'hmacpbesha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-javax.crypto	table jca-macs: 'hmacpbesha256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
-javax.crypto	table jca-macs: 'hmacpbesha512'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
-javax.crypto	table jca-macs: 'hmacpbesha512/224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-javax.crypto	table jca-macs: 'hmacpbesha512/256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
-javax.crypto	table jca-macs: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
-javax.crypto	table jca-macs: 'hmacsha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-javax.crypto	table jca-macs: 'hmacsha256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
-javax.crypto	table jca-macs: 'hmacsha3-224'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224	symbol
-javax.crypto	table jca-macs: 'hmacsha3-256'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
-javax.crypto	table jca-macs: 'hmacsha3-384'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
-javax.crypto	table jca-macs: 'hmacsha3-512'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
-javax.crypto	table jca-macs: 'hmacsha384'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
-javax.crypto	table jca-macs: 'hmacsha512'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
-javax.crypto	table jca-macs: 'hmacsha512/224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-javax.crypto	table jca-macs: 'hmacsha512/256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.10'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.11'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.12'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.13'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.7'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
-javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224	symbol
-javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
-javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
-javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha1'	PBMAC1-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha224'	PBMAC1-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha256'	PBMAC1-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha512'	PBMAC1-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha512/224'	PBMAC1-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-javax.crypto	table jca-macs: 'pbewithhmacsha512/256'	PBMAC1-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
-java.security	table jca-random: 'drbg'	Hash_DRBG-SHA-256	RNG			primitive=rng;hash=SHA-256	symbol
-java.security	table jca-random: 'nativeprng'	OS-RNG	RNG			primitive=rng	symbol
-java.security	table jca-random: 'nativeprngblocking'	OS-RNG	RNG			primitive=rng	symbol
-java.security	table jca-random: 'nativeprngnonblocking'	OS-RNG	RNG			primitive=rng	symbol
-java.security	table jca-random: 'sha1prng'	SHA1PRNG	RNG			primitive=rng	symbol
-java.security	table jca-random: 'windows-prng'	OS-RNG	RNG			primitive=rng	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.10'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.11'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.12'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.13'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.7'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: '1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: '2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacmd5'	HMAC-MD5	MAC			primitive=mac;hash=MD5;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha1'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha512'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha512/224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacpbesha512/256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha3-224'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha3-256'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha3-384'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha3-512'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha384'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha512'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha512/224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'hmacsha512/256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.10'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.11'	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.12'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.13'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.7'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'oid.2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha1'	PBMAC1-SHA-1	MAC			primitive=mac;hash=SHA-1;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha224'	PBMAC1-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha256'	PBMAC1-SHA-256	MAC			primitive=mac;hash=SHA-256;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha512'	PBMAC1-SHA-512	MAC			primitive=mac;hash=SHA-512;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha512/224'	PBMAC1-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+javax.crypto	table jca-macs: 'pbewithhmacsha512/256'	PBMAC1-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
+java.security	table jca-random: 'drbg'	Hash_DRBG-SHA-256	RNG			primitive=rng;hash=SHA-256;basis=symmetric	symbol
+java.security	table jca-random: 'nativeprng'	OS-RNG	RNG			primitive=rng;basis=symmetric	symbol
+java.security	table jca-random: 'nativeprngblocking'	OS-RNG	RNG			primitive=rng;basis=symmetric	symbol
+java.security	table jca-random: 'nativeprngnonblocking'	OS-RNG	RNG			primitive=rng;basis=symmetric	symbol
+java.security	table jca-random: 'sha1prng'	SHA1PRNG	RNG			primitive=rng;basis=symmetric	symbol
+java.security	table jca-random: 'windows-prng'	OS-RNG	RNG			primitive=rng;basis=symmetric	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'aes'	AES	secret key			key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'arcfour'	RC4	secret key			key_bits=runtime-value;related_material=secret-key	symbol
 javax.crypto.spec	table jca-secret-key-algorithms: 'blowfish'	Blowfish	secret key			key_bits=runtime-value;related_material=secret-key	symbol

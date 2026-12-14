@@ -338,6 +338,8 @@ A classification is an object of facts:
   `src/cryptogrep/data/algorithms.json`.
 - `operation`
 - `mode`, `padding`, `key_bits`, `curve`, `group`, `hash`
+- `basis`: only `symmetric`, for a use whose algorithm is unknown but
+  whose library uses only symmetric algorithms for it.
 - `protocol`, `version`
 - `related_material`, `material_format`
 - `note`: free text.

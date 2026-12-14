@@ -563,51 +563,55 @@ def test_family_basis_is_the_familys() -> None:
     # The primitive does not narrow a family to some of its variants.
     registry = default_registry()
     gost = frozenset({"elliptic-curve", "finite-field", "symmetric"})
-    assert found({"algorithm": "GOST", "primitive": "hash"}).basis(registry) == gost
-    assert found({"algorithm": "GOSTR3410-94"}).basis(registry) == "finite-field"
+    assert (
+        found({"algorithm": "GOST", "primitive": "hash"}).resolved_basis(registry)
+        == gost
+    )
+    assert (
+        found({"algorithm": "GOSTR3410-94"}).resolved_basis(registry) == "finite-field"
+    )
 
 
-SYMMETRIC_ONLY = ["hash", "xof", "kdf", "mac", "rng", "password-hash"]
-
-
-@pytest.mark.parametrize(
-    "primitive", [*SYMMETRIC_ONLY, ["hash", "mac"], ["kdf", "password-hash"]]
-)
-def test_unknown_algorithm_with_symmetric_only_primitives(
-    primitive: str | list[str],
-) -> None:
+@pytest.mark.parametrize("primitive", ["hash", "kdf", "rng", ["hash", "mac"]])
+def test_an_unknown_algorithm_has_an_unknown_basis(primitive: str | list[str]) -> None:
+    # Nothing is derived from the primitive: an RNG may be Dual_EC_DRBG.
     registry = default_registry()
     data = {"primitive": primitive, "algorithm": unknown("set-elsewhere")}
-    assert found(data).basis(registry) == "symmetric"
-    assert found(data).quantum_safe(registry) is True
-
-
-@pytest.mark.parametrize(
-    "primitive", ["aead", "block-cipher", "signature", ["hash", "signature"]]
-)
-def test_unknown_algorithm_with_other_primitives_stays_unknown(
-    primitive: str | list[str],
-) -> None:
-    registry = default_registry()
-    data = {"primitive": primitive, "algorithm": unknown("set-elsewhere")}
-    assert found(data).basis(registry) == Unknown("set-elsewhere")
+    assert found(data).resolved_basis(registry) == Unknown("set-elsewhere")
     assert found(data).quantum_safe(registry) == Unknown("set-elsewhere")
 
 
-def test_every_algorithm_with_a_symmetric_only_primitive_is_symmetric() -> None:
-    # What justifies deriving the basis from the primitive alone.
-    # Dual_EC_DRBG, an elliptic-curve generator NIST withdrew, is one
-    # exception: an RNG of unknown algorithm is still taken to be symmetric.
-    # The GOST family is the other: its variants differ, and catalogs name
-    # the variant.
+def test_a_stated_symmetric_basis() -> None:
+    # The library uses only symmetric algorithms for it (OpenSSL's RAND).
     registry = default_registry()
-    for algorithm in registry.algorithms():
-        if algorithm.id in ("Dual_EC_DRBG", "GOST"):
-            continue
-        for primitive in algorithm.primitives & set(SYMMETRIC_ONLY):
-            use = found({"primitive": primitive, "algorithm": algorithm.id})
-            assert use.basis(registry) == "symmetric", algorithm.id
-            assert use.quantum_safe(registry) is True, algorithm.id
+    data = {
+        "primitive": "rng",
+        "algorithm": unknown("library-default"),
+        "basis": "symmetric",
+    }
+    assert found(data).resolved_basis(registry) == "symmetric"
+    assert found(data).quantum_safe(registry) is True
+    assert found(data).to_dict(registry)["basis"] == "symmetric"
+    # A known algorithm has its own.
+    data = {"primitive": "rng", "algorithm": "CTR_DRBG", "basis": "symmetric"}
+    assert found(data).resolved_basis(registry) == "symmetric"
+
+
+@pytest.mark.parametrize(
+    ("facts", "message"),
+    [
+        (
+            {"primitive": "rng", "algorithm": "Dual_EC_DRBG", "basis": "symmetric"},
+            "modules.m.default.basis: 'symmetric' is not a basis of 'Dual_EC_DRBG'",
+        ),
+        (
+            {"asset_type": "protocol", "protocol": "tls", "basis": "symmetric"},
+            "modules.m.default: 'basis' needs asset_type 'algorithm'",
+        ),
+    ],
+)
+def test_check_stated_basis(facts: dict[str, Any], message: str) -> None:
+    assert check({"default": facts}) == f"'f.json': {message}"
 
 
 @pytest.mark.parametrize("parameter", [{"curve": "P-256"}, {"group": "dh2048_256"}])

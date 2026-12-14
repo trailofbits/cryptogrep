@@ -2768,6 +2768,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the public key to make a key identifier"
                 },
@@ -2799,6 +2800,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "AttributeCertificateHolder.getObjectDigest": {
@@ -2822,6 +2824,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "the provider that match() uses to digest certificates"
                 },
@@ -2879,6 +2882,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the certificate in argument 1 with the DigestCalculator in argument 2 (RFC 9763 RelatedCertificate extension)"
                 },
@@ -2900,6 +2904,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "hashes the certificate in argument 2 with the hash the extension in argument 1 names, and compares"
                 },
@@ -3117,6 +3122,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "key identifiers (RFC 5280 4.2.1.1/4.2.1.2) hash the public key with the DigestCalculator in argument 1; the Bc and Jca no-argument constructors use SHA-1"
                 },
                 "X509v1CertificateBuilder": {
@@ -3194,6 +3200,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the public key to make a key identifier"
                 },
@@ -3211,6 +3218,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "key identifiers (RFC 5280 4.2.1.1/4.2.1.2) hash the public key with the DigestCalculator in argument 1; the Bc and Jca no-argument constructors use SHA-1"
                 },
                 "BcX509v1CertificateBuilder": {
@@ -3501,6 +3509,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes each accepted certificate with the digest its signature algorithm implies (RFC 9810 certConf)"
                 },
@@ -3512,6 +3521,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "compares a certificate's hash with the confirmed hash"
                 },
@@ -3986,6 +3996,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the one-way function named by setup"
                 },
@@ -3994,6 +4005,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "the MAC named by setup"
                 },
@@ -4392,6 +4404,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the one-way function named by setup"
                 },
@@ -4400,6 +4413,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "the MAC named by setup"
                 },
@@ -4448,6 +4462,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SignedCertificateTimestamp.getSignature": {
@@ -4521,6 +4536,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 }
             },
@@ -4564,6 +4580,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "DANE SMIMEA owner names hash the email local part with the DigestCalculator in argument 1 (RFC 8162 3: SHA2-256 truncated to 28 octets)"
                 },
                 "DANEEntryFactory.createEntry": {
@@ -4571,6 +4588,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the email local part for the record's owner name"
                 },
@@ -4592,6 +4610,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "DANE SMIMEA owner names hash the email local part with the DigestCalculator in argument 1 (RFC 8162 3)"
                 },
                 "DANEEntrySelectorFactory.createSelector": {
@@ -4599,6 +4618,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the email local part for the owner name"
                 },
@@ -4618,6 +4638,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "truncates the output of the DigestCalculator in argument 1 (28 octets by default, for RFC 8162)"
                 },
                 "TruncatingDigestCalculator.SHA_256": {
@@ -4635,6 +4656,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 }
             }
@@ -4688,6 +4710,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "hashes the public key to make a key identifier"
                 },
@@ -4914,6 +4937,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "key identifiers (RFC 5280 4.2.1.1/4.2.1.2) hash the public key with the DigestCalculator in argument 1; the Bc and Jca no-argument constructors use SHA-1"
                 },
                 "JcaX509ExtensionUtils.getIssuerAlternativeNames": {
@@ -5002,6 +5026,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "CertificateStatus.": {
@@ -5131,6 +5156,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "an OCSP certificate ID: hashes the issuer's name and key with the DigestCalculator in argument 1"
                 },
                 "CertificateID.HASH_SHA1": {
@@ -5143,6 +5169,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "a certificate ID for another serial number with the same issuer hashes"
                 },
                 "CertificateID.equals": {
@@ -5158,6 +5185,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "hashes the certificate in argument 1 with the ID's hash and compares"
                 },
@@ -5381,6 +5409,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 }
             },
@@ -5410,6 +5439,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "an OCSP certificate ID: hashes the issuer's name and key with the DigestCalculator in argument 1"
                 },
                 "JcaCertificateID.HASH_SHA1": {
@@ -5422,6 +5452,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "a certificate ID for another serial number with the same issuer hashes"
                 },
                 "JcaCertificateID.equals": {
@@ -5437,6 +5468,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "hashes the certificate in argument 1 with the ID's hash and compares"
                 },
@@ -5745,6 +5777,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "MerkleTreePrimitives.": {
@@ -5752,6 +5785,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the MerkleTreeHash argument picks the hash"
                 },
@@ -5777,6 +5811,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "compares a subtree hash"
                 },
@@ -5805,6 +5840,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the MerkleTreeHash given to the constructor picks the hash"
                 },
@@ -5819,6 +5855,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MTCCertificationAuthorityCertificate.newBuilder": {
@@ -5829,6 +5866,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "UNSURE: the 'signer' of a Merkle tree certificate: writes the inclusion proof instead of a signature"
                 },
                 "MTCContentSigner.getAlgorithmIdentifier": {
@@ -5836,6 +5874,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MTCContentSigner.getOutputStream": {
@@ -5843,6 +5882,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "MTCContentSigner.getSignature": {
@@ -5850,6 +5890,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "UNSURE: returns the inclusion proof that stands in for a signature"
                 },
@@ -6071,6 +6112,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the MerkleTreeHash argument picks the hash"
                 },
@@ -6079,6 +6121,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "the MerkleTreeHash argument picks the hash"
                 },
@@ -6101,6 +6144,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "the hash of a Merkle tree (Merkle Tree Certificates (draft-ietf-plants-merkle-tree-certs))"
                 },
                 "MerkleTreeHash.getAlgorithmIdentifier": {
@@ -6108,6 +6152,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MerkleTreeHash.getHashSize": {
@@ -6115,6 +6160,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MerkleTreeNodeSource": {
@@ -6125,6 +6171,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "MerkleTreePrimitives": {
@@ -6147,6 +6194,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "checks a consistency proof; the MerkleTreeHash argument picks the hash"
                 },
@@ -6155,6 +6203,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "compare",
                     "note": "checks an inclusion proof; the MerkleTreeHash argument picks the hash"
                 },
@@ -6586,6 +6635,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "makes and checks commitments; the implementation picks the hash"
                 },
                 "CryptoServiceProperties.": {
@@ -6646,6 +6696,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "Digest.": {
@@ -6653,6 +6704,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a digest; the implementation picks the algorithm"
                 },
@@ -6661,6 +6713,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "EncapsulatedSecretExtractor.": {
@@ -6694,6 +6747,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a digest; the implementation picks the algorithm"
                 },
@@ -6728,6 +6782,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "a MAC; the implementation picks the algorithm"
                 },
@@ -6736,6 +6791,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "MultiBlockCipher.": {
@@ -6756,6 +6812,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a password-based key derivation (PKCS #5, PKCS #12, OpenSSL); the subclass picks it"
                 },
                 "PasswordConverter.": {
@@ -6773,6 +6830,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a digest whose state can be saved; the implementation picks the algorithm"
                 },
@@ -6859,6 +6917,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "an extendable-output function; the implementation picks the algorithm"
                 }
@@ -7281,6 +7340,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "makes and checks commitments; the implementation picks the hash"
                 },
                 "Committer.commit": {
@@ -7288,6 +7348,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Committer.isRevealed": {
@@ -7295,6 +7356,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify"
                 },
                 "CryptoServiceProperties": {
@@ -7619,6 +7681,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "DerivationFunction.generateBytes": {
@@ -7626,6 +7689,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "DerivationFunction.init": {
@@ -7633,6 +7697,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "DerivationParameters": {
@@ -7643,6 +7708,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a digest; the implementation picks the algorithm"
                 },
                 "Digest.getAlgorithmName": {
@@ -7650,6 +7716,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Digest.getDigestSize": {
@@ -7657,6 +7724,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Digest.reset": {
@@ -7667,6 +7735,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "DigestDerivationFunction.generateBytes": {
@@ -7674,6 +7743,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "DigestDerivationFunction.getDigest": {
@@ -7681,6 +7751,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "DigestDerivationFunction.init": {
@@ -7688,6 +7759,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "EncapsulatedSecretExtractor": {
@@ -7749,6 +7821,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a digest; the implementation picks the algorithm"
                 },
                 "ExtendedDigest.getAlgorithmName": {
@@ -7756,6 +7829,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ExtendedDigest.getByteLength": {
@@ -7763,6 +7837,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ExtendedDigest.getDigestSize": {
@@ -7770,6 +7845,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ExtendedDigest.reset": {
@@ -7849,6 +7925,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a MAC; the implementation picks the algorithm"
                 },
                 "Mac.getAlgorithmName": {
@@ -7856,6 +7933,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Mac.getMacSize": {
@@ -7863,6 +7941,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Mac.init": {
@@ -7870,6 +7949,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "Mac.reset": {
@@ -7880,6 +7960,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a key derivation function; the implementation picks the algorithm"
                 },
                 "MacDerivationFunction.generateBytes": {
@@ -7887,6 +7968,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "MacDerivationFunction.getMac": {
@@ -7894,6 +7976,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MacDerivationFunction.init": {
@@ -7901,6 +7984,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "MultiBlockCipher": {
@@ -7988,6 +8072,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a password-based key derivation (PKCS #5, PKCS #12, OpenSSL); the subclass picks it"
                 },
                 "PBEParametersGenerator.PKCS12PasswordToBytes": {
@@ -8007,6 +8092,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "PBEParametersGenerator.generateDerivedParameters": {
@@ -8017,6 +8103,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "PBEParametersGenerator.getIterationCount": {
@@ -8027,6 +8114,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PBEParametersGenerator.getPassword": {
@@ -8037,6 +8125,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PBEParametersGenerator.getSalt": {
@@ -8047,6 +8136,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PBEParametersGenerator.init": {
@@ -8057,6 +8147,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "PasswordConverter": {
@@ -8095,6 +8186,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a digest whose state can be saved; the implementation picks the algorithm"
                 },
                 "SavableDigest.getAlgorithmName": {
@@ -8102,6 +8194,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SavableDigest.getByteLength": {
@@ -8109,6 +8202,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SavableDigest.getDigestSize": {
@@ -8116,6 +8210,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SavableDigest.getEncodedState": {
@@ -8591,6 +8686,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "an extendable-output function; the implementation picks the algorithm"
                 },
                 "Xof.getAlgorithmName": {
@@ -8598,6 +8694,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Xof.getByteLength": {
@@ -8605,6 +8702,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Xof.getDigestSize": {
@@ -8612,6 +8710,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Xof.reset": {
@@ -11402,6 +11501,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a hash commitment; argument 1 is the digest"
                 },
                 "HashCommitter.": {
@@ -11409,6 +11509,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a hash commitment; argument 1 is the digest"
                 }
             },
@@ -11419,6 +11520,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a hash commitment; argument 1 is the digest"
                 },
                 "GeneralHashCommitter.commit": {
@@ -11426,6 +11528,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "GeneralHashCommitter.isRevealed": {
@@ -11433,6 +11536,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify"
                 },
                 "HashCommitter": {
@@ -11441,6 +11545,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a hash commitment; argument 1 is the digest"
                 },
                 "HashCommitter.commit": {
@@ -11448,6 +11553,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HashCommitter.isRevealed": {
@@ -11455,6 +11561,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify"
                 }
             }
@@ -11538,6 +11645,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -11576,6 +11684,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "base class of the MD4-family digests (MD4, MD5, SHA-1, SHA-224, SHA-256, RIPEMD, SM3)"
                 },
@@ -11627,6 +11736,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -11635,6 +11745,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "base class of SHA-384, SHA-512 and SHA-512/t"
                 },
@@ -11658,6 +11769,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "wraps the digest of argument 1"
                 },
@@ -11669,6 +11781,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -11682,6 +11795,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "collects a hash computed elsewhere, for signers that take a prehashed message; Prehash.forDigest names the hash by argument 1"
                 },
@@ -11741,6 +11855,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -11754,6 +11869,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -11762,6 +11878,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -11775,6 +11892,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "truncates the output of the digest of argument 1 to argument 2 bytes"
                 },
@@ -11814,6 +11932,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12084,6 +12203,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the security strength in bits",
                     "arguments": {
                         "1": {
@@ -12103,6 +12223,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12111,6 +12232,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12128,6 +12250,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12136,6 +12259,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12144,6 +12268,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "CSHAKEDigest.getByteLength": {
@@ -12151,6 +12276,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "CSHAKEDigest.getDigestSize": {
@@ -12158,6 +12284,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "CSHAKEDigest.getEncodedState": {
@@ -12171,6 +12298,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12179,6 +12307,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12323,6 +12452,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "base class of the MD4-family digests (MD4, MD5, SHA-1, SHA-224, SHA-256, RIPEMD, SM3)"
                 },
                 "GeneralDigest.copyIn": {
@@ -12336,6 +12466,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "GeneralDigest.getByteLength": {
@@ -12343,6 +12474,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "GeneralDigest.getDigestSize": {
@@ -12350,6 +12482,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "GeneralDigest.populateState": {
@@ -12474,6 +12607,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see",
                     "arguments": {
                         "1": {
@@ -12499,6 +12633,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -12507,6 +12642,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -12521,6 +12657,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -12529,6 +12666,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KeccakDigest.getByteLength": {
@@ -12536,6 +12674,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KeccakDigest.getDigestSize": {
@@ -12543,6 +12682,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KeccakDigest.getEncodedState": {
@@ -12556,6 +12696,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -12564,6 +12705,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, Keccak with a 288-bit digest, which the rule cannot see"
                 },
@@ -12572,6 +12714,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "base class of SHA-384, SHA-512 and SHA-512/t"
                 },
                 "LongDigest.copyIn": {
@@ -12585,6 +12728,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "LongDigest.getByteLength": {
@@ -12592,6 +12736,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "LongDigest.getDigestSize": {
@@ -12599,6 +12744,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "LongDigest.getEncodedState": {
@@ -12718,6 +12864,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "wraps the digest of argument 1"
                 },
                 "NonMemoableDigest.getAlgorithmName": {
@@ -12725,6 +12872,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "NonMemoableDigest.getByteLength": {
@@ -12732,6 +12880,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "NonMemoableDigest.getDigestSize": {
@@ -12739,6 +12888,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "NonMemoableDigest.reset": {
@@ -12753,6 +12903,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the security strength in bits",
                     "arguments": {
                         "1": {
@@ -12772,6 +12923,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12780,6 +12932,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12788,6 +12941,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ParallelHash.getByteLength": {
@@ -12795,6 +12949,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ParallelHash.getDigestSize": {
@@ -12802,6 +12957,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ParallelHash.reset": {
@@ -12812,6 +12968,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -12830,6 +12987,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "collects a hash computed elsewhere, for signers that take a prehashed message; Prehash.forDigest names the hash by argument 1"
                 },
                 "Prehash.forDigest": {
@@ -12838,6 +12996,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the digest whose output it collects"
                 },
                 "Prehash.getAlgorithmName": {
@@ -12845,6 +13004,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Prehash.getDigestSize": {
@@ -12852,6 +13012,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Prehash.reset": {
@@ -13188,6 +13349,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see",
                     "arguments": {
                         "1": {
@@ -13213,6 +13375,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -13221,6 +13384,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -13238,6 +13402,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -13246,6 +13411,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA3Digest.getByteLength": {
@@ -13253,6 +13419,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA3Digest.getDigestSize": {
@@ -13260,6 +13427,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA3Digest.getEncodedState": {
@@ -13273,6 +13441,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -13281,6 +13450,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the digest size in bits; with no argument, SHA3-256, which the rule cannot see"
                 },
@@ -13333,6 +13503,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "SHA-512/t; argument 1 is t in bits",
                     "arguments": {
                         "1": {
@@ -13361,6 +13532,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13369,6 +13541,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13377,6 +13550,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA512tDigest.getByteLength": {
@@ -13384,6 +13558,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA512tDigest.getDigestSize": {
@@ -13391,6 +13566,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHA512tDigest.getEncodedState": {
@@ -13407,6 +13583,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13415,6 +13592,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13423,6 +13601,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13437,6 +13616,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "SHA-512/t; argument 1 is t in bits"
                 },
@@ -13446,6 +13626,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see",
                     "arguments": {
                         "1": {
@@ -13465,6 +13646,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13473,6 +13655,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13490,6 +13673,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13498,6 +13682,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13506,6 +13691,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHAKEDigest.getByteLength": {
@@ -13513,6 +13699,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHAKEDigest.getDigestSize": {
@@ -13520,6 +13707,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SHAKEDigest.getEncodedState": {
@@ -13533,6 +13721,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13541,6 +13730,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits; with no argument, SHAKE128, which the rule cannot see"
                 },
@@ -13584,6 +13774,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "truncates the output of the digest of argument 1 to argument 2 bytes"
                 },
                 "ShortenedDigest.getAlgorithmName": {
@@ -13591,6 +13782,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ShortenedDigest.getByteLength": {
@@ -13598,6 +13790,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ShortenedDigest.getDigestSize": {
@@ -13605,6 +13798,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ShortenedDigest.reset": {
@@ -13720,6 +13914,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the security strength in bits",
                     "arguments": {
                         "1": {
@@ -13742,6 +13937,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -13750,6 +13946,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -13758,6 +13955,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "TupleHash.getByteLength": {
@@ -13765,6 +13963,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "TupleHash.getDigestSize": {
@@ -13772,6 +13971,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "TupleHash.getEncodedState": {
@@ -13785,6 +13985,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -19535,6 +19736,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 2
@@ -19555,6 +19757,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -19566,6 +19769,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -19577,6 +19781,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -20867,6 +21072,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "expand_message of RFC 9380; the implementation picks the hash"
                 },
                 "OPRFHashToScalar.": {
@@ -20994,6 +21200,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "expand_message of RFC 9380; the implementation picks the hash"
                 },
                 "MessageExpansion.expandMessage": {
@@ -21001,6 +21208,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "OPRFHashToScalar": {
@@ -21059,6 +21267,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "expand_message_xmd of RFC 9380; argument 1 is the digest"
                 }
             },
@@ -21105,6 +21314,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "expand_message_xmd of RFC 9380; argument 1 is the digest"
                 },
                 "XmdMessageExpansion.expandMessage": {
@@ -21112,6 +21322,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 }
             }
@@ -21829,6 +22040,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 2 is the hash"
                 },
@@ -21837,6 +22049,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the hash"
                 },
@@ -21845,6 +22058,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 2 is the mac"
                 },
@@ -21853,6 +22067,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 1 is the mac"
                 },
@@ -21934,6 +22149,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 2 is the hash"
                 },
@@ -21942,6 +22158,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "DigestOutputStream": {
@@ -21950,6 +22167,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 1 is the hash"
                 },
@@ -21958,6 +22176,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MacInputStream": {
@@ -21966,6 +22185,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 2 is the mac"
                 },
@@ -21974,6 +22194,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MacOutputStream": {
@@ -21982,6 +22203,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 1 is the mac"
                 },
@@ -21990,6 +22212,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SignerInputStream": {
@@ -22474,6 +22697,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "authenticate",
                     "note": "UNSURE: CBC-MAC (deprecated); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
@@ -22483,6 +22707,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "authenticate",
                     "note": "UNSURE: CBC-MAC (ISO/IEC 9797-1 algorithm 1); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
@@ -22492,6 +22717,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cfb",
                     "operation": "authenticate",
                     "note": "UNSURE: CFB-MAC; argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
@@ -22501,6 +22727,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22512,6 +22739,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22533,6 +22761,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "authenticate",
                     "note": "GMAC; argument 1 is the GCM cipher"
@@ -22556,6 +22785,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "authenticate",
                     "note": "UNSURE: the retail MAC (ISO/IEC 9797-1 algorithm 3, usually with DES); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
@@ -22565,6 +22795,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "authenticate",
                     "note": "GMAC over the DSTU 7624 GCM of argument 1"
@@ -22574,6 +22805,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 1 is the security strength in bits"
                 },
@@ -22656,6 +22888,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "note": "UNSURE: CBC-MAC (deprecated); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
                 },
@@ -22664,6 +22897,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -22672,6 +22906,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -22680,6 +22915,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "configure"
                 },
@@ -22692,6 +22928,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "note": "UNSURE: CBC-MAC (ISO/IEC 9797-1 algorithm 1); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
                 },
@@ -22700,6 +22937,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -22708,6 +22946,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -22716,6 +22955,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "configure"
                 },
@@ -22728,6 +22968,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "cfb",
                     "note": "UNSURE: CFB-MAC; argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
                 },
@@ -22736,6 +22977,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cfb",
                     "operation": "inspect"
                 },
@@ -22744,6 +22986,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cfb",
                     "operation": "inspect"
                 },
@@ -22752,6 +22995,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cfb",
                     "operation": "configure"
                 },
@@ -22764,6 +23008,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -22775,6 +23020,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22786,6 +23032,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22796,6 +23043,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22806,6 +23054,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22819,6 +23068,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22831,6 +23081,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -22842,6 +23093,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22853,6 +23105,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22863,6 +23116,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22873,6 +23127,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22886,6 +23141,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
                     },
@@ -22942,6 +23198,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "note": "GMAC; argument 1 is the GCM cipher"
                 },
@@ -22950,6 +23207,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "inspect"
                 },
@@ -22958,6 +23216,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "inspect"
                 },
@@ -22966,6 +23225,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "configure"
                 },
@@ -23044,6 +23304,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "note": "UNSURE: the retail MAC (ISO/IEC 9797-1 algorithm 3, usually with DES); argument 1 is the block cipher; no registry entry for the construction, so the algorithm is the cipher's"
                 },
@@ -23052,6 +23313,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -23060,6 +23322,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
@@ -23068,6 +23331,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "cbc",
                     "operation": "configure"
                 },
@@ -23080,6 +23344,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "note": "GMAC over the DSTU 7624 GCM of argument 1"
                 },
@@ -23088,6 +23353,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "inspect"
                 },
@@ -23096,6 +23362,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "inspect"
                 },
@@ -23104,6 +23371,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "mode": "gcm",
                     "operation": "configure"
                 },
@@ -23116,6 +23384,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "argument 1 is the security strength in bits",
                     "arguments": {
                         "1": {
@@ -23138,6 +23407,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KMAC.getByteLength": {
@@ -23145,6 +23415,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KMAC.getDigestSize": {
@@ -23152,6 +23423,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KMAC.getEncodedState": {
@@ -23162,6 +23434,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "KMAC.init": {
@@ -23169,6 +23442,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "KMAC.reset": {
@@ -28479,6 +28753,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "note": "argument 1 is the Argon2 type constant",
                     "arguments": {
@@ -28517,6 +28792,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "zeroize"
                 },
@@ -28524,6 +28800,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28531,6 +28808,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28538,6 +28816,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28545,6 +28824,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28552,6 +28832,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28559,6 +28840,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28566,6 +28848,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -28585,6 +28868,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "password-hash",
                     "operation": "configure"
                 },
@@ -31794,6 +32078,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a random generator; the implementation picks the algorithm"
                 },
                 "ReversedWindowGenerator.": {
@@ -31801,6 +32086,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "returns the output of the generator of argument 1 in reversed windows"
                 },
                 "SP800SecureRandom.": {
@@ -31970,6 +32256,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "a random generator; the implementation picks the algorithm"
                 },
                 "RandomGenerator.addSeedMaterial": {
@@ -31977,6 +32264,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "RandomGenerator.nextBytes": {
@@ -31984,6 +32272,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "ReversedWindowGenerator": {
@@ -31992,6 +32281,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "returns the output of the generator of argument 1 in reversed windows"
                 },
                 "ReversedWindowGenerator.addSeedMaterial": {
@@ -31999,6 +32289,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "ReversedWindowGenerator.nextBytes": {
@@ -32006,6 +32297,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "SP800SecureRandom": {
@@ -35555,6 +35847,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "the settings of a password-based KDF"
                 },
@@ -35662,6 +35955,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "copies the Digest given as argument 1"
                 },
                 "DigestFactory.createMD5": {
@@ -36097,6 +36391,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "the settings of a password-based KDF"
                 },
                 "Pack": {
@@ -36246,6 +36541,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "primitive": "hash"
                 },
@@ -36676,6 +36972,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "a MessageDigest over the BC Digest in argument 1"
                 },
@@ -36683,6 +36980,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -37173,6 +37471,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "argument 1 is the digest size in bits",
                     "arguments": {
@@ -37201,6 +37500,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37208,6 +37508,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -37215,6 +37516,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37222,6 +37524,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37857,6 +38160,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "argument 1 is the security size (128 or 256)",
                     "arguments": {
@@ -37879,6 +38183,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37886,6 +38191,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -37893,6 +38199,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37900,6 +38207,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37932,6 +38240,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "argument 1 is the digest size in bits",
                     "arguments": {
@@ -37960,6 +38269,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37967,6 +38277,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -37974,6 +38285,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37981,6 +38293,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -37989,6 +38302,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "xof",
                     "note": "argument 1 is the SHAKE security size (128 or 256)",
                     "arguments": {
@@ -38011,6 +38325,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "xof",
                     "operation": "hash"
                 },
@@ -38018,6 +38333,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "xof",
                     "operation": "inspect"
                 },
@@ -38025,6 +38341,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "xof",
                     "operation": "hash"
                 },
@@ -38032,6 +38349,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "xof",
                     "operation": "hash"
                 },
@@ -38064,6 +38382,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "argument 1 is the security size (128 or 256)",
                     "arguments": {
@@ -38086,6 +38405,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -38093,6 +38413,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -38100,6 +38421,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -38107,6 +38429,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -38416,6 +38739,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "note": "argument 1 is the output size t in bits",
                     "arguments": {
@@ -38438,6 +38762,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -38445,6 +38770,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "inspect"
                 },
@@ -38452,6 +38778,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -38459,6 +38786,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "primitive": "hash",
                     "operation": "hash"
                 },
@@ -45575,6 +45903,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "the iteration count of PBKDF2 or of the PKCS #12 KDF"
                 },
@@ -45710,6 +46039,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "InputExpander.": {
@@ -45841,6 +46171,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "BufferingContentSigner.getOutputStream": {
@@ -46012,6 +46343,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -46076,6 +46408,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "hashes the bytes written to it; the provider that made it names the algorithm"
                 },
                 "DigestCalculator.SHA_256": {
@@ -46093,6 +46426,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "DigestCalculatorProvider": {
@@ -46100,6 +46434,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "makes DigestCalculators; each get(...) names the digest"
                 },
                 "DigestCalculatorProvider.get": {
@@ -46108,6 +46443,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a DigestCalculator for the digest algorithm identifier in argument 1"
                 },
                 "ExtendedContentSigner": {
@@ -46132,6 +46468,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "ExtendedContentSigner.getOutputStream": {
@@ -46457,6 +46794,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -46473,6 +46811,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "MACs the bytes written to it; the builder that made it names the algorithm"
                 },
                 "MacCalculator.getAlgorithmIdentifier": {
@@ -46480,6 +46819,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "MacCalculator.getKey": {
@@ -46495,6 +46835,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "MacCalculator.getOutputStream": {
@@ -46502,6 +46843,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "MacCalculatorProvider": {
@@ -46509,6 +46851,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "makes MacCalculators; each get(...) names the algorithm"
                 },
                 "MacCalculatorProvider.get": {
@@ -46517,6 +46860,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a MacCalculator for the algorithm identifier in argument 1"
                 },
                 "MacCaptureStream": {
@@ -46622,6 +46966,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "makes password-based MacCalculators; each get(...) names the algorithm"
                 },
                 "PBEMacCalculatorProvider.get": {
@@ -46630,6 +46975,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a MacCalculator for the algorithm identifier in argument 1 and the password in argument 2"
                 },
                 "RawContentVerifier": {
@@ -46973,6 +47319,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a lightweight digest for the digest algorithm identifier in argument 1"
                 },
                 "BcDigestCalculatorProvider": {
@@ -46980,6 +47327,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "makes DigestCalculators; each get(...) names the digest"
                 },
                 "BcDigestCalculatorProvider.get": {
@@ -46988,6 +47336,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a DigestCalculator for the digest algorithm identifier in argument 1"
                 },
                 "BcDigestProvider": {
@@ -46999,6 +47348,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "a lightweight digest for the digest algorithm identifier in argument 1"
                 },
                 "BcECContentSignerBuilder": {
@@ -47479,6 +47829,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "builds a DigestCalculatorProvider; each get(...) names the digest"
                 },
                 "JcaDigestCalculatorProviderBuilder.build": {
@@ -47486,6 +47837,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "a DigestCalculatorProvider; each get(...) names the digest"
                 },
                 "JcaDigestCalculatorProviderBuilder.setHelper": {
@@ -47902,6 +48254,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PKCS12MacCalculatorBuilderProvider": {
@@ -47946,6 +48299,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "material_format": "pkcs12"
                 },
@@ -47954,6 +48308,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "material_format": "pkcs12"
                 },
@@ -47962,6 +48317,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "verify",
                     "material_format": "pkcs12",
                     "note": "checks the file's MAC with the builder in argument 1 and the password in argument 2"
@@ -48004,6 +48360,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -48286,6 +48643,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "BcPKCS12MacCalculatorBuilder.setIterationCount": {
@@ -48379,6 +48737,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "BcPKCS12PBMac1CalculatorBuilderProvider": {
@@ -48708,6 +49067,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "JcePKCS12MacCalculatorBuilder.setIterationCount": {
@@ -48796,6 +49156,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "the iteration count of PBKDF2 or of the PKCS #12 KDF"
                 },

@@ -19,11 +19,11 @@ github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.Close		librar
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.GetAEAD		AEAD			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	Client.Supported		library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	DefaultOptions		library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC		MAC			primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMAC		MAC	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMACWithContext		MAC	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMAC		MAC	verify		primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMACWithContext		MAC	verify		primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMAC		MAC	authenticate		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.ComputeMACWithContext		MAC	authenticate		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMAC		MAC	verify		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCMAC.VerifyMACWithContext		MAC	verify		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner		signature			primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.Sign		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCSigner.SignWithContext		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
@@ -32,7 +32,7 @@ github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GRPCVerifier.Verify	
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	GetAEADWithContext		AEAD			primitive=aead;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClient		library				default
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewClientWithOptions		library				default
-github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCMAC		MAC			primitive=mac;algorithm=set-elsewhere	symbol
+github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCMAC		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCSigner		signature	sign		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifier		signature	verify		primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go-gcpkms/v2/integration/gcpkms	NewGRPCVerifierFromPublicKey		signature	verify		primitive=signature;algorithm=selected-by-argument:2	symbol
@@ -476,9 +476,9 @@ github.com/tink-crypto/tink-go/v2/jwt	HS512Template	HMAC-SHA-512	MAC			primitive
 github.com/tink-crypto/tink-go/v2/jwt	IsExpirationErr		library				symbol
 github.com/tink-crypto/tink-go/v2/jwt	JWKSetFromPublicKeysetHandle		public key	serialize		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;related_material=public-key;material_format=jwk	symbol
 github.com/tink-crypto/tink-go/v2/jwt	JWKSetToPublicKeysetHandle		public key	parse		algorithm=set-elsewhere;related_material=public-key;material_format=jwk	symbol
-github.com/tink-crypto/tink-go/v2/jwt	MAC		MAC			primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/jwt	MAC.ComputeMACAndEncode		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/jwt	MAC.VerifyMACAndDecode		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/jwt	MAC		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/jwt	MAC.ComputeMACAndEncode		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/jwt	MAC.VerifyMACAndDecode		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/jwt	NewMAC	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	prefix:NewMAC
 github.com/tink-crypto/tink-go/v2/jwt	NewMACWithConfig	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	prefix:NewMAC
 github.com/tink-crypto/tink-go/v2/jwt	NewRawJWT		token			related_material=token	symbol
@@ -767,24 +767,24 @@ github.com/tink-crypto/tink-go/v2/key	Key.Parameters			inspect		primitive=select
 github.com/tink-crypto/tink-go/v2/key	Parameters					algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/key	Parameters.Equal		library				symbol
 github.com/tink-crypto/tink-go/v2/key	Parameters.HasIDRequirement		library				symbol
-github.com/tink-crypto/tink-go/v2/keyderivation	CreatePRFBasedKeyTemplate		KDF			primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation	KeysetDeriver		KDF			primitive=kdf;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation	KeysetDeriver.DeriveKeyset		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation	New		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation	NewWithConfig		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	CreatePRFBasedKeyTemplate		KDF			primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	KeysetDeriver		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	KeysetDeriver.DeriveKeyset		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	New		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation	NewWithConfig		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key		secret key			algorithm=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key.Equal		secret key	compare		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key.IDRequirement		library				symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key.PRFKey		secret key	inspect		algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;related_material=secret-key	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key.Parameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Key.Parameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKey		key	parse		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;related_material=key	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKeyDeriver		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewParameters		KDF			primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters		KDF			primitive=kdf;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.DerivedKeyParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewKeyDeriver		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	NewParameters		KDF			primitive=kdf;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters		KDF			primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.DerivedKeyParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.Equal		library				symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.HasIDRequirement		library				symbol
-github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.PRFParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	Parameters.PRFParameters		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/keyderivation/prfbasedkeyderivation	RegisterPrimitiveConstructor		library				prefix:Register
 github.com/tink-crypto/tink-go/v2/keyset	AsPrimary		library				symbol
 github.com/tink-crypto/tink-go/v2/keyset	BinaryReader		key			algorithm=set-elsewhere;related_material=key	symbol
@@ -877,8 +877,8 @@ github.com/tink-crypto/tink-go/v2/mac	HMACSHA256Tag128KeyTemplate	HMAC-SHA-256	M
 github.com/tink-crypto/tink-go/v2/mac	HMACSHA256Tag256KeyTemplate	HMAC-SHA-256	MAC			primitive=mac	prefix:HMACSHA256
 github.com/tink-crypto/tink-go/v2/mac	HMACSHA512Tag256KeyTemplate	HMAC-SHA-512	MAC			primitive=mac	prefix:HMACSHA512
 github.com/tink-crypto/tink-go/v2/mac	HMACSHA512Tag512KeyTemplate	HMAC-SHA-512	MAC			primitive=mac	prefix:HMACSHA512
-github.com/tink-crypto/tink-go/v2/mac	New		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:New
-github.com/tink-crypto/tink-go/v2/mac	NewWithConfig		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:New
+github.com/tink-crypto/tink-go/v2/mac	New		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	prefix:New
+github.com/tink-crypto/tink-go/v2/mac	NewWithConfig		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	prefix:New
 github.com/tink-crypto/tink-go/v2/mac/aescmac	Key	AES-CMAC	secret key			key_bits=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/mac/aescmac	Key.Equal	AES-CMAC	secret key	compare		key_bits=selected-by-receiver;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/mac/aescmac	Key.IDRequirement		library				symbol
@@ -969,12 +969,12 @@ github.com/tink-crypto/tink-go/v2/prf	AESCMACPRFKeyTemplate	AES-256-CMAC	MAC		25
 github.com/tink-crypto/tink-go/v2/prf	HKDFSHA256PRFKeyTemplate	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
 github.com/tink-crypto/tink-go/v2/prf	HMACSHA256PRFKeyTemplate	HMAC-SHA-256	MAC			primitive=mac	symbol
 github.com/tink-crypto/tink-go/v2/prf	HMACSHA512PRFKeyTemplate	HMAC-SHA-512	MAC			primitive=mac	symbol
-github.com/tink-crypto/tink-go/v2/prf	NewPRFSet					primitive=kdf,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPRFSet
-github.com/tink-crypto/tink-go/v2/prf	NewPRFSetWithConfig					primitive=kdf,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	prefix:NewPRFSet
-github.com/tink-crypto/tink-go/v2/prf	PRF					primitive=kdf,mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/prf	PRF.ComputePRF			derive-key		primitive=kdf,mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/prf	Set					primitive=kdf,mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/prf	Set.ComputePrimaryPRF			derive-key		primitive=kdf,mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/prf	NewPRFSet					primitive=kdf,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	prefix:NewPRFSet
+github.com/tink-crypto/tink-go/v2/prf	NewPRFSetWithConfig					primitive=kdf,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	prefix:NewPRFSet
+github.com/tink-crypto/tink-go/v2/prf	PRF					primitive=kdf,mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/prf	PRF.ComputePRF			derive-key		primitive=kdf,mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/prf	Set					primitive=kdf,mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/prf	Set.ComputePrimaryPRF			derive-key		primitive=kdf,mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/prf/aescmacprf	Key	AES-CMAC	secret key			key_bits=set-elsewhere;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/prf/aescmacprf	Key.Equal	AES-CMAC	secret key	compare		key_bits=selected-by-receiver;related_material=secret-key	symbol
 github.com/tink-crypto/tink-go/v2/prf/aescmacprf	Key.IDRequirement		library				symbol
@@ -1485,14 +1485,14 @@ github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased	Writer.Close		
 github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased	Writer.Write		AEAD	encrypt		primitive=aead;algorithm=selected-by-receiver	symbol
 github.com/tink-crypto/tink-go/v2/streamingaead/subtle/noncebased	WriterParams		library				symbol
 github.com/tink-crypto/tink-go/v2/subtle	ComputeHKDF	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/subtle	ComputeHash		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	ComputeHash		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	ComputeSharedSecretX25519	X25519	key agreement	derive-key	128	primitive=key-agreement	symbol
 github.com/tink-crypto/tink-go/v2/subtle	ConvertCurveName		library				symbol
 github.com/tink-crypto/tink-go/v2/subtle	ConvertHashName		library				symbol
 github.com/tink-crypto/tink-go/v2/subtle	GeneratePrivateKeyX25519	X25519	key agreement	generate-key	128	primitive=key-agreement	symbol
 github.com/tink-crypto/tink-go/v2/subtle	GetCurve		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/subtle	NewBigIntFromHex		library				symbol
 github.com/tink-crypto/tink-go/v2/subtle	PublicFromPrivateX25519	X25519	public key		128	related_material=public-key	symbol
 github.com/tink-crypto/tink-go/v2/subtle/random	GetRandomBytes	OS-RNG	RNG	generate-random		primitive=rng	default
@@ -1510,11 +1510,11 @@ github.com/tink-crypto/tink-go/v2/tink	HybridDecrypt		public-key encryption			pr
 github.com/tink-crypto/tink-go/v2/tink	HybridDecrypt.Decrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
 github.com/tink-crypto/tink-go/v2/tink	HybridEncrypt		public-key encryption			primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/tink	HybridEncrypt.Encrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/tink	MAC		MAC			primitive=mac;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/tink	MAC.ComputeMAC		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/tink	MAC.VerifyMAC		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
-github.com/tink-crypto/tink-go/v2/tink	Prehash		hash			primitive=hash;algorithm=set-elsewhere	symbol
-github.com/tink-crypto/tink-go/v2/tink	Prehash.ComputePrehash		hash	hash		primitive=hash;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
+github.com/tink-crypto/tink-go/v2/tink	MAC		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/tink	MAC.ComputeMAC		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/tink	MAC.VerifyMAC		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/tink	Prehash		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/tink	Prehash.ComputePrehash		hash	hash		primitive=hash;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/tink	PrehashSigner		signature			primitive=signature;algorithm=set-elsewhere	symbol
 github.com/tink-crypto/tink-go/v2/tink	PrehashSigner.SignPrehash		signature	sign		primitive=signature;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;hash=selected-by-receiver	symbol
 github.com/tink-crypto/tink-go/v2/tink	Signer		signature			primitive=signature;algorithm=set-elsewhere	symbol
@@ -1576,16 +1576,16 @@ github.com/tink-crypto/tink-go/v2/streamingaead/subtle	NewAESCTRHMAC #4 table ha
 github.com/tink-crypto/tink-go/v2/streamingaead/subtle	NewAESGCMHKDF #3 integer → key_bits	AES-GCM	AEAD			primitive=aead;key_bits=selected-by-argument:3	symbol
 github.com/tink-crypto/tink-go/v2/subtle	ComputeHKDF #1 table hash-names	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/subtle	GetCurve #1 table curve-names		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize #1 table hash-functions		hash	inspect		primitive=hash;algorithm=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc #1 table hash-functions		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashDigestSize #1 table hash-functions		hash	inspect		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	GetHashFunc #1 table hash-functions		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P256'	ECDSA-P-256	signature	sign	128	primitive=signature;curve=P-256;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P384'	ECDSA-P-384	signature	sign	192	primitive=signature;curve=P-384;hash=selected-by-argument:1	symbol
 github.com/tink-crypto/tink-go/v2/signature/subtle	table curve-names: 'NIST_P521'	ECDSA-P-521	signature	sign	256	primitive=signature;curve=P-521;hash=selected-by-argument:1	symbol
-github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA1'	SHA-1	hash	inspect		primitive=hash	symbol
-github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA224'	SHA-224	hash	inspect		primitive=hash	symbol
-github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA256'	SHA-256	hash	inspect		primitive=hash	symbol
-github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA384'	SHA-384	hash	inspect		primitive=hash	symbol
-github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA512'	SHA-512	hash	inspect		primitive=hash	symbol
+github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA1'	SHA-1	hash	inspect		primitive=hash;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA224'	SHA-224	hash	inspect		primitive=hash;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA256'	SHA-256	hash	inspect		primitive=hash;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA384'	SHA-384	hash	inspect		primitive=hash;basis=symmetric	symbol
+github.com/tink-crypto/tink-go/v2/subtle	table hash-functions: 'SHA512'	SHA-512	hash	inspect		primitive=hash;basis=symmetric	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	table hash-names: 'SHA1'	ECIES-SHA-1	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-argument:1;hash=SHA-1	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	table hash-names: 'SHA224'	ECIES-SHA-224	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-argument:1;hash=SHA-224	symbol
 github.com/tink-crypto/tink-go/v2/hybrid/subtle	table hash-names: 'SHA256'	ECIES-SHA-256	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-argument:1;hash=SHA-256	symbol

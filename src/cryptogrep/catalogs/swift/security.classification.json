@@ -3326,6 +3326,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1

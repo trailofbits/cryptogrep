@@ -133,10 +133,10 @@ ssl	Purpose.CLIENT_AUTH		library				prefix:Purpose.
 ssl	Purpose.SERVER_AUTH		library				prefix:Purpose.
 ssl	Purpose.fromname		library				prefix:Purpose.
 ssl	Purpose.fromnid		library				prefix:Purpose.
-ssl	RAND_add		RNG	configure		primitive=rng;algorithm=set-elsewhere	symbol
-ssl	RAND_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere	symbol
-ssl	RAND_pseudo_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere	symbol
-ssl	RAND_status		RNG	inspect		primitive=rng;algorithm=set-elsewhere	symbol
+ssl	RAND_add		RNG	configure		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_pseudo_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_status		RNG	inspect		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
 ssl	SSLCertVerificationError		library				symbol
 ssl	SSLContext	TLS	protocol	configure		protocol=tls;version=selected-by-argument:1	symbol
 ssl	SSLContext.cert_store_stats		certificate	inspect		algorithm=runtime-value	symbol

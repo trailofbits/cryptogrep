@@ -185,9 +185,9 @@ Some facts are implied:
 - Keys and other related material that name their algorithm count as uses
   of it. Example: a key parsed with `x509.ParsePKCS1PrivateKey` is an RSA
   use. On a classical curve or group, they are not quantum-safe.
-- A use whose algorithm is unknown is symmetric and quantum-safe if all its
-  primitives are among `hash`, `xof`, `kdf`, `mac`, `rng` and
-  `password-hash`. This is because every algorithm with those primitives is.
+- A use whose algorithm is unknown is symmetric and quantum-safe when its
+  classification says `"basis": "symmetric"`, because its library uses only
+  symmetric algorithms for it. Example: OpenSSL's `RAND_bytes`.
 
 ### Conditions with unknown facts
 

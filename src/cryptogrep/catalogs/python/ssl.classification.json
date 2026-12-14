@@ -722,6 +722,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "mixes bytes into OpenSSL's random generator; seeding"
                 },
@@ -730,6 +731,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's DRBG"
                 },
@@ -738,6 +740,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's DRBG; removed in Python 3.12"
                 },
@@ -746,6 +749,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "SSLCertVerificationError": {

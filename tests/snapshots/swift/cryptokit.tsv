@@ -125,7 +125,7 @@ CryptoKit	HPKE.Ciphersuite.P384_SHA384_AES_GCM_256	HPKE-P-384-SHA-384	public-key
 CryptoKit	HPKE.Ciphersuite.P521_SHA512_AES_GCM_256	HPKE-P-521-SHA-512	public-key encryption		256	primitive=public-key-encryption;curve=P-521;hash=SHA-512	symbol
 CryptoKit	HPKE.Ciphersuite.XWingMLKEM768X25519_SHA256_AES_GCM_256	X-Wing	KEM			primitive=kem	symbol
 CryptoKit	HPKE.Ciphersuite.aead		AEAD	inspect		primitive=aead;algorithm=selected-by-receiver	symbol
-CryptoKit	HPKE.Ciphersuite.kdf		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
+CryptoKit	HPKE.Ciphersuite.kdf		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 CryptoKit	HPKE.Ciphersuite.kem		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
 CryptoKit	HPKE.DHKEM	DHKEM	KEM			primitive=kem;curve=set-elsewhere;hash=set-elsewhere	symbol
 CryptoKit	HPKE.Errors		library				symbol
@@ -139,7 +139,7 @@ CryptoKit	HPKE.Errors.inconsistentPSKInputs		library				symbol
 CryptoKit	HPKE.Errors.inconsistentParameters		library				symbol
 CryptoKit	HPKE.Errors.outOfRangeSequenceNumber		library				symbol
 CryptoKit	HPKE.Errors.unexpectedPSK		library				symbol
-CryptoKit	HPKE.KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
+CryptoKit	HPKE.KDF		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 CryptoKit	HPKE.KDF.HKDF_SHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
 CryptoKit	HPKE.KDF.HKDF_SHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
 CryptoKit	HPKE.KDF.HKDF_SHA512	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
@@ -183,11 +183,11 @@ CryptoKit	HPKEKEMPublicKey.encapsulate		KEM	encapsulate		primitive=kem;algorithm
 CryptoKit	HPKEKEMPublicKey.hpkeRepresentation		public key	serialize		algorithm=selected-by-receiver;related_material=public-key;material_format=raw	symbol
 CryptoKit	HPKEPublicKeySerialization		public key			algorithm=set-elsewhere;curve=set-elsewhere;related_material=public-key	symbol
 CryptoKit	HPKEPublicKeySerialization.hpkeRepresentation		public key	serialize		algorithm=selected-by-receiver;curve=selected-by-receiver;related_material=public-key;material_format=raw	symbol
-CryptoKit	HashFunction		hash			primitive=hash;algorithm=set-elsewhere	symbol
-CryptoKit	HashFunction.blockByteCount		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-CryptoKit	HashFunction.finalize		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-CryptoKit	HashFunction.hash		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-CryptoKit	HashFunction.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+CryptoKit	HashFunction		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+CryptoKit	HashFunction.blockByteCount		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+CryptoKit	HashFunction.finalize		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+CryptoKit	HashFunction.hash		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+CryptoKit	HashFunction.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 CryptoKit	HashedAuthenticationCode	HMAC	tag			hash=selected-by-type-argument:1;related_material=tag	symbol
 CryptoKit	HashedAuthenticationCode.byteCount	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol
 CryptoKit	HashedAuthenticationCode.description	HMAC	tag	inspect		hash=selected-by-type-argument:1;related_material=tag	symbol

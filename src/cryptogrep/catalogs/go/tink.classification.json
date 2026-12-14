@@ -284,6 +284,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "remote MAC: the Cloud KMS key decides the algorithm"
                 },
                 "GRPCMAC.ComputeMAC": {
@@ -291,6 +292,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "GRPCMAC.ComputeMACWithContext": {
@@ -298,6 +300,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "GRPCMAC.VerifyMAC": {
@@ -305,6 +308,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "verify"
                 },
                 "GRPCMAC.VerifyMACWithContext": {
@@ -312,6 +316,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "verify"
                 },
                 "GRPCSigner": {
@@ -361,6 +366,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "remote MAC: the Cloud KMS key decides the algorithm"
                 },
                 "NewGRPCSigner": {
@@ -3412,6 +3418,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "the keyset decides the algorithm"
                 },
                 "MAC.ComputeMACAndEncode": {
@@ -3419,6 +3426,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -3435,6 +3443,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4794,6 +4803,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "keyset deriver; the keyset decides the algorithm",
                     "key_bits": {
@@ -4815,6 +4825,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "keyset deriver; the keyset decides the algorithm",
                     "key_bits": {
@@ -4836,6 +4847,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "template for keys derived with the PRF in argument 1 (HKDF in Tink); argument 2 is the derived key's template",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -4850,13 +4862,15 @@
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "KeysetDeriver.DeriveKeyset": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -4884,6 +4898,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "key parameters: the PRF's parameters in argument 1, the derived key's in argument 2",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -4922,6 +4937,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "the PRF key decides the algorithm",
                     "key_bits": {
@@ -4986,6 +5002,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5002,6 +5019,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "key parameters"
                 },
                 "Parameters.DerivedKeyParameters": {
@@ -5009,6 +5027,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5031,6 +5050,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -5847,6 +5867,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "the keyset decides the algorithm",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -6324,6 +6345,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "UNSURE: a keyed PRF set (HMAC, HKDF or AES-CMAC); the keyset decides the algorithm",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -6370,6 +6392,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "a keyed PRF"
                 },
                 "PRF.ComputePRF": {
@@ -6380,6 +6403,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -6399,6 +6423,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "a set of keyed PRFs; the keyset decides the algorithm"
                 },
                 "Set.ComputePrimaryPRF": {
@@ -6409,6 +6434,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -9790,6 +9816,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "ComputeSharedSecretX25519": {
@@ -9827,6 +9854,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "arguments": {
                         "1": {
@@ -9840,6 +9868,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "returns the hash constructor named by argument 1",
                     "arguments": {
                         "1": {
@@ -10112,6 +10141,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "the keyset decides the algorithm"
                 },
                 "MAC.ComputeMAC": {
@@ -10119,6 +10149,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -10135,6 +10166,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -10151,6 +10183,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "the keyset decides the algorithm"
                 },
                 "Prehash.ComputePrehash": {
@@ -10158,6 +10191,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "key_bits": {
                         "unknown": "selected-by-receiver"

@@ -490,6 +490,11 @@
                     ],
                     "x-error": "must be a registry hash or an unknown"
                 },
+                "basis": {
+                    "description": "Only 'symmetric', for a use whose algorithm is unknown but whose library uses only symmetric algorithms for it.",
+                    "enum": ["symmetric"],
+                    "x-error": "must be one of: symmetric"
+                },
                 "protocol": {
                     "anyOf": [
                         {

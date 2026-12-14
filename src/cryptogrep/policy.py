@@ -330,7 +330,7 @@ def _fact(c: Classification, name: str, registry: Registry) -> Fact:
         case "family":
             return c.family(registry)
         case "basis":
-            return c.basis(registry)
+            return c.resolved_basis(registry)
         case "security_bits":
             return c.security_bits(registry)
         case "quantum_safe":

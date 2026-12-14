@@ -498,6 +498,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "Crypto.randomUUID": {
@@ -505,6 +506,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "Crypto.subtle": {
@@ -713,6 +715,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "1": {
                             "table": "webcrypto-digests"

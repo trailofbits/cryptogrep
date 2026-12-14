@@ -156,13 +156,13 @@ crypto	Encoding		library				symbol
 crypto	GeneratePrimeOptions		library				symbol
 crypto	GeneratePrimeOptionsArrayBuffer		library				symbol
 crypto	GeneratePrimeOptionsBigInt		library				symbol
-crypto	Hash					primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.copy			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.end			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.pipe			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-crypto	Hash.write			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+crypto	Hash					primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.copy			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.digest			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.end			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.pipe			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.update			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.write			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 crypto	HashOptions		library				symbol
 crypto	Hmac	HMAC	MAC			primitive=mac;hash=selected-by-receiver	symbol
 crypto	Hmac.digest	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	symbol
@@ -386,8 +386,8 @@ crypto	X509Certificate.toLegacyObject		certificate	inspect		algorithm=runtime-va
 crypto	X509Certificate.toString		certificate	serialize		algorithm=runtime-value;material_format=pem	symbol
 crypto	X509Certificate.verify		certificate	verify		algorithm=runtime-value	symbol
 crypto	X509CheckOptions		library				symbol
-crypto	argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
-crypto	argon2Sync		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
+crypto	argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2Sync		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	checkPrime		library				symbol
 crypto	checkPrimeSync		library				symbol
 crypto	constants		library				symbol
@@ -452,7 +452,7 @@ crypto	createDecipheriv					primitive=aead,block-cipher,key-wrap,stream-cipher;a
 crypto	createDiffieHellman	FFDH	key agreement			primitive=key-agreement;key_bits=selected-by-argument:1;group=runtime-value	symbol
 crypto	createDiffieHellmanGroup	FFDH	key agreement			primitive=key-agreement;group=selected-by-argument:1	symbol
 crypto	createECDH	ECDH	key agreement			primitive=key-agreement;curve=selected-by-argument:1	symbol
-crypto	createHash					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+crypto	createHash					primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	createHmac	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	symbol
 crypto	createPrivateKey		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	createPublicKey		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=selected-by-argument:1	symbol
@@ -468,31 +468,31 @@ crypto	generateKeyPair			generate-key		primitive=kem,key-agreement,public-key-en
 crypto	generateKeyPair.__promisify__			generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2;curve=selected-by-argument:2;group=selected-by-argument:2	symbol
 crypto	generateKeyPairSync			generate-key		primitive=kem,key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2;curve=selected-by-argument:2;group=selected-by-argument:2	symbol
 crypto	generateKeySync			generate-key		primitive=aead,block-cipher,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2	symbol
-crypto	generatePrime		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	generatePrimeSync		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
+crypto	generatePrime		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	generatePrimeSync		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 crypto	getCipherInfo			inspect		primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	getCiphers		library				symbol
 crypto	getCurves		library				symbol
 crypto	getDiffieHellman	FFDH	key agreement			primitive=key-agreement;group=selected-by-argument:1	symbol
 crypto	getFips		library				symbol
 crypto	getHashes		library				symbol
-crypto	getRandomValues		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+crypto	getRandomValues		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	hkdf	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	hkdfSync	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	pbkdf2	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
 crypto	pbkdf2Sync	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
 crypto	privateDecrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;hash=selected-by-argument:1	symbol
 crypto	privateEncrypt		signature	sign		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:1	symbol
-crypto	pseudoRandomBytes		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
+crypto	pseudoRandomBytes		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 crypto	publicDecrypt		signature	verify		primitive=signature;algorithm=selected-by-argument:1;padding=selected-by-argument:1	symbol
 crypto	publicEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;hash=selected-by-argument:1	symbol
-crypto	randomBytes		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	randomFill		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	randomFillSync		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	randomInt		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	randomUUID		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-crypto	randomUUIDv7		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
+crypto	randomBytes		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	randomFill		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	randomFillSync		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	randomInt		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	randomUUID		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+crypto	randomUUIDv7		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 crypto	scrypt	scrypt	KDF	derive-key		primitive=kdf	symbol
 crypto	scryptSync	scrypt	KDF	derive-key		primitive=kdf	symbol
 crypto	secureHeapUsed		library				symbol
@@ -742,14 +742,14 @@ crypto	X25519KeyPairOptions.privateKeyEncoding #1 table node-key-encoding	X25519
 crypto	X25519KeyPairOptions.publicKeyEncoding #1 table node-key-encoding	X25519	public key	serialize	128	related_material=public-key;material_format=selected-by-argument:1	symbol
 crypto	X448KeyPairOptions.privateKeyEncoding #1 table node-key-encoding	X448	private key	serialize	224	related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	X448KeyPairOptions.publicKeyEncoding #1 table node-key-encoding	X448	public key	serialize	224	related_material=public-key;material_format=selected-by-argument:1	symbol
-crypto	argon2 #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
-crypto	argon2Sync #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1	symbol
+crypto	argon2 #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	argon2Sync #1 table node-argon2		KDF	derive-key		primitive=kdf;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	createCipheriv #1 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	createDecipheriv #1 table evp-ciphers					primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	createDiffieHellman #1 integer → key_bits	FFDH	key agreement			primitive=key-agreement;key_bits=selected-by-argument:1;group=runtime-value	symbol
 crypto	createDiffieHellmanGroup #1 table node-dh-groups	FFDH	key agreement			primitive=key-agreement;group=selected-by-argument:1	symbol
 crypto	createECDH #1 table evp-curves	ECDH	key agreement			primitive=key-agreement;curve=selected-by-argument:1	symbol
-crypto	createHash #1 table evp-digests					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+crypto	createHash #1 table evp-digests					primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	createHmac #1 table evp-hashes	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	symbol
 crypto	createPrivateKey #1 table node-key-encoding		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=selected-by-argument:1	symbol
 crypto	createPublicKey #1 table node-key-encoding		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=selected-by-argument:1	symbol
@@ -767,7 +767,7 @@ crypto	generateKeySync #1 table node-secret-key-types			generate-key		primitive=
 crypto	generateKeySync #2 table node-secret-key-options			generate-key		primitive=aead,block-cipher,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2	symbol
 crypto	getCipherInfo #1 table evp-ciphers			inspect		primitive=aead,block-cipher,key-wrap,stream-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 crypto	getDiffieHellman #1 table node-dh-groups	FFDH	key agreement			primitive=key-agreement;group=selected-by-argument:1	symbol
-crypto	hash #1 table evp-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+crypto	hash #1 table evp-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto	hkdf #1 table evp-hashes	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	hkdfSync #1 table evp-hashes	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
 crypto	pbkdf2 #5 table evp-hashes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:5	symbol
@@ -1155,107 +1155,107 @@ crypto	table evp-curves: 'sect409k1'	ECDH-K-409	key agreement	serialize	192	prim
 crypto	table evp-curves: 'sect409r1'	ECDH-B-409	key agreement	serialize	192	primitive=key-agreement;curve=B-409	symbol
 crypto	table evp-curves: 'sect571k1'	ECDH-K-571	key agreement	serialize	256	primitive=key-agreement;curve=K-571	symbol
 crypto	table evp-curves: 'sect571r1'	ECDH-B-571	key agreement	serialize	256	primitive=key-agreement;curve=B-571	symbol
-crypto	table evp-digests: '1.0.10118.3.0.55'	Whirlpool	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.2.156.10197.1.401'	SM3	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.2.840.113549.2.4'	MD4	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.3.36.3.2.1'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.3.6.1.4.1.1722.12.2.1.16'	BLAKE2b	hash			primitive=hash	symbol
-crypto	table evp-digests: '1.3.6.1.4.1.1722.12.2.2.8'	BLAKE2s	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash	symbol
-crypto	table evp-digests: '2.5.8.3.101'	MDC2	hash			primitive=hash	symbol
-crypto	table evp-digests: 'blake2b-512'	BLAKE2b	hash			primitive=hash	symbol
-crypto	table evp-digests: 'blake2b512'	BLAKE2b	hash			primitive=hash	symbol
-crypto	table evp-digests: 'blake2s-256'	BLAKE2s	hash			primitive=hash	symbol
-crypto	table evp-digests: 'blake2s256'	BLAKE2s	hash			primitive=hash	symbol
-crypto	table evp-digests: 'dss1'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-224'	SHA3-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-256'	SHA3-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-384'	SHA3-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-512'	SHA3-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'keccak-224'	Keccak-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'keccak-256'	Keccak-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'keccak-384'	Keccak-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'keccak-512'	Keccak-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'md2'	MD2	hash			primitive=hash	symbol
-crypto	table evp-digests: 'md4'	MD4	hash			primitive=hash	symbol
-crypto	table evp-digests: 'md5'	MD5	hash			primitive=hash	symbol
-crypto	table evp-digests: 'md5-sha1'	MD5-SHA1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'md5withrsaencryption'	MD5	hash			primitive=hash	symbol
-crypto	table evp-digests: 'mdc2'	MDC2	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ripemd'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ripemd-160'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ripemd160'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ripemd160withrsa'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rmd160'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-md5'	MD5	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-ripemd160'	RIPEMD-160	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha1'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha1-2'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha224'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha256'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha3-224'	SHA3-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha3-256'	SHA3-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha3-384'	SHA3-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha3-512'	SHA3-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha384'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha512'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha512/224'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sha512/256'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'rsa-sm3'	SM3	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-1'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-224'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-256'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-384'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-512'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-512/224'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha-512/256'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha1'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha1withrsaencryption'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-224'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-256'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-384'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-512'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-512/224'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha2-512/256'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha224'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha224withrsaencryption'	SHA-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha256'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha256withrsaencryption'	SHA-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha3-224'	SHA3-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha3-256'	SHA3-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha3-384'	SHA3-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha3-512'	SHA3-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha384'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha384withrsaencryption'	SHA-384	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512-224'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512-224withrsaencryption'	SHA-512-224	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512-256'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512-256withrsaencryption'	SHA-512-256	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sha512withrsaencryption'	SHA-512	hash			primitive=hash	symbol
-crypto	table evp-digests: 'shake-128'	SHAKE128	XOF			primitive=xof	symbol
-crypto	table evp-digests: 'shake-256'	SHAKE256	XOF			primitive=xof	symbol
-crypto	table evp-digests: 'shake128'	SHAKE128	XOF			primitive=xof	symbol
-crypto	table evp-digests: 'shake256'	SHAKE256	XOF			primitive=xof	symbol
-crypto	table evp-digests: 'sm3'	SM3	hash			primitive=hash	symbol
-crypto	table evp-digests: 'sm3withrsaencryption'	SM3	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ssl3-md5'	MD5	hash			primitive=hash	symbol
-crypto	table evp-digests: 'ssl3-sha1'	SHA-1	hash			primitive=hash	symbol
-crypto	table evp-digests: 'whirlpool'	Whirlpool	hash			primitive=hash	symbol
+crypto	table evp-digests: '1.0.10118.3.0.55'	Whirlpool	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.2.156.10197.1.401'	SM3	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.2.840.113549.2.2'	MD2	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.2.840.113549.2.4'	MD4	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.2.840.113549.2.5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.3.14.3.2.26'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.3.36.3.2.1'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.3.6.1.4.1.1722.12.2.1.16'	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '1.3.6.1.4.1.1722.12.2.2.8'	BLAKE2s	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.1'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.10'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.11'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.12'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.2'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.3'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.4'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.5'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.6'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.7'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.8'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.16.840.1.101.3.4.2.9'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: '2.5.8.3.101'	MDC2	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'blake2b-512'	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'blake2b512'	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'blake2s-256'	BLAKE2s	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'blake2s256'	BLAKE2s	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'dss1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-224'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-256'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-384'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'id-rsassa-pkcs1-v1_5-with-sha3-512'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'keccak-224'	Keccak-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'keccak-256'	Keccak-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'keccak-384'	Keccak-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'keccak-512'	Keccak-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'md2'	MD2	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'md4'	MD4	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'md5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'md5-sha1'	MD5-SHA1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'md5withrsaencryption'	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'mdc2'	MDC2	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ripemd'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ripemd-160'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ripemd160'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ripemd160withrsa'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rmd160'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-md5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-ripemd160'	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha1-2'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha3-224'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha3-256'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha3-384'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha3-512'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha512/224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sha512/256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'rsa-sm3'	SM3	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-512/224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha-512/256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha1withrsaencryption'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-512/224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha2-512/256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha224'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha224withrsaencryption'	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha256'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha256withrsaencryption'	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha3-224'	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha3-256'	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha3-384'	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha3-512'	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha384'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha384withrsaencryption'	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512-224'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512-224withrsaencryption'	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512-256'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512-256withrsaencryption'	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sha512withrsaencryption'	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'shake-128'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: 'shake-256'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: 'shake128'	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: 'shake256'	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+crypto	table evp-digests: 'sm3'	SM3	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'sm3withrsaencryption'	SM3	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ssl3-md5'	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'ssl3-sha1'	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	table evp-digests: 'whirlpool'	Whirlpool	hash			primitive=hash;basis=symmetric	symbol
 crypto	table evp-hashes: '1.0.10118.3.0.55'	RSAES-OAEP-Whirlpool	public-key encryption			primitive=public-key-encryption;hash=Whirlpool	symbol
 crypto	table evp-hashes: '1.2.156.10197.1.401'	RSAES-OAEP-SM3	public-key encryption			primitive=public-key-encryption;hash=SM3	symbol
 crypto	table evp-hashes: '1.2.840.113549.2.2'	RSAES-OAEP-MD2	public-key encryption			primitive=public-key-encryption;hash=MD2	symbol
@@ -1357,9 +1357,9 @@ crypto	table evp-hashes: 'sm3withrsaencryption'	RSAES-OAEP-SM3	public-key encryp
 crypto	table evp-hashes: 'ssl3-md5'	RSAES-OAEP-MD5	public-key encryption			primitive=public-key-encryption;hash=MD5	symbol
 crypto	table evp-hashes: 'ssl3-sha1'	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;hash=SHA-1	symbol
 crypto	table evp-hashes: 'whirlpool'	RSAES-OAEP-Whirlpool	public-key encryption			primitive=public-key-encryption;hash=Whirlpool	symbol
-crypto	table node-argon2: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf	symbol
-crypto	table node-argon2: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf	symbol
-crypto	table node-argon2: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf	symbol
+crypto	table node-argon2: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
+crypto	table node-argon2: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
+crypto	table node-argon2: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;basis=symmetric	symbol
 crypto	table node-dh-groups: 'modp1'	FFDH-modp768	key agreement	generate-key	80	primitive=key-agreement;group=modp768	symbol
 crypto	table node-dh-groups: 'modp14'	FFDH-modp2048	key agreement	generate-key	112	primitive=key-agreement;group=modp2048	symbol
 crypto	table node-dh-groups: 'modp15'	FFDH-modp3072	key agreement	generate-key	128	primitive=key-agreement;group=modp3072	symbol

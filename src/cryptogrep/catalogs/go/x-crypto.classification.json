@@ -1715,6 +1715,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "the hash of the certificate ID"
                 },
@@ -1733,6 +1734,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "the hash of the certificate ID; SHA-1 when unset"
                 },
@@ -3267,6 +3269,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "UNSURE: GSS-API (RFC 4462); the mechanism, e.g. Kerberos, decides the algorithm"
                 },
@@ -3303,6 +3306,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "verify",
                     "note": "UNSURE: GSS-API (RFC 4462); the mechanism, e.g. Kerberos, decides the algorithm"
                 },

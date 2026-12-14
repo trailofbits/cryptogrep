@@ -1580,7 +1580,8 @@
                     ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "Hash.copy": {
                     "primitive": [
@@ -1590,6 +1591,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.digest": {
@@ -1600,6 +1602,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.end": {
@@ -1610,6 +1613,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.pipe": {
@@ -1620,6 +1624,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.update": {
@@ -1630,6 +1635,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.write": {
@@ -1640,6 +1646,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HashOptions": {
@@ -3655,6 +3662,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "arguments": {
                         "1": {
@@ -3668,6 +3676,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "arguments": {
                         "1": {
@@ -3878,6 +3887,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "1": {
                             "table": "evp-digests"
@@ -4148,6 +4158,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "generates a random prime"
                 },
@@ -4156,6 +4167,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "generates a random prime"
                 },
@@ -4215,6 +4227,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4227,6 +4240,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "1": {
                             "table": "evp-digests"
@@ -4335,6 +4349,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4383,6 +4398,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4391,6 +4407,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4399,6 +4416,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4407,6 +4425,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4415,6 +4434,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },
@@ -4423,6 +4443,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "OpenSSL's random generator"
                 },

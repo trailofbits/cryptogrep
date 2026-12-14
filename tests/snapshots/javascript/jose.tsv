@@ -167,8 +167,8 @@ jose	UnsecuredJWT.setSubject		library				symbol
 jose	UnsecuredResult		library				symbol
 jose	VerifyOptions		library				symbol
 jose	VerifyOptions.algorithms			verify		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-jose	calculateJwkThumbprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
-jose	calculateJwkThumbprintUri		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+jose	calculateJwkThumbprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+jose	calculateJwkThumbprintUri		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 jose	compactDecrypt		AEAD	decrypt		primitive=aead;algorithm=set-elsewhere;key_bits=set-elsewhere	symbol
 jose	compactVerify			verify		primitive=mac,signature;algorithm=set-elsewhere;curve=set-elsewhere;hash=set-elsewhere	symbol
 jose	createLocalJWKSet		library				symbol
@@ -222,8 +222,8 @@ jose	JWEHeaderParameters.alg #1 table jwe-algorithms			configure		primitive=aead
 jose	JWEHeaderParameters.enc #1 table jwe-encryption		AEAD	configure		primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 jose	JWSHeaderParameters.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	JWTHeaderParameters.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-jose	calculateJwkThumbprint #2 table jwk-thumbprint-digests		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
-jose	calculateJwkThumbprintUri #2 table jwk-thumbprint-digests		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+jose	calculateJwkThumbprint #2 table jwk-thumbprint-digests		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+jose	calculateJwkThumbprintUri #2 table jwk-thumbprint-digests		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 jose	generateKeyPair #1 table jose-key-pair-algorithms			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	generateSecret #1 table jose-secret-algorithms			generate-key		primitive=aead,key-wrap,mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;hash=selected-by-argument:1	symbol
 jose	importJWK #2 table jose-key-algorithms		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
@@ -330,9 +330,9 @@ jose	table jwe-encryption: 'A192CBC-HS384'	AES-192-CBC-HMAC-SHA-384	AEAD	configu
 jose	table jwe-encryption: 'A192GCM'	AES-192-GCM	AEAD	configure	192	primitive=aead;key_bits=192	symbol
 jose	table jwe-encryption: 'A256CBC-HS512'	AES-256-CBC-HMAC-SHA-512	AEAD	configure	256	primitive=aead	symbol
 jose	table jwe-encryption: 'A256GCM'	AES-256-GCM	AEAD	configure	256	primitive=aead;key_bits=256	symbol
-jose	table jwk-thumbprint-digests: 'sha256'	SHA-256	hash	hash		primitive=hash	symbol
-jose	table jwk-thumbprint-digests: 'sha384'	SHA-384	hash	hash		primitive=hash	symbol
-jose	table jwk-thumbprint-digests: 'sha512'	SHA-512	hash	hash		primitive=hash	symbol
+jose	table jwk-thumbprint-digests: 'sha256'	SHA-256	hash	hash		primitive=hash;basis=symmetric	symbol
+jose	table jwk-thumbprint-digests: 'sha384'	SHA-384	hash	hash		primitive=hash;basis=symmetric	symbol
+jose	table jwk-thumbprint-digests: 'sha512'	SHA-512	hash	hash		primitive=hash;basis=symmetric	symbol
 jose	table jws-algorithms: 'ES256'	ECDSA-P-256-SHA-256	signature	configure	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
 jose	table jws-algorithms: 'ES384'	ECDSA-P-384-SHA-384	signature	configure	192	primitive=signature;curve=P-384;hash=SHA-384	symbol
 jose	table jws-algorithms: 'ES512'	ECDSA-P-521-SHA-512	signature	configure	256	primitive=signature;curve=P-521;hash=SHA-512	symbol

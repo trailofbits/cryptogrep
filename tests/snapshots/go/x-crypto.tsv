@@ -367,10 +367,10 @@ golang.org/x/crypto/ocsp	ParseResponseForCert	OCSP	protocol	parse		protocol=ocsp
 golang.org/x/crypto/ocsp	PrivilegeWithdrawn	OCSP	protocol			protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	RemoveFromCRL	OCSP	protocol			protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	Request	OCSP	protocol			protocol=ocsp	symbol
-golang.org/x/crypto/ocsp	Request.HashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+golang.org/x/crypto/ocsp	Request.HashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 golang.org/x/crypto/ocsp	Request.Marshal	OCSP	protocol	serialize		protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	RequestOptions	OCSP	protocol	configure		protocol=ocsp	symbol
-golang.org/x/crypto/ocsp	RequestOptions.Hash		hash	configure		primitive=hash;algorithm=runtime-value	symbol
+golang.org/x/crypto/ocsp	RequestOptions.Hash		hash	configure		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 golang.org/x/crypto/ocsp	Response	OCSP	protocol			protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	Response.CheckSignatureFrom	OCSP	protocol	verify		protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	Response.SignatureAlgorithm		signature	inspect		primitive=signature;algorithm=runtime-value	symbol
@@ -636,12 +636,12 @@ golang.org/x/crypto/ssh	FingerprintSHA256	SHA-256	hash	hash		primitive=hash	symb
 golang.org/x/crypto/ssh	FixedHostKey	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIClient	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIClient.DeleteSecContext	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	GSSAPIClient.GetMIC		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	GSSAPIClient.GetMIC		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 golang.org/x/crypto/ssh	GSSAPIClient.InitSecContext	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIServer	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIServer.AcceptSecContext	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIServer.DeleteSecContext	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
-golang.org/x/crypto/ssh	GSSAPIServer.VerifyMIC		MAC	verify		primitive=mac;algorithm=selected-by-receiver	symbol
+golang.org/x/crypto/ssh	GSSAPIServer.VerifyMIC		MAC	verify		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 golang.org/x/crypto/ssh	GSSAPIWithMICAuthMethod	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GSSAPIWithMICConfig	SSH 2	protocol	configure		protocol=ssh;version=2	symbol
 golang.org/x/crypto/ssh	GenerateCompositeKey	Composite-ML-DSA	signature	generate-key		primitive=signature	symbol

@@ -883,6 +883,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "HPKE.Ciphersuite.kem": {
@@ -941,6 +942,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "an HPKE KDF identifier"
                 },
                 "HPKE.KDF.HKDF_SHA256": {
@@ -1345,6 +1347,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "the protocol of CryptoKit's hash functions"
                 },
                 "HashFunction.blockByteCount": {
@@ -1352,6 +1355,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "HashFunction.finalize": {
@@ -1359,6 +1363,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HashFunction.hash": {
@@ -1366,6 +1371,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HashFunction.update": {
@@ -1373,6 +1379,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HashedAuthenticationCode": {

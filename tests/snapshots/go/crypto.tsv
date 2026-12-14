@@ -12,12 +12,12 @@ crypto	DecrypterOpts		library				symbol
 crypto	Encapsulator		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
 crypto	Encapsulator.Bytes		public key	serialize		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto	Encapsulator.Encapsulate		KEM	encapsulate		primitive=kem;algorithm=selected-by-receiver	symbol
-crypto	Hash		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-crypto	Hash.Available		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-crypto	Hash.HashFunc		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-crypto	Hash.New		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-crypto	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-crypto	Hash.String		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+crypto	Hash		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto	Hash.Available		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.HashFunc		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.New		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash.String		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 crypto	MD4	MD4	hash			primitive=hash	symbol
 crypto	MD5	MD5	hash			primitive=hash	symbol
 crypto	MD5SHA1	MD5-SHA1	hash			primitive=hash	symbol
@@ -46,7 +46,7 @@ crypto	Signer		signature			primitive=signature;algorithm=selected-by-receiver	sy
 crypto	Signer.Public		public key	inspect		algorithm=selected-by-receiver;related_material=public-key	symbol
 crypto	Signer.Sign		signature	sign		primitive=signature;algorithm=selected-by-receiver	symbol
 crypto	SignerOpts		library				symbol
-crypto	SignerOpts.HashFunc		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+crypto	SignerOpts.HashFunc		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 crypto/aes	BlockSize	AES	block cipher	inspect		primitive=block-cipher;key_bits=set-elsewhere	symbol
 crypto/aes	KeySizeError		library				symbol
 crypto/aes	KeySizeError.Error		library				symbol
@@ -212,8 +212,8 @@ crypto/hpke	ExportOnly	HPKE	public-key encryption			primitive=public-key-encrypt
 crypto/hpke	HKDFSHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
 crypto/hpke	HKDFSHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
 crypto/hpke	HKDFSHA512	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
-crypto/hpke	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-crypto/hpke	KDF.ID		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
+crypto/hpke	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto/hpke	KDF.ID		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 crypto/hpke	KEM		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
 crypto/hpke	KEM.DeriveKeyPair		private key	generate-key		algorithm=selected-by-receiver;related_material=private-key	symbol
 crypto/hpke	KEM.GenerateKey		private key	generate-key		algorithm=selected-by-receiver;related_material=private-key	symbol
@@ -230,7 +230,7 @@ crypto/hpke	NewDHKEMPrivateKey	DHKEM	private key	parse		curve=selected-by-argume
 crypto/hpke	NewDHKEMPublicKey	DHKEM	public key	parse		curve=selected-by-argument:1;related_material=public-key	symbol
 crypto/hpke	NewHybridPrivateKey	ECDH-MLKEM	private key	parse		related_material=private-key	symbol
 crypto/hpke	NewHybridPublicKey	ECDH-MLKEM	public key	parse		related_material=public-key	symbol
-crypto/hpke	NewKDF		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+crypto/hpke	NewKDF		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 crypto/hpke	NewKEM		KEM			primitive=kem;algorithm=selected-by-argument:1;curve=selected-by-argument:1	symbol
 crypto/hpke	NewMLKEMPrivateKey	ML-KEM	private key	parse		related_material=private-key	symbol
 crypto/hpke	NewMLKEMPublicKey	ML-KEM	public key	parse		related_material=public-key	symbol
@@ -317,8 +317,8 @@ crypto/mlkem	NewEncapsulationKey768	ML-KEM-768	public key	parse	192	related_mate
 crypto/mlkem	SeedSize	ML-KEM	KEM	inspect		primitive=kem	symbol
 crypto/mlkem	SharedKeySize	ML-KEM	KEM	inspect		primitive=kem	symbol
 crypto/pbkdf2	Key	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:1	symbol
-crypto/rand	Int		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
-crypto/rand	Prime		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1	symbol
+crypto/rand	Int		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1;basis=symmetric	symbol
+crypto/rand	Prime		RNG	generate-random		primitive=rng;algorithm=selected-by-argument:1;basis=symmetric	symbol
 crypto/rand	Read	OS-RNG	RNG	generate-random		primitive=rng	symbol
 crypto/rand	Reader	OS-RNG	RNG	generate-random		primitive=rng	symbol
 crypto/rand	Text	OS-RNG	RNG	generate-random		primitive=rng	symbol
@@ -877,17 +877,17 @@ crypto/x509/pkix	RDNSequence.String		library				default
 crypto/x509/pkix	RelativeDistinguishedNameSET		library				default
 crypto/x509/pkix	RevokedCertificate		library				default
 crypto/x509/pkix	TBSCertificateList		library				default
-hash	Cloner		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Cloner.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Cloner.Clone		hash			primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	Cloner.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	Cloner.Clone		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 hash	Cloner.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Cloner.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Cloner.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 hash	Cloner.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
 hash	Cloner.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Hash		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-hash	Hash.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Hash		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	Hash.BlockSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 hash	Hash.Reset					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
-hash	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+hash	Hash.Size		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 hash	Hash.Sum					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
 hash	Hash.Write					primitive=selected-by-receiver;algorithm=selected-by-receiver	symbol
 hash	Hash32		non-cryptographic hash			primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
@@ -904,36 +904,36 @@ hash	Hash64.Size		non-cryptographic hash	inspect		primitive=non-cryptographic-ha
 hash	Hash64.Sum		non-cryptographic hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash64.Sum64		non-cryptographic hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
 hash	Hash64.Write		non-cryptographic hash	hash		primitive=non-cryptographic-hash;algorithm=selected-by-receiver	symbol
-hash	XOF		XOF			primitive=xof;algorithm=selected-by-receiver	symbol
-hash	XOF.BlockSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-hash	XOF.Read		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-hash	XOF.Reset		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-hash	XOF.Write		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-crypto	Hash #1 1	MD4	hash			primitive=hash	symbol
-crypto	Hash #1 2	MD5	hash			primitive=hash	symbol
-crypto	Hash #1 3	SHA-1	hash			primitive=hash	symbol
-crypto	Hash #1 4	SHA-224	hash			primitive=hash	symbol
-crypto	Hash #1 5	SHA-256	hash			primitive=hash	symbol
-crypto	Hash #1 6	SHA-384	hash			primitive=hash	symbol
-crypto	Hash #1 7	SHA-512	hash			primitive=hash	symbol
-crypto	Hash #1 8	MD5-SHA1	hash			primitive=hash	symbol
-crypto	Hash #1 9	RIPEMD-160	hash			primitive=hash	symbol
-crypto	Hash #1 10	SHA3-224	hash			primitive=hash	symbol
-crypto	Hash #1 11	SHA3-256	hash			primitive=hash	symbol
-crypto	Hash #1 12	SHA3-384	hash			primitive=hash	symbol
-crypto	Hash #1 13	SHA3-512	hash			primitive=hash	symbol
-crypto	Hash #1 14	SHA-512-224	hash			primitive=hash	symbol
-crypto	Hash #1 15	SHA-512-256	hash			primitive=hash	symbol
-crypto	Hash #1 16	BLAKE2s	hash			primitive=hash	symbol
-crypto	Hash #1 17	BLAKE2b	hash			primitive=hash	symbol
-crypto	Hash #1 18	BLAKE2b	hash			primitive=hash	symbol
-crypto	Hash #1 19	BLAKE2b	hash			primitive=hash	symbol
+hash	XOF		XOF			primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	XOF.BlockSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	XOF.Read		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	XOF.Reset		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+hash	XOF.Write		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+crypto	Hash #1 1	MD4	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 2	MD5	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 3	SHA-1	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 4	SHA-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 5	SHA-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 6	SHA-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 7	SHA-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 8	MD5-SHA1	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 9	RIPEMD-160	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 10	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 11	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 12	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 13	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 14	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 15	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 16	BLAKE2s	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 17	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 18	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
+crypto	Hash #1 19	BLAKE2b	hash			primitive=hash;basis=symmetric	symbol
 crypto/hpke	NewAEAD #1 1	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
 crypto/hpke	NewAEAD #1 2	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
 crypto/hpke	NewAEAD #1 3	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
-crypto/hpke	NewKDF #1 1	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
-crypto/hpke	NewKDF #1 2	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
-crypto/hpke	NewKDF #1 3	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
+crypto/hpke	NewKDF #1 1	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256;basis=symmetric	symbol
+crypto/hpke	NewKDF #1 2	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384;basis=symmetric	symbol
+crypto/hpke	NewKDF #1 3	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512;basis=symmetric	symbol
 crypto/hpke	NewKEM #1 16	DHKEM-P-256	KEM		128	primitive=kem;curve=P-256	symbol
 crypto/hpke	NewKEM #1 17	DHKEM-P-384	KEM		192	primitive=kem;curve=P-384	symbol
 crypto/hpke	NewKEM #1 18	DHKEM-P-521	KEM		256	primitive=kem;curve=P-521	symbol

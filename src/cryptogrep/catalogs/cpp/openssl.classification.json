@@ -1024,6 +1024,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "for tests"
                 },
@@ -1055,6 +1056,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "generates a random prime"
                 },
@@ -1063,6 +1065,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "generates a random prime"
                 },
@@ -1071,6 +1074,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "generates a random prime"
                 },
@@ -1161,6 +1165,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_priv_rand_ex": {
@@ -1168,6 +1173,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_priv_rand_range": {
@@ -1175,6 +1181,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_priv_rand_range_ex": {
@@ -1182,6 +1189,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_pseudo_rand": {
@@ -1189,6 +1197,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_pseudo_rand_range": {
@@ -1196,6 +1205,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_rand": {
@@ -1203,6 +1213,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_rand_ex": {
@@ -1210,6 +1221,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_rand_range": {
@@ -1217,6 +1229,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_rand_range_ex": {
@@ -1224,6 +1237,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "BN_zero": {
@@ -3215,6 +3229,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 5
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 3
@@ -6655,6 +6670,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "ESS SigningCertificateV2 (RFC 5035) certificate hashes"
                 },
@@ -6807,19 +6823,22 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_MAC_CTX_": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MAC_CTX_get": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_MD_": {
@@ -6828,19 +6847,22 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_MD_CTX_": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MD_CTX_get": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_MD_meth_": {
@@ -6932,19 +6954,22 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_RAND_CTX_": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_CTX_get": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_SIGNATURE_": {
@@ -6992,6 +7017,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "a BIO that hashes what passes through it"
                 },
                 "BIO_f_reliable": {
@@ -7026,6 +7052,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "returns the digest BIO's EVP_MD"
                 },
@@ -7034,6 +7061,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "returns the digest BIO's EVP_MD_CTX"
                 },
@@ -7077,13 +7105,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 2
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "BIO_set_md_ctx": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "sets the digest BIO's EVP_MD_CTX"
                 },
@@ -7984,6 +8014,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 5
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestFinal": {
@@ -7991,6 +8022,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestFinalXOF": {
@@ -7998,6 +8030,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestFinal_ex": {
@@ -8005,6 +8038,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestInit": {
@@ -8013,6 +8047,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestInit_ex": {
@@ -8021,6 +8056,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestInit_ex2": {
@@ -8029,6 +8065,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestSign": {
@@ -8088,6 +8125,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestUpdate": {
@@ -8095,6 +8133,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "EVP_DigestVerify": {
@@ -8353,13 +8392,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MAC_do_all_provided": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available MACs"
                 },
@@ -8369,6 +8410,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "2": {
                             "table": "evp-macs"
@@ -8380,6 +8422,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "EVP_MAC_finalXOF": {
@@ -8387,6 +8430,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "EVP_MAC_free": {
@@ -8394,13 +8438,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MAC_init": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "EVP_MAC_init_SKEY": {
@@ -8408,6 +8454,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "EVP_MAC_up_ref": {
@@ -8415,13 +8462,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MAC_update": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate"
                 },
                 "EVP_MD_CTX_block_size": {
@@ -8429,6 +8478,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_CTX_get_block_size"
                 },
@@ -8437,6 +8487,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_CTX_get0_md_data"
                 },
@@ -8444,13 +8495,15 @@
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MD_CTX_pkey_ctx": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_CTX_get_pkey_ctx"
                 },
@@ -8459,6 +8512,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_CTX_get_size_ex"
                 },
@@ -8467,6 +8521,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_CTX_get_type"
                 },
@@ -8475,6 +8530,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "returns the context's update function"
                 },
@@ -8484,6 +8540,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_block_size"
                 },
@@ -8492,6 +8549,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available digests"
                 },
@@ -8500,6 +8558,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available digests"
                 },
@@ -8508,6 +8567,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available digests"
                 },
@@ -8520,6 +8580,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "2": {
                             "table": "evp-digests"
@@ -8532,6 +8593,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_flags"
                 },
@@ -8540,7 +8602,8 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MD_name": {
                     "primitive": "hash",
@@ -8548,6 +8611,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get0_name"
                 },
@@ -8557,6 +8621,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_type"
                 },
@@ -8566,6 +8631,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_pkey_type"
                 },
@@ -8575,6 +8641,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_size"
                 },
@@ -8584,6 +8651,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "alias of EVP_MD_get_type"
                 },
@@ -8592,7 +8660,8 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_OpenFinal": {
                     "primitive": [
@@ -8644,6 +8713,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "password-based key derivation and cipher set-up for the PBE OID in argument 1"
                 },
@@ -8653,6 +8723,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "password-based key derivation and cipher set-up for the PBE OID in argument 1"
                 },
@@ -8661,6 +8732,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "UNSURE: type of a PBE key and IV generation function, e.g. PKCS5_v2_PBE_keyivgen; the implementation picks the KDF"
                 },
@@ -8669,6 +8741,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key",
                     "note": "UNSURE: type of a PBE key and IV generation function, e.g. PKCS5_v2_PBE_keyivgen; the implementation picks the KDF"
                 },
@@ -9991,6 +10064,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "arguments": {
                         "2": {
@@ -10004,6 +10078,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "authenticate",
                     "note": "argument 4 names the MAC's digest or cipher",
                     "arguments": {
@@ -10017,13 +10092,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_do_all_provided": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available random generators"
                 },
@@ -10032,6 +10109,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "EVP_RAND_fetch": {
@@ -10040,6 +10118,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "2": {
                             "table": "evp-rands"
@@ -10051,13 +10130,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_generate": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "EVP_RAND_get_state": {
@@ -10065,6 +10146,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_RAND_get_strength": {
@@ -10072,6 +10154,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_RAND_instantiate": {
@@ -10079,6 +10162,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "EVP_RAND_nonce": {
@@ -10086,6 +10170,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "EVP_RAND_reseed": {
@@ -10093,26 +10178,30 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "EVP_RAND_uninstantiate": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_up_ref": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_verify_zeroization": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_SIGNATURE_do_all_provided": {
@@ -11276,6 +11365,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "1": {
                             "table": "evp-digests"
@@ -11287,14 +11377,16 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_get_digestbyobj": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_get_pw_prompt": {
                     "note": "returns the password prompt"
@@ -12252,19 +12344,22 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "EVP_KDF_CTX_": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_KDF_CTX_get": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 }
             },
@@ -12274,13 +12369,15 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_KDF_derive": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "EVP_KDF_derive_SKEY": {
@@ -12288,6 +12385,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "derive-key"
                 },
                 "EVP_KDF_do_all_provided": {
@@ -12295,6 +12393,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "enumerates the available KDFs"
                 },
@@ -12304,6 +12403,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "arguments": {
                         "2": {
                             "table": "evp-kdfs"
@@ -12315,14 +12415,16 @@
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_KDF_up_ref": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "selected-by-argument",
                         "argument": 1
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_PKEY_CTX_add1_hkdf_info": {
                     "primitive": "kdf",
@@ -15736,6 +15838,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "OCSP_BASICRESP": {
@@ -17654,6 +17757,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "the PKCS #12 integrity MAC (MacData); type"
                 },
                 "PKCS12_MAC_DATA_free": {
@@ -17661,6 +17765,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "the PKCS #12 integrity MAC (MacData)"
                 },
                 "PKCS12_MAC_DATA_it": {
@@ -17671,6 +17776,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "the PKCS #12 integrity MAC (MacData)"
                 },
                 "PKCS12_MAKE_KEYBAG": {
@@ -17995,6 +18101,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PKCS12_it": {
@@ -18093,6 +18200,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PKCS12_new": {
@@ -18335,6 +18443,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "parse",
                     "note": "the PKCS #12 integrity MAC (MacData)"
                 },
@@ -18388,6 +18497,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "operation": "serialize",
                     "note": "the PKCS #12 integrity MAC (MacData)"
                 },
@@ -18542,6 +18652,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "PKCS7_ISSUER_AND_SERIAL_free": {
@@ -19117,6 +19228,7 @@
                 "algorithm": {
                     "unknown": "set-elsewhere"
                 },
+                "basis": "symmetric",
                 "operation": "configure",
                 "note": "seeds or configures the library's random generator"
             },
@@ -19126,6 +19238,7 @@
                     "algorithm": {
                         "unknown": "library-default"
                     },
+                    "basis": "symmetric",
                     "note": "returns the library's default RAND_METHOD"
                 },
                 "RAND_bytes": {
@@ -19133,6 +19246,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
                 },
@@ -19141,6 +19255,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
                 },
@@ -19154,25 +19269,29 @@
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "RAND_get0_private": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "RAND_get0_public": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "RAND_get_rand_method": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect",
                     "note": "returns the RAND_METHOD in use"
                 },
@@ -19181,6 +19300,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
                 },
@@ -19189,6 +19309,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
                 },
@@ -19197,6 +19318,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "the DRBG is configurable"
                 },
@@ -19205,6 +19327,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "seeds or configures the library's random generator; seeding, not the SEED cipher"
                 },
@@ -19214,6 +19337,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "RAND_set_seed_source_type": {
@@ -19221,6 +19345,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "configure",
                     "note": "seeds or configures the library's random generator; seeding, not the SEED cipher"
                 },
@@ -19229,6 +19354,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "RAND_write_file": {
@@ -19236,6 +19362,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random",
                     "note": "writes random bytes to a seed file"
                 }
@@ -19891,6 +20018,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 5
                     },
+                    "basis": "symmetric",
                     "note": "MGF1 mask generation (RFC 8017, B.2.1)"
                 },
                 "RSAPrivateKey_dup": {
@@ -25922,13 +26050,15 @@
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_KDF_CTX": {
                     "primitive": "kdf",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_KEM": {
                     "primitive": "kem",
@@ -25953,25 +26083,29 @@
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MAC_CTX": {
                     "primitive": "mac",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MD": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_MD_CTX": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_PKEY": {
                     "asset_type": "related-crypto-material",
@@ -25998,13 +26132,15 @@
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_RAND_CTX": {
                     "primitive": "rng",
                     "algorithm": {
                         "unknown": "set-elsewhere"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "EVP_SIGNATURE": {
                     "primitive": "signature",
@@ -26111,6 +26247,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "the DRBG type of OpenSSL 1.1.1; only the name remains"
                 },
                 "RAND_METHOD": {
@@ -26118,6 +26255,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "note": "a custom random generator method table"
                 },
                 "RSA": {
@@ -26390,6 +26528,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBKDF2PARAM": {
@@ -26687,6 +26826,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "ASN1_item_digest": {
@@ -26695,6 +26835,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "ASN1_item_sign": {
@@ -26982,6 +27123,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBEPARAM_free": {
@@ -26989,6 +27131,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBEPARAM_it": {
@@ -26999,6 +27142,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)"
                 },
                 "PBKDF2PARAM": {
@@ -27093,6 +27237,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set0_algor": {
@@ -27101,6 +27246,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set0_algor_ex": {
@@ -27109,6 +27255,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "PKCS5_pbe_set_ex": {
@@ -27117,6 +27264,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "configure"
                 },
                 "PKCS5_pbkdf2_set": {
@@ -27333,6 +27481,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a CRL fingerprint"
                 },
@@ -27502,6 +27651,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "X509_NAME_dup": {
@@ -27646,6 +27796,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a request fingerprint"
                 },
@@ -27930,6 +28081,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a certificate fingerprint"
                 },
@@ -27938,6 +28090,7 @@
                     "algorithm": {
                         "unknown": "set-elsewhere"
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a fingerprint with the hash of the certificate's signature"
                 },
@@ -28154,6 +28307,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "a hash of the certificate's public key"
                 },
@@ -28387,6 +28541,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)",
                     "operation": "parse",
                     "material_format": "der"
@@ -28894,6 +29049,7 @@
                     "algorithm": {
                         "unknown": "runtime-value"
                     },
+                    "basis": "symmetric",
                     "note": "PKCS #5 v1.5 or PKCS #12 PBE parameters (salt and iteration count)",
                     "operation": "serialize",
                     "material_format": "der"

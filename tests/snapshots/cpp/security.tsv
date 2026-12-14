@@ -284,7 +284,7 @@ Security/Security.h	SecCredentialType		library				symbol
 Security/Security.h	SecDecodeTransformCreate		encoding	parse			symbol
 Security/Security.h	SecDecryptTransformCreate			decrypt		primitive=block-cipher,public-key-encryption,stream-cipher;algorithm=selected-by-argument:1;mode=set-elsewhere;padding=set-elsewhere;key_bits=selected-by-argument:1	symbol
 Security/Security.h	SecDecryptTransformGetTypeID		library				symbol
-Security/Security.h	SecDigestTransformCreate					primitive=hash,mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+Security/Security.h	SecDigestTransformCreate					primitive=hash,mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 Security/Security.h	SecDigestTransformGetTypeID		library				symbol
 Security/Security.h	SecEncodeTransformCreate		encoding	serialize			symbol
 Security/Security.h	SecEncryptTransformCreate			encrypt		primitive=block-cipher,public-key-encryption,stream-cipher;algorithm=selected-by-argument:1;mode=set-elsewhere;padding=set-elsewhere;key_bits=selected-by-argument:1	symbol
@@ -2055,7 +2055,7 @@ Security/Security.h	SSLCreateContext #3 table ssl-connection-types		protocol	con
 Security/Security.h	SSLSetProtocolVersion #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMax #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMin #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
-Security/Security.h	SecDigestTransformCreate #1 table sec-digest-types					primitive=hash,mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+Security/Security.h	SecDigestTransformCreate #1 table sec-digest-types					primitive=hash,mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 Security/Security.h	SecItemExport #2 table sec-external-formats		key	serialize		algorithm=runtime-value;related_material=key;material_format=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCopyKeyExchangeResult #2 table sec-key-exchange-algorithms		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-argument:2;padding=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateDecryptedData #2 table sec-encryption-algorithms		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
@@ -2081,14 +2081,14 @@ Security/Security.h	sec_protocol_options_set_tls_max_version #2 table ssl-protoc
 Security/Security.h	sec_protocol_options_set_tls_min_version #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	table cms-digest-algorithms: kCMSEncoderDigestAlgorithmSHA1		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=SHA-1	symbol
 Security/Security.h	table cms-digest-algorithms: kCMSEncoderDigestAlgorithmSHA256		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=SHA-256	symbol
-Security/Security.h	table sec-digest-types: kSecDigestHMACMD5	HMAC-MD5	MAC	authenticate		primitive=mac;hash=MD5	symbol
-Security/Security.h	table sec-digest-types: kSecDigestHMACSHA1	HMAC-SHA-1	MAC	authenticate		primitive=mac;hash=SHA-1	symbol
-Security/Security.h	table sec-digest-types: kSecDigestHMACSHA2	HMAC-SHA-2	MAC	authenticate		primitive=mac;hash=SHA-2	symbol
-Security/Security.h	table sec-digest-types: kSecDigestMD2	MD2	hash	hash		primitive=hash	symbol
-Security/Security.h	table sec-digest-types: kSecDigestMD4	MD4	hash	hash		primitive=hash	symbol
-Security/Security.h	table sec-digest-types: kSecDigestMD5	MD5	hash	hash		primitive=hash	symbol
-Security/Security.h	table sec-digest-types: kSecDigestSHA1	SHA-1	hash	hash		primitive=hash	symbol
-Security/Security.h	table sec-digest-types: kSecDigestSHA2	SHA-2	hash	hash		primitive=hash	symbol
+Security/Security.h	table sec-digest-types: kSecDigestHMACMD5	HMAC-MD5	MAC	authenticate		primitive=mac;hash=MD5;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestHMACSHA1	HMAC-SHA-1	MAC	authenticate		primitive=mac;hash=SHA-1;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestHMACSHA2	HMAC-SHA-2	MAC	authenticate		primitive=mac;hash=SHA-2;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestMD2	MD2	hash	hash		primitive=hash;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestMD4	MD4	hash	hash		primitive=hash;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestMD5	MD5	hash	hash		primitive=hash;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestSHA1	SHA-1	hash	hash		primitive=hash;basis=symmetric	symbol
+Security/Security.h	table sec-digest-types: kSecDigestSHA2	SHA-2	hash	hash		primitive=hash;basis=symmetric	symbol
 Security/Security.h	table sec-encryption-algorithms: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	ECIES-SHA-224	public-key encryption	decrypt		primitive=public-key-encryption;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
 Security/Security.h	table sec-encryption-algorithms: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	ECIES-SHA-256	public-key encryption	decrypt		primitive=public-key-encryption;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
 Security/Security.h	table sec-encryption-algorithms: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	ECIES-SHA-384	public-key encryption	decrypt		primitive=public-key-encryption;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol

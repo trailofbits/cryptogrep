@@ -1,7 +1,7 @@
 org.bouncycastle.cert	AttributeCertificateHolder		library				symbol
 org.bouncycastle.cert	AttributeCertificateHolder.clone		library				symbol
 org.bouncycastle.cert	AttributeCertificateHolder.equals		library				symbol
-org.bouncycastle.cert	AttributeCertificateHolder.getDigestAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert	AttributeCertificateHolder.getDigestAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert	AttributeCertificateHolder.getDigestedObjectType		library				prefix:AttributeCertificateHolder.
 org.bouncycastle.cert	AttributeCertificateHolder.getEntityNames		library				prefix:AttributeCertificateHolder.
 org.bouncycastle.cert	AttributeCertificateHolder.getIssuer		library				prefix:AttributeCertificateHolder.
@@ -10,7 +10,7 @@ org.bouncycastle.cert	AttributeCertificateHolder.getOtherObjectTypeID		library		
 org.bouncycastle.cert	AttributeCertificateHolder.getSerialNumber		library				prefix:AttributeCertificateHolder.
 org.bouncycastle.cert	AttributeCertificateHolder.hashCode		library				symbol
 org.bouncycastle.cert	AttributeCertificateHolder.match		certificate	compare		algorithm=runtime-value	symbol
-org.bouncycastle.cert	AttributeCertificateHolder.setDigestCalculatorProvider		hash	configure		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert	AttributeCertificateHolder.setDigestCalculatorProvider		hash	configure		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert	AttributeCertificateIssuer		library				symbol
 org.bouncycastle.cert	AttributeCertificateIssuer.clone		library				symbol
 org.bouncycastle.cert	AttributeCertificateIssuer.equals		library				symbol
@@ -33,10 +33,10 @@ org.bouncycastle.cert	RelatedCertificateDescriptorBuilder.setMethodByUri		librar
 org.bouncycastle.cert	RelatedCertificateDescriptorBuilder.setPublicKeyAlgorithm		library				prefix:RelatedCertificateDescriptorBuilder.
 org.bouncycastle.cert	RelatedCertificateDescriptorBuilder.setSignatureAlgorithm		library				prefix:RelatedCertificateDescriptorBuilder.
 org.bouncycastle.cert	RelatedCertificateTool		library				symbol
-org.bouncycastle.cert	RelatedCertificateTool.createRelatedCertificate		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+org.bouncycastle.cert	RelatedCertificateTool.createRelatedCertificate		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 org.bouncycastle.cert	RelatedCertificateTool.createRequesterCertificate		signature	sign		primitive=signature;algorithm=selected-by-argument:4;hash=selected-by-argument:4	symbol
 org.bouncycastle.cert	RelatedCertificateTool.fromAttribute		library				prefix:RelatedCertificateTool.
-org.bouncycastle.cert	RelatedCertificateTool.isRelatedCertificate		hash	compare		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert	RelatedCertificateTool.isRelatedCertificate		hash	compare		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert	RelatedCertificateTool.toAttribute		library				prefix:RelatedCertificateTool.
 org.bouncycastle.cert	RelatedCertificateTool.verifyRequesterCertificate		signature	verify		primitive=signature;algorithm=selected-by-argument:2	symbol
 org.bouncycastle.cert	RelatedCertificateTool.writeSignatureInput		library				symbol
@@ -134,10 +134,10 @@ org.bouncycastle.cert	X509CertificateReviewer.Severity.WARNING		library				prefi
 org.bouncycastle.cert	X509CertificateReviewer.reviewStructure		certificate	validate		algorithm=runtime-value	symbol
 org.bouncycastle.cert	X509ContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.cert	X509ContentVerifierProviderBuilder.build		signature	verify		primitive=signature;algorithm=runtime-value	symbol
-org.bouncycastle.cert	X509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.cert	X509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:X509ExtensionUtils.
-org.bouncycastle.cert	X509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:X509ExtensionUtils.
-org.bouncycastle.cert	X509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:X509ExtensionUtils.
+org.bouncycastle.cert	X509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.cert	X509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
+org.bouncycastle.cert	X509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
+org.bouncycastle.cert	X509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:X509ExtensionUtils.
 org.bouncycastle.cert	X509v1CertificateBuilder		library				symbol
 org.bouncycastle.cert	X509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert	X509v2AttributeCertificateBuilder		library				symbol
@@ -176,10 +176,10 @@ org.bouncycastle.cert	X509v3CertificateBuilder.setSerialNumber		library				prefi
 org.bouncycastle.cert	X509v3CertificateBuilder.setSubject		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.setSubjectPublicKeyInfo		library				prefix:X509v3CertificateBuilder.
 org.bouncycastle.cert	X509v3CertificateBuilder.setSubjectUniqueID		library				prefix:X509v3CertificateBuilder.
-org.bouncycastle.cert.bc	BcX509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.cert.bc	BcX509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BcX509ExtensionUtils.
-org.bouncycastle.cert.bc	BcX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BcX509ExtensionUtils.
-org.bouncycastle.cert.bc	BcX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BcX509ExtensionUtils.
+org.bouncycastle.cert.bc	BcX509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.cert.bc	BcX509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
+org.bouncycastle.cert.bc	BcX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
+org.bouncycastle.cert.bc	BcX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BcX509ExtensionUtils.
 org.bouncycastle.cert.bc	BcX509v1CertificateBuilder		library				symbol
 org.bouncycastle.cert.bc	BcX509v1CertificateBuilder.build		certificate	sign		algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.bc	BcX509v3CertificateBuilder		library				symbol
@@ -254,11 +254,11 @@ org.bouncycastle.cert.cmp	CertificateConfirmationContent.isCertificateConfirmati
 org.bouncycastle.cert.cmp	CertificateConfirmationContent.toASN1Structure		library				prefix:CertificateConfirmationContent.
 org.bouncycastle.cert.cmp	CertificateConfirmationContentBuilder		library				symbol
 org.bouncycastle.cert.cmp	CertificateConfirmationContentBuilder.addAcceptedCertificate		library				prefix:CertificateConfirmationContentBuilder.
-org.bouncycastle.cert.cmp	CertificateConfirmationContentBuilder.build		hash	hash		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.cmp	CertificateConfirmationContentBuilder.build		hash	hash		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.cmp	CertificateStatus		library				symbol
 org.bouncycastle.cert.cmp	CertificateStatus.getCertRequestID		library				prefix:CertificateStatus.
 org.bouncycastle.cert.cmp	CertificateStatus.getStatusInfo		library				prefix:CertificateStatus.
-org.bouncycastle.cert.cmp	CertificateStatus.isVerified		hash	compare		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.cmp	CertificateStatus.isVerified		hash	compare		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.cmp	ChallengeContent		library				symbol
 org.bouncycastle.cert.cmp	ChallengeContent.extractChallenge			decrypt		primitive=aead,block-cipher,stream-cipher;algorithm=runtime-value	symbol
 org.bouncycastle.cert.cmp	GeneralPKIMessage		library				symbol
@@ -417,8 +417,8 @@ org.bouncycastle.cert.crmf	PKMACBuilder.setParameters	CRMF-PBM	MAC	configure		pr
 org.bouncycastle.cert.crmf	PKMACBuilder.setSaltLength	CRMF-PBM	MAC	configure		primitive=mac	prefix:PKMACBuilder.
 org.bouncycastle.cert.crmf	PKMACBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf	PKMACValuesCalculator	CRMF-PBM	MAC			primitive=mac	symbol
-org.bouncycastle.cert.crmf	PKMACValuesCalculator.calculateDigest		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.cert.crmf	PKMACValuesCalculator.calculateMac		MAC	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
+org.bouncycastle.cert.crmf	PKMACValuesCalculator.calculateDigest		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.cert.crmf	PKMACValuesCalculator.calculateMac		MAC	authenticate		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.cert.crmf	PKMACValuesCalculator.setup	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.crmf	ProofOfPossessionSigningKeyBuilder		library				symbol
 org.bouncycastle.cert.crmf	ProofOfPossessionSigningKeyBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -499,8 +499,8 @@ org.bouncycastle.cert.crmf.jcajce	JceCRMFEncryptorBuilder.build					primitive=ae
 org.bouncycastle.cert.crmf.jcajce	JceCRMFEncryptorBuilder.setProvider		library				symbol
 org.bouncycastle.cert.crmf.jcajce	JceCRMFEncryptorBuilder.setSecureRandom		RNG	configure		primitive=rng;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator	CRMF-PBM	MAC			primitive=mac	symbol
-org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.calculateDigest		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.calculateMac		MAC	authenticate		primitive=mac;algorithm=set-elsewhere	symbol
+org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.calculateDigest		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.calculateMac		MAC	authenticate		primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.setProvider		library				symbol
 org.bouncycastle.cert.crmf.jcajce	JcePKMACValuesCalculator.setup	CRMF-PBM	MAC	configure		primitive=mac	symbol
 org.bouncycastle.cert.ct	SctExtension		library				symbol
@@ -511,7 +511,7 @@ org.bouncycastle.cert.ct	SignedCertificateTimestamp.LOG_ID_LENGTH		library				pr
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.VERSION_V1		library				prefix:SignedCertificateTimestamp.
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.getEncoded		library				prefix:SignedCertificateTimestamp.
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.getExtensions		library				prefix:SignedCertificateTimestamp.
-org.bouncycastle.cert.ct	SignedCertificateTimestamp.getHashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.ct	SignedCertificateTimestamp.getHashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.getInstance		library				prefix:SignedCertificateTimestamp.
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.getLogID		library				prefix:SignedCertificateTimestamp.
 org.bouncycastle.cert.ct	SignedCertificateTimestamp.getSctVersion		library				prefix:SignedCertificateTimestamp.
@@ -562,8 +562,8 @@ org.bouncycastle.cert.dane	DANEEntry.getDomainName		certificate	inspect		algorit
 org.bouncycastle.cert.dane	DANEEntry.getFlags		certificate	inspect		algorithm=runtime-value	prefix:DANEEntry.
 org.bouncycastle.cert.dane	DANEEntry.getRDATA		certificate	inspect		algorithm=runtime-value	prefix:DANEEntry.
 org.bouncycastle.cert.dane	DANEEntry.isValidCertificate		library				symbol
-org.bouncycastle.cert.dane	DANEEntryFactory		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.cert.dane	DANEEntryFactory.createEntry		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.cert.dane	DANEEntryFactory		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.cert.dane	DANEEntryFactory.createEntry		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.cert.dane	DANEEntryFetcher		library				symbol
 org.bouncycastle.cert.dane	DANEEntryFetcher.getEntries		library				prefix:DANEEntryFetcher.
 org.bouncycastle.cert.dane	DANEEntryFetcherFactory		library				symbol
@@ -572,19 +572,19 @@ org.bouncycastle.cert.dane	DANEEntrySelector		library				symbol
 org.bouncycastle.cert.dane	DANEEntrySelector.clone		library				symbol
 org.bouncycastle.cert.dane	DANEEntrySelector.getDomainName		library				prefix:DANEEntrySelector.
 org.bouncycastle.cert.dane	DANEEntrySelector.match		library				prefix:DANEEntrySelector.
-org.bouncycastle.cert.dane	DANEEntrySelectorFactory		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.cert.dane	DANEEntrySelectorFactory.createSelector		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.cert.dane	DANEEntrySelectorFactory		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.cert.dane	DANEEntrySelectorFactory.createSelector		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.cert.dane	DANEEntryStore		certificate			algorithm=runtime-value	symbol
 org.bouncycastle.cert.dane	DANEEntryStore.getMatches		certificate	inspect		algorithm=runtime-value	prefix:DANEEntryStore.
 org.bouncycastle.cert.dane	DANEEntryStore.toCertificateStore		certificate	inspect		algorithm=runtime-value	prefix:DANEEntryStore.
 org.bouncycastle.cert.dane	DANEEntryStoreBuilder		library				symbol
 org.bouncycastle.cert.dane	DANEEntryStoreBuilder.build		library				prefix:DANEEntryStoreBuilder.
-org.bouncycastle.cert.dane	TruncatingDigestCalculator		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.cert.dane	TruncatingDigestCalculator		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.cert.dane	TruncatingDigestCalculator.SHA_256	SHA-256	hash			primitive=hash	symbol
 org.bouncycastle.cert.dane	TruncatingDigestCalculator.SHA_512	SHA-512	hash			primitive=hash	symbol
-org.bouncycastle.cert.dane	TruncatingDigestCalculator.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.cert.dane	TruncatingDigestCalculator.getDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:TruncatingDigestCalculator.
-org.bouncycastle.cert.dane	TruncatingDigestCalculator.getOutputStream		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:TruncatingDigestCalculator.
+org.bouncycastle.cert.dane	TruncatingDigestCalculator.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.cert.dane	TruncatingDigestCalculator.getDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:TruncatingDigestCalculator.
+org.bouncycastle.cert.dane	TruncatingDigestCalculator.getOutputStream		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:TruncatingDigestCalculator.
 org.bouncycastle.cert.dane.fetcher	JndiDANEFetcherFactory		library				symbol
 org.bouncycastle.cert.dane.fetcher	JndiDANEFetcherFactory.build		library				prefix:JndiDANEFetcherFactory.
 org.bouncycastle.cert.dane.fetcher	JndiDANEFetcherFactory.setAuthoritative		library				prefix:JndiDANEFetcherFactory.
@@ -661,10 +661,10 @@ org.bouncycastle.cert.jcajce	JcaX509CertificateHolder.toASN1Structure		certifica
 org.bouncycastle.cert.jcajce	JcaX509ContentVerifierProviderBuilder		signature			primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ContentVerifierProviderBuilder.build		signature	verify		primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ContentVerifierProviderBuilder.setProvider		library				symbol
-org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:JcaX509ExtensionUtils.
-org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:JcaX509ExtensionUtils.
-org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:JcaX509ExtensionUtils.
+org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createAuthorityKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:JcaX509ExtensionUtils.
+org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:JcaX509ExtensionUtils.
+org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.createTruncatedSubjectKeyIdentifier		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:JcaX509ExtensionUtils.
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getIssuerAlternativeNames		certificate	inspect		algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.getSubjectAlternativeNames		certificate	inspect		algorithm=runtime-value	symbol
 org.bouncycastle.cert.jcajce	JcaX509ExtensionUtils.parseExtensionValue		library				symbol
@@ -720,16 +720,16 @@ org.bouncycastle.cert.ocsp	BasicOCSPRespBuilder	OCSP	protocol	configure		protoco
 org.bouncycastle.cert.ocsp	BasicOCSPRespBuilder.addResponse	OCSP	protocol	configure		protocol=ocsp	prefix:BasicOCSPRespBuilder.
 org.bouncycastle.cert.ocsp	BasicOCSPRespBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.ocsp	BasicOCSPRespBuilder.setResponseExtensions	OCSP	protocol	configure		protocol=ocsp	prefix:BasicOCSPRespBuilder.
-org.bouncycastle.cert.ocsp	CertificateID		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.cert.ocsp	CertificateID		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp	CertificateID.HASH_SHA1	SHA-1	hash			primitive=hash	symbol
-org.bouncycastle.cert.ocsp	CertificateID.deriveCertificateID		hash			primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.ocsp	CertificateID.deriveCertificateID		hash			primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp	CertificateID.equals	OCSP	protocol	compare		protocol=ocsp	symbol
-org.bouncycastle.cert.ocsp	CertificateID.getHashAlgOID		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:CertificateID.
-org.bouncycastle.cert.ocsp	CertificateID.getIssuerKeyHash		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:CertificateID.
-org.bouncycastle.cert.ocsp	CertificateID.getIssuerNameHash		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:CertificateID.
-org.bouncycastle.cert.ocsp	CertificateID.getSerialNumber		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:CertificateID.
+org.bouncycastle.cert.ocsp	CertificateID.getHashAlgOID		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:CertificateID.
+org.bouncycastle.cert.ocsp	CertificateID.getIssuerKeyHash		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:CertificateID.
+org.bouncycastle.cert.ocsp	CertificateID.getIssuerNameHash		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:CertificateID.
+org.bouncycastle.cert.ocsp	CertificateID.getSerialNumber		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:CertificateID.
 org.bouncycastle.cert.ocsp	CertificateID.hashCode		library				symbol
-org.bouncycastle.cert.ocsp	CertificateID.matchesIssuer		hash	compare		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.ocsp	CertificateID.matchesIssuer		hash	compare		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp	CertificateID.toASN1Primitive	OCSP	protocol	inspect		protocol=ocsp	symbol
 org.bouncycastle.cert.ocsp	CertificateStatus	OCSP	protocol			protocol=ocsp	symbol
 org.bouncycastle.cert.ocsp	CertificateStatus.GOOD	OCSP	protocol			protocol=ocsp	prefix:CertificateStatus.
@@ -809,16 +809,16 @@ org.bouncycastle.cert.ocsp.jcajce	JcaBasicOCSPRespBuilder	OCSP	protocol	configur
 org.bouncycastle.cert.ocsp.jcajce	JcaBasicOCSPRespBuilder.addResponse	OCSP	protocol	configure		protocol=ocsp	prefix:JcaBasicOCSPRespBuilder.
 org.bouncycastle.cert.ocsp.jcajce	JcaBasicOCSPRespBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaBasicOCSPRespBuilder.setResponseExtensions	OCSP	protocol	configure		protocol=ocsp	prefix:JcaBasicOCSPRespBuilder.
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.HASH_SHA1	SHA-1	hash			primitive=hash	symbol
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.deriveCertificateID		hash			primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.deriveCertificateID		hash			primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.equals	OCSP	protocol	compare		protocol=ocsp	symbol
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getHashAlgOID		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:JcaCertificateID.
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getIssuerKeyHash		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:JcaCertificateID.
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getIssuerNameHash		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:JcaCertificateID.
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getSerialNumber		hash	inspect		primitive=hash;algorithm=runtime-value	prefix:JcaCertificateID.
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getHashAlgOID		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:JcaCertificateID.
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getIssuerKeyHash		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:JcaCertificateID.
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getIssuerNameHash		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:JcaCertificateID.
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.getSerialNumber		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:JcaCertificateID.
 org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.hashCode		library				symbol
-org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.matchesIssuer		hash	compare		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.matchesIssuer		hash	compare		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaCertificateID.toASN1Primitive	OCSP	protocol	inspect		protocol=ocsp	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaRespID	OCSP	protocol			protocol=ocsp	symbol
 org.bouncycastle.cert.ocsp.jcajce	JcaRespID.HASH_SHA1	SHA-1	hash			primitive=hash	symbol
@@ -893,7 +893,7 @@ org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.getC
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.getEnd		library				prefix:LandmarkCertificateManager.TrustedSubtreeEntry.
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.getHash		library				prefix:LandmarkCertificateManager.TrustedSubtreeEntry.
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.getStart		library				prefix:LandmarkCertificateManager.TrustedSubtreeEntry.
-org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.matches		hash	compare		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.matches		hash	compare		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeEntry.toTrustedSubtree		library				prefix:LandmarkCertificateManager.TrustedSubtreeEntry.
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeManager		library				symbol
 org.bouncycastle.cert.plants	LandmarkCertificateManager.TrustedSubtreeManager.Checkpoint		library				symbol
@@ -915,7 +915,7 @@ org.bouncycastle.cert.plants	LandmarkSequence.landmarkSubtreeFor		library				pre
 org.bouncycastle.cert.plants	LandmarkSequence.landmarkSubtrees		library				prefix:LandmarkSequence.
 org.bouncycastle.cert.plants	LandmarkSequence.parse		library				prefix:LandmarkSequence.
 org.bouncycastle.cert.plants	ListMerkleTreeNodeSource		library				symbol
-org.bouncycastle.cert.plants	ListMerkleTreeNodeSource.getFullSubtreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
+org.bouncycastle.cert.plants	ListMerkleTreeNodeSource.getFullSubtreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.cert.plants	ListMerkleTreeNodeSource.size		library				prefix:ListMerkleTreeNodeSource.
 org.bouncycastle.cert.plants	MTCCertAuth		library				symbol
 org.bouncycastle.cert.plants	MTCCertAuth.authorityInfo		library				prefix:MTCCertAuth.
@@ -930,13 +930,13 @@ org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.EXTENSION_OID	
 org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.buildAuthorityExtension		library				prefix:MTCCertificationAuthorityCertificate.
 org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.extractAuthorityInfo		library				prefix:MTCCertificationAuthorityCertificate.
 org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.extractCaId		library				prefix:MTCCertificationAuthorityCertificate.
-org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.logHashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.logHashAlgorithm		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.newBuilder		library				symbol
 org.bouncycastle.cert.plants	MTCCertificationAuthorityCertificate.subjectName		library				prefix:MTCCertificationAuthorityCertificate.
-org.bouncycastle.cert.plants	MTCContentSigner		hash			primitive=hash;algorithm=runtime-value	symbol
-org.bouncycastle.cert.plants	MTCContentSigner.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
-org.bouncycastle.cert.plants	MTCContentSigner.getOutputStream		hash	hash		primitive=hash;algorithm=runtime-value	symbol
-org.bouncycastle.cert.plants	MTCContentSigner.getSignature		hash	hash		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.cert.plants	MTCContentSigner		hash			primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MTCContentSigner.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MTCContentSigner.getOutputStream		hash	hash		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MTCContentSigner.getSignature		hash	hash		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.cert.plants	MTCCosignature		signature value			algorithm=runtime-value;related_material=signature	symbol
 org.bouncycastle.cert.plants	MTCCosignature.getCosignerId		signature value	inspect		algorithm=runtime-value;related_material=signature	prefix:MTCCosignature.
 org.bouncycastle.cert.plants	MTCCosignature.getSignature		signature value	inspect		algorithm=runtime-value;related_material=signature	prefix:MTCCosignature.
@@ -1040,19 +1040,19 @@ org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.ValidationParams.get
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.ValidationParams.getRevokedRanges		library				prefix:MerkleTreeCertificateValidator.ValidationParams.
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.ValidationParams.getTrustedSubtrees		library				prefix:MerkleTreeCertificateValidator.ValidationParams.
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.ValidationParams.requireCosigners		library				prefix:MerkleTreeCertificateValidator.ValidationParams.
-org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.computeEntryHash		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.computeSubtreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere	symbol
+org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.computeEntryHash		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.computeSubtreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.extractCaIdFromIssuer		library				symbol
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.validateCertificate		certificate	validate		algorithm=runtime-value	symbol
 org.bouncycastle.cert.plants	MerkleTreeCertificateValidator.writeEntryHashInput		library				symbol
-org.bouncycastle.cert.plants	MerkleTreeHash		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.cert.plants	MerkleTreeHash.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.cert.plants	MerkleTreeHash.getHashSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.cert.plants	MerkleTreeHash.hashLeaf		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:MerkleTreeHash.
-org.bouncycastle.cert.plants	MerkleTreeHash.hashNode		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:MerkleTreeHash.
-org.bouncycastle.cert.plants	MerkleTreeHash.hashRaw		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:MerkleTreeHash.
+org.bouncycastle.cert.plants	MerkleTreeHash		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MerkleTreeHash.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MerkleTreeHash.getHashSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MerkleTreeHash.hashLeaf		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:MerkleTreeHash.
+org.bouncycastle.cert.plants	MerkleTreeHash.hashNode		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:MerkleTreeHash.
+org.bouncycastle.cert.plants	MerkleTreeHash.hashRaw		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:MerkleTreeHash.
 org.bouncycastle.cert.plants	MerkleTreeNodeSource		library				symbol
-org.bouncycastle.cert.plants	MerkleTreeNodeSource.getFullSubtreeHash		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.cert.plants	MerkleTreeNodeSource.getFullSubtreeHash		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.cert.plants	MerkleTreePrimitives		library				symbol
 org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo		library				symbol
 org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo.equals		library				prefix:MerkleTreePrimitives.SubtreeInfo.
@@ -1060,15 +1060,15 @@ org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo.getEnd		library			
 org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo.getStart		library				prefix:MerkleTreePrimitives.SubtreeInfo.
 org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo.hashCode		library				prefix:MerkleTreePrimitives.SubtreeInfo.
 org.bouncycastle.cert.plants	MerkleTreePrimitives.SubtreeInfo.toString		library				prefix:MerkleTreePrimitives.SubtreeInfo.
-org.bouncycastle.cert.plants	MerkleTreePrimitives.computeMerkleTreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere	prefix:MerkleTreePrimitives.
-org.bouncycastle.cert.plants	MerkleTreePrimitives.evaluateSubtreeInclusionProof		hash	hash		primitive=hash;algorithm=set-elsewhere	prefix:MerkleTreePrimitives.
+org.bouncycastle.cert.plants	MerkleTreePrimitives.computeMerkleTreeHash		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	prefix:MerkleTreePrimitives.
+org.bouncycastle.cert.plants	MerkleTreePrimitives.evaluateSubtreeInclusionProof		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	prefix:MerkleTreePrimitives.
 org.bouncycastle.cert.plants	MerkleTreePrimitives.findCoveringSubtrees		library				symbol
-org.bouncycastle.cert.plants	MerkleTreePrimitives.generateSubtreeConsistencyProof		hash	hash		primitive=hash;algorithm=set-elsewhere	prefix:MerkleTreePrimitives.
-org.bouncycastle.cert.plants	MerkleTreePrimitives.generateSubtreeInclusionProof		hash	hash		primitive=hash;algorithm=set-elsewhere	prefix:MerkleTreePrimitives.
+org.bouncycastle.cert.plants	MerkleTreePrimitives.generateSubtreeConsistencyProof		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	prefix:MerkleTreePrimitives.
+org.bouncycastle.cert.plants	MerkleTreePrimitives.generateSubtreeInclusionProof		hash	hash		primitive=hash;algorithm=set-elsewhere;basis=symmetric	prefix:MerkleTreePrimitives.
 org.bouncycastle.cert.plants	MerkleTreePrimitives.isFullSubtree		library				symbol
 org.bouncycastle.cert.plants	MerkleTreePrimitives.isValidSubtree		library				symbol
-org.bouncycastle.cert.plants	MerkleTreePrimitives.verifySubtreeConsistencyProof		hash	compare		primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.cert.plants	MerkleTreePrimitives.verifySubtreeInclusionProof		hash	compare		primitive=hash;algorithm=set-elsewhere	symbol
+org.bouncycastle.cert.plants	MerkleTreePrimitives.verifySubtreeConsistencyProof		hash	compare		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.cert.plants	MerkleTreePrimitives.verifySubtreeInclusionProof		hash	compare		primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.cert.plants	TrustAnchorIDs		library				symbol
 org.bouncycastle.cert.plants	TrustAnchorIDs.LANDMARKS_ARC		library				prefix:TrustAnchorIDs.
 org.bouncycastle.cert.plants	TrustAnchorIDs.LANDMARK_GROUPS_ARC		library				prefix:TrustAnchorIDs.
@@ -1221,9 +1221,9 @@ org.bouncycastle.crypto	CipherParameters		library				symbol
 org.bouncycastle.crypto	Commitment		digest			related_material=digest	symbol
 org.bouncycastle.crypto	Commitment.getCommitment		digest	inspect		related_material=digest	prefix:Commitment.
 org.bouncycastle.crypto	Commitment.getSecret		digest	inspect		related_material=digest	prefix:Commitment.
-org.bouncycastle.crypto	Committer		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Committer.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Committer.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Committer		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Committer.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Committer.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	CryptoServiceProperties		library				symbol
 org.bouncycastle.crypto	CryptoServiceProperties.bitsOfSecurity		library				prefix:CryptoServiceProperties.
 org.bouncycastle.crypto	CryptoServiceProperties.getParams		library				prefix:CryptoServiceProperties.
@@ -1299,20 +1299,20 @@ org.bouncycastle.crypto	DefaultMultiBlockCipher.init		block cipher	configure		pr
 org.bouncycastle.crypto	DefaultMultiBlockCipher.processBlock		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	DefaultMultiBlockCipher.processBlocks		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	DefaultMultiBlockCipher.reset		library				symbol
-org.bouncycastle.crypto	DerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	DerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	DerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	DerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	DerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	DerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	DerivationParameters		library				symbol
-org.bouncycastle.crypto	Digest		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Digest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:Digest.
-org.bouncycastle.crypto	Digest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Digest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Digest		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Digest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:Digest.
+org.bouncycastle.crypto	Digest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Digest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	Digest.reset		library				symbol
-org.bouncycastle.crypto	Digest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:Digest.
-org.bouncycastle.crypto	DigestDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	DigestDerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	DigestDerivationFunction.getDigest		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	DigestDerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Digest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:Digest.
+org.bouncycastle.crypto	DigestDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	DigestDerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	DigestDerivationFunction.getDigest		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	DigestDerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	EncapsulatedSecretExtractor		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	EncapsulatedSecretExtractor.extractSecret		KEM	decapsulate		primitive=kem;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	EncapsulatedSecretExtractor.getEncapsulationLength		KEM	inspect		primitive=kem;algorithm=selected-by-receiver	symbol
@@ -1323,13 +1323,13 @@ org.bouncycastle.crypto	EncodableService.getEncodedState		library				prefix:Enco
 org.bouncycastle.crypto	EphemeralKeyPair		key pair			algorithm=runtime-value;related_material=key-pair	symbol
 org.bouncycastle.crypto	EphemeralKeyPair.getEncodedPublicKey		public key	serialize		algorithm=selected-by-receiver;related_material=public-key	symbol
 org.bouncycastle.crypto	EphemeralKeyPair.getKeyPair		key pair	inspect		algorithm=selected-by-receiver;related_material=key-pair	prefix:EphemeralKeyPair.
-org.bouncycastle.crypto	ExtendedDigest		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	ExtendedDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:ExtendedDigest.
-org.bouncycastle.crypto	ExtendedDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	ExtendedDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	ExtendedDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	ExtendedDigest		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	ExtendedDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:ExtendedDigest.
+org.bouncycastle.crypto	ExtendedDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	ExtendedDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	ExtendedDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	ExtendedDigest.reset		library				symbol
-org.bouncycastle.crypto	ExtendedDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:ExtendedDigest.
+org.bouncycastle.crypto	ExtendedDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:ExtendedDigest.
 org.bouncycastle.crypto	KEMParameters		library				symbol
 org.bouncycastle.crypto	KeyEncapsulation		KEM			primitive=kem;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	KeyEncapsulation.decrypt		KEM	decapsulate		primitive=kem;algorithm=selected-by-receiver	symbol
@@ -1342,17 +1342,17 @@ org.bouncycastle.crypto	KeyGenerationParameters.getRandom		library				symbol
 org.bouncycastle.crypto	KeyGenerationParameters.getStrength		library				prefix:KeyGenerationParameters.
 org.bouncycastle.crypto	KeyParser		public key			algorithm=runtime-value;related_material=public-key	symbol
 org.bouncycastle.crypto	KeyParser.readKey		public key	parse		algorithm=runtime-value;related_material=public-key	symbol
-org.bouncycastle.crypto	Mac		MAC			primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:Mac.
-org.bouncycastle.crypto	Mac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Mac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Mac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Mac		MAC			primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:Mac.
+org.bouncycastle.crypto	Mac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Mac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Mac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	Mac.reset		library				symbol
-org.bouncycastle.crypto	Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:Mac.
-org.bouncycastle.crypto	MacDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	MacDerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	MacDerivationFunction.getMac		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	MacDerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:Mac.
+org.bouncycastle.crypto	MacDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	MacDerivationFunction.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	MacDerivationFunction.getMac		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	MacDerivationFunction.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	MultiBlockCipher		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.getAlgorithmName		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.getBlockSize		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
@@ -1361,16 +1361,16 @@ org.bouncycastle.crypto	MultiBlockCipher.init		block cipher	configure		primitive
 org.bouncycastle.crypto	MultiBlockCipher.processBlock		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.processBlocks		block cipher			primitive=block-cipher;algorithm=selected-by-receiver;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto	MultiBlockCipher.reset		library				symbol
-org.bouncycastle.crypto	PBEParametersGenerator					primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	PBEParametersGenerator					primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS12PasswordToBytes		library				symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS5PasswordToBytes		library				symbol
 org.bouncycastle.crypto	PBEParametersGenerator.PKCS5PasswordToUTF8Bytes		library				symbol
-org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedMacParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getIterationCount			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getPassword			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.getSalt			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	PBEParametersGenerator.init			configure		primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedMacParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.generateDerivedParameters			derive-key		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getIterationCount			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getPassword			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.getSalt			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	PBEParametersGenerator.init			configure		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	PasswordConverter		library				symbol
 org.bouncycastle.crypto	PasswordConverter.ASCII		library				prefix:PasswordConverter.
 org.bouncycastle.crypto	PasswordConverter.PKCS12		library				prefix:PasswordConverter.
@@ -1381,14 +1381,14 @@ org.bouncycastle.crypto	RawAgreement		key agreement			primitive=key-agreement;al
 org.bouncycastle.crypto	RawAgreement.calculateAgreement		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	RawAgreement.getAgreementSize		key agreement	inspect		primitive=key-agreement;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	RawAgreement.init		key agreement	configure		primitive=key-agreement;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	SavableDigest		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	SavableDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:SavableDigest.
-org.bouncycastle.crypto	SavableDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	SavableDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	SavableDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	SavableDigest		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	SavableDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:SavableDigest.
+org.bouncycastle.crypto	SavableDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	SavableDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	SavableDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	SavableDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto	SavableDigest.reset		library				symbol
-org.bouncycastle.crypto	SavableDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:SavableDigest.
+org.bouncycastle.crypto	SavableDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:SavableDigest.
 org.bouncycastle.crypto	SecretWithEncapsulation		shared secret			algorithm=runtime-value;related_material=shared-secret	symbol
 org.bouncycastle.crypto	SecretWithEncapsulation.getEncapsulation		ciphertext	inspect		algorithm=selected-by-receiver;related_material=ciphertext	symbol
 org.bouncycastle.crypto	SecretWithEncapsulation.getSecret		shared secret	inspect		algorithm=selected-by-receiver;related_material=shared-secret	prefix:SecretWithEncapsulation.
@@ -1450,14 +1450,14 @@ org.bouncycastle.crypto	Wrapper.getAlgorithmName		key wrap	inspect		primitive=ke
 org.bouncycastle.crypto	Wrapper.init		key wrap	configure		primitive=key-wrap;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	Wrapper.unwrap		key wrap	unwrap-key		primitive=key-wrap;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto	Wrapper.wrap		key wrap	wrap-key		primitive=key-wrap;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Xof		XOF			primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Xof.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver	prefix:Xof.
-org.bouncycastle.crypto	Xof.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver	prefix:Xof.
-org.bouncycastle.crypto	Xof.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Xof.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto	Xof.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto	Xof		XOF			primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Xof.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	prefix:Xof.
+org.bouncycastle.crypto	Xof.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	prefix:Xof.
+org.bouncycastle.crypto	Xof.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Xof.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto	Xof.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto	Xof.reset		library				symbol
-org.bouncycastle.crypto	Xof.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver	prefix:Xof.
+org.bouncycastle.crypto	Xof.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	prefix:Xof.
 org.bouncycastle.crypto.agreement	BasicRawAgreement		key agreement			primitive=key-agreement;algorithm=selected-by-argument:1	symbol
 org.bouncycastle.crypto.agreement	BasicRawAgreement.calculateAgreement		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.agreement	BasicRawAgreement.getAgreementSize		key agreement	inspect		primitive=key-agreement;algorithm=selected-by-receiver	symbol
@@ -1958,12 +1958,12 @@ org.bouncycastle.crypto.bls	Fp6Element.of	BLS12-381	domain parameters		112	curve
 org.bouncycastle.crypto.bls	Fp6Element.square	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	prefix:Fp6Element.
 org.bouncycastle.crypto.bls	Fp6Element.sub	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	prefix:Fp6Element.
 org.bouncycastle.crypto.bls	Fp6Element.toString	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	prefix:Fp6Element.
-org.bouncycastle.crypto.commitments	GeneralHashCommitter		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.commitments	GeneralHashCommitter.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.commitments	GeneralHashCommitter.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.commitments	HashCommitter		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.commitments	HashCommitter.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.commitments	HashCommitter.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.commitments	GeneralHashCommitter		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.commitments	GeneralHashCommitter.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.commitments	GeneralHashCommitter.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.commitments	HashCommitter		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.commitments	HashCommitter.commit		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.commitments	HashCommitter.isRevealed		hash	verify		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	AsconCXof128	Ascon-CXOF128	XOF			primitive=xof	symbol
 org.bouncycastle.crypto.digests	AsconCXof128.doFinal	Ascon-CXOF128	XOF	hash		primitive=xof	prefix:AsconCXof128.
 org.bouncycastle.crypto.digests	AsconCXof128.doOutput	Ascon-CXOF128	XOF	hash		primitive=xof	prefix:AsconCXof128.
@@ -2112,21 +2112,21 @@ org.bouncycastle.crypto.digests	Blake3Digest.getDigestSize	BLAKE3	hash	inspect		
 org.bouncycastle.crypto.digests	Blake3Digest.init	BLAKE3	hash	configure		primitive=hash	symbol
 org.bouncycastle.crypto.digests	Blake3Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	Blake3Digest.update	BLAKE3	hash	hash		primitive=hash	prefix:Blake3Digest.
-org.bouncycastle.crypto.digests	CSHAKEDigest		XOF			primitive=xof;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.absorb		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.absorbBits		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest		XOF			primitive=xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.absorb		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.absorbBits		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	CSHAKEDigest.copy		library				symbol
 org.bouncycastle.crypto.digests	CSHAKEDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	CSHAKEDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	CSHAKEDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	CSHAKEDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	DSTU7564Digest	Kupyna	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	DSTU7564Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	DSTU7564Digest.cryptoServiceProperties		library				symbol
@@ -2172,20 +2172,20 @@ org.bouncycastle.crypto.digests	GOST3411_2012_512Digest.getByteLength	GOSTR3411-
 org.bouncycastle.crypto.digests	GOST3411_2012_512Digest.getDigestSize	GOSTR3411-2012	hash	inspect		primitive=hash	symbol
 org.bouncycastle.crypto.digests	GOST3411_2012_512Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	GOST3411_2012_512Digest.update	GOSTR3411-2012	hash	hash		primitive=hash	prefix:GOST3411_2012_512Digest.
-org.bouncycastle.crypto.digests	GeneralDigest		hash			primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	GeneralDigest		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	GeneralDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	GeneralDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	GeneralDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
-org.bouncycastle.crypto.digests	GeneralDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
-org.bouncycastle.crypto.digests	GeneralDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	GeneralDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	GeneralDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	GeneralDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	GeneralDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	GeneralDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	GeneralDigest.populateState		library				symbol
-org.bouncycastle.crypto.digests	GeneralDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
-org.bouncycastle.crypto.digests	GeneralDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
-org.bouncycastle.crypto.digests	GeneralDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
 org.bouncycastle.crypto.digests	GeneralDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	GeneralDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:GeneralDigest.
+org.bouncycastle.crypto.digests	GeneralDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:GeneralDigest.
 org.bouncycastle.crypto.digests	Haraka256Digest	Haraka	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	Haraka256Digest.DIGEST_SIZE	Haraka	hash	inspect		primitive=hash	symbol
 org.bouncycastle.crypto.digests	Haraka256Digest.doFinal	Haraka	hash	hash		primitive=hash	prefix:Haraka256Digest.
@@ -2229,36 +2229,36 @@ org.bouncycastle.crypto.digests	Kangaroo.KangarooTwelve	KT128	XOF			primitive=xo
 org.bouncycastle.crypto.digests	Kangaroo.KangarooTwelve.getAlgorithmName	KT128	XOF	inspect		primitive=xof	symbol
 org.bouncycastle.crypto.digests	Kangaroo.MarsupilamiFourteen	MarsupilamiFourteen	XOF			primitive=xof	symbol
 org.bouncycastle.crypto.digests	Kangaroo.MarsupilamiFourteen.getAlgorithmName	MarsupilamiFourteen	XOF	inspect		primitive=xof	symbol
-org.bouncycastle.crypto.digests	KeccakDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.absorb		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.absorbBits		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	KeccakDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.absorb		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.absorbBits		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	KeccakDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	KeccakDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	KeccakDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	KeccakDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	KeccakDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	KeccakDigest.squeeze		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	KeccakDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	LongDigest		hash			primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.squeeze		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	LongDigest		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	LongDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	LongDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	LongDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
-org.bouncycastle.crypto.digests	LongDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
-org.bouncycastle.crypto.digests	LongDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	LongDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	LongDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	LongDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	LongDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	LongDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	LongDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	LongDigest.getEncodedStateSize		library				symbol
 org.bouncycastle.crypto.digests	LongDigest.populateState		library				symbol
-org.bouncycastle.crypto.digests	LongDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
-org.bouncycastle.crypto.digests	LongDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
-org.bouncycastle.crypto.digests	LongDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
 org.bouncycastle.crypto.digests	LongDigest.reset		library				symbol
 org.bouncycastle.crypto.digests	LongDigest.restoreState		library				symbol
-org.bouncycastle.crypto.digests	LongDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:LongDigest.
+org.bouncycastle.crypto.digests	LongDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:LongDigest.
 org.bouncycastle.crypto.digests	MD2Digest	MD2	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	MD2Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	MD2Digest.doFinal	MD2	hash	hash		primitive=hash	prefix:MD2Digest.
@@ -2300,27 +2300,27 @@ org.bouncycastle.crypto.digests	MD5Digest.processLength	MD5	hash	hash		primitive
 org.bouncycastle.crypto.digests	MD5Digest.processWord	MD5	hash	hash		primitive=hash	prefix:MD5Digest.
 org.bouncycastle.crypto.digests	MD5Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	MD5Digest.update	MD5	hash	hash		primitive=hash	prefix:MD5Digest.
-org.bouncycastle.crypto.digests	NonMemoableDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	NonMemoableDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:NonMemoableDigest.
-org.bouncycastle.crypto.digests	NonMemoableDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	NonMemoableDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	NonMemoableDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	NonMemoableDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	NonMemoableDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:NonMemoableDigest.
+org.bouncycastle.crypto.digests	NonMemoableDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	NonMemoableDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	NonMemoableDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	NonMemoableDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	NonMemoableDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:NonMemoableDigest.
+org.bouncycastle.crypto.digests	NonMemoableDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:NonMemoableDigest.
 org.bouncycastle.crypto.digests	NullDigest		library				symbol
 org.bouncycastle.crypto.digests	NullDigest.doFinal		library				prefix:NullDigest.
 org.bouncycastle.crypto.digests	NullDigest.getAlgorithmName		library				prefix:NullDigest.
 org.bouncycastle.crypto.digests	NullDigest.getDigestSize		library				prefix:NullDigest.
 org.bouncycastle.crypto.digests	NullDigest.reset		library				prefix:NullDigest.
 org.bouncycastle.crypto.digests	NullDigest.update		library				prefix:NullDigest.
-org.bouncycastle.crypto.digests	ParallelHash		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	ParallelHash.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ParallelHash.doOutput		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ParallelHash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ParallelHash.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ParallelHash.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	ParallelHash		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash.doOutput		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	ParallelHash.reset		library				symbol
-org.bouncycastle.crypto.digests	ParallelHash.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	ParallelHash.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	PhotonBeetleDigest	PHOTON-Beetle	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	PhotonBeetleDigest.Friend		library				symbol
 org.bouncycastle.crypto.digests	PhotonBeetleDigest.doFinal	PHOTON-Beetle	hash	hash		primitive=hash	prefix:PhotonBeetleDigest.
@@ -2333,13 +2333,13 @@ org.bouncycastle.crypto.digests	PhotonBeetleDigest.getDigestSize	PHOTON-Beetle	h
 org.bouncycastle.crypto.digests	PhotonBeetleDigest.processBytes	PHOTON-Beetle	hash	hash		primitive=hash	prefix:PhotonBeetleDigest.
 org.bouncycastle.crypto.digests	PhotonBeetleDigest.reset		library				symbol
 org.bouncycastle.crypto.digests	PhotonBeetleDigest.update	PHOTON-Beetle	hash	hash		primitive=hash	prefix:PhotonBeetleDigest.
-org.bouncycastle.crypto.digests	Prehash		hash			primitive=hash;algorithm=runtime-value	symbol
-org.bouncycastle.crypto.digests	Prehash.doFinal		hash	hash		primitive=hash;algorithm=runtime-value	prefix:Prehash.
-org.bouncycastle.crypto.digests	Prehash.forDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	Prehash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
-org.bouncycastle.crypto.digests	Prehash.getDigestSize		hash	inspect		primitive=hash;algorithm=runtime-value	symbol
+org.bouncycastle.crypto.digests	Prehash		hash			primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	Prehash.doFinal		hash	hash		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:Prehash.
+org.bouncycastle.crypto.digests	Prehash.forDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	Prehash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	Prehash.getDigestSize		hash	inspect		primitive=hash;algorithm=runtime-value;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	Prehash.reset		library				symbol
-org.bouncycastle.crypto.digests	Prehash.update		hash	hash		primitive=hash;algorithm=runtime-value	prefix:Prehash.
+org.bouncycastle.crypto.digests	Prehash.update		hash	hash		primitive=hash;algorithm=runtime-value;basis=symmetric	prefix:Prehash.
 org.bouncycastle.crypto.digests	RIPEMD128Digest	RIPEMD-128	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	RIPEMD128Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	RIPEMD128Digest.copyIn		library				symbol
@@ -2486,20 +2486,20 @@ org.bouncycastle.crypto.digests	SHA384Digest.processWord	SHA-384	hash	hash		prim
 org.bouncycastle.crypto.digests	SHA384Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	SHA384Digest.restoreState		library				symbol
 org.bouncycastle.crypto.digests	SHA384Digest.update	SHA-384	hash	hash		primitive=hash	prefix:SHA384Digest.
-org.bouncycastle.crypto.digests	SHA3Digest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.absorb		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.absorbBits		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA3Digest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.absorb		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.absorbBits		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA3Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	SHA3Digest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	SHA3Digest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	SHA3Digest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA3Digest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	SHA3Digest.reset		library				symbol
-org.bouncycastle.crypto.digests	SHA3Digest.squeeze		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA3Digest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.squeeze		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA512Digest	SHA-512	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	SHA512Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	SHA512Digest.copyIn		library				symbol
@@ -2518,39 +2518,39 @@ org.bouncycastle.crypto.digests	SHA512Digest.processWord	SHA-512	hash	hash		prim
 org.bouncycastle.crypto.digests	SHA512Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	SHA512Digest.restoreState		library				symbol
 org.bouncycastle.crypto.digests	SHA512Digest.update	SHA-512	hash	hash		primitive=hash	prefix:SHA512Digest.
-org.bouncycastle.crypto.digests	SHA512tDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.copy		library				symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.finish		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.getEncodedStateSize		library				symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.populateState		library				symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.processBlock		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.processLength		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.processWord		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.reset		library				symbol
 org.bouncycastle.crypto.digests	SHA512tDigest.restoreState		library				symbol
-org.bouncycastle.crypto.digests	SHA512tDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest		XOF			primitive=xof;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.absorb		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.absorbBits		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest		XOF			primitive=xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.absorb		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.absorbBits		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHAKEDigest.copy		library				symbol
 org.bouncycastle.crypto.digests	SHAKEDigest.copyIn		library				symbol
 org.bouncycastle.crypto.digests	SHAKEDigest.cryptoServiceProperties		library				symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.doFinal		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.doOutput		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.getAlgorithmName		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.getByteLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.getDigestSize		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SHAKEDigest.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	SHAKEDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	SM3Digest	SM3	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	SM3Digest.copy		library				symbol
 org.bouncycastle.crypto.digests	SM3Digest.copyIn		library				symbol
@@ -2566,13 +2566,13 @@ org.bouncycastle.crypto.digests	SM3Digest.processLength	SM3	hash	hash		primitive
 org.bouncycastle.crypto.digests	SM3Digest.processWord	SM3	hash	hash		primitive=hash	prefix:SM3Digest.
 org.bouncycastle.crypto.digests	SM3Digest.reset		library				symbol
 org.bouncycastle.crypto.digests	SM3Digest.update	SM3	hash	hash		primitive=hash	prefix:SM3Digest.
-org.bouncycastle.crypto.digests	ShortenedDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	ShortenedDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:ShortenedDigest.
-org.bouncycastle.crypto.digests	ShortenedDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ShortenedDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	ShortenedDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	ShortenedDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ShortenedDigest.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:ShortenedDigest.
+org.bouncycastle.crypto.digests	ShortenedDigest.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ShortenedDigest.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ShortenedDigest.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	ShortenedDigest.reset		library				symbol
-org.bouncycastle.crypto.digests	ShortenedDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:ShortenedDigest.
+org.bouncycastle.crypto.digests	ShortenedDigest.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:ShortenedDigest.
 org.bouncycastle.crypto.digests	SkeinDigest	Skein	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	SkeinDigest.SKEIN_1024	Skein	hash	hash		primitive=hash	prefix:SkeinDigest.
 org.bouncycastle.crypto.digests	SkeinDigest.SKEIN_256	Skein	hash	hash		primitive=hash	prefix:SkeinDigest.
@@ -2623,16 +2623,16 @@ org.bouncycastle.crypto.digests	TigerDigest.getByteLength	Tiger	hash	inspect		pr
 org.bouncycastle.crypto.digests	TigerDigest.getDigestSize	Tiger	hash	inspect		primitive=hash	symbol
 org.bouncycastle.crypto.digests	TigerDigest.reset		library				symbol
 org.bouncycastle.crypto.digests	TigerDigest.update	Tiger	hash	hash		primitive=hash	prefix:TigerDigest.
-org.bouncycastle.crypto.digests	TupleHash		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.digests	TupleHash		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	TupleHash.copy		library				symbol
-org.bouncycastle.crypto.digests	TupleHash.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	TupleHash.doOutput		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	TupleHash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	TupleHash.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.digests	TupleHash.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	TupleHash.doFinal		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash.doOutput		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash.getAlgorithmName		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash.getByteLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash.getDigestSize		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	TupleHash.getEncodedState		library				symbol
 org.bouncycastle.crypto.digests	TupleHash.reset		library				symbol
-org.bouncycastle.crypto.digests	TupleHash.update		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.digests	TupleHash.update		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.digests	WhirlpoolDigest	Whirlpool	hash			primitive=hash	symbol
 org.bouncycastle.crypto.digests	WhirlpoolDigest.copy		library				symbol
 org.bouncycastle.crypto.digests	WhirlpoolDigest.doFinal	Whirlpool	hash	hash		primitive=hash	prefix:WhirlpoolDigest.
@@ -3859,10 +3859,10 @@ org.bouncycastle.crypto.generators	BCrypt.pbkdfGenerate	bcrypt-pbkdf	KDF	derive-
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator	BLS-BLS12-381	signature		112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator.generateKeyPair	BLS-BLS12-381	key pair	generate-key	112	curve=BLS12-381;related_material=key-pair	prefix:BLSKeyPairGenerator.
 org.bouncycastle.crypto.generators	BLSKeyPairGenerator.init	BLS-BLS12-381	signature	configure	112	primitive=signature;curve=BLS12-381	symbol
-org.bouncycastle.crypto.generators	BaseKDFBytesGenerator		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:2	symbol
-org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.getDigest		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.generators	BaseKDFBytesGenerator		KDF			primitive=kdf;algorithm=selected-by-argument:1;hash=selected-by-argument:2;basis=symmetric	symbol
+org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.generateBytes		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.getDigest		KDF	inspect		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.generators	BaseKDFBytesGenerator.init		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.generators	CMCEKeyPairGenerator	Classic-McEliece	KEM			primitive=kem	symbol
 org.bouncycastle.crypto.generators	CMCEKeyPairGenerator.generateKeyPair	Classic-McEliece	key pair	generate-key		related_material=key-pair	prefix:CMCEKeyPairGenerator.
 org.bouncycastle.crypto.generators	CMCEKeyPairGenerator.init	Classic-McEliece	KEM	configure		primitive=kem	symbol
@@ -4103,8 +4103,8 @@ org.bouncycastle.crypto.hash2curve	HashToField		library				symbol
 org.bouncycastle.crypto.hash2curve	HashToField.process		library				prefix:HashToField.
 org.bouncycastle.crypto.hash2curve	MapToCurve		library				symbol
 org.bouncycastle.crypto.hash2curve	MapToCurve.process		library				prefix:MapToCurve.
-org.bouncycastle.crypto.hash2curve	MessageExpansion		hash			primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.hash2curve	MessageExpansion.expandMessage		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.hash2curve	MessageExpansion		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.hash2curve	MessageExpansion.expandMessage		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.hash2curve	OPRFHashToScalar		library				symbol
 org.bouncycastle.crypto.hash2curve	OPRFHashToScalar.process		library				symbol
 org.bouncycastle.crypto.hash2curve	SqrtRatioCalculator		library				symbol
@@ -4136,8 +4136,8 @@ org.bouncycastle.crypto.hash2curve.impl	SimplifiedShallueVanDeWoestijneMapToCurv
 org.bouncycastle.crypto.hash2curve.impl	SqrtRatio		library				symbol
 org.bouncycastle.crypto.hash2curve.impl	SqrtRatio.getRatio		library				prefix:SqrtRatio.
 org.bouncycastle.crypto.hash2curve.impl	SqrtRatio.isQR		library				prefix:SqrtRatio.
-org.bouncycastle.crypto.hash2curve.impl	XmdMessageExpansion		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.hash2curve.impl	XmdMessageExpansion.expandMessage		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.hash2curve.impl	XmdMessageExpansion		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.hash2curve.impl	XmdMessageExpansion.expandMessage		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.hpke	AEAD		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.hpke	AEAD.open		AEAD	decrypt		primitive=aead;algorithm=selected-by-receiver;key_bits=selected-by-receiver	prefix:AEAD.
 org.bouncycastle.crypto.hpke	AEAD.seal		AEAD	encrypt		primitive=aead;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
@@ -4227,18 +4227,18 @@ org.bouncycastle.crypto.io	CipherOutputStream					primitive=aead,block-cipher,st
 org.bouncycastle.crypto.io	CipherOutputStream.close					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	prefix:CipherOutputStream.
 org.bouncycastle.crypto.io	CipherOutputStream.flush					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	prefix:CipherOutputStream.
 org.bouncycastle.crypto.io	CipherOutputStream.write					primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver	prefix:CipherOutputStream.
-org.bouncycastle.crypto.io	DigestInputStream		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
-org.bouncycastle.crypto.io	DigestInputStream.getDigest		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.io	DigestInputStream.read		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:DigestInputStream.
-org.bouncycastle.crypto.io	DigestOutputStream		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.io	DigestOutputStream.getDigest		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.io	DigestOutputStream.write		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:DigestOutputStream.
-org.bouncycastle.crypto.io	MacInputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:2	symbol
-org.bouncycastle.crypto.io	MacInputStream.getMac		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.io	MacInputStream.read		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:MacInputStream.
-org.bouncycastle.crypto.io	MacOutputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.io	MacOutputStream.getMac		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.io	MacOutputStream.write		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:MacOutputStream.
+org.bouncycastle.crypto.io	DigestInputStream		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
+org.bouncycastle.crypto.io	DigestInputStream.getDigest		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.io	DigestInputStream.read		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:DigestInputStream.
+org.bouncycastle.crypto.io	DigestOutputStream		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.io	DigestOutputStream.getDigest		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.io	DigestOutputStream.write		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:DigestOutputStream.
+org.bouncycastle.crypto.io	MacInputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:2;basis=symmetric	symbol
+org.bouncycastle.crypto.io	MacInputStream.getMac		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.io	MacInputStream.read		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:MacInputStream.
+org.bouncycastle.crypto.io	MacOutputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.io	MacOutputStream.getMac		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.io	MacOutputStream.write		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:MacOutputStream.
 org.bouncycastle.crypto.io	SignerInputStream		signature			primitive=signature;algorithm=selected-by-argument:2	symbol
 org.bouncycastle.crypto.io	SignerInputStream.getSigner		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.io	SignerInputStream.read		signature			primitive=signature;algorithm=selected-by-receiver	prefix:SignerInputStream.
@@ -4330,41 +4330,41 @@ org.bouncycastle.crypto.macs	Blake3Mac.getMacSize	BLAKE3	MAC	inspect		primitive=
 org.bouncycastle.crypto.macs	Blake3Mac.init	BLAKE3	MAC	configure		primitive=mac	symbol
 org.bouncycastle.crypto.macs	Blake3Mac.reset		library				symbol
 org.bouncycastle.crypto.macs	Blake3Mac.update	BLAKE3	MAC	authenticate		primitive=mac	prefix:Blake3Mac.
-org.bouncycastle.crypto.macs	BlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc	symbol
-org.bouncycastle.crypto.macs	BlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:BlockCipherMac.
-org.bouncycastle.crypto.macs	BlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	BlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	BlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
+org.bouncycastle.crypto.macs	BlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	BlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:BlockCipherMac.
+org.bouncycastle.crypto.macs	BlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	BlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	BlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	BlockCipherMac.reset		library				symbol
-org.bouncycastle.crypto.macs	BlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:BlockCipherMac.
-org.bouncycastle.crypto.macs	CBCBlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc	symbol
-org.bouncycastle.crypto.macs	CBCBlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:CBCBlockCipherMac.
-org.bouncycastle.crypto.macs	CBCBlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	CBCBlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	CBCBlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
+org.bouncycastle.crypto.macs	BlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:BlockCipherMac.
+org.bouncycastle.crypto.macs	CBCBlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CBCBlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:CBCBlockCipherMac.
+org.bouncycastle.crypto.macs	CBCBlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CBCBlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CBCBlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	CBCBlockCipherMac.reset		library				symbol
-org.bouncycastle.crypto.macs	CBCBlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:CBCBlockCipherMac.
-org.bouncycastle.crypto.macs	CFBBlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cfb	symbol
-org.bouncycastle.crypto.macs	CFBBlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cfb	prefix:CFBBlockCipherMac.
-org.bouncycastle.crypto.macs	CFBBlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cfb	symbol
-org.bouncycastle.crypto.macs	CFBBlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cfb	symbol
-org.bouncycastle.crypto.macs	CFBBlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cfb	symbol
+org.bouncycastle.crypto.macs	CBCBlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:CBCBlockCipherMac.
+org.bouncycastle.crypto.macs	CFBBlockCipherMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cfb;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CFBBlockCipherMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cfb;basis=symmetric	prefix:CFBBlockCipherMac.
+org.bouncycastle.crypto.macs	CFBBlockCipherMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cfb;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CFBBlockCipherMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cfb;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CFBBlockCipherMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cfb;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	CFBBlockCipherMac.reset		library				symbol
-org.bouncycastle.crypto.macs	CFBBlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cfb	prefix:CFBBlockCipherMac.
-org.bouncycastle.crypto.macs	CMac		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-org.bouncycastle.crypto.macs	CMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+org.bouncycastle.crypto.macs	CFBBlockCipherMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cfb;basis=symmetric	prefix:CFBBlockCipherMac.
+org.bouncycastle.crypto.macs	CMac		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	CMac.reset		library				symbol
-org.bouncycastle.crypto.macs	CMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMacWithIV		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-org.bouncycastle.crypto.macs	CMacWithIV.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMacWithIV.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMacWithIV.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	CMacWithIV.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+org.bouncycastle.crypto.macs	CMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMacWithIV		MAC			primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMacWithIV.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMacWithIV.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMacWithIV.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	CMacWithIV.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	CMacWithIV.reset		library				symbol
-org.bouncycastle.crypto.macs	CMacWithIV.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+org.bouncycastle.crypto.macs	CMacWithIV.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	DSTU7564Mac	Kupyna	MAC			primitive=mac	symbol
 org.bouncycastle.crypto.macs	DSTU7564Mac.doFinal	Kupyna	MAC	authenticate		primitive=mac	prefix:DSTU7564Mac.
 org.bouncycastle.crypto.macs	DSTU7564Mac.getAlgorithmName	Kupyna	MAC	inspect		primitive=mac	symbol
@@ -4379,13 +4379,13 @@ org.bouncycastle.crypto.macs	DSTU7624Mac.getMacSize	Kalyna	MAC	inspect		primitiv
 org.bouncycastle.crypto.macs	DSTU7624Mac.init	Kalyna	MAC	configure		primitive=mac	symbol
 org.bouncycastle.crypto.macs	DSTU7624Mac.reset		library				symbol
 org.bouncycastle.crypto.macs	DSTU7624Mac.update	Kalyna	MAC	authenticate		primitive=mac	prefix:DSTU7624Mac.
-org.bouncycastle.crypto.macs	GMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=gcm	symbol
-org.bouncycastle.crypto.macs	GMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm	prefix:GMac.
-org.bouncycastle.crypto.macs	GMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
-org.bouncycastle.crypto.macs	GMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
-org.bouncycastle.crypto.macs	GMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
+org.bouncycastle.crypto.macs	GMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	GMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	prefix:GMac.
+org.bouncycastle.crypto.macs	GMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	GMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	GMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	GMac.reset		library				symbol
-org.bouncycastle.crypto.macs	GMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm	prefix:GMac.
+org.bouncycastle.crypto.macs	GMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	prefix:GMac.
 org.bouncycastle.crypto.macs	GOST28147Mac	GOST28147-MAC	MAC			primitive=mac	symbol
 org.bouncycastle.crypto.macs	GOST28147Mac.doFinal	GOST28147-MAC	MAC	authenticate		primitive=mac	prefix:GOST28147Mac.
 org.bouncycastle.crypto.macs	GOST28147Mac.getAlgorithmName	GOST28147-MAC	MAC	inspect		primitive=mac	symbol
@@ -4401,32 +4401,32 @@ org.bouncycastle.crypto.macs	HMac.getUnderlyingDigest	HMAC	MAC	inspect		primitiv
 org.bouncycastle.crypto.macs	HMac.init	HMAC	MAC	configure		primitive=mac;hash=selected-by-receiver	symbol
 org.bouncycastle.crypto.macs	HMac.reset		library				symbol
 org.bouncycastle.crypto.macs	HMac.update	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	prefix:HMac.
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc	symbol
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:ISO9797Alg3Mac.
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc	symbol
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:ISO9797Alg3Mac.
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	ISO9797Alg3Mac.reset		library				symbol
-org.bouncycastle.crypto.macs	ISO9797Alg3Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc	prefix:ISO9797Alg3Mac.
-org.bouncycastle.crypto.macs	KGMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=gcm	symbol
-org.bouncycastle.crypto.macs	KGMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm	prefix:KGMac.
-org.bouncycastle.crypto.macs	KGMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
-org.bouncycastle.crypto.macs	KGMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
-org.bouncycastle.crypto.macs	KGMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=gcm	symbol
+org.bouncycastle.crypto.macs	ISO9797Alg3Mac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=cbc;basis=symmetric	prefix:ISO9797Alg3Mac.
+org.bouncycastle.crypto.macs	KGMac		MAC			primitive=mac;algorithm=selected-by-argument:1;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KGMac.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	prefix:KGMac.
+org.bouncycastle.crypto.macs	KGMac.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KGMac.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KGMac.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KGMac.reset		library				symbol
-org.bouncycastle.crypto.macs	KGMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm	prefix:KGMac.
-org.bouncycastle.crypto.macs	KMAC		MAC			primitive=mac;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.macs	KGMac.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;mode=gcm;basis=symmetric	prefix:KGMac.
+org.bouncycastle.crypto.macs	KMAC		MAC			primitive=mac;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KMAC.copy		library				symbol
-org.bouncycastle.crypto.macs	KMAC.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:KMAC.
-org.bouncycastle.crypto.macs	KMAC.doOutput		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:KMAC.
-org.bouncycastle.crypto.macs	KMAC.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	KMAC.getByteLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	KMAC.getDigestSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.macs	KMAC.doFinal		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:KMAC.
+org.bouncycastle.crypto.macs	KMAC.doOutput		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:KMAC.
+org.bouncycastle.crypto.macs	KMAC.getAlgorithmName		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KMAC.getByteLength		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KMAC.getDigestSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KMAC.getEncodedState		library				symbol
-org.bouncycastle.crypto.macs	KMAC.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.macs	KMAC.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.macs	KMAC.getMacSize		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KMAC.init		MAC	configure		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KMAC.reset		library				symbol
-org.bouncycastle.crypto.macs	KMAC.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	prefix:KMAC.
+org.bouncycastle.crypto.macs	KMAC.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	prefix:KMAC.
 org.bouncycastle.crypto.macs	OldHMac	HMAC	MAC			primitive=mac;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.macs	OldHMac.doFinal	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	prefix:OldHMac.
 org.bouncycastle.crypto.macs	OldHMac.getAlgorithmName	HMAC	MAC	inspect		primitive=mac;hash=selected-by-receiver	symbol
@@ -5068,19 +5068,19 @@ org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_VERSION_13	Argon2	passwor
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_d	Argon2d				primitive=kdf,password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_i	Argon2i				primitive=kdf,password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_id	Argon2id				primitive=kdf,password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder		password hash			primitive=password-hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder		password hash			primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.build	Argon2	password hash	configure		primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.clear		password hash	zeroize		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withAdditional		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withBlockPool		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withCharToByteConverter		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withIterations		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withMemoryAsKB		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withMemoryPowOfTwo		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withParallelism		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.clear		password hash	zeroize		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withAdditional		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withBlockPool		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withCharToByteConverter		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withIterations		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withMemoryAsKB		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withMemoryPowOfTwo		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withParallelism		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.withSalt	Argon2	salt	configure		related_material=salt	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.withSecret	Argon2	secret key	configure		related_material=secret-key	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder.withVersion		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder.withVersion		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.MAX_MEMORY_EXP	Argon2	password hash	inspect		primitive=password-hash	prefix:Argon2Parameters.
 org.bouncycastle.crypto.params	Argon2Parameters.MAX_PARALLELISM	Argon2	password hash	inspect		primitive=password-hash	prefix:Argon2Parameters.
 org.bouncycastle.crypto.params	Argon2Parameters.MAX_PASSES	Argon2	password hash	inspect		primitive=password-hash	prefix:Argon2Parameters.
@@ -6318,12 +6318,12 @@ org.bouncycastle.crypto.prng	FixedSecureRandom.isExhausted	fixed-output RNG	RNG	
 org.bouncycastle.crypto.prng	FixedSecureRandom.nextBytes	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
 org.bouncycastle.crypto.prng	FixedSecureRandom.nextInt	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
 org.bouncycastle.crypto.prng	FixedSecureRandom.nextLong	fixed-output RNG	RNG	generate-random		primitive=rng	symbol
-org.bouncycastle.crypto.prng	RandomGenerator		RNG			primitive=rng;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.prng	RandomGenerator.addSeedMaterial		RNG	configure		primitive=rng;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.prng	RandomGenerator.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.prng	ReversedWindowGenerator		RNG			primitive=rng;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.crypto.prng	ReversedWindowGenerator.addSeedMaterial		RNG	configure		primitive=rng;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.prng	ReversedWindowGenerator.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver	symbol
+org.bouncycastle.crypto.prng	RandomGenerator		RNG			primitive=rng;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.prng	RandomGenerator.addSeedMaterial		RNG	configure		primitive=rng;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.prng	RandomGenerator.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.prng	ReversedWindowGenerator		RNG			primitive=rng;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.prng	ReversedWindowGenerator.addSeedMaterial		RNG	configure		primitive=rng;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.prng	ReversedWindowGenerator.nextBytes		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.prng	SP800SecureRandom		RNG			primitive=rng;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.prng	SP800SecureRandom.generateSeed		RNG	generate-random		primitive=rng;algorithm=selected-by-receiver	symbol
 org.bouncycastle.crypto.prng	SP800SecureRandom.getAlgorithm		RNG	inspect		primitive=rng;algorithm=selected-by-receiver	symbol
@@ -6862,7 +6862,7 @@ org.bouncycastle.crypto.util	DEROtherInfo.Builder.withSuppPrivInfo		library				p
 org.bouncycastle.crypto.util	DEROtherInfo.Builder.withSuppPubInfo		library				prefix:DEROtherInfo.Builder.
 org.bouncycastle.crypto.util	DEROtherInfo.getEncoded		library				prefix:DEROtherInfo.
 org.bouncycastle.crypto.util	DigestFactory		library				symbol
-org.bouncycastle.crypto.util	DigestFactory.cloneDigest					primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.crypto.util	DigestFactory.cloneDigest					primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.crypto.util	DigestFactory.createMD5	MD5	hash	hash		primitive=hash	symbol
 org.bouncycastle.crypto.util	DigestFactory.createMD5PRF	MD5	hash	hash		primitive=hash	symbol
 org.bouncycastle.crypto.util	DigestFactory.createSHA1	SHA-1	hash	hash		primitive=hash	symbol
@@ -6935,8 +6935,8 @@ org.bouncycastle.crypto.util	PBKDF2Config.getAlgorithm	PBKDF2	KDF	inspect		primi
 org.bouncycastle.crypto.util	PBKDF2Config.getIterationCount	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
 org.bouncycastle.crypto.util	PBKDF2Config.getPRF	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
 org.bouncycastle.crypto.util	PBKDF2Config.getSaltLength	PBKDF2	KDF	inspect		primitive=kdf;hash=set-elsewhere	symbol
-org.bouncycastle.crypto.util	PBKDFConfig					primitive=kdf,password-hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.crypto.util	PBKDFConfig.getAlgorithm			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver	prefix:PBKDFConfig.
+org.bouncycastle.crypto.util	PBKDFConfig					primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.crypto.util	PBKDFConfig.getAlgorithm			inspect		primitive=kdf,password-hash;algorithm=selected-by-receiver;basis=symmetric	prefix:PBKDFConfig.
 org.bouncycastle.crypto.util	Pack		library				symbol
 org.bouncycastle.crypto.util	Pack.bigEndianToInt		library				prefix:Pack.
 org.bouncycastle.crypto.util	Pack.bigEndianToLong		library				prefix:Pack.
@@ -6995,11 +6995,11 @@ org.bouncycastle.jcajce.provider.digest	Ascon.Xof128.engineDigest	Ascon-XOF128	X
 org.bouncycastle.jcajce.provider.digest	Ascon.Xof128.engineGetDigestLength	Ascon-XOF128	XOF	inspect		primitive=xof	symbol
 org.bouncycastle.jcajce.provider.digest	Ascon.Xof128.engineReset	Ascon-XOF128	XOF	hash		primitive=xof	prefix:Ascon.Xof128.
 org.bouncycastle.jcajce.provider.digest	Ascon.Xof128.engineUpdate	Ascon-XOF128	XOF	hash		primitive=xof	prefix:Ascon.Xof128.
-org.bouncycastle.jcajce.provider.digest	BCMessageDigest		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BCMessageDigest.
-org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BCMessageDigest.
-org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:BCMessageDigest.
+org.bouncycastle.jcajce.provider.digest	BCMessageDigest		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BCMessageDigest.
+org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BCMessageDigest.
+org.bouncycastle.jcajce.provider.digest	BCMessageDigest.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:BCMessageDigest.
 org.bouncycastle.jcajce.provider.digest	Blake2b		library				symbol
 org.bouncycastle.jcajce.provider.digest	Blake2b.Blake2b160	BLAKE2b	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	Blake2b.Blake2b160.clone		library				symbol
@@ -7194,12 +7194,12 @@ org.bouncycastle.jcajce.provider.digest	Keccak.Digest512.engineDigest	Keccak-512
 org.bouncycastle.jcajce.provider.digest	Keccak.Digest512.engineGetDigestLength	Keccak-512	hash	inspect		primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.Digest512.engineReset	Keccak-512	hash	hash		primitive=hash	prefix:Keccak.Digest512.
 org.bouncycastle.jcajce.provider.digest	Keccak.Digest512.engineUpdate	Keccak-512	hash	hash		primitive=hash	prefix:Keccak.Digest512.
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac224	HMAC-Keccak-224	MAC			primitive=mac;hash=Keccak-224	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac256	HMAC-Keccak-256	MAC			primitive=mac;hash=Keccak-256	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac288	HMAC-Keccak-288	MAC			primitive=mac;hash=Keccak-288	symbol
@@ -7405,12 +7405,12 @@ org.bouncycastle.jcajce.provider.digest	SHA3.Digest512.engineDigest	SHA3-512	has
 org.bouncycastle.jcajce.provider.digest	SHA3.Digest512.engineGetDigestLength	SHA3-512	hash	inspect		primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.Digest512.engineReset	SHA3-512	hash	hash		primitive=hash	prefix:SHA3.Digest512.
 org.bouncycastle.jcajce.provider.digest	SHA3.Digest512.engineUpdate	SHA3-512	hash	hash		primitive=hash	prefix:SHA3.Digest512.
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash128_256	ParallelHash128	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash128_256.clone		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash128_256.engineDigest	ParallelHash128	hash	hash		primitive=hash	prefix:SHA3.DigestParallelHash128_256.
@@ -7423,18 +7423,18 @@ org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash256_512.engineDig
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash256_512.engineGetDigestLength	ParallelHash256	hash	inspect		primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash256_512.engineReset	ParallelHash256	hash	hash		primitive=hash	prefix:SHA3.DigestParallelHash256_512.
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash256_512.engineUpdate	ParallelHash256	hash	hash		primitive=hash	prefix:SHA3.DigestParallelHash256_512.
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE		XOF			primitive=xof;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE		XOF			primitive=xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineDigest		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineGetDigestLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineReset		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineUpdate		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineDigest		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineGetDigestLength		XOF	inspect		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineReset		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE.engineUpdate		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake128_256	SHAKE128	XOF			primitive=xof	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake128_256.clone		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake128_256.engineDigest	SHAKE128	XOF	hash		primitive=xof	prefix:SHA3.DigestShake128_256.
@@ -7447,12 +7447,12 @@ org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake256_512.engineDigest	SHA
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake256_512.engineGetDigestLength	SHAKE256	XOF	inspect		primitive=xof	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake256_512.engineReset	SHAKE256	XOF	hash		primitive=xof	prefix:SHA3.DigestShake256_512.
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestShake256_512.engineUpdate	SHAKE256	XOF	hash		primitive=xof	prefix:SHA3.DigestShake256_512.
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash128_256	TupleHash128	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash128_256.clone		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash128_256.engineDigest	TupleHash128	hash	hash		primitive=hash	prefix:SHA3.DigestTupleHash128_256.
@@ -7513,12 +7513,12 @@ org.bouncycastle.jcajce.provider.digest	SHA512.Digest.engineDigest	SHA-512	hash	
 org.bouncycastle.jcajce.provider.digest	SHA512.Digest.engineGetDigestLength	SHA-512	hash	inspect		primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA512.Digest.engineReset	SHA-512	hash	hash		primitive=hash	prefix:SHA512.Digest.
 org.bouncycastle.jcajce.provider.digest	SHA512.Digest.engineUpdate	SHA-512	hash	hash		primitive=hash	prefix:SHA512.Digest.
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.clone		library				symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineGetDigestLength		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineReset		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA512.DigestT224	SHA-512-224	hash			primitive=hash	symbol
 org.bouncycastle.jcajce.provider.digest	SHA512.DigestT224.clone		library				symbol
 org.bouncycastle.jcajce.provider.digest	SHA512.DigestT224.engineDigest	SHA-512-224	hash	hash		primitive=hash	prefix:SHA512.DigestT224.
@@ -9147,7 +9147,7 @@ org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.SM4_CBC	SM4-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.build			encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=selected-by-receiver	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPRF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPasssword		password	configure		related_material=password	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setPassword		password	configure		related_material=password	symbol
@@ -9176,7 +9176,7 @@ org.bouncycastle.operator	AsymmetricKeyWrapper.generateWrappedKey		public-key en
 org.bouncycastle.operator	AsymmetricKeyWrapper.getAlgorithmIdentifier		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	BufferingContentSigner		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	BufferingContentSigner.getAlgorithmIdentifier		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	BufferingContentSigner.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.operator	BufferingContentSigner.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.operator	BufferingContentSigner.getOutputStream		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator	BufferingContentSigner.getSignature		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator	ContentSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -9205,7 +9205,7 @@ org.bouncycastle.operator	DefaultKemAlgorithmIdentifierFinder.hasAlgorithm		libr
 org.bouncycastle.operator	DefaultKemEncapsulationLengthProvider		library				symbol
 org.bouncycastle.operator	DefaultKemEncapsulationLengthProvider.getEncapsulationLength		library				prefix:DefaultKemEncapsulationLengthProvider.
 org.bouncycastle.operator	DefaultMacAlgorithmIdentifierFinder		library				symbol
-org.bouncycastle.operator	DefaultMacAlgorithmIdentifierFinder.find		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	DefaultMacAlgorithmIdentifierFinder.find		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	DefaultSecretKeySizeProvider		library				symbol
 org.bouncycastle.operator	DefaultSecretKeySizeProvider.INSTANCE		library				prefix:DefaultSecretKeySizeProvider.
 org.bouncycastle.operator	DefaultSecretKeySizeProvider.getKeySize		library				prefix:DefaultSecretKeySizeProvider.
@@ -9217,17 +9217,17 @@ org.bouncycastle.operator	DefaultSignatureNameFinder.getAlgorithmName		library		
 org.bouncycastle.operator	DefaultSignatureNameFinder.hasAlgorithmName		library				prefix:DefaultSignatureNameFinder.
 org.bouncycastle.operator	DigestAlgorithmIdentifierFinder		library				symbol
 org.bouncycastle.operator	DigestAlgorithmIdentifierFinder.find					primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.operator	DigestCalculator		hash			primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.operator	DigestCalculator		hash			primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.operator	DigestCalculator.SHA_256	SHA-256	hash			primitive=hash	symbol
 org.bouncycastle.operator	DigestCalculator.SHA_512	SHA-512	hash			primitive=hash	symbol
-org.bouncycastle.operator	DigestCalculator.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	DigestCalculator.getDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:DigestCalculator.
-org.bouncycastle.operator	DigestCalculator.getOutputStream		hash	hash		primitive=hash;algorithm=selected-by-receiver	prefix:DigestCalculator.
-org.bouncycastle.operator	DigestCalculatorProvider		hash			primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.operator	DigestCalculatorProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.operator	DigestCalculator.getAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.operator	DigestCalculator.getDigest		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:DigestCalculator.
+org.bouncycastle.operator	DigestCalculator.getOutputStream		hash	hash		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	prefix:DigestCalculator.
+org.bouncycastle.operator	DigestCalculatorProvider		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.operator	DigestCalculatorProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	ExtendedContentSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator	ExtendedContentSigner.getAlgorithmIdentifier		signature	inspect		primitive=signature;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	ExtendedContentSigner.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.operator	ExtendedContentSigner.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.operator	ExtendedContentSigner.getOutputStream		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator	ExtendedContentSigner.getSignature		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator	FixedLengthContentSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -9270,14 +9270,14 @@ org.bouncycastle.operator	KnownLengthOutputEncryptor.getKey		secret key	inspect	
 org.bouncycastle.operator	KnownLengthOutputEncryptor.getOutputLength			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	KnownLengthOutputEncryptor.getOutputStream			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	MacAlgorithmIdentifierFinder		library				symbol
-org.bouncycastle.operator	MacAlgorithmIdentifierFinder.find		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.operator	MacCalculator		MAC			primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	MacCalculator.getAlgorithmIdentifier		MAC	inspect		primitive=mac;algorithm=selected-by-receiver	symbol
+org.bouncycastle.operator	MacAlgorithmIdentifierFinder.find		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.operator	MacCalculator		MAC			primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.operator	MacCalculator.getAlgorithmIdentifier		MAC	inspect		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.operator	MacCalculator.getKey		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
-org.bouncycastle.operator	MacCalculator.getMac		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	MacCalculator.getOutputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	MacCalculatorProvider		MAC			primitive=mac;algorithm=set-elsewhere	symbol
-org.bouncycastle.operator	MacCalculatorProvider.get		MAC			primitive=mac;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.operator	MacCalculator.getMac		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.operator	MacCalculator.getOutputStream		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;basis=symmetric	symbol
+org.bouncycastle.operator	MacCalculatorProvider		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.operator	MacCalculatorProvider.get		MAC			primitive=mac;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	MacCaptureStream		library				symbol
 org.bouncycastle.operator	MacCaptureStream.getMac		library				prefix:MacCaptureStream.
 org.bouncycastle.operator	MacCaptureStream.write		library				prefix:MacCaptureStream.
@@ -9306,8 +9306,8 @@ org.bouncycastle.operator	OutputEncryptor					primitive=aead,block-cipher,stream
 org.bouncycastle.operator	OutputEncryptor.getAlgorithmIdentifier			inspect		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	OutputEncryptor.getKey		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
 org.bouncycastle.operator	OutputEncryptor.getOutputStream			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-receiver	symbol
-org.bouncycastle.operator	PBEMacCalculatorProvider		MAC			primitive=mac;algorithm=set-elsewhere	symbol
-org.bouncycastle.operator	PBEMacCalculatorProvider.get		MAC			primitive=mac;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.operator	PBEMacCalculatorProvider		MAC			primitive=mac;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.operator	PBEMacCalculatorProvider.get		MAC			primitive=mac;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	RawContentVerifier		signature			primitive=signature;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	RawContentVerifier.verify		signature	verify		primitive=signature;algorithm=selected-by-receiver	symbol
 org.bouncycastle.operator	SecretKeySizeProvider		library				symbol
@@ -9355,11 +9355,11 @@ org.bouncycastle.operator.bc	BcDSAContentVerifierProviderBuilder.createSigner	DS
 org.bouncycastle.operator.bc	BcDSAContentVerifierProviderBuilder.extractKeyParameters	DSA	public key	parse		related_material=public-key	symbol
 org.bouncycastle.operator.bc	BcDefaultDigestProvider		library				symbol
 org.bouncycastle.operator.bc	BcDefaultDigestProvider.INSTANCE		library				symbol
-org.bouncycastle.operator.bc	BcDefaultDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.operator.bc	BcDigestCalculatorProvider		hash			primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.operator.bc	BcDigestCalculatorProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.operator.bc	BcDefaultDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.operator.bc	BcDigestCalculatorProvider		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.operator.bc	BcDigestCalculatorProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator.bc	BcDigestProvider		library				symbol
-org.bouncycastle.operator.bc	BcDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+org.bouncycastle.operator.bc	BcDigestProvider.get		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder	ECDSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.build		signature	sign		primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 org.bouncycastle.operator.bc	BcECContentSignerBuilder.createSigner		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
@@ -9422,8 +9422,8 @@ org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder		signature			
 org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder.build		signature	verify		primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder.setContext		signature	configure		primitive=signature;algorithm=runtime-value	symbol
 org.bouncycastle.operator.jcajce	JcaContentVerifierProviderBuilder.setProvider		library				symbol
-org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder		hash			primitive=hash;algorithm=set-elsewhere	symbol
-org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder.build		hash			primitive=hash;algorithm=set-elsewhere	symbol
+org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
+org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder.build		hash			primitive=hash;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder.setHelper		library				symbol
 org.bouncycastle.operator.jcajce	JcaDigestCalculatorProviderBuilder.setProvider		library				symbol
 org.bouncycastle.operator.jcajce	JceAsymmetricKeyUnwrapper		public-key encryption			primitive=public-key-encryption;algorithm=selected-by-argument:1	symbol
@@ -9498,20 +9498,20 @@ org.bouncycastle.pkcs	PKCS10CertificationRequestBuilder.setAttribute		library			
 org.bouncycastle.pkcs	PKCS10CertificationRequestBuilder.setLeaveOffEmptyAttributes		library				prefix:PKCS10CertificationRequestBuilder.
 org.bouncycastle.pkcs	PKCS12MacCalculatorBuilder	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12MacCalculatorBuilder.build	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
-org.bouncycastle.pkcs	PKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.pkcs	PKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.pkcs	PKCS12MacCalculatorBuilderProvider	HMAC	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12MacCalculatorBuilderProvider.get	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12PfxPdu		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12PfxPdu.getContentInfos		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	prefix:PKCS12PfxPdu.
 org.bouncycastle.pkcs	PKCS12PfxPdu.getEncoded		private key	serialize		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
-org.bouncycastle.pkcs	PKCS12PfxPdu.getMacAlgorithmID		MAC	inspect		primitive=mac;algorithm=runtime-value;material_format=pkcs12	symbol
-org.bouncycastle.pkcs	PKCS12PfxPdu.hasMac		MAC	inspect		primitive=mac;algorithm=runtime-value;material_format=pkcs12	symbol
-org.bouncycastle.pkcs	PKCS12PfxPdu.isMacValid		MAC	verify		primitive=mac;algorithm=runtime-value;material_format=pkcs12	symbol
+org.bouncycastle.pkcs	PKCS12PfxPdu.getMacAlgorithmID		MAC	inspect		primitive=mac;algorithm=runtime-value;basis=symmetric;material_format=pkcs12	symbol
+org.bouncycastle.pkcs	PKCS12PfxPdu.hasMac		MAC	inspect		primitive=mac;algorithm=runtime-value;basis=symmetric;material_format=pkcs12	symbol
+org.bouncycastle.pkcs	PKCS12PfxPdu.isMacValid		MAC	verify		primitive=mac;algorithm=runtime-value;basis=symmetric;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12PfxPdu.toASN1Structure		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	prefix:PKCS12PfxPdu.
 org.bouncycastle.pkcs	PKCS12PfxPduBuilder		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12PfxPduBuilder.addData		private key	configure		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12PfxPduBuilder.addEncryptedData			encrypt		primitive=aead,block-cipher,stream-cipher;algorithm=selected-by-argument:1;material_format=pkcs12	symbol
-org.bouncycastle.pkcs	PKCS12PfxPduBuilder.build		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;material_format=pkcs12	symbol
+org.bouncycastle.pkcs	PKCS12PfxPduBuilder.build		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12SafeBag		private key			algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 org.bouncycastle.pkcs	PKCS12SafeBag.friendlyNameAttribute		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	prefix:PKCS12SafeBag.
 org.bouncycastle.pkcs	PKCS12SafeBag.getAttributes		private key	inspect		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	prefix:PKCS12SafeBag.
@@ -9560,7 +9560,7 @@ org.bouncycastle.pkcs.bc	BcPKCS10CertificationRequestBuilder.setAttribute		libra
 org.bouncycastle.pkcs.bc	BcPKCS10CertificationRequestBuilder.setLeaveOffEmptyAttributes		library				prefix:BcPKCS10CertificationRequestBuilder.
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.build	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
-org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilderProvider	HMAC	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12MacCalculatorBuilderProvider.get	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
@@ -9571,7 +9571,7 @@ org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder.build		block cipher	e
 org.bouncycastle.pkcs.bc	BcPKCS12PBEOutputEncryptorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder	PBMAC1	MAC			primitive=mac;hash=runtime-value;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder.build	PBMAC1	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
-org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilderProvider	PBMAC1	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.bc	BcPKCS12PBMac1CalculatorBuilderProvider.get	PBMAC1	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	JcaPKCS10CertificationRequest		CSR			algorithm=runtime-value;related_material=certificate-signing-request	symbol
@@ -9621,7 +9621,7 @@ org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorProviderBuilder.build	PBMAC1	MAC
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorProviderBuilder.setProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder	HMAC	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.build	HMAC	MAC			primitive=mac;hash=selected-by-receiver;material_format=pkcs12	symbol
-org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver	symbol
+org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.getDigestAlgorithmIdentifier		hash	inspect		primitive=hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.setIterationCount	PKCS12-KDF	KDF	configure		primitive=kdf	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilder.setProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCS12MacCalculatorBuilderProvider	HMAC	MAC			primitive=mac;hash=set-elsewhere;material_format=pkcs12	symbol
@@ -9634,7 +9634,7 @@ org.bouncycastle.pkcs.jcajce	JcePKCSPBEInputDecryptorProviderBuilder.setProvider
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEInputDecryptorProviderBuilder.setTryWrongPKCS12Zero		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder					primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.build			encrypt		primitive=block-cipher,stream-cipher;algorithm=set-elsewhere	symbol
-org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=set-elsewhere	symbol
+org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=set-elsewhere;basis=symmetric	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setKeySizeProvider		library				symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setPRF	PBKDF2	KDF	configure		primitive=kdf;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePKCSPBEOutputEncryptorBuilder.setProvider		library				symbol
@@ -9653,29 +9653,29 @@ org.bouncycastle.cert.plants.bc	BcMTCCosigner #1 table bc-mtc-signatures		signat
 org.bouncycastle.cert.plants.bc	BcMTCSignatureVerifier #1 table bc-mtc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.plants.jcajce	JcaMTCCosigner.Builder.build #1 table bc-mtc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.cert.plants.jcajce	JcaMTCSignatureVerifier.Builder.build #1 table bc-mtc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest #1 128	cSHAKE128	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.digests	CSHAKEDigest #1 256	cSHAKE256	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.digests	KeccakDigest #1 224	Keccak-224	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	KeccakDigest #1 256	Keccak-256	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	KeccakDigest #1 384	Keccak-384	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	KeccakDigest #1 512	Keccak-512	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	ParallelHash #1 128	ParallelHash128	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	ParallelHash #1 256	ParallelHash256	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA3Digest #1 224	SHA3-224	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA3Digest #1 256	SHA3-256	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA3Digest #1 384	SHA3-384	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA3Digest #1 512	SHA3-512	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest #1 224	SHA-512-224	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHA512tDigest #1 256	SHA-512-256	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest #1 128	SHAKE128	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.digests	SHAKEDigest #1 256	SHAKE256	XOF			primitive=xof	symbol
-org.bouncycastle.crypto.digests	TupleHash #1 128	TupleHash128	hash			primitive=hash	symbol
-org.bouncycastle.crypto.digests	TupleHash #1 256	TupleHash256	hash			primitive=hash	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest #1 128	cSHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	CSHAKEDigest #1 256	cSHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest #1 224	Keccak-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest #1 256	Keccak-256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest #1 384	Keccak-384	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	KeccakDigest #1 512	Keccak-512	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash #1 128	ParallelHash128	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	ParallelHash #1 256	ParallelHash256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest #1 224	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest #1 256	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest #1 384	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA3Digest #1 512	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest #1 224	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHA512tDigest #1 256	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest #1 128	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	SHAKEDigest #1 256	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash #1 128	TupleHash128	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.crypto.digests	TupleHash #1 256	TupleHash256	hash			primitive=hash;basis=symmetric	symbol
 org.bouncycastle.crypto.ec	CustomNamedCurves.getByName #1 table bc-custom-curves		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.ec	CustomNamedCurves.getByNameLazy #1 table bc-custom-curves		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.ec	CustomNamedCurves.getOID #1 table bc-custom-curves		domain parameters	inspect		curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.engines	RijndaelEngine #1 128	AES	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.generators	BaseKDFBytesGenerator #1 1	ANSI-KDF	KDF			primitive=kdf;hash=selected-by-argument:2	symbol
+org.bouncycastle.crypto.generators	BaseKDFBytesGenerator #1 1	ANSI-KDF	KDF			primitive=kdf;hash=selected-by-argument:2;basis=symmetric	symbol
 org.bouncycastle.crypto.generators	CramerShoupParametersGenerator.init #1 integer → key_bits		domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.generators	DHParametersGenerator.init #1 integer → key_bits	FFDH	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.generators	DSAParametersGenerator.init #1 integer → key_bits	DSA	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
@@ -9684,14 +9684,14 @@ org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.init #1 integer �
 org.bouncycastle.crypto.hpke	AEAD #1 table bc-hpke-aeads		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.hpke	HPKE #2 table bc-hpke-kems	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.hpke	HPKE #3 table bc-hpke-kdfs	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
-org.bouncycastle.crypto.macs	KMAC #1 128	KMAC128	MAC			primitive=mac	symbol
-org.bouncycastle.crypto.macs	KMAC #1 256	KMAC256	MAC			primitive=mac	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.macs	KMAC #1 128	KMAC128	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.crypto.macs	KMAC #1 256	KMAC256	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
 org.bouncycastle.crypto.params	DSAParameterGenerationParameters #1 integer → key_bits	DSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.params	RC2Parameters #2 integer → key_bits	RC2	secret key			key_bits=selected-by-argument:2;related_material=secret-key	symbol
 org.bouncycastle.crypto.params	RSAKeyGenerationParameters #3 integer → key_bits	RSA				primitive=kem,public-key-encryption,signature;key_bits=selected-by-argument:3	symbol
@@ -9699,20 +9699,20 @@ org.bouncycastle.crypto.prng	SP800SecureRandomBuilder.buildCTR #2 integer → ke
 org.bouncycastle.crypto.prng.drbg	CTRSP800DRBG #2 integer → key_bits	CTR_DRBG	RNG			primitive=rng;key_bits=selected-by-argument:2	symbol
 org.bouncycastle.crypto.util	SSHNamedCurves.getByName #1 table bc-ssh-curves		domain parameters	inspect		curve=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.util	SSHNamedCurves.getParameters #1 table bc-ssh-curves		domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 224	Keccak-224	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 256	Keccak-256	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 384	Keccak-384	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 512	Keccak-512	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash #1 128	ParallelHash128	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash #1 256	ParallelHash256	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 224	SHA3-224	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 256	SHA3-256	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 384	SHA3-384	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 512	SHA3-512	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE #1 128	SHAKE128	XOF			primitive=xof	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE #1 256	SHAKE256	XOF			primitive=xof	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash #1 128	TupleHash128	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash #1 256	TupleHash256	hash			primitive=hash	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 224	Keccak-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 256	Keccak-256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 384	Keccak-384	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak #1 512	Keccak-512	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash #1 128	ParallelHash128	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestParallelHash #1 256	ParallelHash256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 224	SHA3-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 256	SHA3-256	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 384	SHA3-384	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHA3 #1 512	SHA3-512	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE #1 128	SHAKE128	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestSHAKE #1 256	SHAKE256	XOF			primitive=xof;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash #1 128	TupleHash128	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA3.DigestTupleHash #1 256	TupleHash256	hash			primitive=hash;basis=symmetric	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.HashMacSHA3 #1 224	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.HashMacSHA3 #1 256	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.HashMacSHA3 #1 384	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
@@ -9727,8 +9727,8 @@ org.bouncycastle.jcajce.provider.digest	SHA3.KeyGeneratorSHA3 #1 224	HMAC-SHA3-2
 org.bouncycastle.jcajce.provider.digest	SHA3.KeyGeneratorSHA3 #1 256	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.KeyGeneratorSHA3 #1 384	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
 org.bouncycastle.jcajce.provider.digest	SHA3.KeyGeneratorSHA3 #1 512	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT #1 224	SHA-512-224	hash			primitive=hash	symbol
-org.bouncycastle.jcajce.provider.digest	SHA512.DigestT #1 256	SHA-512-256	hash			primitive=hash	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT #1 224	SHA-512-224	hash			primitive=hash;basis=symmetric	symbol
+org.bouncycastle.jcajce.provider.digest	SHA512.DigestT #1 256	SHA-512-256	hash			primitive=hash;basis=symmetric	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec #1 0	Argon2d	password			key_bits=runtime-value;related_material=password	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec #1 1	Argon2i	password			key_bits=runtime-value;related_material=password	symbol
 org.bouncycastle.jcajce.spec	Argon2KeySpec #1 2	Argon2id	password			key_bits=runtime-value;related_material=password	symbol
@@ -9821,10 +9821,10 @@ org.bouncycastle.openssl	PEMDecryptorProvider.get #1 table bc-pem-ciphers		block
 org.bouncycastle.openssl.bc	BcPEMDecryptorProvider.get #1 table bc-pem-ciphers		block cipher	decrypt		primitive=block-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;material_format=pem	symbol
 org.bouncycastle.openssl.jcajce	JcePEMEncryptorBuilder #1 table bc-pem-ciphers		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;material_format=pem	symbol
 org.bouncycastle.operator	DefaultDigestAlgorithmIdentifierFinder.find #1 table bc-digests					primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.operator	DefaultMacAlgorithmIdentifierFinder.find #1 table bc-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	DefaultMacAlgorithmIdentifierFinder.find #1 table bc-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	DefaultSignatureAlgorithmIdentifierFinder.find #1 table bc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	DigestAlgorithmIdentifierFinder.find #1 table bc-digests					primitive=selected-by-argument:1;algorithm=selected-by-argument:1	symbol
-org.bouncycastle.operator	MacAlgorithmIdentifierFinder.find #1 table bc-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	MacAlgorithmIdentifierFinder.find #1 table bc-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 org.bouncycastle.operator	SignatureAlgorithmIdentifierFinder.find #1 table bc-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator.jcajce	JcaContentSignerBuilder #1 table jca-signatures		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	JcePBMac1CalculatorBuilder #1 table bc-pbmac1-hmacs	PBMAC1	MAC			primitive=mac;hash=selected-by-argument:1;material_format=pkcs12	symbol
@@ -10024,17 +10024,17 @@ org.bouncycastle.crypto.hpke	table bc-hpke-kems: 17	HPKE-P-384	public-key encryp
 org.bouncycastle.crypto.hpke	table bc-hpke-kems: 18	HPKE-P-521	public-key encryption		256	primitive=public-key-encryption;curve=P-521;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.hpke	table bc-hpke-kems: 32	HPKE-Curve25519	public-key encryption		128	primitive=public-key-encryption;curve=Curve25519;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.hpke	table bc-hpke-kems: 33	HPKE-Curve448	public-key encryption		224	primitive=public-key-encryption;curve=Curve448;hash=selected-by-argument:3	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha256'	HMAC-SHA-256	MAC			primitive=mac	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha3-224'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha3-256'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha3-384'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha3-512'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha384'	HMAC-SHA-384	MAC			primitive=mac	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha512'	HMAC-SHA-512	MAC			primitive=mac	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha512-224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224	symbol
-org.bouncycastle.operator	table bc-macs: 'hmacsha512-256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha224'	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha256'	HMAC-SHA-256	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha3-224'	HMAC-SHA3-224	MAC			primitive=mac;hash=SHA3-224;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha3-256'	HMAC-SHA3-256	MAC			primitive=mac;hash=SHA3-256;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha3-384'	HMAC-SHA3-384	MAC			primitive=mac;hash=SHA3-384;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha3-512'	HMAC-SHA3-512	MAC			primitive=mac;hash=SHA3-512;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha384'	HMAC-SHA-384	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha512'	HMAC-SHA-512	MAC			primitive=mac;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha512-224'	HMAC-SHA-512-224	MAC			primitive=mac;hash=SHA-512-224;basis=symmetric	symbol
+org.bouncycastle.operator	table bc-macs: 'hmacsha512-256'	HMAC-SHA-512-256	MAC			primitive=mac;hash=SHA-512-256;basis=symmetric	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P256-SHA256'	ECDSA-P-256-SHA-256	signature		128	primitive=signature;curve=P-256;hash=SHA-256	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P384-SHA384'	ECDSA-P-384-SHA-384	signature		192	primitive=signature;curve=P-384;hash=SHA-384	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'Ed25519'	Ed25519	signature		128	primitive=signature	symbol

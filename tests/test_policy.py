@@ -962,13 +962,25 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
             ("ParseCRL", RUNTIME),
         ]
     ],
-    # An unknown algorithm with only symmetric primitives is quantum-safe.
+    # An unknown algorithm whose library uses only symmetric ones for it is
+    # quantum-safe; without that, its quantum safety is unknown.
     (
         48,
-        {"primitive": "kdf", "algorithm": {"unknown": "set-elsewhere"}},
+        {
+            "primitive": "kdf",
+            "algorithm": {"unknown": "set-elsewhere"},
+            "basis": "symmetric",
+        },
         ("unknown", unknown_by_name(SET_ELSEWHERE)),
         OK,
         OK,
+    ),
+    (
+        49,
+        {"primitive": "kdf", "algorithm": {"unknown": "set-elsewhere"}},
+        ("unknown", unknown_by_name(SET_ELSEWHERE)),
+        OK,
+        ("unknown", {"QUANTUM-VULNERABLE": {"quantum_safe": SET_ELSEWHERE}}),
     ),
 ]
 

@@ -145,8 +145,6 @@ Derived: TypeAlias = T | frozenset[T] | Unknown | None
 # The facts the registry lists as an algorithm's parameters.
 PARAMETERS = ("mode", "padding", "key_bits", "curve", "group", "hash")
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
-# Every algorithm with these primitives is symmetric and quantum-safe.
-SYMMETRIC_PRIMITIVES = frozenset({"hash", "xof", "kdf", "mac", "rng", "password-hash"})
 
 
 @dataclass(frozen=True)
@@ -161,6 +159,9 @@ class Classification:
     curve: Single | None = None
     group: Single | None = None
     hash: Single | None = None
+    # Stated where the algorithm is unknown but the library uses only
+    # symmetric algorithms for the use (OpenSSL's RAND).
+    basis: Single | None = None
     protocol: Single | None = None
     version: Single | None = None
     related_material: Single | None = None
@@ -182,15 +183,19 @@ class Classification:
     def family(self, registry: Registry) -> Derived[str]:
         return _over_algorithms(self.algorithm, lambda a: registry.algorithm(a).family)
 
-    def basis(self, registry: Registry) -> Derived[str]:
+    def resolved_basis(self, registry: Registry) -> Derived[str]:
+        """
+        The basis of the algorithm, or the one stated for an unknown
+        algorithm; of a curve or group when there is no algorithm.
+        """
         if self.algorithm is None or self._by_parameter():
             if isinstance(self.curve, str):
                 return registry.curve(self.curve).basis
             if isinstance(self.group, str):
                 return "finite-field"
             return None
-        if self._symmetric_by_primitive():
-            return "symmetric"
+        if isinstance(self.algorithm, Unknown) and isinstance(self.basis, str):
+            return self.basis
         return _over_algorithms(
             self.algorithm, lambda a: _single(registry.algorithm(a).basis)
         )
@@ -201,7 +206,7 @@ class Classification:
             if isinstance(self.curve, str) or isinstance(self.group, str):
                 return False
             return None
-        if self._symmetric_by_primitive():
+        if isinstance(self.algorithm, Unknown) and self.basis == "symmetric":
             return True
         return _over_algorithms(
             self.algorithm, lambda a: self._quantum_safe_of(registry, a)
@@ -217,23 +222,6 @@ class Classification:
         if not algorithm.is_family or not values:
             return algorithm.quantum_safe
         return _single(frozenset(values))
-
-    def _symmetric_by_primitive(self) -> bool:
-        """
-        Whether an unknown algorithm is symmetric because of its primitives:
-        hashing, deriving keys or generating random numbers is symmetric
-        whatever the algorithm. An `aead` is not: NaCl-box is on a curve.
-        """
-        primitives = (
-            frozenset({self.primitive})
-            if isinstance(self.primitive, str)
-            else self.primitive
-        )
-        return (
-            isinstance(self.algorithm, Unknown)
-            and isinstance(primitives, frozenset)
-            and primitives <= SYMMETRIC_PRIMITIVES
-        )
 
     def _of_variants(
         self, registry: Registry, id: str, fact: Callable[[Algorithm], T]
@@ -346,7 +334,7 @@ class Classification:
             "group": self.group,
             "hash": self.hash,
             "security_bits": self.security_bits(registry),
-            "basis": self.basis(registry),
+            "basis": self.resolved_basis(registry),
             "quantum_safe": self.quantum_safe(registry),
             "protocol": self.protocol,
             "version": self.version,
@@ -680,6 +668,7 @@ FACT_ASSET_TYPES = {
     "curve": ("algorithm", "related-crypto-material"),
     "hash": ("algorithm", "related-crypto-material", "certificate"),
     "group": ("algorithm", "related-crypto-material"),
+    "basis": ("algorithm",),
     "material_format": ("related-crypto-material", "algorithm", "certificate"),
     "protocol": ("protocol",),
     "version": ("protocol",),
@@ -1035,6 +1024,11 @@ def _check_facts(
             )
     _check_primitive(data, asset_type, algorithms, registry, where)
     _check_parameters(data, algorithms, registry, where, value)
+    basis = data.get("basis")
+    if isinstance(basis, str):
+        for id in algorithms:
+            if basis not in registry.algorithm(id).basis:
+                raise CatalogError(f"{where}.basis: '{basis}' is not a basis of '{id}'")
 
 
 def _check_primitive(

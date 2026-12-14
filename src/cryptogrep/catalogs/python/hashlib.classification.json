@@ -409,7 +409,8 @@
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "HASH.copy": {
                     "note": "copies the hash state; the object it copies is the use"
@@ -419,6 +420,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HASH.hexdigest": {
@@ -426,6 +428,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HASH.update": {
@@ -433,13 +436,15 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HASHXOF": {
                     "primitive": "xof",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "HASHXOF.copy": {
                     "note": "copies the hash state; the object it copies is the use"
@@ -449,6 +454,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HASHXOF.hexdigest": {
@@ -456,6 +462,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "HASHXOF.update": {
@@ -463,6 +470,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "_HashObjectWithOptionalLength": {
@@ -472,7 +480,8 @@
                     ],
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "_HashObjectWithOptionalLength.copy": {
                     "note": "copies the hash state; the object it copies is the use"
@@ -485,6 +494,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "_HashObjectWithOptionalLength.hexdigest": {
@@ -495,6 +505,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "_HashObjectWithOptionalLength.update": {
@@ -505,6 +516,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 }
             }
@@ -605,6 +617,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 2
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "note": "argument 2 is a hash name or a constructor such as hashlib.sha256",
                     "arguments": {
@@ -627,6 +640,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "hash",
                     "arguments": {
                         "1": {

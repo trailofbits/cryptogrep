@@ -114,6 +114,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "note": "identifies a hash function; in a conversion, argument 1 names it by its number",
                     "arguments": {
                         "1": {
@@ -184,6 +185,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Hash.HashFunc": {
@@ -191,6 +193,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Hash.New": {
@@ -198,6 +201,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "Hash.Size": {
@@ -205,6 +209,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Hash.String": {
@@ -212,6 +217,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Decapsulator": {
@@ -345,6 +351,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "PrivateKey": {
@@ -1399,6 +1406,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "Prime": {
@@ -1407,6 +1415,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "operation": "generate-random"
                 },
                 "Reader": {
@@ -4844,6 +4853,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "an HPKE KDF"
                 },
                 "KDF.ID": {
@@ -4851,6 +4861,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "HKDFSHA256": {
@@ -4997,6 +5008,7 @@
                         "unknown": "selected-by-argument",
                         "argument": 1
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-argument",
                         "argument": 1
@@ -5840,13 +5852,15 @@
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "Hash.BlockSize": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Hash.Reset": {
@@ -5865,6 +5879,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Hash.Sum": {
@@ -5893,13 +5908,15 @@
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "Cloner.Clone": {
                     "primitive": "hash",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "note": "copies the hash state"
                 },
                 "Cloner.BlockSize": {
@@ -5907,6 +5924,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Cloner.Reset": {
@@ -5925,6 +5943,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "Cloner.Sum": {
@@ -6051,13 +6070,15 @@
                     "primitive": "xof",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
-                    }
+                    },
+                    "basis": "symmetric"
                 },
                 "XOF.BlockSize": {
                     "primitive": "xof",
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "inspect"
                 },
                 "XOF.Read": {
@@ -6065,6 +6086,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "XOF.Reset": {
@@ -6072,6 +6094,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 },
                 "XOF.Write": {
@@ -6079,6 +6102,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "operation": "hash"
                 }
             }

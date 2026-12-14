@@ -368,7 +368,7 @@ cryptography.hazmat.primitives.asymmetric.rsa	rsa_crt_iqmp	RSA	private key			key
 cryptography.hazmat.primitives.asymmetric.rsa	rsa_recover_prime_factors	RSA	private key			key_bits=runtime-value;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.rsa	rsa_recover_private_exponent	RSA	private key			key_bits=runtime-value;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.utils	NoDigestInfo		library				symbol
-cryptography.hazmat.primitives.asymmetric.utils	Prehashed		hash			primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.asymmetric.utils	Prehashed		hash			primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 cryptography.hazmat.primitives.asymmetric.utils	decode_dss_signature	DSA or ECDSA	signature value	parse		related_material=signature;material_format=der	symbol
 cryptography.hazmat.primitives.asymmetric.utils	encode_dss_signature	DSA or ECDSA	signature value	serialize		related_material=signature;material_format=der	symbol
 cryptography.hazmat.primitives.asymmetric.x25519	X25519PrivateKey	X25519	private key		128	related_material=private-key	symbol
@@ -481,25 +481,25 @@ cryptography.hazmat.primitives.ciphers.modes	ModeWithTweak		block cipher			primi
 cryptography.hazmat.primitives.ciphers.modes	ModeWithTweak.validate_for_algorithm		library				symbol
 cryptography.hazmat.primitives.ciphers.modes	XTS		block cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=xts	symbol
 cryptography.hazmat.primitives.ciphers.modes	XTS.validate_for_algorithm		library				symbol
-cryptography.hazmat.primitives.cmac	CMAC		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.cmac	CMAC		MAC	authenticate		primitive=mac;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;basis=symmetric	symbol
 cryptography.hazmat.primitives.cmac	CMAC.copy		library				symbol
-cryptography.hazmat.primitives.cmac	CMAC.finalize		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-cryptography.hazmat.primitives.cmac	CMAC.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
-cryptography.hazmat.primitives.cmac	CMAC.verify		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver	symbol
+cryptography.hazmat.primitives.cmac	CMAC.finalize		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.cmac	CMAC.update		MAC	authenticate		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.cmac	CMAC.verify		MAC	verify		primitive=mac;algorithm=selected-by-receiver;key_bits=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.constant_time	bytes_eq		utility	compare			symbol
 cryptography.hazmat.primitives.hashes	BLAKE2b	BLAKE2b	hash			primitive=hash	symbol
 cryptography.hazmat.primitives.hashes	BLAKE2s	BLAKE2s	hash			primitive=hash	symbol
-cryptography.hazmat.primitives.hashes	ExtendableOutputFunction		XOF			primitive=xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	Hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hashes	ExtendableOutputFunction		XOF			primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	Hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 cryptography.hazmat.primitives.hashes	Hash.copy		library				symbol
-cryptography.hazmat.primitives.hashes	Hash.finalize			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	Hash.hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
-cryptography.hazmat.primitives.hashes	Hash.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	HashAlgorithm					primitive=hash,xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	HashContext					primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	Hash.finalize			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	Hash.hash			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	Hash.update			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	HashAlgorithm					primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	HashContext					primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.hashes	HashContext.copy		library				symbol
-cryptography.hazmat.primitives.hashes	HashContext.finalize			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	HashContext.update			hash		primitive=hash,xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	HashContext.finalize			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	HashContext.update			hash		primitive=hash,xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.hashes	MD5	MD5	hash			primitive=hash	symbol
 cryptography.hazmat.primitives.hashes	SHA1	SHA-1	hash			primitive=hash	symbol
 cryptography.hazmat.primitives.hashes	SHA224	SHA-224	hash			primitive=hash	symbol
@@ -517,10 +517,10 @@ cryptography.hazmat.primitives.hashes	SHAKE128.xof	SHAKE128	XOF			primitive=xof	
 cryptography.hazmat.primitives.hashes	SHAKE256	SHAKE256	XOF			primitive=xof	symbol
 cryptography.hazmat.primitives.hashes	SHAKE256.xof	SHAKE256	XOF			primitive=xof	symbol
 cryptography.hazmat.primitives.hashes	SM3	SM3	hash			primitive=hash	symbol
-cryptography.hazmat.primitives.hashes	XOFHash		XOF	hash		primitive=xof;algorithm=selected-by-argument:1	symbol
+cryptography.hazmat.primitives.hashes	XOFHash		XOF	hash		primitive=xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 cryptography.hazmat.primitives.hashes	XOFHash.copy		library				symbol
-cryptography.hazmat.primitives.hashes	XOFHash.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.hashes	XOFHash.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hashes	XOFHash.squeeze		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.hashes	XOFHash.update		XOF	hash		primitive=xof;algorithm=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.hmac	HMAC	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.hmac	HMAC.copy		library				symbol
 cryptography.hazmat.primitives.hmac	HMAC.finalize	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	symbol
@@ -530,7 +530,7 @@ cryptography.hazmat.primitives.hpke	AEAD		AEAD			primitive=aead;algorithm=select
 cryptography.hazmat.primitives.hpke	AEAD.AES_128_GCM	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
 cryptography.hazmat.primitives.hpke	AEAD.AES_256_GCM	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
 cryptography.hazmat.primitives.hpke	AEAD.CHACHA20_POLY1305	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
-cryptography.hazmat.primitives.hpke	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.hpke	KDF		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA256	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
 cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA384	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
 cryptography.hazmat.primitives.hpke	KDF.HKDF_SHA512	HKDF-SHA-512	KDF			primitive=kdf;hash=SHA-512	symbol
@@ -555,10 +555,10 @@ cryptography.hazmat.primitives.hpke	MLKEM768X25519PublicKey	X-Wing	public key			
 cryptography.hazmat.primitives.hpke	Suite	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.hpke	Suite.decrypt	HPKE	public-key encryption	decrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
 cryptography.hazmat.primitives.hpke	Suite.encrypt	HPKE	public-key encryption	encrypt		primitive=public-key-encryption;curve=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive_into		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver	symbol
-cryptography.hazmat.primitives.kdf	KeyDerivationFunction.verify		KDF	verify		primitive=kdf;algorithm=selected-by-receiver	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction		KDF			primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.derive_into		KDF	derive-key		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
+cryptography.hazmat.primitives.kdf	KeyDerivationFunction.verify		KDF	verify		primitive=kdf;algorithm=selected-by-receiver;basis=symmetric	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2d	Argon2d	KDF	derive-key		primitive=kdf	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive	Argon2d	KDF	derive-key		primitive=kdf	symbol
 cryptography.hazmat.primitives.kdf.argon2	Argon2d.derive_into	Argon2d	KDF	derive-key		primitive=kdf	symbol
@@ -700,7 +700,7 @@ cryptography.hazmat.primitives.serialization	load_pem_public_key		public key	par
 cryptography.hazmat.primitives.serialization	load_ssh_private_key		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=openssh	symbol
 cryptography.hazmat.primitives.serialization	load_ssh_public_identity		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
 cryptography.hazmat.primitives.serialization	load_ssh_public_key		public key	parse		algorithm=runtime-value;related_material=public-key;material_format=openssh	symbol
-cryptography.hazmat.primitives.serialization	ssh_key_fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.serialization	ssh_key_fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:2;basis=symmetric	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES		library				symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv1SHA1And3KeyTripleDESCBC	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 cryptography.hazmat.primitives.serialization.pkcs12	PBES.PBESv2SHA256AndAES256CBC	PBES2-SHA-256				primitive=block-cipher,kdf;hash=SHA-256	symbol
@@ -782,7 +782,7 @@ cryptography.x509	CRLNumber.public_bytes		library				symbol
 cryptography.x509	CRLReason		library				symbol
 cryptography.x509	CRLReason.public_bytes		library				symbol
 cryptography.x509	Certificate		certificate			algorithm=runtime-value	symbol
-cryptography.x509	Certificate.fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.x509	Certificate.fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 cryptography.x509	Certificate.public_bytes		certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:1	symbol
 cryptography.x509	Certificate.public_key		public key	inspect		algorithm=runtime-value;related_material=public-key	symbol
 cryptography.x509	Certificate.verify_directly_issued_by		certificate	verify		algorithm=runtime-value	symbol
@@ -802,7 +802,7 @@ cryptography.x509	CertificateIssuer.public_bytes		library				symbol
 cryptography.x509	CertificatePolicies		library				symbol
 cryptography.x509	CertificatePolicies.public_bytes		library				symbol
 cryptography.x509	CertificateRevocationList		CRL			algorithm=runtime-value;related_material=certificate-revocation-list	symbol
-cryptography.x509	CertificateRevocationList.fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:1	symbol
+cryptography.x509	CertificateRevocationList.fingerprint		hash	hash		primitive=hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
 cryptography.x509	CertificateRevocationList.get_revoked_certificate_by_serial_number		CRL	inspect		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 cryptography.x509	CertificateRevocationList.is_signature_valid		CRL	verify		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
 cryptography.x509	CertificateRevocationList.public_bytes		CRL	serialize		algorithm=runtime-value;related_material=certificate-revocation-list;material_format=selected-by-argument:1	symbol
@@ -1009,8 +1009,8 @@ cryptography.x509.ocsp	OCSPCertStatus.UNKNOWN	OCSP	protocol			protocol=ocsp	pref
 cryptography.x509.ocsp	OCSPRequest	OCSP	protocol			protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPRequest.public_bytes	OCSP	protocol	serialize		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPRequestBuilder	OCSP	protocol	configure		protocol=ocsp	symbol
-cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate		hash	hash		primitive=hash;algorithm=selected-by-argument:3	symbol
-cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate_by_hash		hash	configure		primitive=hash;algorithm=selected-by-argument:4	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate		hash	hash		primitive=hash;algorithm=selected-by-argument:3;basis=symmetric	symbol
+cryptography.x509.ocsp	OCSPRequestBuilder.add_certificate_by_hash		hash	configure		primitive=hash;algorithm=selected-by-argument:4;basis=symmetric	symbol
 cryptography.x509.ocsp	OCSPRequestBuilder.add_extension	OCSP	protocol	configure		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPRequestBuilder.build	OCSP	protocol	serialize		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponderEncoding	OCSP	protocol			protocol=ocsp	symbol
@@ -1020,8 +1020,8 @@ cryptography.x509.ocsp	OCSPResponse	OCSP	protocol			protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponse.public_bytes	OCSP	protocol	serialize		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponseBuilder	OCSP	protocol	configure		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponseBuilder.add_extension	OCSP	protocol	configure		protocol=ocsp	symbol
-cryptography.x509.ocsp	OCSPResponseBuilder.add_response		hash	hash		primitive=hash;algorithm=selected-by-argument:3	symbol
-cryptography.x509.ocsp	OCSPResponseBuilder.add_response_by_hash		hash	configure		primitive=hash;algorithm=selected-by-argument:4	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.add_response		hash	hash		primitive=hash;algorithm=selected-by-argument:3;basis=symmetric	symbol
+cryptography.x509.ocsp	OCSPResponseBuilder.add_response_by_hash		hash	configure		primitive=hash;algorithm=selected-by-argument:4;basis=symmetric	symbol
 cryptography.x509.ocsp	OCSPResponseBuilder.build_unsuccessful	OCSP	protocol			protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponseBuilder.certificates	OCSP	protocol	configure		protocol=ocsp	symbol
 cryptography.x509.ocsp	OCSPResponseBuilder.responder_id	OCSP	protocol	configure		protocol=ocsp	symbol
@@ -1128,9 +1128,9 @@ cryptography.hazmat.primitives.ciphers.aead	AESOCB3.generate_key #1 integer → 
 cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 256	AES-128-SIV	AEAD	generate-key	128	primitive=aead;key_bits=256	symbol
 cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 384	AES-192-SIV	AEAD	generate-key	192	primitive=aead;key_bits=384	symbol
 cryptography.hazmat.primitives.ciphers.aead	AESSIV.generate_key #1 512	AES-256-SIV	AEAD	generate-key	256	primitive=aead;key_bits=512	symbol
-cryptography.hazmat.primitives.cmac	CMAC #1 AES	AES-CMAC	MAC	authenticate		primitive=mac;key_bits=selected-by-argument:1	symbol
-cryptography.hazmat.primitives.cmac	CMAC #1 AES128	AES-128-CMAC	MAC	authenticate	128	primitive=mac;key_bits=128	symbol
-cryptography.hazmat.primitives.cmac	CMAC #1 AES256	AES-256-CMAC	MAC	authenticate	256	primitive=mac;key_bits=256	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES	AES-CMAC	MAC	authenticate		primitive=mac;key_bits=selected-by-argument:1;basis=symmetric	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES128	AES-128-CMAC	MAC	authenticate	128	primitive=mac;key_bits=128;basis=symmetric	symbol
+cryptography.hazmat.primitives.cmac	CMAC #1 AES256	AES-256-CMAC	MAC	authenticate	256	primitive=mac;key_bits=256;basis=symmetric	symbol
 cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PrivateKey.private_bytes #2 table private-formats	Composite-ML-DSA	private key	serialize		related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.serialization	MLDSA44Ed25519PublicKey.public_bytes #2 table public-formats	Composite-ML-DSA	public key	serialize		related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.serialization.pkcs7	serialize_certificates #2 table encodings		certificate	serialize		algorithm=runtime-value;material_format=selected-by-argument:2	symbol

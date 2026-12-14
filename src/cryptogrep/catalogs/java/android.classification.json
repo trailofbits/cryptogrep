@@ -207,6 +207,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },
@@ -331,6 +332,7 @@
                     "algorithm": {
                         "unknown": "selected-by-receiver"
                     },
+                    "basis": "symmetric",
                     "hash": {
                         "unknown": "selected-by-receiver"
                     },

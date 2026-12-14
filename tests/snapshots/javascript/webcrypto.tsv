@@ -6,8 +6,8 @@ globalThis	AesKeyAlgorithm		library				symbol
 globalThis	AesKeyGenParams		library				symbol
 globalThis	Algorithm		library				symbol
 globalThis	Crypto		library				symbol
-globalThis	Crypto.getRandomValues		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
-globalThis	Crypto.randomUUID		RNG	generate-random		primitive=rng;algorithm=library-default	symbol
+globalThis	Crypto.getRandomValues		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
+globalThis	Crypto.randomUUID		RNG	generate-random		primitive=rng;algorithm=library-default;basis=symmetric	symbol
 globalThis	Crypto.subtle		library				symbol
 globalThis	CryptoKey		key			algorithm=set-elsewhere;related_material=key	symbol
 globalThis	CryptoKey.algorithm		key	inspect		algorithm=selected-by-receiver;related_material=key	prefix:CryptoKey.
@@ -39,7 +39,7 @@ globalThis	SubtleCrypto.decrypt			decrypt		primitive=aead,block-cipher,public-ke
 globalThis	SubtleCrypto.deriveBits			derive-key		primitive=kdf,key-agreement;algorithm=selected-by-argument:1;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.deriveKey			derive-key		primitive=kdf,key-agreement;algorithm=selected-by-argument:1;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.deriveKey			derive-key		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:3;key_bits=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	SubtleCrypto.digest			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+globalThis	SubtleCrypto.digest			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 globalThis	SubtleCrypto.encrypt			encrypt		primitive=aead,block-cipher,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.exportKey			serialize		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;material_format=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.generateKey			generate-key		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -54,7 +54,7 @@ globalThis	SubtleCrypto.decrypt #1 table webcrypto-ciphers			decrypt		primitive=
 globalThis	SubtleCrypto.deriveBits #1 table webcrypto-derivations			derive-key		primitive=kdf,key-agreement;algorithm=selected-by-argument:1;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.deriveKey #1 table webcrypto-derivations			derive-key		primitive=kdf,key-agreement;algorithm=selected-by-argument:1;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.deriveKey #3 table webcrypto-algorithm			derive-key		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:3;key_bits=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	SubtleCrypto.digest #1 table webcrypto-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:1	symbol
+globalThis	SubtleCrypto.digest #1 table webcrypto-digests			hash		primitive=hash,xof;algorithm=selected-by-argument:1;basis=symmetric	symbol
 globalThis	SubtleCrypto.encrypt #1 table webcrypto-ciphers			encrypt		primitive=aead,block-cipher,public-key-encryption;algorithm=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.exportKey #1 table webcrypto-key-formats			serialize		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;material_format=selected-by-argument:1	symbol
 globalThis	SubtleCrypto.generateKey #1 table webcrypto-algorithm			generate-key		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -110,15 +110,15 @@ globalThis	table webcrypto-derivations: 'hkdf'	HKDF	KDF	derive-key		primitive=kd
 globalThis	table webcrypto-derivations: 'pbkdf2'	PBKDF2	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-derivations: 'x25519'	X25519	key agreement	derive-key	128	primitive=key-agreement;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-derivations: 'x448'	X448	key agreement	derive-key	224	primitive=key-agreement;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-digests: 'cshake128'	cSHAKE128	XOF	hash		primitive=xof	symbol
-globalThis	table webcrypto-digests: 'cshake256'	cSHAKE256	XOF	hash		primitive=xof	symbol
-globalThis	table webcrypto-digests: 'sha-1'	SHA-1	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha-256'	SHA-256	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha-384'	SHA-384	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha-512'	SHA-512	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha3-256'	SHA3-256	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha3-384'	SHA3-384	hash	hash		primitive=hash	symbol
-globalThis	table webcrypto-digests: 'sha3-512'	SHA3-512	hash	hash		primitive=hash	symbol
+globalThis	table webcrypto-digests: 'cshake128'	cSHAKE128	XOF	hash		primitive=xof;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'cshake256'	cSHAKE256	XOF	hash		primitive=xof;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha-1'	SHA-1	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha-256'	SHA-256	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha-384'	SHA-384	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha-512'	SHA-512	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha3-256'	SHA3-256	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha3-384'	SHA3-384	hash	hash		primitive=hash;basis=symmetric	symbol
+globalThis	table webcrypto-digests: 'sha3-512'	SHA3-512	hash	hash		primitive=hash;basis=symmetric	symbol
 globalThis	table webcrypto-key-formats: 'jwk'			serialize		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;material_format=jwk	symbol
 globalThis	table webcrypto-key-formats: 'pkcs8'			serialize		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;material_format=pkcs8	symbol
 globalThis	table webcrypto-key-formats: 'raw'			serialize		primitive=aead,block-cipher,kdf,kem,key-agreement,key-wrap,mac,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:2;material_format=raw	symbol

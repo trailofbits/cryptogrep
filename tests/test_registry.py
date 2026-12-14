@@ -720,10 +720,40 @@ def test_families_cryptogrep_adds() -> None:
         "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
         "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
         "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
-        "HOTP", "TOTP", "none",
+        "HOTP", "TOTP", "none", "CRC-32", "CRC-64", "Adler-32", "FNV",
     )  # fmt: skip
     for id in added:
         assert registry.algorithm(id).is_family, id
+
+
+@pytest.mark.parametrize(
+    ("id", "family"),
+    [
+        ("CRC-32", "CRC-32"),
+        ("CRC-32C", "CRC-32"),
+        ("CRC-32K", "CRC-32"),
+        ("CRC-64", "CRC-64"),
+        ("CRC-64-ISO", "CRC-64"),
+        ("CRC-64-ECMA", "CRC-64"),
+        ("Adler-32", "Adler-32"),
+        ("FNV", "FNV"),
+        ("FNV-1-32", "FNV"),
+        ("FNV-1a-32", "FNV"),
+        ("FNV-1-64", "FNV"),
+        ("FNV-1a-64", "FNV"),
+        ("FNV-1-128", "FNV"),
+        ("FNV-1a-128", "FNV"),
+    ],
+)
+def test_non_cryptographic_hashes(id: str, family: str) -> None:
+    # The checksums behind Go's hash.Hash32 and hash.Hash64.
+    algorithm = default_registry().algorithm(id)
+    assert algorithm.family == family
+    assert (algorithm.primitives, algorithm.basis) == (
+        {"non-cryptographic-hash"},
+        {"symmetric"},
+    )
+    assert algorithm.quantum_safe
 
 
 def test_one_time_passwords() -> None:

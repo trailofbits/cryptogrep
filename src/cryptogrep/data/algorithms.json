@@ -2279,6 +2279,78 @@
             "addition": "NaCl's and libsodium's crypto_box, which CycloneDX does not name",
             "basis": "elliptic-curve"
         },
+        "CRC-32": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash32 (hash/crc32)",
+            "basis": "symmetric",
+            "source": "IEEE 802.3, Clause 3.2.9",
+            "variants": {
+                "CRC-32C": {
+                    "source": "RFC 3720, Section 12.1"
+                },
+                "CRC-32K": {
+                    "source": "Koopman, 32-Bit Cyclic Redundancy Codes for Internet Applications (DSN 2002)"
+                }
+            }
+        },
+        "CRC-64": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash64 (hash/crc64)",
+            "basis": "symmetric",
+            "source": "ISO 3309; ECMA-182",
+            "variants": {
+                "CRC-64-ISO": {
+                    "source": "ISO 3309"
+                },
+                "CRC-64-ECMA": {
+                    "source": "ECMA-182"
+                }
+            }
+        },
+        "Adler-32": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "checksum behind Go's hash.Hash32 (hash/adler32)",
+            "basis": "symmetric",
+            "source": "RFC 1950, Section 2.2"
+        },
+        "FNV": {
+            "primitives": [
+                "non-cryptographic-hash"
+            ],
+            "quantum_safe": true,
+            "addition": "non-cryptographic hash behind Go's hash.Hash32 and hash.Hash64 (hash/fnv)",
+            "basis": "symmetric",
+            "source": "draft-eastlake-fnv",
+            "variants": {
+                "FNV-1-32": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-32": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1-64": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-64": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1-128": {
+                    "source": "draft-eastlake-fnv"
+                },
+                "FNV-1a-128": {
+                    "source": "draft-eastlake-fnv"
+                }
+            }
+        },
         "Tiger": {
             "primitives": [
                 "hash"

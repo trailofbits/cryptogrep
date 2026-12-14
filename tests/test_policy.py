@@ -35,7 +35,7 @@ from cryptogrep.policy import (
     load_policies,
     load_policy,
 )
-from cryptogrep.registry import Registry, default_registry
+from cryptogrep.registry import ALGORITHMS, Registry, default_registry
 from cryptogrep.scanner import BUILTIN_CATALOGS
 
 POLICIES = Path(__file__).parents[1] / "policies"
@@ -686,6 +686,7 @@ UNKNOWN_AGREEMENT = {
     "algorithm": RUNTIME.to_dict(),
     "operation": "derive-key",
 }
+CHECKSUM = {"primitive": "non-cryptographic-hash", "algorithm": RUNTIME.to_dict()}
 UNKNOWN_KEM = {
     "primitive": "kem",
     "algorithm": RUNTIME.to_dict(),
@@ -748,18 +749,31 @@ UNKNOWN_KEM = {
             UNKNOWN_KEM,
             Status.UNKNOWN,
         ),
-        # No algorithm has the primitive: nothing is ruled out.
-        (
-            {"family": "DSA"},
-            {"primitive": "non-cryptographic-hash", "algorithm": RUNTIME.to_dict()},
-            Status.UNKNOWN,
-        ),
+        # A checksum (Go's hash.Hash32) is symmetric and quantum-safe.
+        ({"family": "DSA"}, CHECKSUM, Status.OK),
+        ({"quantum_safe": False}, CHECKSUM, Status.OK),
+        ({"basis": "symmetric"}, CHECKSUM, Status.VIOLATION),
     ],
 )
 def test_flag_unknown_rules_out_algorithms_without_the_primitive(
     when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
 ) -> None:
     assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
+
+
+def test_flag_unknown_rules_out_nothing_if_no_algorithm_has_the_primitive(
+    tmp_path: Path,
+) -> None:
+    data = json.loads(ALGORITHMS.read_text(encoding="utf-8"))
+    families = {
+        id: family
+        for id, family in data["families"].items()
+        if "non-cryptographic-hash" not in family["primitives"]
+    }
+    registry = Registry.from_data(data | {"families": families})
+    policy = custom({"family": "DSA"}, tmp_path, flag_unknown=True)
+    (result,) = Checker([policy], registry).results(make_finding(CHECKSUM))
+    assert result.status is Status.UNKNOWN
 
 
 @pytest.mark.parametrize(

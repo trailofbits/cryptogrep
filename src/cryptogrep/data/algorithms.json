@@ -533,7 +533,12 @@
                 "AES-XTS": {
                     "primitive": "block-cipher",
                     "mode": "xts",
-                    "source": "SP 800-38E"
+                    "strength": "double-length",
+                    "key_sizes": [
+                        256,
+                        512
+                    ],
+                    "source": "SP 800-38E; IEEE 1619"
                 },
                 "AES-CBC-CTS": {
                     "primitive": "block-cipher",

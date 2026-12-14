@@ -409,6 +409,11 @@ def found(data: dict[str, Any]) -> Classification:
             ("AES-256-SIV", "AEAD", "", "256"),
         ),
         ({"primitive": "aead", "algorithm": "AES-SIV"}, ("AES-SIV", "AEAD", "", "")),
+        # So is an AES-XTS key (SP 800-38E).
+        (
+            {"primitive": "block-cipher", "algorithm": "AES-XTS", "key_bits": 512},
+            ("AES-256-XTS", "block cipher", "", "256"),
+        ),
         ({}, ("", "library", "", "")),
         ({"note": "memory management"}, ("", "library", "", "")),
     ],

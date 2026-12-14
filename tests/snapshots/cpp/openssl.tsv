@@ -5218,7 +5218,7 @@ openssl/evp.h	EVP_aes_128_ocb	AES-128-OCB	AEAD		128	primitive=aead;key_bits=128	
 openssl/evp.h	EVP_aes_128_ofb	AES-128-OFB	block cipher		128	primitive=block-cipher;key_bits=128	symbol
 openssl/evp.h	EVP_aes_128_wrap	AES-128-KW	key wrap		128	primitive=key-wrap;key_bits=128	symbol
 openssl/evp.h	EVP_aes_128_wrap_pad	AES-128-KWP	key wrap		128	primitive=key-wrap;key_bits=128	symbol
-openssl/evp.h	EVP_aes_128_xts	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+openssl/evp.h	EVP_aes_128_xts	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=256	symbol
 openssl/evp.h	EVP_aes_192_cbc	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
 openssl/evp.h	EVP_aes_192_ccm	AES-192-CCM	AEAD		192	primitive=aead;key_bits=192	symbol
 openssl/evp.h	EVP_aes_192_cfb	AES-192-CFB	block cipher		192	primitive=block-cipher;key_bits=192	symbol
@@ -5247,7 +5247,7 @@ openssl/evp.h	EVP_aes_256_ocb	AES-256-OCB	AEAD		256	primitive=aead;key_bits=256	
 openssl/evp.h	EVP_aes_256_ofb	AES-256-OFB	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 openssl/evp.h	EVP_aes_256_wrap	AES-256-KW	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/evp.h	EVP_aes_256_wrap_pad	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
-openssl/evp.h	EVP_aes_256_xts	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+openssl/evp.h	EVP_aes_256_xts	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=512	symbol
 openssl/evp.h	EVP_aria_128_cbc	ARIA-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
 openssl/evp.h	EVP_aria_128_ccm	ARIA-128-CCM	AEAD		128	primitive=aead;mode=ccm;key_bits=128	symbol
 openssl/evp.h	EVP_aria_128_cfb	ARIA-128-CFB	block cipher		128	primitive=block-cipher;mode=cfb;key_bits=128	symbol
@@ -5842,7 +5842,7 @@ openssl/obj_mac.h	NID_aes_128_gcm	AES-128-GCM	AEAD		128	primitive=aead;key_bits=
 openssl/obj_mac.h	NID_aes_128_ocb	AES-128-OCB	AEAD		128	primitive=aead;key_bits=128	symbol
 openssl/obj_mac.h	NID_aes_128_ofb128	AES-128-OFB	block cipher		128	primitive=block-cipher;key_bits=128	symbol
 openssl/obj_mac.h	NID_aes_128_siv	AES-128-SIV	AEAD		128	primitive=aead;key_bits=256	symbol
-openssl/obj_mac.h	NID_aes_128_xts	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+openssl/obj_mac.h	NID_aes_128_xts	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=256	symbol
 openssl/obj_mac.h	NID_aes_192_cbc	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
 openssl/obj_mac.h	NID_aes_192_cbc_hmac_sha1	AES-192-CBC-HMAC-SHA-1	AEAD		192	primitive=aead;key_bits=192	symbol
 openssl/obj_mac.h	NID_aes_192_cbc_hmac_sha256	AES-192-CBC-HMAC-SHA-256	AEAD		192	primitive=aead;key_bits=192	symbol
@@ -5869,7 +5869,7 @@ openssl/obj_mac.h	NID_aes_256_gcm	AES-256-GCM	AEAD		256	primitive=aead;key_bits=
 openssl/obj_mac.h	NID_aes_256_ocb	AES-256-OCB	AEAD		256	primitive=aead;key_bits=256	symbol
 openssl/obj_mac.h	NID_aes_256_ofb128	AES-256-OFB	block cipher		256	primitive=block-cipher;key_bits=256	symbol
 openssl/obj_mac.h	NID_aes_256_siv	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
-openssl/obj_mac.h	NID_aes_256_xts	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+openssl/obj_mac.h	NID_aes_256_xts	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=512	symbol
 openssl/obj_mac.h	NID_aria_128_cbc	ARIA-128-CBC	block cipher		128	primitive=block-cipher;mode=cbc;key_bits=128	symbol
 openssl/obj_mac.h	NID_aria_128_ccm	ARIA-128-CCM	AEAD		128	primitive=aead;mode=ccm;key_bits=128	symbol
 openssl/obj_mac.h	NID_aria_128_cfb1	ARIA-128-CFB	block cipher		128	primitive=block-cipher;mode=cfb;key_bits=128	symbol
@@ -12803,8 +12803,8 @@ openssl/evp.h	table evp-ciphers: '1.2.840.113549.3.2'	RC2-CBC	block cipher			pri
 openssl/evp.h	table evp-ciphers: '1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=selected-by-argument:2	symbol
 openssl/evp.h	table evp-ciphers: '1.2.840.113549.3.7'	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
 openssl/evp.h	table evp-ciphers: '1.2.840.113549.3.8'	RC5-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=library-default	symbol
-openssl/evp.h	table evp-ciphers: '1.3.111.2.1619.0.1.1'	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=128	symbol
-openssl/evp.h	table evp-ciphers: '1.3.111.2.1619.0.1.2'	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+openssl/evp.h	table evp-ciphers: '1.3.111.2.1619.0.1.1'	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=256	symbol
+openssl/evp.h	table evp-ciphers: '1.3.111.2.1619.0.1.2'	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=512	symbol
 openssl/evp.h	table evp-ciphers: '1.3.14.3.2.17'	3DES-2KEY-ECB	block cipher		80	primitive=block-cipher;mode=ecb	symbol
 openssl/evp.h	table evp-ciphers: '1.3.14.3.2.6'	DES-ECB	block cipher		56	primitive=block-cipher;mode=ecb	symbol
 openssl/evp.h	table evp-ciphers: '1.3.14.3.2.7'	DES-CBC	block cipher		56	primitive=block-cipher;mode=cbc	symbol
@@ -12855,7 +12855,7 @@ openssl/evp.h	table evp-ciphers: 'aes-128-wrap'	AES-128-KW	key wrap		128	primiti
 openssl/evp.h	table evp-ciphers: 'aes-128-wrap-inv'	AES-128-KW	key wrap		128	primitive=key-wrap;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'aes-128-wrap-pad'	AES-128-KWP	key wrap		128	primitive=key-wrap;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'aes-128-wrap-pad-inv'	AES-128-KWP	key wrap		128	primitive=key-wrap;key_bits=128	symbol
-openssl/evp.h	table evp-ciphers: 'aes-128-xts'	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=128	symbol
+openssl/evp.h	table evp-ciphers: 'aes-128-xts'	AES-128-XTS	block cipher		128	primitive=block-cipher;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'aes-192-cbc'	AES-192-CBC	block cipher		192	primitive=block-cipher;key_bits=192	symbol
 openssl/evp.h	table evp-ciphers: 'aes-192-cbc-cts'	AES-192-CBC-CTS	block cipher		192	primitive=block-cipher;key_bits=192	symbol
 openssl/evp.h	table evp-ciphers: 'aes-192-ccm'	AES-192-CCM	AEAD		192	primitive=aead;key_bits=192	symbol
@@ -12892,7 +12892,7 @@ openssl/evp.h	table evp-ciphers: 'aes-256-wrap'	AES-256-KW	key wrap		256	primiti
 openssl/evp.h	table evp-ciphers: 'aes-256-wrap-inv'	AES-256-KW	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'aes-256-wrap-pad'	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
 openssl/evp.h	table evp-ciphers: 'aes-256-wrap-pad-inv'	AES-256-KWP	key wrap		256	primitive=key-wrap;key_bits=256	symbol
-openssl/evp.h	table evp-ciphers: 'aes-256-xts'	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=256	symbol
+openssl/evp.h	table evp-ciphers: 'aes-256-xts'	AES-256-XTS	block cipher		256	primitive=block-cipher;key_bits=512	symbol
 openssl/evp.h	table evp-ciphers: 'aes128'	AES-128-CBC	block cipher		128	primitive=block-cipher;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'aes128-wrap'	AES-128-KW	key wrap		128	primitive=key-wrap;key_bits=128	symbol
 openssl/evp.h	table evp-ciphers: 'aes128-wrap-inv'	AES-128-KW	key wrap		128	primitive=key-wrap;key_bits=128	symbol

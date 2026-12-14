@@ -310,6 +310,10 @@ def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
         ("AES-SIV", 256, None, 128),
         ("AES-SIV", 128, None, None),
         ("AES-SIV", None, None, None),
+        # SP 800-38E: two AES keys of equal length, 128 or 256 bits each.
+        ("AES-XTS", 512, None, 256),
+        ("AES-XTS", 256, None, 128),
+        ("AES-XTS", 384, None, None),
     ],
 )
 def test_security_bits(
@@ -432,6 +436,9 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("AES-SIV", 384, True),
         ("AES-SIV", 512, True),
         ("AES-SIV", 192, False),
+        ("AES-XTS", 256, True),
+        ("AES-XTS", 512, True),
+        ("AES-XTS", 384, False),
     ],
 )
 def test_is_key_length(id: str, key_bits: int, expected: bool) -> None:
@@ -706,7 +713,7 @@ STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]]
     "AES-KWP": ("symmetric", None, None, None),
     "AES-GMAC": ("symmetric", None, None, None),
     "AES-CMAC": ("symmetric", None, None, None),
-    "AES-XTS": ("symmetric", None, None, None),
+    "AES-XTS": ("double-length", None, None, None),
     "AES-CBC-CTS": ("symmetric", None, None, None),
     "AES-OCB": ("symmetric", None, None, None),
     "AES-EAX": ("symmetric", None, None, None),
@@ -828,6 +835,7 @@ GROUP_KEY_BITS = {
 KEY_LENGTHS = {
     "AES": ((128, 192, 256), None),
     "AES-SIV": ((256, 384, 512), None),
+    "AES-XTS": ((256, 512), None),
     "ARIA": ((128, 192, 256), None),
     "CAMELLIA": ((128, 192, 256), None),
     "Twofish": ((128, 192, 256), None),

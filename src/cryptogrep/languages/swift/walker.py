@@ -860,7 +860,9 @@ class Walker:
             found = None
             known = None
             if value is not None:
-                found = yield from _nested(self.evaluate(value, Scope(scope), declared))
+                # The elements of `let a: [T] = [.x]` are Ts.
+                context = declared or self.element_type(annotation, scope)
+                found = yield from _nested(self.evaluate(value, Scope(scope), context))
             arguments = self.declared_arguments(annotation, declared, value)
             identifiers = self.bound_names(name)
             constant = self.is_let(node)
@@ -895,6 +897,18 @@ class Walker:
             for child in node.named_children:
                 if child.type == "willset_didset_block":
                     self.defer(self.accessors, child, scope, None)
+
+    def element_type(self, node: Node | None, scope: Scope) -> Type | None:
+        """The element type of the array type `node` (`[T]`, `[T]?`)."""
+        while node is not None and node.type in (
+            "optional_type",
+            "implicitly_unwrapped_type",
+        ):
+            node = _type_child(node) or next(iter(node.named_children), None)
+        if node is None or node.type != "array_type":
+            return None
+        element = _type_child(node)
+        return self.type_of(element, scope, False) if element is not None else None
 
     def declared_arguments(
         self, annotation: Node | None, declared: Type | None, value: Node | None

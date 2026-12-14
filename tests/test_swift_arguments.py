@@ -368,3 +368,16 @@ def test_let_property_set_to_a_library_constant(tmp_path: Path) -> None:
         (None, SiteValue(1)),
         (),
     ]
+
+
+def test_elements_of_an_annotated_array(tmp_path: Path) -> None:
+    code = SEC + (
+        "let a: [SecKeyAlgorithm] = [.ecdsaSignatureMessageX962SHA256]\n"
+        "let b: [SecKeyAlgorithm]? = [.ecdsaSignatureMessageX962SHA256]\n"
+    )
+    assert [name for _, name in names_of(tmp_path, code)] == [
+        "SecKeyAlgorithm",
+        "SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256",
+        "SecKeyAlgorithm",
+        "SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256",
+    ]

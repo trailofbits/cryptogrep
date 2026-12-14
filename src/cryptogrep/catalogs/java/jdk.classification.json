@@ -5318,7 +5318,10 @@
                     "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1"
                 },
                 "Twofish": {
-                    "primitive": "block-cipher",
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "Twofish",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5326,7 +5329,10 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "Serpent": {
-                    "primitive": "block-cipher",
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "Serpent",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5382,7 +5388,10 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "CAST6": {
-                    "primitive": "block-cipher",
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "CAST6",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5403,7 +5412,10 @@
                     "note": "a Bouncy Castle provider name"
                 },
                 "RC6": {
-                    "primitive": "block-cipher",
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
                     "algorithm": "RC6",
                     "key_bits": {
                         "unknown": "set-elsewhere"

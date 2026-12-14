@@ -1519,6 +1519,7 @@
         },
         "Twofish": {
             "primitives": [
+                "aead",
                 "block-cipher"
             ],
             "parameters": [
@@ -1815,6 +1816,7 @@
         },
         "Serpent": {
             "primitives": [
+                "aead",
                 "block-cipher"
             ],
             "parameters": [
@@ -1865,6 +1867,7 @@
         },
         "CAST6": {
             "primitives": [
+                "aead",
                 "block-cipher"
             ],
             "parameters": [
@@ -1904,6 +1907,7 @@
         },
         "RC6": {
             "primitives": [
+                "aead",
                 "block-cipher"
             ],
             "parameters": [

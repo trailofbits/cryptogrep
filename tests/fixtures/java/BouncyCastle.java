@@ -45,4 +45,12 @@ class BouncyCastle {
         random.nextBytes(out);  // expect: fixed-output RNG | RNG | generate-random |
         return out;
     }
+
+    void aeadModes() throws Exception {
+        javax.crypto.Cipher.getInstance("Twofish/GCM/NoPadding", "BC");  // expect: Twofish-GCM | AEAD |  |
+        javax.crypto.Cipher.getInstance("Serpent/CCM/NoPadding", "BC");  // expect: Serpent-CCM | AEAD |  |
+        javax.crypto.Cipher.getInstance("CAST6/EAX/NoPadding", "BC");  // expect: CAST6-EAX | AEAD |  |
+        javax.crypto.Cipher.getInstance("RC6/OCB/NoPadding", "BC");  // expect: RC6-OCB | AEAD |  |
+        javax.crypto.Cipher.getInstance("Twofish/CBC/PKCS5Padding", "BC");  // expect: Twofish-CBC | block cipher |  |
+    }
 }

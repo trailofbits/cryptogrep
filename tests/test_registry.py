@@ -706,6 +706,14 @@ def test_crypt_schemes_fix_their_hash(id: str, hash: str) -> None:
     assert default_registry().algorithm(id).hash == hash
 
 
+def test_nacl_box_is_public_key_encryption() -> None:
+    # crypto_box encrypts to a public key; its symmetric AEAD is
+    # XSalsa20-Poly1305.
+    assert default_registry().algorithm("NaCl-box").primitives == {
+        "public-key-encryption"
+    }
+
+
 def test_families_cryptogrep_adds() -> None:
     registry = default_registry()
     added = (

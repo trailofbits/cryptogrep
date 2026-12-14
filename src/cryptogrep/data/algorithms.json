@@ -2261,7 +2261,6 @@
         },
         "NaCl-box": {
             "primitives": [
-                "aead",
                 "public-key-encryption"
             ],
             "parameters": [],

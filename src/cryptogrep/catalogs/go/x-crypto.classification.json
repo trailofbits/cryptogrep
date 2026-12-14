@@ -1511,12 +1511,10 @@
                     "operation": "decrypt"
                 },
                 "OpenAfterPrecomputation": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
-                    "algorithm": "NaCl-box",
-                    "operation": "decrypt"
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "decrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from Precompute"
                 },
                 "OpenAnonymous": {
                     "primitive": "public-key-encryption",
@@ -1529,10 +1527,7 @@
                     "operation": "inspect"
                 },
                 "Precompute": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
+                    "primitive": "public-key-encryption",
                     "algorithm": "NaCl-box",
                     "operation": "derive-key",
                     "note": "computes the X25519 shared key for the *AfterPrecomputation functions"
@@ -1543,12 +1538,10 @@
                     "operation": "encrypt"
                 },
                 "SealAfterPrecomputation": {
-                    "primitive": [
-                        "aead",
-                        "public-key-encryption"
-                    ],
-                    "algorithm": "NaCl-box",
-                    "operation": "encrypt"
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt",
+                    "note": "crypto_box_afternm: secretbox with the key from Precompute"
                 },
                 "SealAnonymous": {
                     "primitive": "public-key-encryption",

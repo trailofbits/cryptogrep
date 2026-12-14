@@ -774,6 +774,20 @@ def test_flag_unknown_rules_out_algorithms_without_the_primitive(
         ({"basis": "symmetric"}, UNKNOWN_CIPHER, Status.VIOLATION),
         # False if it holds for none of them.
         ({"basis": "lattice"}, UNKNOWN_CIPHER, Status.OK),
+        # A stated setting is the same for every candidate.
+        ({"curve": "P-256"}, UNKNOWN_AGREEMENT | {"curve": "P-256"}, Status.VIOLATION),
+        ({"curve": "P-256"}, UNKNOWN_AGREEMENT | {"curve": "P-384"}, Status.OK),
+        (
+            {"family": "AES", "mode": "ecb"},
+            UNKNOWN_CIPHER | {"mode": "ecb"},
+            Status.UNKNOWN,
+        ),
+        ({"mode": "ecb"}, UNKNOWN_CIPHER | {"mode": "ecb"}, Status.VIOLATION),
+        (
+            {"key_bits": {"lt": 128}},
+            UNKNOWN_CIPHER | {"key_bits": 64},
+            Status.VIOLATION,
+        ),
     ],
 )
 def test_flag_unknown_combines_a_rule_over_the_candidates(
@@ -1535,6 +1549,33 @@ def test_a_type_reference_is_never_undecided(tmp_path: Path) -> None:
     # A type whose classification has an operation is a use.
     encrypt = {"family": Unknown("runtime-value"), "operation": "encrypt"}
     assert evaluate(policy, encrypt, type_reference=True).status is Status.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # Every public-key encryption algorithm is quantum-vulnerable, so
+        # crypto.Decrypter is known to be.
+        (
+            {"quantum_safe": False},
+            {"primitive": "public-key-encryption", "algorithm": RUNTIME.to_dict()},
+            Status.VIOLATION,
+        ),
+        # Some block ciphers are AES and some are not.
+        (
+            {"family": "AES"},
+            {"primitive": "block-cipher", "algorithm": RUNTIME.to_dict()},
+            Status.OK,
+        ),
+    ],
+)
+def test_a_type_reference_follows_a_rule_combined_over_the_candidates(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    policy = custom(when, tmp_path, flag_unknown=True)
+    named = dataclasses.replace(make_finding(data), type_reference=True)
+    (result,) = Checker([policy], REGISTRY).results(named)
+    assert result.status is expected
 
 
 def test_the_checker_reads_type_references() -> None:

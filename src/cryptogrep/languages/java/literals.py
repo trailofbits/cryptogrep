@@ -1,4 +1,4 @@
-"""The values of Java string and integer literals, from their source text."""
+"""The values of Java string, char and integer literals, from their source text."""
 
 from __future__ import annotations
 
@@ -32,6 +32,25 @@ def string_value(text: str) -> str | None:
         return None
     if not (text.startswith('"') and text.endswith('"')):
         return None
+    value = _unescaped(text[1:-1])
+    if value is None or len(value) > MAX_LITERAL:
+        return None
+    return value
+
+
+def char_value(text: str) -> str | None:
+    """
+    The character of the char literal written `text`, quotes included;
+    None for an invalid escape.
+    """
+    if len(text) < 3 or not (text.startswith("'") and text.endswith("'")):
+        return None
+    value = _unescaped(text[1:-1])
+    return value if value is not None and len(value) == 1 else None
+
+
+def _unescaped(text: str) -> str | None:
+    """`text` with its escapes replaced; None if one is invalid."""
     invalid = False
 
     def unescape(match: re.Match[str]) -> str:
@@ -46,10 +65,8 @@ def string_value(text: str) -> str | None:
         invalid = True
         return ""
 
-    value = ESCAPE.sub(unescape, text[1:-1])
-    if invalid or len(value) > MAX_LITERAL:
-        return None
-    return value
+    value = ESCAPE.sub(unescape, text)
+    return None if invalid else value
 
 
 def integer_value(text: str) -> int | None:

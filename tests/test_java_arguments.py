@@ -77,6 +77,29 @@ def test_constant_concatenation(tmp_path: Path) -> None:
     ]
 
 
+def test_chars_join_as_their_character(tmp_path: Path) -> None:
+    # Java joins a char with a string as its character, but adds a char to
+    # a number or another char before a string joins them.
+    code = (
+        "class A {\n"
+        '  static final String T = "AES" + \'/\' + "GCM/NoPadding";\n'
+        "  void f() { Cipher.getInstance(T);\n"
+        '    Cipher.getInstance("AES" + \'/\' + "GCM" + \'/\' + "NoPadding");\n'
+        "    Cipher.getInstance('A' + \"ES\");\n"
+        "    Cipher.getInstance('A' + 'E' + \"S\");\n"
+        "    Cipher.getInstance('A' + 1 + \"\"); }\n"
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, IMPORTS + code)
+    assert [s.arguments for s in sites] == [
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES"),),
+        (),
+        (),
+    ]
+
+
 def test_bracketed_numbers_are_not_joined_as_text(tmp_path: Path) -> None:
     # Java adds the numbers in brackets ("AES_20/GCM/NoPadding"); joining them
     # as text would give "AES_128/GCM/NoPadding".

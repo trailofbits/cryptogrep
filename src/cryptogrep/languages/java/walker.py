@@ -35,7 +35,7 @@ from ...scopes import (
     join_types,
 )
 from ...treesitter import node_text
-from .literals import integer_value, string_value
+from .literals import char_value, integer_value, string_value
 from .names import SEPARATOR, Names
 
 # Type names live apart from variable names in a scope: `#Cipher`.
@@ -135,6 +135,13 @@ class Package:
     """A name that is a package prefix: `java.security` in a dotted name."""
 
     name: str
+
+
+@dataclass(frozen=True)
+class Char:
+    """A char literal joined with `+`: a character once a string joins it."""
+
+    character: str
 
 
 @dataclass(frozen=True)
@@ -494,7 +501,12 @@ class Walker:
             values = [self.constant(o, cls) for o in operands]
             return _joined(
                 [
-                    self.library_value(o, cls) if v is None else self.joined_value(v)
+                    self.char(o)
+                    or (
+                        self.library_value(o, cls)
+                        if v is None
+                        else self.joined_value(v)
+                    )
                     for o, v in zip(operands, values, strict=True)
                 ]
             )
@@ -1591,7 +1603,12 @@ class Walker:
         operands = self.concatenation(node)
         if operands is not None:
             values = [self.known(operand, scope) for operand in operands]
-            return _joined([self.joined_value(v) for v in values])
+            return _joined(
+                [
+                    self.char(o) or self.joined_value(v)
+                    for o, v in zip(operands, values, strict=True)
+                ]
+            )
         node = self.unwrap(node)
         found = self.values.get(_key(node))
         if found is not None:
@@ -1616,6 +1633,14 @@ class Walker:
             found = self.catalog.value(self.sites[value.site].target)
             return None if found is None else Literal(found)
         return None
+
+    def char(self, node: tree_sitter.Node) -> Char | None:
+        """The character of a char literal that is an operand of `+`."""
+        node = self.unwrap(node)
+        if node.type != "character_literal":
+            return None
+        value = char_value(self.text(node))
+        return None if value is None else Char(value)
 
     def unwrap(self, node: tree_sitter.Node) -> tree_sitter.Node:
         """`node` without parentheses and casts, which keep its value."""
@@ -1750,24 +1775,30 @@ def _breaks(body: tree_sitter.Node) -> bool:
     return False
 
 
-def _joined(values: list[Literal | None]) -> Literal | None:
+def _joined(values: list[Literal | Char | None]) -> Literal | None:
     """
     Values joined with `+` as Java does it, left to right: known only if
-    every value is, and only once a string joins them (`1 + 2 + "a"` adds
-    first).
+    every value is, and only once a string joins them (`1 + 2 + "a"` and
+    `'a' + 'b' + "c"` add first). A char joins as its character.
     """
     if not values or any(v is None for v in values):
         return None
-    result: str | int | None = None
+    result: str | int | Char | None = None
     for value in values:
         assert value is not None
+        part = value.value if isinstance(value, Literal) else value
         if result is None:
-            result = value.value
-        elif isinstance(result, str) or isinstance(value.value, str):
-            result = f"{result}{value.value}"
+            result = part
+        elif isinstance(result, str) or isinstance(part, str):
+            result = f"{_text(result)}{_text(part)}"
         else:
             return None
     return Literal(result) if isinstance(result, str) else None
+
+
+def _text(value: str | int | Char) -> str:
+    """A joined value as text: a char is its character."""
+    return value.character if isinstance(value, Char) else str(value)
 
 
 def _literal(value: Argument | None) -> Literal | None:

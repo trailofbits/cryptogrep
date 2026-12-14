@@ -50,5 +50,6 @@ class Android {
         Cipher.getInstance(ALG + "/" + KeyProperties.BLOCK_MODE_ECB + "/PKCS5Padding");  // expect: AES-ECB | block cipher |  |,  | block cipher |  |
         Cipher.getInstance(GCM);  // expect: AES-GCM | AEAD |  |
         Cipher.getInstance(ALG);  // expect: AES |  |  |
+        Cipher.getInstance(KeyProperties.KEY_ALGORITHM_AES + '/' + KeyProperties.BLOCK_MODE_ECB + '/' + "PKCS5Padding");  // expect: AES-ECB | block cipher |  |, AES |  |  |,  | block cipher |  |
     }
 }

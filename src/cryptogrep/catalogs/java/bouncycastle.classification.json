@@ -9138,7 +9138,7 @@
                 },
                 "ECVKOAgreement": {
                     "primitive": "key-agreement",
-                    "algorithm": "GOST",
+                    "algorithm": "VKO-GOSTR3410-2012",
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
@@ -9150,7 +9150,7 @@
                 },
                 "ECVKOAgreement.calculateAgreement": {
                     "primitive": "key-agreement",
-                    "algorithm": "GOST",
+                    "algorithm": "VKO-GOSTR3410-2012",
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
@@ -9162,7 +9162,7 @@
                 },
                 "ECVKOAgreement.getAgreementSize": {
                     "primitive": "key-agreement",
-                    "algorithm": "GOST",
+                    "algorithm": "VKO-GOSTR3410-2012",
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
@@ -9174,7 +9174,7 @@
                 },
                 "ECVKOAgreement.getFieldSize": {
                     "primitive": "key-agreement",
-                    "algorithm": "GOST",
+                    "algorithm": "VKO-GOSTR3410-2012",
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
@@ -9186,7 +9186,7 @@
                 },
                 "ECVKOAgreement.init": {
                     "primitive": "key-agreement",
-                    "algorithm": "GOST",
+                    "algorithm": "VKO-GOSTR3410-2012",
                     "curve": {
                         "unknown": "set-elsewhere"
                     },
@@ -19323,7 +19323,7 @@
                 "GOST3410KeyPairGenerator.": {
                     "asset_type": "related-crypto-material",
                     "related_material": "key-pair",
-                    "algorithm": "GOST",
+                    "algorithm": "GOSTR3410-94",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
@@ -19332,7 +19332,7 @@
                 "GOST3410ParametersGenerator.": {
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
-                    "algorithm": "GOST",
+                    "algorithm": "GOSTR3410-94",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
@@ -19937,7 +19937,7 @@
                 },
                 "GOST3410KeyPairGenerator.init": {
                     "primitive": "signature",
-                    "algorithm": "GOST",
+                    "algorithm": "GOSTR3410-94",
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
@@ -19955,7 +19955,7 @@
                 "GOST3410ParametersGenerator.init": {
                     "asset_type": "related-crypto-material",
                     "related_material": "domain-parameters",
-                    "algorithm": "GOST",
+                    "algorithm": "GOSTR3410-94",
                     "key_bits": {
                         "unknown": "selected-by-argument",
                         "argument": 1

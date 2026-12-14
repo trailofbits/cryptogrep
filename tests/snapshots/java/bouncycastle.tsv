@@ -1525,11 +1525,11 @@ org.bouncycastle.crypto.agreement	ECMQVRawAgreement	ECMQV	key agreement			primit
 org.bouncycastle.crypto.agreement	ECMQVRawAgreement.calculateAgreement	ECMQV	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere	symbol
 org.bouncycastle.crypto.agreement	ECMQVRawAgreement.getAgreementSize	ECMQV	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere	symbol
 org.bouncycastle.crypto.agreement	ECMQVRawAgreement.init	ECMQV	key agreement	configure		primitive=key-agreement;curve=set-elsewhere	symbol
-org.bouncycastle.crypto.agreement	ECVKOAgreement	GOST	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=selected-by-argument:1	symbol
-org.bouncycastle.crypto.agreement	ECVKOAgreement.calculateAgreement	GOST	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.agreement	ECVKOAgreement.getAgreementSize	GOST	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.agreement	ECVKOAgreement.getFieldSize	GOST	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
-org.bouncycastle.crypto.agreement	ECVKOAgreement.init	GOST	key agreement	configure		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.agreement	ECVKOAgreement	VKO-GOSTR3410-2012	key agreement			primitive=key-agreement;curve=set-elsewhere;hash=selected-by-argument:1	symbol
+org.bouncycastle.crypto.agreement	ECVKOAgreement.calculateAgreement	VKO-GOSTR3410-2012	key agreement	derive-key		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.agreement	ECVKOAgreement.getAgreementSize	VKO-GOSTR3410-2012	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.agreement	ECVKOAgreement.getFieldSize	VKO-GOSTR3410-2012	key agreement	inspect		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
+org.bouncycastle.crypto.agreement	ECVKOAgreement.init	VKO-GOSTR3410-2012	key agreement	configure		primitive=key-agreement;curve=set-elsewhere;hash=selected-by-receiver	symbol
 org.bouncycastle.crypto.agreement	MQVBasicAgreement	FFMQV	key agreement			primitive=key-agreement;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.agreement	MQVBasicAgreement.calculateAgreement	FFMQV	key agreement	derive-key		primitive=key-agreement;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.agreement	MQVBasicAgreement.getFieldSize	FFMQV	key agreement	inspect		primitive=key-agreement;key_bits=set-elsewhere	symbol
@@ -3924,11 +3924,11 @@ org.bouncycastle.crypto.generators	FrodoKEMKeyPairGenerator	FrodoKEM	KEM			primi
 org.bouncycastle.crypto.generators	FrodoKEMKeyPairGenerator.generateKeyPair	FrodoKEM	key pair	generate-key		related_material=key-pair	prefix:FrodoKEMKeyPairGenerator.
 org.bouncycastle.crypto.generators	FrodoKEMKeyPairGenerator.init	FrodoKEM	KEM	configure		primitive=kem	symbol
 org.bouncycastle.crypto.generators	GOST3410KeyPairGenerator	GOSTR3410-94	signature			primitive=signature;key_bits=set-elsewhere	symbol
-org.bouncycastle.crypto.generators	GOST3410KeyPairGenerator.generateKeyPair	GOST	key pair	generate-key		key_bits=set-elsewhere;related_material=key-pair	prefix:GOST3410KeyPairGenerator.
-org.bouncycastle.crypto.generators	GOST3410KeyPairGenerator.init	GOST	signature	configure		primitive=signature;key_bits=set-elsewhere	symbol
+org.bouncycastle.crypto.generators	GOST3410KeyPairGenerator.generateKeyPair	GOSTR3410-94	key pair	generate-key		key_bits=set-elsewhere;related_material=key-pair	prefix:GOST3410KeyPairGenerator.
+org.bouncycastle.crypto.generators	GOST3410KeyPairGenerator.init	GOSTR3410-94	signature	configure		primitive=signature;key_bits=set-elsewhere	symbol
 org.bouncycastle.crypto.generators	GOST3410ParametersGenerator	GOSTR3410-94	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	symbol
-org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.generateParameters	GOST	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	prefix:GOST3410ParametersGenerator.
-org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.init	GOST	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
+org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.generateParameters	GOSTR3410-94	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	prefix:GOST3410ParametersGenerator.
+org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.init	GOSTR3410-94	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.generators	HKDFBytesGenerator	HKDF	KDF			primitive=kdf;hash=selected-by-argument:1	symbol
 org.bouncycastle.crypto.generators	HKDFBytesGenerator.extractPRK	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
 org.bouncycastle.crypto.generators	HKDFBytesGenerator.generateBytes	HKDF	KDF	derive-key		primitive=kdf;hash=selected-by-receiver	symbol
@@ -9630,7 +9630,7 @@ org.bouncycastle.crypto.generators	CramerShoupParametersGenerator.init #1 intege
 org.bouncycastle.crypto.generators	DHParametersGenerator.init #1 integer → key_bits	FFDH	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.generators	DSAParametersGenerator.init #1 integer → key_bits	DSA	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.generators	ElGamalParametersGenerator.init #1 integer → key_bits	ElGamal	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
-org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.init #1 integer → key_bits	GOST	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
+org.bouncycastle.crypto.generators	GOST3410ParametersGenerator.init #1 integer → key_bits	GOSTR3410-94	domain parameters	configure		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.hpke	AEAD #1 table bc-hpke-aeads		AEAD			primitive=aead;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.hpke	HPKE #2 table bc-hpke-kems	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.hpke	HPKE #3 table bc-hpke-kdfs	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol

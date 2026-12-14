@@ -11,6 +11,7 @@ import pytest
 from cryptogrep.catalog import Catalog
 from cryptogrep.classification import Rules, ValueTable
 from cryptogrep.languages import available_languages
+from cryptogrep.registry import default_registry
 from cryptogrep.scanner import BUILTIN_CATALOGS
 from cryptogrep.validate import validate
 
@@ -117,6 +118,38 @@ def test_uses_whose_algorithm_another_site_gives_take_its_primitive() -> None:
                 ):
                     missing.append(f"{language}/{path.name} {module} {name}")
     assert missing == []
+
+
+def test_uses_name_the_variant_when_a_familys_variants_differ() -> None:
+    # A family whose variants differ in basis or quantum safety (GOST) is
+    # named by the variant the library uses; a family use would be any of
+    # them.
+    registry = default_registry()
+    mixed = {
+        a.id
+        for a in registry.algorithms()
+        if a.is_family
+        and len(
+            {
+                (v.basis, v.quantum_safe)
+                for v in registry.members(a.id)
+                if not v.is_family
+            }
+        )
+        > 1
+    }
+    named: list[str] = []
+    for language, path in catalog_files():
+        if not path.name.endswith(".classification.json"):
+            continue
+        data = json.loads(path.read_text())
+        for module, entry in data["modules"].items():
+            for name, c in _classifications(entry):
+                algorithm = c.get("algorithm")
+                ids = algorithm if isinstance(algorithm, list) else [algorithm]
+                if mixed & {id for id in ids if isinstance(id, str)}:
+                    named.append(f"{language}/{path.name} {module} {name}")
+    assert named == []
 
 
 def test_shipped_files_end_with_a_newline_and_indent_with_four_spaces() -> None:

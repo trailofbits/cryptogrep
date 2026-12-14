@@ -490,17 +490,16 @@ def test_related_material_with_an_algorithm() -> None:
     assert found["security_bits"] == Unknown("runtime-value")
 
 
-def test_gost_quantum_safety_follows_the_primitive() -> None:
-    hash = facts(make_finding({"algorithm": "GOST", "primitive": "hash"}), REGISTRY)
+def test_gost_quantum_safety_is_the_variants() -> None:
+    hash = facts(
+        make_finding({"algorithm": "GOSTR3411-2012", "primitive": "hash"}), REGISTRY
+    )
     sign = facts(
-        make_finding({"algorithm": "GOST", "primitive": "signature"}), REGISTRY
+        make_finding({"algorithm": "GOSTR3410-94", "primitive": "signature"}),
+        REGISTRY,
     )
     assert (hash["quantum_safe"], hash["basis"]) == (True, "symmetric")
-    # GOST R 34.10-94 is finite-field, the later signatures elliptic-curve.
-    assert (sign["quantum_safe"], sign["basis"]) == (
-        False,
-        frozenset({"elliptic-curve", "finite-field"}),
-    )
+    assert (sign["quantum_safe"], sign["basis"]) == (False, "finite-field")
 
 
 SET_ELSEWHERE = Unknown("set-elsewhere")
@@ -696,10 +695,16 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
         QV,
     ),
     (27, {"algorithm": "VKO-GOSTR3410-2012", "curve": "TC26-256-A"}, OK, ECC, QV),
-    (28, {"algorithm": "GOST", "primitive": "hash", "operation": "hash"}, OK, OK, OK),
+    (
+        28,
+        {"algorithm": "GOSTR3411-2012", "primitive": "hash", "operation": "hash"},
+        OK,
+        OK,
+        OK,
+    ),
     (
         29,
-        {"algorithm": "GOST", "primitive": "signature", "operation": "sign"},
+        {"algorithm": "GOSTR3410-2012", "primitive": "signature", "operation": "sign"},
         OK,
         OK,
         QV,

@@ -182,24 +182,9 @@ class Classification:
             return None
         if self._symmetric_by_primitive():
             return "symmetric"
-        return _over_algorithms(self.algorithm, lambda a: self._basis_of(registry, a))
-
-    def _basis_of(self, registry: Registry, id: str) -> str | frozenset[str]:
-        """
-        A family used with one primitive has the basis of its variants with
-        that primitive, or one of their bases when they disagree: hashing
-        with the GOST family is symmetric, although its signatures are on
-        elliptic curves or, with GOST R 34.10-94, finite fields.
-        """
-        bases = self._of_variants(registry, id, lambda a: _single(a.basis))
-        if isinstance(self.primitive, str) and bases:
-            found = frozenset(
-                b
-                for basis in bases
-                for b in ([basis] if isinstance(basis, str) else basis)
-            )
-            return _single(found)
-        return _single(registry.algorithm(id).basis)
+        return _over_algorithms(
+            self.algorithm, lambda a: _single(registry.algorithm(a).basis)
+        )
 
     def quantum_safe(self, registry: Registry) -> Derived[bool]:
         if self.algorithm is None or self._by_parameter():
@@ -215,14 +200,13 @@ class Classification:
 
     def _quantum_safe_of(self, registry: Registry, id: str) -> bool | frozenset[bool]:
         """
-        A family used with some of its primitives is as quantum-safe as its
-        variants with those primitives: hashing with the GOST family is
-        quantum-safe, although its signatures are not. When they disagree,
-        it is one of their values.
+        A family whose variants differ in quantum safety (GOST) is one of
+        them; catalogs name the variant.
         """
-        values = self._of_variants(registry, id, lambda a: a.quantum_safe)
-        if not values:
-            return registry.algorithm(id).quantum_safe
+        algorithm = registry.algorithm(id)
+        values = {a.quantum_safe for a in registry.members(id) if not a.is_family}
+        if not algorithm.is_family or not values:
+            return algorithm.quantum_safe
         return _single(frozenset(values))
 
     def _symmetric_by_primitive(self) -> bool:

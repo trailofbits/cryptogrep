@@ -535,18 +535,12 @@ BOTH = frozenset({False, True})
 @pytest.mark.parametrize(
     ("data", "expected"),
     [
-        # A family-level use takes quantum safety from the family's variants
-        # with its primitive, so symmetric GOST is not quantum-vulnerable.
-        ({"primitive": "hash", "algorithm": "GOST"}, True),
-        ({"primitive": "mac", "algorithm": "GOST"}, True),
-        ({"primitive": "block-cipher", "algorithm": "GOST"}, True),
-        ({"primitive": "signature", "algorithm": "GOST"}, False),
-        ({"primitive": "key-agreement", "algorithm": "GOST"}, False),
-        ({"primitive": ["hash", "mac"], "algorithm": "GOST"}, True),
-        ({"primitive": ["block-cipher", "mac"], "algorithm": "GOST"}, True),
-        # Without a single primitive, the variants disagree.
-        ({"primitive": ["hash", "signature"], "algorithm": "GOST"}, BOTH),
+        # A use that names a family whose variants differ is one of them:
+        # catalogs name the variant (GOSTR3411-94, VKO-GOSTR3410-2012).
+        ({"primitive": "hash", "algorithm": "GOST"}, BOTH),
+        ({"primitive": "key-agreement", "algorithm": "GOST"}, BOTH),
         ({"algorithm": "GOST"}, BOTH),
+        ({"primitive": "key-agreement", "algorithm": "VKO-GOSTR3410-2012"}, False),
         ({"primitive": "aead", "algorithm": "NaCl-box"}, False),
         ({"primitive": "hash", "algorithm": "GOSTR3411-94"}, True),
         ({"primitive": "aead", "algorithm": "AES"}, True),
@@ -565,17 +559,12 @@ def test_family_quantum_safety_is_a_set_when_variants_disagree() -> None:
         assert found(data).to_dict(registry)["quantum_safe"] == [False, True]
 
 
-def test_family_basis_follows_the_primitive() -> None:
+def test_family_basis_is_the_familys() -> None:
+    # The primitive does not narrow a family to some of its variants.
     registry = default_registry()
-    hash = found({"algorithm": "GOST", "primitive": "hash"})
-    sign = found({"algorithm": "GOST", "primitive": "signature"})
-    assert hash.basis(registry) == "symmetric"
-    # GOST R 34.10-94 is finite-field, the later signatures elliptic-curve.
-    assert sign.basis(registry) == frozenset({"elliptic-curve", "finite-field"})
-    # Variants that disagree leave the family's basis.
-    assert found({"algorithm": "GOST"}).basis(registry) == frozenset(
-        {"elliptic-curve", "finite-field", "symmetric"}
-    )
+    gost = frozenset({"elliptic-curve", "finite-field", "symmetric"})
+    assert found({"algorithm": "GOST", "primitive": "hash"}).basis(registry) == gost
+    assert found({"algorithm": "GOSTR3410-94"}).basis(registry) == "finite-field"
 
 
 SYMMETRIC_ONLY = ["hash", "xof", "kdf", "mac", "rng", "password-hash"]
@@ -607,11 +596,13 @@ def test_unknown_algorithm_with_other_primitives_stays_unknown(
 
 def test_every_algorithm_with_a_symmetric_only_primitive_is_symmetric() -> None:
     # What justifies deriving the basis from the primitive alone.
-    # Dual_EC_DRBG, an elliptic-curve generator NIST withdrew, is the one
+    # Dual_EC_DRBG, an elliptic-curve generator NIST withdrew, is one
     # exception: an RNG of unknown algorithm is still taken to be symmetric.
+    # The GOST family is the other: its variants differ, and catalogs name
+    # the variant.
     registry = default_registry()
     for algorithm in registry.algorithms():
-        if algorithm.id == "Dual_EC_DRBG":
+        if algorithm.id in ("Dual_EC_DRBG", "GOST"):
             continue
         for primitive in algorithm.primitives & set(SYMMETRIC_ONLY):
             use = found({"primitive": primitive, "algorithm": algorithm.id})

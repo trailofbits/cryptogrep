@@ -11,7 +11,6 @@ from cryptogrep.registry import (
     CLASSICAL_BASES,
     DATA,
     POST_QUANTUM_BASES,
-    Algorithm,
     Registry,
     default_registry,
     normalise,
@@ -68,8 +67,6 @@ def check(data: Mapping[str, Any]) -> list[str]:
         for component in algorithm.components:
             if component not in registry:
                 problems.append(f"{where}: unknown component '{component}'")
-        if algorithm.is_family:
-            problems += _mixed_quantum_safety(registry, algorithm)
         # A variant that states its own strength may have a key its family
         # does not: DESX adds 128 whitening bits to DES's 56.
         if (
@@ -78,26 +75,6 @@ def check(data: Mapping[str, Any]) -> list[str]:
             and not registry.is_key_length(family.id, algorithm.key_bits)
         ):
             problems.append(f"{where}: key size not one of its family's")
-    return problems
-
-
-def _mixed_quantum_safety(registry: Registry, family: Algorithm) -> list[str]:
-    """
-    A use of a family takes its quantum safety from the family's variants
-    with its primitive, so a family whose variants differ from it in quantum
-    safety needs variants for each primitive, agreeing.
-    """
-    variants = [a for a in registry.members(family.id) if not a.is_family]
-    if all(a.quantum_safe == family.quantum_safe for a in variants):
-        return []
-    problems = []
-    for primitive in sorted(family.primitives):
-        values = {a.quantum_safe for a in variants if primitive in a.primitives}
-        if len(values) != 1:
-            problems.append(
-                f"'{family.id}': variants with '{primitive}' do not decide"
-                " quantum safety"
-            )
     return problems
 
 
@@ -312,26 +289,6 @@ def test_check_reports_quantum_safe_classical_algorithms() -> None:
         }
     )
     assert check(data) == ["'GOST': quantum-safe on a classical basis"]
-
-
-def test_check_reports_undecided_quantum_safety() -> None:
-    data = registry_data(
-        GOST={
-            "primitives": ["hash", "signature"],
-            "basis": ["elliptic-curve", "symmetric"],
-            "quantum_safe": False,
-            "variants": {
-                "GOSTR3411-2012": {
-                    "primitive": "hash",
-                    "basis": "symmetric",
-                    "quantum_safe": True,
-                }
-            },
-        }
-    )
-    assert check(data) == [
-        "'GOST': variants with 'signature' do not decide quantum safety"
-    ]
 
 
 def test_gost_variants() -> None:

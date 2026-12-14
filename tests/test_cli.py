@@ -55,9 +55,9 @@ def uri_path(uri: str) -> str:
         ["report"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "algorithm"],
-        ["report", "operation"],
-        ["report", "policy"],
+        ["report", "algorithms"],
+        ["report", "operations"],
+        ["report", "policies"],
         ["build"],
     ],
 )
@@ -168,7 +168,7 @@ def test_scan_ignore_algorithms() -> None:
     [
         ["scan", "--ignore-api-types", "x", str(FIXTURE)],
         ["report", "api-type", str(FIXTURE)],
-        ["report", "algorithm", "-t", "x", str(FIXTURE)],
+        ["report", "algorithms", "-t", "x", str(FIXTURE)],
         ["build", "-l", "go", "-n", "x", "--ignore-api-types", "x", str(FIXTURE)],
         ["build", "-l", "go", "-n", "x", "--ignore-algorithms", "x", str(FIXTURE)],
     ],
@@ -244,8 +244,8 @@ def test_scan_accepts_several_paths(tmp_path: Path) -> None:
         ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "algorithm"],
-        ["report", "operation"],
+        ["report", "algorithms"],
+        ["report", "operations"],
     ],
 )
 def test_errors_before_scanning_create_no_cache(
@@ -270,8 +270,8 @@ def test_errors_before_scanning_create_no_cache(
         ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "algorithm"],
-        ["report", "operation"],
+        ["report", "algorithms"],
+        ["report", "operations"],
         ["build", "-l", "go", "-n", "example", "--library-version", "1"],
     ],
 )
@@ -296,8 +296,8 @@ def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
         ["scan", str(FIXTURE)],
         ["report", "libraries", str(FIXTURE)],
         ["report", "hotspots", str(FIXTURE)],
-        ["report", "algorithm", str(FIXTURE)],
-        ["report", "operation", str(FIXTURE)],
+        ["report", "algorithms", str(FIXTURE)],
+        ["report", "operations", str(FIXTURE)],
     ],
 )
 def test_an_invalid_ignore_algorithms_pattern_is_a_usage_error(
@@ -436,10 +436,10 @@ def test_scan_continues_without_a_cache_that_is_busy(
         (["libraries"], "OpenSSL (API use by library)"),
         (["libraries"], "| Algorithm "),
         (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
-        (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
-        (["operation"], "hash (Matches by location)\n"),
-        (["operation"], "| Location                     | Algorithm "),
-        (["operation", "-o", "encrypt"], "encrypt (Matches by location)\n"),
+        (["algorithms", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
+        (["operations"], "hash (Matches by location)\n"),
+        (["operations"], "| Location                     | Algorithm "),
+        (["operations", "-o", "encrypt"], "encrypt (Matches by location)\n"),
     ],
 )
 def test_reports(command: list[str], expected: str) -> None:
@@ -460,7 +460,7 @@ def test_reports_are_colored_on_a_terminal() -> None:
 
 def test_algorithm_report_filters_algorithms() -> None:
     result = CliRunner().invoke(
-        main, ["report", "algorithm", "--algorithm", "MD*", str(FIXTURES)]
+        main, ["report", "algorithms", "--algorithm", "MD*", str(FIXTURES)]
     )
     assert result.exit_code == 0, result.output
     assert "MD5 (Matches by location)" in result.stdout
@@ -469,7 +469,7 @@ def test_algorithm_report_filters_algorithms() -> None:
 
 def test_operation_report_filters_operations() -> None:
     result = CliRunner().invoke(
-        main, ["report", "operation", "--operation", "h*", str(FIXTURES)]
+        main, ["report", "operations", "--operation", "h*", str(FIXTURES)]
     )
     assert result.exit_code == 0, result.output
     assert "hash (Matches by location)" in result.stdout
@@ -477,7 +477,7 @@ def test_operation_report_filters_operations() -> None:
 
 
 def test_algorithm_report_selects_every_algorithm_by_default() -> None:
-    result = CliRunner().invoke(main, ["report", "algorithm", str(FIXTURES)])
+    result = CliRunner().invoke(main, ["report", "algorithms", str(FIXTURES)])
     assert result.exit_code == 0, result.output
     assert "library (Matches by location)" in result.stdout
     assert "MD5 (Matches by location)" in result.stdout
@@ -497,27 +497,27 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
             "directories or remote Git repositories, default '.').",
         ),
         (
-            ["report", "algorithm"],
+            ["report", "algorithms"],
             "Report cryptographic use, ordered by algorithm. Scans PATHS (files, "
             "directories or remote Git repositories, default '.').",
         ),
         (
-            ["report", "algorithm"],
+            ["report", "algorithms"],
             "-a, --algorithm GLOB Only report algorithms matching this pattern "
             "(default is '*').",
         ),
         (
-            ["report", "operation"],
+            ["report", "operations"],
             "Report cryptographic use, ordered by operation. Scans PATHS (files, "
             "directories or remote Git repositories, default '.').",
         ),
         (
-            ["report", "operation"],
+            ["report", "operations"],
             "-o, --operation GLOB Only report operations matching this pattern "
             "(default is '*').",
         ),
         (
-            ["report", "policy"],
+            ["report", "policies"],
             "Report the findings that violate each policy rule, and those whose "
             "status is unknown. Scans PATHS (files, directories or remote Git "
             "repositories, default '.').",
@@ -540,11 +540,11 @@ def test_report_help_lists_the_reports() -> None:
     assert result.exit_code == 0, result.output
     commands = result.output.split("Commands:\n", 1)[1]
     assert [" ".join(line.split()) for line in commands.splitlines()] == [
-        "algorithm Report cryptographic use, ordered by algorithm.",
+        "algorithms Report cryptographic use, ordered by algorithm.",
         "hotspots Report files containing cryptographic use.",
         "libraries Report cryptographic use, ordered by library.",
-        "operation Report cryptographic use, ordered by operation.",
-        "policy Report the findings that violate each policy rule, and those "
+        "operations Report cryptographic use, ordered by operation.",
+        "policies Report the findings that violate each policy rule, and those "
         "whose status is unknown.",
     ]
 
@@ -914,7 +914,7 @@ def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
 
 def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
     result = CliRunner().invoke(
-        main, ["report", "algorithm", "-a", "MD5", "https://github.com/o/r"]
+        main, ["report", "algorithms", "-a", "MD5", "https://github.com/o/r"]
     )
     assert result.exit_code == 0, result.output
     assert "pkg/main.go#L3" in result.stdout
@@ -922,7 +922,7 @@ def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "command", [["libraries"], ["hotspots"], ["algorithm"], ["operation"]]
+    "command", [["libraries"], ["hotspots"], ["algorithms"], ["operations"]]
 )
 def test_every_report_scans_remote_repositories(
     github: Path, command: list[str]
@@ -1100,9 +1100,9 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         ["scan"],
         ["report", "libraries"],
         ["report", "hotspots"],
-        ["report", "algorithm"],
-        ["report", "operation"],
-        ["report", "policy"],
+        ["report", "algorithms"],
+        ["report", "operations"],
+        ["report", "policies"],
     ],
 )
 def test_help_mentions_remote_repositories(command: list[str]) -> None:
@@ -1348,7 +1348,7 @@ def test_scan_with_two_policies_lists_both() -> None:
 
 @pytest.mark.parametrize(
     "command",
-    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+    [["libraries"], ["hotspots"], ["algorithms"], ["operations"]],
 )
 def test_reports_take_the_policy_options(command: list[str]) -> None:
     result = CliRunner().invoke(
@@ -1382,7 +1382,7 @@ def test_report_libraries_with_legacy_flags_only_md5() -> None:
 
 @pytest.mark.parametrize(
     "command",
-    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+    [["libraries"], ["hotspots"], ["algorithms"], ["operations"]],
 )
 def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
     def report(*options: str) -> str:
@@ -1403,7 +1403,14 @@ def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
 def test_report_operation_with_legacy_flags_the_md5_row() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "operation", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+        [
+            "report",
+            "operations",
+            "--no-cache",
+            "--policy",
+            str(LEGACY),
+            *OTHER_FIXTURES,
+        ],
         color=True,
     )
     assert "\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n" in result.stdout
@@ -1413,15 +1420,15 @@ def test_report_operation_with_legacy_flags_the_md5_row() -> None:
 
 
 def test_report_policy_needs_policy() -> None:
-    result = CliRunner().invoke(main, ["report", "policy", str(FIXTURE)])
+    result = CliRunner().invoke(main, ["report", "policies", str(FIXTURE)])
     assert result.exit_code == 2
-    assert result.output.endswith("Error: report policy needs --policy\n")
+    assert result.output.endswith("Error: report policies needs --policy\n")
 
 
 def test_report_policy_on_fixtures() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "policy", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+        ["report", "policies", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
     )
     assert result.exit_code == 0, result.output
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
@@ -1434,7 +1441,7 @@ def test_report_policy_on_fixtures() -> None:
 
 
 def test_report_policy_only_violations_with_several_policies() -> None:
-    args = ["report", "policy", "--no-cache", "--policy", str(LEGACY)]
+    args = ["report", "policies", "--no-cache", "--policy", str(LEGACY)]
     args += ["--policy", str(QUANTUM), *OTHER_FIXTURES]
     default = CliRunner().invoke(main, args)
     assert default.exit_code == 0, default.output
@@ -1462,7 +1469,7 @@ def test_report_policy_only_violations_hides_undecided_of_another_policy(
 
     a = policy("a", {"symbol": "NewGCM"})
     b = policy("b", {"family": "AES"})
-    args = ["report", "policy", "--no-cache", "--policy", a, "--policy", b]
+    args = ["report", "policies", "--no-cache", "--policy", a, "--policy", b]
     default = CliRunner().invoke(main, [*args, str(FIXTURE)])
     assert default.exit_code == 0, default.output
     assert "\n  a R (Policy violations) 💥\n" in default.stdout
@@ -1478,7 +1485,7 @@ def test_report_policy_only_violations() -> None:
         main,
         [
             "report",
-            "policy",
+            "policies",
             "--no-cache",
             "--policy",
             str(LEGACY),

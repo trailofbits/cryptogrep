@@ -38,7 +38,7 @@ What kind of thing the call uses.
   or a KMS client.
 - `unclassified`: no classification file covers the symbol.
 
-`report hotspots` and `report algorithm` title each use by its algorithm. If
+`report hotspots` and `report algorithms` title each use by its algorithm. If
 the algorithm is not known, they use its type. Uses with neither are listed
 under `unknown`.
 
@@ -47,7 +47,7 @@ under `unknown`.
 What the call does, such as `encrypt`, `sign or verify` or `generate-key`.
 The cell is empty when the operation is not known or does not apply.
 
-`report operation` lists operations in the order of cryptogrep's
+`report operations` lists operations in the order of cryptogrep's
 vocabulary.
 
 ### Bits
@@ -236,7 +236,7 @@ highlighted:
 
 - the rows of `report libraries`
 - the titles of `report hotspots`
-- the titles and rows of `report algorithm` and `report operation`
+- the titles and rows of `report algorithms` and `report operations`
 
 ## JSON output
 

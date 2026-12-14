@@ -40,13 +40,13 @@ The commands:
   the algorithms it is used for and how often.
 - `cryptogrep report hotspots`: for each algorithm, the files that use it
   the most.
-- `cryptogrep report algorithm -a 'AES*'`: every use of the algorithms that
+- `cryptogrep report algorithms -a 'AES*'`: every use of the algorithms that
   match a glob. The default glob is `*`, which shows every finding.
-- `cryptogrep report operation -o 'sign'`: every use of the operations that
+- `cryptogrep report operations -o 'sign'`: every use of the operations that
   match a glob. A use with several possible operations is listed under each
   one. Uses whose operation is not known come last, under `unknown`. Uses
   without an operation are left out.
-- `cryptogrep report policy --policy PATH`: the findings that break each rule
+- `cryptogrep report policies --policy PATH`: the findings that break each rule
   of a policy (see [Policies](#policies)).
 - `cryptogrep scan`: all findings as JSON, for other tools (see
   [`doc/output.md`](doc/output.md)).
@@ -539,7 +539,7 @@ The exact rules for unknown facts are in [`doc/output.md`](doc/output.md).
 
 Reports mark flagged findings in red with 💥.
 
-`report policy` shows:
+`report policies` shows:
 
 - one table per broken rule, titled by the policy and the rule.
 - one table per policy for the findings it cannot decide, titled
@@ -551,7 +551,7 @@ Reports mark flagged findings in red with 💥.
 Two options act on the results:
 
 - `--only violations` or `--only unknown` keeps only findings with that
-  status under some policy. `report policy` then shows only the violation
+  status under some policy. `report policies` then shows only the violation
   tables, or only the Unknown tables. You can repeat it.
 - `--fail-on violations` or `--fail-on unknown` makes cryptogrep exit with
   status 3 when a finding has that status. It counts every finding, also

@@ -470,7 +470,7 @@ def hotspots(options: ScanOptions) -> None:
     run.exit()
 
 
-@report.command("algorithm")
+@report.command("algorithms")
 @scan_options
 @click.option(
     "--algorithm",
@@ -489,7 +489,7 @@ def algorithm(options: ScanOptions, algorithm: str) -> None:
     run.exit()
 
 
-@report.command("operation")
+@report.command("operations")
 @scan_options
 @click.option(
     "--operation",
@@ -509,7 +509,7 @@ def operation(options: ScanOptions, operation: str) -> None:
 
 
 @report.command(
-    "policy",
+    "policies",
     short_help="Report the findings that violate each policy rule, and those "
     "whose status is unknown.",
 )
@@ -521,7 +521,7 @@ def policy(options: ScanOptions) -> None:
     repositories, default '.').
     """
     if not options.policies:
-        raise click.UsageError("report policy needs --policy")
+        raise click.UsageError("report policies needs --policy")
     run = options.run()
     assert run.checker is not None
     click.echo(reports.policy_report(run.findings, run.checker.results, run.shown))

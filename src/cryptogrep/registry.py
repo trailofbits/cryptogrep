@@ -142,10 +142,12 @@ class Registry:
         algorithms: Mapping[str, Algorithm],
         curves: Mapping[str, Curve],
         groups: Mapping[str, Group],
+        used_by: Mapping[str, frozenset[str]],
     ) -> None:
         self._algorithms = dict(algorithms)
         self._curves = dict(curves)
         self._groups = dict(groups)
+        self._used_by = dict(used_by)
 
     @staticmethod
     def load(path: Path = ALGORITHMS) -> Registry:
@@ -175,7 +177,8 @@ class Registry:
             id: Group(id, entry["key_bits"], tuple(entry.get("aliases", ())))
             for id, entry in data["groups"].items()
         }
-        return Registry(algorithms, curves, groups)
+        used_by = {name: frozenset(ops) for name, ops in data["used_by"].items()}
+        return Registry(algorithms, curves, groups, used_by)
 
     def __contains__(self, id: object) -> bool:
         return id in self._algorithms
@@ -219,6 +222,14 @@ class Registry:
     def group(self, id: str) -> Group:
         """Returns the group with this ID. Raises `KeyError` if there is none."""
         return self._groups[id]
+
+    def used_by(self, parameter: str) -> frozenset[str] | None:
+        """
+        The operations that use `parameter` (a hash is used to sign, not to
+        generate a key), or None if every use does: the key length, curve
+        and group belong to the key.
+        """
+        return self._used_by.get(parameter)
 
     def members(self, family: str) -> list[Algorithm]:
         """The family and its variants."""

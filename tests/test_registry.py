@@ -108,6 +108,7 @@ def registry_data(**families: Mapping[str, Any]) -> dict[str, Any]:
             }
         },
         "groups": {"ffdhe2048": {"key_bits": 2048, "source": "RFC 7919"}},
+        "used_by": {"mode": ["encrypt"], "padding": ["encrypt"], "hash": ["sign"]},
     }
 
 
@@ -247,6 +248,52 @@ def test_parameters(id: str, parameters: set[str]) -> None:
 )
 def test_parameters_an_algorithm_does_not_take(id: str, fact: str) -> None:
     assert fact not in default_registry().algorithm(id).parameters
+
+
+@pytest.mark.parametrize(
+    ("parameter", "operation", "used"),
+    [
+        # A signature, encryption or MAC uses its hash; generating a key,
+        # or reading or writing one, does not.
+        ("hash", "sign", True),
+        ("hash", "verify", True),
+        ("hash", "encrypt", True),
+        ("hash", "authenticate", True),
+        ("hash", "derive-key", True),
+        ("hash", "generate-random", True),
+        ("hash", "generate-key", False),
+        ("hash", "parse", False),
+        ("hash", "serialize", False),
+        ("hash", "inspect", False),
+        ("mode", "encrypt", True),
+        ("mode", "generate-key", False),
+        ("padding", "sign", True),
+        ("padding", "decrypt", True),
+        ("padding", "generate-key", False),
+        ("padding", "derive-key", False),
+    ],
+)
+def test_operations_that_use_a_parameter(
+    parameter: str, operation: str, used: bool
+) -> None:
+    operations = default_registry().used_by(parameter)
+    assert operations is not None
+    assert (operation in operations) == used
+
+
+def test_every_use_uses_the_key_parameters() -> None:
+    for parameter in ("key_bits", "curve", "group"):
+        assert default_registry().used_by(parameter) is None
+
+
+def test_check_reports_used_by_outside_the_vocabulary() -> None:
+    data = registry_data(
+        X={"primitives": ["hash"], "basis": "symmetric", "quantum_safe": True}
+    )
+    data["used_by"]["hash"] = ["hash-it"]
+    assert check(data) != []
+    data["used_by"] = {"key_bits": ["sign"]}
+    assert check(data) != []
 
 
 def test_kmac_takes_a_key_length() -> None:
@@ -616,6 +663,7 @@ def test_schema_enums_match_vocabulary() -> None:
     assert defs["mode"]["enum"] == list(vocabulary.MODES)
     assert defs["padding"]["enum"] == list(vocabulary.PADDINGS)
     assert defs["basis"]["enum"] == list(vocabulary.BASES)
+    assert defs["operation"]["enum"] == list(vocabulary.OPERATIONS)
 
 
 def test_curve_sources() -> None:

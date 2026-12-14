@@ -3846,5 +3846,41 @@
             "key_bits": 2048,
             "source": "RFC 5114, Section 2.3"
         }
+    },
+    "used_by": {
+        "mode": [
+            "encrypt",
+            "decrypt",
+            "authenticate",
+            "wrap-key",
+            "unwrap-key"
+        ],
+        "padding": [
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify",
+            "wrap-key",
+            "unwrap-key"
+        ],
+        "hash": [
+            "hash",
+            "sign",
+            "verify",
+            "encrypt",
+            "decrypt",
+            "authenticate",
+            "derive-key",
+            "generate-random",
+            "wrap-key",
+            "unwrap-key",
+            "encapsulate",
+            "decapsulate",
+            "blind",
+            "evaluate",
+            "finalize",
+            "issue",
+            "present"
+        ]
     }
 }

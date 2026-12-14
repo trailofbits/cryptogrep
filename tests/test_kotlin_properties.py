@@ -7,7 +7,7 @@ from java_catalog import JCA, ref
 from kotlin_catalog import JCA_IMPORTS, in_function, names, scanned_sites
 
 from cryptogrep.languages.kotlin.properties import getter_names, property_name
-from cryptogrep.model import SiteValue
+from cryptogrep.model import Literal, SiteValue
 
 GETTERS = [
     ("getIV", "iv"),
@@ -71,7 +71,7 @@ def test_property_read_calls_getter(tmp_path: Path) -> None:
     body = 'val c = Cipher.getInstance("AES")\nc.iv\nc.blockSize'
     sites = scanned_sites(tmp_path, in_function(body))
     assert [(s.text, s.target.name, s.receiver, s.arguments) for s in sites] == [
-        ("Cipher.getInstance", "Cipher.getInstance", None, ()),
+        ("Cipher.getInstance", "Cipher.getInstance", None, (Literal("AES"),)),
         ("c.iv", "Cipher.getIV", SiteValue(0), ()),
         ("c.blockSize", "Cipher.getBlockSize", SiteValue(0), ()),
     ]

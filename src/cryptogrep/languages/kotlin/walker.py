@@ -21,7 +21,9 @@ import tree_sitter
 
 from ...catalog import Catalog
 from ...model import (
+    MAX_LITERAL,
     Argument,
+    ArrayValue,
     Literal,
     Location,
     SiteValue,
@@ -40,6 +42,7 @@ from ...scopes import (
     join_types,
 )
 from ...treesitter import node_text
+from .literals import integer_value, unescaped
 from .names import SEPARATOR, Names
 from .properties import getter_names, setter_name
 
@@ -164,8 +167,15 @@ class Getter:
     symbol: Symbol
 
 
+@dataclass(frozen=True)
+class ClassLiteral:
+    """`X::class`: `X::class.java` is the `Class` object, the site of `X`."""
+
+    site: SiteValue | None
+
+
 # What a name in an expression refers to.
-Ref = Value | TypeName | Package
+Ref = Value | TypeName | Package | ClassLiteral
 
 
 def _key(node: Node) -> NodeKey:
@@ -254,6 +264,61 @@ def _operator(node: Node) -> str:
     return next((c.type for c in node.children if not c.is_named), "")
 
 
+INTEGERS = frozenset({"integer_literal", "hex_literal", "bin_literal"})
+
+
+def assigned_in(node: Node, text: Callable[[Node], str]) -> frozenset[str]:
+    """
+    The names that code under `node` assigns to or updates (`x = …`,
+    `x += …`, `x++`), lambdas and local declarations included.
+    """
+    names: set[str] = set()
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        target: Node | None = None
+        if current.type == "assignment":
+            assignable = next(iter(_named(current)), None)
+            parts = _named(assignable)
+            if len(parts) == 1:
+                target = parts[0]
+        elif current.type in ("postfix_expression", "prefix_expression"):
+            if _tokens(current) in ("++", "--"):
+                target = next(iter(_named(current)), None)
+        if target is not None and target.type == "simple_identifier":
+            names.add(text(target))
+        stack.extend(current.named_children)
+    return frozenset(names)
+
+
+def _tokens(node: Node) -> str:
+    """The anonymous children of `node` joined: its operator (`!is`, `+=`)."""
+    return "".join(c.type for c in node.children if not c.is_named)
+
+
+def _joined(values: list[Literal | None]) -> Literal | None:
+    """
+    Values joined with `+` as Kotlin does it, left to right: known only if
+    every value is, and only once a string joins them (`1 + 2` adds).
+    """
+    if not values or any(v is None for v in values):
+        return None
+    result: str | int | None = None
+    for value in values:
+        assert value is not None
+        if result is None:
+            result = value.value
+        elif isinstance(result, str):
+            result = f"{result}{value.value}"
+        else:
+            return None
+    return (
+        Literal(result)
+        if isinstance(result, str) and len(result) <= MAX_LITERAL
+        else None
+    )
+
+
 class Walker:
     """
     Walks one Kotlin file. The types, functions and properties a file
@@ -277,6 +342,12 @@ class Walker:
         self.receivers: dict[int, Receiver] = {}
         # Bodies walked after the code that sets up the file's names.
         self.deferred: list[Callable[[], Steps[None]]] = []
+        # The names assigned in the function being walked: its local `var`s
+        # with these names are not known.
+        self.assigned: frozenset[str] = frozenset()
+        # The types of the initial values of constants walked before the
+        # rest of the file, by the initial value.
+        self.walked: dict[NodeKey, Type | None] = {}
 
     def text(self, node: Node) -> str:
         return node_text(self.data, node)
@@ -358,6 +429,8 @@ class Walker:
         for cls in declared:
             self.fill(cls)
         self.declare_functions(nodes, scope)
+        self.prepare(nodes, scope, declared)
+        self.assigned = assigned_in(root, self.text)
         self.complete(self.top_level(nodes, scope))
         while self.deferred:
             pending, self.deferred = self.deferred, []
@@ -547,11 +620,232 @@ class Walker:
                     found = None
                 scope.bind(self.text(name), LocalFunction(returns=(found,)))
 
+    # Constants.
+
+    def prepare(
+        self, nodes: list[Node], scope: Scope, declared: list[KotlinType]
+    ) -> None:
+        """
+        Finds the values of the constants among `nodes` and of the types
+        `declared` and their nested types, before any code is walked, since
+        code may use a constant before its declaration. Constants may name
+        constants declared later; a second pass finds those.
+        """
+        everything: list[KotlinType] = []
+        pending = list(declared)
+        while pending:
+            cls = pending.pop(0)
+            everything.append(cls)
+            pending.extend(cls.types.values())
+        for _ in range(2):
+            self.find_constants(nodes, scope, None)
+            for cls in everything:
+                self.find_constants(_named(cls.body), cls.scope, cls)
+
+    def find_constants(
+        self, nodes: list[Node], scope: Scope, cls: KotlinType | None
+    ) -> None:
+        """
+        Finds the values of the constant properties among `nodes`: `val`s
+        that cannot be overridden and have no getter or delegate, with an
+        initial value that is a literal, a constant, strings joined from
+        them, or a library constant that is copied.
+        """
+        for node in nodes:
+            if node.type != "property_declaration" or not self.is_constant(node):
+                continue
+            declaration = _child(node, "variable_declaration")
+            name = _child(declaration, "simple_identifier")
+            value = self.initial_value(node)
+            if name is None or value is None:
+                continue
+            known = self.constant(value, scope)
+            if known is None:
+                known = self.copied_constant(value, scope)
+            if known is None:
+                continue
+            text = self.text(name)
+            if cls is not None:
+                cls.constants[text] = known
+            else:
+                existing = scope.get(text)
+                found = existing.type if isinstance(existing, Value) else None
+                scope.bind(text, Value(found, known))
+
+    def is_constant(self, node: Node) -> bool:
+        """
+        Whether the property declaration `node` is a `val` that cannot be
+        overridden, without a getter, delegate or receiver.
+        """
+        modifiers = _modifiers(node)
+        overridable = (
+            "open" in modifiers
+            or "abstract" in modifiers
+            or ("override" in modifiers and "final" not in modifiers)
+        )
+        return (
+            self.is_val(node)
+            and not overridable
+            and node.child_by_field_name("receiver") is None
+            and _child(node, "variable_declaration") is not None
+            and not any(
+                c.type in ("getter", "setter", "property_delegate")
+                for c in node.named_children
+            )
+        )
+
+    def initial_value(self, node: Node) -> Node | None:
+        """The initial value of a property declaration, if it has one."""
+        return next(
+            (
+                c
+                for c in _named(node)
+                if c.type
+                not in (
+                    "binding_pattern_kind",
+                    "variable_declaration",
+                    "multi_variable_declaration",
+                    "receiver_type",
+                    "getter",
+                    "setter",
+                    "type_parameters",
+                    "type_constraints",
+                    "property_delegate",
+                )
+                and c != node.child_by_field_name("receiver")
+            ),
+            None,
+        )
+
+    def constant(self, node: Node, scope: Scope) -> Literal | SiteValue | None:
+        """
+        The value of a constant expression in `scope`, before code is
+        walked: a literal, a template or strings joined from known parts,
+        or a constant. A library constant has its catalog value only where
+        strings are joined.
+        """
+        operands = self.concatenation(node)
+        if operands is not None:
+            return _joined([self.constant_part(o, scope) for o in operands])
+        node = self.unwrap(node)
+        if node.type == "string_literal":
+            return self.string_literal(node, lambda n: self.constant_part(n, scope))
+        number = self.number(node)
+        if number is not None:
+            return number
+        if node.type in ("simple_identifier", "interpolated_identifier"):
+            return self.constant_name(self.text(node), scope)
+        if node.type == "navigation_expression":
+            owner = next(iter(_named(node)), None)
+            name = _child(_child(node, "navigation_suffix"), "simple_identifier")
+            if owner is None or name is None:
+                return None
+            owners: list[Type] = []
+            if owner.type == "this_expression":
+                found = self.this(owner, scope)
+                if isinstance(found, Value) and found.type is not None:
+                    owners.append(found.type)
+            elif owner.type == "simple_identifier":
+                owners = self.static_owners(self.simple_type(self.text(owner), scope))
+            for current in owners:
+                if isinstance(current, KotlinType):
+                    known = current.constants.get(self.text(name))
+                    if isinstance(known, (Literal, SiteValue)):
+                        return known
+        return None
+
+    def constant_part(self, node: Node, scope: Scope) -> Literal | None:
+        """A part of strings joined in a constant: its value or a library value."""
+        if node.type == "interpolated_expression":
+            inner = next(iter(_named(node)), None)
+            return None if inner is None else self.constant_part(inner, scope)
+        value = self.constant(node, scope)
+        if isinstance(value, Literal):
+            return value
+        if isinstance(value, SiteValue):
+            return self.joined_value(value)
+        return self.library_value(node, scope)
+
+    def constant_name(self, name: str, scope: Scope) -> Literal | SiteValue | None:
+        """The value of the constant `name` seen from `scope`, if it is one."""
+        current: Scope | None = scope
+        while current is not None:
+            binding = current.get(name)
+            if isinstance(binding, Value):
+                known = binding.known
+                return known if isinstance(known, (Literal, SiteValue)) else None
+            receiver = self.receivers.get(id(current))
+            if receiver is not None:
+                for owner in self.implicit_owners(receiver):
+                    if isinstance(owner, KotlinType) and name in owner.constants:
+                        known = owner.constants[name]
+                        return (
+                            known if isinstance(known, (Literal, SiteValue)) else None
+                        )
+                    if isinstance(owner, LocalType) and name in owner.fields:
+                        return None
+            current = current.parent
+        return None
+
+    def copied_constant(self, node: Node, scope: Scope) -> SiteValue | None:
+        """
+        The site of the library constant that the initial value `node` of a
+        constant copies (`val ALG = KeyProperties.KEY_ALGORITHM_AES`). The
+        value is walked now, before the rest of the file, which may use the
+        constant before its declaration.
+        """
+        inner = self.unwrap(node)
+        if _key(node) not in self.walked:
+            if self.library_value(inner, scope) is None:
+                return None
+            self.walked[_key(node)] = self.complete(self.evaluate(node, Scope(scope)))
+        found = self.values.get(_key(inner))
+        return found if isinstance(found, SiteValue) else None
+
+    def library_value(self, node: Node, scope: Scope) -> Literal | None:
+        """
+        The catalog value of the library constant that `node` names before
+        it is walked: an imported constant, or a constant of a type named by
+        a simple, dotted or fully qualified name.
+        """
+        node = self.unwrap(node)
+        symbol: Symbol | None = None
+        if node.type in ("simple_identifier", "interpolated_identifier"):
+            name = self.text(node)
+            if self.constant_name(name, scope) is None:
+                symbol = self.names.lookup(name)
+        elif node.type == "navigation_expression":
+            parts = self.dotted_parts(node)
+            if parts is None or len(parts) < 2:
+                return None
+            owner = self.dotted_type(parts[:-1], scope)
+            if isinstance(owner, Symbol):
+                symbol = find_member(self.catalog, owner, parts[-1], SEPARATOR)
+        value = None if symbol is None else self.catalog.value(symbol)
+        return None if value is None else Literal(value)
+
+    def dotted_parts(self, node: Node) -> list[str] | None:
+        """The names of `a.b.c` written as names and member accesses."""
+        parts: list[str] = []
+        current: Node | None = node
+        while current is not None and current.type == "navigation_expression":
+            suffix = _child(current, "navigation_suffix")
+            name = _child(suffix, "simple_identifier")
+            if suffix is None or name is None or _operator(suffix) != ".":
+                return None
+            parts.append(self.text(name))
+            current = next(iter(_named(current)), None)
+        if current is None or current.type != "simple_identifier":
+            return None
+        parts.append(self.text(current))
+        parts.reverse()
+        return parts
+
     # Walking declarations.
 
     def top_level(self, nodes: list[Node], scope: Scope) -> Steps[None]:
         """The file's declarations and, in a script, its statements."""
-        yield from _nested(self.block(nodes, scope))
+        yield from _nested(self.statements(nodes, scope))
 
     def walk_type(self, cls: KotlinType) -> Steps[None]:
         """
@@ -627,6 +921,7 @@ class Walker:
     def member(self, node: Node, cls: KotlinType, initializers: Scope) -> Steps[None]:
         """A member of the body of `cls`."""
         kind = node.type
+        self.assigned = assigned_in(node, self.text)
         if kind in TYPE_DECLARATIONS:
             name_node = _child(node, "type_identifier")
             simple = self.text(name_node) if name_node is not None else "Companion"
@@ -660,6 +955,7 @@ class Walker:
 
     def secondary_constructor(self, node: Node, cls: KotlinType) -> Steps[None]:
         """`constructor(…) : super(…) { … }`."""
+        self.assigned = assigned_in(node, self.text)
         scope = Scope(cls.scope)
         self.parameters(_child(node, "function_value_parameters"), scope)
         delegation = _child(node, "constructor_delegation_call")
@@ -724,7 +1020,9 @@ class Walker:
             None,
         )
         found: Type | None = None
-        if value is not None:
+        if value is not None and _key(value) in self.walked:
+            found = self.walked[_key(value)]
+        elif value is not None:
             found = yield from _nested(self.evaluate(value, Scope(inner)))
         delegate = _child(node, "property_delegate")
         if delegate is not None:
@@ -738,10 +1036,17 @@ class Walker:
         name = _child(declaration, "simple_identifier") if declaration else None
         if name is not None and receiver_node is None:
             if cls is None:
+                text = self.text(name)
                 known = None
-                if value is not None and self.is_val(node):
+                if scope.parent is None:
+                    # A property of the file: known if it is a constant.
+                    existing = scope.get(text)
+                    known = existing.known if isinstance(existing, Value) else None
+                elif value is not None and (
+                    self.is_val(node) or text not in self.assigned
+                ):
                     known = self.known(value, inner)
-                scope.bind(self.text(name), Value(declared, known))
+                scope.bind(text, Value(declared, known))
             elif type_node is None:
                 cls.fields[self.text(name)] = declared
         if cls is None and several is not None:
@@ -752,6 +1057,7 @@ class Walker:
 
     def accessor(self, node: Node, scope: Scope, receiver: Type | None) -> Steps[None]:
         """A getter or setter of a property."""
+        self.assigned = assigned_in(node, self.text)
         inner = Scope(scope)
         if receiver is not None:
             self.receivers[id(inner)] = Receiver(receiver)
@@ -769,6 +1075,7 @@ class Walker:
 
     def function(self, node: Node, parent: Scope) -> Steps[None]:
         """A function: its types, parameters and body."""
+        self.assigned = assigned_in(node, self.text)
         scope = Scope(parent)
         self.declare_type_parameters(node, scope)
         self.bound_types(node, scope)
@@ -859,14 +1166,19 @@ class Walker:
 
     def block(self, nodes: list[Node], scope: Scope) -> Steps[Type | None]:
         """
-        Walks statements in `scope`; returns the type of the last one if it
-        is an expression. Local types and functions are known from the
-        start of the block.
+        Walks a block's statements in `scope`; returns the type of the last
+        one if it is an expression. Local types and functions are known
+        from the start of the block.
         """
         declared = self.declare(nodes, scope, "")
         for cls in declared:
             self.fill(cls)
         self.declare_functions(nodes, scope)
+        self.prepare([], scope, declared)
+        return (yield from _nested(self.statements(nodes, scope)))
+
+    def statements(self, nodes: list[Node], scope: Scope) -> Steps[Type | None]:
+        """Walks declared statements; returns the type of the last one."""
         found: Type | None = None
         for node in nodes:
             found = yield from _nested(self.statement(node, scope))
@@ -929,6 +1241,8 @@ class Walker:
             "callable_reference",
         ):
             return (yield from _nested(self.reference(node, scope)))
+        if kind == "interpolated_identifier":
+            return self.first_name(node, scope)
         if kind == "call_expression":
             return (yield from _nested(self.call(node, scope)))
         if kind == "parenthesized_expression":
@@ -1277,17 +1591,93 @@ class Walker:
     def known(self, node: Node, scope: Scope) -> Argument | None:
         """
         The value of the expression `node`, already walked, if it is known:
-        a site's value, or a local initialised with a known value.
+        a literal, a template or strings joined with `+` from known parts,
+        a site's value, or a constant or local with a known value.
         """
+        operands = self.concatenation(node)
+        if operands is not None:
+            return _joined([self.joined_value(self.known(o, scope)) for o in operands])
         node = self.unwrap(node)
         found = self.values.get(_key(node))
         if found is not None:
             return found
-        if node.type == "simple_identifier":
-            binding = scope.lookup(self.text(node))
-            if isinstance(binding, Value):
-                return binding.known
+        if node.type == "string_literal":
+            return self.string_literal(node, lambda n: self.joined_part(n, scope))
+        return self.number(node)
+
+    def joined_part(self, node: Node, scope: Scope) -> Literal | None:
+        """The value of an interpolated part of a template, walked."""
+        if node.type == "interpolated_expression":
+            inner = next(iter(_named(node)), None)
+            return None if inner is None else self.joined_part(inner, scope)
+        return self.joined_value(self.known(node, scope))
+
+    def joined_value(self, value: Argument | None) -> Literal | None:
+        """
+        The value of a part of joined strings: a literal, or the catalog
+        value of a library constant that the part reads.
+        """
+        if isinstance(value, Literal):
+            return value
+        if isinstance(value, SiteValue):
+            found = self.catalog.value(self.sites[value.site].target)
+            return None if found is None else Literal(found)
         return None
+
+    def string_literal(
+        self, node: Node, part: Callable[[Node], Literal | None]
+    ) -> Literal | None:
+        """
+        The value of a string literal: known when each interpolated part
+        (`$name`, `${expression}`) is, by `part`.
+        """
+        raw = self.text(node).startswith('"""')
+        pieces: list[str] = []
+        for child in node.named_children:
+            if child.type == "string_content":
+                text = self.text(child)
+                piece = text if raw else unescaped(text)
+            elif child.type in ("interpolated_identifier", "interpolated_expression"):
+                value = part(child)
+                piece = None if value is None else str(value.value)
+            else:
+                continue
+            if piece is None:
+                return None
+            pieces.append(piece)
+        value = "".join(pieces)
+        return Literal(value) if len(value) <= MAX_LITERAL else None
+
+    def number(self, node: Node) -> Literal | None:
+        """The value of an integer literal (also with `L`)."""
+        if node.type == "long_literal":
+            node = next(iter(node.named_children), node)
+        if node.type in INTEGERS:
+            value = integer_value(self.text(node))
+            return None if value is None else Literal(value)
+        return None
+
+    def concatenation(self, node: Node) -> list[Node] | None:
+        """
+        The operands of a `+` chain, or None if `node` is not one. `+` groups
+        from the left, so brackets around a left operand change nothing, but
+        a bracketed right operand is one operand: in `"AES_" + (BITS + 8)`
+        the numbers are added, not joined.
+        """
+        current = self.unwrap(node)
+        if current.type != "additive_expression" or _tokens(current) != "+":
+            return None
+        found: list[Node] = []
+        while current.type == "additive_expression" and _tokens(current) == "+":
+            children = _named(current)
+            if len(children) != 2:
+                return None
+            left, right = children
+            found.append(right)
+            current = self.unwrap(left)
+        found.append(current)
+        found.reverse()
+        return found
 
     def unwrap(self, node: Node) -> Node:
         """`node` without parentheses, casts and `!!`, which keep its value."""
@@ -1397,8 +1787,7 @@ class Walker:
         elif current.type == "this_expression":
             ref = self.this(current, scope)
         elif current.type == "callable_reference":
-            yield from _nested(self.callable_reference(current, scope))
-            ref = None
+            ref = yield from _nested(self.callable_reference(current, scope))
         else:
             ref = yield from _nested(self.expression(current, scope))
         previous = current
@@ -1411,20 +1800,40 @@ class Walker:
             name = _child(suffix, "simple_identifier")
             if _operator(suffix) == "::":
                 if name is None:
-                    # `X::class`.
-                    ref = None
+                    ref = self.class_literal(ref, owner_node)
                     continue
                 ref = None
                 continue
             if name is None:
                 return None
+            if isinstance(ref, ClassLiteral):
+                # `X::class.java`: the `Class` object of `X`.
+                if self.text(name) == "java" and ref.site is not None:
+                    self.values[_key(access)] = ref.site
+                ref = None
+                continue
             ref = self.member_ref(ref, self.text(name), access, owner_node, scope)
         return ref
 
-    def callable_reference(self, node: Node, scope: Scope) -> Steps[None]:
-        """`Type::m`, `::f`, `X::class`."""
-        return
+    def callable_reference(self, node: Node, scope: Scope) -> Steps[Ref | None]:
+        """`X::class`; other callable references are not followed."""
+        name = _child(node, "simple_identifier")
+        owner = _child(node, "type_identifier")
+        if name is None and owner is not None:
+            found = self.simple_type(self.text(owner), scope)
+            return self.class_literal(TypeName(found), owner)
+        return None
         yield
+
+    def class_literal(self, ref: Ref | None, node: Node) -> ClassLiteral | None:
+        """`X::class` where `X`, at `node`, refers to `ref`: a type reference."""
+        if not isinstance(ref, TypeName):
+            return None
+        found = ref.type
+        site = None
+        if isinstance(found, Symbol) and self.catalog.is_type(found):
+            site = self.record(found, node)
+        return ClassLiteral(site)
 
     def this(self, node: Node, scope: Scope) -> Ref | None:
         """`this`, or `this@label`: the innermost implicit receiver (so labelled)."""
@@ -1448,6 +1857,8 @@ class Walker:
         while current is not None:
             binding = current.get(name)
             if isinstance(binding, Value):
+                if binding.known is not None:
+                    self.values[_key(node)] = binding.known
                 return binding
             receiver = self.receivers.get(id(current))
             if receiver is not None:
@@ -1768,8 +2179,13 @@ class Walker:
         self, node: Node | None, callee: Symbol | None, scope: Scope
     ) -> Steps[list[Argument | None]]:
         """
-        Walks the arguments of a call (a call suffix or value arguments)
-        and returns their known values by position.
+        Walks the arguments of a call (a call suffix or value arguments) and
+        returns their known values by position. A named argument takes the
+        position of the callee's parameter of that name; without catalog
+        `parameters` its value is not captured. Nothing is captured from a
+        spread (`*a`) on, and a trailing lambda has no value. The values
+        passed to a variable-length parameter become one list at its
+        position.
         """
         values: list[Argument | None] = []
         if node is None:
@@ -1780,10 +2196,47 @@ class Walker:
                 arguments.extend(_named(child))
             elif child.type in ("value_argument", "annotated_lambda", "lambda_literal"):
                 arguments.append(child)
-        for argument in arguments:
-            for child in _named(argument):
-                yield from _nested(self.evaluate(child, Scope(scope)))
-            values.append(None)
+        parameters = self.catalog.parameters(callee) if callee is not None else ()
+        spread: int | None = None
+        for written, argument in enumerate(arguments, 1):
+            children = _named(argument)
+            value = children[-1] if children else None
+            label = None
+            if (
+                argument.type == "value_argument"
+                and len(children) == 2
+                and children[0].type == "simple_identifier"
+                and "=" in _tokens(argument)
+            ):
+                label = self.text(children[0])
+            values += [None] * (written - len(values))
+            if value is None:
+                continue
+            if value.type == "spread_expression":
+                spread = written if spread is None else spread
+                for child in _named(value):
+                    yield from _nested(self.evaluate(child, Scope(scope)))
+                continue
+            yield from _nested(self.evaluate(value, Scope(scope)))
+            if argument.type != "value_argument" or spread is not None:
+                continue
+            position = written
+            if label is not None:
+                if label not in parameters:
+                    continue
+                position = parameters.index(label) + 1
+            values += [None] * (position - len(values))
+            if values[position - 1] is None:
+                values[position - 1] = self.known(value, scope)
+        varargs = self.catalog.varargs(callee) if callee is not None else None
+        if varargs is None:
+            return values
+        if spread is not None and spread >= varargs:
+            return values[: varargs - 1]
+        if len(values) == varargs and values[-1] is not None:
+            return [*values[:-1], ArrayValue((values[-1],))]
+        if len(values) > varargs:
+            return [*values[: varargs - 1], ArrayValue(tuple(values[varargs - 1 :]))]
         return values
 
     # Types.

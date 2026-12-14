@@ -190,6 +190,17 @@ def test_scope_function_receiver_and_its_value(tmp_path: Path) -> None:
     ]
 
 
+def test_scope_functions_that_return_their_receiver_keep_its_value(
+    tmp_path: Path,
+) -> None:
+    body = 'Cipher.getInstance("A").apply { }.also { }.doFinal()'
+    sites = scanned_sites(tmp_path, in_function(body))
+    assert [(s.target.name, s.receiver) for s in sites] == [
+        ("Cipher.getInstance", None),
+        ("Cipher.doFinal", SiteValue(0)),
+    ]
+
+
 def test_receiver_lambda_lookup_order(tmp_path: Path) -> None:
     body = (
         "val iv = 1\n"

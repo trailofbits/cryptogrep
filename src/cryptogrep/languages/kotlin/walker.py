@@ -2335,6 +2335,9 @@ class Walker:
                             found = yield from _nested(
                                 self.scope_function(name, value, suffix, scope)
                             )
+                            if name in SELF_RESULTS and known is not None:
+                                # `x.apply { … }` is `x`.
+                                self.values[_key(node)] = known
                             return Value(found)
                     if isinstance(target, Symbol) and isinstance(known, SiteValue):
                         receiver = known

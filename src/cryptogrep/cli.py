@@ -5,9 +5,11 @@ import json
 import re
 import signal
 import sys
+import uuid
 from collections.abc import Callable, Generator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from types import FrameType
 from typing import Any
@@ -17,7 +19,7 @@ from click.shell_completion import CompletionItem
 from click_help_colors import HelpColorsGroup
 from loguru import logger
 
-from . import log
+from . import __version__, cbom, log
 from . import report as reports
 from .build import AmbiguousCaseError, build_catalog
 from .cache import Cache, CacheError
@@ -47,6 +49,7 @@ from .scanner import (
 )
 
 STATUS_CHOICE = click.Choice(["violations", "unknown"])
+FORMAT = click.Choice(["json", "cbom"])
 STATUSES = {"violations": Status.VIOLATION, "unknown": Status.UNKNOWN}
 
 HELP_COLORS = {"help_headers_color": "yellow", "help_options_color": "blue"}
@@ -441,15 +444,31 @@ def main() -> None:
 
 @main.command()
 @scan_options
-def scan(options: ScanOptions) -> None:
+@click.option(
+    "--format",
+    "output_format",
+    type=FORMAT,
+    default="json",
+    help="Output format: json (default) or cbom (CycloneDX 1.7).",
+)
+def scan(options: ScanOptions, output_format: str) -> None:
     """
-    Scan PATHS (files, directories or remote Git repositories, default '.')
-    and print findings as JSON. Symlinked directories are not followed.
+    Scan files, directories or remote Git repositories, (default '.') and
+    print findings as JSON, or as a CycloneDX CBOM.
     """
     run = options.run()
     registry = default_registry()
-    findings = [run.to_dict(finding, registry) for finding in run.findings]
-    click.echo(json.dumps(findings, indent=4))
+    if output_format == "cbom":
+        output: object = cbom.document(
+            run.findings,
+            registry,
+            tool_version=__version__,
+            serial=uuid.uuid4(),
+            timestamp=datetime.now(UTC),
+        )
+    else:
+        output = [run.to_dict(finding, registry) for finding in run.findings]
+    click.echo(json.dumps(output, indent=4))
     run.exit()
 
 

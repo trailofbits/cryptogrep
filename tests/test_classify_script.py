@@ -81,7 +81,7 @@ def test_snapshot(catalogs: Path) -> None:
         "x/cipher\tNewDES\tAES\tblock cipher\t\t\t"
         "primitive=block-cipher;key_bits=runtime-value\tprefix:New\n"
         "x/cipher\tOpen\tAES-GCM\tAEAD\tdecrypt\t\tprimitive=aead\tsymbol\n"
-        "x/hash\tSHA256Sum\t\tunclassified\t\t\t\t\n"
+        "x/hash\tSHA256Sum\t\t\t\t\t\t\n"
     )
 
 
@@ -295,7 +295,7 @@ def test_review(catalogs: Path) -> None:
         "| names DES |\n"
         "| 2 | `x/cipher` | `Open` | symbol `Open` | AES-GCM | AEAD "
         "| UNSURE: maybe encrypt |\n"
-        "| 3 | `x/hash` | `SHA256Sum` | | | unclassified | no rule |\n"
+        "| 3 | `x/hash` | `SHA256Sum` | | | | no rule |\n"
         "\n"
         "## Rules\n"
         "\n"

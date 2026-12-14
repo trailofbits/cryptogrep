@@ -36,7 +36,6 @@ What kind of thing the call uses.
   object that could be `AEAD` or `block cipher`.
 - `library`: the call is not a cryptographic asset, such as initialisation
   or a KMS client.
-- `unclassified`: no classification file covers the symbol.
 
 `report hotspots` and `report algorithms` title each use by its algorithm. If
 the algorithm is not known, they use its type. Uses with neither are listed

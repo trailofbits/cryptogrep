@@ -158,8 +158,8 @@ def test_default_glob_selects_every_algorithm() -> None:
         finding("d.go", 1, None),
     ]
     report = click.unstyle(algorithm_report(findings))
-    # Uses without an algorithm are titled by their type.
-    for title in ("library", "certificate", "P-256", "unclassified"):
+    # Uses without an algorithm are titled by their type, else `unknown`.
+    for title in ("library", "certificate", "P-256", "unknown"):
         assert f"\n  {title} (Matches by location)\n" in report
     assert "| domain parameters |           |  128 |" in report
 
@@ -483,7 +483,27 @@ def test_policy_report_shows_only_the_given_statuses() -> None:
     assert violations == shown
     unknown = click.unstyle(policy_report(POLICY_FINDINGS, results, {Status.UNKNOWN}))
     assert "Policy violations" not in unknown
-    assert unknown == POLICY_REPORT[POLICY_REPORT.index("\n  alpha (Unknown)") :]
+    # Narrower than in POLICY_REPORT: without the violations' rows, the
+    # widest Type cell here is "signature", not "block cipher".
+    unknown_border = "+" + "-" * 56 + "+\n"
+    unknown_header = "| Location | Algorithm    | Type      | Operation | Bits |\n"
+    assert unknown == (
+        "\n"
+        "  alpha (Unknown)\n"
+        + unknown_border
+        + unknown_header
+        + unknown_border
+        + "| e.go#L9  |              |           |           |      |\n"
+        + unknown_border
+        + "\n"
+        "  beta (Unknown)\n"
+        + unknown_border
+        + unknown_header
+        + unknown_border
+        + "| d.go#L5  | ECDSA or RSA | signature | sign      |      |\n"
+        + "| e.go#L9  |              |           |           |      |\n"
+        + unknown_border[:-1]
+    )
 
 
 def test_policy_report_empty() -> None:
@@ -528,7 +548,7 @@ POLICY_REPORT = (
     + POLICY_BORDER
     + POLICY_HEADER
     + POLICY_BORDER
-    + "| e.go#L9  |              | unclassified |           |      |\n"
+    + "| e.go#L9  |              |              |           |      |\n"
     + POLICY_BORDER
     # B1 is false for AES, whose bits are unknown: flag only on evidence.
     + "\n"
@@ -537,7 +557,7 @@ POLICY_REPORT = (
     + POLICY_HEADER
     + POLICY_BORDER
     + "| d.go#L5  | ECDSA or RSA | signature    | sign      |      |\n"
-    + "| e.go#L9  |              | unclassified |           |      |\n"
+    + "| e.go#L9  |              |              |           |      |\n"
     + "+"
     + "-" * 59
     + "+"

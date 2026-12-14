@@ -26,7 +26,6 @@ from typing import Any, TypeAlias, TypeVar
 from . import vocabulary
 from .registry import Algorithm, Registry
 
-UNCLASSIFIED = "unclassified"
 NOT_AN_ASSET = "library"
 
 # How protocols are named in the algorithm column.
@@ -1154,7 +1153,7 @@ class Columns:
 
 def columns(classification: Classification | None, registry: Registry) -> Columns:
     if classification is None:
-        return Columns("", UNCLASSIFIED, "", "")
+        return Columns("", "", "", "")
     operation = _show(classification.operation)
     if classification.asset_type is None:
         return Columns("", NOT_AN_ASSET, operation, "")

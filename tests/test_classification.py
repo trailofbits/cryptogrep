@@ -493,7 +493,7 @@ def test_json_shows_the_facts_an_algorithm_fixes() -> None:
 
 
 def test_unclassified_columns() -> None:
-    assert columns(None, default_registry()) == Columns("", "unclassified", "", "")
+    assert columns(None, default_registry()) == Columns("", "", "", "")
 
 
 def test_asset_type_defaults_to_algorithm() -> None:

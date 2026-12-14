@@ -37236,10 +37236,9 @@
                     "hash": "Keccak-256"
                 },
                 "Keccak.HashMac288": {
-                    "primitive": "hash",
-                    "algorithm": "Keccak-288",
-                    "hash": "Keccak",
-                    "note": "its family is"
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "Keccak-288"
                 },
                 "Keccak.HashMac384": {
                     "primitive": "mac",
@@ -37264,10 +37263,10 @@
                     "note": "makes HMAC keys"
                 },
                 "Keccak.KeyGenerator288": {
-                    "primitive": "hash",
-                    "algorithm": "Keccak-288",
-                    "hash": "Keccak",
-                    "note": "makes keys for it; its family is"
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "Keccak-288",
+                    "note": "makes HMAC keys"
                 },
                 "Keccak.KeyGenerator384": {
                     "primitive": "mac",
@@ -42031,28 +42030,24 @@
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "inspect"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "key_bits": 256,
                     "mode": "cbc",
                     "operation": "inspect"
@@ -42373,41 +42368,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -42535,41 +42554,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -42676,13 +42719,19 @@
                     "mode": "cbc",
                     "operation": "wrap-key"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithMD5AndDES": {
                     "algorithm": "PBES1",
                     "primitive": "block-cipher",
@@ -42697,41 +42746,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -42753,44 +42826,46 @@
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineDoFinal": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
                     }
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "operation": "configure"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "operation": "configure"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "operation": "derive-key"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetMode": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetPadding": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUnwrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUpdate": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
@@ -42799,17 +42874,22 @@
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineWrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "wrap-key"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES": {
                     "algorithm": "PBES1",
                     "primitive": "block-cipher",
@@ -42824,41 +42904,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -42880,44 +42984,46 @@
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineDoFinal": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
                     }
                 },
-                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "operation": "configure"
-                },
+                "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "operation": "configure"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "operation": "derive-key"
+                    }
+                ],
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetMode": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetPadding": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUnwrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUpdate": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
@@ -42926,7 +43032,6 @@
                 "BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineWrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "wrap-key"
                 },
@@ -42937,13 +43042,19 @@
                     },
                     "operation": "inspect"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES": {
                     "algorithm": "PBES1",
                     "primitive": "block-cipher",
@@ -42958,41 +43069,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -43014,44 +43149,46 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineDoFinal": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
                     }
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "operation": "configure"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "operation": "configure"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "operation": "derive-key"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetMode": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetPadding": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "configure"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUnwrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "unwrap-key"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUpdate": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": {
                         "unknown": "set-elsewhere"
@@ -43060,18 +43197,23 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineWrap": {
                     "primitive": "block-cipher",
                     "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "operation": "wrap-key"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithMD5AndDES": {
                     "algorithm": "PBES1",
                     "primitive": "block-cipher",
@@ -43086,41 +43228,65 @@
                     "mode": "cbc",
                     "note": "PBEWithSHA1AndDES (PKCS #5 PBES1, DES-CBC); BC's broken legacy implementation"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with two-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC (key from the PKCS #12 KDF with SHA-1); BC's broken legacy implementation"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.MD5": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OLD_PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
-                },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE with three-key 3DES-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "note": "PKCS #12 PBE with 256-bit Twofish-CBC; BC's old, incompatible KDF"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS12": {
                     "note": "an int constant naming a PBE scheme or digest"
                 },
@@ -43142,25 +43308,30 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineDoFinal": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": {
                         "unknown": "set-elsewhere"
                     }
                 },
-                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit": {
-                    "primitive": "block-cipher",
-                    "algorithm": "Twofish",
-                    "hash": "SHA-1",
-                    "mode": "cbc",
-                    "key_bits": 256,
-                    "operation": "configure"
-                },
+                "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "Twofish",
+                        "mode": "cbc",
+                        "key_bits": 256,
+                        "operation": "configure"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1",
+                        "operation": "derive-key"
+                    }
+                ],
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetMode": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": "configure"
@@ -43168,7 +43339,6 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetPadding": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": "configure"
@@ -43176,7 +43346,6 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUnwrap": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": "unwrap-key"
@@ -43184,7 +43353,6 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUpdate": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": {
@@ -43194,7 +43362,6 @@
                 "BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineWrap": {
                     "primitive": "block-cipher",
                     "algorithm": "Twofish",
-                    "hash": "SHA-1",
                     "mode": "cbc",
                     "key_bits": 256,
                     "operation": "wrap-key"
@@ -44689,50 +44856,86 @@
                     "mode": "cbc",
                     "note": "PBES2 encryption scheme"
                 },
-                "PKCS8Generator.PBE_SHA1_2DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "PKCS8Generator.PBE_SHA1_3DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "PKCS8Generator.PBE_SHA1_RC2_128": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "PKCS8Generator.PBE_SHA1_RC2_40": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "PKCS8Generator.PBE_SHA1_RC4_128": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "PKCS8Generator.PBE_SHA1_RC4_40": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
+                "PKCS8Generator.PBE_SHA1_2DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "PKCS8Generator.PBE_SHA1_3DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "PKCS8Generator.PBE_SHA1_RC2_128": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 128,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "PKCS8Generator.PBE_SHA1_RC2_40": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 40,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "PKCS8Generator.PBE_SHA1_RC4_128": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 128,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "PKCS8Generator.PBE_SHA1_RC4_40": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 40,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "PKCS8Generator.PRF_HMACGOST3411": {
                     "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-94",
@@ -45007,50 +45210,86 @@
                     "mode": "cbc",
                     "note": "PBES2 encryption scheme"
                 },
-                "JcaPKCS8Generator.PBE_SHA1_2DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JcaPKCS8Generator.PBE_SHA1_3DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JcaPKCS8Generator.PBE_SHA1_RC2_128": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JcaPKCS8Generator.PBE_SHA1_RC2_40": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JcaPKCS8Generator.PBE_SHA1_RC4_128": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JcaPKCS8Generator.PBE_SHA1_RC4_40": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
+                "JcaPKCS8Generator.PBE_SHA1_2DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JcaPKCS8Generator.PBE_SHA1_3DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JcaPKCS8Generator.PBE_SHA1_RC2_128": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 128,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JcaPKCS8Generator.PBE_SHA1_RC2_40": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 40,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JcaPKCS8Generator.PBE_SHA1_RC4_128": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 128,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JcaPKCS8Generator.PBE_SHA1_RC4_40": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 40,
+                        "note": "PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "JcaPKCS8Generator.PRF_HMACGOST3411": {
                     "primitive": "mac",
                     "algorithm": "HMAC-GOSTR3411-94",
@@ -45228,50 +45467,86 @@
                     "mode": "cbc",
                     "note": "a String OID of PBES2 encryption scheme"
                 },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-2KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES": {
-                    "primitive": "block-cipher",
-                    "algorithm": "3DES-3KEY",
-                    "mode": "cbc",
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40": {
-                    "primitive": "block-cipher",
-                    "algorithm": "RC2",
-                    "mode": "cbc",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 128,
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
-                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "key_bits": 40,
-                    "hash": "SHA-1",
-                    "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
-                },
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-2KEY",
+                        "mode": "cbc",
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "3DES-3KEY",
+                        "mode": "cbc",
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 128,
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40": [
+                    {
+                        "primitive": "block-cipher",
+                        "algorithm": "RC2",
+                        "mode": "cbc",
+                        "key_bits": 40,
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 128,
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
+                "JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "key_bits": 40,
+                        "note": "a String OID of PKCS #12 PBE (RFC 7292 Appendix C): the key comes from the password through the PKCS #12 KDF with SHA-1"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "PKCS12-KDF",
+                        "hash": "SHA-1"
+                    }
+                ],
                 "JceOpenSSLPKCS8EncryptorBuilder.SM4_CBC": {
                     "primitive": "block-cipher",
                     "algorithm": "SM4",

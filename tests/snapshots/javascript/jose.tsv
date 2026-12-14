@@ -260,9 +260,9 @@ jose	table jose-key-algorithms: 'EdDSA'	Ed25519	key	parse	128	related_material=k
 jose	table jose-key-algorithms: 'HS256'	HMAC-SHA-256	key	parse		key_bits=selected-by-argument:2;hash=SHA-256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'HS384'	HMAC-SHA-384	key	parse		key_bits=selected-by-argument:2;hash=SHA-384;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'HS512'	HMAC-SHA-512	key	parse		key_bits=selected-by-argument:2;hash=SHA-512;related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ML-DSA-44'	ML-DSA-44	key	parse	128	related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ML-DSA-65'	ML-DSA-65	key	parse	192	related_material=key;material_format=jwk	symbol
-jose	table jose-key-algorithms: 'ML-DSA-87'	ML-DSA-87	key	parse	256	related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ML-DSA-44'	ML-DSA-44	key	parse	128	hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ML-DSA-65'	ML-DSA-65	key	parse	192	hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
+jose	table jose-key-algorithms: 'ML-DSA-87'	ML-DSA-87	key	parse	256	hash=selected-by-argument:2;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'PS256'	RSASSA-PSS-SHA-256	key	parse		key_bits=selected-by-argument:2;hash=SHA-256;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'PS384'	RSASSA-PSS-SHA-384	key	parse		key_bits=selected-by-argument:2;hash=SHA-384;related_material=key;material_format=jwk	symbol
 jose	table jose-key-algorithms: 'PS512'	RSASSA-PSS-SHA-512	key	parse		key_bits=selected-by-argument:2;hash=SHA-512;related_material=key;material_format=jwk	symbol
@@ -282,9 +282,9 @@ jose	table jose-key-pair-algorithms: 'ES384'	ECDSA-P-384-SHA-384	signature	gener
 jose	table jose-key-pair-algorithms: 'ES512'	ECDSA-P-521-SHA-512	signature	generate-key	256	primitive=signature;key_bits=selected-by-argument:2;curve=P-521;hash=SHA-512	symbol
 jose	table jose-key-pair-algorithms: 'Ed25519'	Ed25519	signature	generate-key	128	primitive=signature;key_bits=selected-by-argument:2	symbol
 jose	table jose-key-pair-algorithms: 'EdDSA'	Ed25519	signature	generate-key	128	primitive=signature;key_bits=selected-by-argument:2	symbol
-jose	table jose-key-pair-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	generate-key	128	primitive=signature;key_bits=selected-by-argument:2	symbol
-jose	table jose-key-pair-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	generate-key	192	primitive=signature;key_bits=selected-by-argument:2	symbol
-jose	table jose-key-pair-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	generate-key	256	primitive=signature;key_bits=selected-by-argument:2	symbol
+jose	table jose-key-pair-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	generate-key	128	primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	generate-key	192	primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:1	symbol
+jose	table jose-key-pair-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	generate-key	256	primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:1	symbol
 jose	table jose-key-pair-algorithms: 'PS256'	RSASSA-PSS-SHA-256	signature	generate-key		primitive=signature;key_bits=selected-by-argument:2;hash=SHA-256	symbol
 jose	table jose-key-pair-algorithms: 'PS384'	RSASSA-PSS-SHA-384	signature	generate-key		primitive=signature;key_bits=selected-by-argument:2;hash=SHA-384	symbol
 jose	table jose-key-pair-algorithms: 'PS512'	RSASSA-PSS-SHA-512	signature	generate-key		primitive=signature;key_bits=selected-by-argument:2;hash=SHA-512	symbol
@@ -341,9 +341,9 @@ jose	table jws-algorithms: 'EdDSA'	Ed25519	signature	configure	128	primitive=sig
 jose	table jws-algorithms: 'HS256'	HMAC-SHA-256	MAC	configure		primitive=mac;hash=SHA-256	symbol
 jose	table jws-algorithms: 'HS384'	HMAC-SHA-384	MAC	configure		primitive=mac;hash=SHA-384	symbol
 jose	table jws-algorithms: 'HS512'	HMAC-SHA-512	MAC	configure		primitive=mac;hash=SHA-512	symbol
-jose	table jws-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	configure	128	primitive=signature	symbol
-jose	table jws-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	configure	192	primitive=signature	symbol
-jose	table jws-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	configure	256	primitive=signature	symbol
+jose	table jws-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	configure	128	primitive=signature;hash=selected-by-argument:1	symbol
+jose	table jws-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	configure	192	primitive=signature;hash=selected-by-argument:1	symbol
+jose	table jws-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	configure	256	primitive=signature;hash=selected-by-argument:1	symbol
 jose	table jws-algorithms: 'PS256'	RSASSA-PSS-SHA-256	signature	configure		primitive=signature;hash=SHA-256	symbol
 jose	table jws-algorithms: 'PS384'	RSASSA-PSS-SHA-384	signature	configure		primitive=signature;hash=SHA-384	symbol
 jose	table jws-algorithms: 'PS512'	RSASSA-PSS-SHA-512	signature	configure		primitive=signature;hash=SHA-512	symbol

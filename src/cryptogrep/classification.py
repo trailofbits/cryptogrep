@@ -12,7 +12,14 @@ from __future__ import annotations
 
 import bisect
 import dataclasses
-from collections.abc import Callable, Hashable, Iterable, Iterator, Mapping
+from collections.abc import (
+    Callable,
+    Collection,
+    Hashable,
+    Iterable,
+    Iterator,
+    Mapping,
+)
 from dataclasses import dataclass
 from typing import Any, TypeAlias, TypeVar
 
@@ -135,6 +142,8 @@ T = TypeVar("T", bound=Hashable)
 # (one per algorithm of a set), an Unknown, or None.
 Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
+# The facts the registry lists as an algorithm's parameters.
+PARAMETERS = ("mode", "padding", "key_bits", "curve", "group", "hash")
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
 # Every algorithm with these primitives is symmetric and quantum-safe.
 SYMMETRIC_PRIMITIVES = frozenset({"hash", "xof", "kdf", "mac", "rng", "password-hash"})
@@ -941,7 +950,7 @@ class _Arguments:
                 if name not in selected and name not in ("arguments", "note")
             }
             facts |= {name: fact for name, fact in value.items() if name != "note"}
-            _check_facts(facts, self.registry, f"{source}: {path}")
+            _check_facts(facts, self.registry, f"{source}: {path}", value.keys())
 
 
 # The value keys that cannot stand beside `flags`, in the order errors name
@@ -973,7 +982,17 @@ def _check_folded(names: Mapping[str, Any], where: str) -> None:
             )
 
 
-def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> None:
+def _check_facts(
+    data: Mapping[str, Any],
+    registry: Registry,
+    where: str,
+    value: Collection[str] | None = None,
+) -> None:
+    """
+    Checks the facts of a classification against the registry, or of an
+    argument value merged with its classification, whose `value` facts are
+    the ones the value gives.
+    """
     # The asset type as `Classification.from_data` sets it.
     asset_type = data.get("asset_type")
     if asset_type is None and not data.keys().isdisjoint(ALGORITHM_FACTS):
@@ -1015,6 +1034,7 @@ def _check_facts(data: Mapping[str, Any], registry: Registry, where: str) -> Non
                 f"{where}.version: '{version}' is not a version of '{protocol}'"
             )
     _check_primitive(data, asset_type, algorithms, registry, where)
+    _check_parameters(data, algorithms, registry, where, value)
 
 
 def _check_primitive(
@@ -1059,6 +1079,37 @@ def _check_primitive(
             raise CatalogError(
                 f"{where}.primitive: '{given[0]}' is not a primitive of '{id}'"
             )
+
+
+def _check_parameters(
+    data: Mapping[str, Any],
+    algorithms: list[str],
+    registry: Registry,
+    where: str,
+    value: Collection[str] | None,
+) -> None:
+    """
+    Checks that a fact given or selected for known algorithms is a parameter
+    one of them takes, or the value one of them fixes (X25519's curve). Of
+    an argument value merged with its classification, only the facts the
+    `value` gives are checked: the algorithm the value picks may leave out
+    a fact of the classification (a key size is not a fact of EC keys).
+    """
+    for fact in PARAMETERS:
+        if fact not in data or not algorithms:
+            continue
+        if value is not None and fact not in value:
+            continue
+        given = data[fact]
+        if any(
+            fact in registry.algorithm(id).parameters
+            or getattr(registry.algorithm(id), fact, None) == given
+            for id in algorithms
+        ):
+            continue
+        names = " and ".join(f"'{id}'" for id in algorithms)
+        take = "takes" if len(algorithms) == 1 else "take"
+        raise CatalogError(f"{where}.{fact}: {names} {take} no {fact}")
 
 
 def _values(value: object) -> list[str]:

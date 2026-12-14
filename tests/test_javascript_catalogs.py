@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from cryptogrep.classification import Unknown
 from cryptogrep.scanner import create_scanner
 
 CATALOGS = Path(__file__).parent.parent / "src" / "cryptogrep" / "catalogs"
@@ -115,5 +116,6 @@ def test_facts_that_cannot_apply_are_dropped(tmp_path: Path) -> None:
     }
     assert facts == {
         "JwtHeader.alg": (None, None),
-        "SubtleCrypto.generateKey": (None, None),
+        # ML-DSA takes a pre-hash, which generateKey does not give.
+        "SubtleCrypto.generateKey": (Unknown("selected-by-argument", 1), None),
     }

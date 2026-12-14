@@ -759,7 +759,6 @@ def test_check_accepts_valid_rules() -> None:
                 "asset_type": "related-crypto-material",
                 "related_material": "private-key",
                 "algorithm": "ECDSA",
-                "key_bits": 256,
                 "curve": "P-256",
                 "material_format": "pkcs8",
             },
@@ -926,6 +925,60 @@ def test_check_primitives_of_several_algorithms(
     )
 
 
+@pytest.mark.parametrize(
+    ("facts", "message"),
+    [
+        (
+            {"primitive": "aead", "algorithm": "AES-GCM", "hash": "SHA-256"},
+            "hash: 'AES-GCM' takes no hash",
+        ),
+        (
+            {
+                "primitive": "hash",
+                "algorithm": ["SHA-256", "SHA-1"],
+                "key_bits": unknown("selected-by-argument", 1),
+            },
+            "key_bits: 'SHA-1' and 'SHA-256' take no key_bits",
+        ),
+        (
+            {
+                "primitive": "signature",
+                "algorithm": "Ed25519",
+                "hash": unknown("selected-by-receiver"),
+            },
+            "hash: 'Ed25519' takes no hash",
+        ),
+    ],
+)
+def test_check_parameter_the_algorithm_does_not_take(
+    facts: dict[str, Any], message: str
+) -> None:
+    assert check({"default": facts}) == f"'f.json': modules.m.default.{message}"
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        # One of the algorithms takes it.
+        {
+            "primitive": "signature",
+            "algorithm": ["ECDSA", "RSA"],
+            "key_bits": 2048,
+            "curve": "P-256",
+        },
+        # The value the algorithm fixes.
+        {"primitive": "key-agreement", "algorithm": "X25519", "curve": "Curve25519"},
+        {
+            "primitive": "key-agreement",
+            "algorithm": "J-PAKE",
+            "curve": unknown("selected-by-argument", 1),
+        },
+    ],
+)
+def test_check_accepts_parameters_the_algorithm_takes(facts: dict[str, Any]) -> None:
+    check_rules({"default": facts}, DECLARED, default_registry(), "'f.json'", "m")
+
+
 def test_check_protocol_version() -> None:
     entry = {"default": {"asset_type": "protocol", "protocol": "ssh", "version": "3"}}
     assert check(entry) == (
@@ -948,7 +1001,7 @@ def test_check_key_length(algorithm: object, key_bits: int, id: str) -> None:
 @pytest.mark.parametrize(
     "facts",
     [
-        {"primitive": "signature", "algorithm": "ECDSA", "key_bits": 256},
+        {"primitive": "signature", "algorithm": "DSA", "key_bits": 2048},
         {"primitive": "signature", "algorithm": ["RSA", "ECDSA"], "key_bits": 2048},
         {
             "primitive": "block-cipher",

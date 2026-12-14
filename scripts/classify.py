@@ -470,11 +470,11 @@ def lint_constructors(library: Library) -> list[tuple[str, str, str, str]]:
 def contradictions(library: Library) -> list[tuple[str, str, str]]:
     """
     Rules whose facts contradict each other, as (module, rule, problem): an
-    algorithm asset without an algorithm, a curve or group that none of the
-    algorithms takes, a curve other than the one an algorithm fixes or than
-    the EdDSA curves, a key length that only curve algorithms are given,
-    related material other than a digest that names a hash, or facts
-    without an asset type.
+    algorithm asset without an algorithm, a curve on none of the
+    algorithms' bases, a curve other than the one an algorithm fixes or than
+    the EdDSA curves, related material other than a digest that names a
+    hash, or facts without an asset type. Loading the rules already rejects
+    a curve, group or key length that none of the algorithms takes.
     """
     hits = []
     for module in sorted(library.rules):
@@ -510,10 +510,6 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
     curve = registry.curve(c.curve) if isinstance(c.curve, str) else None
     if curve is not None and not any(curve.basis in a.basis for a in algorithms):
         problems.append(f"curve {c.curve} does not apply to {' or '.join(ids)}")
-    if isinstance(c.group, str) and not any(
-        "finite-field" in a.basis for a in algorithms
-    ):
-        problems.append(f"group {c.group} does not apply to {' or '.join(ids)}")
     if curve is not None:
         problems += [
             f"curve {c.curve} is not the curve of {a.id}"
@@ -527,8 +523,6 @@ def _contradictions(c: Classification, library: Library) -> list[str]:
             if a.id == "EdDSA"
             and curve.id not in {v.curve for v in registry.members(a.id)}
         ]
-    if isinstance(c.key_bits, int) and all(a.strength == "curve" for a in algorithms):
-        problems.append(f"key_bits {c.key_bits} does not apply to {' or '.join(ids)}")
     # A digest is its hash's output, so it names the hash as its algorithm;
     # other material that names a hash (a key) is a mistake.
     if c.asset_type == "related-crypto-material" and c.related_material != "digest":

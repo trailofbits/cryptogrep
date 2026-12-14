@@ -7202,12 +7202,12 @@ org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineReset		hash	ha
 org.bouncycastle.jcajce.provider.digest	Keccak.DigestKeccak.engineUpdate		hash	hash		primitive=hash;algorithm=selected-by-receiver	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac224	HMAC-Keccak-224	MAC			primitive=mac;hash=Keccak-224	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac256	HMAC-Keccak-256	MAC			primitive=mac;hash=Keccak-256	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.HashMac288	Keccak-288-Keccak	hash			primitive=hash;hash=Keccak	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.HashMac288	HMAC-Keccak-288	MAC			primitive=mac;hash=Keccak-288	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac384	HMAC-Keccak-384	MAC			primitive=mac;hash=Keccak-384	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.HashMac512	HMAC-Keccak-512	MAC			primitive=mac;hash=Keccak-512	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator224	HMAC-Keccak-224	MAC			primitive=mac;hash=Keccak-224	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator256	HMAC-Keccak-256	MAC			primitive=mac;hash=Keccak-256	symbol
-org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator288	Keccak-288-Keccak	hash			primitive=hash;hash=Keccak	symbol
+org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator288	HMAC-Keccak-288	MAC			primitive=mac;hash=Keccak-288	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator384	HMAC-Keccak-384	MAC			primitive=mac;hash=Keccak-384	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.KeyGenerator512	HMAC-Keccak-512	MAC			primitive=mac;hash=Keccak-512	symbol
 org.bouncycastle.jcajce.provider.digest	Keccak.Mappings		library				symbol
@@ -8393,12 +8393,16 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher		block cipher			primitive=blo
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.PKCS5S2		library				symbol
@@ -8420,12 +8424,16 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithMD5AndDES.engineW
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.PKCS5S2		library				symbol
@@ -8444,116 +8452,140 @@ org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engine
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engineUnwrap	PBES1-CBC-SHA-1	block cipher	unwrap-key		primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engineUpdate	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHA1AndDES.engineWrap	PBES1-CBC-SHA-1	block cipher	wrap-key		primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.PKCS5S2		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.RIPEMD160		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.SHA1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.Util		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineDoFinal	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetBlockSize	3DES-2KEY-CBC-SHA-1	block cipher	inspect	80	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetIV	3DES-2KEY-CBC-SHA-1	block cipher	inspect	80	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetKeySize	3DES-2KEY-CBC-SHA-1	block cipher	inspect	80	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetOutputSize	3DES-2KEY-CBC-SHA-1	block cipher	inspect	80	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetParameters	3DES-2KEY-CBC-SHA-1	block cipher	inspect	80	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	3DES-2KEY-CBC-SHA-1	block cipher	configure	80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetMode	3DES-2KEY-CBC-SHA-1	block cipher	configure	80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetPadding	3DES-2KEY-CBC-SHA-1	block cipher	configure	80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUnwrap	3DES-2KEY-CBC-SHA-1	block cipher	unwrap-key	80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUpdate	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineWrap	3DES-2KEY-CBC-SHA-1	block cipher	wrap-key	80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineDoFinal	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetBlockSize	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetIV	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetKeySize	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetOutputSize	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineGetParameters	3DES-2KEY-CBC	block cipher	inspect	80	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetMode	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineSetPadding	3DES-2KEY-CBC	block cipher	configure	80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUnwrap	3DES-2KEY-CBC	block cipher	unwrap-key	80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineUpdate	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES2Key.engineWrap	3DES-2KEY-CBC	block cipher	wrap-key	80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.PKCS5S2		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.RIPEMD160		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.SHA1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.Util		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineDoFinal	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetBlockSize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetIV	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetKeySize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC-SHA-1	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUpdate	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineWrap	3DES-3KEY-CBC-SHA-1	block cipher	wrap-key	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineDoFinal	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetBlockSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetIV	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetKeySize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineUpdate	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.BrokePBEWithSHAAndDES3Key.engineWrap	3DES-3KEY-CBC	block cipher	wrap-key	112	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.MD5		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OLD_PKCS12		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	prefix:BrokenJCEBlockCipher.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.PKCS5S2		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.RIPEMD160		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.SHA1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.Util		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineDoFinal	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetBlockSize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetIV	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetKeySize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC-SHA-1	block cipher	inspect	112	primitive=block-cipher;mode=cbc;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC-SHA-1	block cipher	configure	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC-SHA-1	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUpdate	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineWrap	3DES-3KEY-CBC-SHA-1	block cipher	wrap-key	112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineDoFinal	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetBlockSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetIV	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetKeySize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetOutputSize	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineGetParameters	3DES-3KEY-CBC	block cipher	inspect	112	primitive=block-cipher;mode=cbc	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetMode	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineSetPadding	3DES-3KEY-CBC	block cipher	configure	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUnwrap	3DES-3KEY-CBC	block cipher	unwrap-key	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineUpdate	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndDES3Key.engineWrap	3DES-3KEY-CBC	block cipher	wrap-key	112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithMD5AndDES	PBES1-CBC-MD5	block cipher			primitive=block-cipher;mode=cbc;hash=MD5	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHA1AndDES	PBES1-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES2Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.BrokePBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.MD5		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OLD_PKCS12		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndDES3Key	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.OldPBEWithSHAAndTwofish	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS12		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.PKCS5S2		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.RIPEMD160		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.SHA1		library				symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.Util		library				symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineDoFinal	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetBlockSize	Twofish-256-CBC-SHA-1	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetIV	Twofish-256-CBC-SHA-1	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetKeySize	Twofish-256-CBC-SHA-1	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetOutputSize	Twofish-256-CBC-SHA-1	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetParameters	Twofish-256-CBC-SHA-1	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	Twofish-256-CBC-SHA-1	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetMode	Twofish-256-CBC-SHA-1	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetPadding	Twofish-256-CBC-SHA-1	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUnwrap	Twofish-256-CBC-SHA-1	block cipher	unwrap-key	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUpdate	Twofish-256-CBC-SHA-1	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
-org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineWrap	Twofish-256-CBC-SHA-1	block cipher	wrap-key	256	primitive=block-cipher;mode=cbc;key_bits=256;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineDoFinal	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetBlockSize	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetIV	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetKeySize	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetOutputSize	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineGetParameters	Twofish-256-CBC	block cipher	inspect	256	primitive=block-cipher;mode=cbc;key_bits=256	prefix:BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineInit	PKCS12-KDF-SHA-1	KDF	derive-key		primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetMode	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineSetPadding	Twofish-256-CBC	block cipher	configure	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUnwrap	Twofish-256-CBC	block cipher	unwrap-key	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineUpdate	Twofish-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
+org.bouncycastle.jce.provider	BrokenJCEBlockCipher.OldPBEWithSHAAndTwofish.engineWrap	Twofish-256-CBC	block cipher	wrap-key	256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.PKCS12		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	prefix:BrokenJCEBlockCipher.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.PKCS5S1		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	prefix:BrokenJCEBlockCipher.
 org.bouncycastle.jce.provider	BrokenJCEBlockCipher.PKCS5S2		block cipher	inspect		primitive=block-cipher;algorithm=selected-by-receiver	prefix:BrokenJCEBlockCipher.
@@ -9013,12 +9045,18 @@ org.bouncycastle.openssl	PKCS8Generator.AES_128_CBC	AES-128-CBC	block cipher		12
 org.bouncycastle.openssl	PKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
 org.bouncycastle.openssl	PKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.openssl	PKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=40;hash=SHA-1	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=40;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
+org.bouncycastle.openssl	PKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACGOST3411	HMAC-GOSTR3411-94	MAC			primitive=mac	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACSHA1	HMAC-SHA-1	MAC			primitive=mac	symbol
 org.bouncycastle.openssl	PKCS8Generator.PRF_HMACSHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
@@ -9055,12 +9093,18 @@ org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_128_CBC	AES-128-CBC	block 
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=40;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=40;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
+org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACGOST3411	HMAC-GOSTR3411-94	MAC			primitive=mac	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACSHA1	HMAC-SHA-1	MAC			primitive=mac	symbol
 org.bouncycastle.openssl.jcajce	JcaPKCS8Generator.PRF_HMACSHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
@@ -9089,12 +9133,18 @@ org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_128_CBC	AES-
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_192_CBC	AES-192-CBC	block cipher		192	primitive=block-cipher;mode=cbc;key_bits=192	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.AES_256_CBC	AES-256-CBC	block cipher		256	primitive=block-cipher;mode=cbc;key_bits=256	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.DES3_CBC	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	3DES-2KEY-CBC-SHA-1	block cipher		80	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	3DES-3KEY-CBC-SHA-1	block cipher		112	primitive=block-cipher;mode=cbc;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	RC2-CBC-SHA-1	block cipher			primitive=block-cipher;mode=cbc;key_bits=40;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=128;hash=SHA-1	symbol
-org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	RC4-SHA-1	stream cipher			primitive=stream-cipher;key_bits=40;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	3DES-2KEY-CBC	block cipher		80	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_2DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_3DES	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=40	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC2_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_128	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
+org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.PBE_SHA1_RC4_40	PKCS12-KDF-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.SM4_CBC	SM4-CBC	block cipher		128	primitive=block-cipher;mode=cbc	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.build			encrypt		primitive=block-cipher,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;key_bits=selected-by-receiver	symbol
 org.bouncycastle.openssl.jcajce	JceOpenSSLPKCS8EncryptorBuilder.setIterationCount		KDF	configure		primitive=kdf;algorithm=selected-by-receiver	symbol
@@ -9688,11 +9738,11 @@ org.bouncycastle.jcajce.spec	Argon2KeySpec #1 Argon2KeySpec.ARGON2_id	Argon2id	p
 org.bouncycastle.jcajce.spec	EdDSAParameterSpec #1 'ed25519'	Ed25519	signature		128	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	EdDSAParameterSpec #1 'ed448'	Ed448	signature		224	primitive=signature	symbol
 org.bouncycastle.jcajce.spec	GOST3410ParameterSpec #1 table bc-gost-curves	GOSTR3410-2001 or GOSTR3410-2012	domain parameters			curve=selected-by-argument:1;related_material=domain-parameters	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-44-with-sha512'	ML-DSA-44-SHA-512	signature		128	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-65-with-sha512'	ML-DSA-65-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	MLDSAParameterSpec.fromName #1 'ml-dsa-87-with-sha512'	ML-DSA-87-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'kyber1024'	ML-KEM-1024	KEM		256	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'kyber512'	ML-KEM-512	KEM		128	primitive=kem	symbol
@@ -9701,53 +9751,53 @@ org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-1024'	ML-KEM
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-512'	ML-KEM-512	KEM		128	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	MLKEMParameterSpec.fromName #1 'ml-kem-768'	ML-KEM-768	KEM		192	primitive=kem	symbol
 org.bouncycastle.jcajce.spec	PBKDF2KeySpec #4 integer → key_bits	PBKDF2	password			key_bits=selected-by-argument:4;hash=selected-by-argument:5;related_material=password	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.jcajce.spec	SLHDSAParameterSpec.fromName #1 'slh-dsa-shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.jcajce.spec	ScryptKeySpec #6 integer → key_bits	scrypt	password			key_bits=selected-by-argument:6;related_material=password	symbol
 org.bouncycastle.jcajce.spec	XDHParameterSpec #1 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
@@ -9988,9 +10038,9 @@ org.bouncycastle.operator	table bc-macs: 'hmacsha512-256'	HMAC-SHA-512-256	MAC		
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P256-SHA256'	ECDSA-P-256-SHA-256	signature		128	primitive=signature;curve=P-256;hash=SHA-256	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ECDSA-P384-SHA384'	ECDSA-P-384-SHA-384	signature		192	primitive=signature;curve=P-384;hash=SHA-384	symbol
 org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'Ed25519'	Ed25519	signature		128	primitive=signature	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-44'	ML-DSA-44	signature		128	primitive=signature	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-65'	ML-DSA-65	signature		192	primitive=signature	symbol
-org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-87'	ML-DSA-87	signature		256	primitive=signature	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.cert.plants.bc	table bc-mtc-signatures: 'ML-DSA-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha1'	PBMAC1-SHA-1	MAC			primitive=mac;hash=SHA-1;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha224'	PBMAC1-SHA-224	MAC			primitive=mac;hash=SHA-224;material_format=pkcs12	symbol
 org.bouncycastle.pkcs.jcajce	table bc-pbmac1-hmacs: 'hmacsha256'	PBMAC1-SHA-256	MAC			primitive=mac;hash=SHA-256;material_format=pkcs12	symbol
@@ -10072,8 +10122,8 @@ org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2001'	GOSTR
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2012-256'	GOSTR3410-2012-GOSTR3411-2012	signature			primitive=signature;hash=GOSTR3411-2012	symbol
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-2012-512'	GOSTR3410-2012-GOSTR3411-2012	signature			primitive=signature;hash=GOSTR3411-2012	symbol
 org.bouncycastle.operator	table bc-signatures: 'gost3411withgost3410-94'	GOSTR3410-94-GOSTR3411-94	signature			primitive=signature;hash=GOSTR3411-94	symbol
-org.bouncycastle.operator	table bc-signatures: 'hash-ml-dsa'	ML-DSA	signature			primitive=signature	symbol
-org.bouncycastle.operator	table bc-signatures: 'hash-slh-dsa'	SLH-DSA	signature			primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'hash-ml-dsa'	ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'hash-slh-dsa'	SLH-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'lms'	LMS	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mayo-1'		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mayo-2'		signature			primitive=signature;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -10087,12 +10137,12 @@ org.bouncycastle.operator	table bc-signatures: 'md2withrsa'	RSASSA-PKCS1-MD2	sig
 org.bouncycastle.operator	table bc-signatures: 'md2withrsaencryption'	RSASSA-PKCS1-MD2	signature			primitive=signature;hash=MD2	symbol
 org.bouncycastle.operator	table bc-signatures: 'md5withrsa'	RSASSA-PKCS1-MD5	signature			primitive=signature;hash=MD5	symbol
 org.bouncycastle.operator	table bc-signatures: 'md5withrsaencryption'	RSASSA-PKCS1-MD5	signature			primitive=signature;hash=MD5	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa'	ML-DSA	signature			primitive=signature	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa'	ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-44-with-sha512'	ML-DSA-44-SHA-512	signature		128	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-65-with-sha512'	ML-DSA-65-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'ml-dsa-87-with-sha512'	ML-DSA-87-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
 org.bouncycastle.operator	table bc-signatures: 'mldsa44-ecdsa-p256-sha256'	Composite-ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'mldsa44-ed25519-sha512'	Composite-ML-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
@@ -10223,30 +10273,30 @@ org.bouncycastle.operator	table bc-signatures: 'shake256withxmss'	XMSS-SHAKE256	
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmss-shake256'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmssmt'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'shake256withxmssmt-shake256'	XMSS-SHAKE256	signature			primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa'	SLH-DSA	signature			primitive=signature	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa'	SLH-DSA	signature			primitive=signature;hash=selected-by-argument:1	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128f-with-sha256'	SLH-DSA-SHA2-128f-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-128s-with-sha256'	SLH-DSA-SHA2-128s-SHA-256	signature		128	primitive=signature;hash=SHA-256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192f-with-sha512'	SLH-DSA-SHA2-192f-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-192s-with-sha512'	SLH-DSA-SHA2-192s-SHA-512	signature		192	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256f-with-sha512'	SLH-DSA-SHA2-256f-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-sha2-256s-with-sha512'	SLH-DSA-SHA2-256s-SHA-512	signature		256	primitive=signature;hash=SHA-512	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128f-with-shake128'	SLH-DSA-SHAKE-128f-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-128s-with-shake128'	SLH-DSA-SHAKE-128s-SHAKE128	signature		128	primitive=signature;hash=SHAKE128	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192f-with-shake256'	SLH-DSA-SHAKE-192f-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-192s-with-shake256'	SLH-DSA-SHAKE-192s-SHAKE256	signature		192	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256f-with-shake256'	SLH-DSA-SHAKE-256f-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
-org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
+org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:1	symbol
 org.bouncycastle.operator	table bc-signatures: 'slh-dsa-shake-256s-with-shake256'	SLH-DSA-SHAKE-256s-SHAKE256	signature		256	primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.operator	table bc-signatures: 'sm3withsm2'	SM2-SM3	signature		128	primitive=signature;hash=SM3	symbol
 org.bouncycastle.operator	table bc-signatures: 'sphincs+'	SPHINCS+	signature			primitive=signature;hash=selected-by-argument:1	symbol

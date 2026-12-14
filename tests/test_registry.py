@@ -40,6 +40,11 @@ def check(data: Mapping[str, Any]) -> list[str]:
                 if key in seen and seen[key] != entry.id:
                     problems.append(f"'{name}' of '{entry.id}' is '{seen[key]}'")
                 seen.setdefault(key, entry.id)
+    for id, entry in _entries(data):
+        algorithm = registry.algorithm(id)
+        for fact in entry.get("parameters", ()):
+            if getattr(algorithm, fact, None) is not None:
+                problems.append(f"'{id}': takes the {fact} it fixes")
     for algorithm in registry.algorithms():
         where = f"'{algorithm.id}'"
         family = registry.algorithm(algorithm.family)
@@ -76,6 +81,18 @@ def check(data: Mapping[str, Any]) -> list[str]:
         ):
             problems.append(f"{where}: key size not one of its family's")
     return problems
+
+
+def _entries(data: Mapping[str, Any]) -> list[tuple[str, Mapping[str, Any]]]:
+    """Every family and variant of registry data, with its own entry."""
+    return [
+        (id, entry)
+        for family_id, family in data["families"].items()
+        for id, entry in [
+            (family_id, family),
+            *family.get("variants", {}).items(),
+        ]
+    ]
 
 
 def registry_data(**families: Mapping[str, Any]) -> dict[str, Any]:
@@ -162,6 +179,39 @@ def test_variants_inherit_family_facts() -> None:
     assert aes.is_family
     assert aes.primitives == {"aead", "block-cipher", "key-wrap", "mac"}
     assert aes.key_sizes == (128, 192, 256)
+
+
+@pytest.mark.parametrize(
+    ("id", "parameters"),
+    [
+        # A family lists the parameters it takes; a variant takes its
+        # family's, without those it fixes, unless it lists its own.
+        ("AES", {"mode", "padding", "key_bits"}),
+        ("AES-GCM", {"key_bits"}),
+        ("AES-CTR-HMAC", {"key_bits", "hash"}),
+        ("ECDSA", {"curve", "hash"}),
+        ("Ed25519", set()),
+        ("J-PAKE", {"key_bits", "curve", "group", "hash"}),
+        ("CTR_DRBG", {"key_bits"}),
+        ("SHA-256", set()),
+    ],
+)
+def test_parameters(id: str, parameters: set[str]) -> None:
+    assert default_registry().algorithm(id).parameters == parameters
+
+
+def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
+    data = registry_data(
+        X={
+            "primitives": ["aead"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "mode": "gcm",
+            "parameters": ["mode", "key_bits"],
+            "source": "s",
+        }
+    )
+    assert check(data) == ["'X': takes the mode it fixes"]
 
 
 @pytest.mark.parametrize(

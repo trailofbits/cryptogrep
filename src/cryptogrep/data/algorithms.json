@@ -6,6 +6,10 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "padding": "pkcs1v15",
@@ -15,6 +19,10 @@
         "RSASSA-PSS": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "modulus",
@@ -26,6 +34,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "source": "ANSI X9.31",
@@ -34,6 +47,10 @@
         "RSAES-PKCS1": {
             "primitives": [
                 "public-key-encryption"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "modulus",
@@ -45,6 +62,10 @@
             "primitives": [
                 "public-key-encryption"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "padding": "oaep",
@@ -54,6 +75,10 @@
         "EdDSA": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -74,13 +99,14 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "curve",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "source": "FIPS 186-5",
             "basis": "elliptic-curve",
-            "no_parameters": [
-                "padding"
-            ],
             "variants": {
                 "ECDSA-deterministic": {
                     "aliases": [
@@ -94,6 +120,11 @@
             "primitives": [
                 "public-key-encryption"
             ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
@@ -102,6 +133,11 @@
         "HPKE": {
             "primitives": [
                 "public-key-encryption"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -112,6 +148,11 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "variants": {
                 "FFMQV": {
@@ -120,6 +161,10 @@
                     "basis": "finite-field"
                 },
                 "ECMQV": {
+                    "parameters": [
+                        "curve",
+                        "hash"
+                    ],
                     "strength": "curve",
                     "source": "SP 800-56A Rev. 3",
                     "basis": "elliptic-curve"
@@ -135,6 +180,12 @@
             "primitives": [
                 "public-key-encryption"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "basis": "finite-field",
@@ -144,6 +195,12 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "source": "FIPS 186-5 (verification of existing signatures only)",
@@ -152,6 +209,10 @@
         "ECDH": {
             "primitives": [
                 "key-agreement"
+            ],
+            "parameters": [
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -172,6 +233,11 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "aliases": [
@@ -185,6 +251,11 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "source": "RFC 5054",
@@ -193,6 +264,12 @@
         "J-PAKE": {
             "primitives": [
                 "key-agreement"
+            ],
+            "parameters": [
+                "key_bits",
+                "curve",
+                "group",
+                "hash"
             ],
             "quantum_safe": false,
             "basis": [
@@ -258,32 +335,44 @@
                 "mac",
                 "xof"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "FIPS 202",
             "variants": {
                 "SHA3-224": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 },
                 "SHA3-256": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 },
                 "SHA3-384": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 },
                 "SHA3-512": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 },
                 "SHAKE128": {
-                    "primitive": "xof"
+                    "primitive": "xof",
+                    "parameters": []
                 },
                 "SHAKE256": {
-                    "primitive": "xof"
+                    "primitive": "xof",
+                    "parameters": []
                 },
                 "cSHAKE128": {
-                    "primitive": "xof"
+                    "primitive": "xof",
+                    "parameters": []
                 },
                 "cSHAKE256": {
-                    "primitive": "xof"
+                    "primitive": "xof",
+                    "parameters": []
                 },
                 "KMAC128": {
                     "primitive": "mac"
@@ -301,18 +390,22 @@
                 },
                 "TupleHash128": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "TupleHash256": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash128": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "SP 800-185"
                 },
                 "ParallelHash256": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "SP 800-185"
                 }
             },
@@ -325,6 +418,11 @@
                 "key-wrap",
                 "mac"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_sizes": [
@@ -335,12 +433,27 @@
             "source": "FIPS 197",
             "variants": {
                 "AES-128": {
+                    "parameters": [
+                        "mode",
+                        "padding",
+                        "hash"
+                    ],
                     "key_bits": 128
                 },
                 "AES-192": {
+                    "parameters": [
+                        "mode",
+                        "padding",
+                        "hash"
+                    ],
                     "key_bits": 192
                 },
                 "AES-256": {
+                    "parameters": [
+                        "mode",
+                        "padding",
+                        "hash"
+                    ],
                     "key_bits": 256
                 },
                 "AES-ECB": {
@@ -365,35 +478,56 @@
                 },
                 "AES-GCM": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "gcm",
                     "source": "SP 800-38D"
                 },
                 "AES-CCM": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ccm",
                     "source": "SP 800-38C"
                 },
                 "AES-GCM-SIV": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "RFC 8452",
                     "mode": "gcm-siv"
                 },
                 "AES-KW": {
                     "primitive": "key-wrap",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-38F",
                     "mode": "kw"
                 },
                 "AES-KWP": {
                     "primitive": "key-wrap",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-38F",
                     "mode": "kwp"
                 },
                 "AES-GMAC": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-38D"
                 },
                 "AES-CMAC": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "source": "SP 800-38B"
                 },
                 "AES-XTS": {
@@ -408,16 +542,25 @@
                 },
                 "AES-OCB": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "ocb",
                     "source": "RFC 7253"
                 },
                 "AES-EAX": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "eax",
                     "source": "Bellare, Rogaway and Wagner, The EAX Mode of Operation (2004)"
                 },
                 "AES-SIV": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "siv",
                     "strength": "double-length",
                     "key_sizes": [
@@ -429,6 +572,7 @@
                 },
                 "AES-128-CBC-HMAC-SHA-256": {
                     "primitive": "aead",
+                    "parameters": [],
                     "mode": "cbc",
                     "key_bits": 128,
                     "components": [
@@ -442,6 +586,7 @@
                 },
                 "AES-192-CBC-HMAC-SHA-384": {
                     "primitive": "aead",
+                    "parameters": [],
                     "mode": "cbc",
                     "key_bits": 192,
                     "components": [
@@ -455,6 +600,7 @@
                 },
                 "AES-256-CBC-HMAC-SHA-512": {
                     "primitive": "aead",
+                    "parameters": [],
                     "mode": "cbc",
                     "key_bits": 256,
                     "components": [
@@ -468,6 +614,9 @@
                 },
                 "AES-CBC-HMAC-SHA-1": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cbc",
                     "components": [
                         "AES-CBC",
@@ -477,6 +626,9 @@
                 },
                 "AES-CBC-HMAC-SHA-256": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "mode": "cbc",
                     "components": [
                         "AES-CBC",
@@ -486,6 +638,10 @@
                 },
                 "AES-CTR-HMAC": {
                     "primitive": "aead",
+                    "parameters": [
+                        "key_bits",
+                        "hash"
+                    ],
                     "mode": "ctr",
                     "components": [
                         "AES-CTR",
@@ -500,6 +656,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 5869",
             "basis": "symmetric"
@@ -507,6 +667,10 @@
         "HMAC": {
             "primitives": [
                 "mac"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "FIPS 198-1",
@@ -530,6 +694,10 @@
             "primitives": [
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "SP 800-38B",
             "basis": "symmetric"
@@ -537,6 +705,10 @@
         "CRMF-PBM": {
             "primitives": [
                 "mac"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -549,6 +721,10 @@
             "primitives": [
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 4418",
             "basis": "symmetric"
@@ -556,6 +732,9 @@
         "ChaCha": {
             "primitives": [
                 "stream-cipher"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -566,6 +745,10 @@
             "primitives": [
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 8439",
             "basis": "symmetric"
@@ -575,6 +758,7 @@
                 "aead",
                 "stream-cipher"
             ],
+            "parameters": [],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 256,
@@ -625,6 +809,9 @@
                 "aead",
                 "stream-cipher"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "variants": {
@@ -651,6 +838,9 @@
             "primitives": [
                 "stream-cipher"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "aliases": [
                 "ARC4",
@@ -663,6 +853,11 @@
             "primitives": [
                 "block-cipher",
                 "key-wrap"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "tdea",
@@ -698,6 +893,10 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 56,
@@ -718,6 +917,10 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -729,6 +932,11 @@
                 "block-cipher",
                 "key-wrap"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "source": "RFC 2268",
             "basis": "symmetric"
@@ -737,12 +945,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "FIPS 204",
-            "no_parameters": [
-                "hash",
-                "key_bits"
-            ],
             "variants": {
                 "ML-DSA-44": {
                     "security_bits": 128,
@@ -766,6 +973,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": [
                 "elliptic-curve",
@@ -778,11 +990,12 @@
             "primitives": [
                 "signature"
             ],
-            "quantum_safe": true,
-            "source": "FIPS 205",
-            "no_parameters": [
+            "parameters": [
+                "key_bits",
                 "hash"
             ],
+            "quantum_safe": true,
+            "source": "FIPS 205",
             "variants": {
                 "SLH-DSA-SHA2-128s": {
                     "security_bits": 128,
@@ -851,6 +1064,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "lattice",
             "variants": {
@@ -871,6 +1089,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "SP 800-208",
             "basis": "hash-based",
@@ -884,6 +1107,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "SP 800-208",
             "basis": "hash-based"
@@ -891,6 +1119,10 @@
         "ML-KEM": {
             "primitives": [
                 "kem"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "FIPS 203",
@@ -917,6 +1149,10 @@
             "primitives": [
                 "kem"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "code-based",
             "source": "HQC specification (2025)"
@@ -925,6 +1161,10 @@
             "primitives": [
                 "kem"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "lattice",
             "source": "FrodoKEM specification (2021)"
@@ -932,6 +1172,10 @@
         "Classic-McEliece": {
             "primitives": [
                 "kem"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "aliases": [
@@ -944,6 +1188,10 @@
             "primitives": [
                 "kem"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "code-based",
             "source": "BIKE specification v5.1 (2022)"
@@ -951,6 +1199,10 @@
         "IKE-PRF": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -960,6 +1212,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "ANSI X9.63"
@@ -967,6 +1223,10 @@
         "X9.42-KDF": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -979,6 +1239,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "RFC 4253, Section 7.2"
@@ -986,6 +1250,10 @@
         "TLS-PRF": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1000,10 +1268,21 @@
                 "mac",
                 "signature"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "variants": {
                 "GOST28147": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "mode",
+                        "padding"
+                    ],
                     "strength": "symmetric",
                     "key_bits": 256,
                     "aliases": [
@@ -1016,6 +1295,7 @@
                 },
                 "GOSTR3411-2012": {
                     "primitive": "hash",
+                    "parameters": [],
                     "aliases": [
                         "Streebog"
                     ],
@@ -1025,6 +1305,11 @@
                 },
                 "GOSTR3410-2012": {
                     "primitive": "signature",
+                    "parameters": [
+                        "padding",
+                        "curve",
+                        "hash"
+                    ],
                     "quantum_safe": false,
                     "strength": "curve",
                     "source": "RFC 7091",
@@ -1032,6 +1317,10 @@
                 },
                 "Kuznyechik": {
                     "primitive": "block-cipher",
+                    "parameters": [
+                        "mode",
+                        "padding"
+                    ],
                     "basis": "symmetric",
                     "strength": "symmetric",
                     "key_bits": 256,
@@ -1043,6 +1332,9 @@
                 },
                 "HMAC-GOSTR3411-2012": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "basis": "symmetric",
                     "hash": "GOSTR3411-2012",
                     "source": "RFC 7836",
@@ -1050,6 +1342,11 @@
                 },
                 "GOSTR3410-2001": {
                     "primitive": "signature",
+                    "parameters": [
+                        "padding",
+                        "curve",
+                        "hash"
+                    ],
                     "basis": "elliptic-curve",
                     "quantum_safe": false,
                     "strength": "curve",
@@ -1057,6 +1354,7 @@
                 },
                 "GOSTR3411-94": {
                     "primitive": "hash",
+                    "parameters": [],
                     "aliases": [
                         "gosthash94",
                         "gosthash94cp"
@@ -1067,6 +1365,9 @@
                 },
                 "HMAC-GOSTR3411-94": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits"
+                    ],
                     "hash": "GOSTR3411-94",
                     "aliases": [
                         "HMAC_GOSTR3411"
@@ -1077,6 +1378,10 @@
                 },
                 "GOST28147-MAC": {
                     "primitive": "mac",
+                    "parameters": [
+                        "key_bits",
+                        "hash"
+                    ],
                     "aliases": [
                         "imitovstavka"
                     ],
@@ -1086,6 +1391,10 @@
                 },
                 "VKO-GOSTR3410-2012": {
                     "primitive": "key-agreement",
+                    "parameters": [
+                        "curve",
+                        "hash"
+                    ],
                     "basis": "elliptic-curve",
                     "quantum_safe": false,
                     "strength": "curve",
@@ -1093,6 +1402,12 @@
                 },
                 "GOSTR3410-94": {
                     "primitive": "signature",
+                    "parameters": [
+                        "padding",
+                        "key_bits",
+                        "group",
+                        "hash"
+                    ],
                     "strength": "modulus",
                     "basis": "finite-field",
                     "quantum_safe": false,
@@ -1103,6 +1418,7 @@
                 },
                 "GOST28147-KW": {
                     "primitive": "key-wrap",
+                    "parameters": [],
                     "strength": "symmetric",
                     "key_bits": 256,
                     "basis": "symmetric",
@@ -1123,6 +1439,10 @@
                 "public-key-encryption",
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "curve": "SM2-P256",
@@ -1142,6 +1462,10 @@
                 "aead",
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -1155,6 +1479,10 @@
                 "public-key-encryption",
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "hash"
+            ],
             "quantum_safe": false,
             "basis": "pairing",
             "strength": "curve",
@@ -1167,6 +1495,10 @@
                 "block-cipher",
                 "key-wrap"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -1177,6 +1509,11 @@
             "primitives": [
                 "aead",
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1194,6 +1531,11 @@
                 "block-cipher",
                 "key-wrap"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_sizes": [
@@ -1207,6 +1549,11 @@
         "Twofish": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1222,6 +1569,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "max_key_bits": 448,
@@ -1231,6 +1583,10 @@
         "Skipjack": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1242,6 +1598,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "SP 800-108 Rev. 1",
             "basis": "symmetric"
@@ -1249,6 +1609,10 @@
         "SP800-56C": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "SP 800-56C Rev. 2",
@@ -1260,6 +1624,10 @@
                 "mac",
                 "xof"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 7693",
             "variants": {
@@ -1267,14 +1635,17 @@
                 "BLAKE2s": {},
                 "BLAKE2bp": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "RFC 7693 (BLAKE2); BLAKE2 paper, Section 2.10"
                 },
                 "BLAKE2sp": {
                     "primitive": "hash",
+                    "parameters": [],
                     "source": "RFC 7693 (BLAKE2); BLAKE2 paper, Section 2.10"
                 },
                 "BLAKE2Xs": {
                     "primitive": "xof",
+                    "parameters": [],
                     "source": "Aumasson, Neves, Wilcox-O'Hearn and Winnerlein, BLAKE2X (2016)"
                 }
             },
@@ -1286,6 +1657,10 @@
                 "mac",
                 "xof"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "BLAKE3 specification (2020)"
@@ -1294,6 +1669,10 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
             "source": "Signal, The X3DH Key Agreement Protocol (2016)"
@@ -1301,6 +1680,11 @@
         "BLS": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "basis": "pairing",
@@ -1311,6 +1695,10 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
             "source": "RFC 9807"
@@ -1320,6 +1708,10 @@
                 "kdf",
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "3GPP TS 35.206"
@@ -1328,6 +1720,10 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
             "source": "RFC 9382"
@@ -1335,6 +1731,10 @@
         "SPAKE2PLUS": {
             "primitives": [
                 "key-agreement"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": false,
             "basis": "elliptic-curve",
@@ -1345,6 +1745,10 @@
                 "kdf",
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "3GPP TS 35.231"
@@ -1353,6 +1757,10 @@
             "primitives": [
                 "mac",
                 "stream-cipher"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1374,6 +1782,9 @@
                 "mac",
                 "stream-cipher"
             ],
+            "parameters": [
+                "hash"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -1384,6 +1795,10 @@
             "primitives": [
                 "kdf",
                 "mac"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1439,6 +1854,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_sizes": [
@@ -1452,6 +1872,11 @@
         "CAST5": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1479,6 +1904,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_sizes": [
@@ -1498,6 +1928,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "max_key_bits": 2040,
@@ -1508,6 +1943,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "basis": "symmetric",
@@ -1516,6 +1956,9 @@
         "HC": {
             "primitives": [
                 "stream-cipher"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1526,6 +1969,7 @@
             "primitives": [
                 "stream-cipher"
             ],
+            "parameters": [],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -1538,6 +1982,9 @@
                 "hash",
                 "xof"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "source": "SP 800-232",
             "variants": {
@@ -1547,13 +1994,16 @@
                     "security_bits": 128
                 },
                 "Ascon-Hash256": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 },
                 "Ascon-XOF128": {
-                    "primitive": "xof"
+                    "primitive": "xof",
+                    "parameters": []
                 },
                 "Ascon-CXOF128": {
                     "primitive": "xof",
+                    "parameters": [],
                     "source": "SP 800-232"
                 },
                 "Ascon-128": {
@@ -1578,6 +2028,10 @@
             "primitives": [
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Aumasson and Bernstein, SipHash (2012)"
@@ -1586,6 +2040,10 @@
             "primitives": [
                 "kdf",
                 "password-hash"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "RFC 9106",
@@ -1601,6 +2059,10 @@
                 "kdf",
                 "password-hash"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 8018",
             "basis": "symmetric"
@@ -1609,6 +2071,10 @@
             "primitives": [
                 "kdf",
                 "password-hash"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "SP 800-132",
@@ -1619,6 +2085,12 @@
                 "block-cipher",
                 "kdf"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 8018",
             "basis": "symmetric"
@@ -1628,6 +2100,12 @@
                 "block-cipher",
                 "kdf"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 8018",
             "basis": "symmetric"
@@ -1635,6 +2113,10 @@
         "PBMAC1": {
             "primitives": [
                 "mac"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1644,6 +2126,10 @@
             "primitives": [
                 "kdf",
                 "password-hash"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1660,6 +2146,10 @@
                 "kdf",
                 "password-hash"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 7914",
             "basis": "symmetric"
@@ -1669,6 +2159,10 @@
                 "kdf",
                 "password-hash"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "yescrypt specification (Openwall, UNVERIFIED)"
@@ -1676,6 +2170,11 @@
         "CMEA": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -1701,6 +2200,9 @@
             "primitives": [
                 "rng"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
             "basis": "symmetric"
@@ -1709,6 +2211,9 @@
             "primitives": [
                 "rng"
             ],
+            "parameters": [
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
             "basis": "symmetric"
@@ -1716,6 +2221,9 @@
         "HMAC_DRBG": {
             "primitives": [
                 "rng"
+            ],
+            "parameters": [
+                "hash"
             ],
             "quantum_safe": true,
             "source": "SP 800-90A Rev. 1",
@@ -1727,6 +2235,11 @@
                 "public-key-encryption",
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "source": "RFC 8017",
@@ -1735,6 +2248,10 @@
             "variants": {
                 "RSA-KEM": {
                     "primitive": "kem",
+                    "parameters": [
+                        "key_bits",
+                        "hash"
+                    ],
                     "source": "RFC 9690"
                 },
                 "RSABSSA": {
@@ -1748,11 +2265,12 @@
                 "mac",
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "source": "RFC 7518, section 3.6",
-            "no_parameters": [
-                "hash"
-            ],
             "addition": "the JWS algorithm 'none' of unsecured JSON Web Tokens, which have neither a signature nor a MAC",
             "basis": "symmetric"
         },
@@ -1774,6 +2292,10 @@
             "primitives": [
                 "aead",
                 "public-key-encryption"
+            ],
+            "parameters": [
+                "padding",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -1812,6 +2334,10 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -1822,6 +2348,9 @@
         "A5-1": {
             "primitives": [
                 "stream-cipher"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "aliases": [
@@ -1834,6 +2363,9 @@
             "primitives": [
                 "stream-cipher"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "aliases": [
                 "A5/2"
@@ -1845,6 +2377,11 @@
             "primitives": [
                 "key-agreement",
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "basis": "elliptic-curve",
             "quantum_safe": false,
@@ -1898,6 +2435,10 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "basis": "symmetric",
             "quantum_safe": true,
             "strength": "symmetric",
@@ -1913,6 +2454,11 @@
         "Schnorr": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "basis": "elliptic-curve",
             "quantum_safe": false,
@@ -1935,6 +2481,10 @@
         "DHKEM": {
             "primitives": [
                 "kem"
+            ],
+            "parameters": [
+                "curve",
+                "hash"
             ],
             "basis": "elliptic-curve",
             "quantum_safe": false,
@@ -1963,6 +2513,11 @@
             "primitives": [
                 "combiner",
                 "kem"
+            ],
+            "parameters": [
+                "key_bits",
+                "curve",
+                "hash"
             ],
             "basis": [
                 "elliptic-curve",
@@ -2000,6 +2555,10 @@
                 "combiner",
                 "kem"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "basis": [
                 "elliptic-curve",
                 "lattice"
@@ -2015,6 +2574,10 @@
         "Kyber": {
             "primitives": [
                 "kem"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "basis": "lattice",
             "quantum_safe": true,
@@ -2042,6 +2605,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "basis": "lattice",
             "quantum_safe": true,
             "addition": "Round-3 CRYSTALS-Dilithium, which is not compatible with ML-DSA, in CIRCL, Bouncy Castle and liboqs.",
@@ -2068,6 +2636,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "basis": "symmetric",
             "quantum_safe": true,
             "aliases": [
@@ -2079,6 +2651,10 @@
         "crypt": {
             "primitives": [
                 "password-hash"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "basis": "symmetric",
             "quantum_safe": true,
@@ -2095,6 +2671,10 @@
             "primitives": [
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "source": "RFC 4226",
             "basis": "symmetric"
@@ -2102,6 +2682,10 @@
         "TOTP": {
             "primitives": [
                 "mac"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "source": "RFC 6238",
@@ -2113,6 +2697,12 @@
                 "block-cipher",
                 "key-wrap",
                 "mac"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -2133,6 +2723,10 @@
                 "hash",
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "aliases": [
@@ -2144,6 +2738,11 @@
         "LEA": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -2160,6 +2759,10 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "key_bits": 128,
@@ -2171,6 +2774,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "strength": "symmetric",
             "max_key_bits": 512,
@@ -2181,6 +2789,11 @@
         "Threefish": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -2198,6 +2811,10 @@
                 "hash",
                 "mac"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Ferguson et al., The Skein Hash Function Family, version 1.3 (2010)",
@@ -2206,6 +2823,11 @@
         "Rijndael": {
             "primitives": [
                 "block-cipher"
+            ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
             ],
             "quantum_safe": true,
             "strength": "symmetric",
@@ -2224,6 +2846,9 @@
             "primitives": [
                 "aead",
                 "stream-cipher"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2251,6 +2876,9 @@
             "primitives": [
                 "stream-cipher"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Jenkins, ISAAC (Fast Software Encryption 1996)",
@@ -2262,6 +2890,10 @@
                 "rng",
                 "stream-cipher"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Zoltak, VMPC One-Way Function and Stream Cipher (Fast Software Encryption 2004)",
@@ -2270,6 +2902,9 @@
         "Elephant": {
             "primitives": [
                 "aead"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2280,6 +2915,7 @@
             "primitives": [
                 "aead"
             ],
+            "parameters": [],
             "quantum_safe": true,
             "key_bits": 128,
             "basis": "symmetric",
@@ -2291,6 +2927,9 @@
                 "aead",
                 "hash"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Dobraunig et al., ISAP v2.0 (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
@@ -2300,6 +2939,9 @@
             "primitives": [
                 "aead",
                 "hash"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2311,6 +2953,9 @@
                 "aead",
                 "hash"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Guo et al., Romulus v1.3 (NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
@@ -2321,6 +2966,9 @@
                 "aead",
                 "hash"
             ],
+            "parameters": [
+                "key_bits"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Beierle et al., Schwaemm and Esch (Sparkle, NIST Lightweight Cryptography finalist, 2021); NIST IR 8454",
@@ -2329,7 +2977,8 @@
                     "primitive": "aead"
                 },
                 "Esch": {
-                    "primitive": "hash"
+                    "primitive": "hash",
+                    "parameters": []
                 }
             },
             "addition": "in Bouncy Castle 1.87"
@@ -2338,6 +2987,9 @@
             "primitives": [
                 "aead",
                 "hash"
+            ],
+            "parameters": [
+                "key_bits"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2357,6 +3009,11 @@
             "primitives": [
                 "block-cipher"
             ],
+            "parameters": [
+                "mode",
+                "padding",
+                "key_bits"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "SP 800-38G Rev. 1 (format-preserving encryption)",
@@ -2374,6 +3031,11 @@
             "primitives": [
                 "public-key-encryption"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "basis": "integer-factorization",
@@ -2384,6 +3046,12 @@
             "primitives": [
                 "public-key-encryption"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "group",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "basis": "finite-field",
@@ -2393,6 +3061,12 @@
         "DHIES": {
             "primitives": [
                 "public-key-encryption"
+            ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "group",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "modulus",
@@ -2422,6 +3096,10 @@
             "primitives": [
                 "key-agreement"
             ],
+            "parameters": [
+                "curve",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
@@ -2431,6 +3109,11 @@
         "ECCSI": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -2442,6 +3125,10 @@
             "primitives": [
                 "kem"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "basis": "pairing",
             "source": "RFC 6508",
@@ -2450,6 +3137,11 @@
         "DSTU4145": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -2461,6 +3153,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
@@ -2470,6 +3167,11 @@
         "EC-ElGamal": {
             "primitives": [
                 "public-key-encryption"
+            ],
+            "parameters": [
+                "padding",
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",
@@ -2481,6 +3183,10 @@
             "primitives": [
                 "kdf"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "RFC 8017, Appendix B.2.1",
@@ -2489,6 +3195,10 @@
         "ISO18033-KDF1": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2500,6 +3210,10 @@
                 "kdf",
                 "password-hash"
             ],
+            "parameters": [
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "OpenSSL documentation, EVP_BytesToKey(3)",
@@ -2508,6 +3222,10 @@
         "BSI-KDF": {
             "primitives": [
                 "kdf"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2518,6 +3236,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "modulus",
             "basis": "integer-factorization",
@@ -2527,6 +3250,11 @@
         "SPHINCS+": {
             "primitives": [
                 "signature"
+            ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "hash-based",
@@ -2541,6 +3269,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "symmetric",
             "source": "Chase et al., The Picnic Signature Scheme, design document and specification v3.0 (NIST post-quantum project, round 3 alternate candidate, 2020)",
@@ -2549,6 +3282,10 @@
         "Shamir-SSS": {
             "primitives": [
                 "secret-sharing"
+            ],
+            "parameters": [
+                "key_bits",
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2568,6 +3305,11 @@
             "primitives": [
                 "signature"
             ],
+            "parameters": [
+                "padding",
+                "key_bits",
+                "hash"
+            ],
             "quantum_safe": true,
             "basis": "hash-based",
             "source": "Bernstein et al., SPHINCS: practical stateless hash-based signatures (EUROCRYPT 2015)",
@@ -2576,6 +3318,9 @@
         "BC-DigestRandom": {
             "primitives": [
                 "rng"
+            ],
+            "parameters": [
+                "hash"
             ],
             "quantum_safe": true,
             "basis": "symmetric",
@@ -2604,6 +3349,10 @@
             "primitives": [
                 "oprf"
             ],
+            "parameters": [
+                "curve",
+                "hash"
+            ],
             "quantum_safe": false,
             "strength": "curve",
             "basis": "elliptic-curve",
@@ -2621,6 +3370,10 @@
         "ARC": {
             "primitives": [
                 "anonymous-credential"
+            ],
+            "parameters": [
+                "curve",
+                "hash"
             ],
             "quantum_safe": false,
             "strength": "curve",

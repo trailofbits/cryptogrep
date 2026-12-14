@@ -11395,12 +11395,18 @@
                     "algorithm": "RC4",
                     "note": "40-bit key"
                 },
-                "EVP_rc4_hmac_md5": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "hash": "MD5",
-                    "note": "the TLS stitched cipher: RC4 with HMAC-MD5"
-                },
+                "EVP_rc4_hmac_md5": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "note": "the TLS stitched cipher: RC4 with HMAC-MD5"
+                    },
+                    {
+                        "primitive": "mac",
+                        "algorithm": "HMAC",
+                        "hash": "MD5"
+                    }
+                ],
                 "EVP_rc5_32_12_16_cbc": {
                     "algorithm": "RC5",
                     "primitive": "block-cipher",
@@ -15210,12 +15216,18 @@
                     "algorithm": "RC4",
                     "note": "identifies the cipher; 40-bit key"
                 },
-                "NID_rc4_hmac_md5": {
-                    "primitive": "stream-cipher",
-                    "algorithm": "RC4",
-                    "hash": "MD5",
-                    "note": "identifies the cipher; the TLS stitched cipher: RC4 with HMAC-MD5"
-                },
+                "NID_rc4_hmac_md5": [
+                    {
+                        "primitive": "stream-cipher",
+                        "algorithm": "RC4",
+                        "note": "identifies the cipher; the TLS stitched cipher: RC4 with HMAC-MD5"
+                    },
+                    {
+                        "primitive": "mac",
+                        "algorithm": "HMAC",
+                        "hash": "MD5"
+                    }
+                ],
                 "NID_rc5_cbc": {
                     "algorithm": "RC5",
                     "primitive": "block-cipher",

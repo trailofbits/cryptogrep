@@ -5373,7 +5373,8 @@ openssl/evp.h	EVP_rc2_ecb	RC2-ECB	block cipher			primitive=block-cipher;mode=ecb
 openssl/evp.h	EVP_rc2_ofb	RC2-OFB	block cipher			primitive=block-cipher;mode=ofb	symbol
 openssl/evp.h	EVP_rc4	RC4	stream cipher			primitive=stream-cipher	symbol
 openssl/evp.h	EVP_rc4_40	RC4	stream cipher			primitive=stream-cipher	symbol
-openssl/evp.h	EVP_rc4_hmac_md5	RC4-MD5	stream cipher			primitive=stream-cipher;hash=MD5	symbol
+openssl/evp.h	EVP_rc4_hmac_md5	RC4	stream cipher			primitive=stream-cipher	symbol
+openssl/evp.h	EVP_rc4_hmac_md5	HMAC-MD5	MAC			primitive=mac;hash=MD5	symbol
 openssl/evp.h	EVP_rc5_32_12_16_cbc	RC5-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=library-default	symbol
 openssl/evp.h	EVP_rc5_32_12_16_cfb	RC5-CFB	block cipher			primitive=block-cipher;mode=cfb;key_bits=library-default	symbol
 openssl/evp.h	EVP_rc5_32_12_16_cfb64	RC5-CFB	block cipher			primitive=block-cipher;mode=cfb;key_bits=library-default	symbol
@@ -6085,7 +6086,8 @@ openssl/obj_mac.h	NID_rc2_ecb	RC2-ECB	block cipher			primitive=block-cipher;mode
 openssl/obj_mac.h	NID_rc2_ofb64	RC2-OFB	block cipher			primitive=block-cipher;mode=ofb	symbol
 openssl/obj_mac.h	NID_rc4	RC4	stream cipher			primitive=stream-cipher	symbol
 openssl/obj_mac.h	NID_rc4_40	RC4	stream cipher			primitive=stream-cipher	symbol
-openssl/obj_mac.h	NID_rc4_hmac_md5	RC4-MD5	stream cipher			primitive=stream-cipher;hash=MD5	symbol
+openssl/obj_mac.h	NID_rc4_hmac_md5	RC4	stream cipher			primitive=stream-cipher	symbol
+openssl/obj_mac.h	NID_rc4_hmac_md5	HMAC-MD5	MAC			primitive=mac;hash=MD5	symbol
 openssl/obj_mac.h	NID_rc5_cbc	RC5-CBC	block cipher			primitive=block-cipher;mode=cbc;key_bits=library-default	symbol
 openssl/obj_mac.h	NID_rc5_cfb64	RC5-CFB	block cipher			primitive=block-cipher;mode=cfb;key_bits=library-default	symbol
 openssl/obj_mac.h	NID_rc5_ecb	RC5-ECB	block cipher			primitive=block-cipher;mode=ecb;key_bits=library-default	symbol
@@ -13576,22 +13578,22 @@ openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.13'	RSASSA-PKCS1-SHA3-
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.14'	RSASSA-PKCS1-SHA3-256	signature			primitive=signature;hash=SHA3-256	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.15'	RSASSA-PKCS1-SHA3-384	signature			primitive=signature;hash=SHA3-384	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.16'	RSASSA-PKCS1-SHA3-512	signature			primitive=signature;hash=SHA3-512	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.17'	ML-DSA-44	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.18'	ML-DSA-65	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.19'	ML-DSA-87	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.17'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.18'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.19'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.2'	DSA-SHA-256	signature			primitive=signature;hash=SHA-256	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.20'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.21'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.22'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.23'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.24'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.25'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.26'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.27'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.28'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.29'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.30'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.31'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.20'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.21'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.22'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.23'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.24'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.25'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.26'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.27'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.28'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.29'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.30'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.31'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.5'	DSA-SHA3-224	signature			primitive=signature;hash=SHA3-224	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.6'	DSA-SHA3-256	signature			primitive=signature;hash=SHA3-256	symbol
 openssl/evp.h	table evp-signatures: '2.16.840.1.101.3.4.3.7'	DSA-SHA3-384	signature			primitive=signature;hash=SHA3-384	symbol
@@ -13661,32 +13663,32 @@ openssl/evp.h	table evp-signatures: 'id-ecdsa-with-sha3-224'	ECDSA-SHA3-224	sign
 openssl/evp.h	table evp-signatures: 'id-ecdsa-with-sha3-256'	ECDSA-SHA3-256	signature			primitive=signature;hash=SHA3-256	symbol
 openssl/evp.h	table evp-signatures: 'id-ecdsa-with-sha3-384'	ECDSA-SHA3-384	signature			primitive=signature;hash=SHA3-384	symbol
 openssl/evp.h	table evp-signatures: 'id-ecdsa-with-sha3-512'	ECDSA-SHA3-512	signature			primitive=signature;hash=SHA3-512	symbol
-openssl/evp.h	table evp-signatures: 'id-ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: 'id-ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: 'id-rsassa-pkcs1-v1_5-with-sha3-224'	RSASSA-PKCS1-SHA3-224	signature			primitive=signature;hash=SHA3-224	symbol
 openssl/evp.h	table evp-signatures: 'id-rsassa-pkcs1-v1_5-with-sha3-256'	RSASSA-PKCS1-SHA3-256	signature			primitive=signature;hash=SHA3-256	symbol
 openssl/evp.h	table evp-signatures: 'id-rsassa-pkcs1-v1_5-with-sha3-384'	RSASSA-PKCS1-SHA3-384	signature			primitive=signature;hash=SHA3-384	symbol
 openssl/evp.h	table evp-signatures: 'id-rsassa-pkcs1-v1_5-with-sha3-512'	RSASSA-PKCS1-SHA3-512	signature			primitive=signature;hash=SHA3-512	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'id-slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: 'lms'	LMS	signature			primitive=signature;hash=selected-by-argument:2	symbol
-openssl/evp.h	table evp-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'mldsa44'	ML-DSA-44	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'mldsa65'	ML-DSA-65	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'mldsa87'	ML-DSA-87	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: 'ml-dsa-44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'ml-dsa-65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'ml-dsa-87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'mldsa44'	ML-DSA-44	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'mldsa65'	ML-DSA-65	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'mldsa87'	ML-DSA-87	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: 'ripemd160withrsa'	RSASSA-PKCS1-RIPEMD-160	signature			primitive=signature;hash=RIPEMD-160	symbol
 openssl/evp.h	table evp-signatures: 'rsa'	RSA	signature			primitive=signature;hash=set-elsewhere	symbol
 openssl/evp.h	table evp-signatures: 'rsa-ripemd160'	RSASSA-PKCS1-RIPEMD-160	signature			primitive=signature;hash=RIPEMD-160	symbol
@@ -13717,18 +13719,18 @@ openssl/evp.h	table evp-signatures: 'sha384withrsaencryption'	RSASSA-PKCS1-SHA-3
 openssl/evp.h	table evp-signatures: 'sha512-224withrsaencryption'	RSASSA-PKCS1-SHA-512-224	signature			primitive=signature;hash=SHA-512-224	symbol
 openssl/evp.h	table evp-signatures: 'sha512-256withrsaencryption'	RSASSA-PKCS1-SHA-512-256	signature			primitive=signature;hash=SHA-512-256	symbol
 openssl/evp.h	table evp-signatures: 'sha512withrsaencryption'	RSASSA-PKCS1-SHA-512	signature			primitive=signature;hash=SHA-512	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature	symbol
-openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-128f'	SLH-DSA-SHA2-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-128s'	SLH-DSA-SHA2-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-192f'	SLH-DSA-SHA2-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-192s'	SLH-DSA-SHA2-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-256f'	SLH-DSA-SHA2-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-sha2-256s'	SLH-DSA-SHA2-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-128f'	SLH-DSA-SHAKE-128f	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-128s'	SLH-DSA-SHAKE-128s	signature		128	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-192f'	SLH-DSA-SHAKE-192f	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-192s'	SLH-DSA-SHAKE-192s	signature		192	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256f'	SLH-DSA-SHAKE-256f	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
+openssl/evp.h	table evp-signatures: 'slh-dsa-shake-256s'	SLH-DSA-SHAKE-256s	signature		256	primitive=signature;hash=selected-by-argument:2	symbol
 openssl/evp.h	table evp-signatures: 'sm2'	SM2	signature		128	primitive=signature;hash=set-elsewhere	symbol
 openssl/evp.h	table evp-signatures: 'sm3withrsaencryption'	RSASSA-PKCS1-SM3	signature			primitive=signature;hash=SM3	symbol
 openssl/ssl.h	table tls-groups: 'b-163'	ECDH-B-163	key agreement		80	primitive=key-agreement;curve=B-163	symbol

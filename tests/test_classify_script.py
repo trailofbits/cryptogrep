@@ -103,15 +103,9 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
                 "version": "1.0",
                 "symbols": {
                     "Helper": {"operation": "compare"},
-                    "NewAES": {
-                        "primitive": "signature",
-                        "algorithm": "RSA",
-                        "key_bits": 2048,
-                        "group": "ffdhe2048",
-                    },
                     "NewDES": {
                         "primitive": "signature",
-                        "algorithm": "Ed25519",
+                        "algorithm": ["Ed25519", "ECDSA"],
                         "curve": "P-256",
                     },
                     "Open": {
@@ -127,7 +121,7 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
                     "SHA256Sum": {
                         "asset_type": "related-crypto-material",
                         "related_material": "private-key",
-                        "algorithm": ["AES", "RSA"],
+                        "algorithm": ["AES", "BLS"],
                         "curve": "P-256",
                     }
                 },
@@ -139,9 +133,9 @@ def test_check_reports_contradictory_facts(catalogs: Path) -> None:
     assert result.returncode == 1
     assert result.stdout == (
         "lint: x/cipher symbol Helper: operation without an asset type\n"
-        "lint: x/cipher symbol NewAES: group ffdhe2048 does not apply to RSA\n"
         "lint: x/cipher symbol NewDES: curve P-256 is not the curve of Ed25519\n"
-        "lint: x/hash symbol SHA256Sum: curve P-256 does not apply to AES or RSA\n"
+        "lint: x/hash symbol SHA256Sum: curve P-256 does not apply to AES or BLS\n"
+        "unclassified: x/cipher.NewAES\n"
     )
 
 
@@ -174,12 +168,6 @@ def test_check_reports_facts_that_do_not_fit_the_algorithm(catalogs: Path) -> No
         "Three": {"primitive": "signature", "algorithm": "ECDSA", "curve": "BLS12-381"},
         "Four": {"primitive": "signature", "algorithm": "BLS", "curve": "P-256"},
         "Five": {"primitive": "signature", "algorithm": "EdDSA", "curve": "P-256"},
-        "Six": {
-            "primitive": "signature",
-            "algorithm": "ECDSA",
-            "key_bits": 256,
-            "curve": "P-256",
-        },
         "Seven": {**private_key, "algorithm": "SHA-256"},
         "Eight": {**private_key, "algorithm": ["HMAC", "SHA3-256"]},
     }
@@ -190,7 +178,6 @@ def test_check_reports_facts_that_do_not_fit_the_algorithm(catalogs: Path) -> No
         "lint: x/k symbol Four: curve P-256 does not apply to BLS\n"
         "lint: x/k symbol One: algorithm asset without an algorithm\n"
         "lint: x/k symbol Seven: related material names the hash SHA-256\n"
-        "lint: x/k symbol Six: key_bits 256 does not apply to ECDSA\n"
         "lint: x/k symbol Three: curve BLS12-381 does not apply to ECDSA\n"
         "lint: x/k symbol Two: algorithm asset without an algorithm\n",
     )

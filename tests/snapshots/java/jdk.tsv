@@ -2226,7 +2226,7 @@ javax.crypto	table jca-key-agreements: 'oid.1.3.101.110'	X25519	key agreement		1
 javax.crypto	table jca-key-agreements: 'oid.1.3.101.111'	X448	key agreement		224	primitive=key-agreement	symbol
 javax.crypto	table jca-key-agreements: 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
 javax.crypto	table jca-key-agreements: 'x448'	X448	key agreement		224	primitive=key-agreement	symbol
-javax.crypto	table jca-key-agreements: 'xdh'	X25519 or X448	key agreement		128 or 224	primitive=key-agreement;key_bits=selected-by-argument:1;curve=set-elsewhere;group=selected-by-argument:1	symbol
+javax.crypto	table jca-key-agreements: 'xdh'	X25519 or X448	key agreement		128 or 224	primitive=key-agreement;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1	symbol
 java.security	table jca-key-algorithm-names: '1.2.840.10040.4.1'	DSA	key			related_material=key;material_format=selected-by-argument:3	symbol
 java.security	table jca-key-algorithm-names: '1.2.840.10045.2.1'	EC	key			related_material=key;material_format=selected-by-argument:3	symbol
 java.security	table jca-key-algorithm-names: '1.2.840.113549.1.1'	RSA	key			related_material=key;material_format=selected-by-argument:3	symbol
@@ -2353,12 +2353,12 @@ javax.crypto	table jca-key-generators: '1.2.840.113549.2.7'	HMAC-SHA-1	MAC			pri
 javax.crypto	table jca-key-generators: '1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-224	symbol
 javax.crypto	table jca-key-generators: '1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-256	symbol
 javax.crypto	table jca-key-generators: '1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-224	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-256	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-384	symbol
 javax.crypto	table jca-key-generators: '2.16.840.1.101.3.4.2.16'	HMAC-SHA3-512	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-512	symbol
-javax.crypto	table jca-key-generators: 'aes'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+javax.crypto	table jca-key-generators: 'aes'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'arcfour'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'blowfish'	Blowfish	block cipher			primitive=block-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'chacha20'	ChaCha20			256	primitive=aead,stream-cipher;key_bits=set-elsewhere	symbol
@@ -2384,7 +2384,7 @@ javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.7'	HMAC-SHA-1	MAC		
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.8'	HMAC-SHA-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-224	symbol
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.2.9'	HMAC-SHA-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA-256	symbol
 javax.crypto	table jca-key-generators: 'oid.1.2.840.113549.3.4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.1'	AES				primitive=aead,block-cipher,key-wrap,mac;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.13'	HMAC-SHA3-224	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-224	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.14'	HMAC-SHA3-256	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-256	symbol
 javax.crypto	table jca-key-generators: 'oid.2.16.840.1.101.3.4.2.15'	HMAC-SHA3-384	MAC			primitive=mac;key_bits=set-elsewhere;hash=SHA3-384	symbol
@@ -2720,11 +2720,11 @@ javax.crypto	table jca-transformations: whole 'aeswrappad'	AES-KWP	key wrap			pr
 javax.crypto	table jca-transformations: whole 'aeswrappad_128'	AES-128-KWP	key wrap		128	primitive=key-wrap;mode=kwp;padding=none;key_bits=128	symbol
 javax.crypto	table jca-transformations: whole 'aeswrappad_192'	AES-192-KWP	key wrap		192	primitive=key-wrap;mode=kwp;padding=none;key_bits=192	symbol
 javax.crypto	table jca-transformations: whole 'aeswrappad_256'	AES-256-KWP	key wrap		256	primitive=key-wrap;mode=kwp;padding=none;key_bits=256	symbol
-javax.crypto	table jca-transformations: whole 'arcfour/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;padding=none;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: whole 'arcfour/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: whole 'blowfish'	Blowfish-ECB	block cipher			primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: whole 'chacha20-poly1305/none/nopadding'	ChaCha20-Poly1305	AEAD		256	primitive=aead;padding=none	symbol
-javax.crypto	table jca-transformations: whole 'chacha20/none/nopadding'	ChaCha20	stream cipher		256	primitive=stream-cipher;padding=none	symbol
-javax.crypto	table jca-transformations: whole 'des'	DES-ECB	block cipher		56	primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: whole 'chacha20-poly1305/none/nopadding'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+javax.crypto	table jca-transformations: whole 'chacha20/none/nopadding'	ChaCha20	stream cipher		256	primitive=stream-cipher	symbol
+javax.crypto	table jca-transformations: whole 'des'	DES-ECB	block cipher		56	primitive=block-cipher;mode=ecb;padding=pkcs5	symbol
 javax.crypto	table jca-transformations: whole 'desede'	3DES-ECB	block cipher			primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: whole 'oid.1.2.840.113549.1.12.1.3'	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc;padding=pkcs5	symbol
 javax.crypto	table jca-transformations: whole 'oid.1.2.840.113549.1.12.1.5'	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128	symbol
@@ -2784,10 +2784,10 @@ javax.crypto	table jca-transformations: whole 'pbewithmd5andtripledes'	3DES-CBC	
 javax.crypto	table jca-transformations: whole 'pbewithsha1anddesede'	3DES-3KEY-CBC	block cipher		112	primitive=block-cipher;mode=cbc;padding=pkcs5	symbol
 javax.crypto	table jca-transformations: whole 'pbewithsha1andrc2_128'	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=128	symbol
 javax.crypto	table jca-transformations: whole 'pbewithsha1andrc2_40'	RC2-CBC	block cipher			primitive=block-cipher;mode=cbc;padding=pkcs5;key_bits=40	symbol
-javax.crypto	table jca-transformations: whole 'pbewithsha1andrc4_128/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;padding=none;key_bits=128	symbol
-javax.crypto	table jca-transformations: whole 'pbewithsha1andrc4_40/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;padding=none;key_bits=40	symbol
+javax.crypto	table jca-transformations: whole 'pbewithsha1andrc4_128/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;key_bits=128	symbol
+javax.crypto	table jca-transformations: whole 'pbewithsha1andrc4_40/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;key_bits=40	symbol
 javax.crypto	table jca-transformations: whole 'rc2'	RC2-ECB	block cipher			primitive=block-cipher;mode=ecb;padding=pkcs5;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: whole 'rc4/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;padding=none;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: whole 'rc4/ecb/nopadding'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: whole 'rsa'	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: whole 'rsa/ecb/nopadding'	RSA	public-key encryption			primitive=public-key-encryption;padding=raw;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: whole 'rsa/ecb/oaeppadding'	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=library-default	symbol
@@ -2877,8 +2877,8 @@ javax.crypto	table jca-transformations: 'eax'		AEAD			primitive=aead;algorithm=s
 javax.crypto	table jca-transformations: 'ecb'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ecb;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'gcm'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'gcm-siv'		AEAD			primitive=aead;algorithm=selected-by-argument:1;mode=gcm-siv;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'gost28147'	GOST28147	block cipher		256	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'idea'	IDEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'gost28147'	GOST28147	block cipher		256	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
+javax.crypto	table jca-transformations: 'idea'	IDEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'iso10126-2padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso10126;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'iso10126padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso10126;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'iso7816-4padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=iso7816-4;key_bits=selected-by-argument:1	symbol
@@ -2924,17 +2924,17 @@ javax.crypto	table jca-transformations: 'rc2'	RC2				primitive=block-cipher,key-
 javax.crypto	table jca-transformations: 'rc4'	RC4	stream cipher			primitive=stream-cipher;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'rc5'	RC5	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'rc6'	RC6	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'seed'	SEED			128	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'seed'	SEED			128	primitive=aead,block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'serpent'	Serpent	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'sic'		block cipher			primitive=block-cipher;algorithm=selected-by-argument:1;mode=ctr;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'skipjack'	Skipjack	block cipher		80	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'sm4'	SM4			128	primitive=aead,block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
-javax.crypto	table jca-transformations: 'tea'	TEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'skipjack'	Skipjack	block cipher		80	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
+javax.crypto	table jca-transformations: 'sm4'	SM4			128	primitive=aead,block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
+javax.crypto	table jca-transformations: 'tea'	TEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'tripledes'	3DES				primitive=block-cipher,key-wrap;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'twofish'	Twofish	block cipher			primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
 javax.crypto	table jca-transformations: 'x9.23padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=ansi-x923;key_bits=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'x923padding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=ansi-x923;key_bits=selected-by-argument:1	symbol
-javax.crypto	table jca-transformations: 'xtea'	XTEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=set-elsewhere	symbol
+javax.crypto	table jca-transformations: 'xtea'	XTEA	block cipher		128	primitive=block-cipher;mode=selected-by-argument:1;padding=selected-by-argument:1	symbol
 javax.crypto	table jca-transformations: 'zerobytepadding'					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=zero;key_bits=selected-by-argument:1	symbol
 javax.net.ssl	table jsse-managers: 'newsunx509'	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 javax.net.ssl	table jsse-managers: 'pkix'	TLS	protocol	configure		protocol=tls;version=negotiated	symbol

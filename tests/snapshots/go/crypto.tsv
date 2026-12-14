@@ -940,9 +940,9 @@ crypto/hpke	NewKEM #1 18	DHKEM-P-521	KEM		256	primitive=kem;curve=P-521	symbol
 crypto/hpke	NewKEM #1 32	DHKEM-Curve25519	KEM		128	primitive=kem;curve=Curve25519	symbol
 crypto/hpke	NewKEM #1 65	ML-KEM-768	KEM		192	primitive=kem	symbol
 crypto/hpke	NewKEM #1 66	ML-KEM-1024	KEM		256	primitive=kem	symbol
-crypto/hpke	NewKEM #1 80	SecP256r1MLKEM768	KEM			primitive=kem	symbol
-crypto/hpke	NewKEM #1 81	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
-crypto/hpke	NewKEM #1 25722	X25519MLKEM768	KEM			primitive=kem	symbol
+crypto/hpke	NewKEM #1 80	SecP256r1MLKEM768	KEM			primitive=kem;curve=selected-by-argument:1	symbol
+crypto/hpke	NewKEM #1 81	SecP384r1MLKEM1024	KEM			primitive=kem;curve=selected-by-argument:1	symbol
+crypto/hpke	NewKEM #1 25722	X25519MLKEM768	KEM			primitive=kem;curve=selected-by-argument:1	symbol
 crypto/rsa	GenerateKey #2 integer → key_bits	RSA		generate-key		primitive=public-key-encryption,signature;key_bits=selected-by-argument:2	symbol
 crypto/rsa	GenerateMultiPrimeKey #3 integer → key_bits	RSA		generate-key		primitive=public-key-encryption,signature;key_bits=selected-by-argument:3	symbol
 crypto/rsa	PrivateKey.Sign #3 MD5	RSASSA-PKCS1-MD5	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=MD5	symbol

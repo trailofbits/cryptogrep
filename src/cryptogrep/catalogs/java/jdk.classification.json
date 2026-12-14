@@ -1373,9 +1373,6 @@
                         "X25519",
                         "X448"
                     ],
-                    "curve": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "X25519 or X448, by the key"
                 },
                 "X25519": {
@@ -3819,9 +3816,6 @@
                 },
                 "DES": {
                     "algorithm": "DES",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "mode": "ecb",
                     "padding": "pkcs5",
                     "primitive": "block-cipher",
@@ -3892,7 +3886,6 @@
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "padding": "none",
                     "primitive": "stream-cipher"
                 },
                 "RC4/ECB/NoPadding": {
@@ -3900,31 +3893,26 @@
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "padding": "none",
                     "primitive": "stream-cipher"
                 },
                 "PBEWithSHA1AndRC4_40/ECB/NoPadding": {
                     "algorithm": "RC4",
                     "key_bits": 40,
                     "primitive": "stream-cipher",
-                    "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "none"
+                    "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1"
                 },
                 "PBEWithSHA1AndRC4_128/ECB/NoPadding": {
                     "algorithm": "RC4",
                     "key_bits": 128,
                     "primitive": "stream-cipher",
-                    "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1",
-                    "padding": "none"
+                    "note": "PKCS #12 password-based encryption: the key comes from the password with the PKCS #12 KDF and SHA-1"
                 },
                 "ChaCha20/None/NoPadding": {
                     "algorithm": "ChaCha20",
-                    "padding": "none",
                     "primitive": "stream-cipher"
                 },
                 "ChaCha20-Poly1305/None/NoPadding": {
                     "algorithm": "ChaCha20-Poly1305",
-                    "padding": "none",
                     "primitive": "aead"
                 },
                 "2.16.840.1.101.3.4.1.1": {
@@ -5365,9 +5353,6 @@
                         "block-cipher"
                     ],
                     "algorithm": "SM4",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "SEED": {
@@ -5377,9 +5362,6 @@
                         "key-wrap"
                     ],
                     "algorithm": "SEED",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "CAST5": {
@@ -5401,9 +5383,6 @@
                 "IDEA": {
                     "primitive": "block-cipher",
                     "algorithm": "IDEA",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "RC5": {
@@ -5425,33 +5404,21 @@
                 "Skipjack": {
                     "primitive": "block-cipher",
                     "algorithm": "Skipjack",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "TEA": {
                     "primitive": "block-cipher",
                     "algorithm": "TEA",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "XTEA": {
                     "primitive": "block-cipher",
                     "algorithm": "XTEA",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "GOST28147": {
                     "primitive": "block-cipher",
                     "algorithm": "GOST28147",
-                    "key_bits": {
-                        "unknown": "set-elsewhere"
-                    },
                     "note": "a Bouncy Castle provider name"
                 },
                 "ECB": {

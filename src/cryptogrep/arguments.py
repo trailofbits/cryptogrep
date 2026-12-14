@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 from .catalog import Catalog, Hit
 from .classification import (
+    PARAMETERS,
     Classification,
     Columns,
     Facts,
@@ -689,11 +690,10 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     """
     Whether `fact` does not apply to the classification `c` that values
     resolved: its key length is fixed by a known curve or group, a known
-    group leaves no curve (and a curve no group), or the
-    registry says that its algorithm has no use for the fact, because it
-    fixes the fact itself (AES-GCM's mode), does not take it (a hash of
-    ML-DSA) or the fact does not apply to its kind (a mode of
-    ChaCha20-Poly1305, a curve of RSA, a hash of AES).
+    group leaves no curve (and a curve no group), or the registry does not
+    list it among the parameters of its algorithm, which takes it (a curve
+    of ECDSA), fixes it (AES-GCM's mode) or does not take it (a hash of
+    AES).
     """
     if fact == "key_bits" and (isinstance(c.curve, str) or isinstance(c.group, str)):
         return True
@@ -706,40 +706,7 @@ def _cannot_have(registry: Registry, c: Classification, fact: str) -> bool:
     algorithm = c.algorithm
     if not isinstance(algorithm, str) or algorithm not in registry:
         return False
-    a = registry.algorithm(algorithm)
-    if fact in a.no_parameters:
-        return True
-    primitives = a.primitives
-    match fact:
-        case "mode":
-            return a.mode is not None or "block-cipher" not in primitives
-        case "padding":
-            return a.padding is not None or not primitives & {
-                "block-cipher",
-                "public-key-encryption",
-                "signature",
-            }
-        case "key_bits":
-            return (
-                a.key_bits is not None
-                or a.strength == "curve"
-                or primitives <= {"hash", "xof", "rng"}
-            )
-        case "curve":
-            return a.curve is not None or a.strength != "curve"
-        case "group":
-            return "finite-field" not in a.basis
-        case "hash":
-            return a.hash is not None or primitives <= {
-                "block-cipher",
-                "stream-cipher",
-                "aead",
-                "key-wrap",
-                "hash",
-                "xof",
-                "rng",
-            }
-    return False
+    return fact in PARAMETERS and fact not in registry.algorithm(algorithm).parameters
 
 
 _FIELDS = frozenset(field.name for field in dataclasses.fields(Classification))

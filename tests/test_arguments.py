@@ -807,12 +807,13 @@ def jca(name: str) -> dict[str, object]:
 
 
 def test_whole_entry_wins_over_split() -> None:
+    # AES takes no hash.
     assert jca("AES") == {
         "primitive": "block-cipher",
         "algorithm": "AES",
         "mode": "ecb",
         "padding": "pkcs5",
-        "hash": Unknown("selected-by-argument", 1),
+        "hash": None,
     }
     # The part "AES" of a longer name is looked up alone, without ECB.
     assert jca("AES/GCM/NoPadding") == {
@@ -820,7 +821,7 @@ def test_whole_entry_wins_over_split() -> None:
         "algorithm": "AES",
         "mode": "gcm",
         "padding": "none",
-        "hash": Unknown("selected-by-argument", 1),
+        "hash": None,
     }
 
 
@@ -1312,14 +1313,47 @@ def test_an_algorithm_that_fixes_its_hash_and_curve_drops_them(name: str) -> Non
 
 
 def test_registry_facts_that_do_not_apply_are_dropped() -> None:
-    # ML-DSA takes neither a hash nor a key length; SLH-DSA and the JWS
-    # algorithm none take no hash.
+    # ML-DSA takes no key length, only a hash (the pre-hash of
+    # HashML-DSA); the JWS algorithm none takes no hash.
     c = signed("ML-DSA-65", None)
-    assert (c.hash, c.key_bits) == (None, None)
+    assert (c.hash, c.key_bits) == (Unknown("selected-by-argument", 1), None)
     c = signed("SLH-DSA-SHA2-128s", None)
-    assert (c.hash, c.key_bits) == (None, Unknown("selected-by-argument", 2))
+    assert (c.hash, c.key_bits) == (
+        Unknown("selected-by-argument", 1),
+        Unknown("selected-by-argument", 2),
+    )
     c = signed("none", None)
     assert c.hash is None
+
+
+def test_parameters_the_registry_lists_are_kept() -> None:
+    # J-PAKE runs on a curve; CTR_DRBG takes the key length of its cipher.
+    rule = {
+        "primitive": unknown(1),
+        "algorithm": unknown(1),
+        "curve": unknown(1),
+        "key_bits": unknown(2),
+        "arguments": {
+            "1": {
+                "strings": {
+                    "jpake": {
+                        "primitive": "key-agreement",
+                        "algorithm": "J-PAKE",
+                        "curve": "P-256",
+                    },
+                    "drbg": {"primitive": "rng", "algorithm": "CTR_DRBG"},
+                }
+            },
+            "2": {"integer": "key_bits"},
+        },
+    }
+    catalog = catalog_with({"Get": rule})
+    [[jpake]] = resolve(catalog, [call("Get", Literal("jpake"))])
+    assert jpake.classification is not None
+    assert jpake.classification.curve == "P-256"
+    [[drbg]] = resolve(catalog, [call("Get", Literal("drbg"))])
+    assert drbg.classification is not None
+    assert drbg.classification.key_bits == Unknown("selected-by-argument", 2)
 
 
 def test_facts_the_algorithm_can_have_stay_selected() -> None:
@@ -1331,19 +1365,24 @@ def test_facts_the_algorithm_can_have_stay_selected() -> None:
 
 
 def test_a_receiver_fact_the_algorithm_cannot_have_is_dropped() -> None:
+    # The receiver gives Ed25519, which fixes its hash.
+    receiver = {"unknown": "selected-by-receiver"}
     catalog = catalog_with(
         {
-            "Get": {
-                "primitive": "signature",
-                "algorithm": "Ed25519",
+            "Get": {"primitive": "signature", "algorithm": "Ed25519"},
+            "Encrypt": {
+                "primitive": receiver,
+                "algorithm": receiver,
                 "operation": "sign",
-                "hash": {"unknown": "selected-by-receiver"},
-            }
+                "hash": receiver,
+            },
         }
     )
-    [[found]] = resolve(catalog, [call("Get")])
-    assert found.classification is not None
-    assert found.classification.hash is None
+    found = resolve(catalog, [call("Get"), call("Encrypt", receiver=SiteValue(0))])
+    [[sign]] = found[-1:]
+    assert sign.classification is not None
+    assert sign.classification.algorithm == "Ed25519"
+    assert sign.classification.hash is None
 
 
 GENERIC_SYMBOLS: dict[str, Any] = {

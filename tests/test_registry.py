@@ -240,8 +240,15 @@ def test_parameters(id: str, parameters: set[str]) -> None:
         # JWT "none" has no key and no padding.
         ("none", "key_bits"),
         ("none", "padding"),
-        # DES-crypt is built on DES, not on a hash.
+        # DES-crypt is built on DES, not on a hash, and its DES key comes
+        # from the password; the other crypt schemes fix their hash.
         ("DES-crypt", "hash"),
+        ("DES-crypt", "key_bits"),
+        ("crypt", "key_bits"),
+        ("MD5-crypt", "hash"),
+        ("SHA512-crypt", "hash"),
+        # ECIES's padding belongs to its symmetric cipher.
+        ("ECIES", "padding"),
         # Hashes and XOFs of SHA-3 take no key; KMAC does.
         ("SHA-3", "key_bits"),
     ],
@@ -566,6 +573,10 @@ def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
         ("CAST5", 44, False),
         ("ZUC", 256, True),
         ("ChaCha20", 128, False),
+        ("Salsa20", 128, True),
+        ("Salsa20", 256, True),
+        ("Salsa20", 192, False),
+        ("XSalsa20", 128, False),
         ("AES-128-CBC-HMAC-SHA-256", 256, False),
         ("RSA", 1000, True),
         ("ECDSA", 256, True),
@@ -685,6 +696,14 @@ def test_password_hashes() -> None:
         "PBKDF2",
     ):
         assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id
+
+
+@pytest.mark.parametrize(
+    ("id", "hash"),
+    [("MD5-crypt", "MD5"), ("SHA256-crypt", "SHA-256"), ("SHA512-crypt", "SHA-512")],
+)
+def test_crypt_schemes_fix_their_hash(id: str, hash: str) -> None:
+    assert default_registry().algorithm(id).hash == hash
 
 
 def test_families_cryptogrep_adds() -> None:
@@ -977,6 +996,7 @@ KEY_LENGTHS = {
     "CAMELLIA": ((128, 192, 256), None),
     "Twofish": ((128, 192, 256), None),
     "Serpent": ((128, 192, 256), None),
+    "Salsa20": ((128, 256), None),
     "ZUC": ((128, 256), None),
     "CAST5": ((40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128), None),
     "CAST6": ((128, 160, 192, 224, 256), None),

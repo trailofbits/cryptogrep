@@ -120,7 +120,6 @@
                 "public-key-encryption"
             ],
             "parameters": [
-                "padding",
                 "curve",
                 "hash"
             ],
@@ -819,6 +818,10 @@
             ],
             "quantum_safe": true,
             "strength": "symmetric",
+            "key_sizes": [
+                128,
+                256
+            ],
             "variants": {
                 "XSalsa20": {
                     "primitive": "stream-cipher",
@@ -2613,7 +2616,6 @@
                 "password-hash"
             ],
             "parameters": [
-                "key_bits",
                 "hash"
             ],
             "basis": "symmetric",
@@ -2622,13 +2624,17 @@
             "source": "Drepper, Unix crypt using SHA-256 and SHA-512 (2007)",
             "variants": {
                 "DES-crypt": {
-                    "parameters": [
-                        "key_bits"
-                    ]
+                    "parameters": []
                 },
-                "MD5-crypt": {},
-                "SHA256-crypt": {},
-                "SHA512-crypt": {}
+                "MD5-crypt": {
+                    "hash": "MD5"
+                },
+                "SHA256-crypt": {
+                    "hash": "SHA-256"
+                },
+                "SHA512-crypt": {
+                    "hash": "SHA-512"
+                }
             }
         },
         "HOTP": {

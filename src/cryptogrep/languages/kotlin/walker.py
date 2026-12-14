@@ -53,6 +53,9 @@ NodeKey = tuple[int, int]
 
 # Type names live apart from other names in a scope: `#Cipher`.
 TYPE = "#"
+# The declared type of a local variable, which an assignment falls back to
+# when the assigned value's type is unknown: `=c`.
+DECLARED = "="
 
 TYPE_DECLARATIONS = frozenset(
     {"class_declaration", "object_declaration", "companion_object"}
@@ -1178,6 +1181,8 @@ class Walker:
                     self.is_val(node) or text not in self.assigned
                 ):
                     known = self.known(value, inner)
+                if scope.parent is not None:
+                    scope.bind(DECLARED + text, Value(declared))
                 scope.bind(text, Value(declared, known))
             elif type_node is None:
                 cls.fields[self.text(name)] = declared
@@ -1511,7 +1516,9 @@ class Walker:
         `x.p = v`, `p = v` (`p` a property of an implicit receiver), `x += v`:
         a Java setter that is called (`b.keySize = 256` calls
         `setKeySize`), or a catalog field that is written, is a site with
-        the written value as argument 1 (for `=` only).
+        the written value as argument 1 (for `=` only). `x = v` ends the
+        smart casts of a local `x`: it has the type of `v` from then on, or
+        its declared type if that of `v` is unknown.
         """
         children = _named(node)
         if len(children) != 2:
@@ -1534,12 +1541,19 @@ class Walker:
         else:
             for part in parts:
                 yield from _nested(self.evaluate(part, scope))
-        yield from _nested(self.evaluate(value, scope))
-        if (
-            site is not None
-            and "".join(c.type for c in node.children if not c.is_named) == "="
-        ):
+        found = yield from _nested(self.evaluate(value, scope))
+        if "".join(c.type for c in node.children if not c.is_named) != "=":
+            return
+        if site is not None:
             self.arguments(site, [self.known(value, scope)])
+        if len(parts) == 1 and parts[0].type == "simple_identifier":
+            name = self.text(parts[0])
+            declared = scope.lookup(DECLARED + name)
+            if isinstance(self.local(name, scope, Value), Value) and isinstance(
+                declared, Value
+            ):
+                found = _real(found)
+                scope.bind(name, Value(declared.type if found is None else found))
 
     def written(
         self,

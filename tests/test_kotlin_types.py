@@ -124,6 +124,24 @@ def test_no_smart_cast_after_safe_cast_or_outside_block(tmp_path: Path) -> None:
     assert names(tmp_path, body) == ["Mac", "Cipher"]
 
 
+def test_assignment_ends_smart_cast_of_as(tmp_path: Path) -> None:
+    body = 'var v: Any = o\nv as Mac\nv = Cipher.getInstance("AES")\nv.doFinal()'
+    assert names(tmp_path, body) == ["Mac", "Cipher.getInstance", "Cipher.doFinal"]
+
+
+def test_assignment_ends_smart_cast_of_is(tmp_path: Path) -> None:
+    body = (
+        "var v: Any = o\nif (v !is Mac) return\n"
+        'v = Cipher.getInstance("AES")\nv.doFinal()'
+    )
+    assert names(tmp_path, body) == ["Mac", "Cipher.getInstance", "Cipher.doFinal"]
+
+
+def test_assignment_of_unknown_value_keeps_declared_type(tmp_path: Path) -> None:
+    body = "var c: Cipher = make()\nif (o is Cipher) c = o\nc = make()\nc.doFinal()"
+    assert names(tmp_path, body) == ["Cipher", "Cipher", "Cipher.doFinal"]
+
+
 def test_is_smart_cast_in_if(tmp_path: Path) -> None:
     body = "if (o is Cipher && o.getBlockSize() > 0) o.update(d) else o.doFinal()"
     assert names(tmp_path, body) == ["Cipher", "Cipher.getBlockSize", "Cipher.update"]

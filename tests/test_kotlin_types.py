@@ -114,6 +114,16 @@ def test_as_casts(tmp_path: Path) -> None:
     assert names(tmp_path, body) == ["Cipher", "Cipher.doFinal", "Mac", "Mac.doFinal"]
 
 
+def test_smart_cast_after_as_statement(tmp_path: Path) -> None:
+    body = "o as Mac\no.doFinal()"
+    assert names(tmp_path, body) == ["Mac", "Mac.doFinal"]
+
+
+def test_no_smart_cast_after_safe_cast_or_outside_block(tmp_path: Path) -> None:
+    body = "o as? Mac\no.doFinal()\nif (d.isEmpty()) { o as Cipher }\no.update(d)"
+    assert names(tmp_path, body) == ["Mac", "Cipher"]
+
+
 def test_is_smart_cast_in_if(tmp_path: Path) -> None:
     body = "if (o is Cipher && o.getBlockSize() > 0) o.update(d) else o.doFinal()"
     assert names(tmp_path, body) == ["Cipher", "Cipher.getBlockSize", "Cipher.update"]

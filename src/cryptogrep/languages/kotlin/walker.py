@@ -1380,7 +1380,10 @@ class Walker:
         if kind in ("getter", "setter"):
             self.defer(partial(self.accessor, node, scope, None))
             return None
-        return (yield from _nested(self.evaluate(node, scope)))
+        found = yield from _nested(self.evaluate(node, scope))
+        if kind == "as_expression":
+            self.cast(scope, self.as_cast(node, scope))
+        return found
 
     def statements_of(self, node: Node | None, scope: Scope) -> Steps[Type | None]:
         """A control structure body: a block `{ … }` or one statement."""
@@ -1627,6 +1630,23 @@ class Walker:
             casts = {self.text(subject): found}
             return (casts, {}) if operator == "is" else ({}, casts)
         return {}, {}
+
+    def as_cast(self, node: Node, scope: Scope) -> dict[str, Type]:
+        """
+        The smart cast a statement `x as T` makes for the code after it: a
+        failed cast throws, so the local `x` is a `T` from then on.
+        """
+        children = _named(node)
+        operator = "".join(c.type for c in node.children if not c.is_named)
+        if len(children) != 2 or operator != "as":
+            return {}
+        subject, type_node = children
+        if subject.type != "simple_identifier" or type_node.type not in TYPE_NODES:
+            return {}
+        if not isinstance(scope.lookup(self.text(subject)), Value):
+            return {}
+        found = self.type_of(type_node, scope, record=False)
+        return {} if found is None else {self.text(subject): found}
 
     def narrowed(self, scope: Scope, casts: dict[str, Type]) -> Scope:
         """A scope inside `scope` where the locals `casts` names have new types."""

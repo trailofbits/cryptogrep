@@ -207,8 +207,8 @@ use:
   binds each name once per declaration, as the Java plugin does. It
   follows declared and inferred types, nullable types (`?.`, `!!`), `as`
   and `as?`, smart casts after `is` (in `if`, `&&`, `||`, `when`, and
-  after `if (x !is T) return`), and the common type of `if`, `when`, `?:`
-  and `try`.
+  after `if (x !is T) return`) and after a statement `x as T`, and the
+  common type of `if`, `when`, `?:` and `try`.
 - A Java getter read as a property is a call of the getter: `cipher.iv`
   is `Cipher.getIV`, named by the Kotlin compiler's rule. A setter is
   called only where the getter exists too (`builder.keySize = 256`). A
@@ -551,11 +551,17 @@ C++ name lookup and re-parsing macro bodies.
   of the package are not seen, so a project type with a library type's
   name, declared in another file, is reported as the library type.
   Overloads of a method are one symbol. Untyped loop variables and
-  elements of collections are not known. Coroutines and `Flow` element
-  types, destructuring, delegated properties other than `lazy`, generic
-  types beyond bounds and `Class<T>` arguments, untyped lambda parameters
-  of other functions, annotation processors (Hilt, Room) and compiler
-  plugins (Compose, Parcelize), Android resources and the network
-  security configuration XML are not followed. Boolean arguments
+  elements of collections are not known. Smart casts from
+  `require(x is T)` and `check(x is T)`, after a loop
+  (`while (x !is T) {}`), and in the `else` of a `when` without a subject
+  are not followed. Neither are the result types of an enum entry's
+  functions (`E.A.f()`), nor the value behind `this@label` and `?:`
+  (`(Cipher.getInstance("RC4") ?: throw e).doFinal()` does not know the
+  algorithm). Coroutines and `Flow` element types, destructuring,
+  delegated properties other than `lazy`, generic types beyond bounds and
+  `Class<T>` arguments, untyped lambda parameters of other functions,
+  annotation processors (Hilt, Room) and compiler plugins (Compose,
+  Parcelize), Android resources and the network security configuration
+  XML are not followed. Boolean arguments
   (`setUserAuthenticationRequired(false)`), string arrays and flag sets
   (`PURPOSE_ENCRYPT or PURPOSE_DECRYPT`) are not read.

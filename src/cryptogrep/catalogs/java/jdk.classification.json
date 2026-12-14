@@ -2755,6 +2755,15 @@
         "jca-secret-key-factories": {
             "case": "insensitive",
             "strings": {
+                "AES": {
+                    "algorithm": "AES",
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "mac"
+                    ]
+                },
                 "DES": {
                     "algorithm": "DES",
                     "primitive": "block-cipher"
@@ -13165,8 +13174,10 @@
                 },
                 "SecretKeyFactory": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13180,8 +13191,10 @@
                 },
                 "SecretKeyFactory.getInstance": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13202,8 +13215,10 @@
                 },
                 "SecretKeyFactory.generateSecret": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13221,8 +13236,10 @@
                 },
                 "SecretKeyFactory.translateKey": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13236,8 +13253,10 @@
                 },
                 "SecretKeyFactory.getKeySpec": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13251,8 +13270,10 @@
                 },
                 "SecretKeyFactory.getAlgorithm": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13269,8 +13290,10 @@
                 },
                 "SecretKeyFactorySpi": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13284,8 +13307,10 @@
                 },
                 "SecretKeyFactorySpi.engineGenerateSecret": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13303,8 +13328,10 @@
                 },
                 "SecretKeyFactorySpi.engineTranslateKey": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],
@@ -13318,8 +13345,10 @@
                 },
                 "SecretKeyFactorySpi.engineGetKeySpec": {
                     "primitive": [
+                        "aead",
                         "block-cipher",
                         "kdf",
+                        "key-wrap",
                         "mac",
                         "stream-cipher"
                     ],

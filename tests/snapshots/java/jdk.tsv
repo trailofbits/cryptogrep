@@ -1354,17 +1354,17 @@ javax.crypto	SecretKey.getAlgorithm		secret key	inspect		algorithm=selected-by-r
 javax.crypto	SecretKey.getEncoded		secret key	serialize		algorithm=selected-by-receiver;related_material=secret-key;material_format=raw	symbol
 javax.crypto	SecretKey.getFormat		secret key	inspect		algorithm=selected-by-receiver;related_material=secret-key	symbol
 javax.crypto	SecretKey.isDestroyed		library				symbol
-javax.crypto	SecretKeyFactory					primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.generateSecret			derive-key or parse		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.getAlgorithm			inspect		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactory.getInstance					primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
-javax.crypto	SecretKeyFactory.getKeySpec			serialize		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory					primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.generateSecret			derive-key or parse		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.getAlgorithm			inspect		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.getInstance					primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	SecretKeyFactory.getKeySpec			serialize		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto	SecretKeyFactory.getProvider		library				symbol
-javax.crypto	SecretKeyFactory.translateKey			parse		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi					primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineGenerateSecret			derive-key or parse		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineGetKeySpec			serialize		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
-javax.crypto	SecretKeyFactorySpi.engineTranslateKey			parse		primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactory.translateKey			parse		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi					primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineGenerateSecret			derive-key or parse		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineGetKeySpec			serialize		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+javax.crypto	SecretKeyFactorySpi.engineTranslateKey			parse		primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
 javax.crypto.interfaces	DHKey	FFDH	key			key_bits=runtime-value;related_material=key	symbol
 javax.crypto.interfaces	DHKey.getParams	FFDH	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 javax.crypto.interfaces	DHPrivateKey	FFDH	private key			key_bits=runtime-value;related_material=private-key	symbol
@@ -1887,7 +1887,7 @@ javax.crypto	KeyGenerator.getInstance #1 table jca-key-generators					primitive=
 javax.crypto	KeyGenerator.init #1 integer → key_bits			configure		primitive=aead,block-cipher,key-wrap,mac,stream-cipher;algorithm=selected-by-receiver;key_bits=selected-by-argument:1;hash=selected-by-receiver	symbol
 javax.crypto	Mac.getInstance #1 table jca-macs		MAC			primitive=mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1;basis=symmetric	symbol
 javax.crypto	NullCipher.getInstance #1 table jca-transformations					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1	symbol
-javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories					primitive=block-cipher,kdf,mac,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
+javax.crypto	SecretKeyFactory.getInstance #1 table jca-secret-key-factories					primitive=aead,block-cipher,kdf,key-wrap,mac,stream-cipher;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
 javax.crypto.spec	DHGenParameterSpec #1 integer → key_bits	FFDH	domain parameters			key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
 javax.crypto.spec	OAEPParameterSpec #1 table jca-digest-hashes	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;hash=selected-by-argument:1	symbol
 javax.crypto.spec	PBEKeySpec #4 integer → key_bits		password			key_bits=selected-by-argument:4;related_material=password	symbol
@@ -2489,6 +2489,7 @@ javax.crypto	table jca-secret-key-factories: '1.2.840.113549.1.12.1.5'	RC2	block
 javax.crypto	table jca-secret-key-factories: '1.2.840.113549.1.12.1.6'	RC2	block cipher			primitive=block-cipher	symbol
 javax.crypto	table jca-secret-key-factories: '1.2.840.113549.1.5.12'	PBKDF2-SHA-1	KDF			primitive=kdf;hash=SHA-1	symbol
 javax.crypto	table jca-secret-key-factories: '1.2.840.113549.1.5.3'	PBES1-MD5	block cipher			primitive=block-cipher;hash=MD5	symbol
+javax.crypto	table jca-secret-key-factories: 'aes'	AES				primitive=aead,block-cipher,key-wrap,mac	symbol
 javax.crypto	table jca-secret-key-factories: 'des'	DES	block cipher		56	primitive=block-cipher	symbol
 javax.crypto	table jca-secret-key-factories: 'desede'	3DES	block cipher			primitive=block-cipher	symbol
 javax.crypto	table jca-secret-key-factories: 'hmacsha1'	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol

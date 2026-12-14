@@ -56,4 +56,8 @@ class Android {
     void digests() throws Exception {
         new KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests(new String[] {KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_MD5});  // expect:  |  | configure |,  |  | configure |,  | key storage | configure |,  | library |  |, SHA-256 | hash |  |, MD5 | hash |  |
     }
+
+    void factory() throws Exception {
+        javax.crypto.SecretKeyFactory.getInstance("AES", "AndroidKeyStore");  // expect: AES |  |  |
+    }
 }

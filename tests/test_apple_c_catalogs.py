@@ -6,12 +6,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from cryptogrep.registry import default_registry
 from cryptogrep.scanner import create_scanner
 
 ROOT = Path(__file__).parent.parent
 CPP = ROOT / "src" / "cryptogrep" / "catalogs" / "cpp"
 SWIFT = ROOT / "src" / "cryptogrep" / "catalogs" / "swift"
 NAMES = ROOT / "scripts" / "catalogs" / "apple-c-names.tsv"
+# Names that only C has, with their hand-written rules.
+C_ONLY = ROOT / "scripts" / "catalogs" / "apple-c-only.json"
 
 
 def module(name: str) -> tuple[str, dict[str, Any]]:
@@ -54,7 +57,8 @@ def test_c_names_cover_the_c_catalogs() -> None:
         swift = json.loads((SWIFT / f"{library.lower()}.json").read_text())
         [entry] = swift["modules"].values()
         mapped = {c for m, n, c in rows if m == library and n in entry["symbols"]}
-        assert mapped == set(module(library)[1]["symbols"]), library
+        only = json.loads(C_ONLY.read_text()).get(library, {}).get("symbols", {})
+        assert mapped | set(only) == set(module(library)[1]["symbols"]), library
 
 
 def test_objective_c_file_with_apple_catalogs(tmp_path: Path) -> None:
@@ -91,6 +95,8 @@ def test_c_classifications_are_the_swift_ones() -> None:
                 str(NAMES),
                 str(swift),
                 module,
+                "--c-only",
+                str(C_ONLY),
             ],
             capture_output=True,
             text=True,
@@ -98,3 +104,52 @@ def test_c_classifications_are_the_swift_ones() -> None:
         )
         c = CPP / f"{library.lower()}.classification.json"
         assert json.loads(result.stdout) == json.loads(c.read_text()), library
+
+
+def test_names_only_c_has() -> None:
+    # Swift does not import APIs deprecated before it, nor the zero value of
+    # an options type, but C code still uses them.
+    only = json.loads(C_ONLY.read_text())["Security"]["symbols"]
+    _, entry = module("Security")
+    rules = json.loads((CPP / "security.classification.json").read_text())
+    [c] = rules["modules"].values()
+    for name in (
+        "SSLSetEnableCertVerify",
+        "SSLSetAllowsAnyRoot",
+        "SSLSetAllowsExpiredCerts",
+        "SSLSetAllowsExpiredRoots",
+        "SSLSetProtocolVersionEnabled",
+        "SSLSetProtocolVersion",
+        "kSecPaddingNone",
+        "SecKeyGenerate",
+        "SecTrustGetResult",
+    ):
+        assert name in only, name
+        assert name in entry["symbols"], name
+        assert c["symbols"][name] == only[name], name
+    paddings = rules["tables"]["sec-encryption-paddings"]["flags"]["constants"]
+    assert paddings["kSecPaddingNone"] == {"algorithm": "RSA", "padding": "raw"}
+
+
+def test_objective_c_file_with_names_only_c_has(tmp_path: Path) -> None:
+    source = tmp_path / "a.m"
+    source.write_text(
+        "#import <Security/Security.h>\n"
+        "void f(SSLContextRef ctx, SecKeyRef k, uint8_t *p, uint8_t *c, size_t *n) {\n"
+        "    SSLSetEnableCertVerify(ctx, false);\n"
+        "    SecKeyEncrypt(k, kSecPaddingNone, p, 256, c, n);\n"
+        "}\n"
+    )
+    scanner = create_scanner(["cpp"])
+    found = [
+        (f.symbol, f.classification.to_dict(default_registry()).get("padding"))
+        for f in scanner.scan([source]).findings
+        if f.classification is not None
+    ]
+    assert found == [
+        ("SSLContextRef", None),
+        ("SecKeyRef", None),
+        ("SSLSetEnableCertVerify", None),
+        ("SecKeyEncrypt", "raw"),
+        ("kSecPaddingNone", "raw"),
+    ]

@@ -56,15 +56,22 @@ Security/Security.h	SSLContextRef	TLS	protocol			protocol=tls;version=negotiated
 Security/Security.h	SSLCopyALPNProtocols	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLCopyCertificateAuthorities		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SSLCopyDistinguishedNames	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLCopyPeerCertificates		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SSLCopyPeerTrust		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SSLCopyRequestedPeerName	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLCopyRequestedPeerNameLength	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLCopyTrustedRoots		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SSLCreateContext		protocol	configure		protocol=selected-by-argument:3;version=negotiated	symbol
+Security/Security.h	SSLDisposeContext	TLS	protocol			protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLGetAllowsAnyRoot	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLGetAllowsExpiredCerts	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLGetAllowsExpiredRoots	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetBufferedReadSize		library				symbol
 Security/Security.h	SSLGetClientCertificateState	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetConnection		library				symbol
 Security/Security.h	SSLGetDatagramWriteSize	DTLS	protocol	inspect		protocol=dtls;version=negotiated	symbol
 Security/Security.h	SSLGetDiffieHellmanParams	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLGetEnableCertVerify	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetEnabledCiphers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetMaxDatagramRecordSize	DTLS	protocol	inspect		protocol=dtls;version=negotiated	symbol
 Security/Security.h	SSLGetNegotiatedCipher	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
@@ -74,12 +81,16 @@ Security/Security.h	SSLGetNumberSupportedCiphers	TLS	protocol	inspect		protocol=
 Security/Security.h	SSLGetPeerDomainName	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetPeerDomainNameLength	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetPeerID	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLGetProtocolVersion	TLS	protocol	inspect		protocol=tls;version=set-elsewhere	symbol
+Security/Security.h	SSLGetProtocolVersionEnabled	TLS	protocol	inspect		protocol=tls;version=selected-by-argument:2	symbol
 Security/Security.h	SSLGetProtocolVersionMax	TLS	protocol	inspect		protocol=tls;version=set-elsewhere	symbol
 Security/Security.h	SSLGetProtocolVersionMin	TLS	protocol	inspect		protocol=tls;version=set-elsewhere	symbol
+Security/Security.h	SSLGetRsaBlinding	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetSessionOption	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetSessionState	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLGetSupportedCiphers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLHandshake	TLS	protocol			protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLNewContext	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLProtocol		library				symbol
 Security/Security.h	SSLProtocolSide		library				symbol
 Security/Security.h	SSLReHandshake	TLS	protocol			protocol=tls;version=negotiated	symbol
@@ -87,12 +98,16 @@ Security/Security.h	SSLRead	TLS	protocol			protocol=tls;version=negotiated	symbo
 Security/Security.h	SSLSessionOption		library				symbol
 Security/Security.h	SSLSessionState		library				symbol
 Security/Security.h	SSLSetALPNProtocols	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetAllowsAnyRoot	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetAllowsExpiredCerts	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetAllowsExpiredRoots	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetCertificate		certificate	configure		algorithm=runtime-value	symbol
 Security/Security.h	SSLSetCertificateAuthorities		certificate	configure		algorithm=runtime-value	symbol
 Security/Security.h	SSLSetClientSideAuthenticate	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetConnection		library				symbol
 Security/Security.h	SSLSetDatagramHelloCookie	DTLS	protocol	configure		protocol=dtls;version=negotiated	symbol
 Security/Security.h	SSLSetDiffieHellmanParams	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetEnableCertVerify	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetEnabledCiphers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetEncryptionCertificate		certificate	configure		algorithm=runtime-value	symbol
 Security/Security.h	SSLSetError		library				symbol
@@ -101,11 +116,15 @@ Security/Security.h	SSLSetMaxDatagramRecordSize	DTLS	protocol	configure		protoco
 Security/Security.h	SSLSetOCSPResponse	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetPeerDomainName	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetPeerID	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetProtocolVersion		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
+Security/Security.h	SSLSetProtocolVersionEnabled	TLS	protocol	configure		protocol=tls;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMax		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMin		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
+Security/Security.h	SSLSetRsaBlinding	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetSessionConfig	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetSessionOption	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
 Security/Security.h	SSLSetSessionTicketsEnabled	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+Security/Security.h	SSLSetTrustedRoots		certificate	configure		algorithm=runtime-value	symbol
 Security/Security.h	SSLWrite	TLS	protocol			protocol=tls;version=negotiated	symbol
 Security/Security.h	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA	FFDH-512	key agreement		80	primitive=key-agreement;key_bits=512;group=negotiated	symbol
 Security/Security.h	SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA	DSA	signature			primitive=signature;key_bits=set-elsewhere;hash=negotiated	symbol
@@ -302,12 +321,14 @@ Security/Security.h	SecKeyCopyPublicKey		public key	inspect		algorithm=selected-
 Security/Security.h	SecKeyCreateDecryptedData		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateEncryptedData		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateFromData		secret key	parse		algorithm=selected-by-argument:1;key_bits=runtime-value;related_material=secret-key	symbol
+Security/Security.h	SecKeyCreatePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
 Security/Security.h	SecKeyCreateRandomKey			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyCreateSignature		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateWithData		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security/Security.h	SecKeyDecrypt		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyDeriveFromPassword	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyEncrypt		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	SecKeyGenerate		secret key	generate-key		algorithm=selected-by-argument:2;key_bits=selected-by-argument:3;related_material=secret-key	symbol
 Security/Security.h	SecKeyGeneratePair			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyGeneratePairAsync			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyGenerateSymmetric		secret key	generate-key		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;related_material=secret-key	symbol
@@ -440,6 +461,7 @@ Security/Security.h	SecTrustEvaluateWithError		certificate	validate		algorithm=r
 Security/Security.h	SecTrustGetCertificateAtIndex		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustGetCertificateCount		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustGetNetworkFetchAllowed		certificate	inspect		algorithm=runtime-value	symbol
+Security/Security.h	SecTrustGetResult		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustGetTrustResult		certificate	inspect		algorithm=runtime-value	symbol
 Security/Security.h	SecTrustGetTypeID		library				symbol
 Security/Security.h	SecTrustGetVerifyTime		certificate	inspect		algorithm=runtime-value	symbol
@@ -1583,6 +1605,7 @@ Security/Security.h	kSecOIDX509V3CertificateNumberOfExtensions		library				symbo
 Security/Security.h	kSecOIDX509V3SignedCertificate		library				symbol
 Security/Security.h	kSecOIDX509V3SignedCertificateCStruct		library				symbol
 Security/Security.h	kSecPaddingKey		library				symbol
+Security/Security.h	kSecPaddingNone	RSA				primitive=public-key-encryption,signature;padding=raw;key_bits=set-elsewhere	symbol
 Security/Security.h	kSecPaddingNoneKey		library				symbol
 Security/Security.h	kSecPaddingOAEP	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=SHA-1	symbol
 Security/Security.h	kSecPaddingOAEPKey	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
@@ -2029,6 +2052,7 @@ Security/Security.h	tls_protocol_version_TLSv13	TLS 1.3	protocol			protocol=tls;
 Security/Security.h	tls_protocol_version_t		library				symbol
 Security/Security.h	CMSEncoderSetSignerAlgorithm #2 table cms-digest-algorithms		signature	configure		primitive=signature;algorithm=set-elsewhere;hash=selected-by-argument:2	symbol
 Security/Security.h	SSLCreateContext #3 table ssl-connection-types		protocol	configure		protocol=selected-by-argument:3;version=negotiated	symbol
+Security/Security.h	SSLSetProtocolVersion #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMax #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SSLSetProtocolVersionMin #2 table ssl-protocols		protocol	configure		protocol=selected-by-argument:2;version=selected-by-argument:2	symbol
 Security/Security.h	SecDigestTransformCreate #1 table sec-digest-types					primitive=hash,mac;algorithm=selected-by-argument:1;hash=selected-by-argument:1	symbol
@@ -2036,12 +2060,14 @@ Security/Security.h	SecItemExport #2 table sec-external-formats		key	serialize		
 Security/Security.h	SecKeyCopyKeyExchangeResult #2 table sec-key-exchange-algorithms		key agreement	derive-key		primitive=key-agreement;algorithm=selected-by-argument:2;padding=selected-by-argument:2;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateDecryptedData #2 table sec-encryption-algorithms		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateEncryptedData #2 table sec-encryption-algorithms		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	SecKeyCreatePair #3 integer → key_bits			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:2;key_bits=selected-by-argument:3	symbol
 Security/Security.h	SecKeyCreateRandomKey #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyCreateSignature #2 table sec-signature-algorithms		signature	sign		primitive=signature;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyCreateWithData #2 table sec-key-attributes		key	parse		algorithm=selected-by-argument:2;key_bits=selected-by-argument:2;curve=selected-by-argument:2;related_material=key;material_format=set-elsewhere	symbol
 Security/Security.h	SecKeyDecrypt #2 table sec-encryption-paddings		public-key encryption	decrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyDeriveFromPassword #2 table sec-prf-attributes	PBKDF2	KDF	derive-key		primitive=kdf;hash=selected-by-argument:2	symbol
 Security/Security.h	SecKeyEncrypt #2 table sec-encryption-paddings		public-key encryption	encrypt		primitive=public-key-encryption;algorithm=selected-by-argument:2;padding=selected-by-argument:2;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	SecKeyGenerate #3 integer → key_bits		secret key	generate-key		algorithm=selected-by-argument:2;key_bits=selected-by-argument:3;related_material=secret-key	symbol
 Security/Security.h	SecKeyGeneratePair #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyGeneratePairAsync #1 table sec-key-pair-attributes			generate-key		primitive=key-agreement,public-key-encryption,signature;algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
 Security/Security.h	SecKeyGenerateSymmetric #1 table sec-symmetric-key-attributes		secret key	generate-key		algorithm=selected-by-argument:1;key_bits=selected-by-argument:1;related_material=secret-key	symbol

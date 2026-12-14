@@ -95,7 +95,8 @@ for name in security commoncrypto; do
         done < "$tmp/$name-paths.txt"
     } > "$tmp/$name-headers.txt"
     uv run scripts/catalogs/apple_c.py catalog "$tmp/graphs/$module" "$tmp/$name.json" \
-        "$module/$module.h" "$tmp/$name-headers.txt" > "$tmp/cpp-$name.json"
+        "$module/$module.h" "$tmp/$name-headers.txt" \
+        --c-only scripts/catalogs/apple-c-only.json > "$tmp/cpp-$name.json"
 done
 for name in cryptokit security commoncrypto; do
     mv "$tmp/$name.json" "src/cryptogrep/catalogs/swift/$name.json"

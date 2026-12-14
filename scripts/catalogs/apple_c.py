@@ -5,8 +5,10 @@ declaration carries the C declaration's USR (`c:@F@SecKeyCreateRandomKey`,
 `c:@kSecKeyAlgorithmRSASignatureRaw` for `SecKeyAlgorithm.rsaSignatureRaw`).
 
     uv run scripts/catalogs/apple_c.py names GRAPHS [SWIFT_CATALOG...]
-    uv run scripts/catalogs/apple_c.py catalog GRAPHS SWIFT_CATALOG MODULE PATHS
-    uv run scripts/catalogs/apple_c.py classification NAMES SWIFT_CLASSIFICATION MODULE
+    uv run scripts/catalogs/apple_c.py catalog GRAPHS SWIFT_CATALOG MODULE PATHS \
+        [--c-only FILE]
+    uv run scripts/catalogs/apple_c.py classification NAMES SWIFT_CLASSIFICATION \
+        MODULE [--c-only FILE]
 
 `names` prints `swift-module<TAB>swift-name<TAB>c-name` for every symbol of
 the graphs under GRAPHS that comes from C (and that one of the Swift
@@ -17,6 +19,11 @@ whose symbols are the C names of the Swift catalog's names, its C types
 (the headers that make it visible). `classification` prints the C
 classification of a Swift classification file through the NAMES table:
 each Swift rule under the C name of its symbol, so that both say the same.
+
+With `--c-only`, both add the names that only C has (APIs deprecated
+before Swift, such as `SSLSetEnableCertVerify`, and the zero value of an
+options type, `kSecPaddingNone`), with their hand-written rules and table
+entries, from FILE (scripts/catalogs/apple-c-only.json).
 """
 
 from __future__ import annotations
@@ -31,6 +38,9 @@ from typing import Any
 from cryptogrep.catalog import ModuleEntry, dump_catalog
 
 TYPE_KINDS = frozenset({"swift.struct", "swift.class", "swift.enum"})
+# The names only C has, by Swift module: `symbols` (name -> rule) and
+# `tables` (table -> constant -> facts).
+COnly = dict[str, dict[str, Any]]
 
 
 def graph_names(graphs: Path) -> Iterator[tuple[str, str, str, str]]:
@@ -71,7 +81,13 @@ def names(graphs: Path, catalogs: list[dict[str, Any]]) -> list[tuple[str, str, 
     return sorted((m, n, c) for (m, n), c in found.items())
 
 
-def catalog(graphs: Path, swift: dict[str, Any], module: str, paths: list[str]) -> str:
+def catalog(
+    graphs: Path,
+    swift: dict[str, Any],
+    module: str,
+    paths: list[str],
+    c_only: COnly | None = None,
+) -> str:
     [(swift_module, entry)] = swift["modules"].items()
     listed = set(entry["symbols"])
     symbols: set[str] = set()
@@ -82,6 +98,7 @@ def catalog(graphs: Path, swift: dict[str, Any], module: str, paths: list[str]) 
         symbols.add(c_name)
         if kind in TYPE_KINDS and "." not in name:
             types.add(c_name)
+    symbols |= set((c_only or {}).get(swift_module, {}).get("symbols", {}))
     result = ModuleEntry(
         version=entry["version"],
         symbols=sorted(symbols),
@@ -92,7 +109,10 @@ def catalog(graphs: Path, swift: dict[str, Any], module: str, paths: list[str]) 
 
 
 def classification(
-    table: list[tuple[str, str, str]], swift: dict[str, Any], module: str
+    table: list[tuple[str, str, str]],
+    swift: dict[str, Any],
+    module: str,
+    c_only: COnly | None = None,
 ) -> dict[str, Any]:
     """
     A Swift classification file as the C catalog's: the rule that
@@ -113,6 +133,8 @@ def classification(
                 rule = prefixes[max(matching, key=len)]
         if rule is not None:
             symbols.setdefault(c_name, rule)
+    only = (c_only or {}).get(swift_module, {})
+    symbols.update(only.get("symbols", {}))
     rules: dict[str, Any] = {"version": entry["version"]}
     if "default" in entry:
         rules["default"] = entry["default"]
@@ -120,7 +142,10 @@ def classification(
     c_names = {name: c for m, name, c in table if m == swift_module}
     result: dict[str, Any] = {"library": swift["library"], "version": swift["version"]}
     if "tables" in swift:
-        result["tables"] = _c_tables(swift["tables"], c_names)
+        tables = _c_tables(swift["tables"], c_names)
+        for name, entries in only.get("tables", {}).items():
+            _constants(tables[name]).update(entries)
+        result["tables"] = tables
     result["modules"] = {module: rules}
     return result
 
@@ -145,6 +170,13 @@ def _c_tables(tables: dict[str, Any], c_names: dict[str, str]) -> dict[str, Any]
     return {name: convert(table) for name, table in tables.items()}
 
 
+def _constants(table: dict[str, Any]) -> dict[str, Any]:
+    """The constants of a value table, also of its set of flags."""
+    if "flags" in table:
+        return _constants(table["flags"])
+    return table.setdefault("constants", {})
+
+
 def read_names(path: Path) -> list[tuple[str, str, str]]:
     rows: list[tuple[str, str, str]] = []
     for line in path.read_text("utf-8").splitlines():
@@ -164,11 +196,16 @@ def main() -> None:
     building.add_argument("swift", type=Path)
     building.add_argument("module")
     building.add_argument("paths", type=Path)
+    building.add_argument("--c-only", type=Path)
     copying = commands.add_parser("classification")
     copying.add_argument("names", type=Path)
     copying.add_argument("swift", type=Path)
     copying.add_argument("module")
+    copying.add_argument("--c-only", type=Path)
     arguments = parser.parse_args()
+    c_only = None
+    if getattr(arguments, "c_only", None) is not None:
+        c_only = json.loads(arguments.c_only.read_text("utf-8"))
     if arguments.command == "names":
         catalogs = [json.loads(p.read_text("utf-8")) for p in arguments.catalogs]
         for row in names(arguments.graphs, catalogs):
@@ -177,11 +214,13 @@ def main() -> None:
         swift = json.loads(arguments.swift.read_text("utf-8"))
         lines = arguments.paths.read_text("utf-8").splitlines()
         paths = [line.strip() for line in lines if line.strip()]
-        sys.stdout.write(catalog(arguments.graphs, swift, arguments.module, paths))
+        sys.stdout.write(
+            catalog(arguments.graphs, swift, arguments.module, paths, c_only)
+        )
     else:
         swift = json.loads(arguments.swift.read_text("utf-8"))
         table = read_names(arguments.names)
-        result = classification(table, swift, arguments.module)
+        result = classification(table, swift, arguments.module, c_only)
         sys.stdout.write(json.dumps(result, indent=4, ensure_ascii=False) + "\n")
 
 

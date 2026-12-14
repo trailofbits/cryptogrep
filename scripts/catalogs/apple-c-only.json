@@ -1,0 +1,259 @@
+{
+    "Security": {
+        "symbols": {
+            "SSLCopyPeerCertificates": {
+                "asset_type": "certificate",
+                "algorithm": {
+                    "unknown": "runtime-value"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: the peer's certificates"
+            },
+            "SSLCopyTrustedRoots": {
+                "asset_type": "certificate",
+                "algorithm": {
+                    "unknown": "runtime-value"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS"
+            },
+            "SSLDisposeContext": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "note": "deprecated, macOS"
+            },
+            "SSLGetAllowsAnyRoot": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether a chain may end in any root"
+            },
+            "SSLGetAllowsExpiredCerts": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether expired certificates are accepted"
+            },
+            "SSLGetAllowsExpiredRoots": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether expired root certificates are accepted"
+            },
+            "SSLGetEnableCertVerify": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether the peer's certificate chain is verified"
+            },
+            "SSLGetProtocolVersion": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "set-elsewhere"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS"
+            },
+            "SSLGetProtocolVersionEnabled": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether argument 2's protocol version is on"
+            },
+            "SSLGetRsaBlinding": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS: whether RSA blinding is on"
+            },
+            "SSLNewContext": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: makes a context for a client or a server"
+            },
+            "SSLSetAllowsAnyRoot": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: argument 2 accepts a certificate chain that ends in any root"
+            },
+            "SSLSetAllowsExpiredCerts": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: argument 2 accepts expired certificates"
+            },
+            "SSLSetAllowsExpiredRoots": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: argument 2 accepts expired root certificates"
+            },
+            "SSLSetEnableCertVerify": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: argument 2 turns the verification of the peer's certificate chain on or off"
+            },
+            "SSLSetProtocolVersion": {
+                "asset_type": "protocol",
+                "protocol": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "version": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "operation": "configure",
+                "arguments": {
+                    "2": {
+                        "table": "ssl-protocols"
+                    }
+                },
+                "note": "deprecated, macOS: uses argument 2's protocol version"
+            },
+            "SSLSetProtocolVersionEnabled": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: turns argument 2's protocol version on or off (argument 3); it is not read, since turning an old version off is no use of it"
+            },
+            "SSLSetRsaBlinding": {
+                "asset_type": "protocol",
+                "protocol": "tls",
+                "version": {
+                    "unknown": "negotiated"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: argument 2 turns RSA blinding on or off"
+            },
+            "SSLSetTrustedRoots": {
+                "asset_type": "certificate",
+                "algorithm": {
+                    "unknown": "runtime-value"
+                },
+                "operation": "configure",
+                "note": "deprecated, macOS: the roots that the peer's chain may end in"
+            },
+            "SecKeyCreatePair": {
+                "primitive": [
+                    "key-agreement",
+                    "public-key-encryption",
+                    "signature"
+                ],
+                "algorithm": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "key_bits": {
+                    "unknown": "selected-by-argument",
+                    "argument": 3
+                },
+                "operation": "generate-key",
+                "arguments": {
+                    "3": {
+                        "integer": "key_bits"
+                    }
+                },
+                "note": "deprecated, macOS (CDSA): argument 2 is a CSSM algorithm, which no rule reads; argument 3 is the key length in bits"
+            },
+            "SecKeyGenerate": {
+                "asset_type": "related-crypto-material",
+                "related_material": "secret-key",
+                "algorithm": {
+                    "unknown": "selected-by-argument",
+                    "argument": 2
+                },
+                "key_bits": {
+                    "unknown": "selected-by-argument",
+                    "argument": 3
+                },
+                "operation": "generate-key",
+                "arguments": {
+                    "3": {
+                        "integer": "key_bits"
+                    }
+                },
+                "note": "deprecated, macOS (CDSA): argument 2 is a CSSM algorithm, which no rule reads; argument 3 is the key length in bits"
+            },
+            "SecTrustGetResult": {
+                "asset_type": "certificate",
+                "algorithm": {
+                    "unknown": "runtime-value"
+                },
+                "operation": "inspect",
+                "note": "deprecated, macOS"
+            },
+            "kSecPaddingNone": {
+                "primitive": [
+                    "public-key-encryption",
+                    "signature"
+                ],
+                "algorithm": "RSA",
+                "padding": "raw",
+                "key_bits": {
+                    "unknown": "set-elsewhere"
+                },
+                "note": "no padding: textbook RSA for SecKeyEncrypt, SecKeyDecrypt, SecKeyRawSign and SecKeyRawVerify; Swift writes it as an empty SecPadding"
+            }
+        },
+        "tables": {
+            "sec-encryption-paddings": {
+                "kSecPaddingNone": {
+                    "algorithm": "RSA",
+                    "padding": "raw"
+                }
+            },
+            "sec-signature-paddings": {
+                "kSecPaddingNone": {
+                    "algorithm": "RSA",
+                    "padding": "raw"
+                }
+            }
+        }
+    }
+}

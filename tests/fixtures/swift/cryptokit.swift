@@ -41,3 +41,11 @@ func streaming(_ data: Data, key: SymmetricKey) -> Bool {  // expect:  | secret 
     let tag: HMAC<SHA384>.MAC = h.finalize()  // expect: HMAC-SHA-384 | tag |  |, SHA-384 | hash |  |, HMAC-SHA-384 | MAC | authenticate |
     return tag.byteCount == 48  // expect: HMAC-SHA-384 | tag | inspect |
 }
+
+// A key made from a digest's or a MAC's bytes: the hash and the MAC are
+// no facts of the key, nor of a signature over their bytes.
+func keys(_ data: Data, key: SymmetricKey, signer: P256.Signing.PrivateKey) throws {  // expect:  | secret key |  |, ECDSA-P-256 | private key |  | 128
+    _ = SymmetricKey(data: SHA256.hash(data: data))  // expect:  | secret key |  |, SHA-256 | hash | hash |
+    _ = SymmetricKey(data: Data(HMAC<SHA256>.authenticationCode(for: data, using: key)))  // expect:  | secret key |  |, HMAC-SHA-256 | MAC | authenticate |, SHA-256 | hash |  |
+    _ = try signer.signature(for: Data(SHA256.hash(data: data)))  // expect: ECDSA-P-256 | signature | sign | 128, SHA-256 | hash | hash |
+}

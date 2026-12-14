@@ -345,6 +345,8 @@ class Walker:
         self.results: list[Type | None] = []
         # Bodies walked after the code that sets up the file's names.
         self.deferred: list[Callable[[], Steps[None]]] = []
+        # The sites of calls, whose results conversions do not carry.
+        self.calls: set[int] = set()
 
     def text(self, node: Node) -> str:
         return node_text(self.data, node)
@@ -1824,6 +1826,7 @@ class Walker:
             symbol = target.symbol
             site = self.record(symbol, callee_node, receiver=target.receiver, key=node)
         if site is not None:
+            self.calls.add(site.site)
             arguments = callee.type_arguments
             receiver = target.receiver if isinstance(target, Member) else None
             if not arguments and receiver is not None:
@@ -1842,10 +1845,25 @@ class Walker:
         elif isinstance(target, LocalFunction):
             result = target.returns[0] if target.returns else None
         elif site is None and self.conversion(callee_node, target, suffix):
+            # A conversion carries a literal or a library constant
+            # (`CCAlgorithm(kCCAlgorithmAES)`), not a call's result:
+            # `Data(SHA256.hash(…))` is bytes, no use of SHA-256.
             value = values[0] if values else None
-            if value is not None:
+            if value is not None and self.constant_value(value):
                 self.values[_key(node)] = value
         return Value(result)
+
+    def constant_value(self, value: Argument) -> bool:
+        """Whether `value` is a literal, a library constant or a set of them."""
+        if isinstance(value, Literal):
+            return True
+        if isinstance(value, SiteValue):
+            return value.site not in self.calls
+        if isinstance(value, ArrayValue):
+            return all(
+                item is not None and self.constant_value(item) for item in value.items
+            )
+        return False
 
     def conversion(self, callee: Node, target: Ref | None, suffix: Node | None) -> bool:
         """

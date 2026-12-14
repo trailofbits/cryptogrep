@@ -203,6 +203,21 @@ def test_converted_constant_in_a_name(tmp_path: Path) -> None:
     assert site(sites, "CCCrypt").arguments == (None, SiteValue(0))
 
 
+def test_conversions_carry_no_call_results(tmp_path: Path) -> None:
+    # `Data(SHA256.hash(…))` is the digest's bytes, not the hash call: the
+    # call's facts are no facts of the call it is passed to.
+    code = CK + (
+        "func f(k: P256.Signing.PrivateKey) {\n"
+        "  let h = SHA256.hash(data: d)\n"
+        "  _ = k.signature(for: Data(SHA256.hash(data: d)))\n"
+        "  _ = k.signature(for: Data(h))\n"
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, code)
+    signatures = [s for s in sites if s.target.name.endswith(".signature")]
+    assert [s.arguments for s in signatures] == [(), ()]
+
+
 def test_labeled_conversion_is_not_a_conversion(tmp_path: Path) -> None:
     code = CC + "CCCrypt(Thing(x: kCCEncrypt))\n"
     assert scanned_sites(tmp_path, code)[0].arguments == ()

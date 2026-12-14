@@ -2,7 +2,7 @@ import dataclasses
 import functools
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -652,6 +652,66 @@ def test_a_rules_flag_unknown_decides_for_settings(tmp_path: Path) -> None:
     assert evaluate(off, found).status is Status.OK
 
 
+def status(policy: Policy, data: dict[str, Any]) -> Status:
+    (result,) = Checker([policy], REGISTRY).results(make_finding(data))
+    return result.status
+
+
+UNKNOWN_CIPHER = {
+    "primitive": "block-cipher",
+    "algorithm": {"unknown": "selected-by-argument", "argument": 1},
+    "operation": "encrypt",
+}
+
+
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # No block cipher is on an elliptic curve, but DES is weak.
+        ({"basis": "elliptic-curve"}, UNKNOWN_CIPHER, Status.OK),
+        ({"family": "DSA"}, UNKNOWN_CIPHER, Status.OK),
+        ({"security_bits": {"lt": 112}}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"family": "DES"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        # Any of several primitives.
+        (
+            {"family": "DSA"},
+            UNKNOWN_CIPHER | {"primitive": ["block-cipher", "signature"]},
+            Status.UNKNOWN,
+        ),
+        # A known primitive is needed to rule algorithms out.
+        (
+            {"family": "DSA"},
+            UNKNOWN_CIPHER | {"primitive": RUNTIME.to_dict()},
+            (Status.UNKNOWN),
+        ),
+        # A stated basis rules out the others: Dual_EC_DRBG is no
+        # symmetric RNG.
+        (
+            {"basis": "elliptic-curve"},
+            {"primitive": "rng", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
+        ),
+        (
+            {"basis": "elliptic-curve"},
+            {"primitive": "rng", "algorithm": RUNTIME.to_dict(), "basis": "symmetric"},
+            Status.OK,
+        ),
+    ],
+)
+def test_flag_unknown_rules_out_algorithms_without_the_primitive(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
+
+
+def test_without_flag_unknown_an_unknown_algorithm_leaves_a_rule_unknown(
+    tmp_path: Path,
+) -> None:
+    assert status(custom({"family": "DSA"}, tmp_path), UNKNOWN_CIPHER) is (
+        Status.UNKNOWN
+    )
+
+
 SET_ELSEWHERE = Unknown("set-elsewhere")
 OK = ("ok", {})
 VIOLATION = "violation"
@@ -1259,10 +1319,13 @@ def test_checker_caches_by_symbol_and_classification(
     original = policy_module.evaluate
 
     def counting(
-        policy: Policy, fact: Mapping[str, Fact], type_reference: bool = False
+        policy: Policy,
+        fact: Mapping[str, Fact],
+        type_reference: bool = False,
+        candidates: Sequence[Mapping[str, Fact]] | None = None,
     ) -> PolicyResult:
         calls.append(policy.name)
-        return original(policy, fact, type_reference)
+        return original(policy, fact, type_reference, candidates)
 
     monkeypatch.setattr(policy_module, "evaluate", counting)
     checker = Checker([shipped()["legacy"]], REGISTRY)

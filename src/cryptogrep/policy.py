@@ -11,6 +11,7 @@ holds only if the parameter is known to match it.
 
 from __future__ import annotations
 
+import dataclasses
 import enum
 from collections.abc import Mapping, Sequence
 from collections.abc import Set as AbstractSet
@@ -20,7 +21,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from . import vocabulary
 from .classification import Classification, Unknown, json_value
-from .registry import Registry
+from .registry import Algorithm, Registry
 from .validate import ValidationError, read_json, validate
 
 if TYPE_CHECKING:
@@ -327,6 +328,45 @@ def facts(finding: Finding, registry: Registry) -> dict[str, Fact]:
     return found
 
 
+def candidates(
+    finding: Finding, registry: Registry
+) -> tuple[dict[str, Fact], ...] | None:
+    """
+    For a finding whose algorithm is unknown and whose primitive is known,
+    its facts with each algorithm it may be in place of the unknown one:
+    every algorithm with one of its primitives, and with its basis if the
+    classification states one. A family whose variants have the primitive
+    is one of them, so they stand in for it (the GOST block ciphers are
+    symmetric). None for any other finding.
+    """
+    c = finding.classification
+    if c is None or not isinstance(c.algorithm, Unknown):
+        return None
+    primitives = _known(c.primitive)
+    if not primitives:
+        return None
+
+    def possible(algorithm: Algorithm) -> bool:
+        return bool(algorithm.primitives & primitives) and (
+            not isinstance(c.basis, str) or c.basis in algorithm.basis
+        )
+
+    algorithms = [a for a in registry.algorithms() if possible(a)]
+    families = {a.family for a in algorithms if not a.is_family}
+    return tuple(
+        facts(dataclasses.replace(finding, classification=candidate), registry)
+        for algorithm in algorithms
+        if not (algorithm.is_family and algorithm.id in families)
+        for candidate in [dataclasses.replace(c, algorithm=algorithm.id)]
+    )
+
+
+def _known(value: str | frozenset[str] | Unknown | None) -> frozenset[str]:
+    if isinstance(value, str):
+        return frozenset({value})
+    return value if isinstance(value, frozenset) else frozenset()
+
+
 def _fact(c: Classification, name: str, registry: Registry) -> Fact:
     match name:
         case "family":
@@ -387,18 +427,33 @@ class PolicyResult:
 
 
 def evaluate(
-    policy: Policy, facts: Mapping[str, Fact], type_reference: bool = False
+    policy: Policy,
+    facts: Mapping[str, Fact],
+    type_reference: bool = False,
+    candidates: Sequence[Mapping[str, Fact]] | None = None,
 ) -> PolicyResult:
     """
     The policy's status for a finding with these facts: `violation` with the
     rules that hold, else `unknown` with the undecided rules, else `ok`. A
     `type_reference` (a type only named, without an operation) is never
-    `unknown`: it violates a policy only through what is known about it.
+    `unknown`: it violates a policy only through what is known about it. A
+    rule with `flag_unknown` does not hold if it holds for none of the
+    `candidates`, the facts with each algorithm the unknown one may be.
     """
     violated: list[RuleResult] = []
     undecided: list[RuleResult] = []
     for rule in policy.rules:
         truth, unknown = _conditions_truth(rule.when, facts, rule.flag_unknown)
+        if (
+            truth is Truth.UNKNOWN
+            and rule.flag_unknown
+            and candidates is not None
+            and all(
+                _conditions_truth(rule.when, c, True)[0] is Truth.FALSE
+                for c in candidates
+            )
+        ):
+            truth = Truth.FALSE
         if truth is Truth.TRUE:
             violated.append(RuleResult(rule, {}))
         elif truth is Truth.UNKNOWN:
@@ -462,6 +517,7 @@ class Checker:
     def __init__(self, policies: Sequence[Policy], registry: Registry) -> None:
         self._policies = tuple(policies)
         self._registry = registry
+        self._flag_unknown = any(r.flag_unknown for p in policies for r in p.rules)
         self._results: dict[
             tuple[str, str, str, Classification | None, bool],
             tuple[PolicyResult, ...],
@@ -480,7 +536,8 @@ class Checker:
         if results is None:
             found = facts(finding, self._registry)
             named = finding.type_reference
-            results = tuple(evaluate(p, found, named) for p in self._policies)
+            others = candidates(finding, self._registry) if self._flag_unknown else None
+            results = tuple(evaluate(p, found, named, others) for p in self._policies)
             self._results[key] = results
         return results
 

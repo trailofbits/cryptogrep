@@ -368,16 +368,25 @@ def test_varargs_values_are_one_list(tmp_path: Path) -> None:
         's.setDigests("SHA-1");\n'
         "s.setDigests();\n"
         's.join(1, "a", "b");\n'
-        "s.join(1);",
+        "s.join(1);\n"
+        's.setDigests(new String[] {"SHA-1", KeyProperties.KEY_ALGORITHM_AES});\n'
+        "String[] digests = null;\n"
+        "s.setDigests(digests);\n"
+        's.join(1, new String[] {"a"});',
         f"import {KEYSTORE}.Spec;",
     )
     sites = scan_java(tmp_path, ANDROID_IMPORTS + code, data).sites
     calls = [s.arguments for s in sites if s.target.name.startswith("Spec.")]
-    constant = next(i for i, s in enumerate(sites) if s.target.name.endswith("_AES"))
+    first, second = [i for i, s in enumerate(sites) if s.target.name.endswith("_AES")]
     assert calls == [
-        (ArrayValue((Literal("SHA-1"), SiteValue(constant))),),
+        (ArrayValue((Literal("SHA-1"), SiteValue(first))),),
         (ArrayValue((Literal("SHA-1"),)),),
         (),
         (Literal(1), ArrayValue((Literal("a"), Literal("b")))),
         (Literal(1),),
+        # An array passed as the variable-length parameter is its list; an
+        # unknown value there may be an array, so it stays unknown.
+        (ArrayValue((Literal("SHA-1"), SiteValue(second))),),
+        (),
+        (Literal(1), ArrayValue((Literal("a"),))),
     ]

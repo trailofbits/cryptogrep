@@ -428,6 +428,12 @@ ANDROID_VIOLATIONS: dict[tuple[int, str], str] = {
     (42, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
     (43, "Cipher.getInstance"): "RSA-PKCS1V15-ENCRYPTION",
     (43, "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1"): "RSA-PKCS1V15-ENCRYPTION",
+    # An array of digests passed to the variable-length parameter.
+    (
+        57,
+        'new KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (57, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
 }
 
 

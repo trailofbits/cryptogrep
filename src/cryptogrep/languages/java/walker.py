@@ -276,13 +276,30 @@ class Walker:
         self.values[_key(key or start)] = value
         return value
 
-    def arguments(self, site: SiteValue, values: list[Argument | None]) -> None:
+    def arguments(
+        self,
+        site: SiteValue,
+        nodes: list[tree_sitter.Node],
+        values: list[Argument | None],
+        scope: Scope,
+    ) -> None:
         """
-        Gives the site its argument values. The values passed to a
-        variable-length parameter become one list at its position.
+        Gives the site the values `values` of its arguments `nodes`. The
+        values passed to a variable-length parameter become one list at its
+        position, unless one array is passed there: an array created with
+        its elements (`new String[] {a, b}`) is their list, any other value
+        stays as it is.
         """
         varargs = self.catalog.varargs(self.sites[site.site].target)
-        if varargs is not None and len(values) >= varargs:
+        if varargs is not None and len(values) == varargs:
+            array = self.unwrap(nodes[-1])
+            initializer = array.child_by_field_name("value")
+            if array.type == "array_creation_expression" and initializer is not None:
+                items = tuple(self.known(item, scope) for item in _named(initializer))
+                values = [*values[:-1], ArrayValue(items)]
+            elif values[-1] is not None:
+                values = [*values[:-1], ArrayValue((values[-1],))]
+        elif varargs is not None and len(values) > varargs:
             values = [*values[: varargs - 1], ArrayValue(tuple(values[varargs - 1 :]))]
         while values and values[-1] is None:
             values.pop()
@@ -1020,7 +1037,7 @@ class Walker:
             self.construct(site)
         values = self.walk_arguments(arguments, scope)
         if site is not None:
-            self.arguments(site, values)
+            self.arguments(site, _named(arguments), values, scope)
 
     def walk_arguments(
         self, arguments: tree_sitter.Node | None, scope: Scope
@@ -1260,7 +1277,7 @@ class Walker:
             yield argument
             values.append(self.known(argument, scope))
         if site is not None:
-            self.arguments(site, list(values))
+            self.arguments(site, _named(arguments), list(values), scope)
         if isinstance(target, Symbol):
             results = self.catalog.returns(target, [self.hint(v) for v in values])
             return results[0] if results else None
@@ -1286,7 +1303,7 @@ class Walker:
             values.append(self.known(argument, scope))
         if isinstance(site, SiteValue):
             self.construct(site)
-            self.arguments(site, values)
+            self.arguments(site, _named(arguments), values, scope)
             self.values[_key(node)] = site
         if body is not None:
             return self.anonymous(body, found, scope)

@@ -1747,7 +1747,7 @@
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 512,
-                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
+                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512)"
                 }
             }
         },
@@ -1894,7 +1894,7 @@
                     "primitive": "aead",
                     "algorithm": "AES-SIV",
                     "key_bits": 512,
-                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512); key_bits records the AES key length, 256"
+                    "note": "the key is 64 bytes (512 bits): two AES-256 keys, one for S2V (CMAC) and one for CTR (RFC 5297 AES-SIV-512)"
                 },
                 "AESSIV": {
                     "primitive": "aead",

@@ -191,7 +191,7 @@ Cryptogrep knows these libraries:
 
 | Language | Libraries |
 |---|---|
-| C/C++ | CommonCrypto, GnuTLS, libgcrypt, libsodium, libtomcrypt, mbedtls, Monocypher, NaCl, Nettle, OpenSSL, Security, Sweet B, tweetnacl, Windows Crypto API |
+| C/C++ | CommonCrypto, OpenSSL, Security |
 | Go | `crypto` (standard library), Tink, x/crypto |
 | Java | Android (Keystore, biometrics, TLS), AndroidX Biometric, AndroidX Security, Bouncy Castle, JDK (`java.security`, `javax.crypto`, `javax.net.ssl`) |
 | JavaScript/TypeScript | jose, jsonwebtoken, Node.js (`crypto`, `tls`), Web Crypto (`crypto.subtle`) |
@@ -202,8 +202,6 @@ For most libraries, cryptogrep knows what every function does:
 
 - Fully described: OpenSSL, CommonCrypto, Security, and all the Go,
   Java, JavaScript, Python and Swift libraries.
-- Partly described: the other C/C++ libraries. Cryptogrep finds their uses,
-  but most show `unclassified` in the Type column.
 
 Matching is exact. A use is reported only if its name, found through the
 file's imports or includes, is a known library symbol.

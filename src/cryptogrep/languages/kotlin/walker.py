@@ -168,6 +168,24 @@ class Getter:
 
 
 @dataclass(frozen=True)
+class Super:
+    """`super` or `super<T>`: the members of the bases of the enclosing class."""
+
+    types: tuple[Type, ...]
+
+
+@dataclass(eq=False)
+class Extension:
+    """
+    An extension function of the file: the type it extends and its result
+    type, filled in once its body is walked when it is not declared.
+    """
+
+    receiver: Type | None
+    result: Type | None
+
+
+@dataclass(frozen=True)
 class ClassLiteral:
     """`X::class`: `X::class.java` is the `Class` object, the site of `X`."""
 
@@ -175,7 +193,19 @@ class ClassLiteral:
 
 
 # What a name in an expression refers to.
-Ref = Value | TypeName | Package | ClassLiteral
+Ref = Value | TypeName | Package | ClassLiteral | Super
+
+# Standard library functions with a lambda that the walker knows (language
+# knowledge): those called on a receiver and those called without one.
+SCOPE_FUNCTIONS = frozenset(
+    {"let", "also", "apply", "run", "use", "takeIf", "takeUnless"}
+)
+UNQUALIFIED_SCOPE_FUNCTIONS = frozenset({"with", "run", "lazy"})
+# Those whose lambda has the value as `it`, and as `this`.
+IT_FUNCTIONS = frozenset({"let", "also", "use", "takeIf", "takeUnless"})
+THIS_FUNCTIONS = frozenset({"apply", "run", "with"})
+# Those whose result is the value they are called on.
+SELF_RESULTS = frozenset({"also", "apply", "takeIf", "takeUnless"})
 
 
 def _key(node: Node) -> NodeKey:
@@ -340,8 +370,14 @@ class Walker:
         self.values: dict[NodeKey, Argument] = {}
         # The implicit receiver of each scope that has one, by the scope.
         self.receivers: dict[int, Receiver] = {}
-        # Bodies walked after the code that sets up the file's names.
+        # Bodies walked after the code that sets up the file's names, those
+        # that give a function its result type first.
         self.deferred: list[Callable[[], Steps[None]]] = []
+        self.inferred: list[Callable[[], Steps[None]]] = []
+        # The extension functions declared in each scope, by the scope and
+        # their name.
+        self.extensions: dict[int, dict[str, list[Extension]]] = {}
+        self.declared_extensions: dict[NodeKey, Extension] = {}
         # The names assigned in the function being walked: its local `var`s
         # with these names are not known.
         self.assigned: frozenset[str] = frozenset()
@@ -432,8 +468,9 @@ class Walker:
         self.prepare(nodes, scope, declared)
         self.assigned = assigned_in(root, self.text)
         self.complete(self.top_level(nodes, scope))
-        while self.deferred:
-            pending, self.deferred = self.deferred, []
+        while self.inferred or self.deferred:
+            pending = [*self.inferred, *self.deferred]
+            self.inferred, self.deferred = [], []
             for steps in pending:
                 self.complete(steps())
 
@@ -576,6 +613,7 @@ class Walker:
                     cls.fields[self.text(name)] = found
             elif kind == "function_declaration":
                 if member.child_by_field_name("receiver") is not None:
+                    self.declare_extension(member, scope)
                     continue
                 name = _child(member, "simple_identifier")
                 if name is not None:
@@ -610,6 +648,7 @@ class Walker:
         for node in nodes:
             if node.type == "function_declaration":
                 if node.child_by_field_name("receiver") is not None:
+                    self.declare_extension(node, scope)
                     continue
                 name = _child(node, "simple_identifier")
                 if name is None:
@@ -619,6 +658,80 @@ class Walker:
                 if isinstance(existing, LocalFunction) and existing.returns != (found,):
                     found = None
                 scope.bind(self.text(name), LocalFunction(returns=(found,)))
+
+    def declare_extension(self, node: Node, scope: Scope) -> Extension | None:
+        """Declares the extension function `node` in `scope`."""
+        name = _child(node, "simple_identifier")
+        receiver = node.child_by_field_name("receiver")
+        if name is None or receiver is None:
+            return None
+        inner = Scope(scope)
+        self.declare_type_parameters(node, inner)
+        receiver_type = next(iter(_named(receiver)), None)
+        found = None
+        if receiver_type is not None:
+            found = self.type_of(receiver_type, inner, record=False)
+        extension = Extension(found, self.result_type(node, scope))
+        declared = self.extensions.setdefault(id(scope), {})
+        declared.setdefault(self.text(name), []).append(extension)
+        self.declared_extensions[_key(node)] = extension
+        return extension
+
+    def extension(
+        self, owner: Type | None, name: str, scope: Scope
+    ) -> Extension | None:
+        """
+        The extension function `name` of the file that a value of type
+        `owner` has, seen from `scope`: the innermost that extends `owner`
+        or one of its bases.
+        """
+        current: Scope | None = scope
+        while current is not None:
+            for found in self.extensions.get(id(current), {}).get(name, []):
+                if self.extends(owner, found.receiver):
+                    return found
+            current = current.parent
+        return None
+
+    def extends(self, owner: Type | None, receiver: Type | None) -> bool:
+        """Whether a value of type `owner` has the extensions of `receiver`."""
+        if receiver is None or owner is None:
+            return False
+        if isinstance(receiver, LocalType) and not isinstance(receiver, KotlinType):
+            # A type parameter: any type, within its bound.
+            return not receiver.embedded or any(
+                self.extends(owner, bound) for bound in receiver.embedded
+            )
+        queue: list[Type] = [owner]
+        seen: set[int] = set()
+        while queue:
+            current = queue.pop(0)
+            if current == receiver or current is receiver:
+                return True
+            if id(current) in seen:
+                continue
+            seen.add(id(current))
+            if isinstance(current, Symbol):
+                queue.extend(self.catalog.bases(current))
+            else:
+                queue.extend(current.embedded)
+        return False
+
+    def shadowed(self, name: str, scope: Scope) -> bool:
+        """
+        Whether a function `name` of the file or an explicit import hides
+        the standard library's: Kotlin would call that one instead.
+        """
+        if self.names.imports(name):
+            return True
+        current: Scope | None = scope
+        while current is not None:
+            if isinstance(current.get(name), LocalFunction):
+                return True
+            if name in self.extensions.get(id(current), {}):
+                return True
+            current = current.parent
+        return False
 
     # Constants.
 
@@ -931,7 +1044,7 @@ class Walker:
         elif kind == "property_declaration":
             yield from _nested(self.property(node, initializers, cls))
         elif kind == "function_declaration":
-            self.defer_function(node, cls.scope)
+            self.defer_function(node, cls.scope, cls)
         elif kind == "anonymous_initializer":
             yield from _nested(
                 self.block(_named(_child(node, "statements")), Scope(initializers))
@@ -1025,14 +1138,23 @@ class Walker:
         elif value is not None:
             found = yield from _nested(self.evaluate(value, Scope(inner)))
         delegate = _child(node, "property_delegate")
+        lazy: Type | None = None
         if delegate is not None:
             for child in _named(delegate):
-                yield from _nested(self.evaluate(child, Scope(inner)))
+                lazy = yield from _nested(self.evaluate(child, Scope(inner)))
+                callee = next(iter(_named(child)), None)
+                if not (
+                    child.type == "call_expression"
+                    and callee is not None
+                    and self.text(callee) == "lazy"
+                    and not self.shadowed("lazy", inner)
+                ):
+                    lazy = None
         for accessor in _named(node):
             if accessor.type in ("getter", "setter"):
                 self.defer(partial(self.accessor, accessor, inner, receiver))
-        if type_node is None and delegate is None:
-            declared = _real(found)
+        if type_node is None:
+            declared = _real(found) if delegate is None else lazy
         name = _child(declaration, "simple_identifier") if declaration else None
         if name is not None and receiver_node is None:
             if cls is None:
@@ -1070,11 +1192,51 @@ class Walker:
         if body is not None:
             yield from _nested(self.function_body(body, Scope(inner)))
 
-    def defer_function(self, node: Node, scope: Scope) -> None:
-        self.defer(partial(self.function, node, scope))
+    def defer_function(
+        self, node: Node, scope: Scope, cls: KotlinType | None = None
+    ) -> None:
+        """
+        Defers the body of a function. The body of one whose result type is
+        not declared but given by its expression body is walked first, so
+        that calls of it have its result.
+        """
+        body = _child(node, "function_body")
+        name = _child(node, "simple_identifier")
+        inferred = (
+            body is not None
+            and name is not None
+            and _child(body, "statements") is None
+            and _operator(body) == "="
+            and next((c for c in _named(node) if c.type in TYPE_NODES), None) is None
+        )
+        if not inferred or name is None:
+            self.defer(partial(self.function, node, scope, None))
+            return
+        text = self.text(name)
 
-    def function(self, node: Node, parent: Scope) -> Steps[None]:
-        """A function: its types, parameters and body."""
+        def result(found: Type | None) -> None:
+            found = _real(found)
+            extension = self.declared_extensions.get(_key(node))
+            if extension is not None:
+                extension.result = found
+            elif cls is not None:
+                if cls.methods.get(text) == LocalFunction((None,)):
+                    cls.methods[text] = LocalFunction((found,))
+            elif scope.get(text) == LocalFunction((None,)):
+                scope.bind(text, LocalFunction((found,)))
+
+        self.inferred.append(partial(self.function, node, scope, result))
+
+    def function(
+        self,
+        node: Node,
+        parent: Scope,
+        result: Callable[[Type | None], None] | None,
+    ) -> Steps[None]:
+        """
+        A function: its types, parameters and body; `result` is given the
+        type of an expression body.
+        """
         self.assigned = assigned_in(node, self.text)
         scope = Scope(parent)
         self.declare_type_parameters(node, scope)
@@ -1099,7 +1261,9 @@ class Walker:
         )
         body = _child(node, "function_body")
         if body is not None:
-            yield from _nested(self.function_body(body, Scope(scope)))
+            found = yield from _nested(self.function_body(body, Scope(scope)))
+            if result is not None:
+                result(found)
 
     def function_body(self, body: Node, scope: Scope) -> Steps[Type | None]:
         """A block body `{ … }` or an expression body `= …`."""
@@ -1734,13 +1898,38 @@ class Walker:
             self.arguments(site, values)
         return found
 
-    def lambda_(self, node: Node, scope: Scope) -> Steps[Type | None]:
-        """A lambda: typed parameters have their types, others none."""
+    def lambda_(
+        self,
+        node: Node,
+        scope: Scope,
+        it: Value | None = None,
+        receiver: Receiver | None = None,
+    ) -> Steps[Type | None]:
+        """
+        A lambda: typed parameters have their types, others none, except
+        that `it`, or a single parameter, is the value `it` if given.
+        `receiver` is the implicit receiver of a lambda with a receiver.
+        Returns the type of its last expression.
+        """
         inner = Scope(scope)
+        if receiver is not None:
+            self.receivers[id(inner)] = receiver
         parameters = _child(node, "lambda_parameters")
         if parameters is None:
-            inner.bind("it", UNKNOWN)
-        for parameter in _named(parameters):
+            inner.bind("it", it or UNKNOWN)
+        items = _named(parameters)
+        if (
+            it is not None
+            and len(items) == 1
+            and items[0].type == "variable_declaration"
+        ):
+            name = _child(items[0], "simple_identifier")
+            if name is not None and not any(
+                c.type in TYPE_NODES for c in _named(items[0])
+            ):
+                inner.bind(self.text(name), it)
+                items = []
+        for parameter in items:
             if parameter.type == "variable_declaration":
                 name = _child(parameter, "simple_identifier")
                 type_node = next(
@@ -1788,6 +1977,8 @@ class Walker:
             ref = self.this(current, scope)
         elif current.type == "callable_reference":
             ref = yield from _nested(self.callable_reference(current, scope))
+        elif current.type == "super_expression":
+            ref = self.super_(current, scope)
         else:
             ref = yield from _nested(self.expression(current, scope))
         previous = current
@@ -1802,6 +1993,9 @@ class Walker:
                 if name is None:
                     ref = self.class_literal(ref, owner_node)
                     continue
+                target = self.method_of(ref, self.text(name), scope)
+                if isinstance(target, Symbol) and self.catalog.declares(target):
+                    self.record(target, access)
                 ref = None
                 continue
             if name is None:
@@ -1816,14 +2010,50 @@ class Walker:
         return ref
 
     def callable_reference(self, node: Node, scope: Scope) -> Steps[Ref | None]:
-        """`X::class`; other callable references are not followed."""
+        """
+        `X::class`, a class literal; `Type::m` and `x::m`, which name a
+        member; `::T`, which names a constructor.
+        """
         name = _child(node, "simple_identifier")
         owner = _child(node, "type_identifier")
-        if name is None and owner is not None:
+        if name is None:
+            if owner is None:
+                return None
             found = self.simple_type(self.text(owner), scope)
             return self.class_literal(TypeName(found), owner)
+        if owner is None:
+            target, _ = self.function_named(name, scope)
+            if isinstance(target, TypeName) and isinstance(target.type, Symbol):
+                if self.catalog.is_type(target.type):
+                    self.construct(self.record(target.type, node))
+            return None
+        ref = self.first_name(owner, scope)
+        member = self.method_of(ref, self.text(name), scope)
+        if isinstance(member, Symbol) and self.catalog.declares(member):
+            self.record(member, node)
         return None
         yield
+
+    def super_(self, node: Node, scope: Scope) -> Super | None:
+        """`super`, `super<T>` or `super@Outer`: the bases of the enclosing class."""
+        type_node = next((c for c in _named(node) if c.type in TYPE_NODES), None)
+        if type_node is not None:
+            found = self.type_of(type_node, scope, record=False)
+            return Super((found,)) if found is not None else None
+        label = _child(node, "type_identifier")
+        current: Scope | None = scope
+        while current is not None:
+            receiver = self.receivers.get(id(current))
+            cls = receiver.type if receiver is not None else None
+            if (
+                receiver is not None
+                and isinstance(cls, KotlinType)
+                and cls.scope is current
+                and (label is None or self.text(label) in receiver.labels)
+            ):
+                return Super(tuple(cls.embedded))
+            current = current.parent
+        return None
 
     def class_literal(self, ref: Ref | None, node: Node) -> ClassLiteral | None:
         """`X::class` where `X`, at `node`, refers to `ref`: a type reference."""
@@ -1936,6 +2166,12 @@ class Walker:
                 return TypeName(nested)
             for static in self.static_owners(ref.type):
                 found = self.member_of(static, name, method=False, instance=False)
+                if isinstance(found, (Symbol, Getter, Value)):
+                    return self.read(found, node, None)
+            return None
+        if isinstance(ref, Super):
+            for base in ref.types:
+                found = self.member_of(base, name, method=False)
                 if isinstance(found, (Symbol, Getter, Value)):
                     return self.read(found, node, None)
             return None
@@ -2062,29 +2298,47 @@ class Walker:
             return None
         callee = children[0]
         suffix = _child(node, "call_suffix")
-        target: Symbol | LocalFunction | TypeName | None = None
+        target: Symbol | LocalFunction | TypeName | Extension | None = None
         receiver: SiteValue | None = None
         start, end = callee, callee
         if callee.type == "simple_identifier":
-            target = self.function_named(callee, scope)
+            target, receiver = self.function_named(callee, scope)
+            name = self.text(callee)
+            if (
+                target is None
+                and name in UNQUALIFIED_SCOPE_FUNCTIONS
+                and not self.shadowed(name, scope)
+            ):
+                return Value(
+                    (yield from _nested(self.scope_function(name, None, suffix, scope)))
+                )
         elif callee.type == "navigation_expression":
             owner = next(iter(_named(callee)), None)
             navigation = _child(callee, "navigation_suffix")
-            name = _child(navigation, "simple_identifier")
+            name_node = _child(navigation, "simple_identifier")
             if (
                 owner is None
                 or navigation is None
-                or name is None
+                or name_node is None
                 or _operator(navigation) == "::"
             ):
                 yield from _nested(self.evaluate(callee, scope))
             else:
+                name = self.text(name_node)
                 ref = yield from _nested(self.reference(owner, scope))
-                target = self.method_of(ref, self.text(name))
-                if isinstance(ref, Value) and isinstance(target, Symbol):
+                target = self.method_of(ref, name, scope)
+                if isinstance(ref, Value):
                     known = self.known(owner, scope)
-                    receiver = known if isinstance(known, SiteValue) else None
-                start, end = owner, name
+                    if target is None and name in SCOPE_FUNCTIONS:
+                        if not self.shadowed(name, scope):
+                            value = Value(ref.type, known)
+                            found = yield from _nested(
+                                self.scope_function(name, value, suffix, scope)
+                            )
+                            return Value(found)
+                    if isinstance(target, Symbol) and isinstance(known, SiteValue):
+                        receiver = known
+                start, end = owner, name_node
         else:
             yield from _nested(self.evaluate(callee, scope))
         site = None
@@ -2112,49 +2366,101 @@ class Walker:
             result = results[0] if results else None
         elif isinstance(target, LocalFunction):
             result = target.returns[0] if target.returns else None
+        elif isinstance(target, Extension):
+            result = target.result
         return Value(result)
+
+    def scope_function(
+        self, name: str, owner: Value | None, suffix: Node | None, scope: Scope
+    ) -> Steps[Type | None]:
+        """
+        A standard library scope function (`x.let { … }`, `with(x) { … }`,
+        `lazy { … }`): its lambda sees `x` as `it` or as `this`, and its
+        result is the lambda's or `x`.
+        """
+        arguments: list[Node] = []
+        for child in _named(suffix):
+            if child.type == "value_arguments":
+                arguments.extend(_named(child))
+            elif child.type == "annotated_lambda":
+                arguments.append(child)
+        lambda_node: Node | None = None
+        label: str | None = None
+        for argument in arguments:
+            inner = argument
+            if inner.type == "value_argument":
+                inner = next(iter(_named(argument)), argument)
+            if inner.type in ("annotated_lambda", "prefix_expression"):
+                found_label = _child(inner, "label")
+                literal = _child(inner, "lambda_literal")
+                if literal is not None:
+                    lambda_node, inner = literal, literal
+                    if found_label is not None:
+                        label = self.text(found_label).rstrip("@")
+                    continue
+            if inner.type == "lambda_literal":
+                lambda_node = inner
+                continue
+            value = yield from _nested(self.evaluate(inner, Scope(scope)))
+            if name == "with" and owner is None:
+                owner = Value(value, self.known(inner, scope))
+        if lambda_node is None:
+            return None
+        it: Value | None = None
+        receiver: Receiver | None = None
+        if owner is not None and name in IT_FUNCTIONS:
+            it = Value(owner.type, owner.known)
+        elif owner is not None and name in THIS_FUNCTIONS:
+            labels = {name} if label is None else {label}
+            value = owner.known if isinstance(owner.known, SiteValue) else None
+            receiver = Receiver(owner.type, frozenset(labels), value)
+        found = yield from _nested(self.lambda_(lambda_node, scope, it, receiver))
+        if name in SELF_RESULTS:
+            return owner.type if owner is not None else None
+        return _real(found)
 
     def function_named(
         self, node: Node, scope: Scope
-    ) -> Symbol | LocalFunction | TypeName | None:
+    ) -> tuple[Symbol | LocalFunction | TypeName | None, SiteValue | None]:
         """
-        What `name(…)` calls: a local function, a function of an implicit
-        receiver, a type of the file (its constructor), or an imported
-        function or type.
+        What `name(…)` calls, and the value of its implicit receiver if it
+        is a site's: a local function, a function of an implicit receiver,
+        a type of the file (its constructor), or an imported function or
+        type.
         """
         name = self.text(node)
         current: Scope | None = scope
         while current is not None:
             binding = current.get(name)
             if isinstance(binding, LocalFunction):
-                return binding
+                return binding, None
             if isinstance(binding, Value):
                 # A value of a function type, or with `invoke`.
-                return None
+                return None, None
             receiver = self.receivers.get(id(current))
             if receiver is not None:
-                owners: list[Type] = []
-                if receiver.type is not None:
-                    owners.append(receiver.type)
-                if isinstance(receiver.type, KotlinType) and receiver.type.companion:
-                    owners.append(receiver.type.companion)
-                for owner in owners:
+                for owner in self.implicit_owners(receiver):
                     found = self.member_of(owner, name, method=True)
-                    if isinstance(found, (Symbol, LocalFunction)):
-                        return found
+                    if isinstance(found, Symbol):
+                        return found, receiver.value
+                    if isinstance(found, LocalFunction):
+                        return found, None
             binding = current.get(TYPE + name)
             if isinstance(binding, (LocalType, Symbol)):
-                return TypeName(binding)
+                return TypeName(binding), None
             current = current.parent
         imported = self.names.lookup(name)
         if imported is not None and self.catalog.is_type(imported):
-            return TypeName(imported)
-        return imported
+            return TypeName(imported), None
+        return imported, None
 
     def method_of(
-        self, ref: Ref | None, name: str
-    ) -> Symbol | LocalFunction | TypeName | None:
-        """What `x.name(…)` calls, where `x` refers to `ref`."""
+        self, ref: Ref | None, name: str, scope: Scope
+    ) -> Symbol | LocalFunction | TypeName | Extension | None:
+        """
+        What `x.name(…)` calls, where `x` refers to `ref`: a member, which
+        wins over an extension function of the file.
+        """
         if isinstance(ref, Package):
             symbol = Symbol(name, frozenset({ref.name}))
             if self.catalog.is_type(symbol):
@@ -2169,10 +2475,17 @@ class Walker:
                 if isinstance(found, (Symbol, LocalFunction)):
                     return found
             return None
+        if isinstance(ref, Super):
+            for owner in ref.types:
+                found = self.member_of(owner, name, method=True)
+                if isinstance(found, (Symbol, LocalFunction)):
+                    return found
+            return None
         if isinstance(ref, Value):
             found = self.member_of(ref.type, name, method=True)
             if isinstance(found, (Symbol, LocalFunction)):
                 return found
+            return self.extension(ref.type, name, scope)
         return None
 
     def walk_arguments(

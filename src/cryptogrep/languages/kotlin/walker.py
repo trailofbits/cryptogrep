@@ -41,6 +41,7 @@ from ...scopes import (
 )
 from ...treesitter import node_text
 from .names import SEPARATOR, Names
+from .properties import getter_names, setter_name
 
 T = TypeVar("T")
 Node = tree_sitter.Node
@@ -119,6 +120,7 @@ class KotlinType(LocalType):
     """
 
     types: dict[str, KotlinType] = field(default_factory=dict)
+    constants: dict[str, Argument] = field(default_factory=dict)
     scope: Scope = field(default_factory=Scope)
     superclass: Type | None = None
     companion: KotlinType | None = None
@@ -153,6 +155,13 @@ class TypeName:
     """A name that names a type, as the qualifier of a static member."""
 
     type: Type | None
+
+
+@dataclass(frozen=True)
+class Getter:
+    """A Java getter read as a Kotlin property: `c.iv` calls `Cipher.getIV`."""
+
+    symbol: Symbol
 
 
 # What a name in an expression refers to.
@@ -940,6 +949,9 @@ class Walker:
                 if child is not type_node:
                     yield from _nested(self.evaluate(child, scope))
             return Value(self.type_of(type_node, scope) if type_node else None)
+        if kind == "assignment":
+            yield from _nested(self.assignment(node, scope))
+            return None
         if kind == "jump_expression":
             for child in _named(node):
                 yield from _nested(self.evaluate(child, scope))
@@ -998,6 +1010,72 @@ class Walker:
                 self.type_of(child, scope)
             else:
                 yield from _nested(self.evaluate(child, scope))
+        return None
+
+    def assignment(self, node: Node, scope: Scope) -> Steps[None]:
+        """
+        `x.p = v`, `p = v` (`p` a property of an implicit receiver), `x += v`:
+        a Java setter that is called (`b.keySize = 256` calls
+        `setKeySize`), or a catalog field that is written, is a site with
+        the written value as argument 1 (for `=` only).
+        """
+        children = _named(node)
+        if len(children) != 2:
+            for child in children:
+                yield from _nested(self.evaluate(child, scope))
+            return
+        target, value = children
+        parts = _named(target)
+        site = None
+        if len(parts) == 2 and parts[1].type == "navigation_suffix":
+            owner, suffix = parts
+            name = _child(suffix, "simple_identifier")
+            ref = yield from _nested(self.reference(owner, scope))
+            if name is not None and isinstance(ref, Value):
+                known = self.known(owner, scope)
+                receiver = known if isinstance(known, SiteValue) else None
+                site = self.written(ref.type, self.text(name), target, receiver)
+        elif len(parts) == 1 and parts[0].type == "simple_identifier":
+            site = self.written_name(parts[0], scope)
+        else:
+            for part in parts:
+                yield from _nested(self.evaluate(part, scope))
+        yield from _nested(self.evaluate(value, scope))
+        if (
+            site is not None
+            and "".join(c.type for c in node.children if not c.is_named) == "="
+        ):
+            self.arguments(site, [self.known(value, scope)])
+
+    def written(
+        self,
+        owner: Type | None,
+        name: str,
+        node: Node,
+        receiver: SiteValue | None,
+    ) -> SiteValue | None:
+        """Records the setter call or catalog field write of `name` on `owner`."""
+        found = self.member_of(owner, name, method=False)
+        if isinstance(found, Symbol) and self.catalog.declares(found):
+            return self.record(found, node, receiver=receiver)
+        setter = self.setter(owner, name)
+        if setter is not None and self.catalog.declares(setter):
+            return self.record(setter, node, receiver=receiver)
+        return None
+
+    def written_name(self, node: Node, scope: Scope) -> SiteValue | None:
+        """`name = v`: a local, or a property of an implicit receiver."""
+        name = self.text(node)
+        current: Scope | None = scope
+        while current is not None:
+            if isinstance(current.get(name), Value):
+                return None
+            receiver = self.receivers.get(id(current))
+            if receiver is not None:
+                for owner in self.implicit_owners(receiver):
+                    if self.member_of(owner, name, method=False) is not None:
+                        return self.written(owner, name, node, receiver.value)
+            current = current.parent
         return None
 
     def condition(self, node: Node, scope: Scope) -> Steps[None]:
@@ -1323,7 +1401,10 @@ class Walker:
             ref = None
         else:
             ref = yield from _nested(self.expression(current, scope))
+        previous = current
         for access in reversed(chain):
+            owner_node = previous
+            previous = access
             suffix = _child(access, "navigation_suffix")
             if suffix is None:
                 return None
@@ -1337,7 +1418,7 @@ class Walker:
                 continue
             if name is None:
                 return None
-            ref = self.member_ref(ref, self.text(name), access, scope)
+            ref = self.member_ref(ref, self.text(name), access, owner_node, scope)
         return ref
 
     def callable_reference(self, node: Node, scope: Scope) -> Steps[None]:
@@ -1370,9 +1451,10 @@ class Walker:
                 return binding
             receiver = self.receivers.get(id(current))
             if receiver is not None:
-                found = self.property_of(receiver, name, node)
-                if found is not None:
-                    return found
+                for owner in self.implicit_owners(receiver):
+                    found = self.member_of(owner, name, method=False)
+                    if isinstance(found, (Symbol, Getter, Value)):
+                        return self.read(found, node, receiver.value)
             binding = current.get(TYPE + name)
             if isinstance(binding, (LocalType, Symbol)):
                 return TypeName(binding)
@@ -1384,20 +1466,38 @@ class Walker:
             return self.field_read(imported, node)
         return Package(name)
 
-    def property_of(self, receiver: Receiver, name: str, node: Node) -> Value | None:
-        """`name` as a property of an implicit receiver, recorded if a catalog's."""
+    def implicit_owners(self, receiver: Receiver) -> list[Type]:
+        """
+        The types whose members code sees through an implicit receiver: its
+        type, and a class's companion object.
+        """
         owners: list[Type] = []
         if receiver.type is not None:
             owners.append(receiver.type)
         if isinstance(receiver.type, KotlinType) and receiver.type.companion:
             owners.append(receiver.type.companion)
-        for owner in owners:
-            found = self.member_of(owner, name, method=False)
-            if isinstance(found, Symbol):
-                return self.field_read(found, node)
-            if isinstance(found, Value):
-                return found
-        return None
+        return owners
+
+    def read(
+        self, found: Symbol | Getter | Value, node: Node, receiver: SiteValue | None
+    ) -> Ref:
+        """
+        A member read at `node` (`owner.name`, or a name alone): a catalog
+        type, field or getter, recorded, or a property of the file.
+        """
+        if isinstance(found, Symbol):
+            if self.catalog.is_type(found):
+                return TypeName(found)
+            return self.field_read(found, node)
+        if isinstance(found, Getter):
+            site = None
+            if self.catalog.declares(found.symbol):
+                site = self.record(found.symbol, node, receiver=receiver)
+            results = self.catalog.returns(found.symbol, [])
+            return Value(results[0] if results else None, site)
+        if found.known is not None:
+            self.values[_key(node)] = found.known
+        return found
 
     def field_read(self, symbol: Symbol, node: Node) -> Value:
         """Records a read of the catalog field or constant `symbol`."""
@@ -1406,36 +1506,34 @@ class Walker:
         return Value(self.catalog.field_type(symbol))
 
     def member_ref(
-        self, ref: Ref | None, name: str, node: Node, scope: Scope
+        self,
+        ref: Ref | None,
+        name: str,
+        node: Node,
+        owner: Node,
+        scope: Scope,
     ) -> Ref | None:
-        """`x.name`, where `x` refers to `ref`."""
+        """`x.name` at `node`, where `x`, at `owner`, refers to `ref`."""
         if isinstance(ref, Package):
             symbol = Symbol(name, frozenset({ref.name}))
             if self.catalog.is_type(symbol):
                 return TypeName(symbol)
             return Package(f"{ref.name}.{name}")
         if isinstance(ref, TypeName):
-            owner = ref.type
-            nested = self.nested_type(owner, name)
+            nested = self.nested_type(ref.type, name)
             if nested is not None:
                 return TypeName(nested)
-            for static in self.static_owners(owner):
-                found = self.member_of(static, name, method=False)
-                if isinstance(found, Symbol):
-                    if self.catalog.is_type(found):
-                        return TypeName(found)
-                    return self.field_read(found, node)
-                if isinstance(found, Value):
-                    return found
+            for static in self.static_owners(ref.type):
+                found = self.member_of(static, name, method=False, instance=False)
+                if isinstance(found, (Symbol, Getter, Value)):
+                    return self.read(found, node, None)
             return None
         if isinstance(ref, Value):
             found = self.member_of(ref.type, name, method=False)
-            if isinstance(found, Symbol):
-                if self.catalog.is_type(found):
-                    return TypeName(found)
-                return self.field_read(found, node)
-            if isinstance(found, Value):
-                return found
+            if isinstance(found, (Symbol, Getter, Value)):
+                known = self.known(owner, scope)
+                receiver = known if isinstance(known, SiteValue) else None
+                return self.read(found, node, receiver)
         return None
 
     def static_owners(self, owner: Type | None) -> list[Type]:
@@ -1463,12 +1561,13 @@ class Walker:
         return None
 
     def member_of(
-        self, owner: Type | None, name: str, method: bool
-    ) -> Symbol | LocalFunction | Value | None:
+        self, owner: Type | None, name: str, method: bool, instance: bool = True
+    ) -> Symbol | Getter | LocalFunction | Value | None:
         """
         The member `name` of a value of type `owner`: a catalog member (also
         inherited), or a function (with `method`) or property of a type of
-        the file, searching its bases breadth-first.
+        the file, searching its bases breadth-first. A property of an
+        instance (`instance`) of a catalog type may be a Java getter.
         """
         queue: list[Type | None] = [owner]
         seen: set[int] = set()
@@ -1476,8 +1575,14 @@ class Walker:
             current = queue.pop(0)
             if isinstance(current, Symbol):
                 found = find_member(self.catalog, current, name, SEPARATOR)
-                if found is not None:
+                if found is not None and not (
+                    not method and instance and self.is_getter(found, name)
+                ):
                     return found
+                if not method and instance:
+                    getter = self.getter(current, name)
+                    if getter is not None:
+                        return Getter(getter)
                 continue
             if current is None or id(current) in seen:
                 continue
@@ -1485,7 +1590,55 @@ class Walker:
             if method and name in current.methods:
                 return current.methods[name]
             if not method and name in current.fields:
-                return Value(current.fields[name])
+                known = None
+                if isinstance(current, KotlinType):
+                    known = current.constants.get(name)
+                return Value(current.fields[name], known)
+            queue.extend(current.embedded)
+        return None
+
+    def getter(self, owner: Symbol, name: str) -> Symbol | None:
+        """
+        The Java getter of the catalog type `owner` (or its bases) that
+        Kotlin shows as the property `name`, if exactly one is.
+        """
+        found = [
+            member
+            for getter in getter_names(name)
+            if (member := find_member(self.catalog, owner, getter, SEPARATOR))
+        ]
+        return found[0] if len(found) == 1 else None
+
+    def is_getter(self, member: Symbol, name: str) -> bool:
+        """
+        Whether the member `member`, found as `name`, is a getter whose
+        property has its name (`isStrict`), not a field.
+        """
+        return getter_names(name) == [name] and self.catalog.field_type(member) is None
+
+    def setter(self, owner: Type | None, name: str) -> Symbol | None:
+        """
+        The Java setter that `x.name = v` calls on a value of type `owner`:
+        Kotlin has one only where the getter exists too.
+        """
+        queue: list[Type | None] = [owner]
+        seen: set[int] = set()
+        while queue:
+            current = queue.pop(0)
+            if isinstance(current, Symbol):
+                found = find_member(self.catalog, current, name, SEPARATOR)
+                if found is not None and not self.is_getter(found, name):
+                    return None
+                getter = self.getter(current, name)
+                if getter is None:
+                    continue
+                method = setter_name(getter.name.rpartition(SEPARATOR)[2])
+                return find_member(self.catalog, current, method, SEPARATOR)
+            if current is None or id(current) in seen:
+                continue
+            seen.add(id(current))
+            if name in current.fields:
+                return None
             queue.extend(current.embedded)
         return None
 

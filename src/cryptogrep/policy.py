@@ -3,9 +3,10 @@ Policies: JSON files of rules that flag findings. A rule's conditions name
 facts of a finding: its classification, the facts derived from it through
 the registry, and its library, module and symbol. Evaluation is
 three-valued (Kleene): a condition on an unknown fact is unknown, and a
-fact that does not apply matches no value. Findings are flagged only on
-evidence: a condition on a parameter holds only if the parameter is known
-to match it.
+fact that does not apply matches no value. A setting the use takes but its
+classification does not state is unknown. Findings are flagged only on
+evidence: unless a rule has `flag_unknown`, a condition on a parameter
+holds only if the parameter is known to match it.
 """
 
 from __future__ import annotations
@@ -300,7 +301,8 @@ CLASSIFICATION_FACTS = (
     "related_material",
     "material_format",
 )
-# Conditions on these are false unless the value is known to match.
+# Without flag_unknown, conditions on these are false unless the value is
+# known to match.
 PARAMETERS = ("key_bits", "security_bits", "curve", "group", "mode", "padding", "hash")
 
 
@@ -308,7 +310,8 @@ def facts(finding: Finding, registry: Registry) -> dict[str, Fact]:
     """
     Every fact a condition can name. The classification's own facts come as
     found; `mode`, `padding`, `key_bits`, `curve` and `hash` that it leaves
-    out come from what its algorithm fixes in the registry; `family`,
+    out come from what its algorithm fixes in the registry, and a setting
+    the use takes but does not state is unknown; `family`,
     `basis`, `security_bits` and `quantum_safe` are derived through the
     registry. An unclassified finding knows only its library, module and
     symbol.
@@ -334,7 +337,7 @@ def _fact(c: Classification, name: str, registry: Registry) -> Fact:
             return c.security_bits(registry)
         case "quantum_safe":
             return c.quantum_safe(registry)
-    return c.given_or_fixed(name, registry)
+    return c.setting(name, registry)
 
 
 class Status(enum.Enum):
@@ -395,7 +398,7 @@ def evaluate(
     violated: list[RuleResult] = []
     undecided: list[RuleResult] = []
     for rule in policy.rules:
-        truth, unknown = _conditions_truth(rule.when, facts)
+        truth, unknown = _conditions_truth(rule.when, facts, rule.flag_unknown)
         if truth is Truth.TRUE:
             violated.append(RuleResult(rule, {}))
         elif truth is Truth.UNKNOWN:
@@ -419,14 +422,19 @@ def _leaf(condition: Leaf, value: Fact) -> Truth:
 
 
 def _conditions_truth(
-    conditions: Conditions, facts: Mapping[str, Fact]
+    conditions: Conditions, facts: Mapping[str, Fact], flag_unknown: bool = False
 ) -> tuple[Truth, dict[str, Fact]]:
-    """The AND of the conditions, and the facts left undecided when it is UNKNOWN."""
+    """
+    The AND of the conditions, and the facts left undecided when it is
+    UNKNOWN. Without `flag_unknown`, an undecided parameter is FALSE.
+    """
     truths: list[Truth] = []
     unknown: dict[str, Fact] = {}
     for name, condition in conditions.items:
         if isinstance(condition, AnyOf):
-            outcomes = [_conditions_truth(b, facts) for b in condition.branches]
+            outcomes = [
+                _conditions_truth(b, facts, flag_unknown) for b in condition.branches
+            ]
             truth = max(t for t, _ in outcomes)
             if truth is Truth.UNKNOWN:
                 for t, left in outcomes:
@@ -434,7 +442,7 @@ def _conditions_truth(
                         unknown.update(left)
         else:
             truth = _leaf(condition, facts[name])
-            if truth is Truth.UNKNOWN and name in PARAMETERS:
+            if truth is Truth.UNKNOWN and name in PARAMETERS and not flag_unknown:
                 truth = Truth.FALSE
             elif truth is Truth.UNKNOWN:
                 unknown[name] = facts[name]

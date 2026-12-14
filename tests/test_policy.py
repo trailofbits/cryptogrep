@@ -103,7 +103,7 @@ def test_readme_example_policy_loads(tmp_path: Path) -> None:
         "AES-256",
         "SHA-384",
     ]
-    # flag_unknown would reach no parameter, so the example leaves it out.
+    # The example flags only on evidence.
     assert not any(rule.flag_unknown for rule in policy.rules)
     aead_aes_128: dict[str, Fact] = {
         "basis": "symmetric",
@@ -339,6 +339,8 @@ def custom(when: dict[str, Any], tmp_path: Path, **changes: object) -> Policy:
 
 
 T, U, F = Truth.TRUE, Truth.UNKNOWN, Truth.FALSE
+NOT_STATED = Unknown("not-stated")
+RUNTIME = Unknown("runtime-value")
 
 
 def test_kleene_and_or(tmp_path: Path) -> None:
@@ -389,6 +391,27 @@ def test_a_parameter_matches_only_when_known(name: str, tmp_path: Path) -> None:
     conditions = custom({name: value[name]}, tmp_path).rules[0].when
     assert _conditions_truth(conditions, {name: value[name]})[0] is T
     assert _conditions_truth(conditions, {name: frozenset({value[name]})})[0] is T
+
+
+@pytest.mark.parametrize("name", PARAMETER_NAMES)
+def test_flag_unknown_leaves_an_undecided_parameter_unknown(
+    name: str, tmp_path: Path
+) -> None:
+    value: dict[str, Any] = {
+        "key_bits": 1024,
+        "security_bits": 80,
+        "curve": "P-192",
+        "group": "dh2048_256",
+        "mode": "ecb",
+        "padding": "pkcs1v15",
+        "hash": "SHA-1",
+    }
+    other: Fact = {"key_bits": 2048, "security_bits": 128}.get(name, "other")
+    for when in ({name: value[name]}, {name: {"not": value[name]}}):
+        conditions = custom(when, tmp_path).rules[0].when
+        for fact in (NOT_STATED, RUNTIME, frozenset({value[name], other})):
+            truth = _conditions_truth(conditions, {name: fact}, flag_unknown=True)
+            assert truth == (U, {name: fact})
 
 
 def test_a_parameter_with_only_some_values_matching_is_false(
@@ -468,6 +491,9 @@ def test_registry_fixes_parameters() -> None:
     assert fact({"algorithm": "3DES-3KEY"}, "key_bits") == 168
     # The classification's own value wins.
     assert fact({"algorithm": "3DES-3KEY", "key_bits": 112}, "key_bits") == 112
+    # A use that does not state a setting its algorithm takes leaves it
+    # unknown; an algorithm only named uses no mode.
+    assert fact({"algorithm": "AES", "operation": "encrypt"}, "mode") == NOT_STATED
     assert fact({"algorithm": "AES"}, "mode") is None
 
 
@@ -476,8 +502,9 @@ def test_fixed_parameter_of_a_set_of_algorithms(tmp_path: Path) -> None:
         return facts(make_finding({"algorithm": algorithms}), REGISTRY)["curve"]
 
     assert curve(["X25519", "X448"]) == frozenset({"Curve25519", "Curve448"})
+    # ECDH takes a curve that the finding does not state.
     mixed = curve(["X25519", "ECDH"])
-    assert mixed == frozenset({"Curve25519", None})
+    assert mixed == NOT_STATED
     policy = custom({"curve": "Curve25519"}, tmp_path)
     assert _conditions_truth(policy.rules[0].when, {"curve": mixed})[0] is F
 
@@ -487,7 +514,7 @@ def test_related_material_with_an_algorithm() -> None:
     assert found["family"] == "RSA"
     assert found["basis"] == "integer-factorization"
     assert found["quantum_safe"] is False
-    assert found["security_bits"] == Unknown("runtime-value")
+    assert found["security_bits"] == NOT_STATED
 
 
 def test_gost_quantum_safety_is_the_variants() -> None:
@@ -502,8 +529,130 @@ def test_gost_quantum_safety_is_the_variants() -> None:
     assert (sign["quantum_safe"], sign["basis"]) == (False, "finite-field")
 
 
+def setting(data: dict[str, Any], name: str) -> Fact:
+    return facts(make_finding(data), REGISTRY)[name]
+
+
+@pytest.mark.parametrize(
+    ("data", "name"),
+    [
+        # The algorithm takes the setting, the operation uses it, and the
+        # finding does not say what it is.
+        ({"algorithm": "RSA", "operation": "sign"}, "hash"),
+        ({"algorithm": "RSA", "operation": "sign"}, "padding"),
+        ({"algorithm": "RSA", "operation": "sign"}, "key_bits"),
+        ({"algorithm": "ECDSA", "operation": "verify"}, "curve"),
+        ({"algorithm": "AES", "operation": "encrypt"}, "padding"),
+        ({"algorithm": "AES", "operation": "decrypt", "mode": "cbc"}, "padding"),
+        ({"algorithm": "HMAC", "operation": "authenticate"}, "hash"),
+        ({"algorithm": "FFDH", "operation": "derive-key"}, "group"),
+        # A key belongs to every use: its length or curve applies.
+        ({"algorithm": "RSA", "related_material": "public-key"}, "key_bits"),
+        ({"algorithm": "EC", "related_material": "private-key"}, "curve"),
+        # The operation may be one that uses it.
+        ({"algorithm": "RSA", "operation": RUNTIME.to_dict()}, "hash"),
+        ({"algorithm": "RSA", "operation": ["sign", "generate-key"]}, "hash"),
+        # One algorithm of a set takes it.
+        ({"algorithm": ["Ed25519", "ECDSA"], "operation": "sign"}, "hash"),
+    ],
+)
+def test_a_setting_a_finding_does_not_state_is_unknown(
+    data: dict[str, Any], name: str
+) -> None:
+    assert setting(data, name) == NOT_STATED
+
+
+@pytest.mark.parametrize(
+    ("data", "name"),
+    [
+        # The operation does not use it: a key is made, read or written.
+        ({"algorithm": "RSA", "operation": "generate-key"}, "hash"),
+        ({"algorithm": "RSA", "operation": "generate-key"}, "padding"),
+        ({"algorithm": "ECDSA", "operation": "generate-key"}, "hash"),
+        ({"algorithm": "AES", "operation": "generate-key"}, "mode"),
+        (
+            {
+                "algorithm": "RSA",
+                "related_material": "public-key",
+                "operation": "parse",
+            },
+            "hash",
+        ),
+        # No operation: a key, or an algorithm only named.
+        ({"algorithm": "RSA", "related_material": "public-key"}, "hash"),
+        ({"algorithm": "EC"}, "hash"),
+        # The algorithm does not take it.
+        ({"algorithm": "AES", "operation": "encrypt"}, "hash"),
+        ({"algorithm": "ECDH", "operation": "derive-key"}, "hash"),
+        ({"algorithm": "RSA", "operation": "sign"}, "curve"),
+        # A stated mode without padding (AES-GCM takes none).
+        ({"algorithm": "AES", "operation": "encrypt", "mode": "gcm"}, "padding"),
+        (
+            {
+                "algorithm": "AES",
+                "operation": "encrypt",
+                "mode": "gcm",
+                "key_bits": 128,
+            },
+            "padding",
+        ),
+        ({"algorithm": "AES", "operation": "encrypt", "mode": "ctr"}, "padding"),
+        # A known curve or group fixes the key length and excludes the other.
+        (
+            {"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"},
+            "key_bits",
+        ),
+        ({"algorithm": "J-PAKE", "operation": "derive-key", "curve": "P-256"}, "group"),
+        (
+            {"algorithm": "J-PAKE", "operation": "derive-key", "group": "ffdhe2048"},
+            "curve",
+        ),
+        (
+            {"algorithm": "FFDH", "operation": "derive-key", "group": "ffdhe2048"},
+            "key_bits",
+        ),
+        # The registry cannot say what an unknown algorithm takes.
+        (
+            {
+                "primitive": "block-cipher",
+                "algorithm": RUNTIME.to_dict(),
+                "operation": "encrypt",
+            },
+            "mode",
+        ),
+    ],
+)
+def test_a_setting_that_does_not_apply_is_absent(
+    data: dict[str, Any], name: str
+) -> None:
+    assert setting(data, name) is None
+
+
+def test_not_holds_only_for_a_setting_that_does_not_apply(tmp_path: Path) -> None:
+    policy = custom({"family": "RSA", "padding": {"not": "oaep"}}, tmp_path)
+    sign = facts(make_finding({"algorithm": "RSA", "operation": "sign"}), REGISTRY)
+    keygen = {"algorithm": "RSA", "operation": "generate-key"}
+    assert evaluate(policy, sign).status is Status.OK
+    found = facts(make_finding(keygen), REGISTRY)
+    assert evaluate(policy, found).status is Status.VIOLATION
+
+
+def test_a_rules_flag_unknown_decides_for_settings(tmp_path: Path) -> None:
+    found = facts(make_finding({"algorithm": "RSA", "operation": "sign"}), REGISTRY)
+    data = policy_data({"hash": "SHA-1"}, flag_unknown=True)
+    data["rules"].append(
+        {"id": "OFF", "message": "M.", "when": {"hash": "MD5"}, "flag_unknown": False}
+    )
+    result = evaluate(load_policy(write(tmp_path / "p.json", data), REGISTRY), found)
+    assert result.status is Status.UNKNOWN
+    assert [(r.rule.id, dict(r.unknown)) for r in result.rules] == [
+        ("R0", {"hash": NOT_STATED})
+    ]
+    off = custom({"hash": "SHA-1"}, tmp_path)
+    assert evaluate(off, found).status is Status.OK
+
+
 SET_ELSEWHERE = Unknown("set-elsewhere")
-RUNTIME = Unknown("runtime-value")
 OK = ("ok", {})
 VIOLATION = "violation"
 QV = (VIOLATION, ["QUANTUM-VULNERABLE"])

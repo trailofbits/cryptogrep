@@ -525,7 +525,7 @@ def test_to_dict() -> None:
         "asset_type": "algorithm",
         "algorithm": ["ECDSA", "RSA"],
         "family": ["ECDSA", "RSA"],
-        "security_bits": {"unknown": "runtime-value"},
+        "security_bits": {"unknown": "not-stated"},
         "basis": ["elliptic-curve", "integer-factorization"],
         "quantum_safe": False,
     }
@@ -539,7 +539,7 @@ def test_to_dict() -> None:
         "asset_type": "related-crypto-material",
         "algorithm": "RSA",
         "family": "RSA",
-        "security_bits": {"unknown": "runtime-value"},
+        "security_bits": {"unknown": "not-stated"},
         "basis": "integer-factorization",
         "quantum_safe": False,
         "related_material": "private-key",

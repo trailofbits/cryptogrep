@@ -143,6 +143,8 @@ Derived: TypeAlias = T | frozenset[T] | Unknown | None
 
 # The facts an algorithm can fix (X25519's curve, AES-GCM's mode).
 FIXED = ("mode", "padding", "key_bits", "curve", "hash")
+# A setting that the use takes but its classification does not state.
+NOT_STATED = Unknown("not-stated")
 # The facts the registry lists as an algorithm's parameters.
 PARAMETERS = ("mode", "padding", "key_bits", "curve", "group", "hash")
 ALGORITHM_FACTS = ("primitive", "algorithm", "mode", "padding", "key_bits", "hash")
@@ -315,10 +317,7 @@ class Classification:
             "modulus": [self.key_bits, self.group],
             "curve": [self.curve],
         }[algorithm.strength]
-        return next(
-            (fact for fact in needs if isinstance(fact, Unknown)),
-            Unknown("runtime-value"),
-        )
+        return next((fact for fact in needs if isinstance(fact, Unknown)), NOT_STATED)
 
     def given_or_fixed(
         self, name: str, registry: Registry
@@ -341,6 +340,73 @@ class Classification:
                 return None
             return _single(values)
         return None
+
+    def setting(
+        self, name: str, registry: Registry
+    ) -> str | int | Unknown | frozenset[str | int | None] | None:
+        """
+        The value of fact `name` as `given_or_fixed` gives it, except that a
+        setting (`PARAMETERS`) that the use takes and the classification
+        does not state is unknown: an RSA signature whose hash is not named.
+        """
+        value = self.given_or_fixed(name, registry)
+        if name not in PARAMETERS or getattr(self, name) is not None:
+            return value
+        return NOT_STATED if self._takes(name, registry) else value
+
+    def _takes(self, name: str, registry: Registry) -> bool:
+        """
+        Whether the use takes setting `name` without fixing it: its
+        operation uses the setting (a hash is used to sign, not to generate
+        a key; a use without an operation uses only the key's settings), and
+        its algorithm, or one of a set, takes it. A known curve or group
+        fixes the key length and excludes the other. The registry cannot say
+        what an unknown algorithm takes.
+        """
+        if name == "key_bits" and (
+            isinstance(self.curve, str) or isinstance(self.group, str)
+        ):
+            return False
+        if (name, isinstance(self.group, str), isinstance(self.curve, str)) in (
+            ("curve", True, False),
+            ("group", False, True),
+        ):
+            return False
+        operations = registry.used_by(name)
+        if operations is not None and not (
+            isinstance(self.operation, Unknown)
+            or bool(_values_of(self.operation) & operations)
+        ):
+            return False
+        return any(
+            self._algorithm_takes(registry, id, name)
+            for id in _values_of(self.algorithm)
+        )
+
+    def _algorithm_takes(self, registry: Registry, id: str, name: str) -> bool:
+        """
+        Whether algorithm `id` takes setting `name`. A family takes it only
+        if, for each value the classification states that some of its
+        variants fix, one of those variants takes it: AES with the mode GCM
+        is AES-GCM, which takes no padding.
+        """
+        algorithm = registry.algorithm(id)
+        if name not in algorithm.parameters:
+            return False
+        if not algorithm.is_family:
+            return True
+        for fact in FIXED:
+            stated = getattr(self, fact)
+            if fact == name or not isinstance(stated, str | int):
+                continue
+            variants = [
+                v
+                for v in registry.members(id)
+                if not v.is_family and getattr(v, fact) == stated
+            ]
+            if variants and not any(name in v.parameters for v in variants):
+                return False
+        return True
 
     def to_dict(self, registry: Registry) -> dict[str, Any]:
         """The classification and its derived facts as JSON-compatible data."""
@@ -1293,6 +1359,15 @@ def _flatten(values: Iterable[T | frozenset[T]]) -> Iterator[T]:
             yield from value
         else:
             yield value
+
+
+def _values_of(value: Value | None) -> frozenset[str]:
+    """The known values of a fact that may be a set of them."""
+    if isinstance(value, str):
+        return frozenset({value})
+    if isinstance(value, frozenset):
+        return value
+    return frozenset()
 
 
 def _single(values: frozenset[T]) -> T | frozenset[T]:

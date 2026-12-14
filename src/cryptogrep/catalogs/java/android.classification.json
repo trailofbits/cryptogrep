@@ -371,7 +371,7 @@
                     "version": {
                         "unknown": "negotiated"
                     },
-                    "note": "makes a TLS connection; sockets from getDefault also check the host name"
+                    "note": "makes a TLS socket; it checks the host name only when it is given one"
                 },
                 "SSLCertificateSocketFactory.getDefault": {
                     "asset_type": "protocol",
@@ -380,7 +380,7 @@
                         "unknown": "negotiated"
                     },
                     "operation": "configure",
-                    "note": "a factory that checks certificates and host names"
+                    "note": "a factory that checks certificates, and host names only for sockets made with a host name"
                 },
                 "SSLCertificateSocketFactory.getDefaultCipherSuites": {
                     "asset_type": "protocol",

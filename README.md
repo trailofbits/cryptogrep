@@ -221,7 +221,8 @@ C files are parsed as C. All other files are parsed as C++.
 
 Objective-C files (`.m`) are read like C: calls of C functions, such as
 CommonCrypto's and the Security framework's, are found; Objective-C
-messages (`[object method]`) and `.mm` files are not.
+messages (`[object method]`) and `.mm` files are not. `@{…}` dictionary
+literals and prefix headers (`.pch`) are not read.
 
 Supported:
 
@@ -365,6 +366,7 @@ Not supported:
   header instead of an `import`.
 - Names defined in another file of the project, including a project type
   with the same name as a library type.
+- Modules that another module re-exports (`@_exported import`).
 - Values whose type is unknown, such as closure parameters without a type
   (`{ key in ... }`, `$0`) and array elements.
 - Other Swift libraries, such as CryptoSwift.

@@ -125,6 +125,8 @@ file's imports or includes, is listed in a catalog.
   methods, blocks and message arguments. `@import Security;` counts as
   `#import <Security/Security.h>`. Messages (`[o m:]`) are not resolved,
   and `.mm` files are not scanned.
+- Headers that an Objective-C file includes are read as Objective-C, so
+  their `#import` and `@import` count.
 - Local includes (`#include "..."`) are followed relative to the including
   file.
 - A library header makes visible everything that the headers it includes
@@ -482,9 +484,10 @@ C++ name lookup and re-parsing macro bodies.
   through another name, is assumed unchanged. The result of a function without a result
   annotation is known only where it is called in a function body.
 - Swift: names seen through a bridging header or a framework's umbrella
-  header (C functions used without an `import`), names made visible by
-  `@_exported import` in another file, and project types in other files
-  that have a library type's name are not seen; module selectors
+  header (C functions used without an `import`) and names made visible by
+  `@_exported import` in another file are not seen, and a project type
+  with a library type's name, declared in another file, is reported as
+  the library type; module selectors
   (`Crypto::SHA256`) are not parsed by the grammar; closure parameters
   without a type (`{ key in … }`, `$0`), elements of arrays and tuples,
   and the results of property wrappers and macros are not followed;

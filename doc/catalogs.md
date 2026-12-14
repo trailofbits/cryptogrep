@@ -254,17 +254,16 @@ Options for every language:
   Each module's `version` names the SDKs (`iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)`).
   Another Xcode gives the catalogs of its SDKs, and the diff shows the API
   change.
-  - It drops the parts of Security that are not cryptographic uses: CDSA,
-    code signing, authorization and ASN.1 templates, and error codes
+  - It leaves out parts of Security: the CDSA APIs (deprecated), code
+    signing, authorization, ASN.1 templates and error codes
     (`scripts/catalogs/edit.py drop`).
   - Swift code sees Security through every SDK module whose import makes
-    it visible (`import Foundation` does). `scripts/catalogs/apple_modules.sh`
-    finds them by type-checking a small file per module; they are the
-    module's `paths` (`scripts/catalogs/edit.py paths`).
-  - Without Xcode, only CryptoKit's names can be had, from swift-crypto's
-    `Crypto` module (all but `SecureEnclave`). Security's and
-    CommonCrypto's Swift names come only from the SDKs: Apple's
-    open-source headers have the C names.
+    it visible (`import Foundation` does, and so does the developer
+    framework `XCTest`). `scripts/catalogs/apple_modules.sh` finds them by
+    type-checking a small file per module; they are the module's `paths`
+    (`scripts/catalogs/edit.py paths`).
+  - The build needs macOS with Xcode: it calls `xcrun` and reads the SDKs'
+    symbol graphs.
 - `scripts/catalogs/swift-cryptoextras.sh` builds CryptoExtras from
   swift-crypto on macOS.
 - The C catalogs `cpp/security.json` and `cpp/commoncrypto.json` (for C and

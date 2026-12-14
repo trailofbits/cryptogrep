@@ -483,9 +483,12 @@ def test_json_shows_the_facts_an_algorithm_fixes() -> None:
     assert gcm.to_dict(registry)["mode"] == "gcm"
     rsa = found({"primitive": "signature", "algorithm": ["RSASSA-PKCS1", "RSASSA-PSS"]})
     assert rsa.to_dict(registry)["padding"] == ["pkcs1v15", "pss"]
-    # One algorithm fixes it, the other does not: one of them.
-    either = found({"primitive": "signature", "algorithm": ["Ed25519", "ECDSA"]})
-    assert either.to_dict(registry)["curve"] == [None, "Edwards25519"]
+    # One algorithm fixes it, the other has none: one of them.
+    either = found({"primitive": "key-agreement", "algorithm": ["X25519", "FFDH"]})
+    assert either.to_dict(registry)["curve"] == [None, "Curve25519"]
+    # The other takes one that the finding does not state: unknown.
+    signer = found({"primitive": "signature", "algorithm": ["Ed25519", "ECDSA"]})
+    assert signer.to_dict(registry)["curve"] == {"unknown": "not-stated"}
     # The classification's own value wins.
     assert "curve" not in found({"primitive": "aead", "algorithm": "AES"}).to_dict(
         registry
@@ -525,6 +528,9 @@ def test_to_dict() -> None:
         "asset_type": "algorithm",
         "algorithm": ["ECDSA", "RSA"],
         "family": ["ECDSA", "RSA"],
+        # A setting the use takes but does not state is unknown.
+        "key_bits": {"unknown": "not-stated"},
+        "curve": {"unknown": "not-stated"},
         "security_bits": {"unknown": "not-stated"},
         "basis": ["elliptic-curve", "integer-factorization"],
         "quantum_safe": False,
@@ -539,11 +545,19 @@ def test_to_dict() -> None:
         "asset_type": "related-crypto-material",
         "algorithm": "RSA",
         "family": "RSA",
+        "key_bits": {"unknown": "not-stated"},
         "security_bits": {"unknown": "not-stated"},
         "basis": "integer-factorization",
         "quantum_safe": False,
         "related_material": "private-key",
         "material_format": "pkcs1",
+    }
+    sign = found({"algorithm": "RSA", "operation": "sign"}).to_dict(registry)
+    assert {k: v for k, v in sign.items() if v == {"unknown": "not-stated"}} == {
+        "padding": {"unknown": "not-stated"},
+        "key_bits": {"unknown": "not-stated"},
+        "hash": {"unknown": "not-stated"},
+        "security_bits": {"unknown": "not-stated"},
     }
     # Numbers are sorted as numbers.
     assert found({"algorithm": ["DES", "Ed448"]}).to_dict(registry)[
@@ -722,7 +736,7 @@ def test_to_dict_round_trips_the_facts() -> None:
     facts = {
         k: v
         for k, v in Classification.from_data(data).to_dict(registry).items()
-        if k not in derived
+        if k not in derived and v != {"unknown": "not-stated"}
     }
     assert Classification.from_data(facts) == Classification.from_data(data)
 

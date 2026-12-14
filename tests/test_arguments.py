@@ -976,6 +976,18 @@ def test_an_argument_may_only_narrow_a_set_of_algorithms() -> None:
     assert cells(found) == [("Argon2d or Argon2i or Argon2id", "", "")]
 
 
+def test_an_argument_whose_values_narrow_nothing_still_selects_no_fact() -> None:
+    entry = {
+        "primitive": "password-hash",
+        "algorithm": ["Argon2d", "Argon2i", "Argon2id"],
+        "arguments": {"1": {"integers": {"5": {}}}},
+    }
+    assert error({"Get": entry}) == (
+        "'f.json': modules.m.symbols.Get.arguments.1: "
+        "argument 1 selects no fact of this classification"
+    )
+
+
 def test_a_fact_the_algorithm_cannot_have_does_not_apply() -> None:
     # ChaCha20 has no mode: the value need not say so.
     [[found]] = resolved(call("Get", Literal("chacha20")))

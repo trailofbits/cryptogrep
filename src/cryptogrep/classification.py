@@ -848,12 +848,6 @@ class _Arguments:
                 and value.get("unknown") == "selected-by-argument"
                 and position in _positions(value.get("argument"))
             }
-            # A set of primitives, algorithms or operations is a fact an
-            # argument can narrow (the Argon2 type picks one of three).
-            narrows = any(
-                isinstance(data.get(name), list)
-                for name in ("primitive", "algorithm", "operation")
-            )
             table, path, seen = argument, where, frozenset[str]()
             if "table" in argument:
                 name = argument["table"]
@@ -876,6 +870,10 @@ class _Arguments:
                     for value in table.get(kind, {}).values()
                 )
             )
+            # A set of primitives, algorithms or operations is a fact this
+            # argument's own values can narrow (the Argon2 type picks one
+            # of three).
+            narrows = self.narrows_a_fact(table, data, seen)
             if not selected and not replaces and not narrows:
                 raise CatalogError(
                     f"{source}: {where}: argument {position} selects no fact "
@@ -990,6 +988,37 @@ class _Arguments:
             if name in seen or name not in self.tables:
                 continue
             if self.gives_values(self.tables[name], seen | {name}):
+                return True
+        return False
+
+    def narrows_a_fact(
+        self, table: Mapping[str, Any], data: Mapping[str, Any], seen: frozenset[str]
+    ) -> bool:
+        """
+        Whether a rule's own values, or those of rules it refers to, narrow
+        a primitive, algorithm or operation that `data` states as a list.
+        """
+        for kind in VALUE_KINDS:
+            for value in table.get(kind, {}).values():
+                if not isinstance(value, dict):
+                    continue
+                if any(
+                    fact in ("primitive", "algorithm", "operation")
+                    and isinstance(data.get(fact), list)
+                    for fact in value
+                ):
+                    return True
+        inner = list(table.get("properties", {}).values())
+        inner += [table[kind] for kind in ("items", "flags") if kind in table]
+        for rule in inner:
+            if "table" not in rule:
+                if self.narrows_a_fact(rule, data, seen):
+                    return True
+                continue
+            name = rule["table"]
+            if name in seen or name not in self.tables:
+                continue
+            if self.narrows_a_fact(self.tables[name], data, seen | {name}):
                 return True
         return False
 

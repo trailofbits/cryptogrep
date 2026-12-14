@@ -244,6 +244,30 @@ def test_inner_receiver_wins_over_class_member(tmp_path: Path) -> None:
     assert file_names(tmp_path, code) == ["Cipher.getInstance", "Cipher.getIV"]
 
 
+def test_only_plain_constructor_parameters_win_over_receiver_member(
+    tmp_path: Path,
+) -> None:
+    # A `val` or `var` constructor parameter is a property of the class, so
+    # the inner receiver's member wins over it.
+    code = (
+        "class A(iv: ByteArray, val blockSize: Int) {\n"
+        '  val c: Cipher = Cipher.getInstance("AES")\n'
+        "  val x = c.run { iv }\n"
+        "  val y = c.run { blockSize }\n"
+        "}\n"
+        "class B(var iv: ByteArray) {\n"
+        '  val z = Cipher.getInstance("AES").run { iv }\n'
+        "}"
+    )
+    assert file_names(tmp_path, code) == [
+        "Cipher",
+        "Cipher.getInstance",
+        "Cipher.getBlockSize",
+        "Cipher.getInstance",
+        "Cipher.getIV",
+    ]
+
+
 def test_setter_in_apply(tmp_path: Path) -> None:
     code = in_function(
         "val b: Builder = make()\nb.apply { keySize = 256 }", "import x.Builder"

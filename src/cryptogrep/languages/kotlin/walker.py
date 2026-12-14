@@ -1009,7 +1009,10 @@ class Walker:
                 )
                 if default is not None:
                     yield from _nested(self.evaluate(default, Scope(scope)))
-                if name is not None:
+                # A `val` or `var` parameter is a property of the class, which
+                # the members of an inner receiver hide; a plain one is a local.
+                plain = _child(parameter, "binding_pattern_kind") is None
+                if name is not None and plain:
                     initializers.bind(self.text(name), Value(found))
         for member in _named(cls.body):
             yield from _nested(self.member(member, cls, initializers))

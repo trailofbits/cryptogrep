@@ -316,9 +316,9 @@ golang.org/x/crypto/ed25519	PrivateKeySize	Ed25519	signature	inspect	128		symbol
 golang.org/x/crypto/ed25519	PublicKey	Ed25519	public key		128	related_material=public-key	symbol
 golang.org/x/crypto/ed25519	PublicKeySize	Ed25519	signature	inspect	128		symbol
 golang.org/x/crypto/ed25519	SeedSize	Ed25519	signature	inspect	128		symbol
-golang.org/x/crypto/ed25519	Sign	Ed25519	signature	sign	128		symbol
+golang.org/x/crypto/ed25519	Sign	Ed25519	signature	sign	128	primitive=signature	symbol
 golang.org/x/crypto/ed25519	SignatureSize	Ed25519	signature	inspect	128		symbol
-golang.org/x/crypto/ed25519	Verify	Ed25519	signature	verify	128		symbol
+golang.org/x/crypto/ed25519	Verify	Ed25519	signature	verify	128	primitive=signature	symbol
 golang.org/x/crypto/hkdf	Expand	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
 golang.org/x/crypto/hkdf	Extract	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
 golang.org/x/crypto/hkdf	New	HKDF	KDF	derive-key		hash=selected-by-argument:1	symbol
@@ -343,9 +343,9 @@ golang.org/x/crypto/nacl/secretbox	Open	XSalsa20-Poly1305	AEAD	decrypt	256		symb
 golang.org/x/crypto/nacl/secretbox	Overhead	XSalsa20-Poly1305	AEAD	inspect	256		symbol
 golang.org/x/crypto/nacl/secretbox	Seal	XSalsa20-Poly1305	AEAD	encrypt	256		symbol
 golang.org/x/crypto/nacl/sign	GenerateKey	Ed25519	signature	generate-key	128		symbol
-golang.org/x/crypto/nacl/sign	Open	Ed25519	signature	verify	128		symbol
+golang.org/x/crypto/nacl/sign	Open	Ed25519	signature	verify	128	primitive=signature	symbol
 golang.org/x/crypto/nacl/sign	Overhead	Ed25519	signature	inspect	128		symbol
-golang.org/x/crypto/nacl/sign	Sign	Ed25519	signature	sign	128		symbol
+golang.org/x/crypto/nacl/sign	Sign	Ed25519	signature	sign	128	primitive=signature	symbol
 golang.org/x/crypto/ocsp	AACompromise	OCSP	protocol			protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	AffiliationChanged	OCSP	protocol			protocol=ocsp	symbol
 golang.org/x/crypto/ocsp	CACompromise	OCSP	protocol			protocol=ocsp	symbol
@@ -407,7 +407,7 @@ golang.org/x/crypto/otr	Conversation.End	HMAC-SHA-1	MAC	authenticate		hash=SHA-1
 golang.org/x/crypto/otr	Conversation.End	SHA-1	hash	hash			symbol
 golang.org/x/crypto/otr	Conversation.IsEncrypted	AES-128-CTR	block cipher	inspect	128	key_bits=128	symbol
 golang.org/x/crypto/otr	Conversation.Receive	FFDH-modp1536	key agreement	derive-key	80	group=modp1536	symbol
-golang.org/x/crypto/otr	Conversation.Receive	DSA	signature	verify		key_bits=set-elsewhere	symbol
+golang.org/x/crypto/otr	Conversation.Receive	DSA	signature	verify		primitive=signature;key_bits=set-elsewhere	symbol
 golang.org/x/crypto/otr	Conversation.Receive	HMAC-SHA-256	MAC	verify		hash=SHA-256	symbol
 golang.org/x/crypto/otr	Conversation.Receive	SHA-256	hash	hash			symbol
 golang.org/x/crypto/otr	Conversation.Receive	AES-128-CTR	block cipher	decrypt	128	key_bits=128	symbol
@@ -427,13 +427,13 @@ golang.org/x/crypto/otr	PrivateKey.Generate	DSA-1024	private key	generate-key	80
 golang.org/x/crypto/otr	PrivateKey.Import	DSA	private key	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
 golang.org/x/crypto/otr	PrivateKey.Parse	DSA	private key	parse		key_bits=selected-by-receiver;related_material=private-key;material_format=raw	symbol
 golang.org/x/crypto/otr	PrivateKey.Serialize	DSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PrivateKey.Sign	DSA	signature	sign		key_bits=selected-by-receiver	symbol
-golang.org/x/crypto/otr	PrivateKey.Verify	DSA	signature	verify		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/otr	PrivateKey.Sign	DSA	signature	sign		primitive=signature;key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/otr	PrivateKey.Verify	DSA	signature	verify		primitive=signature;key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/otr	PublicKey	DSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
 golang.org/x/crypto/otr	PublicKey.Fingerprint	SHA-1	hash	hash			symbol
 golang.org/x/crypto/otr	PublicKey.Parse	DSA	public key	parse		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
 golang.org/x/crypto/otr	PublicKey.Serialize	DSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=raw	symbol
-golang.org/x/crypto/otr	PublicKey.Verify	DSA	signature	verify		key_bits=selected-by-receiver	symbol
+golang.org/x/crypto/otr	PublicKey.Verify	DSA	signature	verify		primitive=signature;key_bits=selected-by-receiver	symbol
 golang.org/x/crypto/otr	QueryMessage		library				symbol
 golang.org/x/crypto/otr	SMPComplete		library				symbol
 golang.org/x/crypto/otr	SMPFailed		library				symbol
@@ -581,7 +581,7 @@ golang.org/x/crypto/ssh	CompositePrivateKey.Algorithm	Composite-ML-DSA	private k
 golang.org/x/crypto/ssh	CompositePrivateKey.Bytes	Composite-ML-DSA	private key	serialize		related_material=private-key;material_format=raw	symbol
 golang.org/x/crypto/ssh	CompositePrivateKey.Equal	Composite-ML-DSA	private key	compare		related_material=private-key	symbol
 golang.org/x/crypto/ssh	CompositePrivateKey.Public	Composite-ML-DSA	public key	inspect		related_material=public-key	symbol
-golang.org/x/crypto/ssh	CompositePrivateKey.Sign	Composite-ML-DSA	signature	sign			symbol
+golang.org/x/crypto/ssh	CompositePrivateKey.Sign	Composite-ML-DSA	signature	sign		primitive=signature	symbol
 golang.org/x/crypto/ssh	CompositePublicKey	Composite-ML-DSA	public key			related_material=public-key	symbol
 golang.org/x/crypto/ssh	CompositePublicKey.Algorithm	Composite-ML-DSA	public key	inspect		related_material=public-key	symbol
 golang.org/x/crypto/ssh	CompositePublicKey.Equal	Composite-ML-DSA	public key	compare		related_material=public-key	symbol

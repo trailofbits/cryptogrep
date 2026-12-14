@@ -1823,12 +1823,12 @@ org.bouncycastle.crypto.bls	BLS12_381Aggregation	BLS-BLS12-381	signature		112	cu
 org.bouncycastle.crypto.bls	BLS12_381Aggregation.aggregate	BLS-BLS12-381	signature		112	curve=BLS12-381	prefix:BLS12_381Aggregation.
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.DST	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381BasicScheme.aggregateVerify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381BasicScheme.aggregateVerify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.keyGen	BLS-BLS12-381	signature	generate-key	112	curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.keyValidate	BLS-BLS12-381	signature	validate	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381BasicScheme.sign	BLS-BLS12-381	signature	sign	112	curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381BasicScheme.sign	BLS-BLS12-381	signature	sign	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381BasicScheme.skToPk	BLS-BLS12-381	signature	inspect	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381BasicScheme.verify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381BasicScheme.verify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381G1	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381G1.COFACTOR	BLS12-381	domain parameters	inspect	112	curve=BLS12-381;related_material=domain-parameters	prefix:BLS12_381G1.
 org.bouncycastle.crypto.bls	BLS12_381G1.H_EFF	BLS12-381	domain parameters	inspect	112	curve=BLS12-381;related_material=domain-parameters	prefix:BLS12_381G1.
@@ -1863,9 +1863,9 @@ org.bouncycastle.crypto.bls	BLS12_381G2Point.x	BLS12-381	domain parameters	inspe
 org.bouncycastle.crypto.bls	BLS12_381G2Point.y	BLS12-381	domain parameters	inspect	112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.DST	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.aggregateVerify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.sign	BLS-BLS12-381	signature	sign	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.verify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.aggregateVerify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.sign	BLS-BLS12-381	signature	sign	112	primitive=signature;curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381MessageAugmentation.verify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381Pairing	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381Pairing.HARD_EXPONENT	BLS12-381	domain parameters	inspect	112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381Pairing.hardPart	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	prefix:BLS12_381Pairing.
@@ -1874,12 +1874,12 @@ org.bouncycastle.crypto.bls	BLS12_381Pairing.pair	BLS12-381	domain parameters		1
 org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.DST	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
 org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.POP_DST	BLS-BLS12-381	signature		112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.aggregateVerify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.fastAggregateVerify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.popProve	BLS-BLS12-381	signature	sign	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.popVerify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.sign	BLS-BLS12-381	signature	sign	112	curve=BLS12-381	symbol
-org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.verify	BLS-BLS12-381	signature	verify	112	curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.aggregateVerify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.fastAggregateVerify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.popProve	BLS-BLS12-381	signature	sign	112	primitive=signature;curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.popVerify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.sign	BLS-BLS12-381	signature	sign	112	primitive=signature;curve=BLS12-381	symbol
+org.bouncycastle.crypto.bls	BLS12_381ProofOfPossession.verify	BLS-BLS12-381	signature	verify	112	primitive=signature;curve=BLS12-381	prefix:BLS12_381ProofOfPossession.
 org.bouncycastle.crypto.bls	BLS12_381Serialization	BLS12-381	domain parameters		112	curve=BLS12-381;related_material=domain-parameters	symbol
 org.bouncycastle.crypto.bls	BLS12_381Serialization.compressG1	BLS-BLS12-381	public key	serialize	112	curve=BLS12-381;related_material=public-key	symbol
 org.bouncycastle.crypto.bls	BLS12_381Serialization.compressG2	BLS-BLS12-381	signature value	serialize	112	curve=BLS12-381;related_material=signature	symbol
@@ -5420,13 +5420,13 @@ org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.encode	Ed25519	privat
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.generatePublicKey	Ed25519	public key	inspect	128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.getEncoded	Ed25519	private key	serialize	128	related_material=private-key	symbol
 org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.isPrivate	Ed25519	private key	inspect	128	related_material=private-key	prefix:Ed25519PrivateKeyParameters.
-org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.sign	Ed25519	signature	sign	128		symbol
+org.bouncycastle.crypto.params	Ed25519PrivateKeyParameters.sign	Ed25519	signature	sign	128	primitive=signature	symbol
 org.bouncycastle.crypto.params	Ed25519PublicKeyParameters	Ed25519	public key		128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.KEY_SIZE	Ed25519	public key	inspect	128	related_material=public-key	prefix:Ed25519PublicKeyParameters.
 org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.encode	Ed25519	public key	serialize	128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.getEncoded	Ed25519	public key	serialize	128	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.isPrivate	Ed25519	public key	inspect	128	related_material=public-key	prefix:Ed25519PublicKeyParameters.
-org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.verify	Ed25519	signature	verify	128		symbol
+org.bouncycastle.crypto.params	Ed25519PublicKeyParameters.verify	Ed25519	signature	verify	128	primitive=signature	symbol
 org.bouncycastle.crypto.params	Ed448KeyGenerationParameters	Ed448	signature		224		symbol
 org.bouncycastle.crypto.params	Ed448KeyGenerationParameters.getRandom		library				symbol
 org.bouncycastle.crypto.params	Ed448KeyGenerationParameters.getStrength	Ed448	signature	inspect	224		symbol
@@ -5437,13 +5437,13 @@ org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.encode	Ed448	private ke
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.generatePublicKey	Ed448	public key	inspect	224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.getEncoded	Ed448	private key	serialize	224	related_material=private-key	symbol
 org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.isPrivate	Ed448	private key	inspect	224	related_material=private-key	prefix:Ed448PrivateKeyParameters.
-org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.sign	Ed448	signature	sign	224		symbol
+org.bouncycastle.crypto.params	Ed448PrivateKeyParameters.sign	Ed448	signature	sign	224	primitive=signature	symbol
 org.bouncycastle.crypto.params	Ed448PublicKeyParameters	Ed448	public key		224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed448PublicKeyParameters.KEY_SIZE	Ed448	public key	inspect	224	related_material=public-key	prefix:Ed448PublicKeyParameters.
 org.bouncycastle.crypto.params	Ed448PublicKeyParameters.encode	Ed448	public key	serialize	224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed448PublicKeyParameters.getEncoded	Ed448	public key	serialize	224	related_material=public-key	symbol
 org.bouncycastle.crypto.params	Ed448PublicKeyParameters.isPrivate	Ed448	public key	inspect	224	related_material=public-key	prefix:Ed448PublicKeyParameters.
-org.bouncycastle.crypto.params	Ed448PublicKeyParameters.verify	Ed448	signature	verify	224		symbol
+org.bouncycastle.crypto.params	Ed448PublicKeyParameters.verify	Ed448	signature	verify	224	primitive=signature	symbol
 org.bouncycastle.crypto.params	ElGamalKeyGenerationParameters	ElGamal	public-key encryption			group=selected-by-argument:2	symbol
 org.bouncycastle.crypto.params	ElGamalKeyGenerationParameters.getParameters	ElGamal	public-key encryption	inspect		group=selected-by-receiver	prefix:ElGamalKeyGenerationParameters.
 org.bouncycastle.crypto.params	ElGamalKeyGenerationParameters.getRandom		library				symbol
@@ -5563,7 +5563,7 @@ org.bouncycastle.crypto.params	HSSPrivateKeyParameters.equals	LMS	private key	co
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.extractKeyShard	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.generate	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.generateLMSContext	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
-org.bouncycastle.crypto.params	HSSPrivateKeyParameters.generateSignature	LMS	signature	sign			symbol
+org.bouncycastle.crypto.params	HSSPrivateKeyParameters.generateSignature	LMS	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getEncoded	LMS	private key	serialize		related_material=private-key	symbol
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getIndex	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
 org.bouncycastle.crypto.params	HSSPrivateKeyParameters.getIndexLimit	LMS	private key	inspect		related_material=private-key	prefix:HSSPrivateKeyParameters.
@@ -5585,7 +5585,7 @@ org.bouncycastle.crypto.params	HSSPublicKeyParameters.getL	LMS	public key	inspec
 org.bouncycastle.crypto.params	HSSPublicKeyParameters.getLMSPublicKey	LMS	public key	inspect		related_material=public-key	prefix:HSSPublicKeyParameters.
 org.bouncycastle.crypto.params	HSSPublicKeyParameters.hashCode	LMS	public key	inspect		related_material=public-key	prefix:HSSPublicKeyParameters.
 org.bouncycastle.crypto.params	HSSPublicKeyParameters.isPrivate	LMS	public key	inspect		related_material=public-key	prefix:HSSPublicKeyParameters.
-org.bouncycastle.crypto.params	HSSPublicKeyParameters.verify	LMS	signature	verify			symbol
+org.bouncycastle.crypto.params	HSSPublicKeyParameters.verify	LMS	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.params	IESParameters		public-key encryption			primitive=public-key-encryption;algorithm=set-elsewhere	symbol
 org.bouncycastle.crypto.params	IESParameters.getDerivationV		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	prefix:IESParameters.
 org.bouncycastle.crypto.params	IESParameters.getEncodingV		public-key encryption	inspect		primitive=public-key-encryption;algorithm=selected-by-receiver	prefix:IESParameters.
@@ -5675,7 +5675,7 @@ org.bouncycastle.crypto.params	LMSPrivateKeyParameters.equals	LMS	private key	co
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.extractKeyShard	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.generate	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.generateLMSContext	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
-org.bouncycastle.crypto.params	LMSPrivateKeyParameters.generateSignature	LMS	signature	sign			symbol
+org.bouncycastle.crypto.params	LMSPrivateKeyParameters.generateSignature	LMS	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getEncoded	LMS	private key	serialize		related_material=private-key	symbol
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getI	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
 org.bouncycastle.crypto.params	LMSPrivateKeyParameters.getIndex	LMS	private key	inspect		related_material=private-key	prefix:LMSPrivateKeyParameters.
@@ -5702,7 +5702,7 @@ org.bouncycastle.crypto.params	LMSPublicKeyParameters.getSigParameters	LMS	publi
 org.bouncycastle.crypto.params	LMSPublicKeyParameters.getT1	LMS	public key	inspect		related_material=public-key	prefix:LMSPublicKeyParameters.
 org.bouncycastle.crypto.params	LMSPublicKeyParameters.hashCode	LMS	public key	inspect		related_material=public-key	prefix:LMSPublicKeyParameters.
 org.bouncycastle.crypto.params	LMSPublicKeyParameters.isPrivate	LMS	public key	inspect		related_material=public-key	prefix:LMSPublicKeyParameters.
-org.bouncycastle.crypto.params	LMSPublicKeyParameters.verify	LMS	signature	verify			symbol
+org.bouncycastle.crypto.params	LMSPublicKeyParameters.verify	LMS	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.params	LMSigParameters	LMS	signature				symbol
 org.bouncycastle.crypto.params	LMSigParameters.equals	LMS	signature	compare			symbol
 org.bouncycastle.crypto.params	LMSigParameters.getClassicalSecurityStrength	LMS	signature	inspect			symbol
@@ -6695,13 +6695,13 @@ org.bouncycastle.crypto.signers.lms	LMSEngine.computeNode	LMS	signature	hash			s
 org.bouncycastle.crypto.signers.lms	LMSEngine.createDigest	LMS	signature				symbol
 org.bouncycastle.crypto.signers.lms	LMSEngine.deriveChildKey	LMS	signature	derive-key			symbol
 org.bouncycastle.crypto.signers.lms	LMSEngine.generateHSSKeyPair	LMS	private key	generate-key		related_material=private-key	symbol
-org.bouncycastle.crypto.signers.lms	LMSEngine.generateHSSSignature	LMS	signature	sign			symbol
+org.bouncycastle.crypto.signers.lms	LMSEngine.generateHSSSignature	LMS	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.lms	LMSEngine.generateHSSVerifyContext	LMS	signature	configure			prefix:LMSEngine.
-org.bouncycastle.crypto.signers.lms	LMSEngine.generateSign	LMS	signature	sign			symbol
+org.bouncycastle.crypto.signers.lms	LMSEngine.generateSign	LMS	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.lms	LMSEngine.generateSignContext	LMS	signature	configure			prefix:LMSEngine.
 org.bouncycastle.crypto.signers.lms	LMSEngine.generateVerifyContext	LMS	signature	configure			prefix:LMSEngine.
-org.bouncycastle.crypto.signers.lms	LMSEngine.verifyHSSSignature	LMS	signature	verify			symbol
-org.bouncycastle.crypto.signers.lms	LMSEngine.verifySignature	LMS	signature	verify			symbol
+org.bouncycastle.crypto.signers.lms	LMSEngine.verifyHSSSignature	LMS	signature	verify		primitive=signature	symbol
+org.bouncycastle.crypto.signers.lms	LMSEngine.verifySignature	LMS	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.signers.lms	LMSEngine.withSignedPublicKeys	LMS	signature	configure			prefix:LMSEngine.
 org.bouncycastle.crypto.signers.lms	LMSSignature	LMS	signature value			related_material=signature	symbol
 org.bouncycastle.crypto.signers.lms	LMSSignature.equals	LMS	signature value	compare		related_material=signature	symbol
@@ -6725,17 +6725,17 @@ org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.deriveTr	ML-DSA	signature	hash
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.generateKeyPair	ML-DSA	signature	generate-key			symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.generateKeyPairInternal	ML-DSA	signature	generate-key			symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.generateMu	ML-DSA	signature	hash			symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.generateSignature	ML-DSA	signature	sign			symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.generateSignature	ML-DSA	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumK	ML-DSA	signature	inspect			symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumL	ML-DSA	signature	inspect			symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getDilithiumPolyEtaPackedBytes	ML-DSA	signature	inspect			symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getInstance	ML-DSA	signature				symbol
 org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.getShake256Digest	SHAKE256	XOF				symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	sign			symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initVerify	ML-DSA	signature	verify			symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.signInternal	ML-DSA	signature	sign			symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternal	ML-DSA	signature	verify			symbol
-org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternalMuSignature	ML-DSA	signature	verify			symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initSign	ML-DSA	signature	sign		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.initVerify	ML-DSA	signature	verify		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.signInternal	ML-DSA	signature	sign		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternal	ML-DSA	signature	verify		primitive=signature	symbol
+org.bouncycastle.crypto.signers.mldsa	MLDSAEngine.verifyInternalMuSignature	ML-DSA	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.signers.mldsa	Symmetric	ML-DSA	signature				symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine	SLH-DSA	signature			hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine	SLH-DSA	signature			hash=set-elsewhere	symbol
@@ -6748,19 +6748,19 @@ org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.T_l	SLH-DSA	signa
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.bitmask	SLH-DSA	signature	hash		hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.bitmask256	SLH-DSA	signature	hash		hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.implGenerateKeyPair	SLH-DSA	signature	generate-key		hash=set-elsewhere	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.internalGenerateSignature	SLH-DSA	signature	sign		hash=set-elsewhere	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.internalVerifySignature	SLH-DSA	signature	verify		hash=set-elsewhere	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.internalGenerateSignature	SLH-DSA	signature	sign		primitive=signature;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Sha2Engine.internalVerifySignature	SLH-DSA	signature	verify		primitive=signature;hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine	SLH-DSA-SHAKE256	signature			hash=SHAKE256	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.PRF_msg	SLH-DSA-SHAKE256	signature	hash		hash=SHAKE256	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.Sha2Engine	SLH-DSA	signature			hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.Shake256Engine	SLH-DSA-SHAKE256	signature			hash=SHAKE256	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.bitmask	SLH-DSA-SHAKE256	signature	hash		hash=SHAKE256	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.implGenerateKeyPair	SLH-DSA-SHAKE256	signature	generate-key		hash=SHAKE256	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.internalGenerateSignature	SLH-DSA-SHAKE256	signature	sign		hash=SHAKE256	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.internalVerifySignature	SLH-DSA-SHAKE256	signature	verify		hash=SHAKE256	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.internalGenerateSignature	SLH-DSA-SHAKE256	signature	sign		primitive=signature;hash=SHAKE256	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.Shake256Engine.internalVerifySignature	SLH-DSA-SHAKE256	signature	verify		primitive=signature;hash=SHAKE256	symbol
 org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.implGenerateKeyPair	SLH-DSA	signature	generate-key		hash=set-elsewhere	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.internalGenerateSignature	SLH-DSA	signature	sign		hash=set-elsewhere	symbol
-org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.internalVerifySignature	SLH-DSA	signature	verify		hash=set-elsewhere	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.internalGenerateSignature	SLH-DSA	signature	sign		primitive=signature;hash=set-elsewhere	symbol
+org.bouncycastle.crypto.signers.slhdsa	SLHDSAEngine.internalVerifySignature	SLH-DSA	signature	verify		primitive=signature;hash=set-elsewhere	symbol
 org.bouncycastle.crypto.signers.xmss	BDS	XMSS	private key			related_material=private-key	symbol
 org.bouncycastle.crypto.signers.xmss	BDS.getIndex	XMSS	private key	inspect		related_material=private-key	symbol
 org.bouncycastle.crypto.signers.xmss	BDS.getMaxIndex	XMSS	private key	inspect		related_material=private-key	symbol
@@ -6782,8 +6782,8 @@ org.bouncycastle.crypto.signers.xmss	XMSSEngine.createBDS	XMSS	private key			rel
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.createBDSStateMap	XMSS	private key			related_material=private-key	symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateKeyPair	XMSS	signature	generate-key			symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateMTKeyPair	XMSS	signature	generate-key			symbol
-org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateMTSignature	XMSS	signature	sign			symbol
-org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateSignature	XMSS	signature	sign			symbol
+org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateMTSignature	XMSS	signature	sign		primitive=signature	symbol
+org.bouncycastle.crypto.signers.xmss	XMSSEngine.generateSignature	XMSS	signature	sign		primitive=signature	symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.getBDSFromEncoding	XMSS	private key	parse		related_material=private-key	symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.getBDSStateMapFromEncoding	XMSS	private key	parse		related_material=private-key	symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.getDigest	XMSS	signature	inspect			prefix:XMSSEngine.
@@ -6800,8 +6800,8 @@ org.bouncycastle.crypto.signers.xmss	XMSSEngine.lookupXMSSMTOid	XMSS	signature	i
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.lookupXMSSOid	XMSS	signature	inspect			prefix:XMSSEngine.
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.validateOrAllocate	XMSS	signature	validate			symbol
 org.bouncycastle.crypto.signers.xmss	XMSSEngine.validateShardSize	XMSS	signature	validate			symbol
-org.bouncycastle.crypto.signers.xmss	XMSSEngine.verifyMTSignature	XMSS	signature	verify			symbol
-org.bouncycastle.crypto.signers.xmss	XMSSEngine.verifySignature	XMSS	signature	verify			symbol
+org.bouncycastle.crypto.signers.xmss	XMSSEngine.verifyMTSignature	XMSS	signature	verify		primitive=signature	symbol
+org.bouncycastle.crypto.signers.xmss	XMSSEngine.verifySignature	XMSS	signature	verify		primitive=signature	symbol
 org.bouncycastle.crypto.threshold	SecretShare	Shamir-SSS	key			related_material=key	symbol
 org.bouncycastle.crypto.threshold	SecretSplitter	Shamir-SSS	secret sharing			primitive=secret-sharing	symbol
 org.bouncycastle.crypto.threshold	SecretSplitter.resplit	Shamir-SSS	secret sharing			primitive=secret-sharing	symbol

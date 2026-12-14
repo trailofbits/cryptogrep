@@ -358,11 +358,16 @@ def test_legacy_policy_on_javascript(name: str) -> None:
 
 SWIFT = ROOT / "tests" / "fixtures" / "swift"
 # The legacy rules that hold for each Swift finding that violates a policy:
-# DES and MD5 through CommonCrypto, an RSA-1024 key and a SHA-1 signature
-# through Security, and TLS 1.0, 3DES, RC4 and RSA key transport through
-# Network and SecureTransport. A finding can break several rules; a suite
-# constant is one finding per algorithm.
+# MD5 through CryptoKit (whose HMAC-SHA-1 verification is no SHA-1
+# signature), DES and MD5 through CommonCrypto, an RSA-1024 key and a SHA-1
+# signature through Security, and TLS 1.0, 3DES, RC4 and RSA key transport
+# through Network and SecureTransport. A finding can break several rules; a
+# suite constant is one finding per algorithm.
 SWIFT_VIOLATIONS: dict[str, list[tuple[int, str, str]]] = {
+    "cryptokit.swift": [
+        (5, "Insecure.MD5.hash", "BROKEN-HASH"),
+        (9, "d.description", "BROKEN-HASH"),
+    ],
     "commoncrypto.swift": [
         (11, "CCCrypt", "LOW-STRENGTH, BROKEN-CIPHER"),
         (11, "kCCAlgorithmDES", "LOW-STRENGTH, BROKEN-CIPHER"),

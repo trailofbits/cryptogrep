@@ -3697,8 +3697,8 @@ openssl/dsa.h	DSA_SIG_new	DSA	signature value			related_material=signature	prefi
 openssl/dsa.h	DSA_SIG_set0	DSA	signature value			related_material=signature	prefix:DSA_SIG_
 openssl/dsa.h	DSA_bits	DSA	signature	inspect		key_bits=set-elsewhere	symbol
 openssl/dsa.h	DSA_clear_flags	DSA	signature			key_bits=set-elsewhere	default
-openssl/dsa.h	DSA_do_sign	DSA	signature	sign		key_bits=set-elsewhere;hash=set-elsewhere	symbol
-openssl/dsa.h	DSA_do_verify	DSA	signature	verify		key_bits=set-elsewhere;hash=set-elsewhere	symbol
+openssl/dsa.h	DSA_do_sign	DSA	signature	sign		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+openssl/dsa.h	DSA_do_verify	DSA	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/dsa.h	DSA_dup_DH	FFDH	key agreement			key_bits=set-elsewhere	symbol
 openssl/dsa.h	DSA_free	DSA	signature			key_bits=set-elsewhere	default
 openssl/dsa.h	DSA_generate_key	DSA	signature	generate-key		key_bits=set-elsewhere	symbol
@@ -3755,12 +3755,12 @@ openssl/dsa.h	DSA_set_default_method	DSA	signature			key_bits=set-elsewhere	defa
 openssl/dsa.h	DSA_set_ex_data	DSA	signature			key_bits=set-elsewhere	default
 openssl/dsa.h	DSA_set_flags	DSA	signature			key_bits=set-elsewhere	default
 openssl/dsa.h	DSA_set_method	DSA	signature			key_bits=set-elsewhere	default
-openssl/dsa.h	DSA_sign	DSA	signature	sign		key_bits=set-elsewhere;hash=set-elsewhere	symbol
+openssl/dsa.h	DSA_sign	DSA	signature	sign		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/dsa.h	DSA_sign_setup	DSA	signature			key_bits=set-elsewhere	symbol
 openssl/dsa.h	DSA_size	DSA	signature	inspect		key_bits=set-elsewhere	symbol
 openssl/dsa.h	DSA_test_flags	DSA	signature			key_bits=set-elsewhere	default
 openssl/dsa.h	DSA_up_ref	DSA	signature			key_bits=set-elsewhere	default
-openssl/dsa.h	DSA_verify	DSA	signature	verify		key_bits=set-elsewhere;hash=set-elsewhere	symbol
+openssl/dsa.h	DSA_verify	DSA	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=set-elsewhere	symbol
 openssl/dsa.h	DSAparams_dup	DSA	domain parameters			related_material=domain-parameters	symbol
 openssl/dsa.h	DSAparams_print	DSA	domain parameters	inspect		related_material=domain-parameters	symbol
 openssl/dsa.h	DSAparams_print_fp	DSA	domain parameters	inspect		related_material=domain-parameters	symbol
@@ -3800,14 +3800,14 @@ openssl/ec.h	ECDSA_SIG_get0_r	ECDSA	signature value			related_material=signature
 openssl/ec.h	ECDSA_SIG_get0_s	ECDSA	signature value			related_material=signature	prefix:ECDSA_SIG_
 openssl/ec.h	ECDSA_SIG_new	ECDSA	signature value			related_material=signature	prefix:ECDSA_SIG_
 openssl/ec.h	ECDSA_SIG_set0	ECDSA	signature value			related_material=signature	prefix:ECDSA_SIG_
-openssl/ec.h	ECDSA_do_sign	ECDSA	signature	sign		curve=set-elsewhere;hash=set-elsewhere	symbol
-openssl/ec.h	ECDSA_do_sign_ex	ECDSA	signature	sign		curve=set-elsewhere;hash=set-elsewhere	symbol
-openssl/ec.h	ECDSA_do_verify	ECDSA	signature	verify		curve=set-elsewhere;hash=set-elsewhere	symbol
-openssl/ec.h	ECDSA_sign	ECDSA	signature	sign		curve=set-elsewhere;hash=set-elsewhere	symbol
-openssl/ec.h	ECDSA_sign_ex	ECDSA	signature	sign		curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_do_sign	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_do_sign_ex	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_do_verify	ECDSA	signature	verify		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_sign	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_sign_ex	ECDSA	signature	sign		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
 openssl/ec.h	ECDSA_sign_setup	ECDSA	signature			curve=set-elsewhere	symbol
 openssl/ec.h	ECDSA_size	ECDSA	signature	inspect		curve=set-elsewhere	symbol
-openssl/ec.h	ECDSA_verify	ECDSA	signature	verify		curve=set-elsewhere;hash=set-elsewhere	symbol
+openssl/ec.h	ECDSA_verify	ECDSA	signature	verify		primitive=signature;curve=set-elsewhere;hash=set-elsewhere	symbol
 openssl/ec.h	ECPARAMETERS	EC	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 openssl/ec.h	ECPARAMETERS_free	EC	domain parameters			curve=set-elsewhere;related_material=domain-parameters	symbol
 openssl/ec.h	ECPARAMETERS_it		library				symbol
@@ -7515,15 +7515,15 @@ openssl/rsa.h	RSA_set_ex_data	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_set_flags	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_set_method	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_setup_blinding	RSA				key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_sign	RSASSA-PKCS1	signature	sign		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-openssl/rsa.h	RSA_sign_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	sign		key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_sign	RSASSA-PKCS1	signature	sign		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+openssl/rsa.h	RSA_sign_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	sign		primitive=signature;key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_size	RSA		inspect		key_bits=set-elsewhere	symbol
 openssl/rsa.h	RSA_test_flags	RSA				key_bits=set-elsewhere	default
 openssl/rsa.h	RSA_up_ref	RSA				key_bits=set-elsewhere	default
-openssl/rsa.h	RSA_verify	RSASSA-PKCS1	signature	verify		key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
-openssl/rsa.h	RSA_verify_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	verify		key_bits=set-elsewhere	symbol
-openssl/rsa.h	RSA_verify_PKCS1_PSS	RSASSA-PSS	signature	verify		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
-openssl/rsa.h	RSA_verify_PKCS1_PSS_mgf1	RSASSA-PSS	signature	verify		key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/rsa.h	RSA_verify	RSASSA-PKCS1	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:1	symbol
+openssl/rsa.h	RSA_verify_ASN1_OCTET_STRING	RSASSA-PKCS1	signature	verify		primitive=signature;key_bits=set-elsewhere	symbol
+openssl/rsa.h	RSA_verify_PKCS1_PSS	RSASSA-PSS	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
+openssl/rsa.h	RSA_verify_PKCS1_PSS_mgf1	RSASSA-PSS	signature	verify		primitive=signature;key_bits=set-elsewhere;hash=selected-by-argument:3	symbol
 openssl/rsa.h	d2i_RSAPrivateKey	RSA	private key	parse		key_bits=set-elsewhere;related_material=private-key;material_format=pkcs1	symbol
 openssl/rsa.h	d2i_RSAPublicKey	RSA	public key	parse		key_bits=set-elsewhere;related_material=public-key;material_format=pkcs1	symbol
 openssl/rsa.h	d2i_RSA_OAEP_PARAMS	RSAES-OAEP	public-key encryption	parse		hash=set-elsewhere;material_format=der	symbol

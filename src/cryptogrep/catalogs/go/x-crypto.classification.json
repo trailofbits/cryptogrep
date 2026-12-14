@@ -1356,6 +1356,7 @@
                     "operation": "inspect"
                 },
                 "Sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -1364,6 +1365,7 @@
                     "operation": "inspect"
                 },
                 "Verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 }
@@ -1522,6 +1524,7 @@
                     "operation": "generate-key"
                 },
                 "Open": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify",
                     "note": "verifies a signed message and returns the message"
@@ -1531,6 +1534,7 @@
                     "operation": "inspect"
                 },
                 "Sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 }
@@ -1866,6 +1870,7 @@
                         "operation": "derive-key"
                     },
                     {
+                        "primitive": "signature",
                         "algorithm": "DSA",
                         "key_bits": {
                             "unknown": "set-elsewhere"
@@ -1991,6 +1996,7 @@
                     "note": "OTR's key encoding"
                 },
                 "PrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1999,6 +2005,7 @@
                     "note": "signs a digest the caller computed"
                 },
                 "PrivateKey.Verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -2043,6 +2050,7 @@
                     "note": "OTR's key encoding"
                 },
                 "PublicKey.Verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -2851,6 +2859,7 @@
                     "operation": "inspect"
                 },
                 "CompositePrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "note": "ML-DSA-44 with Ed25519 (ssh-mldsa44-ed25519)",
                     "operation": "sign"

@@ -161,25 +161,25 @@ cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.parameters	DSA	domai
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.private_bytes	DSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.private_numbers	DSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.public_key	DSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.sign	DSA	signature	sign		key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKey.sign	DSA	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization	DSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.parameters	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.private_bytes	DSA	private key	serialize		key_bits=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.private_numbers	DSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.public_key	DSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.sign	DSA	signature	sign		key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateKeyWithSerialization.sign	DSA	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateNumbers	DSA	private key			key_bits=runtime-value;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPrivateNumbers.private_key	DSA	private key	parse		key_bits=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey	DSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.parameters	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.public_bytes	DSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.public_numbers	DSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.verify	DSA	signature	verify		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKey.verify	DSA	signature	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization	DSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.parameters	DSA	domain parameters	inspect		key_bits=selected-by-receiver;related_material=domain-parameters	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.public_bytes	DSA	public key	serialize		key_bits=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.public_numbers	DSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.verify	DSA	signature	verify		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicKeyWithSerialization.verify	DSA	signature	verify		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicNumbers	DSA	public key			key_bits=runtime-value;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	DSAPublicNumbers.public_key	DSA	public key	parse		key_bits=selected-by-receiver;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.dsa	generate_parameters	DSA	domain parameters	generate-key		key_bits=selected-by-argument:1;related_material=domain-parameters	symbol
@@ -198,25 +198,25 @@ cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.exchange	EC
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.private_bytes	EC	private key	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.private_numbers	EC	private key	inspect		curve=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.public_key	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.sign	ECDSA	signature	sign		curve=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKey.sign	ECDSA	signature	sign		primitive=signature;curve=selected-by-receiver;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization	EC	private key			curve=set-elsewhere;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.exchange	ECDH	key agreement	derive-key		curve=selected-by-receiver	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.private_bytes	EC	private key	serialize		curve=selected-by-receiver;related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.private_numbers	EC	private key	inspect		curve=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.public_key	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.sign	ECDSA	signature	sign		curve=selected-by-receiver;hash=selected-by-argument:2	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateKeyWithSerialization.sign	ECDSA	signature	sign		primitive=signature;curve=selected-by-receiver;hash=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateNumbers	EC	private key			curve=selected-by-argument:2;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePrivateNumbers.private_key	EC	private key	parse		curve=selected-by-receiver;related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey	EC	public key			curve=set-elsewhere;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.from_encoded_point	EC	public key	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.public_bytes	EC	public key	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.public_numbers	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.verify	ECDSA	signature	verify		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKey.verify	ECDSA	signature	verify		primitive=signature;curve=selected-by-receiver;hash=selected-by-argument:3	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization	EC	public key			curve=set-elsewhere;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.from_encoded_point	EC	public key	parse		curve=selected-by-argument:1;related_material=public-key;material_format=sec1	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.public_bytes	EC	public key	serialize		curve=selected-by-receiver;related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.public_numbers	EC	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.verify	ECDSA	signature	verify		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
+cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicKeyWithSerialization.verify	ECDSA	signature	verify		primitive=signature;curve=selected-by-receiver;hash=selected-by-argument:3	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicNumbers	EC	public key			curve=selected-by-argument:3;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurvePublicNumbers.public_key	EC	public key	parse		curve=selected-by-receiver;related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ec	EllipticCurveSignatureAlgorithm	ECDSA	signature			curve=set-elsewhere;hash=set-elsewhere	symbol
@@ -235,66 +235,66 @@ cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.generate	Ed2
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.private_bytes	Ed25519	private key	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.private_bytes_raw	Ed25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.public_key	Ed25519	public key	inspect	128	related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.sign	Ed25519	signature	sign	128		symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PrivateKey.sign	Ed25519	signature	sign	128	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey	Ed25519	public key		128	related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.from_public_bytes	Ed25519	public key	parse	128	related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.public_bytes	Ed25519	public key	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.public_bytes_raw	Ed25519	public key	serialize	128	related_material=public-key;material_format=raw	symbol
-cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.verify	Ed25519	signature	verify	128		symbol
+cryptography.hazmat.primitives.asymmetric.ed25519	Ed25519PublicKey.verify	Ed25519	signature	verify	128	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey	Ed448	private key		224	related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.from_private_bytes	Ed448	private key	parse	224	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.generate	Ed448	signature	generate-key	224		symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.private_bytes	Ed448	private key	serialize	224	related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.private_bytes_raw	Ed448	private key	serialize	224	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.public_key	Ed448	public key	inspect	224	related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.sign	Ed448	signature	sign	224		symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PrivateKey.sign	Ed448	signature	sign	224	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey	Ed448	public key		224	related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.from_public_bytes	Ed448	public key	parse	224	related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.public_bytes	Ed448	public key	serialize	224	related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.public_bytes_raw	Ed448	public key	serialize	224	related_material=public-key;material_format=raw	symbol
-cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.verify	Ed448	signature	verify	224		symbol
+cryptography.hazmat.primitives.asymmetric.ed448	Ed448PublicKey.verify	Ed448	signature	verify	224	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey	ML-DSA-44	private key		128	related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.from_seed_bytes	ML-DSA-44	private key	parse	128	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.generate	ML-DSA-44	signature	generate-key	128		symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.private_bytes	ML-DSA-44	private key	serialize	128	related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.private_bytes_raw	ML-DSA-44	seed	serialize	128	related_material=seed;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.public_key	ML-DSA-44	public key	inspect	128	related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign	ML-DSA-44	signature	sign	128		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign_mu	ML-DSA-44	signature	sign	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign	ML-DSA-44	signature	sign	128	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PrivateKey.sign_mu	ML-DSA-44	signature	sign	128	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey	ML-DSA-44	public key		128	related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.from_public_bytes	ML-DSA-44	public key	parse	128	related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.public_bytes	ML-DSA-44	public key	serialize	128	related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.public_bytes_raw	ML-DSA-44	public key	serialize	128	related_material=public-key;material_format=raw	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify	ML-DSA-44	signature	verify	128		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify_mu	ML-DSA-44	signature	verify	128		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify	ML-DSA-44	signature	verify	128	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA44PublicKey.verify_mu	ML-DSA-44	signature	verify	128	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey	ML-DSA-65	private key		192	related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.from_seed_bytes	ML-DSA-65	private key	parse	192	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.generate	ML-DSA-65	signature	generate-key	192		symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.private_bytes	ML-DSA-65	private key	serialize	192	related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.private_bytes_raw	ML-DSA-65	seed	serialize	192	related_material=seed;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.public_key	ML-DSA-65	public key	inspect	192	related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign	ML-DSA-65	signature	sign	192		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign_mu	ML-DSA-65	signature	sign	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign	ML-DSA-65	signature	sign	192	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PrivateKey.sign_mu	ML-DSA-65	signature	sign	192	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey	ML-DSA-65	public key		192	related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.from_public_bytes	ML-DSA-65	public key	parse	192	related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.public_bytes	ML-DSA-65	public key	serialize	192	related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.public_bytes_raw	ML-DSA-65	public key	serialize	192	related_material=public-key;material_format=raw	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify	ML-DSA-65	signature	verify	192		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify_mu	ML-DSA-65	signature	verify	192		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify	ML-DSA-65	signature	verify	192	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA65PublicKey.verify_mu	ML-DSA-65	signature	verify	192	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey	ML-DSA-87	private key		256	related_material=private-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.from_seed_bytes	ML-DSA-87	private key	parse	256	related_material=private-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.generate	ML-DSA-87	signature	generate-key	256		symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.private_bytes	ML-DSA-87	private key	serialize	256	related_material=private-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.private_bytes_raw	ML-DSA-87	seed	serialize	256	related_material=seed;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.public_key	ML-DSA-87	public key	inspect	256	related_material=public-key	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign	ML-DSA-87	signature	sign	256		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign_mu	ML-DSA-87	signature	sign	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign	ML-DSA-87	signature	sign	256	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PrivateKey.sign_mu	ML-DSA-87	signature	sign	256	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey	ML-DSA-87	public key		256	related_material=public-key	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.from_public_bytes	ML-DSA-87	public key	parse	256	related_material=public-key;material_format=raw	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.public_bytes	ML-DSA-87	public key	serialize	256	related_material=public-key;material_format=selected-by-argument:2	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.public_bytes_raw	ML-DSA-87	public key	serialize	256	related_material=public-key;material_format=raw	symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify	ML-DSA-87	signature	verify	256		symbol
-cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify_mu	ML-DSA-87	signature	verify	256		symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify	ML-DSA-87	signature	verify	256	primitive=signature	symbol
+cryptography.hazmat.primitives.asymmetric.mldsa	MLDSA87PublicKey.verify_mu	ML-DSA-87	signature	verify	256	primitive=signature	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher		signature			primitive=signature;algorithm=selected-by-argument:1	symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher.copy		library				symbol
 cryptography.hazmat.primitives.asymmetric.mldsa	MLDSAMuHasher.finalize		signature	hash		primitive=signature;algorithm=selected-by-receiver	symbol

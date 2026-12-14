@@ -984,6 +984,7 @@
                     "operation": "inspect"
                 },
                 "DSAPrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1048,6 +1049,7 @@
                     "operation": "inspect"
                 },
                 "DSAPrivateKeyWithSerialization.sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1122,6 +1124,7 @@
                     "operation": "inspect"
                 },
                 "DSAPublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1177,6 +1180,7 @@
                     "operation": "inspect"
                 },
                 "DSAPublicKeyWithSerialization.verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-receiver"
@@ -1346,6 +1350,7 @@
                     "operation": "inspect"
                 },
                 "EllipticCurvePrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1408,6 +1413,7 @@
                     "operation": "inspect"
                 },
                 "EllipticCurvePrivateKeyWithSerialization.sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1485,6 +1491,7 @@
                     "operation": "inspect"
                 },
                 "EllipticCurvePublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1542,6 +1549,7 @@
                     "operation": "inspect"
                 },
                 "EllipticCurvePublicKeyWithSerialization.verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1690,6 +1698,7 @@
                     "operation": "inspect"
                 },
                 "Ed25519PrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -1728,6 +1737,7 @@
                     "material_format": "raw"
                 },
                 "Ed25519PublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 }
@@ -1781,6 +1791,7 @@
                     "operation": "inspect"
                 },
                 "Ed448PrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "sign"
                 },
@@ -1819,6 +1830,7 @@
                     "material_format": "raw"
                 },
                 "Ed448PublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "verify"
                 }
@@ -1873,10 +1885,12 @@
                     "operation": "inspect"
                 },
                 "MLDSA44PrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "operation": "sign"
                 },
                 "MLDSA44PrivateKey.sign_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "operation": "sign",
                     "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
@@ -1916,10 +1930,12 @@
                     "material_format": "raw"
                 },
                 "MLDSA44PublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "operation": "verify"
                 },
                 "MLDSA44PublicKey.verify_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-44",
                     "operation": "verify",
                     "note": "verifies a signature over an external mu (FIPS 204)"
@@ -1970,10 +1986,12 @@
                     "operation": "inspect"
                 },
                 "MLDSA65PrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "sign"
                 },
                 "MLDSA65PrivateKey.sign_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "sign",
                     "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
@@ -2013,10 +2031,12 @@
                     "material_format": "raw"
                 },
                 "MLDSA65PublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "verify"
                 },
                 "MLDSA65PublicKey.verify_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "verify",
                     "note": "verifies a signature over an external mu (FIPS 204)"
@@ -2067,10 +2087,12 @@
                     "operation": "inspect"
                 },
                 "MLDSA87PrivateKey.sign": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "sign"
                 },
                 "MLDSA87PrivateKey.sign_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "sign",
                     "note": "signs an external mu (FIPS 204) from MLDSAMuHasher"
@@ -2110,10 +2132,12 @@
                     "material_format": "raw"
                 },
                 "MLDSA87PublicKey.verify": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "verify"
                 },
                 "MLDSA87PublicKey.verify_mu": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "verify",
                     "note": "verifies a signature over an external mu (FIPS 204)"

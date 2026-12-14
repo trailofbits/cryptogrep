@@ -78,9 +78,9 @@ CryptoKit	Curve25519.Signing	Ed25519	signature		128		symbol
 CryptoKit	Curve25519.Signing.PrivateKey	Ed25519	private key		128	related_material=private-key	symbol
 CryptoKit	Curve25519.Signing.PrivateKey.publicKey	Ed25519	public key	inspect	128	related_material=public-key	symbol
 CryptoKit	Curve25519.Signing.PrivateKey.rawRepresentation	Ed25519	private key	serialize	128	related_material=private-key;material_format=raw	symbol
-CryptoKit	Curve25519.Signing.PrivateKey.signature	Ed25519	signature	sign	128		symbol
+CryptoKit	Curve25519.Signing.PrivateKey.signature	Ed25519	signature	sign	128	primitive=signature	symbol
 CryptoKit	Curve25519.Signing.PublicKey	Ed25519	public key		128	related_material=public-key	symbol
-CryptoKit	Curve25519.Signing.PublicKey.isValidSignature	Ed25519	signature	verify	128		symbol
+CryptoKit	Curve25519.Signing.PublicKey.isValidSignature	Ed25519	signature	verify	128	primitive=signature	symbol
 CryptoKit	Curve25519.Signing.PublicKey.rawRepresentation	Ed25519	public key	serialize	128	related_material=public-key;material_format=raw	symbol
 CryptoKit	DiffieHellmanKeyAgreement		private key			algorithm=set-elsewhere;curve=set-elsewhere;related_material=private-key	symbol
 CryptoKit	DiffieHellmanKeyAgreement.publicKey		public key	inspect		algorithm=selected-by-receiver;curve=selected-by-receiver;related_material=public-key	symbol
@@ -260,18 +260,18 @@ CryptoKit	MLDSA65.PrivateKey	ML-DSA-65	private key		192	related_material=private
 CryptoKit	MLDSA65.PrivateKey.integrityCheckedRepresentation	ML-DSA-65	private key	serialize	192	related_material=private-key	symbol
 CryptoKit	MLDSA65.PrivateKey.publicKey	ML-DSA-65	public key	inspect	192	related_material=public-key	symbol
 CryptoKit	MLDSA65.PrivateKey.seedRepresentation	ML-DSA-65	seed	serialize	192	related_material=seed;material_format=raw	symbol
-CryptoKit	MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192		symbol
+CryptoKit	MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192	primitive=signature	symbol
 CryptoKit	MLDSA65.PublicKey	ML-DSA-65	public key		192	related_material=public-key	symbol
-CryptoKit	MLDSA65.PublicKey.isValidSignature	ML-DSA-65	signature	verify	192		symbol
+CryptoKit	MLDSA65.PublicKey.isValidSignature	ML-DSA-65	signature	verify	192	primitive=signature	symbol
 CryptoKit	MLDSA65.PublicKey.rawRepresentation	ML-DSA-65	public key	serialize	192	related_material=public-key;material_format=raw	symbol
 CryptoKit	MLDSA87	ML-DSA-87	signature		256		symbol
 CryptoKit	MLDSA87.PrivateKey	ML-DSA-87	private key		256	related_material=private-key	symbol
 CryptoKit	MLDSA87.PrivateKey.integrityCheckedRepresentation	ML-DSA-87	private key	serialize	256	related_material=private-key	symbol
 CryptoKit	MLDSA87.PrivateKey.publicKey	ML-DSA-87	public key	inspect	256	related_material=public-key	symbol
 CryptoKit	MLDSA87.PrivateKey.seedRepresentation	ML-DSA-87	seed	serialize	256	related_material=seed;material_format=raw	symbol
-CryptoKit	MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256		symbol
+CryptoKit	MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256	primitive=signature	symbol
 CryptoKit	MLDSA87.PublicKey	ML-DSA-87	public key		256	related_material=public-key	symbol
-CryptoKit	MLDSA87.PublicKey.isValidSignature	ML-DSA-87	signature	verify	256		symbol
+CryptoKit	MLDSA87.PublicKey.isValidSignature	ML-DSA-87	signature	verify	256	primitive=signature	symbol
 CryptoKit	MLDSA87.PublicKey.rawRepresentation	ML-DSA-87	public key	serialize	256	related_material=public-key;material_format=raw	symbol
 CryptoKit	MLKEM1024	ML-KEM-1024	KEM		256		symbol
 CryptoKit	MLKEM1024.OneTimePrivateKey	ML-KEM-1024	private key		256	related_material=private-key	symbol
@@ -370,13 +370,13 @@ CryptoKit	P256.Signing.PrivateKey.derRepresentation	ECDSA-P-256	private key	seri
 CryptoKit	P256.Signing.PrivateKey.pemRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=pem	symbol
 CryptoKit	P256.Signing.PrivateKey.publicKey	ECDSA-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.Signing.PrivateKey.rawRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
-CryptoKit	P256.Signing.PrivateKey.signature	ECDSA-P-256	signature	sign	128	curve=P-256;hash=selected-by-argument:1	symbol
+CryptoKit	P256.Signing.PrivateKey.signature	ECDSA-P-256	signature	sign	128	primitive=signature;curve=P-256;hash=selected-by-argument:1	symbol
 CryptoKit	P256.Signing.PrivateKey.x963Representation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key;material_format=raw	symbol
 CryptoKit	P256.Signing.PublicKey	ECDSA-P-256	public key		128	curve=P-256;related_material=public-key	symbol
 CryptoKit	P256.Signing.PublicKey.compactRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
 CryptoKit	P256.Signing.PublicKey.compressedRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
 CryptoKit	P256.Signing.PublicKey.derRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=spki	symbol
-CryptoKit	P256.Signing.PublicKey.isValidSignature	ECDSA-P-256	signature	verify	128	curve=P-256;hash=selected-by-argument:2	symbol
+CryptoKit	P256.Signing.PublicKey.isValidSignature	ECDSA-P-256	signature	verify	128	primitive=signature;curve=P-256;hash=selected-by-argument:2	symbol
 CryptoKit	P256.Signing.PublicKey.pemRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=pem	symbol
 CryptoKit	P256.Signing.PublicKey.rawRepresentation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=raw	symbol
 CryptoKit	P256.Signing.PublicKey.x963Representation	ECDSA-P-256	public key	serialize	128	curve=P-256;related_material=public-key;material_format=sec1	symbol
@@ -424,13 +424,13 @@ CryptoKit	P384.Signing.PrivateKey.derRepresentation	ECDSA-P-384	private key	seri
 CryptoKit	P384.Signing.PrivateKey.pemRepresentation	ECDSA-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=pem	symbol
 CryptoKit	P384.Signing.PrivateKey.publicKey	ECDSA-P-384	public key	inspect	192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.Signing.PrivateKey.rawRepresentation	ECDSA-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
-CryptoKit	P384.Signing.PrivateKey.signature	ECDSA-P-384	signature	sign	192	curve=P-384;hash=selected-by-argument:1	symbol
+CryptoKit	P384.Signing.PrivateKey.signature	ECDSA-P-384	signature	sign	192	primitive=signature;curve=P-384;hash=selected-by-argument:1	symbol
 CryptoKit	P384.Signing.PrivateKey.x963Representation	ECDSA-P-384	private key	serialize	192	curve=P-384;related_material=private-key;material_format=raw	symbol
 CryptoKit	P384.Signing.PublicKey	ECDSA-P-384	public key		192	curve=P-384;related_material=public-key	symbol
 CryptoKit	P384.Signing.PublicKey.compactRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
 CryptoKit	P384.Signing.PublicKey.compressedRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=sec1	symbol
 CryptoKit	P384.Signing.PublicKey.derRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=spki	symbol
-CryptoKit	P384.Signing.PublicKey.isValidSignature	ECDSA-P-384	signature	verify	192	curve=P-384;hash=selected-by-argument:2	symbol
+CryptoKit	P384.Signing.PublicKey.isValidSignature	ECDSA-P-384	signature	verify	192	primitive=signature;curve=P-384;hash=selected-by-argument:2	symbol
 CryptoKit	P384.Signing.PublicKey.pemRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=pem	symbol
 CryptoKit	P384.Signing.PublicKey.rawRepresentation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=raw	symbol
 CryptoKit	P384.Signing.PublicKey.x963Representation	ECDSA-P-384	public key	serialize	192	curve=P-384;related_material=public-key;material_format=sec1	symbol
@@ -487,13 +487,13 @@ CryptoKit	P521.Signing.PrivateKey.derRepresentation	ECDSA-P-521	private key	seri
 CryptoKit	P521.Signing.PrivateKey.pemRepresentation	ECDSA-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=pem	symbol
 CryptoKit	P521.Signing.PrivateKey.publicKey	ECDSA-P-521	public key	inspect	256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.Signing.PrivateKey.rawRepresentation	ECDSA-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
-CryptoKit	P521.Signing.PrivateKey.signature	ECDSA-P-521	signature	sign	256	curve=P-521;hash=selected-by-argument:1	symbol
+CryptoKit	P521.Signing.PrivateKey.signature	ECDSA-P-521	signature	sign	256	primitive=signature;curve=P-521;hash=selected-by-argument:1	symbol
 CryptoKit	P521.Signing.PrivateKey.x963Representation	ECDSA-P-521	private key	serialize	256	curve=P-521;related_material=private-key;material_format=raw	symbol
 CryptoKit	P521.Signing.PublicKey	ECDSA-P-521	public key		256	curve=P-521;related_material=public-key	symbol
 CryptoKit	P521.Signing.PublicKey.compactRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=raw	symbol
 CryptoKit	P521.Signing.PublicKey.compressedRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=sec1	symbol
 CryptoKit	P521.Signing.PublicKey.derRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=spki	symbol
-CryptoKit	P521.Signing.PublicKey.isValidSignature	ECDSA-P-521	signature	verify	256	curve=P-521;hash=selected-by-argument:2	symbol
+CryptoKit	P521.Signing.PublicKey.isValidSignature	ECDSA-P-521	signature	verify	256	primitive=signature;curve=P-521;hash=selected-by-argument:2	symbol
 CryptoKit	P521.Signing.PublicKey.pemRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=pem	symbol
 CryptoKit	P521.Signing.PublicKey.rawRepresentation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=raw	symbol
 CryptoKit	P521.Signing.PublicKey.x963Representation	ECDSA-P-521	public key	serialize	256	curve=P-521;related_material=public-key;material_format=sec1	symbol
@@ -643,12 +643,12 @@ CryptoKit	SecureEnclave.MLDSA65	ML-DSA-65	signature		192		symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey	ML-DSA-65	private key		192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey.dataRepresentation	ML-DSA-65	private key	serialize	192	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA65.PrivateKey.publicKey	ML-DSA-65	public key	inspect	192	related_material=public-key	symbol
-CryptoKit	SecureEnclave.MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192		symbol
+CryptoKit	SecureEnclave.MLDSA65.PrivateKey.signature	ML-DSA-65	signature	sign	192	primitive=signature	symbol
 CryptoKit	SecureEnclave.MLDSA87	ML-DSA-87	signature		256		symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey	ML-DSA-87	private key		256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey.dataRepresentation	ML-DSA-87	private key	serialize	256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLDSA87.PrivateKey.publicKey	ML-DSA-87	public key	inspect	256	related_material=public-key	symbol
-CryptoKit	SecureEnclave.MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256		symbol
+CryptoKit	SecureEnclave.MLDSA87.PrivateKey.signature	ML-DSA-87	signature	sign	256	primitive=signature	symbol
 CryptoKit	SecureEnclave.MLKEM1024	ML-KEM-1024	KEM		256		symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey	ML-KEM-1024	private key		256	related_material=private-key	symbol
 CryptoKit	SecureEnclave.MLKEM1024.PrivateKey.PublicKey	ML-KEM-1024	public key		256	related_material=public-key	symbol
@@ -687,7 +687,7 @@ CryptoKit	SecureEnclave.P256.Signing	ECDSA-P-256	signature		128	curve=P-256	symb
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey	ECDSA-P-256	private key		128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey.dataRepresentation	ECDSA-P-256	private key	serialize	128	curve=P-256;related_material=private-key	symbol
 CryptoKit	SecureEnclave.P256.Signing.PrivateKey.publicKey	ECDSA-P-256	public key	inspect	128	curve=P-256;related_material=public-key	symbol
-CryptoKit	SecureEnclave.P256.Signing.PrivateKey.signature	ECDSA-P-256	signature	sign	128	curve=P-256;hash=selected-by-argument:1	symbol
+CryptoKit	SecureEnclave.P256.Signing.PrivateKey.signature	ECDSA-P-256	signature	sign	128	primitive=signature;curve=P-256;hash=selected-by-argument:1	symbol
 CryptoKit	SecureEnclave.isAvailable		library				symbol
 CryptoKit	SharedSecret		shared secret			related_material=shared-secret	symbol
 CryptoKit	SharedSecret.description		shared secret	inspect		related_material=shared-secret	symbol

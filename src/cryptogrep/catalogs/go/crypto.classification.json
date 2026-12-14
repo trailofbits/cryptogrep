@@ -710,6 +710,7 @@
                     "note": "generates domain parameters"
                 },
                 "Sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -721,6 +722,7 @@
                     "operation": "sign"
                 },
                 "Verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -784,6 +786,7 @@
             "version": "go1.27.5",
             "prefixes": {
                 "Sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -795,6 +798,7 @@
                     "operation": "sign"
                 },
                 "Verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -893,6 +897,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -1050,10 +1055,12 @@
                     "operation": "generate-key"
                 },
                 "Sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
                 "Verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 },
@@ -1089,6 +1096,7 @@
                     "operation": "serialize"
                 },
                 "PrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -1120,6 +1128,7 @@
                     "operation": "inspect"
                 },
                 "VerifyWithOptions": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 }
@@ -1476,6 +1485,7 @@
                     }
                 },
                 "SignPKCS1v15": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1488,6 +1498,7 @@
                     "operation": "sign"
                 },
                 "VerifyPKCS1v15": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1500,6 +1511,7 @@
                     "operation": "verify"
                 },
                 "SignPSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1512,6 +1524,7 @@
                     "operation": "sign"
                 },
                 "VerifyPSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -1744,6 +1757,7 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": [
                         "RSASSA-PKCS1",
                         "RSASSA-PSS"
@@ -5048,10 +5062,12 @@
                     "operation": "inspect"
                 },
                 "PrivateKey.Sign": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign"
                 },
                 "PrivateKey.SignDeterministic": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign"
                 },
@@ -5081,6 +5097,7 @@
                     "operation": "inspect"
                 },
                 "Verify": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "verify"
                 },

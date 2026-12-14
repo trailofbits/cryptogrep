@@ -177,7 +177,7 @@ CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Rand
 CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized	RSABSSA-SHA-384	signature			hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey._createFromNumbers	RSABSSA-SHA-384	private key	parse		key_bits=runtime-value;hash=SHA-384;related_material=private-key	symbol
-CryptoExtras	_RSA.BlindSigning.PrivateKey.blindSignature	RSABSSA-SHA-384	signature	sign		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PrivateKey.blindSignature	RSABSSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.derRepresentation	RSABSSA-SHA-384	private key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key;material_format=pkcs1	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.keySizeInBits	RSABSSA-SHA-384	private key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key	symbol
 CryptoExtras	_RSA.BlindSigning.PrivateKey.pemRepresentation	RSABSSA-SHA-384	private key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=private-key;material_format=pem	symbol
@@ -196,7 +196,7 @@ CryptoExtras	_RSA.BlindSigning.PublicKey.blind	RSABSSA-SHA-384	signature	blind		
 CryptoExtras	_RSA.BlindSigning.PublicKey.derRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=spki	symbol
 CryptoExtras	_RSA.BlindSigning.PublicKey.finalize	RSABSSA-SHA-384	signature	finalize		key_bits=selected-by-receiver;hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PublicKey.getKeyPrimitives	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
-CryptoExtras	_RSA.BlindSigning.PublicKey.isValidSignature	RSABSSA-SHA-384	signature	verify		key_bits=selected-by-receiver;hash=SHA-384	symbol
+CryptoExtras	_RSA.BlindSigning.PublicKey.isValidSignature	RSABSSA-SHA-384	signature	verify		primitive=signature;key_bits=selected-by-receiver;hash=SHA-384	symbol
 CryptoExtras	_RSA.BlindSigning.PublicKey.keySizeInBits	RSABSSA-SHA-384	public key	inspect		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key	symbol
 CryptoExtras	_RSA.BlindSigning.PublicKey.pemRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=pem	symbol
 CryptoExtras	_RSA.BlindSigning.PublicKey.pkcs1DERRepresentation	RSABSSA-SHA-384	public key	serialize		key_bits=selected-by-receiver;hash=SHA-384;related_material=public-key;material_format=pkcs1	symbol

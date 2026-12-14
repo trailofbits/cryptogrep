@@ -1260,6 +1260,7 @@
                     "note": "builds the key from n, e and d"
                 },
                 "_RSA.BlindSigning.PrivateKey.blindSignature": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "key_bits": {
@@ -1426,6 +1427,7 @@
                     "note": "returns the modulus and public exponent"
                 },
                 "_RSA.BlindSigning.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "RSABSSA",
                     "hash": "SHA-384",
                     "key_bits": {

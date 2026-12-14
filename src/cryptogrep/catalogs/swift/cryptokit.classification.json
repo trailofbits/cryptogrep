@@ -463,6 +463,7 @@
                     "material_format": "raw"
                 },
                 "Curve25519.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -472,6 +473,7 @@
                     "algorithm": "Ed25519"
                 },
                 "Curve25519.Signing.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 },
@@ -1687,6 +1689,7 @@
                     "material_format": "raw"
                 },
                 "MLDSA65.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "sign"
                 },
@@ -1696,6 +1699,7 @@
                     "algorithm": "ML-DSA-65"
                 },
                 "MLDSA65.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "verify"
                 },
@@ -1736,6 +1740,7 @@
                     "material_format": "raw"
                 },
                 "MLDSA87.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "sign"
                 },
@@ -1745,6 +1750,7 @@
                     "algorithm": "ML-DSA-87"
                 },
                 "MLDSA87.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "verify"
                 },
@@ -2389,6 +2395,7 @@
                     "material_format": "raw"
                 },
                 "P256.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "operation": "sign",
@@ -2439,6 +2446,7 @@
                     "material_format": "spki"
                 },
                 "P256.Signing.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "operation": "verify",
@@ -2804,6 +2812,7 @@
                     "material_format": "raw"
                 },
                 "P384.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "operation": "sign",
@@ -2854,6 +2863,7 @@
                     "material_format": "spki"
                 },
                 "P384.Signing.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-384",
                     "operation": "verify",
@@ -3289,6 +3299,7 @@
                     "material_format": "raw"
                 },
                 "P521.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "operation": "sign",
@@ -3339,6 +3350,7 @@
                     "material_format": "spki"
                 },
                 "P521.Signing.PublicKey.isValidSignature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-521",
                     "operation": "verify",
@@ -4042,6 +4054,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLDSA65.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-65",
                     "operation": "sign",
                     "note": "the key is in the Secure Enclave"
@@ -4071,6 +4084,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.MLDSA87.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA-87",
                     "operation": "sign",
                     "note": "the key is in the Secure Enclave"
@@ -4338,6 +4352,7 @@
                     "note": "the key is in the Secure Enclave"
                 },
                 "SecureEnclave.P256.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": "P-256",
                     "operation": "sign",

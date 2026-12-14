@@ -4777,6 +4777,7 @@
                     "operation": "inspect"
                 },
                 "DSA_do_sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4787,6 +4788,7 @@
                     "operation": "sign"
                 },
                 "DSA_do_verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4868,6 +4870,7 @@
                     "operation": "inspect"
                 },
                 "DSA_sign": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -4892,6 +4895,7 @@
                     "operation": "inspect"
                 },
                 "DSA_verify": {
+                    "primitive": "signature",
                     "algorithm": "DSA",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -5154,6 +5158,7 @@
                     "algorithm": "ECDSA"
                 },
                 "ECDSA_do_sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5164,6 +5169,7 @@
                     "operation": "sign"
                 },
                 "ECDSA_do_sign_ex": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5174,6 +5180,7 @@
                     "operation": "sign"
                 },
                 "ECDSA_do_verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5184,6 +5191,7 @@
                     "operation": "verify"
                 },
                 "ECDSA_sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5194,6 +5202,7 @@
                     "operation": "sign"
                 },
                 "ECDSA_sign_ex": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -5218,6 +5227,7 @@
                     "operation": "inspect"
                 },
                 "ECDSA_verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "set-elsewhere"
@@ -19645,6 +19655,7 @@
                     "note": "sets up blinding for private-key operations"
                 },
                 "RSA_sign": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19656,6 +19667,7 @@
                     "operation": "sign"
                 },
                 "RSA_sign_ASN1_OCTET_STRING": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19671,6 +19683,7 @@
                     "operation": "inspect"
                 },
                 "RSA_verify": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19682,6 +19695,7 @@
                     "operation": "verify"
                 },
                 "RSA_verify_ASN1_OCTET_STRING": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19690,6 +19704,7 @@
                     "note": "verifies an OCTET STRING instead of a DigestInfo"
                 },
                 "RSA_verify_PKCS1_PSS": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"
@@ -19701,6 +19716,7 @@
                     "operation": "verify"
                 },
                 "RSA_verify_PKCS1_PSS_mgf1": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "set-elsewhere"

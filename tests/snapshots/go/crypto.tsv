@@ -97,8 +97,8 @@ crypto/dsa	ParameterSizes	DSA	signature			key_bits=set-elsewhere	default
 crypto/dsa	Parameters	DSA	domain parameters			key_bits=set-elsewhere;related_material=domain-parameters	symbol
 crypto/dsa	PrivateKey	DSA	private key			key_bits=set-elsewhere;related_material=private-key	symbol
 crypto/dsa	PublicKey	DSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
-crypto/dsa	Sign	DSA	signature	sign		key_bits=selected-by-argument:2;hash=set-elsewhere	symbol
-crypto/dsa	Verify	DSA	signature	verify		key_bits=selected-by-argument:1;hash=set-elsewhere	symbol
+crypto/dsa	Sign	DSA	signature	sign		primitive=signature;key_bits=selected-by-argument:2;hash=set-elsewhere	symbol
+crypto/dsa	Verify	DSA	signature	verify		primitive=signature;key_bits=selected-by-argument:1;hash=set-elsewhere	symbol
 crypto/ecdh	Curve	ECDH	domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdh	Curve.GenerateKey	ECDH	private key	generate-key		curve=selected-by-receiver;related_material=private-key	symbol
 crypto/ecdh	Curve.NewPrivateKey	ECDH	private key	parse		curve=selected-by-receiver;related_material=private-key;material_format=raw	symbol
@@ -137,7 +137,7 @@ crypto/ecdsa	PrivateKey.Params		domain parameters	inspect		curve=selected-by-rec
 crypto/ecdsa	PrivateKey.Public	ECDSA	public key	inspect		curve=selected-by-receiver;related_material=public-key	symbol
 crypto/ecdsa	PrivateKey.ScalarBaseMult		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdsa	PrivateKey.ScalarMult		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
-crypto/ecdsa	PrivateKey.Sign	ECDSA	signature	sign		curve=selected-by-receiver;hash=selected-by-argument:3	symbol
+crypto/ecdsa	PrivateKey.Sign	ECDSA	signature	sign		primitive=signature;curve=selected-by-receiver;hash=selected-by-argument:3	symbol
 crypto/ecdsa	PublicKey	ECDSA	public key			curve=set-elsewhere;related_material=public-key	symbol
 crypto/ecdsa	PublicKey.Add		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdsa	PublicKey.Bytes	ECDSA	public key	serialize		curve=selected-by-receiver;related_material=public-key;material_format=sec1	symbol
@@ -148,10 +148,10 @@ crypto/ecdsa	PublicKey.IsOnCurve		domain parameters	validate		curve=selected-by-
 crypto/ecdsa	PublicKey.Params		domain parameters	inspect		curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdsa	PublicKey.ScalarBaseMult		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/ecdsa	PublicKey.ScalarMult		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
-crypto/ecdsa	Sign	ECDSA	signature	sign		curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
-crypto/ecdsa	SignASN1	ECDSA	signature	sign		curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
-crypto/ecdsa	Verify	ECDSA	signature	verify		curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
-crypto/ecdsa	VerifyASN1	ECDSA	signature	verify		curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
+crypto/ecdsa	Sign	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	SignASN1	ECDSA	signature	sign		primitive=signature;curve=selected-by-argument:2;hash=set-elsewhere	prefix:Sign
+crypto/ecdsa	Verify	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
+crypto/ecdsa	VerifyASN1	ECDSA	signature	verify		primitive=signature;curve=selected-by-argument:1;hash=set-elsewhere	prefix:Verify
 crypto/ed25519	GenerateKey	Ed25519	signature	generate-key	128		symbol
 crypto/ed25519	NewKeyFromSeed	Ed25519	signature	generate-key	128		symbol
 crypto/ed25519	Options	Ed25519	signature		128		symbol
@@ -160,16 +160,16 @@ crypto/ed25519	PrivateKey	Ed25519	private key		128	related_material=private-key	
 crypto/ed25519	PrivateKey.Equal	Ed25519	private key	compare	128	related_material=private-key	symbol
 crypto/ed25519	PrivateKey.Public	Ed25519	public key	inspect	128	related_material=public-key	symbol
 crypto/ed25519	PrivateKey.Seed	Ed25519	seed	serialize	128	related_material=seed	symbol
-crypto/ed25519	PrivateKey.Sign	Ed25519	signature	sign	128		symbol
+crypto/ed25519	PrivateKey.Sign	Ed25519	signature	sign	128	primitive=signature	symbol
 crypto/ed25519	PrivateKeySize	Ed25519	signature	inspect	128		symbol
 crypto/ed25519	PublicKey	Ed25519	public key		128	related_material=public-key	symbol
 crypto/ed25519	PublicKey.Equal	Ed25519	public key	compare	128	related_material=public-key	symbol
 crypto/ed25519	PublicKeySize	Ed25519	signature	inspect	128		symbol
 crypto/ed25519	SeedSize	Ed25519	signature	inspect	128		symbol
-crypto/ed25519	Sign	Ed25519	signature	sign	128		symbol
+crypto/ed25519	Sign	Ed25519	signature	sign	128	primitive=signature	symbol
 crypto/ed25519	SignatureSize	Ed25519	signature	inspect	128		symbol
-crypto/ed25519	Verify	Ed25519	signature	verify	128		symbol
-crypto/ed25519	VerifyWithOptions	Ed25519	signature	verify	128		symbol
+crypto/ed25519	Verify	Ed25519	signature	verify	128	primitive=signature	symbol
+crypto/ed25519	VerifyWithOptions	Ed25519	signature	verify	128	primitive=signature	symbol
 crypto/elliptic	Curve		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/elliptic	Curve.Add		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
 crypto/elliptic	Curve.Double		domain parameters			curve=selected-by-receiver;related_material=domain-parameters	symbol
@@ -280,14 +280,14 @@ crypto/mldsa	PrivateKey.Bytes	ML-DSA	seed	serialize		related_material=seed	symbo
 crypto/mldsa	PrivateKey.Equal	ML-DSA	private key	compare		related_material=private-key	symbol
 crypto/mldsa	PrivateKey.Public	ML-DSA	public key	inspect		related_material=public-key	symbol
 crypto/mldsa	PrivateKey.PublicKey	ML-DSA	public key	inspect		related_material=public-key	symbol
-crypto/mldsa	PrivateKey.Sign	ML-DSA	signature	sign			symbol
-crypto/mldsa	PrivateKey.SignDeterministic	ML-DSA	signature	sign			symbol
+crypto/mldsa	PrivateKey.Sign	ML-DSA	signature	sign		primitive=signature	symbol
+crypto/mldsa	PrivateKey.SignDeterministic	ML-DSA	signature	sign		primitive=signature	symbol
 crypto/mldsa	PrivateKeySize	ML-DSA	signature	inspect			symbol
 crypto/mldsa	PublicKey	ML-DSA	public key			related_material=public-key	symbol
 crypto/mldsa	PublicKey.Bytes	ML-DSA	public key	serialize		related_material=public-key	symbol
 crypto/mldsa	PublicKey.Equal	ML-DSA	public key	compare		related_material=public-key	symbol
 crypto/mldsa	PublicKey.Parameters	ML-DSA	signature	inspect			symbol
-crypto/mldsa	Verify	ML-DSA	signature	verify			symbol
+crypto/mldsa	Verify	ML-DSA	signature	verify		primitive=signature	symbol
 crypto/mlkem	CiphertextSize1024	ML-KEM-1024	KEM	inspect	256		symbol
 crypto/mlkem	CiphertextSize768	ML-KEM-768	KEM	inspect	192		symbol
 crypto/mlkem	DecapsulationKey1024	ML-KEM-1024	private key		256	related_material=private-key	symbol
@@ -359,7 +359,7 @@ crypto/rsa	PrivateKey.Equal	RSA	private key	compare		key_bits=selected-by-receiv
 crypto/rsa	PrivateKey.Precompute	RSA	private key			key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Primes	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Public	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-crypto/rsa	PrivateKey.Sign	RSASSA-PKCS1 or RSASSA-PSS	signature	sign		key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
+crypto/rsa	PrivateKey.Sign	RSASSA-PKCS1 or RSASSA-PSS	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=selected-by-argument:3	symbol
 crypto/rsa	PrivateKey.Size	RSA	private key	inspect		key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PrivateKey.Validate	RSA	private key	validate		key_bits=selected-by-receiver;related_material=private-key	symbol
 crypto/rsa	PublicKey	RSA	public key			key_bits=set-elsewhere;related_material=public-key	symbol
@@ -367,10 +367,10 @@ crypto/rsa	PublicKey.E	RSA	public key	inspect		key_bits=selected-by-receiver;rel
 crypto/rsa	PublicKey.Equal	RSA	public key	compare		key_bits=selected-by-receiver;related_material=public-key	symbol
 crypto/rsa	PublicKey.N	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
 crypto/rsa	PublicKey.Size	RSA	public key	inspect		key_bits=selected-by-receiver;related_material=public-key	symbol
-crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	signature	sign		key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
-crypto/rsa	SignPSS	RSASSA-PSS	signature	sign		key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
-crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	signature	verify		key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
-crypto/rsa	VerifyPSS	RSASSA-PSS	signature	verify		key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+crypto/rsa	SignPKCS1v15	RSASSA-PKCS1	signature	sign		primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
+crypto/rsa	SignPSS	RSASSA-PSS	signature	sign		primitive=signature;key_bits=selected-by-argument:2;hash=selected-by-argument:3	symbol
+crypto/rsa	VerifyPKCS1v15	RSASSA-PKCS1	signature	verify		primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
+crypto/rsa	VerifyPSS	RSASSA-PSS	signature	verify		primitive=signature;key_bits=selected-by-argument:1;hash=selected-by-argument:2	symbol
 crypto/sha1	BlockSize	SHA-1	hash	inspect			symbol
 crypto/sha1	New	SHA-1	hash	hash			default
 crypto/sha1	Size	SHA-1	hash	inspect			symbol
@@ -945,17 +945,17 @@ crypto/hpke	NewKEM #1 81	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
 crypto/hpke	NewKEM #1 25722	X25519MLKEM768	KEM			primitive=kem	symbol
 crypto/rsa	GenerateKey #2 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:2	symbol
 crypto/rsa	GenerateMultiPrimeKey #3 integer → key_bits	RSA		generate-key		key_bits=selected-by-argument:3	symbol
-crypto/rsa	PrivateKey.Sign #3 MD5	RSASSA-PKCS1-MD5	signature	sign		key_bits=selected-by-receiver;hash=MD5	symbol
-crypto/rsa	PrivateKey.Sign #3 MD5SHA1	RSASSA-PKCS1-MD5-SHA1	signature	sign		key_bits=selected-by-receiver;hash=MD5-SHA1	symbol
-crypto/rsa	PrivateKey.Sign #3 RIPEMD160	RSASSA-PKCS1-RIPEMD-160	signature	sign		key_bits=selected-by-receiver;hash=RIPEMD-160	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA1	RSASSA-PKCS1-SHA-1	signature	sign		key_bits=selected-by-receiver;hash=SHA-1	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA224	RSASSA-PKCS1-SHA-224	signature	sign		key_bits=selected-by-receiver;hash=SHA-224	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA256	RSASSA-PKCS1-SHA-256	signature	sign		key_bits=selected-by-receiver;hash=SHA-256	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA384	RSASSA-PKCS1-SHA-384	signature	sign		key_bits=selected-by-receiver;hash=SHA-384	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA3_224	RSASSA-PKCS1-SHA3-224	signature	sign		key_bits=selected-by-receiver;hash=SHA3-224	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA3_256	RSASSA-PKCS1-SHA3-256	signature	sign		key_bits=selected-by-receiver;hash=SHA3-256	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA3_384	RSASSA-PKCS1-SHA3-384	signature	sign		key_bits=selected-by-receiver;hash=SHA3-384	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA3_512	RSASSA-PKCS1-SHA3-512	signature	sign		key_bits=selected-by-receiver;hash=SHA3-512	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA512	RSASSA-PKCS1-SHA-512	signature	sign		key_bits=selected-by-receiver;hash=SHA-512	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA512_224	RSASSA-PKCS1-SHA-512-224	signature	sign		key_bits=selected-by-receiver;hash=SHA-512-224	symbol
-crypto/rsa	PrivateKey.Sign #3 SHA512_256	RSASSA-PKCS1-SHA-512-256	signature	sign		key_bits=selected-by-receiver;hash=SHA-512-256	symbol
+crypto/rsa	PrivateKey.Sign #3 MD5	RSASSA-PKCS1-MD5	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=MD5	symbol
+crypto/rsa	PrivateKey.Sign #3 MD5SHA1	RSASSA-PKCS1-MD5-SHA1	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=MD5-SHA1	symbol
+crypto/rsa	PrivateKey.Sign #3 RIPEMD160	RSASSA-PKCS1-RIPEMD-160	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=RIPEMD-160	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA1	RSASSA-PKCS1-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-1	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA224	RSASSA-PKCS1-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA256	RSASSA-PKCS1-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-256	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA384	RSASSA-PKCS1-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-384	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_224	RSASSA-PKCS1-SHA3-224	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA3-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_256	RSASSA-PKCS1-SHA3-256	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA3-256	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_384	RSASSA-PKCS1-SHA3-384	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA3-384	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA3_512	RSASSA-PKCS1-SHA3-512	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA3-512	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512	RSASSA-PKCS1-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-512	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512_224	RSASSA-PKCS1-SHA-512-224	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-512-224	symbol
+crypto/rsa	PrivateKey.Sign #3 SHA512_256	RSASSA-PKCS1-SHA-512-256	signature	sign		primitive=signature;key_bits=selected-by-receiver;hash=SHA-512-256	symbol

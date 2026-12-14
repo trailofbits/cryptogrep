@@ -6805,10 +6805,12 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "Composite-ML-DSA",
                     "operation": "verify"
                 },
@@ -7025,6 +7027,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -7033,6 +7036,7 @@
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-argument",
@@ -7303,10 +7307,12 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 },
@@ -7440,10 +7446,12 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "verify"
                 },
@@ -7620,6 +7628,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7628,6 +7637,7 @@
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PKCS1",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7918,6 +7928,7 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -7926,6 +7937,7 @@
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "RSASSA-PSS",
                     "key_bits": {
                         "unknown": "selected-by-argument",
@@ -8234,10 +8246,12 @@
                     "note": "builds a key object from its key material and parameters"
                 },
                 "NewSigner": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "operation": "sign"
                 },
                 "NewVerifier": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "operation": "verify"
                 },
@@ -8400,10 +8414,12 @@
             "version": "v2.9.0",
             "prefixes": {
                 "NewED25519Signer": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
                 "NewED25519Verifier": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 }
@@ -8430,6 +8446,7 @@
                     "note": "builds an ECDSA signature value from r and s"
                 },
                 "NewECDSASigner": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8450,6 +8467,7 @@
                     }
                 },
                 "NewECDSASignerFromPrivateKey": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8467,6 +8485,7 @@
                     }
                 },
                 "NewECDSAVerifier": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8487,6 +8506,7 @@
                     }
                 },
                 "NewECDSAVerifierFromPublicKey": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "hash": {
                         "unknown": "selected-by-argument",
@@ -8553,6 +8573,7 @@
                     }
                 },
                 "ECDSASigner.Sign": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -8572,6 +8593,7 @@
                     }
                 },
                 "ECDSAVerifier.Verify": {
+                    "primitive": "signature",
                     "algorithm": "ECDSA",
                     "curve": {
                         "unknown": "selected-by-receiver"
@@ -8585,6 +8607,7 @@
                     "algorithm": "Ed25519"
                 },
                 "ED25519Signer.Sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -8592,6 +8615,7 @@
                     "algorithm": "Ed25519"
                 },
                 "ED25519Verifier.Verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 }
@@ -8681,6 +8705,7 @@
                     "note": "UNSURE: computes the prehash (ML-DSA external mu) that a prehash signer signs"
                 },
                 "NewPrehashSigner": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign",
                     "note": "signs an ML-DSA external mu"

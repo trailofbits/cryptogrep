@@ -573,6 +573,7 @@ WORKED_EXAMPLES: list[tuple[int | str, object, Expected, Expected, Expected]] = 
     (
         9,
         {
+            "primitive": "signature",
             "algorithm": "RSASSA-PKCS1",
             "key_bits": 2048,
             "hash": "SHA-1",

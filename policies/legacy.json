@@ -50,6 +50,7 @@
             "message": "SHA-1 is disallowed for signature generation, and verification is legacy use.",
             "source": "SP 800-131A Rev. 2, Table 8",
             "when": {
+                "primitive": "signature",
                 "operation": [
                     "sign",
                     "verify"

@@ -10883,6 +10883,7 @@
                     "note": "low-level BLS12-381 arithmetic"
                 },
                 "BLS12_381ProofOfPossession.": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "verify",
@@ -10923,6 +10924,7 @@
                     "note": "the domain separation tag"
                 },
                 "BLS12_381BasicScheme.aggregateVerify": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "verify",
@@ -10941,6 +10943,7 @@
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.sign": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "sign",
@@ -10953,6 +10956,7 @@
                     "note": "the basic scheme of the BLS signature draft"
                 },
                 "BLS12_381BasicScheme.verify": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "verify",
@@ -11060,18 +11064,21 @@
                     "note": "the domain separation tag"
                 },
                 "BLS12_381MessageAugmentation.aggregateVerify": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "verify",
                     "note": "the message augmentation scheme of the BLS signature draft"
                 },
                 "BLS12_381MessageAugmentation.sign": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "sign",
                     "note": "the message augmentation scheme of the BLS signature draft"
                 },
                 "BLS12_381MessageAugmentation.verify": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "verify",
@@ -11106,12 +11113,14 @@
                     "note": "the domain separation tag of proofs of possession"
                 },
                 "BLS12_381ProofOfPossession.popProve": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "sign",
                     "note": "the proof of possession scheme of the BLS signature draft"
                 },
                 "BLS12_381ProofOfPossession.sign": {
+                    "primitive": "signature",
                     "algorithm": "BLS",
                     "curve": "BLS12-381",
                     "operation": "sign",
@@ -29198,6 +29207,7 @@
                     "operation": "serialize"
                 },
                 "Ed25519PrivateKeyParameters.sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "sign"
                 },
@@ -29219,6 +29229,7 @@
                     "operation": "serialize"
                 },
                 "Ed25519PublicKeyParameters.verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed25519",
                     "operation": "verify"
                 },
@@ -29256,6 +29267,7 @@
                     "operation": "serialize"
                 },
                 "Ed448PrivateKeyParameters.sign": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "sign"
                 },
@@ -29277,6 +29289,7 @@
                     "operation": "serialize"
                 },
                 "Ed448PublicKeyParameters.verify": {
+                    "primitive": "signature",
                     "algorithm": "Ed448",
                     "operation": "verify"
                 },
@@ -29518,6 +29531,7 @@
                     "operation": "compare"
                 },
                 "HSSPrivateKeyParameters.generateSignature": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "sign"
                 },
@@ -29551,6 +29565,7 @@
                     "operation": "serialize"
                 },
                 "HSSPublicKeyParameters.verify": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "verify"
                 },
@@ -29766,6 +29781,7 @@
                     "operation": "compare"
                 },
                 "LMSPrivateKeyParameters.generateSignature": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "sign"
                 },
@@ -29799,6 +29815,7 @@
                     "operation": "serialize"
                 },
                 "LMSPublicKeyParameters.verify": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "verify"
                 },
@@ -34219,21 +34236,25 @@
                     "note": "an HSS private key"
                 },
                 "LMSEngine.generateHSSSignature": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "sign",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.generateSign": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "sign",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.verifyHSSSignature": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "verify",
                     "note": "the LMS and HSS implementation"
                 },
                 "LMSEngine.verifySignature": {
+                    "primitive": "signature",
                     "algorithm": "LMS",
                     "operation": "verify",
                     "note": "the LMS and HSS implementation"
@@ -34340,6 +34361,7 @@
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.generateSignature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign",
                     "note": "the ML-DSA implementation"
@@ -34368,26 +34390,31 @@
                     "note": "the SHAKE256 instance that ML-DSA uses"
                 },
                 "MLDSAEngine.initSign": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.initVerify": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "verify",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.signInternal": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "sign",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.verifyInternal": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "verify",
                     "note": "the ML-DSA implementation"
                 },
                 "MLDSAEngine.verifyInternalMuSignature": {
+                    "primitive": "signature",
                     "algorithm": "ML-DSA",
                     "operation": "verify",
                     "note": "the ML-DSA implementation"
@@ -34484,6 +34511,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.internalGenerateSignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34492,6 +34520,7 @@
                     "note": "the SHA2 parameter sets of SLH-DSA (SHA-256 or SHA-512)"
                 },
                 "SLHDSAEngine.Sha2Engine.internalVerifySignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34535,12 +34564,14 @@
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.internalGenerateSignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "operation": "sign",
                     "note": "the SHAKE parameter sets of SLH-DSA"
                 },
                 "SLHDSAEngine.Shake256Engine.internalVerifySignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": "SHAKE256",
                     "operation": "verify",
@@ -34555,6 +34586,7 @@
                     "note": "the SLH-DSA implementation"
                 },
                 "SLHDSAEngine.internalGenerateSignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34563,6 +34595,7 @@
                     "note": "the SLH-DSA implementation"
                 },
                 "SLHDSAEngine.internalVerifySignature": {
+                    "primitive": "signature",
                     "algorithm": "SLH-DSA",
                     "hash": {
                         "unknown": "set-elsewhere"
@@ -34698,11 +34731,13 @@
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.generateMTSignature": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "sign",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.generateSignature": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "sign",
                     "note": "the XMSS and XMSS^MT implementation"
@@ -34756,11 +34791,13 @@
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.verifyMTSignature": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "verify",
                     "note": "the XMSS and XMSS^MT implementation"
                 },
                 "XMSSEngine.verifySignature": {
+                    "primitive": "signature",
                     "algorithm": "XMSS",
                     "operation": "verify",
                     "note": "the XMSS and XMSS^MT implementation"

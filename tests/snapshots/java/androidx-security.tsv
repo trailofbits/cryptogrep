@@ -1,0 +1,48 @@
+androidx.security.crypto	EncryptedFile	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedFile.Builder	AES-256-GCM	AEAD	configure	256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedFile.Builder.build	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedFile.Builder.setKeysetAlias		key storage	configure			prefix:EncryptedFile.Builder.
+androidx.security.crypto	EncryptedFile.Builder.setKeysetPrefName		key storage	configure			prefix:EncryptedFile.Builder.
+androidx.security.crypto	EncryptedFile.FileEncryptionScheme		library				symbol
+androidx.security.crypto	EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedFile.openFileInput	AES-256-GCM	AEAD	decrypt	256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedFile.openFileOutput	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedSharedPreferences	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
+androidx.security.crypto	EncryptedSharedPreferences	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedSharedPreferences.PrefKeyEncryptionScheme		library				symbol
+androidx.security.crypto	EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV	AES-256-SIV	AEAD		256	primitive=aead;key_bits=512	symbol
+androidx.security.crypto	EncryptedSharedPreferences.PrefValueEncryptionScheme		library				symbol
+androidx.security.crypto	EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedSharedPreferences.contains		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.create	AES-256-SIV	AEAD	encrypt	256	primitive=aead;key_bits=512	symbol
+androidx.security.crypto	EncryptedSharedPreferences.create	AES-256-GCM	AEAD	encrypt	256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	EncryptedSharedPreferences.edit		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getAll		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getBoolean		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getFloat		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getInt		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getLong		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getString		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.getStringSet		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.registerOnSharedPreferenceChangeListener		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	EncryptedSharedPreferences.unregisterOnSharedPreferenceChangeListener		library				prefix:EncryptedSharedPreferences.
+androidx.security.crypto	MasterKey	AES-256-GCM	secret key		256	key_bits=256;related_material=secret-key	symbol
+androidx.security.crypto	MasterKey.Builder		key storage	configure			symbol
+androidx.security.crypto	MasterKey.Builder.build	AES-256-GCM	secret key	generate-key	256	key_bits=256;related_material=secret-key	symbol
+androidx.security.crypto	MasterKey.Builder.setKeyGenParameterSpec		key storage	configure			prefix:MasterKey.Builder.
+androidx.security.crypto	MasterKey.Builder.setKeyScheme		key storage	configure			prefix:MasterKey.Builder.
+androidx.security.crypto	MasterKey.Builder.setRequestStrongBoxBacked		key storage	configure			prefix:MasterKey.Builder.
+androidx.security.crypto	MasterKey.Builder.setUserAuthenticationRequired		key storage	configure			prefix:MasterKey.Builder.
+androidx.security.crypto	MasterKey.DEFAULT_AES_GCM_MASTER_KEY_SIZE	AES-256-GCM	secret key		256	key_bits=256;related_material=secret-key	symbol
+androidx.security.crypto	MasterKey.DEFAULT_MASTER_KEY_ALIAS		library				symbol
+androidx.security.crypto	MasterKey.KeyScheme		library				symbol
+androidx.security.crypto	MasterKey.KeyScheme.AES256_GCM	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	MasterKey.getDefaultAuthenticationValidityDurationSeconds	AES-256-GCM	secret key	inspect	256	key_bits=256;related_material=secret-key	prefix:MasterKey.
+androidx.security.crypto	MasterKey.getUserAuthenticationValidityDurationSeconds	AES-256-GCM	secret key	inspect	256	key_bits=256;related_material=secret-key	prefix:MasterKey.
+androidx.security.crypto	MasterKey.isKeyStoreBacked	AES-256-GCM	secret key	inspect	256	key_bits=256;related_material=secret-key	prefix:MasterKey.
+androidx.security.crypto	MasterKey.isStrongBoxBacked	AES-256-GCM	secret key	inspect	256	key_bits=256;related_material=secret-key	prefix:MasterKey.
+androidx.security.crypto	MasterKey.isUserAuthenticationRequired	AES-256-GCM	secret key	inspect	256	key_bits=256;related_material=secret-key	prefix:MasterKey.
+androidx.security.crypto	MasterKey.toString		library				symbol
+androidx.security.crypto	MasterKeys		library				symbol
+androidx.security.crypto	MasterKeys.AES256_GCM_SPEC	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+androidx.security.crypto	MasterKeys.getOrCreate	AES-256-GCM	secret key	generate-key	256	key_bits=256;related_material=secret-key	symbol

@@ -1,0 +1,366 @@
+android.hardware.biometrics	BiometricPrompt		library				symbol
+android.hardware.biometrics	BiometricPrompt.AuthenticationResult		library				symbol
+android.hardware.biometrics	BiometricPrompt.AuthenticationResult.getCryptoObject					primitive=selected-by-receiver;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver;hash=selected-by-receiver	symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1;hash=selected-by-argument:1	symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getCipher					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getIdentityCredential		library				symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getKeyAgreement		key agreement			primitive=key-agreement;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver	symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getMac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getOperationHandle		library				symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getPresentationSession		library				symbol
+android.hardware.biometrics	BiometricPrompt.CryptoObject.getSignature		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+android.hardware.biometrics	BiometricPrompt.authenticate		library				symbol
+android.hardware.fingerprint	FingerprintManager		library				symbol
+android.hardware.fingerprint	FingerprintManager.AuthenticationResult		library				symbol
+android.hardware.fingerprint	FingerprintManager.AuthenticationResult.getCryptoObject					primitive=selected-by-receiver;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver;hash=selected-by-receiver	symbol
+android.hardware.fingerprint	FingerprintManager.CryptoObject					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1;hash=selected-by-argument:1	symbol
+android.hardware.fingerprint	FingerprintManager.CryptoObject.getCipher					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+android.hardware.fingerprint	FingerprintManager.CryptoObject.getMac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+android.hardware.fingerprint	FingerprintManager.CryptoObject.getSignature		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+android.hardware.fingerprint	FingerprintManager.authenticate		library				symbol
+android.net	SSLCertificateSocketFactory	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.createSocket	TLS	protocol			protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.getDefault	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.getDefaultCipherSuites	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.getInsecure	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.getNpnSelectedProtocol	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.getSupportedCipherSuites	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.setHostname	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.setKeyManagers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.setNpnProtocols	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.setTrustManagers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLCertificateSocketFactory.setUseSessionTickets	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net	SSLSessionCache	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net.http	SslCertificate		certificate			algorithm=runtime-value	symbol
+android.net.http	SslCertificate.DName		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.DName.getCName		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.DName.getDName		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.DName.getOName		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.DName.getUName		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getIssuedBy		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getIssuedTo		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getValidNotAfter		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getValidNotAfterDate		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getValidNotBefore		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getValidNotBeforeDate		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.getX509Certificate		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslCertificate.restoreState		certificate	parse		algorithm=runtime-value	symbol
+android.net.http	SslCertificate.saveState		certificate	serialize		algorithm=runtime-value	symbol
+android.net.http	SslCertificate.toString		certificate	inspect		algorithm=runtime-value	prefix:SslCertificate.
+android.net.http	SslError		certificate	validate		algorithm=runtime-value	symbol
+android.net.http	SslError.SSL_DATE_INVALID		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_EXPIRED		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_IDMISMATCH		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_INVALID		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_MAX_ERROR		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_NOTYETVALID		library				prefix:SslError.SSL_
+android.net.http	SslError.SSL_UNTRUSTED		library				prefix:SslError.SSL_
+android.net.http	SslError.addError		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	SslError.getCertificate		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	SslError.getPrimaryError		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	SslError.getUrl		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	SslError.hasError		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	SslError.toString		certificate	inspect		algorithm=runtime-value	prefix:SslError.
+android.net.http	X509TrustManagerExtensions	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.net.http	X509TrustManagerExtensions.checkServerTrusted	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+android.net.http	X509TrustManagerExtensions.isSameTrustConfiguration	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.net.http	X509TrustManagerExtensions.isUserAddedCertificate		certificate	inspect		algorithm=runtime-value	symbol
+android.net.http	X509TrustManagerExtensions.setNetworkSecurityPolicy	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.security	AttestedKeyPair		key pair			algorithm=runtime-value;related_material=key-pair	symbol
+android.security	AttestedKeyPair.getAttestationRecord		certificate	inspect		algorithm=runtime-value	symbol
+android.security	AttestedKeyPair.getKeyPair		key pair	inspect		algorithm=runtime-value;related_material=key-pair	symbol
+android.security	KeyChain		key storage				symbol
+android.security	KeyChain.ACTION_KEYCHAIN_CHANGED		library				prefix:KeyChain.ACTION_
+android.security	KeyChain.ACTION_KEY_ACCESS_CHANGED		library				prefix:KeyChain.ACTION_
+android.security	KeyChain.ACTION_STORAGE_CHANGED		library				prefix:KeyChain.ACTION_
+android.security	KeyChain.ACTION_TRUST_STORE_CHANGED		library				prefix:KeyChain.ACTION_
+android.security	KeyChain.EXTRA_CERTIFICATE		library				prefix:KeyChain.EXTRA_
+android.security	KeyChain.EXTRA_KEY_ACCESSIBLE		library				prefix:KeyChain.EXTRA_
+android.security	KeyChain.EXTRA_KEY_ALIAS		library				prefix:KeyChain.EXTRA_
+android.security	KeyChain.EXTRA_NAME		library				prefix:KeyChain.EXTRA_
+android.security	KeyChain.EXTRA_PKCS12		library				prefix:KeyChain.EXTRA_
+android.security	KeyChain.KEY_ALIAS_SELECTION_DENIED		library				symbol
+android.security	KeyChain.choosePrivateKeyAlias		library				symbol
+android.security	KeyChain.createInstallIntent		library				symbol
+android.security	KeyChain.createManageCredentialsIntent		library				symbol
+android.security	KeyChain.getCertificateChain		certificate			algorithm=runtime-value	symbol
+android.security	KeyChain.getCredentialManagementAppPolicy		library				symbol
+android.security	KeyChain.getPrivateKey		private key			algorithm=runtime-value;related_material=private-key	symbol
+android.security	KeyChain.isBoundKeyAlgorithm		key storage	inspect			symbol
+android.security	KeyChain.isCredentialManagementApp		library				symbol
+android.security	KeyChain.isKeyAlgorithmSupported		key storage	inspect			symbol
+android.security	KeyChain.removeCredentialManagementApp		library				symbol
+android.security	KeyChainManager		key storage				symbol
+android.security	KeyChainManager.KEYPAIR_SCOPE_DEVICE		library				prefix:KeyChainManager.KEYPAIR_SCOPE_
+android.security	KeyChainManager.KEYPAIR_SCOPE_USER		library				prefix:KeyChainManager.KEYPAIR_SCOPE_
+android.security	KeyChainManager.getCertificateChain		certificate			algorithm=runtime-value	symbol
+android.security	KeyChainManager.getGrantedKeyPairs		key storage	inspect			symbol
+android.security	KeyChainManager.getPrivateKey		private key			algorithm=runtime-value;related_material=private-key	symbol
+android.security	KeyPairGeneratorSpec		key storage	configure			symbol
+android.security	KeyPairGeneratorSpec.Builder		key storage	configure			symbol
+android.security	KeyPairGeneratorSpec.Builder.build		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setAlgorithmParameterSpec			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+android.security	KeyPairGeneratorSpec.Builder.setAlias		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setEncryptionRequired		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setEndDate		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setKeySize			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1	symbol
+android.security	KeyPairGeneratorSpec.Builder.setKeyType			configure		primitive=set-elsewhere;algorithm=selected-by-argument:1	symbol
+android.security	KeyPairGeneratorSpec.Builder.setSerialNumber		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setStartDate		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.Builder.setSubject		key storage	configure			prefix:KeyPairGeneratorSpec.Builder.
+android.security	KeyPairGeneratorSpec.getAlgorithmParameterSpec		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getContext		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getEndDate		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getKeySize		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getKeyType			inspect		primitive=set-elsewhere;algorithm=selected-by-receiver	symbol
+android.security	KeyPairGeneratorSpec.getKeystoreAlias		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getSerialNumber		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getStartDate		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.getSubjectDN		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyPairGeneratorSpec.isEncryptionRequired		key storage	inspect			prefix:KeyPairGeneratorSpec.
+android.security	KeyStoreParameter		key storage	configure			symbol
+android.security	KeyStoreParameter.Builder		key storage	configure			prefix:KeyStoreParameter.
+android.security	KeyStoreParameter.Builder.build		key storage	configure			prefix:KeyStoreParameter.
+android.security	KeyStoreParameter.Builder.setEncryptionRequired		key storage	configure			prefix:KeyStoreParameter.
+android.security	KeyStoreParameter.isEncryptionRequired		key storage	inspect			symbol
+android.security	NetworkSecurityPolicy	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.security	NetworkSecurityPolicy.Builder	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.security	NetworkSecurityPolicy.Builder.addDomainConfig	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.Builder.
+android.security	NetworkSecurityPolicy.Builder.build	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.Builder.
+android.security	NetworkSecurityPolicy.Builder.setBaseConfig	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.Builder.
+android.security	NetworkSecurityPolicy.Builder.setLocalhostConfig	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.Builder.
+android.security	NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_DISABLED		library				prefix:NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_
+android.security	NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_ENABLED		library				prefix:NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_
+android.security	NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC		library				prefix:NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_
+android.security	NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_REQUIRED		library				prefix:NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_
+android.security	NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_UNKNOWN		library				prefix:NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_
+android.security	NetworkSecurityPolicy.getDomainEncryptionMode	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.
+android.security	NetworkSecurityPolicy.getInstance	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.
+android.security	NetworkSecurityPolicy.isCertificateTransparencyVerificationRequired	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityPolicy.
+android.security	NetworkSecurityPolicy.isCleartextTrafficPermitted	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.security.keystore	KeyGenParameterSpec		key storage	configure			symbol
+android.security.keystore	KeyGenParameterSpec.Builder		key storage	configure			symbol
+android.security.keystore	KeyGenParameterSpec.Builder.build		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setAlgorithmParameterSpec			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1;curve=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setAttestKeyAlias		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setAttestationChallenge		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setBlockModes			configure		primitive=aead,block-cipher;algorithm=set-elsewhere;mode=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setCertificateNotAfter		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setCertificateNotBefore		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setCertificateSerialNumber		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setCertificateSubject		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setDevicePropertiesAttestationIncluded		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setDigests			configure		primitive=set-elsewhere;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setEncryptionPaddings			configure		primitive=block-cipher,public-key-encryption;algorithm=set-elsewhere;padding=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setInvalidatedByBiometricEnrollment		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setIsStrongBoxBacked		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setKeySize			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setKeyValidityEnd		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setKeyValidityForConsumptionEnd		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setKeyValidityForOriginationEnd		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setKeyValidityStart		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setMaxUsageCount		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setMgf1Digests	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;hash=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setRandomizedEncryptionRequired		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setSignaturePaddings		signature	configure		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setUnlockedDeviceRequired		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserAuthenticationParameters		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserAuthenticationRequired		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserAuthenticationValidWhileOnBody		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserAuthenticationValidityDurationSeconds		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserConfirmationRequired		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.Builder.setUserPresenceRequired		key storage	configure			prefix:KeyGenParameterSpec.Builder.
+android.security.keystore	KeyGenParameterSpec.getAlgorithmParameterSpec		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getAttestKeyAlias		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getAttestationChallenge		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getBlockModes		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getCertificateNotAfter		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getCertificateNotBefore		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getCertificateSerialNumber		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getCertificateSubject		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getDigests		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getEncryptionPaddings		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getKeySize		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getKeyValidityForConsumptionEnd		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getKeyValidityForOriginationEnd		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getKeyValidityStart		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getKeystoreAlias		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getMaxUsageCount		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getMgf1Digests	RSAES-OAEP	public-key encryption	inspect		primitive=public-key-encryption;padding=oaep;hash=selected-by-receiver	symbol
+android.security.keystore	KeyGenParameterSpec.getPurposes		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getSignaturePaddings		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getUserAuthenticationType		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.getUserAuthenticationValidityDurationSeconds		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isDevicePropertiesAttestationIncluded		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isDigestsSpecified		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isInvalidatedByBiometricEnrollment		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isMgf1DigestsSpecified	RSAES-OAEP	public-key encryption	inspect		primitive=public-key-encryption;padding=oaep;hash=selected-by-receiver	symbol
+android.security.keystore	KeyGenParameterSpec.isRandomizedEncryptionRequired		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isStrongBoxBacked		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isUnlockedDeviceRequired		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isUserAuthenticationRequired		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isUserAuthenticationValidWhileOnBody		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isUserConfirmationRequired		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyGenParameterSpec.isUserPresenceRequired		key storage	inspect			prefix:KeyGenParameterSpec.
+android.security.keystore	KeyInfo		key storage	inspect			symbol
+android.security.keystore	KeyInfo.getBlockModes		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getDigests		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getEncryptionPaddings		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getKeySize		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getKeyValidityForConsumptionEnd		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getKeyValidityForOriginationEnd		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getKeyValidityStart		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getKeystoreAlias		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getOrigin		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getPurposes		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getRemainingUsageCount		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getSecurityLevel		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getSignaturePaddings		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getUserAuthenticationType		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.getUserAuthenticationValidityDurationSeconds		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isInsideSecureHardware		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isInvalidatedByBiometricEnrollment		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isTrustedUserPresenceRequired		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isUnlockedDeviceRequired		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isUserAuthenticationRequired		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isUserAuthenticationRequirementEnforcedBySecureHardware		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isUserAuthenticationValidWhileOnBody		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyInfo.isUserConfirmationRequired		key storage	inspect			prefix:KeyInfo.
+android.security.keystore	KeyProperties		library				symbol
+android.security.keystore	KeyProperties.AUTH_BIOMETRIC_STRONG		library				prefix:KeyProperties.AUTH_
+android.security.keystore	KeyProperties.AUTH_DEVICE_CREDENTIAL		library				prefix:KeyProperties.AUTH_
+android.security.keystore	KeyProperties.BLOCK_MODE_CBC		block cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=cbc	symbol
+android.security.keystore	KeyProperties.BLOCK_MODE_CTR		block cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=ctr	symbol
+android.security.keystore	KeyProperties.BLOCK_MODE_ECB		block cipher			primitive=block-cipher;algorithm=set-elsewhere;mode=ecb	symbol
+android.security.keystore	KeyProperties.BLOCK_MODE_GCM		AEAD			primitive=aead;algorithm=set-elsewhere;mode=gcm	symbol
+android.security.keystore	KeyProperties.DIGEST_MD5	MD5	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.DIGEST_NONE		library				symbol
+android.security.keystore	KeyProperties.DIGEST_SHA1	SHA-1	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.DIGEST_SHA224	SHA-224	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.DIGEST_SHA256	SHA-256	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.DIGEST_SHA384	SHA-384	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.DIGEST_SHA512	SHA-512	hash			primitive=hash	symbol
+android.security.keystore	KeyProperties.ENCRYPTION_PADDING_NONE					primitive=block-cipher,public-key-encryption;algorithm=set-elsewhere;padding=none	symbol
+android.security.keystore	KeyProperties.ENCRYPTION_PADDING_PKCS7		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
+android.security.keystore	KeyProperties.ENCRYPTION_PADDING_RSA_OAEP	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;padding=oaep;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+android.security.keystore	KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1	RSAES-PKCS1	public-key encryption			primitive=public-key-encryption;padding=pkcs1v15;key_bits=set-elsewhere	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_3DES	3DES				primitive=block-cipher,key-wrap	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_AES	AES				primitive=aead,block-cipher,key-wrap,mac	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_EC	EC				primitive=key-agreement,signature	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA1	HMAC-SHA-1	MAC			primitive=mac;hash=SHA-1	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA224	HMAC-SHA-224	MAC			primitive=mac;hash=SHA-224	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA256	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA384	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_HMAC_SHA512	HMAC-SHA-512	MAC			primitive=mac;hash=SHA-512	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA	ML-DSA	signature			primitive=signature	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA_65	ML-DSA-65	signature		192	primitive=signature	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_ML_DSA_87	ML-DSA-87	signature		256	primitive=signature	symbol
+android.security.keystore	KeyProperties.KEY_ALGORITHM_RSA	RSA				primitive=public-key-encryption,signature	symbol
+android.security.keystore	KeyProperties.ORIGIN_GENERATED		library				prefix:KeyProperties.ORIGIN_
+android.security.keystore	KeyProperties.ORIGIN_IMPORTED		library				prefix:KeyProperties.ORIGIN_
+android.security.keystore	KeyProperties.ORIGIN_SECURELY_IMPORTED		library				prefix:KeyProperties.ORIGIN_
+android.security.keystore	KeyProperties.ORIGIN_UNKNOWN		library				prefix:KeyProperties.ORIGIN_
+android.security.keystore	KeyProperties.PURPOSE_AGREE_KEY		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_ATTEST_KEY		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_DECRYPT		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_ENCRYPT		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_SIGN		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_VERIFY		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.PURPOSE_WRAP_KEY		library				prefix:KeyProperties.PURPOSE_
+android.security.keystore	KeyProperties.SECURITY_LEVEL_SOFTWARE		library				prefix:KeyProperties.SECURITY_LEVEL_
+android.security.keystore	KeyProperties.SECURITY_LEVEL_STRONGBOX		library				prefix:KeyProperties.SECURITY_LEVEL_
+android.security.keystore	KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT		library				prefix:KeyProperties.SECURITY_LEVEL_
+android.security.keystore	KeyProperties.SECURITY_LEVEL_UNKNOWN		library				prefix:KeyProperties.SECURITY_LEVEL_
+android.security.keystore	KeyProperties.SECURITY_LEVEL_UNKNOWN_SECURE		library				prefix:KeyProperties.SECURITY_LEVEL_
+android.security.keystore	KeyProperties.SIGNATURE_PADDING_RSA_PKCS1	RSASSA-PKCS1	signature			primitive=signature;padding=pkcs1v15;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+android.security.keystore	KeyProperties.SIGNATURE_PADDING_RSA_PSS	RSASSA-PSS	signature			primitive=signature;padding=pss;key_bits=set-elsewhere;hash=set-elsewhere	symbol
+android.security.keystore	KeyProperties.UNRESTRICTED_USAGE_COUNT		library				symbol
+android.security.keystore	KeyProtection		key storage	configure			symbol
+android.security.keystore	KeyProtection.Builder		key storage	configure			symbol
+android.security.keystore	KeyProtection.Builder.build		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setBlockModes			configure		primitive=aead,block-cipher;algorithm=set-elsewhere;mode=selected-by-argument:1	symbol
+android.security.keystore	KeyProtection.Builder.setDigests			configure		primitive=set-elsewhere;algorithm=set-elsewhere;hash=selected-by-argument:1	symbol
+android.security.keystore	KeyProtection.Builder.setEncryptionPaddings			configure		primitive=block-cipher,public-key-encryption;algorithm=set-elsewhere;padding=selected-by-argument:1	symbol
+android.security.keystore	KeyProtection.Builder.setInvalidatedByBiometricEnrollment		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setIsStrongBoxBacked		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setKeyValidityEnd		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setKeyValidityForConsumptionEnd		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setKeyValidityForOriginationEnd		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setKeyValidityStart		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setMaxUsageCount		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setMgf1Digests	RSAES-OAEP	public-key encryption	configure		primitive=public-key-encryption;padding=oaep;hash=selected-by-argument:1	symbol
+android.security.keystore	KeyProtection.Builder.setRandomizedEncryptionRequired		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setSignaturePaddings		signature	configure		primitive=signature;algorithm=set-elsewhere;padding=selected-by-argument:1	symbol
+android.security.keystore	KeyProtection.Builder.setUnlockedDeviceRequired		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserAuthenticationParameters		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserAuthenticationRequired		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserAuthenticationValidWhileOnBody		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserAuthenticationValidityDurationSeconds		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserConfirmationRequired		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.Builder.setUserPresenceRequired		key storage	configure			prefix:KeyProtection.Builder.
+android.security.keystore	KeyProtection.getBlockModes		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getDigests		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getEncryptionPaddings		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getKeyValidityForConsumptionEnd		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getKeyValidityForOriginationEnd		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getKeyValidityStart		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getMaxUsageCount		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getMgf1Digests	RSAES-OAEP	public-key encryption	inspect		primitive=public-key-encryption;padding=oaep;hash=selected-by-receiver	symbol
+android.security.keystore	KeyProtection.getPurposes		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getSignaturePaddings		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getUserAuthenticationType		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.getUserAuthenticationValidityDurationSeconds		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isDigestsSpecified		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isInvalidatedByBiometricEnrollment		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isMgf1DigestsSpecified	RSAES-OAEP	public-key encryption	inspect		primitive=public-key-encryption;padding=oaep;hash=selected-by-receiver	symbol
+android.security.keystore	KeyProtection.isRandomizedEncryptionRequired		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isUnlockedDeviceRequired		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isUserAuthenticationRequired		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isUserAuthenticationValidWhileOnBody		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isUserConfirmationRequired		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyProtection.isUserPresenceRequired		key storage	inspect			prefix:KeyProtection.
+android.security.keystore	KeyStoreManager		key storage				symbol
+android.security.keystore	KeyStoreManager.MODULE_HASH		library				symbol
+android.security.keystore	KeyStoreManager.getGrantedCertificateChainFromId		certificate			algorithm=runtime-value	symbol
+android.security.keystore	KeyStoreManager.getGrantedKeyFromId		key			algorithm=runtime-value;related_material=key	symbol
+android.security.keystore	KeyStoreManager.getGrantedKeyPairFromId		key pair			algorithm=runtime-value;related_material=key-pair	symbol
+android.security.keystore	KeyStoreManager.getSupplementaryAttestationInfo		library				symbol
+android.security.keystore	KeyStoreManager.grantKeyAccess		key storage	configure			prefix:KeyStoreManager.
+android.security.keystore	KeyStoreManager.revokeKeyAccess		key storage	configure			prefix:KeyStoreManager.
+android.security.keystore	WrappedKeyEntry		key	unwrap-key		algorithm=runtime-value;related_material=key	symbol
+android.security.keystore	WrappedKeyEntry.getAlgorithmParameterSpec		key	inspect		algorithm=runtime-value;related_material=key	prefix:WrappedKeyEntry.
+android.security.keystore	WrappedKeyEntry.getTransformation		key	inspect		algorithm=runtime-value;related_material=key	prefix:WrappedKeyEntry.
+android.security.keystore	WrappedKeyEntry.getWrappedKeyBytes		key	inspect		algorithm=runtime-value;related_material=key	prefix:WrappedKeyEntry.
+android.security.keystore	WrappedKeyEntry.getWrappingKeyAlias		key	inspect		algorithm=runtime-value;related_material=key	prefix:WrappedKeyEntry.
+android.security.net.config	Domain		library				symbol
+android.security.net.config	Domain.equals		library				prefix:Domain.
+android.security.net.config	Domain.getHostname		library				prefix:Domain.
+android.security.net.config	Domain.hashCode		library				prefix:Domain.
+android.security.net.config	Domain.isLocalhost		library				prefix:Domain.
+android.security.net.config	NetworkSecurityConfig	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.security.net.config	NetworkSecurityConfig.Builder	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+android.security.net.config	NetworkSecurityConfig.Builder.build	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.Builder.
+android.security.net.config	NetworkSecurityConfig.Builder.setCertificateTransparencyVerificationRequired	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.Builder.
+android.security.net.config	NetworkSecurityConfig.Builder.setCleartextTrafficPermitted	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.Builder.
+android.security.net.config	NetworkSecurityConfig.Builder.setDomainEncryptionMode	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.Builder.
+android.security.net.config	NetworkSecurityConfig.createBaseConfig	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.create
+android.security.net.config	NetworkSecurityConfig.createLocalhostConfig	TLS	protocol	configure		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.create
+android.security.net.config	NetworkSecurityConfig.getDomainEncryptionMode	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.
+android.security.net.config	NetworkSecurityConfig.isCertificateTransparencyVerificationRequired	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.
+android.security.net.config	NetworkSecurityConfig.isCleartextTrafficPermitted	TLS	protocol	inspect		protocol=tls;version=negotiated	prefix:NetworkSecurityConfig.
+android.webkit	ClientCertRequest	TLS	protocol			protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.cancel	TLS	protocol			protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.getHost	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.getKeyTypes	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.getPort	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.getPrincipals	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.ignore	TLS	protocol			protocol=tls;version=negotiated	symbol
+android.webkit	ClientCertRequest.proceed	TLS	protocol			protocol=tls;version=negotiated	symbol
+android.webkit	SslErrorHandler	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+android.webkit	SslErrorHandler.cancel	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+android.webkit	SslErrorHandler.proceed	TLS	protocol	validate		protocol=tls;version=negotiated	symbol
+android.security	KeyPairGeneratorSpec.Builder.setKeySize #1 integer → key_bits			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1	symbol
+android.security	KeyPairGeneratorSpec.Builder.setKeyType #1 table android-key-algorithms			configure		primitive=set-elsewhere;algorithm=selected-by-argument:1	symbol
+android.security.keystore	KeyGenParameterSpec.Builder.setKeySize #1 integer → key_bits			configure		primitive=set-elsewhere;algorithm=set-elsewhere;key_bits=selected-by-argument:1	symbol
+android.security	table android-key-algorithms: 'ec'	EC		configure		primitive=set-elsewhere	symbol
+android.security	table android-key-algorithms: 'rsa'	RSA		configure		primitive=set-elsewhere	symbol

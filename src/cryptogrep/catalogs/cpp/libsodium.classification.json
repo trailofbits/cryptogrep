@@ -1,0 +1,34 @@
+{
+    "library": "libsodium",
+    "version": 3,
+    "modules": {
+        "sodium/core.h": {
+            "version": "unknown",
+            "symbols": {
+                "sodium_init": {
+                    "note": "initialises the library"
+                }
+            }
+        },
+        "sodium/crypto_secretbox.h": {
+            "version": "unknown",
+            "symbols": {
+                "crypto_secretbox_easy": {
+                    "primitive": "aead",
+                    "algorithm": "XSalsa20-Poly1305",
+                    "operation": "encrypt"
+                }
+            }
+        },
+        "sodium/randombytes.h": {
+            "version": "unknown",
+            "symbols": {
+                "randombytes_buf": {
+                    "primitive": "rng",
+                    "algorithm": "OS-RNG",
+                    "operation": "generate-random"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+hmac	HMAC	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	HMAC.copy		library				symbol
+hmac	HMAC.digest	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	symbol
+hmac	HMAC.hexdigest	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	symbol
+hmac	HMAC.update	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-receiver	symbol
+hmac	compare_digest		utility	compare			symbol
+hmac	digest	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	digest_size		library				symbol
+hmac	new	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	trans_36		library				symbol
+hmac	trans_5C		library				symbol
+hmac	HMAC #3 table hashlib-hash-names	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	digest #3 table hashlib-hash-names	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	new #3 table hashlib-hash-names	HMAC	MAC	authenticate		primitive=mac;hash=selected-by-argument:3	symbol
+hmac	table hashlib-hash-names: 'blake2b'	HMAC-BLAKE2b	MAC	authenticate		primitive=mac;hash=BLAKE2b	symbol
+hmac	table hashlib-hash-names: 'blake2b-512'	HMAC-BLAKE2b	MAC	authenticate		primitive=mac;hash=BLAKE2b	symbol
+hmac	table hashlib-hash-names: 'blake2b512'	HMAC-BLAKE2b	MAC	authenticate		primitive=mac;hash=BLAKE2b	symbol
+hmac	table hashlib-hash-names: 'blake2s'	HMAC-BLAKE2s	MAC	authenticate		primitive=mac;hash=BLAKE2s	symbol
+hmac	table hashlib-hash-names: 'blake2s-256'	HMAC-BLAKE2s	MAC	authenticate		primitive=mac;hash=BLAKE2s	symbol
+hmac	table hashlib-hash-names: 'blake2s256'	HMAC-BLAKE2s	MAC	authenticate		primitive=mac;hash=BLAKE2s	symbol
+hmac	table hashlib-hash-names: 'keccak-224'	HMAC-Keccak-224	MAC	authenticate		primitive=mac;hash=Keccak-224	symbol
+hmac	table hashlib-hash-names: 'keccak-256'	HMAC-Keccak-256	MAC	authenticate		primitive=mac;hash=Keccak-256	symbol
+hmac	table hashlib-hash-names: 'keccak-384'	HMAC-Keccak-384	MAC	authenticate		primitive=mac;hash=Keccak-384	symbol
+hmac	table hashlib-hash-names: 'keccak-512'	HMAC-Keccak-512	MAC	authenticate		primitive=mac;hash=Keccak-512	symbol
+hmac	table hashlib-hash-names: 'md4'	HMAC-MD4	MAC	authenticate		primitive=mac;hash=MD4	symbol
+hmac	table hashlib-hash-names: 'md5'	HMAC-MD5	MAC	authenticate		primitive=mac;hash=MD5	symbol
+hmac	table hashlib-hash-names: 'md5-sha1'	HMAC-MD5-SHA1	MAC	authenticate		primitive=mac;hash=MD5-SHA1	symbol
+hmac	table hashlib-hash-names: 'mdc2'	HMAC-MDC2	MAC	authenticate		primitive=mac;hash=MDC2	symbol
+hmac	table hashlib-hash-names: 'ripemd'	HMAC-RIPEMD-160	MAC	authenticate		primitive=mac;hash=RIPEMD-160	symbol
+hmac	table hashlib-hash-names: 'ripemd-160'	HMAC-RIPEMD-160	MAC	authenticate		primitive=mac;hash=RIPEMD-160	symbol
+hmac	table hashlib-hash-names: 'ripemd160'	HMAC-RIPEMD-160	MAC	authenticate		primitive=mac;hash=RIPEMD-160	symbol
+hmac	table hashlib-hash-names: 'rmd160'	HMAC-RIPEMD-160	MAC	authenticate		primitive=mac;hash=RIPEMD-160	symbol
+hmac	table hashlib-hash-names: 'sha-1'	HMAC-SHA-1	MAC	authenticate		primitive=mac;hash=SHA-1	symbol
+hmac	table hashlib-hash-names: 'sha-224'	HMAC-SHA-224	MAC	authenticate		primitive=mac;hash=SHA-224	symbol
+hmac	table hashlib-hash-names: 'sha-256'	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+hmac	table hashlib-hash-names: 'sha-384'	HMAC-SHA-384	MAC	authenticate		primitive=mac;hash=SHA-384	symbol
+hmac	table hashlib-hash-names: 'sha-512'	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+hmac	table hashlib-hash-names: 'sha-512/224'	HMAC-SHA-512-224	MAC	authenticate		primitive=mac;hash=SHA-512-224	symbol
+hmac	table hashlib-hash-names: 'sha-512/256'	HMAC-SHA-512-256	MAC	authenticate		primitive=mac;hash=SHA-512-256	symbol
+hmac	table hashlib-hash-names: 'sha1'	HMAC-SHA-1	MAC	authenticate		primitive=mac;hash=SHA-1	symbol
+hmac	table hashlib-hash-names: 'sha2-224'	HMAC-SHA-224	MAC	authenticate		primitive=mac;hash=SHA-224	symbol
+hmac	table hashlib-hash-names: 'sha2-256'	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+hmac	table hashlib-hash-names: 'sha2-384'	HMAC-SHA-384	MAC	authenticate		primitive=mac;hash=SHA-384	symbol
+hmac	table hashlib-hash-names: 'sha2-512'	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+hmac	table hashlib-hash-names: 'sha2-512/224'	HMAC-SHA-512-224	MAC	authenticate		primitive=mac;hash=SHA-512-224	symbol
+hmac	table hashlib-hash-names: 'sha2-512/256'	HMAC-SHA-512-256	MAC	authenticate		primitive=mac;hash=SHA-512-256	symbol
+hmac	table hashlib-hash-names: 'sha224'	HMAC-SHA-224	MAC	authenticate		primitive=mac;hash=SHA-224	symbol
+hmac	table hashlib-hash-names: 'sha256'	HMAC-SHA-256	MAC	authenticate		primitive=mac;hash=SHA-256	symbol
+hmac	table hashlib-hash-names: 'sha3-224'	HMAC-SHA3-224	MAC	authenticate		primitive=mac;hash=SHA3-224	symbol
+hmac	table hashlib-hash-names: 'sha3-256'	HMAC-SHA3-256	MAC	authenticate		primitive=mac;hash=SHA3-256	symbol
+hmac	table hashlib-hash-names: 'sha3-384'	HMAC-SHA3-384	MAC	authenticate		primitive=mac;hash=SHA3-384	symbol
+hmac	table hashlib-hash-names: 'sha3-512'	HMAC-SHA3-512	MAC	authenticate		primitive=mac;hash=SHA3-512	symbol
+hmac	table hashlib-hash-names: 'sha384'	HMAC-SHA-384	MAC	authenticate		primitive=mac;hash=SHA-384	symbol
+hmac	table hashlib-hash-names: 'sha3_224'	HMAC-SHA3-224	MAC	authenticate		primitive=mac;hash=SHA3-224	symbol
+hmac	table hashlib-hash-names: 'sha3_256'	HMAC-SHA3-256	MAC	authenticate		primitive=mac;hash=SHA3-256	symbol
+hmac	table hashlib-hash-names: 'sha3_384'	HMAC-SHA3-384	MAC	authenticate		primitive=mac;hash=SHA3-384	symbol
+hmac	table hashlib-hash-names: 'sha3_512'	HMAC-SHA3-512	MAC	authenticate		primitive=mac;hash=SHA3-512	symbol
+hmac	table hashlib-hash-names: 'sha512'	HMAC-SHA-512	MAC	authenticate		primitive=mac;hash=SHA-512	symbol
+hmac	table hashlib-hash-names: 'sha512-224'	HMAC-SHA-512-224	MAC	authenticate		primitive=mac;hash=SHA-512-224	symbol
+hmac	table hashlib-hash-names: 'sha512-256'	HMAC-SHA-512-256	MAC	authenticate		primitive=mac;hash=SHA-512-256	symbol
+hmac	table hashlib-hash-names: 'sha512_224'	HMAC-SHA-512-224	MAC	authenticate		primitive=mac;hash=SHA-512-224	symbol
+hmac	table hashlib-hash-names: 'sha512_256'	HMAC-SHA-512-256	MAC	authenticate		primitive=mac;hash=SHA-512-256	symbol
+hmac	table hashlib-hash-names: 'sm3'	HMAC-SM3	MAC	authenticate		primitive=mac;hash=SM3	symbol
+hmac	table hashlib-hash-names: 'ssl3-md5'	HMAC-MD5	MAC	authenticate		primitive=mac;hash=MD5	symbol
+hmac	table hashlib-hash-names: 'ssl3-sha1'	HMAC-SHA-1	MAC	authenticate		primitive=mac;hash=SHA-1	symbol
+hmac	table hashlib-hash-names: 'whirlpool'	HMAC-Whirlpool	MAC	authenticate		primitive=mac;hash=Whirlpool	symbol

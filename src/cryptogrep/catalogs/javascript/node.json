@@ -1,0 +1,2424 @@
+{
+    "library": "Node.js",
+    "version": 3,
+    "modules": {
+        "crypto": {
+            "version": "26.6.12",
+            "paths": [
+                "crypto",
+                "node:crypto"
+            ],
+            "symbols": [
+                "Argon2Parameters",
+                "AsymmetricKeyDetails",
+                "Certificate",
+                "Certificate.exportChallenge",
+                "Certificate.exportPublicKey",
+                "Certificate.verifySpkac",
+                "CheckPrimeOptions",
+                "CipherAEADMethods",
+                "CipherAEADMethods.getAuthTag",
+                "CipherAEADMethods.setAAD",
+                "CipherCCM",
+                "CipherCCM.end",
+                "CipherCCM.final",
+                "CipherCCM.getAuthTag",
+                "CipherCCM.pipe",
+                "CipherCCM.setAAD",
+                "CipherCCM.setAutoPadding",
+                "CipherCCM.update",
+                "CipherCCM.write",
+                "CipherCCMOptions",
+                "CipherChaCha20Poly1305",
+                "CipherChaCha20Poly1305.end",
+                "CipherChaCha20Poly1305.final",
+                "CipherChaCha20Poly1305.getAuthTag",
+                "CipherChaCha20Poly1305.pipe",
+                "CipherChaCha20Poly1305.setAAD",
+                "CipherChaCha20Poly1305.setAutoPadding",
+                "CipherChaCha20Poly1305.update",
+                "CipherChaCha20Poly1305.write",
+                "CipherChaCha20Poly1305Options",
+                "CipherGCM",
+                "CipherGCM.end",
+                "CipherGCM.final",
+                "CipherGCM.getAuthTag",
+                "CipherGCM.pipe",
+                "CipherGCM.setAAD",
+                "CipherGCM.setAutoPadding",
+                "CipherGCM.update",
+                "CipherGCM.write",
+                "CipherGCMOptions",
+                "CipherInfo",
+                "CipherInfoOptions",
+                "CipherInfoOptions.ivLength",
+                "CipherInfoOptions.keyLength",
+                "CipherOCB",
+                "CipherOCB.end",
+                "CipherOCB.final",
+                "CipherOCB.getAuthTag",
+                "CipherOCB.pipe",
+                "CipherOCB.setAAD",
+                "CipherOCB.setAutoPadding",
+                "CipherOCB.update",
+                "CipherOCB.write",
+                "CipherOCBOptions",
+                "Cipheriv",
+                "Cipheriv.end",
+                "Cipheriv.final",
+                "Cipheriv.pipe",
+                "Cipheriv.setAutoPadding",
+                "Cipheriv.update",
+                "Cipheriv.write",
+                "DHKeyPairOptions",
+                "DHKeyPairOptions.generator",
+                "DHKeyPairOptions.groupName",
+                "DHKeyPairOptions.prime",
+                "DHKeyPairOptions.primeLength",
+                "DHKeyPairOptions.privateKeyEncoding",
+                "DHKeyPairOptions.publicKeyEncoding",
+                "DSAKeyPairOptions",
+                "DSAKeyPairOptions.divisorLength",
+                "DSAKeyPairOptions.modulusLength",
+                "DSAKeyPairOptions.privateKeyEncoding",
+                "DSAKeyPairOptions.publicKeyEncoding",
+                "DecipherAEADMethods",
+                "DecipherAEADMethods.setAAD",
+                "DecipherAEADMethods.setAuthTag",
+                "DecipherCCM",
+                "DecipherCCM.end",
+                "DecipherCCM.final",
+                "DecipherCCM.pipe",
+                "DecipherCCM.setAAD",
+                "DecipherCCM.setAuthTag",
+                "DecipherCCM.setAutoPadding",
+                "DecipherCCM.update",
+                "DecipherCCM.write",
+                "DecipherChaCha20Poly1305",
+                "DecipherChaCha20Poly1305.end",
+                "DecipherChaCha20Poly1305.final",
+                "DecipherChaCha20Poly1305.pipe",
+                "DecipherChaCha20Poly1305.setAAD",
+                "DecipherChaCha20Poly1305.setAuthTag",
+                "DecipherChaCha20Poly1305.setAutoPadding",
+                "DecipherChaCha20Poly1305.update",
+                "DecipherChaCha20Poly1305.write",
+                "DecipherGCM",
+                "DecipherGCM.end",
+                "DecipherGCM.final",
+                "DecipherGCM.pipe",
+                "DecipherGCM.setAAD",
+                "DecipherGCM.setAuthTag",
+                "DecipherGCM.setAutoPadding",
+                "DecipherGCM.update",
+                "DecipherGCM.write",
+                "DecipherOCB",
+                "DecipherOCB.end",
+                "DecipherOCB.final",
+                "DecipherOCB.pipe",
+                "DecipherOCB.setAAD",
+                "DecipherOCB.setAuthTag",
+                "DecipherOCB.setAutoPadding",
+                "DecipherOCB.update",
+                "DecipherOCB.write",
+                "Decipheriv",
+                "Decipheriv.end",
+                "Decipheriv.final",
+                "Decipheriv.pipe",
+                "Decipheriv.setAutoPadding",
+                "Decipheriv.update",
+                "Decipheriv.write",
+                "DiffieHellman",
+                "DiffieHellman.computeSecret",
+                "DiffieHellman.generateKeys",
+                "DiffieHellman.getGenerator",
+                "DiffieHellman.getPrime",
+                "DiffieHellman.getPrivateKey",
+                "DiffieHellman.getPublicKey",
+                "DiffieHellman.setPrivateKey",
+                "DiffieHellman.setPublicKey",
+                "DiffieHellmanGroup",
+                "DiffieHellmanGroup.computeSecret",
+                "DiffieHellmanGroup.generateKeys",
+                "DiffieHellmanGroup.getGenerator",
+                "DiffieHellmanGroup.getPrime",
+                "DiffieHellmanGroup.getPrivateKey",
+                "DiffieHellmanGroup.getPublicKey",
+                "DiffieHellmanOptions",
+                "ECDH",
+                "ECDH.computeSecret",
+                "ECDH.convertKey",
+                "ECDH.generateKeys",
+                "ECDH.getPrivateKey",
+                "ECDH.getPublicKey",
+                "ECDH.setPrivateKey",
+                "ECKeyPairOptions",
+                "ECKeyPairOptions.namedCurve",
+                "ECKeyPairOptions.paramEncoding",
+                "ECKeyPairOptions.privateKeyEncoding",
+                "ECKeyPairOptions.publicKeyEncoding",
+                "ED25519KeyPairOptions",
+                "ED25519KeyPairOptions.privateKeyEncoding",
+                "ED25519KeyPairOptions.publicKeyEncoding",
+                "ED448KeyPairOptions",
+                "ED448KeyPairOptions.privateKeyEncoding",
+                "ED448KeyPairOptions.publicKeyEncoding",
+                "Encoding",
+                "GeneratePrimeOptions",
+                "GeneratePrimeOptionsArrayBuffer",
+                "GeneratePrimeOptionsBigInt",
+                "Hash",
+                "Hash.copy",
+                "Hash.digest",
+                "Hash.end",
+                "Hash.pipe",
+                "Hash.update",
+                "Hash.write",
+                "HashOptions",
+                "Hmac",
+                "Hmac.digest",
+                "Hmac.end",
+                "Hmac.pipe",
+                "Hmac.update",
+                "Hmac.write",
+                "HmacOptions",
+                "JsonWebKeyInput",
+                "JsonWebKeyInput.format",
+                "JsonWebKeyInput.key",
+                "JwkKeyExportOptions",
+                "JwkKeyExportOptions.format",
+                "KeyObject",
+                "KeyObject.asymmetricKeyDetails",
+                "KeyObject.asymmetricKeyType",
+                "KeyObject.equals",
+                "KeyObject.export",
+                "KeyObject.from",
+                "KeyObject.symmetricKeySize",
+                "KeyObject.toCryptoKey",
+                "KeyPairExportOptions",
+                "KeyPairExportResult",
+                "MLDSAKeyPairOptions",
+                "MLDSAKeyPairOptions.privateKeyEncoding",
+                "MLDSAKeyPairOptions.publicKeyEncoding",
+                "MLKEMKeyPairOptions",
+                "MLKEMKeyPairOptions.privateKeyEncoding",
+                "MLKEMKeyPairOptions.publicKeyEncoding",
+                "OneShotDigestOptions",
+                "OneShotDigestOptionsWithBufferEncoding",
+                "OneShotDigestOptionsWithStringEncoding",
+                "PrivateKeyExportOptions",
+                "PrivateKeyExportOptions.cipher",
+                "PrivateKeyExportOptions.format",
+                "PrivateKeyExportOptions.passphrase",
+                "PrivateKeyExportOptions.type",
+                "PrivateKeyInput",
+                "PrivateKeyInput.encoding",
+                "PrivateKeyInput.format",
+                "PrivateKeyInput.key",
+                "PrivateKeyInput.passphrase",
+                "PrivateKeyInput.type",
+                "PublicDecryptJsonWebKeyInput",
+                "PublicDecryptJsonWebKeyInput.encoding",
+                "PublicDecryptJsonWebKeyInput.format",
+                "PublicDecryptJsonWebKeyInput.key",
+                "PublicDecryptJsonWebKeyInput.padding",
+                "PublicDecryptKeyObjectInput",
+                "PublicDecryptOptions",
+                "PublicDecryptPrivateKeyInput",
+                "PublicDecryptPrivateKeyInput.encoding",
+                "PublicDecryptPrivateKeyInput.format",
+                "PublicDecryptPrivateKeyInput.key",
+                "PublicDecryptPrivateKeyInput.padding",
+                "PublicDecryptPrivateKeyInput.passphrase",
+                "PublicDecryptPrivateKeyInput.type",
+                "PublicDecryptPublicKeyInput",
+                "PublicDecryptPublicKeyInput.encoding",
+                "PublicDecryptPublicKeyInput.format",
+                "PublicDecryptPublicKeyInput.key",
+                "PublicDecryptPublicKeyInput.padding",
+                "PublicDecryptPublicKeyInput.type",
+                "PublicEncryptJsonWebKeyInput",
+                "PublicEncryptJsonWebKeyInput.encoding",
+                "PublicEncryptJsonWebKeyInput.format",
+                "PublicEncryptJsonWebKeyInput.key",
+                "PublicEncryptJsonWebKeyInput.oaepHash",
+                "PublicEncryptJsonWebKeyInput.oaepLabel",
+                "PublicEncryptJsonWebKeyInput.padding",
+                "PublicEncryptKeyObjectInput",
+                "PublicEncryptOptions",
+                "PublicEncryptPrivateKeyInput",
+                "PublicEncryptPrivateKeyInput.encoding",
+                "PublicEncryptPrivateKeyInput.format",
+                "PublicEncryptPrivateKeyInput.key",
+                "PublicEncryptPrivateKeyInput.oaepHash",
+                "PublicEncryptPrivateKeyInput.oaepLabel",
+                "PublicEncryptPrivateKeyInput.padding",
+                "PublicEncryptPrivateKeyInput.passphrase",
+                "PublicEncryptPrivateKeyInput.type",
+                "PublicEncryptPublicKeyInput",
+                "PublicEncryptPublicKeyInput.encoding",
+                "PublicEncryptPublicKeyInput.format",
+                "PublicEncryptPublicKeyInput.key",
+                "PublicEncryptPublicKeyInput.oaepHash",
+                "PublicEncryptPublicKeyInput.oaepLabel",
+                "PublicEncryptPublicKeyInput.padding",
+                "PublicEncryptPublicKeyInput.type",
+                "PublicKeyExportOptions",
+                "PublicKeyExportOptions.format",
+                "PublicKeyExportOptions.type",
+                "PublicKeyInput",
+                "PublicKeyInput.encoding",
+                "PublicKeyInput.format",
+                "PublicKeyInput.key",
+                "PublicKeyInput.type",
+                "RSAKeyPairOptions",
+                "RSAKeyPairOptions.modulusLength",
+                "RSAKeyPairOptions.privateKeyEncoding",
+                "RSAKeyPairOptions.publicExponent",
+                "RSAKeyPairOptions.publicKeyEncoding",
+                "RSAPSSKeyPairOptions",
+                "RSAPSSKeyPairOptions.hashAlgorithm",
+                "RSAPSSKeyPairOptions.mgf1HashAlgorithm",
+                "RSAPSSKeyPairOptions.modulusLength",
+                "RSAPSSKeyPairOptions.privateKeyEncoding",
+                "RSAPSSKeyPairOptions.publicExponent",
+                "RSAPSSKeyPairOptions.publicKeyEncoding",
+                "RSAPSSKeyPairOptions.saltLength",
+                "RandomUUIDOptions",
+                "RandomUUIDV7Options",
+                "RawPrivateKeyExportOptions",
+                "RawPrivateKeyExportOptions.format",
+                "RawPrivateKeyInput",
+                "RawPrivateKeyInput.asymmetricKeyType",
+                "RawPrivateKeyInput.format",
+                "RawPrivateKeyInput.key",
+                "RawPrivateKeyInput.namedCurve",
+                "RawPublicKeyExportOptions",
+                "RawPublicKeyExportOptions.format",
+                "RawPublicKeyInput",
+                "RawPublicKeyInput.asymmetricKeyType",
+                "RawPublicKeyInput.format",
+                "RawPublicKeyInput.key",
+                "RawPublicKeyInput.namedCurve",
+                "RsaPrivateKey",
+                "RsaPublicKey",
+                "SLHDSAKeyPairOptions",
+                "SLHDSAKeyPairOptions.privateKeyEncoding",
+                "SLHDSAKeyPairOptions.publicKeyEncoding",
+                "ScryptOptions",
+                "ScryptOptions.N",
+                "ScryptOptions.blockSize",
+                "ScryptOptions.cost",
+                "ScryptOptions.p",
+                "ScryptOptions.parallelization",
+                "ScryptOptions.r",
+                "SecretKeyOptions",
+                "SecureHeapUsage",
+                "Sign",
+                "Sign.end",
+                "Sign.sign",
+                "Sign.update",
+                "Sign.write",
+                "SignJsonWebKeyInput",
+                "SignJsonWebKeyInput.context",
+                "SignJsonWebKeyInput.dsaEncoding",
+                "SignJsonWebKeyInput.format",
+                "SignJsonWebKeyInput.key",
+                "SignJsonWebKeyInput.padding",
+                "SignJsonWebKeyInput.saltLength",
+                "SignKeyObjectInput",
+                "SignPrivateKeyInput",
+                "SignPrivateKeyInput.context",
+                "SignPrivateKeyInput.dsaEncoding",
+                "SignPrivateKeyInput.encoding",
+                "SignPrivateKeyInput.format",
+                "SignPrivateKeyInput.key",
+                "SignPrivateKeyInput.padding",
+                "SignPrivateKeyInput.passphrase",
+                "SignPrivateKeyInput.saltLength",
+                "SignPrivateKeyInput.type",
+                "SignRawPrivateKeyInput",
+                "SignRawPrivateKeyInput.asymmetricKeyType",
+                "SignRawPrivateKeyInput.context",
+                "SignRawPrivateKeyInput.dsaEncoding",
+                "SignRawPrivateKeyInput.format",
+                "SignRawPrivateKeyInput.key",
+                "SignRawPrivateKeyInput.namedCurve",
+                "SignRawPrivateKeyInput.padding",
+                "SignRawPrivateKeyInput.saltLength",
+                "SigningOptions",
+                "SymmetricKeyExportOptions",
+                "SymmetricKeyExportOptions.format",
+                "Verify",
+                "Verify.end",
+                "Verify.update",
+                "Verify.verify",
+                "Verify.write",
+                "VerifyJsonWebKeyInput",
+                "VerifyJsonWebKeyInput.context",
+                "VerifyJsonWebKeyInput.dsaEncoding",
+                "VerifyJsonWebKeyInput.format",
+                "VerifyJsonWebKeyInput.key",
+                "VerifyJsonWebKeyInput.padding",
+                "VerifyJsonWebKeyInput.saltLength",
+                "VerifyKeyObjectInput",
+                "VerifyPublicKeyInput",
+                "VerifyPublicKeyInput.context",
+                "VerifyPublicKeyInput.dsaEncoding",
+                "VerifyPublicKeyInput.encoding",
+                "VerifyPublicKeyInput.format",
+                "VerifyPublicKeyInput.key",
+                "VerifyPublicKeyInput.padding",
+                "VerifyPublicKeyInput.saltLength",
+                "VerifyPublicKeyInput.type",
+                "VerifyRawPublicKeyInput",
+                "VerifyRawPublicKeyInput.asymmetricKeyType",
+                "VerifyRawPublicKeyInput.context",
+                "VerifyRawPublicKeyInput.dsaEncoding",
+                "VerifyRawPublicKeyInput.format",
+                "VerifyRawPublicKeyInput.key",
+                "VerifyRawPublicKeyInput.namedCurve",
+                "VerifyRawPublicKeyInput.padding",
+                "VerifyRawPublicKeyInput.saltLength",
+                "X25519KeyPairOptions",
+                "X25519KeyPairOptions.privateKeyEncoding",
+                "X25519KeyPairOptions.publicKeyEncoding",
+                "X448KeyPairOptions",
+                "X448KeyPairOptions.privateKeyEncoding",
+                "X448KeyPairOptions.publicKeyEncoding",
+                "X509Certificate",
+                "X509Certificate.checkEmail",
+                "X509Certificate.checkHost",
+                "X509Certificate.checkIP",
+                "X509Certificate.checkIssued",
+                "X509Certificate.checkPrivateKey",
+                "X509Certificate.toJSON",
+                "X509Certificate.toLegacyObject",
+                "X509Certificate.toString",
+                "X509Certificate.verify",
+                "X509CheckOptions",
+                "argon2",
+                "argon2Sync",
+                "checkPrime",
+                "checkPrimeSync",
+                "constants",
+                "constants.DH_CHECK_P_NOT_PRIME",
+                "constants.DH_CHECK_P_NOT_SAFE_PRIME",
+                "constants.DH_NOT_SUITABLE_GENERATOR",
+                "constants.DH_UNABLE_TO_CHECK_GENERATOR",
+                "constants.ENGINE_METHOD_ALL",
+                "constants.ENGINE_METHOD_CIPHERS",
+                "constants.ENGINE_METHOD_DH",
+                "constants.ENGINE_METHOD_DIGESTS",
+                "constants.ENGINE_METHOD_DSA",
+                "constants.ENGINE_METHOD_EC",
+                "constants.ENGINE_METHOD_NONE",
+                "constants.ENGINE_METHOD_PKEY_ASN1_METHS",
+                "constants.ENGINE_METHOD_PKEY_METHS",
+                "constants.ENGINE_METHOD_RAND",
+                "constants.ENGINE_METHOD_RSA",
+                "constants.OPENSSL_VERSION_NUMBER",
+                "constants.POINT_CONVERSION_COMPRESSED",
+                "constants.POINT_CONVERSION_HYBRID",
+                "constants.POINT_CONVERSION_UNCOMPRESSED",
+                "constants.RSA_NO_PADDING",
+                "constants.RSA_PKCS1_OAEP_PADDING",
+                "constants.RSA_PKCS1_PADDING",
+                "constants.RSA_PKCS1_PSS_PADDING",
+                "constants.RSA_PSS_SALTLEN_AUTO",
+                "constants.RSA_PSS_SALTLEN_DIGEST",
+                "constants.RSA_PSS_SALTLEN_MAX_SIGN",
+                "constants.RSA_X931_PADDING",
+                "constants.SSL_OP_ALL",
+                "constants.SSL_OP_ALLOW_NO_DHE_KEX",
+                "constants.SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION",
+                "constants.SSL_OP_CIPHER_SERVER_PREFERENCE",
+                "constants.SSL_OP_CISCO_ANYCONNECT",
+                "constants.SSL_OP_COOKIE_EXCHANGE",
+                "constants.SSL_OP_CRYPTOPRO_TLSEXT_BUG",
+                "constants.SSL_OP_DONT_INSERT_EMPTY_FRAGMENTS",
+                "constants.SSL_OP_LEGACY_SERVER_CONNECT",
+                "constants.SSL_OP_NO_COMPRESSION",
+                "constants.SSL_OP_NO_ENCRYPT_THEN_MAC",
+                "constants.SSL_OP_NO_QUERY_MTU",
+                "constants.SSL_OP_NO_RENEGOTIATION",
+                "constants.SSL_OP_NO_SESSION_RESUMPTION_ON_RENEGOTIATION",
+                "constants.SSL_OP_NO_SSLv2",
+                "constants.SSL_OP_NO_SSLv3",
+                "constants.SSL_OP_NO_TICKET",
+                "constants.SSL_OP_NO_TLSv1",
+                "constants.SSL_OP_NO_TLSv1_1",
+                "constants.SSL_OP_NO_TLSv1_2",
+                "constants.SSL_OP_NO_TLSv1_3",
+                "constants.SSL_OP_PRIORITIZE_CHACHA",
+                "constants.SSL_OP_TLS_ROLLBACK_BUG",
+                "constants.TLS1_1_VERSION",
+                "constants.TLS1_2_VERSION",
+                "constants.TLS1_3_VERSION",
+                "constants.TLS1_VERSION",
+                "constants.defaultCipherList",
+                "constants.defaultCoreCipherList",
+                "createCipheriv",
+                "createDecipheriv",
+                "createDiffieHellman",
+                "createDiffieHellmanGroup",
+                "createECDH",
+                "createHash",
+                "createHmac",
+                "createPrivateKey",
+                "createPublicKey",
+                "createSecretKey",
+                "createSign",
+                "createVerify",
+                "decapsulate",
+                "diffieHellman",
+                "encapsulate",
+                "fips",
+                "generateKey",
+                "generateKeyPair",
+                "generateKeyPair.__promisify__",
+                "generateKeyPairSync",
+                "generateKeySync",
+                "generatePrime",
+                "generatePrimeSync",
+                "getCipherInfo",
+                "getCiphers",
+                "getCurves",
+                "getDiffieHellman",
+                "getFips",
+                "getHashes",
+                "getRandomValues",
+                "hash",
+                "hkdf",
+                "hkdfSync",
+                "pbkdf2",
+                "pbkdf2Sync",
+                "privateDecrypt",
+                "privateEncrypt",
+                "pseudoRandomBytes",
+                "publicDecrypt",
+                "publicEncrypt",
+                "randomBytes",
+                "randomFill",
+                "randomFillSync",
+                "randomInt",
+                "randomUUID",
+                "randomUUIDv7",
+                "scrypt",
+                "scryptSync",
+                "secureHeapUsed",
+                "setEngine",
+                "setFips",
+                "sign",
+                "subtle",
+                "timingSafeEqual",
+                "verify",
+                "webcrypto"
+            ],
+            "types": {
+                "Argon2Parameters": [],
+                "AsymmetricKeyDetails": [],
+                "Certificate": [],
+                "CheckPrimeOptions": [],
+                "CipherAEADMethods": [],
+                "CipherCCM": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "CipherAEADMethods"
+                    }
+                ],
+                "CipherCCMOptions": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "CipherChaCha20Poly1305": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "CipherAEADMethods"
+                    }
+                ],
+                "CipherChaCha20Poly1305Options": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "CipherGCM": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "CipherAEADMethods"
+                    }
+                ],
+                "CipherGCMOptions": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "CipherInfo": [],
+                "CipherInfoOptions": [],
+                "CipherOCB": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "CipherAEADMethods"
+                    }
+                ],
+                "CipherOCBOptions": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "Cipheriv": [
+                    {
+                        "module": "node:stream",
+                        "name": "Transform"
+                    }
+                ],
+                "DHKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "DSAKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "DecipherAEADMethods": [],
+                "DecipherCCM": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "DecipherChaCha20Poly1305": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "DecipherGCM": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "DecipherOCB": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "Decipheriv": [
+                    {
+                        "module": "node:stream",
+                        "name": "Transform"
+                    }
+                ],
+                "DiffieHellman": [],
+                "DiffieHellmanGroup": [
+                    {
+                        "module": "crypto",
+                        "name": "DiffieHellman"
+                    }
+                ],
+                "DiffieHellmanOptions": [],
+                "ECDH": [],
+                "ECKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "ED25519KeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "ED448KeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "Encoding": [
+                    {
+                        "module": "globalThis",
+                        "name": "BufferEncoding"
+                    }
+                ],
+                "GeneratePrimeOptions": [],
+                "GeneratePrimeOptionsArrayBuffer": [
+                    {
+                        "module": "crypto",
+                        "name": "GeneratePrimeOptions"
+                    }
+                ],
+                "GeneratePrimeOptionsBigInt": [
+                    {
+                        "module": "crypto",
+                        "name": "GeneratePrimeOptions"
+                    }
+                ],
+                "Hash": [
+                    {
+                        "module": "node:stream",
+                        "name": "Transform"
+                    }
+                ],
+                "HashOptions": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "Hmac": [
+                    {
+                        "module": "node:stream",
+                        "name": "Transform"
+                    }
+                ],
+                "HmacOptions": [
+                    {
+                        "module": "node:stream",
+                        "name": "TransformOptions"
+                    }
+                ],
+                "JsonWebKeyInput": [],
+                "JwkKeyExportOptions": [],
+                "KeyObject": [],
+                "KeyPairExportOptions": [],
+                "KeyPairExportResult": [],
+                "MLDSAKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "MLKEMKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "OneShotDigestOptions": [],
+                "OneShotDigestOptionsWithBufferEncoding": [
+                    {
+                        "module": "crypto",
+                        "name": "OneShotDigestOptions"
+                    }
+                ],
+                "OneShotDigestOptionsWithStringEncoding": [
+                    {
+                        "module": "crypto",
+                        "name": "OneShotDigestOptions"
+                    }
+                ],
+                "PrivateKeyExportOptions": [],
+                "PrivateKeyInput": [],
+                "PublicDecryptJsonWebKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "JsonWebKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicDecryptOptions"
+                    }
+                ],
+                "PublicDecryptKeyObjectInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicDecryptOptions"
+                    }
+                ],
+                "PublicDecryptOptions": [],
+                "PublicDecryptPrivateKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PrivateKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicDecryptOptions"
+                    }
+                ],
+                "PublicDecryptPublicKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicDecryptOptions"
+                    }
+                ],
+                "PublicEncryptJsonWebKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "JsonWebKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicEncryptOptions"
+                    }
+                ],
+                "PublicEncryptKeyObjectInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicEncryptOptions"
+                    }
+                ],
+                "PublicEncryptOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicDecryptOptions"
+                    }
+                ],
+                "PublicEncryptPrivateKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PrivateKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicEncryptOptions"
+                    }
+                ],
+                "PublicEncryptPublicKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "PublicEncryptOptions"
+                    }
+                ],
+                "PublicKeyExportOptions": [],
+                "PublicKeyInput": [],
+                "RSAKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "RSAPSSKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "RandomUUIDOptions": [],
+                "RandomUUIDV7Options": [
+                    {
+                        "module": "crypto",
+                        "name": "RandomUUIDOptions"
+                    }
+                ],
+                "RawPrivateKeyExportOptions": [],
+                "RawPrivateKeyInput": [],
+                "RawPublicKeyExportOptions": [],
+                "RawPublicKeyInput": [],
+                "RsaPrivateKey": [],
+                "RsaPublicKey": [],
+                "SLHDSAKeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "ScryptOptions": [],
+                "SecretKeyOptions": [],
+                "SecureHeapUsage": [],
+                "Sign": [
+                    {
+                        "module": "node:stream",
+                        "name": "Writable"
+                    }
+                ],
+                "SignJsonWebKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "JsonWebKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "SignKeyObjectInput": [
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "SignPrivateKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PrivateKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "SignRawPrivateKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "RawPrivateKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "SigningOptions": [],
+                "SymmetricKeyExportOptions": [],
+                "Verify": [
+                    {
+                        "module": "node:stream",
+                        "name": "Writable"
+                    }
+                ],
+                "VerifyJsonWebKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "JsonWebKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "VerifyKeyObjectInput": [
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "VerifyPublicKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "VerifyRawPublicKeyInput": [
+                    {
+                        "module": "crypto",
+                        "name": "RawPublicKeyInput"
+                    },
+                    {
+                        "module": "crypto",
+                        "name": "SigningOptions"
+                    }
+                ],
+                "X25519KeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "X448KeyPairOptions": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportOptions"
+                    }
+                ],
+                "X509Certificate": [],
+                "X509CheckOptions": [],
+                "constants": [],
+                "generateKeyPair": []
+            },
+            "returns": {
+                "Certificate.exportChallenge": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "Certificate.exportPublicKey": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherAEADMethods.getAuthTag": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherAEADMethods.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherAEADMethods"
+                    }
+                ],
+                "CipherCCM.end": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherCCM"
+                    }
+                ],
+                "CipherCCM.getAuthTag": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherCCM.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherCCM"
+                    }
+                ],
+                "CipherCCM.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherCCM"
+                    }
+                ],
+                "CipherChaCha20Poly1305.end": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherChaCha20Poly1305"
+                    }
+                ],
+                "CipherChaCha20Poly1305.getAuthTag": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherChaCha20Poly1305.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherChaCha20Poly1305"
+                    }
+                ],
+                "CipherChaCha20Poly1305.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherChaCha20Poly1305"
+                    }
+                ],
+                "CipherGCM.end": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherGCM"
+                    }
+                ],
+                "CipherGCM.getAuthTag": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherGCM.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherGCM"
+                    }
+                ],
+                "CipherGCM.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherGCM"
+                    }
+                ],
+                "CipherOCB.end": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherOCB"
+                    }
+                ],
+                "CipherOCB.getAuthTag": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "CipherOCB.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherOCB"
+                    }
+                ],
+                "CipherOCB.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherOCB"
+                    }
+                ],
+                "Cipheriv.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    }
+                ],
+                "Cipheriv.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    }
+                ],
+                "DecipherAEADMethods.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "DecipherAEADMethods.setAuthTag": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherAEADMethods"
+                    }
+                ],
+                "DecipherCCM.end": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherCCM"
+                    }
+                ],
+                "DecipherCCM.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherCCM"
+                    }
+                ],
+                "DecipherCCM.setAuthTag": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherCCM"
+                    }
+                ],
+                "DecipherCCM.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherCCM"
+                    }
+                ],
+                "DecipherChaCha20Poly1305.end": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherChaCha20Poly1305"
+                    }
+                ],
+                "DecipherChaCha20Poly1305.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherChaCha20Poly1305"
+                    }
+                ],
+                "DecipherChaCha20Poly1305.setAuthTag": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherChaCha20Poly1305"
+                    }
+                ],
+                "DecipherChaCha20Poly1305.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherChaCha20Poly1305"
+                    }
+                ],
+                "DecipherGCM.end": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherGCM"
+                    }
+                ],
+                "DecipherGCM.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherGCM"
+                    }
+                ],
+                "DecipherGCM.setAuthTag": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherGCM"
+                    }
+                ],
+                "DecipherGCM.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherGCM"
+                    }
+                ],
+                "DecipherOCB.end": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherOCB"
+                    }
+                ],
+                "DecipherOCB.setAAD": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherOCB"
+                    }
+                ],
+                "DecipherOCB.setAuthTag": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherOCB"
+                    }
+                ],
+                "DecipherOCB.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "DecipherOCB"
+                    }
+                ],
+                "Decipheriv.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    }
+                ],
+                "Decipheriv.setAutoPadding": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    }
+                ],
+                "Hash.copy": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "Hash.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "Hash.update": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "Hmac.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Hmac"
+                    }
+                ],
+                "Hmac.update": [
+                    {
+                        "module": "crypto",
+                        "name": "Hmac"
+                    }
+                ],
+                "KeyObject.from": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                ],
+                "KeyObject.toCryptoKey": [
+                    {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                ],
+                "Sign.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Sign"
+                    }
+                ],
+                "Sign.update": [
+                    {
+                        "module": "crypto",
+                        "name": "Sign"
+                    }
+                ],
+                "Verify.end": [
+                    {
+                        "module": "crypto",
+                        "name": "Verify"
+                    }
+                ],
+                "Verify.update": [
+                    {
+                        "module": "crypto",
+                        "name": "Verify"
+                    }
+                ],
+                "X509Certificate.toLegacyObject": [
+                    {
+                        "module": "node:tls",
+                        "name": "PeerCertificate"
+                    }
+                ],
+                "argon2Sync": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "createCipheriv": [
+                    {
+                        "module": "crypto",
+                        "name": "Cipheriv"
+                    }
+                ],
+                "createDecipheriv": [
+                    {
+                        "module": "crypto",
+                        "name": "Decipheriv"
+                    }
+                ],
+                "createDiffieHellman": [
+                    {
+                        "module": "crypto",
+                        "name": "DiffieHellman"
+                    }
+                ],
+                "createDiffieHellmanGroup": [
+                    {
+                        "module": "crypto",
+                        "name": "DiffieHellmanGroup"
+                    }
+                ],
+                "createECDH": [
+                    {
+                        "module": "crypto",
+                        "name": "ECDH"
+                    }
+                ],
+                "createHash": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "createHmac": [
+                    {
+                        "module": "crypto",
+                        "name": "Hmac"
+                    }
+                ],
+                "createPrivateKey": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                ],
+                "createPublicKey": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                ],
+                "createSecretKey": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                ],
+                "createSign": [
+                    {
+                        "module": "crypto",
+                        "name": "Sign"
+                    }
+                ],
+                "createVerify": [
+                    {
+                        "module": "crypto",
+                        "name": "Verify"
+                    }
+                ],
+                "generateKeyPair.__promisify__": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportResult"
+                    }
+                ],
+                "generateKeyPairSync": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyPairExportResult"
+                    }
+                ],
+                "generateKeySync": [
+                    {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                ],
+                "getCipherInfo": [
+                    {
+                        "module": "crypto",
+                        "name": "CipherInfo"
+                    }
+                ],
+                "getDiffieHellman": [
+                    {
+                        "module": "crypto",
+                        "name": "DiffieHellmanGroup"
+                    }
+                ],
+                "hkdfSync": [
+                    {
+                        "module": "globalThis",
+                        "name": "ArrayBuffer"
+                    }
+                ],
+                "pbkdf2Sync": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "privateDecrypt": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "privateEncrypt": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "publicDecrypt": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "publicEncrypt": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "scryptSync": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "secureHeapUsed": [
+                    {
+                        "module": "crypto",
+                        "name": "SecureHeapUsage"
+                    }
+                ]
+            },
+            "fields": {
+                "AsymmetricKeyDetails.publicExponent": {
+                    "module": "globalThis",
+                    "name": "bigint"
+                },
+                "DHKeyPairOptions.prime": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "HmacOptions.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "JsonWebKeyInput.key": {
+                    "module": "globalThis",
+                    "name": "JsonWebKey"
+                },
+                "KeyObject.asymmetricKeyDetails": {
+                    "module": "crypto",
+                    "name": "AsymmetricKeyDetails"
+                },
+                "OneShotDigestOptionsWithStringEncoding.outputEncoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PrivateKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicDecryptJsonWebKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicDecryptJsonWebKeyInput.key": {
+                    "module": "globalThis",
+                    "name": "JsonWebKey"
+                },
+                "PublicDecryptKeyObjectInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicDecryptKeyObjectInput.key": {
+                    "module": "crypto",
+                    "name": "KeyObject"
+                },
+                "PublicDecryptOptions.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicDecryptPrivateKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicDecryptPublicKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicEncryptJsonWebKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicEncryptJsonWebKeyInput.key": {
+                    "module": "globalThis",
+                    "name": "JsonWebKey"
+                },
+                "PublicEncryptKeyObjectInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicEncryptKeyObjectInput.key": {
+                    "module": "crypto",
+                    "name": "KeyObject"
+                },
+                "PublicEncryptOptions.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicEncryptPrivateKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicEncryptPublicKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "PublicKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "RsaPrivateKey.oaepLabel": {
+                    "module": "globalThis",
+                    "name": "NodeJS.TypedArray"
+                },
+                "SignJsonWebKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "SignJsonWebKeyInput.key": {
+                    "module": "globalThis",
+                    "name": "JsonWebKey"
+                },
+                "SignKeyObjectInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "SignKeyObjectInput.key": {
+                    "module": "crypto",
+                    "name": "KeyObject"
+                },
+                "SignPrivateKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "SignPrivateKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "SignRawPrivateKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "SigningOptions.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "VerifyJsonWebKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "VerifyJsonWebKeyInput.key": {
+                    "module": "globalThis",
+                    "name": "JsonWebKey"
+                },
+                "VerifyKeyObjectInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "VerifyKeyObjectInput.key": {
+                    "module": "crypto",
+                    "name": "KeyObject"
+                },
+                "VerifyPublicKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "VerifyPublicKeyInput.encoding": {
+                    "module": "globalThis",
+                    "name": "BufferEncoding"
+                },
+                "VerifyRawPublicKeyInput.context": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "X509Certificate.issuerCertificate": {
+                    "module": "crypto",
+                    "name": "X509Certificate"
+                },
+                "X509Certificate.publicKey": {
+                    "module": "crypto",
+                    "name": "KeyObject"
+                },
+                "X509Certificate.raw": {
+                    "module": "node:buffer",
+                    "name": "NonSharedBuffer"
+                },
+                "X509Certificate.validFromDate": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "X509Certificate.validToDate": {
+                    "module": "globalThis",
+                    "name": "Date"
+                },
+                "subtle": {
+                    "module": "globalThis",
+                    "name": "SubtleCrypto"
+                },
+                "webcrypto": {
+                    "module": "globalThis",
+                    "name": "Crypto"
+                }
+            },
+            "parameter_types": {
+                "Hash.copy": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "HashOptions"
+                    }
+                },
+                "KeyObject.equals": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                },
+                "KeyObject.from": {
+                    "1": {
+                        "module": "globalThis",
+                        "name": "CryptoKey"
+                    }
+                },
+                "X509Certificate.checkHost": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "X509CheckOptions"
+                    }
+                },
+                "X509Certificate.checkIssued": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "X509Certificate"
+                    }
+                },
+                "X509Certificate.checkPrivateKey": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                },
+                "X509Certificate.verify": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "KeyObject"
+                    }
+                },
+                "argon2": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "Argon2Parameters"
+                    }
+                },
+                "argon2Sync": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "Argon2Parameters"
+                    }
+                },
+                "checkPrime": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "CheckPrimeOptions"
+                    }
+                },
+                "checkPrimeSync": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "CheckPrimeOptions"
+                    }
+                },
+                "createHash": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "HashOptions"
+                    }
+                },
+                "createHmac": {
+                    "3": {
+                        "module": "crypto",
+                        "name": "HmacOptions"
+                    }
+                },
+                "diffieHellman": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "DiffieHellmanOptions"
+                    }
+                },
+                "generateKey": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "SecretKeyOptions"
+                    }
+                },
+                "generateKeySync": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "SecretKeyOptions"
+                    }
+                },
+                "getCipherInfo": {
+                    "2": {
+                        "module": "crypto",
+                        "name": "CipherInfoOptions"
+                    }
+                },
+                "randomUUID": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "RandomUUIDOptions"
+                    }
+                },
+                "randomUUIDv7": {
+                    "1": {
+                        "module": "crypto",
+                        "name": "RandomUUIDV7Options"
+                    }
+                },
+                "scrypt": {
+                    "4": {
+                        "module": "crypto",
+                        "name": "ScryptOptions"
+                    }
+                },
+                "scryptSync": {
+                    "4": {
+                        "module": "crypto",
+                        "name": "ScryptOptions"
+                    }
+                }
+            },
+            "argument_returns": {
+                "createCipheriv": {
+                    "argument": 1,
+                    "strings": {
+                        "aes-128-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherCCM"
+                            }
+                        ],
+                        "aes-128-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherGCM"
+                            }
+                        ],
+                        "aes-128-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherOCB"
+                            }
+                        ],
+                        "aes-192-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherCCM"
+                            }
+                        ],
+                        "aes-192-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherGCM"
+                            }
+                        ],
+                        "aes-192-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherOCB"
+                            }
+                        ],
+                        "aes-256-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherCCM"
+                            }
+                        ],
+                        "aes-256-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherGCM"
+                            }
+                        ],
+                        "aes-256-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherOCB"
+                            }
+                        ],
+                        "chacha20-poly1305": [
+                            {
+                                "module": "crypto",
+                                "name": "CipherChaCha20Poly1305"
+                            }
+                        ]
+                    }
+                },
+                "createDecipheriv": {
+                    "argument": 1,
+                    "strings": {
+                        "aes-128-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherCCM"
+                            }
+                        ],
+                        "aes-128-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherGCM"
+                            }
+                        ],
+                        "aes-128-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherOCB"
+                            }
+                        ],
+                        "aes-192-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherCCM"
+                            }
+                        ],
+                        "aes-192-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherGCM"
+                            }
+                        ],
+                        "aes-192-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherOCB"
+                            }
+                        ],
+                        "aes-256-ccm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherCCM"
+                            }
+                        ],
+                        "aes-256-gcm": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherGCM"
+                            }
+                        ],
+                        "aes-256-ocb": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherOCB"
+                            }
+                        ],
+                        "chacha20-poly1305": [
+                            {
+                                "module": "crypto",
+                                "name": "DecipherChaCha20Poly1305"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "node:tls": {
+            "version": "26.6.12",
+            "paths": [
+                "node:tls",
+                "tls"
+            ],
+            "symbols": [
+                "CLIENT_RENEG_LIMIT",
+                "CLIENT_RENEG_WINDOW",
+                "Certificate",
+                "CipherNameAndProtocol",
+                "CommonConnectionOptions",
+                "CommonConnectionOptions.ALPNProtocols",
+                "CommonConnectionOptions.SNICallback",
+                "CommonConnectionOptions.enableTrace",
+                "CommonConnectionOptions.rejectUnauthorized",
+                "CommonConnectionOptions.requestCert",
+                "CommonConnectionOptions.requestOCSP",
+                "CommonConnectionOptions.secureContext",
+                "ConnectionOptions",
+                "ConnectionOptions.ALPNCallback",
+                "ConnectionOptions.ALPNProtocols",
+                "ConnectionOptions.SNICallback",
+                "ConnectionOptions.allowPartialTrustChain",
+                "ConnectionOptions.ca",
+                "ConnectionOptions.cert",
+                "ConnectionOptions.checkServerIdentity",
+                "ConnectionOptions.ciphers",
+                "ConnectionOptions.crl",
+                "ConnectionOptions.dhparam",
+                "ConnectionOptions.ecdhCurve",
+                "ConnectionOptions.enableTrace",
+                "ConnectionOptions.honorCipherOrder",
+                "ConnectionOptions.key",
+                "ConnectionOptions.maxVersion",
+                "ConnectionOptions.minDHSize",
+                "ConnectionOptions.minVersion",
+                "ConnectionOptions.passphrase",
+                "ConnectionOptions.pfx",
+                "ConnectionOptions.privateKeyIdentifier",
+                "ConnectionOptions.pskCallback",
+                "ConnectionOptions.rejectUnauthorized",
+                "ConnectionOptions.requestCert",
+                "ConnectionOptions.requestOCSP",
+                "ConnectionOptions.secureContext",
+                "ConnectionOptions.secureOptions",
+                "ConnectionOptions.secureProtocol",
+                "ConnectionOptions.servername",
+                "ConnectionOptions.session",
+                "ConnectionOptions.sessionIdContext",
+                "ConnectionOptions.sessionTimeout",
+                "ConnectionOptions.sigalgs",
+                "ConnectionOptions.ticketKeys",
+                "DEFAULT_CIPHERS",
+                "DEFAULT_ECDH_CURVE",
+                "DEFAULT_MAX_VERSION",
+                "DEFAULT_MIN_VERSION",
+                "DetailedPeerCertificate",
+                "EphemeralKeyInfo",
+                "KeyObject",
+                "PSKCallbackNegotation",
+                "PeerCertificate",
+                "PxfObject",
+                "SecureContext",
+                "SecureContextOptions",
+                "SecureContextOptions.ALPNCallback",
+                "SecureContextOptions.allowPartialTrustChain",
+                "SecureContextOptions.ca",
+                "SecureContextOptions.cert",
+                "SecureContextOptions.ciphers",
+                "SecureContextOptions.crl",
+                "SecureContextOptions.dhparam",
+                "SecureContextOptions.ecdhCurve",
+                "SecureContextOptions.honorCipherOrder",
+                "SecureContextOptions.key",
+                "SecureContextOptions.maxVersion",
+                "SecureContextOptions.minVersion",
+                "SecureContextOptions.passphrase",
+                "SecureContextOptions.pfx",
+                "SecureContextOptions.privateKeyIdentifier",
+                "SecureContextOptions.secureOptions",
+                "SecureContextOptions.secureProtocol",
+                "SecureContextOptions.sessionIdContext",
+                "SecureContextOptions.sessionTimeout",
+                "SecureContextOptions.sigalgs",
+                "SecureContextOptions.ticketKeys",
+                "Server",
+                "Server.addContext",
+                "Server.getTicketKeys",
+                "Server.listenerCount",
+                "Server.listeners",
+                "Server.off",
+                "Server.rawListeners",
+                "Server.removeAllListeners",
+                "Server.removeListener",
+                "Server.setSecureContext",
+                "Server.setTicketKeys",
+                "ServerEventMap",
+                "TLSSocket",
+                "TLSSocket.disableRenegotiation",
+                "TLSSocket.enableTrace",
+                "TLSSocket.exportKeyingMaterial",
+                "TLSSocket.getCertificate",
+                "TLSSocket.getCipher",
+                "TLSSocket.getEphemeralKeyInfo",
+                "TLSSocket.getFinished",
+                "TLSSocket.getPeerCertificate",
+                "TLSSocket.getPeerFinished",
+                "TLSSocket.getPeerX509Certificate",
+                "TLSSocket.getProtocol",
+                "TLSSocket.getSession",
+                "TLSSocket.getSharedSigalgs",
+                "TLSSocket.getTLSTicket",
+                "TLSSocket.getX509Certificate",
+                "TLSSocket.isSessionReused",
+                "TLSSocket.listenerCount",
+                "TLSSocket.listeners",
+                "TLSSocket.off",
+                "TLSSocket.rawListeners",
+                "TLSSocket.removeAllListeners",
+                "TLSSocket.removeListener",
+                "TLSSocket.renegotiate",
+                "TLSSocket.setKeyCert",
+                "TLSSocket.setMaxSendFragment",
+                "TLSSocketEventMap",
+                "TLSSocketOptions",
+                "TlsOptions",
+                "TlsOptions.ALPNCallback",
+                "TlsOptions.ALPNProtocols",
+                "TlsOptions.SNICallback",
+                "TlsOptions.allowPartialTrustChain",
+                "TlsOptions.ca",
+                "TlsOptions.cert",
+                "TlsOptions.ciphers",
+                "TlsOptions.crl",
+                "TlsOptions.dhparam",
+                "TlsOptions.ecdhCurve",
+                "TlsOptions.enableTrace",
+                "TlsOptions.honorCipherOrder",
+                "TlsOptions.key",
+                "TlsOptions.maxVersion",
+                "TlsOptions.minVersion",
+                "TlsOptions.passphrase",
+                "TlsOptions.pfx",
+                "TlsOptions.privateKeyIdentifier",
+                "TlsOptions.pskCallback",
+                "TlsOptions.pskIdentityHint",
+                "TlsOptions.rejectUnauthorized",
+                "TlsOptions.requestCert",
+                "TlsOptions.requestOCSP",
+                "TlsOptions.secureContext",
+                "TlsOptions.secureOptions",
+                "TlsOptions.secureProtocol",
+                "TlsOptions.sessionIdContext",
+                "TlsOptions.sessionTimeout",
+                "TlsOptions.sigalgs",
+                "TlsOptions.ticketKeys",
+                "checkServerIdentity",
+                "connect",
+                "createSecureContext",
+                "createServer",
+                "getCACertificates",
+                "getCertificateCompressionAlgorithms",
+                "getCiphers",
+                "rootCertificates",
+                "setDefaultCACertificates"
+            ],
+            "types": {
+                "Certificate": [
+                    {
+                        "module": "globalThis",
+                        "name": "NodeJS.Dict"
+                    }
+                ],
+                "CipherNameAndProtocol": [],
+                "CommonConnectionOptions": [],
+                "ConnectionOptions": [
+                    {
+                        "module": "node:tls",
+                        "name": "SecureContextOptions"
+                    },
+                    {
+                        "module": "node:tls",
+                        "name": "CommonConnectionOptions"
+                    }
+                ],
+                "DetailedPeerCertificate": [
+                    {
+                        "module": "node:tls",
+                        "name": "PeerCertificate"
+                    }
+                ],
+                "EphemeralKeyInfo": [],
+                "KeyObject": [],
+                "PSKCallbackNegotation": [],
+                "PeerCertificate": [],
+                "PxfObject": [],
+                "SecureContext": [],
+                "SecureContextOptions": [],
+                "Server": [
+                    {
+                        "module": "node:net",
+                        "name": "Server"
+                    }
+                ],
+                "ServerEventMap": [
+                    {
+                        "module": "node:net",
+                        "name": "ServerEventMap"
+                    }
+                ],
+                "TLSSocket": [
+                    {
+                        "module": "node:net",
+                        "name": "Socket"
+                    }
+                ],
+                "TLSSocketEventMap": [
+                    {
+                        "module": "node:net",
+                        "name": "SocketEventMap"
+                    }
+                ],
+                "TLSSocketOptions": [
+                    {
+                        "module": "node:tls",
+                        "name": "SecureContextOptions"
+                    },
+                    {
+                        "module": "node:tls",
+                        "name": "CommonConnectionOptions"
+                    }
+                ],
+                "TlsOptions": [
+                    {
+                        "module": "node:tls",
+                        "name": "SecureContextOptions"
+                    },
+                    {
+                        "module": "node:tls",
+                        "name": "CommonConnectionOptions"
+                    },
+                    {
+                        "module": "node:net",
+                        "name": "ServerOpts"
+                    }
+                ]
+            },
+            "returns": {
+                "Server.getTicketKeys": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "Server.off": [
+                    {
+                        "module": "node:tls",
+                        "name": "Server"
+                    }
+                ],
+                "Server.removeAllListeners": [
+                    {
+                        "module": "node:tls",
+                        "name": "Server"
+                    }
+                ],
+                "Server.removeListener": [
+                    {
+                        "module": "node:tls",
+                        "name": "Server"
+                    }
+                ],
+                "TLSSocket.exportKeyingMaterial": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "TLSSocket.getCipher": [
+                    {
+                        "module": "node:tls",
+                        "name": "CipherNameAndProtocol"
+                    }
+                ],
+                "TLSSocket.getFinished": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "TLSSocket.getPeerFinished": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "TLSSocket.getPeerX509Certificate": [
+                    {
+                        "module": "crypto",
+                        "name": "X509Certificate"
+                    }
+                ],
+                "TLSSocket.getSession": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "TLSSocket.getTLSTicket": [
+                    {
+                        "module": "node:buffer",
+                        "name": "NonSharedBuffer"
+                    }
+                ],
+                "TLSSocket.getX509Certificate": [
+                    {
+                        "module": "crypto",
+                        "name": "X509Certificate"
+                    }
+                ],
+                "TLSSocket.off": [
+                    {
+                        "module": "node:tls",
+                        "name": "TLSSocket"
+                    }
+                ],
+                "TLSSocket.removeAllListeners": [
+                    {
+                        "module": "node:tls",
+                        "name": "TLSSocket"
+                    }
+                ],
+                "TLSSocket.removeListener": [
+                    {
+                        "module": "node:tls",
+                        "name": "TLSSocket"
+                    }
+                ],
+                "checkServerIdentity": [
+                    {
+                        "module": "globalThis",
+                        "name": "Error"
+                    }
+                ],
+                "connect": [
+                    {
+                        "module": "node:tls",
+                        "name": "TLSSocket"
+                    }
+                ],
+                "createSecureContext": [
+                    {
+                        "module": "node:tls",
+                        "name": "SecureContext"
+                    }
+                ],
+                "createServer": [
+                    {
+                        "module": "node:tls",
+                        "name": "Server"
+                    }
+                ]
+            },
+            "fields": {
+                "CommonConnectionOptions.secureContext": {
+                    "module": "node:tls",
+                    "name": "SecureContext"
+                },
+                "ConnectionOptions.lookup": {
+                    "module": "node:net",
+                    "name": "LookupFunction"
+                },
+                "ConnectionOptions.secureContext": {
+                    "module": "node:tls",
+                    "name": "SecureContext"
+                },
+                "ConnectionOptions.session": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                },
+                "ConnectionOptions.socket": {
+                    "module": "stream",
+                    "name": "Duplex"
+                },
+                "ConnectionOptions.ticketKeys": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                },
+                "DetailedPeerCertificate.infoAccess": {
+                    "module": "globalThis",
+                    "name": "NodeJS.Dict"
+                },
+                "DetailedPeerCertificate.issuer": {
+                    "module": "node:tls",
+                    "name": "Certificate"
+                },
+                "DetailedPeerCertificate.issuerCertificate": {
+                    "module": "node:tls",
+                    "name": "DetailedPeerCertificate"
+                },
+                "DetailedPeerCertificate.pubkey": {
+                    "module": "node:buffer",
+                    "name": "NonSharedBuffer"
+                },
+                "DetailedPeerCertificate.raw": {
+                    "module": "node:buffer",
+                    "name": "NonSharedBuffer"
+                },
+                "DetailedPeerCertificate.subject": {
+                    "module": "node:tls",
+                    "name": "Certificate"
+                },
+                "PSKCallbackNegotation.psk": {
+                    "module": "globalThis",
+                    "name": "NodeJS.ArrayBufferView"
+                },
+                "PeerCertificate.infoAccess": {
+                    "module": "globalThis",
+                    "name": "NodeJS.Dict"
+                },
+                "PeerCertificate.issuer": {
+                    "module": "node:tls",
+                    "name": "Certificate"
+                },
+                "PeerCertificate.pubkey": {
+                    "module": "node:buffer",
+                    "name": "NonSharedBuffer"
+                },
+                "PeerCertificate.raw": {
+                    "module": "node:buffer",
+                    "name": "NonSharedBuffer"
+                },
+                "PeerCertificate.subject": {
+                    "module": "node:tls",
+                    "name": "Certificate"
+                },
+                "SecureContextOptions.ticketKeys": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                },
+                "TLSSocket.authorizationError": {
+                    "module": "globalThis",
+                    "name": "Error"
+                },
+                "TLSSocketOptions.secureContext": {
+                    "module": "node:tls",
+                    "name": "SecureContext"
+                },
+                "TLSSocketOptions.server": {
+                    "module": "node:net",
+                    "name": "Server"
+                },
+                "TLSSocketOptions.session": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                },
+                "TLSSocketOptions.ticketKeys": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                },
+                "TlsOptions.secureContext": {
+                    "module": "node:tls",
+                    "name": "SecureContext"
+                },
+                "TlsOptions.ticketKeys": {
+                    "module": "globalThis",
+                    "name": "Buffer"
+                }
+            },
+            "parameter_types": {
+                "Server": {
+                    "1": {
+                        "module": "node:tls",
+                        "name": "TlsOptions"
+                    }
+                },
+                "Server.setSecureContext": {
+                    "1": {
+                        "module": "node:tls",
+                        "name": "SecureContextOptions"
+                    }
+                },
+                "TLSSocket": {
+                    "2": {
+                        "module": "node:tls",
+                        "name": "TLSSocketOptions"
+                    }
+                },
+                "checkServerIdentity": {
+                    "2": {
+                        "module": "node:tls",
+                        "name": "PeerCertificate"
+                    }
+                },
+                "connect": {
+                    "1": {
+                        "module": "node:tls",
+                        "name": "ConnectionOptions"
+                    },
+                    "2": {
+                        "module": "node:tls",
+                        "name": "ConnectionOptions"
+                    },
+                    "3": {
+                        "module": "node:tls",
+                        "name": "ConnectionOptions"
+                    }
+                },
+                "createSecureContext": {
+                    "1": {
+                        "module": "node:tls",
+                        "name": "SecureContextOptions"
+                    }
+                },
+                "createServer": {
+                    "1": {
+                        "module": "node:tls",
+                        "name": "TlsOptions"
+                    }
+                }
+            }
+        }
+    }
+}

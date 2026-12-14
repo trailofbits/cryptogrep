@@ -1,0 +1,56 @@
+[project]
+name = "cryptogrep"
+dynamic = ["version"]
+description = "Inventory cryptographic API use in source code"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1,<9",
+    "click-help-colors>=0.9.4",
+    "jsonschema>=4.23",
+    "loguru>=0.8.0",
+    "tree-sitter>=0.25",
+    "tree-sitter-language-pack>=1.0",
+]
+
+[project.scripts]
+cryptogrep = "cryptogrep.cli:main"
+
+[dependency-groups]
+dev = [
+    "colorama>=0.4.6",
+    "prek>=0.6",
+    "pytest>=8",
+    "ruff>=0.14",
+    "ty>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/cryptogrep/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cryptogrep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: timing tests, deselect with '-m \"not slow\"'"]
+filterwarnings = [
+    "error",
+    "ignore:'MultiCommand' is deprecated:DeprecationWarning:click_help_colors",
+]
+
+[tool.ruff]
+line-length = 88
+# Fixtures are code to scan, written for what they exercise, not project code.
+extend-exclude = ["tests/fixtures"]
+force-exclude = true
+
+[tool.ty.src]
+exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]

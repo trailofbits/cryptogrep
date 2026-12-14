@@ -1,0 +1,1554 @@
+{
+    "library": "Android",
+    "version": 3,
+    "tables": {
+        "android-block-modes": {
+            "case": "insensitive",
+            "strings": {
+                "CBC": {
+                    "mode": "cbc",
+                    "primitive": "block-cipher"
+                },
+                "CTR": {
+                    "mode": "ctr",
+                    "primitive": "block-cipher"
+                },
+                "ECB": {
+                    "mode": "ecb",
+                    "primitive": "block-cipher"
+                },
+                "GCM": {
+                    "mode": "gcm",
+                    "primitive": "aead"
+                }
+            }
+        },
+        "android-encryption-paddings": {
+            "case": "insensitive",
+            "strings": {
+                "NoPadding": {
+                    "padding": "none"
+                },
+                "PKCS7Padding": {
+                    "padding": "pkcs7",
+                    "primitive": "block-cipher"
+                },
+                "OAEPPadding": {
+                    "padding": "oaep",
+                    "primitive": "public-key-encryption"
+                },
+                "PKCS1Padding": {
+                    "padding": "pkcs1v15",
+                    "primitive": "public-key-encryption"
+                }
+            }
+        },
+        "android-signature-paddings": {
+            "case": "insensitive",
+            "strings": {
+                "PKCS1": {
+                    "padding": "pkcs1v15"
+                },
+                "PSS": {
+                    "padding": "pss"
+                }
+            }
+        },
+        "android-digests": {
+            "case": "insensitive",
+            "strings": {
+                "MD5": {
+                    "hash": "MD5"
+                },
+                "SHA-1": {
+                    "hash": "SHA-1"
+                },
+                "SHA-224": {
+                    "hash": "SHA-224"
+                },
+                "SHA-256": {
+                    "hash": "SHA-256"
+                },
+                "SHA-384": {
+                    "hash": "SHA-384"
+                },
+                "SHA-512": {
+                    "hash": "SHA-512"
+                }
+            }
+        },
+        "android-key-algorithms": {
+            "case": "insensitive",
+            "strings": {
+                "RSA": {
+                    "algorithm": "RSA"
+                },
+                "EC": {
+                    "algorithm": "EC"
+                }
+            }
+        }
+    },
+    "modules": {
+        "android.hardware.biometrics": {
+            "version": "37.2-r2",
+            "symbols": {
+                "BiometricPrompt": {
+                    "note": "the system's biometric prompt"
+                },
+                "BiometricPrompt.AuthenticationResult": {
+                    "note": "the result of a successful authentication"
+                },
+                "BiometricPrompt.AuthenticationResult.getCryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "group": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the crypto object that authenticate was given, now usable"
+                },
+                "BiometricPrompt.CryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "a cipher, signature, MAC or key agreement object that the authentication unlocks; it has the algorithm of argument 1"
+                },
+                "BiometricPrompt.CryptoObject.getCipher": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "public-key-encryption",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the cipher that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getIdentityCredential": {
+                    "note": "an identity credential (a mobile document), not general cryptography"
+                },
+                "BiometricPrompt.CryptoObject.getKeyAgreement": {
+                    "primitive": "key-agreement",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "group": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the key agreement object that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getMac": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "basis": "symmetric",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the MAC object that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getOperationHandle": {
+                    "note": "the handle of the Keystore operation that the authentication unlocks"
+                },
+                "BiometricPrompt.CryptoObject.getPresentationSession": {
+                    "note": "an identity credential presentation, not general cryptography"
+                },
+                "BiometricPrompt.CryptoObject.getSignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the signature object that the crypto object holds"
+                },
+                "BiometricPrompt.authenticate": {
+                    "note": "shows the biometric prompt; with a CryptoObject the key's use is bound to the authentication"
+                }
+            }
+        },
+        "android.hardware.fingerprint": {
+            "version": "36.1-r1",
+            "symbols": {
+                "FingerprintManager": {
+                    "note": "the fingerprint sensor (deprecated: BiometricPrompt replaces it)"
+                },
+                "FingerprintManager.AuthenticationResult": {
+                    "note": "the result of a successful authentication"
+                },
+                "FingerprintManager.AuthenticationResult.getCryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "group": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the crypto object that authenticate was given, now usable"
+                },
+                "FingerprintManager.CryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "a cipher, signature, MAC or key agreement object that the authentication unlocks; it has the algorithm of argument 1"
+                },
+                "FingerprintManager.CryptoObject.getCipher": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "public-key-encryption",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the cipher that the crypto object holds"
+                },
+                "FingerprintManager.CryptoObject.getMac": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "basis": "symmetric",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the MAC object that the crypto object holds"
+                },
+                "FingerprintManager.CryptoObject.getSignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the signature object that the crypto object holds"
+                },
+                "FingerprintManager.authenticate": {
+                    "note": "scans a fingerprint; with a CryptoObject the key's use is bound to the authentication"
+                }
+            }
+        },
+        "android.net": {
+            "version": "37.2-r2",
+            "symbols": {
+                "SSLCertificateSocketFactory": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a TLS socket factory with Android's session cache (deprecated)"
+                },
+                "SSLCertificateSocketFactory.createSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a TLS connection; sockets from getDefault also check the host name"
+                },
+                "SSLCertificateSocketFactory.getDefault": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a factory that checks certificates and host names"
+                },
+                "SSLCertificateSocketFactory.getDefaultCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLCertificateSocketFactory.getInsecure": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "no certificate or host name checks"
+                },
+                "SSLCertificateSocketFactory.getNpnSelectedProtocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLCertificateSocketFactory.getSupportedCipherSuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLCertificateSocketFactory.setHostname": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLCertificateSocketFactory.setKeyManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLCertificateSocketFactory.setNpnProtocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLCertificateSocketFactory.setTrustManagers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "sets the trust managers: a trust manager that accepts every certificate turns off verification"
+                },
+                "SSLCertificateSocketFactory.setUseSessionTickets": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLSessionCache": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "a cache of TLS sessions for resumption"
+                }
+            }
+        },
+        "android.net.http": {
+            "version": "37.2-r2",
+            "prefixes": {
+                "SslCertificate.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "SslError.": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "SslError.SSL_": {
+                    "note": "a certificate error code"
+                }
+            },
+            "symbols": {
+                "SslCertificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a server certificate as WebView reports it"
+                },
+                "SslCertificate.restoreState": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse"
+                },
+                "SslCertificate.saveState": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize"
+                },
+                "SslError": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "UNSURE: the certificate errors of a TLS connection, as WebView reports them"
+                },
+                "X509TrustManagerExtensions": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "wraps an X509TrustManager with Android's host-specific checks"
+                },
+                "X509TrustManagerExtensions.checkServerTrusted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "checks the server's certificate chain for the host and returns the trusted chain"
+                },
+                "X509TrustManagerExtensions.isSameTrustConfiguration": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "X509TrustManagerExtensions.isUserAddedCertificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "whether the user, not the system, added the certificate"
+                },
+                "X509TrustManagerExtensions.setNetworkSecurityPolicy": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                }
+            }
+        },
+        "android.security": {
+            "version": "37.2-r2",
+            "prefixes": {
+                "KeyChain.ACTION_": {
+                    "note": "a broadcast action about the credential store"
+                },
+                "KeyChain.EXTRA_": {
+                    "note": "an intent extra for installing credentials"
+                },
+                "KeyChainManager.KEYPAIR_SCOPE_": {
+                    "note": "a scope of the credential store; the call that takes it carries the facts"
+                },
+                "KeyPairGeneratorSpec.": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "KeyPairGeneratorSpec.Builder.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "KeyStoreParameter.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "NetworkSecurityPolicy.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "NetworkSecurityPolicy.Builder.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_": {
+                    "note": "a TLS Encrypted Client Hello (ECH) setting; the call that takes it carries the facts"
+                }
+            },
+            "symbols": {
+                "AttestedKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key pair that DevicePolicyManager.generateKeyPair made, with its attestation"
+                },
+                "AttestedKeyPair.getAttestationRecord": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the attestation certificate chain of the key pair"
+                },
+                "AttestedKeyPair.getKeyPair": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyChain": {
+                    "asset_type": "key-storage",
+                    "note": "the system credential store, which apps use with the user's consent"
+                },
+                "KeyChain.KEY_ALIAS_SELECTION_DENIED": {
+                    "note": "the alias that the user's refusal to choose a key returns"
+                },
+                "KeyChain.choosePrivateKeyAlias": {
+                    "note": "asks the user to choose a key; the alias is passed to a callback"
+                },
+                "KeyChain.createInstallIntent": {
+                    "note": "an intent that asks the user to install a certificate or a PKCS #12 file"
+                },
+                "KeyChain.createManageCredentialsIntent": {
+                    "note": "an intent for a credential management app"
+                },
+                "KeyChain.getCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the certificate chain of a key in the system credential store"
+                },
+                "KeyChain.getCredentialManagementAppPolicy": {
+                    "note": "the credential management app's policy"
+                },
+                "KeyChain.getPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a private key from the system credential store"
+                },
+                "KeyChain.isBoundKeyAlgorithm": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect",
+                    "note": "whether keys of the algorithm in argument 1 are kept in secure hardware"
+                },
+                "KeyChain.isCredentialManagementApp": {
+                    "note": "whether the app manages credentials"
+                },
+                "KeyChain.isKeyAlgorithmSupported": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "KeyChain.removeCredentialManagementApp": {
+                    "note": "removes the app's credential management role"
+                },
+                "KeyChainManager": {
+                    "asset_type": "key-storage",
+                    "note": "the system credential store's keys, by scope"
+                },
+                "KeyChainManager.getCertificateChain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the certificate chain of a key in the system credential store"
+                },
+                "KeyChainManager.getGrantedKeyPairs": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect",
+                    "note": "the key pairs the app was granted"
+                },
+                "KeyChainManager.getPrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a private key from the system credential store"
+                },
+                "KeyPairGeneratorSpec": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "how the Android Keystore generates a key pair (deprecated: KeyGenParameterSpec replaces it)"
+                },
+                "KeyPairGeneratorSpec.Builder": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "KeyPairGeneratorSpec.Builder.setAlgorithmParameterSpec": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "takes the curve (ECGenParameterSpec) or the key size (RSAKeyGenParameterSpec) from the spec"
+                },
+                "KeyPairGeneratorSpec.Builder.setKeySize": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    },
+                    "note": "UNSURE: the key size in bits; the length is not shown because setKeyType or KeyPairGenerator names the algorithm"
+                },
+                "KeyPairGeneratorSpec.Builder.setKeyType": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "table": "android-key-algorithms"
+                        }
+                    },
+                    "note": "the key algorithm: \"RSA\" or \"EC\""
+                },
+                "KeyPairGeneratorSpec.getKeyType": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyStoreParameter": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "whether an Android Keystore entry is encrypted at rest (deprecated)"
+                },
+                "KeyStoreParameter.isEncryptionRequired": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "NetworkSecurityPolicy": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the app's network security policy: cleartext traffic, certificate transparency and Encrypted Client Hello"
+                },
+                "NetworkSecurityPolicy.Builder": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "NetworkSecurityPolicy.isCleartextTrafficPermitted": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "whether the app may use plain HTTP and other unencrypted traffic instead of TLS"
+                }
+            }
+        },
+        "android.security.keystore": {
+            "version": "37.2-r2",
+            "prefixes": {
+                "KeyGenParameterSpec.": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "KeyGenParameterSpec.Builder.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "KeyInfo.": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "KeyProperties.AUTH_": {
+                    "note": "a flag of the Android Keystore; the builder that takes it carries the facts"
+                },
+                "KeyProperties.ORIGIN_": {
+                    "note": "a flag of the Android Keystore; the builder that takes it carries the facts"
+                },
+                "KeyProperties.PURPOSE_": {
+                    "note": "a flag of the Android Keystore; the builder that takes it carries the facts"
+                },
+                "KeyProperties.SECURITY_LEVEL_": {
+                    "note": "a flag of the Android Keystore; the builder that takes it carries the facts"
+                },
+                "KeyProtection.": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect"
+                },
+                "KeyProtection.Builder.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "KeyStoreManager.": {
+                    "asset_type": "key-storage",
+                    "operation": "configure"
+                },
+                "WrappedKeyEntry.": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect"
+                }
+            },
+            "symbols": {
+                "KeyGenParameterSpec": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "how the Android Keystore generates a key; KeyGenerator.getInstance or KeyPairGenerator.getInstance names its algorithm"
+                },
+                "KeyGenParameterSpec.Builder": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "starts the properties of an Android Keystore key: its alias (or none) and purposes"
+                },
+                "KeyGenParameterSpec.Builder.setAlgorithmParameterSpec": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "takes the curve (ECGenParameterSpec) or the key size (RSAKeyGenParameterSpec) from the spec"
+                },
+                "KeyGenParameterSpec.Builder.setBlockModes": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-block-modes"
+                            }
+                        }
+                    },
+                    "note": "the block modes the key may be used with"
+                },
+                "KeyGenParameterSpec.Builder.setDigests": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-digests"
+                            }
+                        }
+                    },
+                    "note": "the digests the key may be used with (signatures, HMAC, OAEP)"
+                },
+                "KeyGenParameterSpec.Builder.setEncryptionPaddings": {
+                    "primitive": [
+                        "block-cipher",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-encryption-paddings"
+                            }
+                        }
+                    },
+                    "note": "the encryption paddings the key may be used with"
+                },
+                "KeyGenParameterSpec.Builder.setKeySize": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    },
+                    "note": "UNSURE: the key size in bits (for EC keys it picks the curve); the length is not shown because KeyGenerator or KeyPairGenerator names the algorithm"
+                },
+                "KeyGenParameterSpec.Builder.setMgf1Digests": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-digests"
+                            }
+                        }
+                    },
+                    "note": "UNSURE: the MGF1 digests of RSA OAEP padding, which can differ from the OAEP digest"
+                },
+                "KeyGenParameterSpec.Builder.setSignaturePaddings": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-signature-paddings"
+                            }
+                        }
+                    },
+                    "note": "the RSA signature paddings the key may be used with"
+                },
+                "KeyGenParameterSpec.getMgf1Digests": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyGenParameterSpec.isMgf1DigestsSpecified": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyInfo": {
+                    "asset_type": "key-storage",
+                    "operation": "inspect",
+                    "note": "the properties of a key in the Android Keystore, from KeyFactory or SecretKeyFactory.getKeySpec"
+                },
+                "KeyProperties": {
+                    "note": "the class that holds the Android Keystore's constants"
+                },
+                "KeyProperties.BLOCK_MODE_CBC": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "cbc"
+                },
+                "KeyProperties.BLOCK_MODE_CTR": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ctr"
+                },
+                "KeyProperties.BLOCK_MODE_ECB": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "ecb"
+                },
+                "KeyProperties.BLOCK_MODE_GCM": {
+                    "primitive": "aead",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": "gcm"
+                },
+                "KeyProperties.DIGEST_MD5": {
+                    "primitive": "hash",
+                    "algorithm": "MD5",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.DIGEST_NONE": {
+                    "note": "no digest: the key signs or encrypts data as it is"
+                },
+                "KeyProperties.DIGEST_SHA1": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-1",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.DIGEST_SHA224": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-224",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.DIGEST_SHA256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-256",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.DIGEST_SHA384": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-384",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.DIGEST_SHA512": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512",
+                    "note": "identifies the hash function"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_NONE": {
+                    "primitive": [
+                        "block-cipher",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "none"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7": {
+                    "primitive": "block-cipher",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": "pkcs7"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_RSA_OAEP": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "setDigests chooses the OAEP digest"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-PKCS1",
+                    "padding": "pkcs1v15",
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "KeyProperties.KEY_ALGORITHM_3DES": {
+                    "primitive": [
+                        "block-cipher",
+                        "key-wrap"
+                    ],
+                    "algorithm": "3DES"
+                },
+                "KeyProperties.KEY_ALGORITHM_AES": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "mac"
+                    ],
+                    "algorithm": "AES"
+                },
+                "KeyProperties.KEY_ALGORITHM_EC": {
+                    "primitive": [
+                        "key-agreement",
+                        "signature"
+                    ],
+                    "algorithm": "EC"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA1": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-1"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA224": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-224"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-256"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA384": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-384"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA512": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": "SHA-512"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_65": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-65"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_87": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-87"
+                },
+                "KeyProperties.KEY_ALGORITHM_RSA": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA"
+                },
+                "KeyProperties.SIGNATURE_PADDING_RSA_PKCS1": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "padding": "pkcs1v15",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "KeyProperties.SIGNATURE_PADDING_RSA_PSS": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "padding": "pss",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "key_bits": {
+                        "unknown": "set-elsewhere"
+                    }
+                },
+                "KeyProperties.UNRESTRICTED_USAGE_COUNT": {
+                    "note": "a flag of the Android Keystore; the builder that takes it carries the facts"
+                },
+                "KeyProtection": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "how a key imported into the Android Keystore with KeyStore.setEntry may be used"
+                },
+                "KeyProtection.Builder": {
+                    "asset_type": "key-storage",
+                    "operation": "configure",
+                    "note": "starts the properties of an Android Keystore key: its alias (or none) and purposes"
+                },
+                "KeyProtection.Builder.setBlockModes": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-block-modes"
+                            }
+                        }
+                    },
+                    "note": "the block modes the key may be used with"
+                },
+                "KeyProtection.Builder.setDigests": {
+                    "primitive": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-digests"
+                            }
+                        }
+                    },
+                    "note": "the digests the key may be used with (signatures, HMAC, OAEP)"
+                },
+                "KeyProtection.Builder.setEncryptionPaddings": {
+                    "primitive": [
+                        "block-cipher",
+                        "public-key-encryption"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-encryption-paddings"
+                            }
+                        }
+                    },
+                    "note": "the encryption paddings the key may be used with"
+                },
+                "KeyProtection.Builder.setMgf1Digests": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-digests"
+                            }
+                        }
+                    },
+                    "note": "UNSURE: the MGF1 digests of RSA OAEP padding, which can differ from the OAEP digest"
+                },
+                "KeyProtection.Builder.setSignaturePaddings": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "android-signature-paddings"
+                            }
+                        }
+                    },
+                    "note": "the RSA signature paddings the key may be used with"
+                },
+                "KeyProtection.getMgf1Digests": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyProtection.isMgf1DigestsSpecified": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "padding": "oaep",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "KeyStoreManager": {
+                    "asset_type": "key-storage",
+                    "note": "grants other apps access to keys in the Android Keystore"
+                },
+                "KeyStoreManager.MODULE_HASH": {
+                    "note": "a tag for getSupplementaryAttestationInfo"
+                },
+                "KeyStoreManager.getGrantedCertificateChainFromId": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the certificate chain of a granted key"
+                },
+                "KeyStoreManager.getGrantedKeyFromId": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key that another app granted access to"
+                },
+                "KeyStoreManager.getGrantedKeyPairFromId": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "a key pair that another app granted access to"
+                },
+                "KeyStoreManager.getSupplementaryAttestationInfo": {
+                    "note": "UNSURE: extra attestation details about the device"
+                },
+                "WrappedKeyEntry": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "unwrap-key",
+                    "note": "UNSURE: a key wrapped for secure import; KeyStore.setEntry unwraps it inside the Keystore with the transformation in argument 3, which no rule reads"
+                }
+            }
+        },
+        "android.security.net.config": {
+            "version": "37.2-r2",
+            "prefixes": {
+                "Domain.": {
+                    "note": "members of a host name"
+                },
+                "NetworkSecurityConfig.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "NetworkSecurityConfig.Builder.": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "NetworkSecurityConfig.create": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                }
+            },
+            "symbols": {
+                "Domain": {
+                    "note": "a host name that a network security configuration applies to"
+                },
+                "NetworkSecurityConfig": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the network security settings of a domain: cleartext traffic, certificate transparency and Encrypted Client Hello"
+                },
+                "NetworkSecurityConfig.Builder": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                }
+            }
+        },
+        "android.webkit": {
+            "version": "37.2-r2",
+            "symbols": {
+                "ClientCertRequest": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a server's request for a client certificate in WebView"
+                },
+                "ClientCertRequest.cancel": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "declines the request for now"
+                },
+                "ClientCertRequest.getHost": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientCertRequest.getKeyTypes": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientCertRequest.getPort": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientCertRequest.getPrincipals": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "ClientCertRequest.ignore": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "declines the request for this host"
+                },
+                "ClientCertRequest.proceed": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "answers with a client private key and certificate chain"
+                },
+                "SslErrorHandler": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "decides about a certificate error in WebView: proceed accepts the certificate, cancel rejects it"
+                },
+                "SslErrorHandler.cancel": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "rejects the server certificate"
+                },
+                "SslErrorHandler.proceed": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "validate",
+                    "note": "accepts the server certificate despite the error"
+                }
+            }
+        }
+    }
+}

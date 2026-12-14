@@ -1,0 +1,451 @@
+"""
+End to end: scans tests/fixtures/go/policies.go and its C counterpart
+tests/fixtures/cpp/policies.c with the three policy files in policies/ and
+pins each finding's status under each policy. Findings are
+flagged only on evidence: an unknown parameter (a key length, curve or hash
+chosen at run time or elsewhere) never makes a rule hold or stay undecided,
+while an unknown algorithm does leave a rule undecided.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from click.testing import CliRunner
+
+from cryptogrep.cli import main
+
+ROOT = Path(__file__).parents[1]
+FIXTURE = ROOT / "tests" / "fixtures" / "go" / "policies.go"
+C_FIXTURE = ROOT / "tests" / "fixtures" / "cpp" / "policies.c"
+ARGUMENT_FIXTURE = ROOT / "tests" / "fixtures" / "go" / "arguments.go"
+POLICIES = [
+    ROOT / "policies" / f"{name}.json"
+    for name in ("legacy", "ecc-128", "quantum-vulnerable")
+]
+
+OK, UNKNOWN, QV = "ok", "unknown", "QUANTUM-VULNERABLE"
+
+# (line, matched text): status under legacy, ecc-128 and quantum-vulnerable;
+# a violation is written as the IDs of the rules that hold.
+STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    (27, "des.NewCipher"): ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK),
+    # The key length is chosen at run time, so LOW-STRENGTH does not hold.
+    (28, "des.NewTripleDESCipher"): ("TDEA", OK, OK),
+    (29, "rc4.NewCipher"): ("BROKEN-CIPHER", OK, OK),
+    (30, "aes.NewCipher"): (OK, OK, OK),
+    # The block cipher is the argument, the AES block of line 30: AES-GCM.
+    (31, "cipher.NewGCM"): (OK, OK, OK),
+    (35, "md5.Sum"): ("BROKEN-HASH", OK, OK),
+    # SHA1-SIGNATURE is about signatures only.
+    (36, "sha1.Sum"): (OK, OK, OK),
+    # Key types named in parameters are uses of their algorithms.
+    (39, "rsa.PublicKey"): (OK, OK, QV),
+    (39, "rsa.PrivateKey"): (OK, OK, QV),
+    (39, "dsa.PrivateKey"): ("DSA", OK, QV),
+    (39, "ecdsa.PrivateKey"): (OK, OK, QV),
+    (39, "ed25519.PrivateKey"): (OK, "ECC-128", QV),
+    (40, "rsa.EncryptPKCS1v15"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
+    # The random source and the hash ID are uses too.
+    (40, "rand.Reader"): (OK, OK, OK),
+    # The hash is the argument crypto.SHA256, not SHA-1; the key length is
+    # not known: no SHA1-SIGNATURE or LOW-STRENGTH.
+    (41, "rsa.SignPSS"): (OK, OK, QV),
+    (41, "rand.Reader"): (OK, OK, OK),
+    (41, "crypto.SHA256"): (OK, OK, OK),
+    (42, "dsa.Sign"): ("DSA", OK, QV),
+    (42, "rand.Reader"): (OK, OK, OK),
+    (43, "ed25519.Sign"): (OK, "ECC-128", QV),
+    # The curve is set elsewhere, so ECC-128 does not hold.
+    (44, "ecdsa.Sign"): (OK, OK, QV),
+    (44, "rand.Reader"): (OK, OK, OK),
+    (45, "elliptic.P224"): (OK, "ECC-128", QV),
+    (46, "elliptic.P256"): (OK, "ECC-128", QV),
+    (47, "x509.ParsePKCS1PrivateKey"): (OK, OK, QV),
+    (48, "rand.Read"): (OK, OK, OK),
+    # The keyset's algorithm is that of its template argument.
+    (52, "keyset.NewHandle"): (OK, OK, OK),
+    (52, "aead.ChaCha20Poly1305KeyTemplate"): (OK, OK, OK),
+    (53, "mac.AESCMACTag128KeyTemplate"): (OK, OK, OK),
+    (54, "signature.ECDSAP384KeyWithoutPrefixTemplate"): (OK, OK, QV),
+    (55, "signature.RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template"): (OK, OK, QV),
+    (
+        56,
+        "hybrid.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
+    ): (OK, "ECC-128", QV),
+    # A template that is not read leaves the algorithm undecided.
+    (57, "keyset.NewHandle"): (UNKNOWN, OK, UNKNOWN),
+}
+
+
+# The same for go/arguments.go: literal and constant arguments, and the keys,
+# curves and hashes that flow from them, are evidence.
+ARGUMENT_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    # A literal key length is evidence: LOW-STRENGTH holds.
+    (23, "rsa.GenerateKey"): ("LOW-STRENGTH", OK, QV),
+    (23, "rand.Reader"): (OK, OK, OK),
+    (24, "rsa.GenerateKey"): (OK, OK, QV),
+    (24, "rand.Reader"): (OK, OK, OK),
+    # A length that is a parameter stays unknown: no LOW-STRENGTH.
+    (25, "rsa.GenerateKey"): (OK, OK, QV),
+    (26, "ecdsa.GenerateKey"): (OK, "ECC-128", QV),
+    (26, "elliptic.P224"): (OK, "ECC-128", QV),
+    (26, "rand.Reader"): (OK, OK, OK),
+    # The key carries its curve from ecdsa.GenerateKey(elliptic.P224(), ...).
+    (27, "ecdsa.SignASN1"): (OK, "ECC-128", QV),
+    (27, "rand.Reader"): (OK, OK, OK),
+    (28, "priv.Sign"): (OK, "ECC-128", QV),
+    (28, "rand.Reader"): (OK, OK, OK),
+    (28, "crypto.SHA256"): (OK, OK, OK),
+    (29, "rsa.GenerateKey"): (OK, OK, QV),
+    (29, "rand.Reader"): (OK, OK, OK),
+    # The hash constant is evidence: SHA1-SIGNATURE holds.
+    (30, "rsa.SignPKCS1v15"): ("SHA1-SIGNATURE", OK, QV),
+    (30, "rand.Reader"): (OK, OK, OK),
+    (30, "crypto.SHA1"): (OK, OK, OK),
+    (31, "k.Sign"): (OK, OK, QV),
+    (31, "rand.Reader"): (OK, OK, OK),
+    (31, "crypto.SHA256"): (OK, OK, OK),
+    (32, "k.Public"): (OK, OK, QV),
+    (33, "x509.MarshalPKCS8PrivateKey"): (OK, OK, QV),
+    (34, "x509.MarshalPKCS1PrivateKey"): (OK, OK, QV),
+    (35, "crypto.Hash"): (OK, OK, OK),
+    (36, "ecdh.P256().GenerateKey"): (OK, "ECC-128", QV),
+    (36, "ecdh.P256"): (OK, "ECC-128", QV),
+    (36, "rand.Reader"): (OK, OK, OK),
+    (37, "x.Bytes"): (OK, "ECC-128", QV),
+    (38, "hpke.NewKEM"): (OK, "ECC-128", QV),
+    (39, "hpke.NewAEAD"): (OK, OK, OK),
+    (40, "hpke.NewKDF"): (OK, OK, OK),
+    (44, "aes.NewCipher"): (OK, OK, OK),
+    (45, "cipher.NewGCM"): (OK, OK, OK),
+    (46, "gcm.Seal"): (OK, OK, OK),
+    (47, "aes.NewCipher"): (OK, OK, OK),
+    (48, "des.NewCipher"): ("LOW-STRENGTH, BROKEN-CIPHER", OK, OK),
+    # b is reassigned, so its block cipher is not known.
+    (49, "cipher.NewCBCEncrypter"): (UNKNOWN, OK, UNKNOWN),
+    (50, "cipher.NewCBCDecrypter"): (OK, OK, OK),
+    (51, "cbc.CryptBlocks"): (OK, OK, OK),
+    (52, "cipher.NewCFBEncrypter"): (OK, OK, OK),
+    (53, "ctr.XORKeyStream"): (OK, OK, OK),
+    (54, "hmac.New"): (OK, OK, OK),
+    (54, "sha256.New"): (OK, OK, OK),
+    (55, "h.Write"): (OK, OK, OK),
+    (56, "crypto.SHA256.New"): (OK, OK, OK),
+    (56, "crypto.SHA256"): (OK, OK, OK),
+    (57, "sha256.New"): (OK, OK, OK),
+    (58, "s.Sum"): (OK, OK, OK),
+}
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+
+
+# The same for the C fixture.
+C_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    (8, "RSA"): (OK, OK, QV),
+    (8, "BIGNUM"): (OK, OK, OK),
+    (9, "MD5"): ("BROKEN-HASH", OK, OK),
+    (10, "EVP_des_ede3_cbc"): ("TDEA", OK, OK),
+    # The literal modulus length 1024 is evidence: LOW-STRENGTH.
+    (11, "RSA_generate_key_ex"): ("LOW-STRENGTH", OK, QV),
+    (12, "EVP_aes_128_ecb"): (OK, OK, OK),
+    (13, "SSLv3_method"): ("OLD-TLS", OK, OK),
+    # The curve comes from the NID_secp224r1 constant, a site of its own.
+    (14, "EC_GROUP_new_by_curve_name"): (OK, "ECC-128", QV),
+    (14, "NID_secp224r1"): (OK, "ECC-128", QV),
+    (15, "EVP_sha256"): (OK, OK, OK),
+}
+
+
+def scan(
+    *arguments: str, fixture: Path = FIXTURE
+) -> tuple[int, list[dict[str, Any]], str]:
+    policies = [option for path in POLICIES for option in ("--policy", str(path))]
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", *policies, *arguments, str(fixture)]
+    )
+    return result.exit_code, json.loads(result.stdout), result.stderr
+
+
+def key(finding: dict[str, Any]) -> tuple[int, str]:
+    start = finding["uri"].split("#L", 1)[1].split("-", 1)[0]
+    return int(start), finding["text"]
+
+
+def status(result: dict[str, Any]) -> str:
+    if result["status"] == "violation":
+        return ", ".join(rule["id"] for rule in result["rules"])
+    return result["status"]
+
+
+def test_status_of_every_finding_under_each_policy() -> None:
+    code, findings, _ = scan()
+    assert code == 0
+    assert all(
+        [r["policy"] for r in f["policies"]]
+        == ["legacy", "ecc-128", "quantum-vulnerable"]
+        for f in findings
+    )
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == STATUSES
+
+
+def test_only_the_algorithm_is_left_undecided() -> None:
+    _, findings, _ = scan()
+    undecided = {
+        (key(f)[1], r["policy"]): {
+            rule["id"]: sorted(rule["unknown"]) for rule in r["rules"]
+        }
+        for f in findings
+        for r in f["policies"]
+        if r["status"] == "unknown"
+    }
+    # Every legacy rule but LOW-STRENGTH, SHA1-SIGNATURE and OLD-TLS names the
+    # family (SMALL-BLOCK also the algorithm); those three are false, on an
+    # unknown parameter or an operation or protocol that does not match.
+    legacy = {
+        rule: ["family"]
+        for rule in (
+            "TDEA",
+            "SKIPJACK",
+            "DSA",
+            "RSA-X931",
+            "RSA-PKCS1V15-ENCRYPTION",
+            "BROKEN-HASH",
+            "BROKEN-CIPHER",
+            "WITHDRAWN-RNG",
+        )
+    } | {"SMALL-BLOCK": ["algorithm", "family"], "UNSIGNED-JWT": ["family"]}
+    quantum = {"QUANTUM-VULNERABLE": ["quantum_safe"]}
+    assert undecided == {
+        ("keyset.NewHandle", "legacy"): legacy,
+        ("keyset.NewHandle", "quantum-vulnerable"): quantum,
+    }
+
+
+def test_only_violations() -> None:
+    code, findings, _ = scan("--only", "violations")
+    assert code == 0
+    assert [key(f) for f in findings] == [
+        k
+        for k, statuses in STATUSES.items()
+        if any(s not in (OK, UNKNOWN) for s in statuses)
+    ]
+
+
+def test_only_unknown() -> None:
+    _, findings, _ = scan("--only", "unknown")
+    assert [key(f) for f in findings] == [(57, "keyset.NewHandle")]
+
+
+def test_fail_on_counts_each_finding_once() -> None:
+    code, _, stderr = scan("--fail-on", "violations", "--fail-on", "unknown")
+    assert code == 3
+    assert stderr.endswith(
+        "20 findings violate policies\n1 finding has an unknown policy status\n"
+    )
+
+
+def test_status_of_every_c_finding_under_each_policy() -> None:
+    code, findings, _ = scan(fixture=C_FIXTURE)
+    assert code == 0
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == C_STATUSES
+
+
+def test_c_fail_on_counts() -> None:
+    code, _, stderr = scan(
+        "--fail-on", "violations", "--fail-on", "unknown", fixture=C_FIXTURE
+    )
+    assert code == 3
+    assert stderr.endswith("7 findings violate policies\n")
+
+
+def test_c_only_violations() -> None:
+    _, findings, _ = scan("--only", "violations", fixture=C_FIXTURE)
+    assert [key(f) for f in findings] == [
+        k
+        for k, statuses in C_STATUSES.items()
+        if any(s not in (OK, UNKNOWN) for s in statuses)
+    ]
+
+
+def test_argument_values_are_evidence() -> None:
+    _, findings, _ = scan(fixture=ARGUMENT_FIXTURE)
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == ARGUMENT_STATUSES
+
+
+JAVA_FIXTURE = ROOT / "tests" / "fixtures" / "java" / "Policies.java"
+# The JDK's algorithm names, read from getInstance arguments, and two
+# Bouncy Castle generators.
+JAVA_STATUSES: dict[tuple[int, str], tuple[str, str, str]] = {
+    (9, "MessageDigest.getInstance"): ("BROKEN-HASH", OK, OK),
+    (10, "SSLContext.getInstance"): ("OLD-TLS", OK, OK),
+    # The bare name "RSA" is PKCS #1 v1.5 encryption.
+    (11, "Cipher.getInstance"): ("RSA-PKCS1V15-ENCRYPTION", OK, QV),
+    (12, "Cipher.getInstance"): ("TDEA", OK, OK),
+    # A name chosen at run time leaves the algorithm unknown.
+    (13, "Cipher.getInstance"): (UNKNOWN, OK, UNKNOWN),
+    (14, "Cipher.getInstance"): (OK, OK, OK),
+    # "AES" alone is ECB, which no shipped policy flags.
+    (15, "Cipher.getInstance"): (OK, OK, OK),
+    # "SSL" negotiates the version, so OLD-TLS cannot be decided.
+    (16, "SSLContext.getInstance"): (UNKNOWN, OK, OK),
+    # NIST withdrew both generators.
+    (20, "DualECSP800DRBG"): ("WITHDRAWN-RNG", OK, QV),
+    (21, "X931SecureRandomBuilder"): ("WITHDRAWN-RNG", OK, OK),
+}
+
+
+def test_legacy_policy_flags_jca_names() -> None:
+    code, findings, _ = scan(fixture=JAVA_FIXTURE)
+    assert code == 0
+    actual = {key(f): tuple(status(r) for r in f["policies"]) for f in findings}
+    assert actual == JAVA_STATUSES
+
+
+JAVASCRIPT = ROOT / "tests" / "fixtures" / "javascript"
+# The legacy rules that hold for each JavaScript finding that violates a
+# policy: old TLS versions, an RSA-1024 key, MD5, and JSON Web Tokens with
+# the algorithm none, also from options held in a variable.
+JAVASCRIPT_VIOLATIONS: dict[str, dict[tuple[int, str], str]] = {
+    "tls.mjs": {
+        (3, "tls.DEFAULT_MIN_VERSION"): "OLD-TLS",
+        (4, "minVersion"): "OLD-TLS",
+        (6, "minVersion"): "OLD-TLS",
+    },
+    "node.js": {
+        (5, 'createHash("md5").update(data).digest'): "BROKEN-HASH",
+        (5, 'createHash("md5").update'): "BROKEN-HASH",
+        (5, "createHash"): "BROKEN-HASH",
+        (14, "crypto.generateKeyPairSync"): "LOW-STRENGTH",
+        (15, "crypto.publicEncrypt"): "RSA-PKCS1V15-ENCRYPTION",
+    },
+    "jwt.ts": {
+        (6, "jwt.verify"): "UNSIGNED-JWT",
+        (13, 'new UnsecuredJWT({ sub: "1" }).encode'): "UNSIGNED-JWT",
+        (13, "UnsecuredJWT"): "UNSIGNED-JWT",
+        (18, "algorithm"): "UNSIGNED-JWT",
+        (18, "alg"): "UNSIGNED-JWT",
+    },
+}
+
+
+@pytest.mark.parametrize("name", sorted(JAVASCRIPT_VIOLATIONS))
+def test_legacy_policy_on_javascript(name: str) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(JAVASCRIPT / name),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == JAVASCRIPT_VIOLATIONS[name]
+
+
+SWIFT = ROOT / "tests" / "fixtures" / "swift"
+# The legacy rules that hold for each Swift finding that violates a policy:
+# MD5 through CryptoKit (whose HMAC-SHA-1 verification is no SHA-1
+# signature), DES and MD5 through CommonCrypto, an RSA-1024 key and a SHA-1
+# signature through Security, and TLS 1.0, 3DES, RC4 and RSA key transport
+# through Network and SecureTransport. A finding can break several rules; a
+# suite constant is one finding per algorithm.
+SWIFT_VIOLATIONS: dict[str, list[tuple[int, str, str]]] = {
+    "cryptokit.swift": [
+        (5, "Insecure.MD5.hash", "BROKEN-HASH"),
+        (9, "d.description", "BROKEN-HASH"),
+    ],
+    "commoncrypto.swift": [
+        (11, "CCCrypt", "LOW-STRENGTH, BROKEN-CIPHER"),
+        (11, "kCCAlgorithmDES", "LOW-STRENGTH, BROKEN-CIPHER"),
+        (24, "CC_MD5", "BROKEN-HASH"),
+    ],
+    "security.swift": [
+        (10, "SecKeyCreateRandomKey", "LOW-STRENGTH"),
+        (19, "SecKeyCreateSignature", "SHA1-SIGNATURE"),
+    ],
+    "tls.swift": [
+        (6, "sec_protocol_options_set_min_tls_protocol_version", "OLD-TLS"),
+        (6, ".TLSv10", "OLD-TLS"),
+        (8, ".RSA_WITH_3DES_EDE_CBC_SHA", "RSA-PKCS1V15-ENCRYPTION"),
+        (8, ".RSA_WITH_3DES_EDE_CBC_SHA", "TDEA"),
+        (13, "SSLSetProtocolVersionMin", "OLD-TLS"),
+        (13, ".tlsProtocol1", "OLD-TLS"),
+        (14, "kSSLSessionConfig_RC4_fallback", "BROKEN-CIPHER"),
+        (14, "kSSLSessionConfig_RC4_fallback", "OLD-TLS"),
+        (14, "kSSLSessionConfig_RC4_fallback", "TDEA"),
+        (15, "TLS_RSA_WITH_RC4_128_SHA", "BROKEN-CIPHER"),
+        (15, "TLS_RSA_WITH_RC4_128_SHA", "RSA-PKCS1V15-ENCRYPTION"),
+    ],
+}
+
+
+@pytest.mark.parametrize("name", sorted(SWIFT_VIOLATIONS))
+def test_legacy_policy_on_swift(name: str) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(SWIFT / name),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = sorted((*key(f), status(f["policies"][0])) for f in findings)
+    assert actual == sorted(SWIFT_VIOLATIONS[name])
+
+
+ANDROID = ROOT / "tests" / "fixtures" / "java"
+# Android's constants name 3DES, MD5 and RSA with PKCS #1 v1.5 padding, also
+# where code joins them into a transformation. Accepting a certificate
+# despite an error (SslErrorHandler.proceed) breaks no shipped policy:
+# they cover algorithms, not TLS certificate checks.
+ANDROID_VIOLATIONS: dict[tuple[int, str], str] = {
+    (41, "KeyGenerator.getInstance"): "TDEA",
+    (41, "KeyProperties.KEY_ALGORITHM_3DES"): "TDEA",
+    (
+        42,
+        'new KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (42, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+    (43, "Cipher.getInstance"): "RSA-PKCS1V15-ENCRYPTION",
+    (43, "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1"): "RSA-PKCS1V15-ENCRYPTION",
+}
+
+
+def test_legacy_policy_flags_android_names() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(ANDROID / "Android.java"),
+            str(ANDROID / "AndroidTls.java"),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == ANDROID_VIOLATIONS

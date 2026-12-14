@@ -1,0 +1,253 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep policy",
+    "description": "A finding violates the policy if it matches one of its rules. A rule matches if all of its conditions hold. 'name' labels the policy in reports and JSON.",
+    "type": "object",
+    "required": [
+        "name",
+        "description",
+        "rules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "x-error": "must be a string"
+        },
+        "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "x-error": "must be lowercase letters, digits and hyphens"
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1,
+            "x-error": "must be a non-empty string"
+        },
+        "source": {
+            "type": "string",
+            "minLength": 1,
+            "x-error": "must be a non-empty string"
+        },
+        "flag_unknown": {
+            "type": "boolean",
+            "x-error": "must be true or false",
+            "description": "Whether findings whose status is unknown are flagged like violations (default false)."
+        },
+        "rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "$ref": "#/$defs/rule"
+            },
+            "x-error": "must be a non-empty list of rules"
+        }
+    },
+    "$defs": {
+        "rule": {
+            "type": "object",
+            "required": [
+                "id",
+                "message",
+                "when"
+            ],
+            "additionalProperties": false,
+            "x-error": "must be an object with 'id', 'message' and 'when'",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+                    "x-error": "must be uppercase letters, digits and hyphens"
+                },
+                "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "flag_unknown": {
+                    "type": "boolean",
+                    "x-error": "must be true or false"
+                },
+                "when": {
+                    "$ref": "#/$defs/conditions"
+                }
+            }
+        },
+        "conditions": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "x-error": "must be an object of conditions",
+            "properties": {
+                "asset_type": {
+                    "$ref": "#/$defs/text"
+                },
+                "primitive": {
+                    "$ref": "#/$defs/text"
+                },
+                "algorithm": {
+                    "$ref": "#/$defs/text"
+                },
+                "family": {
+                    "$ref": "#/$defs/text"
+                },
+                "operation": {
+                    "$ref": "#/$defs/text"
+                },
+                "mode": {
+                    "$ref": "#/$defs/text"
+                },
+                "padding": {
+                    "$ref": "#/$defs/text"
+                },
+                "curve": {
+                    "$ref": "#/$defs/text"
+                },
+                "group": {
+                    "$ref": "#/$defs/text"
+                },
+                "hash": {
+                    "$ref": "#/$defs/text"
+                },
+                "basis": {
+                    "$ref": "#/$defs/text"
+                },
+                "protocol": {
+                    "$ref": "#/$defs/text"
+                },
+                "version": {
+                    "$ref": "#/$defs/text"
+                },
+                "related_material": {
+                    "$ref": "#/$defs/text"
+                },
+                "material_format": {
+                    "$ref": "#/$defs/text"
+                },
+                "library": {
+                    "$ref": "#/$defs/text"
+                },
+                "module": {
+                    "$ref": "#/$defs/text"
+                },
+                "symbol": {
+                    "$ref": "#/$defs/text"
+                },
+                "key_bits": {
+                    "$ref": "#/$defs/number"
+                },
+                "security_bits": {
+                    "$ref": "#/$defs/number"
+                },
+                "quantum_safe": {
+                    "type": "boolean",
+                    "x-error": "must be true or false"
+                },
+                "any": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                        "$ref": "#/$defs/conditions"
+                    },
+                    "x-error": "must be a list of two or more condition objects",
+                    "description": "Holds if at least one of these sets of conditions holds."
+                }
+            }
+        },
+        "strings": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "integers": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+                "type": "integer"
+            }
+        },
+        "text": {
+            "x-error": "must be a value, a list of values, or {\"not\": …}",
+            "anyOf": [
+                {
+                    "type": "string",
+                    "minLength": 1
+                },
+                {
+                    "$ref": "#/$defs/strings"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "not"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "$ref": "#/$defs/strings"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "number": {
+            "x-error": "must be a number, a list of numbers, or an object of lt, le, gt, ge and not",
+            "anyOf": [
+                {
+                    "type": "integer"
+                },
+                {
+                    "$ref": "#/$defs/integers"
+                },
+                {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                        "lt": {
+                            "type": "integer"
+                        },
+                        "le": {
+                            "type": "integer"
+                        },
+                        "gt": {
+                            "type": "integer"
+                        },
+                        "ge": {
+                            "type": "integer"
+                        },
+                        "not": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "$ref": "#/$defs/integers"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "x-error": "must be a JSON object"
+}

@@ -1,0 +1,1396 @@
+{
+    "library": "CryptoExtras",
+    "version": 3,
+    "modules": {
+        "CryptoExtras": {
+            "version": "5.2.0",
+            "commit": "b0b1963823fe828065ef49c09c8c9489f43cf7be",
+            "paths": [
+                "CryptoExtras",
+                "_CryptoExtras"
+            ],
+            "symbols": [
+                "AES.CMAC",
+                "AES.CMAC.MAC",
+                "AES.CMAC.MAC.byteCount",
+                "AES.CMAC.MAC.description",
+                "AES.CMAC.MAC.makeIterator",
+                "AES.CMAC.MAC.withUnsafeBytes",
+                "AES.CMAC.finalize",
+                "AES.CMAC.update",
+                "AES.GCM._SIV",
+                "AES.GCM._SIV.Nonce",
+                "AES.GCM._SIV.Nonce.makeIterator",
+                "AES.GCM._SIV.Nonce.withUnsafeBytes",
+                "AES.GCM._SIV.SealedBox",
+                "AES.GCM._SIV.SealedBox.ciphertext",
+                "AES.GCM._SIV.SealedBox.combined",
+                "AES.GCM._SIV.SealedBox.nonce",
+                "AES.GCM._SIV.SealedBox.tag",
+                "AES.GCM._SIV.open",
+                "AES.GCM._SIV.seal",
+                "AES.GCM._open",
+                "AES.GCM._seal",
+                "AES._CBC",
+                "AES._CBC.IV",
+                "AES._CBC.IV.makeIterator",
+                "AES._CBC.decrypt",
+                "AES._CBC.encrypt",
+                "AES._CFB",
+                "AES._CFB.IV",
+                "AES._CFB.decrypt",
+                "AES._CFB.encrypt",
+                "AES._CTR",
+                "AES._CTR.Nonce",
+                "AES._CTR.decrypt",
+                "AES._CTR.encrypt",
+                "AES.inversePermute",
+                "AES.permute",
+                "Curve25519.KeyAgreement.PrivateKey.derRepresentation",
+                "Curve25519.KeyAgreement.PrivateKey.pemRepresentation",
+                "Curve25519.KeyAgreement.PrivateKey.pkcs8DERRepresentation",
+                "Curve25519.KeyAgreement.PublicKey.derRepresentation",
+                "Curve25519.KeyAgreement.PublicKey.pemRepresentation",
+                "Curve25519.Signing.PrivateKey.derRepresentation",
+                "Curve25519.Signing.PrivateKey.pemRepresentation",
+                "Curve25519.Signing.PrivateKey.pkcs8DERRepresentation",
+                "Curve25519.Signing.PublicKey.derRepresentation",
+                "Curve25519.Signing.PublicKey.pemRepresentation",
+                "Insecure.ChaCha20CTR",
+                "Insecure.ChaCha20CTR.Counter",
+                "Insecure.ChaCha20CTR.Counter.withUnsafeBytes",
+                "Insecure.ChaCha20CTR.Nonce",
+                "Insecure.ChaCha20CTR.Nonce.makeIterator",
+                "Insecure.ChaCha20CTR.Nonce.withUnsafeBytes",
+                "Insecure.ChaCha20CTR.encrypt",
+                "KDF",
+                "KDF.Insecure",
+                "KDF.Insecure.PBKDF2",
+                "KDF.Insecure.PBKDF2.HashFunction",
+                "KDF.Insecure.PBKDF2.HashFunction.insecureMD5",
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA1",
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA224",
+                "KDF.Insecure.PBKDF2.HashFunction.sha256",
+                "KDF.Insecure.PBKDF2.HashFunction.sha384",
+                "KDF.Insecure.PBKDF2.HashFunction.sha512",
+                "KDF.Insecure.PBKDF2.deriveKey",
+                "KDF.Scrypt",
+                "KDF.Scrypt.deriveKey",
+                "P256.Signing.PrivateKey.pkcs8DERRepresentation",
+                "P256._ARCV1",
+                "P256._ARCV1.Credential",
+                "P256._ARCV1.Credential.makePresentation",
+                "P256._ARCV1.CredentialRequest",
+                "P256._ARCV1.CredentialRequest.rawRepresentation",
+                "P256._ARCV1.CredentialResponse",
+                "P256._ARCV1.CredentialResponse.rawRepresentation",
+                "P256._ARCV1.Precredential",
+                "P256._ARCV1.Precredential.credentialRequest",
+                "P256._ARCV1.Presentation",
+                "P256._ARCV1.Presentation.rawRepresentation",
+                "P256._ARCV1.Presentation.tag",
+                "P256._ARCV1.PrivateKey",
+                "P256._ARCV1.PrivateKey.issue",
+                "P256._ARCV1.PrivateKey.publicKey",
+                "P256._ARCV1.PrivateKey.rawRepresentation",
+                "P256._ARCV1.PrivateKey.verify",
+                "P256._ARCV1.PublicKey",
+                "P256._ARCV1.PublicKey.finalize",
+                "P256._ARCV1.PublicKey.prepareCredentialRequest",
+                "P256._ARCV1.PublicKey.rawRepresentation",
+                "P384.Signing.PrivateKey.pkcs8DERRepresentation",
+                "P384._ARCV1",
+                "P384._ARCV1.Credential",
+                "P384._ARCV1.Credential.makePresentation",
+                "P384._ARCV1.CredentialRequest",
+                "P384._ARCV1.CredentialRequest.rawRepresentation",
+                "P384._ARCV1.CredentialResponse",
+                "P384._ARCV1.CredentialResponse.rawRepresentation",
+                "P384._ARCV1.Precredential",
+                "P384._ARCV1.Precredential.credentialRequest",
+                "P384._ARCV1.Presentation",
+                "P384._ARCV1.Presentation.rawRepresentation",
+                "P384._ARCV1.Presentation.tag",
+                "P384._ARCV1.PrivateKey",
+                "P384._ARCV1.PrivateKey.issue",
+                "P384._ARCV1.PrivateKey.publicKey",
+                "P384._ARCV1.PrivateKey.rawRepresentation",
+                "P384._ARCV1.PrivateKey.verify",
+                "P384._ARCV1.PublicKey",
+                "P384._ARCV1.PublicKey.finalize",
+                "P384._ARCV1.PublicKey.prepareCredentialRequest",
+                "P384._ARCV1.PublicKey.rawRepresentation",
+                "P384._VOPRF",
+                "P384._VOPRF.Blind",
+                "P384._VOPRF.BlindEvaluation",
+                "P384._VOPRF.BlindEvaluation.evaluatedElement",
+                "P384._VOPRF.BlindEvaluation.proof",
+                "P384._VOPRF.BlindEvaluation.rawRepresentation",
+                "P384._VOPRF.BlindedElement",
+                "P384._VOPRF.BlindedElement.oprfRepresentation",
+                "P384._VOPRF.BlindedInput",
+                "P384._VOPRF.BlindedInput.blindedElement",
+                "P384._VOPRF.EvaluatedElement",
+                "P384._VOPRF.EvaluatedElement.oprfRepresentation",
+                "P384._VOPRF.PrivateKey",
+                "P384._VOPRF.PrivateKey.derRepresentation",
+                "P384._VOPRF.PrivateKey.evaluate",
+                "P384._VOPRF.PrivateKey.pemRepresentation",
+                "P384._VOPRF.PrivateKey.publicKey",
+                "P384._VOPRF.PrivateKey.rawRepresentation",
+                "P384._VOPRF.PrivateKey.x963Representation",
+                "P384._VOPRF.Proof",
+                "P384._VOPRF.Proof.rawRepresentation",
+                "P384._VOPRF.PublicKey",
+                "P384._VOPRF.PublicKey.blind",
+                "P384._VOPRF.PublicKey.compactRepresentation",
+                "P384._VOPRF.PublicKey.compressedRepresentation",
+                "P384._VOPRF.PublicKey.derRepresentation",
+                "P384._VOPRF.PublicKey.finalize",
+                "P384._VOPRF.PublicKey.oprfRepresentation",
+                "P384._VOPRF.PublicKey.pemRepresentation",
+                "P384._VOPRF.PublicKey.rawRepresentation",
+                "P384._VOPRF.PublicKey.x963Representation",
+                "P521.Signing.PrivateKey.pkcs8DERRepresentation",
+                "Proof.challenge",
+                "Proof.responses",
+                "SHA512256",
+                "SHA512256.blockByteCount",
+                "SHA512256.finalize",
+                "SHA512256.hash",
+                "SHA512256.update",
+                "SHA512256Digest",
+                "SHA512256Digest.byteCount",
+                "SHA512256Digest.description",
+                "SHA512256Digest.hash",
+                "SHA512256Digest.makeIterator",
+                "SHA512256Digest.withUnsafeBytes",
+                "_CryptoRSAError",
+                "_CryptoRSAError.invalidPEMDocument",
+                "_RSA",
+                "_RSA.BlindSigning",
+                "_RSA.BlindSigning.BlindSignature",
+                "_RSA.BlindSigning.BlindSignature.rawRepresentation",
+                "_RSA.BlindSigning.BlindSignature.withUnsafeBytes",
+                "_RSA.BlindSigning.BlindingInverse",
+                "_RSA.BlindSigning.BlindingResult",
+                "_RSA.BlindSigning.BlindingResult.blindedMessage",
+                "_RSA.BlindSigning.BlindingResult.inverse",
+                "_RSA.BlindSigning.Parameters",
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic",
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized",
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic",
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized",
+                "_RSA.BlindSigning.PreparedMessage",
+                "_RSA.BlindSigning.PrivateKey",
+                "_RSA.BlindSigning.PrivateKey.Parameters",
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic",
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized",
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic",
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized",
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers",
+                "_RSA.BlindSigning.PrivateKey.blindSignature",
+                "_RSA.BlindSigning.PrivateKey.derRepresentation",
+                "_RSA.BlindSigning.PrivateKey.keySizeInBits",
+                "_RSA.BlindSigning.PrivateKey.pemRepresentation",
+                "_RSA.BlindSigning.PrivateKey.pkcs8PEMRepresentation",
+                "_RSA.BlindSigning.PrivateKey.publicKey",
+                "_RSA.BlindSigning.PublicKey",
+                "_RSA.BlindSigning.PublicKey.Parameters",
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic",
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized",
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic",
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized",
+                "_RSA.BlindSigning.PublicKey.Primitives",
+                "_RSA.BlindSigning.PublicKey.Primitives.modulus",
+                "_RSA.BlindSigning.PublicKey.Primitives.publicExponent",
+                "_RSA.BlindSigning.PublicKey.blind",
+                "_RSA.BlindSigning.PublicKey.derRepresentation",
+                "_RSA.BlindSigning.PublicKey.finalize",
+                "_RSA.BlindSigning.PublicKey.getKeyPrimitives",
+                "_RSA.BlindSigning.PublicKey.isValidSignature",
+                "_RSA.BlindSigning.PublicKey.keySizeInBits",
+                "_RSA.BlindSigning.PublicKey.pemRepresentation",
+                "_RSA.BlindSigning.PublicKey.pkcs1DERRepresentation",
+                "_RSA.BlindSigning.PublicKey.pkcs1PEMRepresentation",
+                "_RSA.BlindSigning.PublicKey.prepare",
+                "_RSA.Encryption",
+                "_RSA.Encryption.Padding",
+                "_RSA.Encryption.Padding.PKCS1_OAEP",
+                "_RSA.Encryption.Padding.PKCS1_OAEP_SHA256",
+                "_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5",
+                "_RSA.Encryption.PrivateKey",
+                "_RSA.Encryption.PrivateKey._createFromNumbers",
+                "_RSA.Encryption.PrivateKey.decrypt",
+                "_RSA.Encryption.PrivateKey.derRepresentation",
+                "_RSA.Encryption.PrivateKey.keySizeInBits",
+                "_RSA.Encryption.PrivateKey.pemRepresentation",
+                "_RSA.Encryption.PrivateKey.pkcs8PEMRepresentation",
+                "_RSA.Encryption.PrivateKey.publicKey",
+                "_RSA.Encryption.PublicKey",
+                "_RSA.Encryption.PublicKey.Primitives",
+                "_RSA.Encryption.PublicKey.Primitives.modulus",
+                "_RSA.Encryption.PublicKey.Primitives.publicExponent",
+                "_RSA.Encryption.PublicKey.derRepresentation",
+                "_RSA.Encryption.PublicKey.encrypt",
+                "_RSA.Encryption.PublicKey.getKeyPrimitives",
+                "_RSA.Encryption.PublicKey.keySizeInBits",
+                "_RSA.Encryption.PublicKey.maximumEncryptSize",
+                "_RSA.Encryption.PublicKey.pemRepresentation",
+                "_RSA.Encryption.PublicKey.pkcs1DERRepresentation",
+                "_RSA.Encryption.PublicKey.pkcs1PEMRepresentation",
+                "_RSA.Signing",
+                "_RSA.Signing.KeySize",
+                "_RSA.Signing.KeySize.bitCount",
+                "_RSA.Signing.KeySize.bits2048",
+                "_RSA.Signing.KeySize.bits3072",
+                "_RSA.Signing.KeySize.bits4096",
+                "_RSA.Signing.Padding",
+                "_RSA.Signing.Padding.PSS",
+                "_RSA.Signing.Padding.insecurePKCS1v1_5",
+                "_RSA.Signing.PrivateKey",
+                "_RSA.Signing.PrivateKey._createFromNumbers",
+                "_RSA.Signing.PrivateKey.derRepresentation",
+                "_RSA.Signing.PrivateKey.keySizeInBits",
+                "_RSA.Signing.PrivateKey.pemRepresentation",
+                "_RSA.Signing.PrivateKey.pkcs8DERRepresentation",
+                "_RSA.Signing.PrivateKey.pkcs8PEMRepresentation",
+                "_RSA.Signing.PrivateKey.publicKey",
+                "_RSA.Signing.PrivateKey.signature",
+                "_RSA.Signing.PublicKey",
+                "_RSA.Signing.PublicKey.Primitives",
+                "_RSA.Signing.PublicKey.Primitives.modulus",
+                "_RSA.Signing.PublicKey.Primitives.publicExponent",
+                "_RSA.Signing.PublicKey.derRepresentation",
+                "_RSA.Signing.PublicKey.getKeyPrimitives",
+                "_RSA.Signing.PublicKey.isValidSignature",
+                "_RSA.Signing.PublicKey.keySizeInBits",
+                "_RSA.Signing.PublicKey.pemRepresentation",
+                "_RSA.Signing.PublicKey.pkcs1DERRepresentation",
+                "_RSA.Signing.PublicKey.pkcs1PEMRepresentation",
+                "_RSA.Signing.RSASignature",
+                "_RSA.Signing.RSASignature.rawRepresentation",
+                "_RSA.Signing.RSASignature.withUnsafeBytes"
+            ],
+            "types": {
+                "AES.CMAC": [],
+                "AES.CMAC.MAC": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "MessageAuthenticationCode"
+                    }
+                ],
+                "AES.GCM._SIV": [],
+                "AES.GCM._SIV.Nonce": [],
+                "AES.GCM._SIV.SealedBox": [],
+                "AES._CBC": [],
+                "AES._CBC.IV": [],
+                "AES._CFB": [],
+                "AES._CFB.IV": [],
+                "AES._CTR": [],
+                "AES._CTR.Nonce": [],
+                "Insecure.ChaCha20CTR": [],
+                "Insecure.ChaCha20CTR.Counter": [],
+                "Insecure.ChaCha20CTR.Nonce": [],
+                "KDF": [],
+                "KDF.Insecure": [],
+                "KDF.Insecure.PBKDF2": [],
+                "KDF.Insecure.PBKDF2.HashFunction": [],
+                "KDF.Scrypt": [],
+                "P256._ARCV1": [],
+                "P256._ARCV1.Credential": [],
+                "P256._ARCV1.CredentialRequest": [],
+                "P256._ARCV1.CredentialResponse": [],
+                "P256._ARCV1.Precredential": [],
+                "P256._ARCV1.Presentation": [],
+                "P256._ARCV1.PrivateKey": [],
+                "P256._ARCV1.PublicKey": [],
+                "P384._ARCV1": [],
+                "P384._ARCV1.Credential": [],
+                "P384._ARCV1.CredentialRequest": [],
+                "P384._ARCV1.CredentialResponse": [],
+                "P384._ARCV1.Precredential": [],
+                "P384._ARCV1.Presentation": [],
+                "P384._ARCV1.PrivateKey": [],
+                "P384._ARCV1.PublicKey": [],
+                "P384._VOPRF": [],
+                "P384._VOPRF.Blind": [],
+                "P384._VOPRF.BlindEvaluation": [],
+                "P384._VOPRF.BlindedElement": [],
+                "P384._VOPRF.BlindedInput": [],
+                "P384._VOPRF.EvaluatedElement": [],
+                "P384._VOPRF.PrivateKey": [],
+                "P384._VOPRF.Proof": [],
+                "P384._VOPRF.PublicKey": [],
+                "SHA512256": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "HashFunction"
+                    }
+                ],
+                "SHA512256Digest": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "Digest"
+                    }
+                ],
+                "_CryptoRSAError": [],
+                "_RSA": [],
+                "_RSA.BlindSigning": [],
+                "_RSA.BlindSigning.BlindSignature": [],
+                "_RSA.BlindSigning.BlindingInverse": [],
+                "_RSA.BlindSigning.BlindingResult": [],
+                "_RSA.BlindSigning.Parameters": [],
+                "_RSA.BlindSigning.PreparedMessage": [],
+                "_RSA.BlindSigning.PrivateKey": [],
+                "_RSA.BlindSigning.PrivateKey.Parameters": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey": [],
+                "_RSA.BlindSigning.PublicKey.Parameters": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey.Primitives": [],
+                "_RSA.Encryption": [],
+                "_RSA.Encryption.Padding": [],
+                "_RSA.Encryption.PrivateKey": [],
+                "_RSA.Encryption.PublicKey": [],
+                "_RSA.Encryption.PublicKey.Primitives": [],
+                "_RSA.Signing": [],
+                "_RSA.Signing.KeySize": [],
+                "_RSA.Signing.Padding": [],
+                "_RSA.Signing.PrivateKey": [],
+                "_RSA.Signing.PublicKey": [],
+                "_RSA.Signing.PublicKey.Primitives": [],
+                "_RSA.Signing.RSASignature": []
+            },
+            "returns": {
+                "AES.CMAC.finalize": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "AES.CMAC.MAC"
+                    }
+                ],
+                "AES.GCM._SIV.seal": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "AES.GCM._SIV.SealedBox"
+                    }
+                ],
+                "KDF.Insecure.PBKDF2.deriveKey": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                ],
+                "KDF.Scrypt.deriveKey": [
+                    {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                ],
+                "P256._ARCV1.PrivateKey.issue": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.CredentialResponse"
+                    }
+                ],
+                "P256._ARCV1.PublicKey.finalize": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.Credential"
+                    }
+                ],
+                "P256._ARCV1.PublicKey.prepareCredentialRequest": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.Precredential"
+                    }
+                ],
+                "P384._ARCV1.PrivateKey.issue": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.CredentialResponse"
+                    }
+                ],
+                "P384._ARCV1.PublicKey.finalize": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.Credential"
+                    }
+                ],
+                "P384._ARCV1.PublicKey.prepareCredentialRequest": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.Precredential"
+                    }
+                ],
+                "P384._VOPRF.PublicKey.blind": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "P384._VOPRF.BlindedInput"
+                    }
+                ],
+                "SHA512256.finalize": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "SHA512256Digest"
+                    }
+                ],
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PrivateKey"
+                    }
+                ],
+                "_RSA.BlindSigning.PrivateKey.blindSignature": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.BlindSignature"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey.blind": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.BlindingResult"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey.finalize": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.RSASignature"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey.getKeyPrimitives": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PublicKey.Primitives"
+                    }
+                ],
+                "_RSA.BlindSigning.PublicKey.prepare": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PreparedMessage"
+                    }
+                ],
+                "_RSA.Encryption.PrivateKey._createFromNumbers": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Encryption.PrivateKey"
+                    }
+                ],
+                "_RSA.Encryption.PublicKey.getKeyPrimitives": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Encryption.PublicKey.Primitives"
+                    }
+                ],
+                "_RSA.Signing.PrivateKey._createFromNumbers": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.PrivateKey"
+                    }
+                ],
+                "_RSA.Signing.PrivateKey.signature": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.RSASignature"
+                    }
+                ],
+                "_RSA.Signing.PublicKey.getKeyPrimitives": [
+                    {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.PublicKey.Primitives"
+                    }
+                ]
+            },
+            "fields": {
+                "AES.GCM._SIV.SealedBox.nonce": {
+                    "module": "CryptoExtras",
+                    "name": "AES.GCM._SIV.Nonce"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureMD5": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA1": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA224": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha256": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha384": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha512": {
+                    "module": "CryptoExtras",
+                    "name": "KDF.Insecure.PBKDF2.HashFunction"
+                },
+                "P256._ARCV1.Precredential.credentialRequest": {
+                    "module": "CryptoExtras",
+                    "name": "P256._ARCV1.CredentialRequest"
+                },
+                "P256._ARCV1.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "P256._ARCV1.PublicKey"
+                },
+                "P384._ARCV1.Precredential.credentialRequest": {
+                    "module": "CryptoExtras",
+                    "name": "P384._ARCV1.CredentialRequest"
+                },
+                "P384._ARCV1.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "P384._ARCV1.PublicKey"
+                },
+                "P384._VOPRF.BlindEvaluation.evaluatedElement": {
+                    "module": "CryptoExtras",
+                    "name": "P384._VOPRF.EvaluatedElement"
+                },
+                "P384._VOPRF.BlindEvaluation.proof": {
+                    "module": "CryptoExtras",
+                    "name": "P384._VOPRF.Proof"
+                },
+                "P384._VOPRF.BlindedInput.blindedElement": {
+                    "module": "CryptoExtras",
+                    "name": "P384._VOPRF.BlindedElement"
+                },
+                "P384._VOPRF.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "P384._VOPRF.PublicKey"
+                },
+                "_CryptoRSAError.invalidPEMDocument": {
+                    "module": "CryptoExtras",
+                    "name": "_CryptoRSAError"
+                },
+                "_RSA.BlindSigning.BlindingResult.inverse": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.BlindingInverse"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.PublicKey"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.BlindSigning.Parameters"
+                },
+                "_RSA.Encryption.Padding.PKCS1_OAEP": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Encryption.Padding"
+                },
+                "_RSA.Encryption.Padding.PKCS1_OAEP_SHA256": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Encryption.Padding"
+                },
+                "_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Encryption.Padding"
+                },
+                "_RSA.Encryption.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Encryption.PublicKey"
+                },
+                "_RSA.Signing.KeySize.bits2048": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.KeySize"
+                },
+                "_RSA.Signing.KeySize.bits3072": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.KeySize"
+                },
+                "_RSA.Signing.KeySize.bits4096": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.KeySize"
+                },
+                "_RSA.Signing.Padding.PSS": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.Padding"
+                },
+                "_RSA.Signing.Padding.insecurePKCS1v1_5": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.Padding"
+                },
+                "_RSA.Signing.PrivateKey.publicKey": {
+                    "module": "CryptoExtras",
+                    "name": "_RSA.Signing.PublicKey"
+                }
+            },
+            "parameters": {
+                "AES.CMAC": [
+                    "key",
+                    "outputSize"
+                ],
+                "AES.CMAC.MAC.withUnsafeBytes": [
+                    "_"
+                ],
+                "AES.CMAC.update": [
+                    "bufferPointer",
+                    "data"
+                ],
+                "AES.GCM._SIV.Nonce": [
+                    "data"
+                ],
+                "AES.GCM._SIV.Nonce.withUnsafeBytes": [
+                    "_"
+                ],
+                "AES.GCM._SIV.SealedBox": [
+                    "nonce",
+                    "ciphertext",
+                    "tag",
+                    "combined"
+                ],
+                "AES.GCM._SIV.open": [
+                    "_",
+                    "using",
+                    "authenticating"
+                ],
+                "AES.GCM._SIV.seal": [
+                    "_",
+                    "using",
+                    "nonce",
+                    "authenticating"
+                ],
+                "AES.GCM._open": [
+                    "_",
+                    "using",
+                    "nonce",
+                    "authenticating",
+                    "tag",
+                    "output"
+                ],
+                "AES.GCM._seal": [
+                    "_",
+                    "using",
+                    "nonce",
+                    "authenticating",
+                    "tag",
+                    "output"
+                ],
+                "AES._CBC.IV": [
+                    "ivBytes"
+                ],
+                "AES._CBC.decrypt": [
+                    "_",
+                    "using",
+                    "iv",
+                    "noPadding"
+                ],
+                "AES._CBC.encrypt": [
+                    "_",
+                    "using",
+                    "iv",
+                    "noPadding"
+                ],
+                "AES._CFB.IV": [
+                    "ivBytes"
+                ],
+                "AES._CFB.decrypt": [
+                    "_",
+                    "using",
+                    "iv"
+                ],
+                "AES._CFB.encrypt": [
+                    "_",
+                    "using",
+                    "iv"
+                ],
+                "AES._CTR.Nonce": [
+                    "nonceBytes"
+                ],
+                "AES._CTR.decrypt": [
+                    "_",
+                    "using",
+                    "nonce"
+                ],
+                "AES._CTR.encrypt": [
+                    "_",
+                    "using",
+                    "nonce"
+                ],
+                "AES.inversePermute": [
+                    "_",
+                    "key"
+                ],
+                "AES.permute": [
+                    "_",
+                    "key"
+                ],
+                "Insecure.ChaCha20CTR.Counter": [
+                    "data",
+                    "offset"
+                ],
+                "Insecure.ChaCha20CTR.Counter.withUnsafeBytes": [
+                    "_"
+                ],
+                "Insecure.ChaCha20CTR.Nonce": [
+                    "data"
+                ],
+                "Insecure.ChaCha20CTR.Nonce.withUnsafeBytes": [
+                    "_"
+                ],
+                "Insecure.ChaCha20CTR.encrypt": [
+                    "_",
+                    "using",
+                    "counter",
+                    "nonce"
+                ],
+                "KDF.Insecure.PBKDF2.deriveKey": [
+                    "from",
+                    "salt",
+                    "using",
+                    "outputByteCount",
+                    "rounds",
+                    "unsafeUncheckedRounds"
+                ],
+                "KDF.Scrypt.deriveKey": [
+                    "from",
+                    "salt",
+                    "outputByteCount",
+                    "rounds",
+                    "blockSize",
+                    "parallelism",
+                    "maxMemory"
+                ],
+                "P256._ARCV1.Credential.makePresentation": [
+                    "context",
+                    "presentationLimit"
+                ],
+                "P256._ARCV1.CredentialRequest": [
+                    "rawRepresentation"
+                ],
+                "P256._ARCV1.CredentialResponse": [
+                    "rawRepresentation"
+                ],
+                "P256._ARCV1.Presentation": [
+                    "rawRepresentation"
+                ],
+                "P256._ARCV1.PrivateKey": [
+                    "rawRepresentation"
+                ],
+                "P256._ARCV1.PrivateKey.issue": [
+                    "_"
+                ],
+                "P256._ARCV1.PrivateKey.verify": [
+                    "_",
+                    "requestContext",
+                    "presentationContext",
+                    "presentationLimit",
+                    "nonce"
+                ],
+                "P256._ARCV1.PublicKey": [
+                    "rawRepresentation"
+                ],
+                "P256._ARCV1.PublicKey.finalize": [
+                    "_",
+                    "for"
+                ],
+                "P256._ARCV1.PublicKey.prepareCredentialRequest": [
+                    "requestContext"
+                ],
+                "P384._ARCV1.Credential.makePresentation": [
+                    "context",
+                    "presentationLimit"
+                ],
+                "P384._ARCV1.CredentialRequest": [
+                    "rawRepresentation"
+                ],
+                "P384._ARCV1.CredentialResponse": [
+                    "rawRepresentation"
+                ],
+                "P384._ARCV1.Presentation": [
+                    "rawRepresentation"
+                ],
+                "P384._ARCV1.PrivateKey": [
+                    "rawRepresentation"
+                ],
+                "P384._ARCV1.PrivateKey.issue": [
+                    "_"
+                ],
+                "P384._ARCV1.PrivateKey.verify": [
+                    "_",
+                    "requestContext",
+                    "presentationContext",
+                    "presentationLimit",
+                    "nonce"
+                ],
+                "P384._ARCV1.PublicKey": [
+                    "rawRepresentation"
+                ],
+                "P384._ARCV1.PublicKey.finalize": [
+                    "_",
+                    "for"
+                ],
+                "P384._ARCV1.PublicKey.prepareCredentialRequest": [
+                    "requestContext"
+                ],
+                "P384._VOPRF.BlindEvaluation": [
+                    "rawRepresentation"
+                ],
+                "P384._VOPRF.BlindedElement": [
+                    "oprfRepresentation"
+                ],
+                "P384._VOPRF.PrivateKey": [
+                    "compactRepresentable",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
+                ],
+                "P384._VOPRF.PrivateKey.evaluate": [
+                    "_"
+                ],
+                "P384._VOPRF.PublicKey": [
+                    "compactRepresentation",
+                    "compressedRepresentation",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "rawRepresentation",
+                    "x963Representation"
+                ],
+                "P384._VOPRF.PublicKey.blind": [
+                    "_"
+                ],
+                "P384._VOPRF.PublicKey.finalize": [
+                    "_",
+                    "using"
+                ],
+                "SHA512256.hash": [
+                    "bytes",
+                    "data"
+                ],
+                "SHA512256.update": [
+                    "bufferPointer",
+                    "bytes",
+                    "data"
+                ],
+                "SHA512256Digest.hash": [
+                    "into"
+                ],
+                "SHA512256Digest.withUnsafeBytes": [
+                    "_"
+                ],
+                "_RSA.BlindSigning.BlindSignature": [
+                    "rawRepresentation"
+                ],
+                "_RSA.BlindSigning.BlindSignature.withUnsafeBytes": [
+                    "_"
+                ],
+                "_RSA.BlindSigning.PrivateKey": [
+                    "n",
+                    "e",
+                    "d",
+                    "p",
+                    "q",
+                    "parameters",
+                    "derRepresentation",
+                    "keySize",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers": [
+                    "n",
+                    "e",
+                    "d",
+                    "parameters"
+                ],
+                "_RSA.BlindSigning.PrivateKey.blindSignature": [
+                    "for"
+                ],
+                "_RSA.BlindSigning.PublicKey": [
+                    "n",
+                    "e",
+                    "parameters",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.BlindSigning.PublicKey.Primitives": [
+                    "modulus",
+                    "publicExponent"
+                ],
+                "_RSA.BlindSigning.PublicKey.blind": [
+                    "_"
+                ],
+                "_RSA.BlindSigning.PublicKey.finalize": [
+                    "_",
+                    "for",
+                    "blindingInverse"
+                ],
+                "_RSA.BlindSigning.PublicKey.isValidSignature": [
+                    "_",
+                    "for"
+                ],
+                "_RSA.BlindSigning.PublicKey.prepare": [
+                    "_"
+                ],
+                "_RSA.Encryption.PrivateKey": [
+                    "n",
+                    "e",
+                    "d",
+                    "p",
+                    "q",
+                    "derRepresentation",
+                    "keySize",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.Encryption.PrivateKey._createFromNumbers": [
+                    "n",
+                    "e",
+                    "d"
+                ],
+                "_RSA.Encryption.PrivateKey.decrypt": [
+                    "_",
+                    "padding"
+                ],
+                "_RSA.Encryption.PublicKey": [
+                    "n",
+                    "e",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.Encryption.PublicKey.Primitives": [
+                    "modulus",
+                    "publicExponent"
+                ],
+                "_RSA.Encryption.PublicKey.encrypt": [
+                    "_",
+                    "padding"
+                ],
+                "_RSA.Encryption.PublicKey.maximumEncryptSize": [
+                    "with"
+                ],
+                "_RSA.Signing.KeySize": [
+                    "bitCount"
+                ],
+                "_RSA.Signing.PrivateKey": [
+                    "n",
+                    "e",
+                    "d",
+                    "p",
+                    "q",
+                    "derRepresentation",
+                    "encryptedPEMRepresentation",
+                    "keySize",
+                    "passphraseCallback",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafeKeySize",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.Signing.PrivateKey._createFromNumbers": [
+                    "n",
+                    "e",
+                    "d"
+                ],
+                "_RSA.Signing.PrivateKey.signature": [
+                    "for",
+                    "padding"
+                ],
+                "_RSA.Signing.PublicKey": [
+                    "n",
+                    "e",
+                    "derRepresentation",
+                    "pemRepresentation",
+                    "unsafeDERRepresentation",
+                    "unsafePEMRepresentation"
+                ],
+                "_RSA.Signing.PublicKey.Primitives": [
+                    "modulus",
+                    "publicExponent"
+                ],
+                "_RSA.Signing.PublicKey.isValidSignature": [
+                    "_",
+                    "for",
+                    "padding"
+                ],
+                "_RSA.Signing.RSASignature": [
+                    "rawRepresentation"
+                ],
+                "_RSA.Signing.RSASignature.withUnsafeBytes": [
+                    "_"
+                ]
+            },
+            "parameter_types": {
+                "AES.CMAC": {
+                    "1": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
+                "AES.GCM._SIV.SealedBox": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "AES.GCM._SIV.Nonce"
+                    }
+                },
+                "AES.GCM._SIV.open": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "AES.GCM._SIV.SealedBox"
+                    },
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
+                "AES.GCM._SIV.seal": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES.GCM._SIV.Nonce"
+                    }
+                },
+                "AES.GCM._open": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoKit",
+                        "name": "AES.GCM.Nonce"
+                    }
+                },
+                "AES.GCM._seal": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoKit",
+                        "name": "AES.GCM.Nonce"
+                    }
+                },
+                "AES._CBC.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CBC.IV"
+                    }
+                },
+                "AES._CBC.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CBC.IV"
+                    }
+                },
+                "AES._CFB.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CFB.IV"
+                    }
+                },
+                "AES._CFB.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CFB.IV"
+                    }
+                },
+                "AES._CTR.decrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CTR.Nonce"
+                    }
+                },
+                "AES._CTR.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "AES._CTR.Nonce"
+                    }
+                },
+                "AES.inversePermute": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
+                "AES.permute": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    }
+                },
+                "Insecure.ChaCha20CTR.encrypt": {
+                    "2": {
+                        "module": "CryptoKit",
+                        "name": "SymmetricKey"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "Insecure.ChaCha20CTR.Counter"
+                    },
+                    "4": {
+                        "module": "CryptoExtras",
+                        "name": "Insecure.ChaCha20CTR.Nonce"
+                    }
+                },
+                "KDF.Insecure.PBKDF2.deriveKey": {
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "KDF.Insecure.PBKDF2.HashFunction"
+                    }
+                },
+                "P256._ARCV1.PrivateKey.issue": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.CredentialRequest"
+                    }
+                },
+                "P256._ARCV1.PrivateKey.verify": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.Presentation"
+                    }
+                },
+                "P256._ARCV1.PublicKey.finalize": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.CredentialResponse"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "P256._ARCV1.Precredential"
+                    }
+                },
+                "P384._ARCV1.PrivateKey.issue": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.CredentialRequest"
+                    }
+                },
+                "P384._ARCV1.PrivateKey.verify": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.Presentation"
+                    }
+                },
+                "P384._ARCV1.PublicKey.finalize": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.CredentialResponse"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "P384._ARCV1.Precredential"
+                    }
+                },
+                "P384._VOPRF.PrivateKey.evaluate": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P384._VOPRF.BlindedElement"
+                    }
+                },
+                "P384._VOPRF.PublicKey.finalize": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "P384._VOPRF.BlindedInput"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "P384._VOPRF.BlindEvaluation"
+                    }
+                },
+                "_RSA.BlindSigning.PrivateKey": {
+                    "6": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    },
+                    "8": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "11": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    }
+                },
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers": {
+                    "4": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    }
+                },
+                "_RSA.BlindSigning.PublicKey": {
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.Parameters"
+                    }
+                },
+                "_RSA.BlindSigning.PublicKey.blind": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PreparedMessage"
+                    }
+                },
+                "_RSA.BlindSigning.PublicKey.finalize": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.BlindSignature"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PreparedMessage"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.BlindingInverse"
+                    }
+                },
+                "_RSA.BlindSigning.PublicKey.isValidSignature": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.RSASignature"
+                    },
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.BlindSigning.PreparedMessage"
+                    }
+                },
+                "_RSA.Encryption.PrivateKey": {
+                    "7": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "10": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    }
+                },
+                "_RSA.Encryption.PrivateKey.decrypt": {
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Encryption.Padding"
+                    }
+                },
+                "_RSA.Encryption.PublicKey.encrypt": {
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Encryption.Padding"
+                    }
+                },
+                "_RSA.Encryption.PublicKey.maximumEncryptSize": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Encryption.Padding"
+                    }
+                },
+                "_RSA.Signing.PrivateKey": {
+                    "8": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    },
+                    "12": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.KeySize"
+                    }
+                },
+                "_RSA.Signing.PrivateKey.signature": {
+                    "2": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.Padding"
+                    }
+                },
+                "_RSA.Signing.PublicKey.isValidSignature": {
+                    "1": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.RSASignature"
+                    },
+                    "3": {
+                        "module": "CryptoExtras",
+                        "name": "_RSA.Signing.Padding"
+                    }
+                }
+            }
+        }
+    }
+}

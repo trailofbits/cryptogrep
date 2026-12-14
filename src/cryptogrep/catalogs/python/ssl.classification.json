@@ -1,0 +1,1737 @@
+{
+    "library": "ssl",
+    "version": 3,
+    "tables": {
+        "tls-groups": {
+            "case": "insensitive",
+            "split": {
+                "separator": ":",
+                "join": "list"
+            },
+            "strings": {
+                "B-163": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-233": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-283": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-409": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "B-571": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP256r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP256r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP256r1tls13": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP256r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP384r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP384r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP384r1tls13": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP384r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP512r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP512r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "brainpoolP512r1tls13": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "brainpoolP512r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe2048": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "FFDH",
+                        "group": "ffdhe2048",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe3072": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "FFDH",
+                        "group": "ffdhe3072",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe4096": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "FFDH",
+                        "group": "ffdhe4096",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe6144": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "FFDH",
+                        "group": "ffdhe6144",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "ffdhe8192": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "FFDH",
+                        "group": "ffdhe8192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-163": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-233": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-283": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-409": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "K-571": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM1024": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "ML-KEM-1024",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM512": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "ML-KEM-512",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "MLKEM768": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "ML-KEM-768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-192": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-224": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-224",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-256": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-384": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-384",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "P-521": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-521",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "prime192v1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "prime256v1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp160r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "secp160r1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp192r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-192",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp224r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-224",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp256k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "secp256k1",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp256r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-256",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "SecP256r1MLKEM768": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "SecP256r1MLKEM768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp384r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-384",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "SecP384r1MLKEM1024": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "SecP384r1MLKEM1024",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "secp521r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "P-521",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect163k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect163r2": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-163",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect233k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect233r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-233",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect283k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect283r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-283",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect409k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect409r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-409",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect571k1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "K-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "sect571r1": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "ECDH",
+                        "curve": "B-571",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "x25519": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "X25519",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "X25519MLKEM768": [
+                    {
+                        "primitive": "kem",
+                        "algorithm": "X25519MLKEM768",
+                        "note": "TLS key exchange group"
+                    }
+                ],
+                "x448": [
+                    {
+                        "primitive": "key-agreement",
+                        "algorithm": "X448",
+                        "note": "TLS key exchange group"
+                    }
+                ]
+            }
+        },
+        "tls13-suites": {
+            "split": {
+                "separator": ":",
+                "join": "list"
+            },
+            "strings": {
+                "TLS_AES_128_GCM_SHA256": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-GCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_256_GCM_SHA384": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-GCM",
+                        "key_bits": 256,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_CHACHA20_POLY1305_SHA256": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "ChaCha20-Poly1305",
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_128_CCM_SHA256": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-CCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_AES_128_CCM_8_SHA256": [
+                    {
+                        "primitive": "aead",
+                        "algorithm": "AES-CCM",
+                        "key_bits": 128,
+                        "note": "TLS record protection with an 8-byte tag"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_SHA256_SHA256": [
+                    {
+                        "primitive": "mac",
+                        "algorithm": "HMAC",
+                        "hash": "SHA-256",
+                        "note": "TLS record integrity without encryption (RFC 9150)"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-256",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ],
+                "TLS_SHA384_SHA384": [
+                    {
+                        "primitive": "mac",
+                        "algorithm": "HMAC",
+                        "hash": "SHA-384",
+                        "note": "TLS record integrity without encryption (RFC 9150)"
+                    },
+                    {
+                        "primitive": "kdf",
+                        "algorithm": "HKDF",
+                        "hash": "SHA-384",
+                        "note": "TLS 1.3 key schedule"
+                    }
+                ]
+            }
+        }
+    },
+    "modules": {
+        "ssl": {
+            "version": "3.15",
+            "prefixes": {
+                "ALERT_DESCRIPTION_": {
+                    "note": "a TLS alert code, for reading alerts"
+                },
+                "AlertDescription.": {
+                    "note": "a TLS alert code, for reading alerts"
+                },
+                "SSL_ERROR_": {
+                    "note": "an SSLError reason code"
+                },
+                "SSLErrorNumber.": {
+                    "note": "an SSLError reason code"
+                },
+                "OP_": {
+                    "note": "an SSLContext.options bit: a mask is not a use of what it turns on or off; the options assignment is"
+                },
+                "Options.": {
+                    "note": "an SSLContext.options bit: a mask is not a use of what it turns on or off; the options assignment is"
+                },
+                "VERIFY_": {
+                    "note": "a certificate verification flag (bit mask); the SSLContext.verify_flags assignment is the use"
+                },
+                "VerifyFlags.": {
+                    "note": "a certificate verification flag (bit mask); the SSLContext.verify_flags assignment is the use"
+                },
+                "HAS_": {
+                    "note": "whether the linked OpenSSL supports a feature"
+                },
+                "OPENSSL_VERSION": {
+                    "note": "the version of the linked OpenSSL"
+                },
+                "MemoryBIO.": {
+                    "note": "an in-memory buffer for SSLObject"
+                },
+                "Purpose.": {
+                    "note": "certificate purposes (server or client authentication)"
+                }
+            },
+            "symbols": {
+                "AlertDescription": {
+                    "note": "the enum of TLS alert codes"
+                },
+                "CERT_NONE": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "turns off certificate verification"
+                },
+                "CERT_OPTIONAL": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "verifies a certificate only if the peer sends one"
+                },
+                "CERT_REQUIRED": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "requires and verifies the peer's certificate"
+                },
+                "CHANNEL_BINDING_TYPES": {
+                    "note": "the names of the supported channel binding types"
+                },
+                "CertificateError": {
+                    "note": "an exception type"
+                },
+                "DER_cert_to_PEM_cert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem"
+                },
+                "DefaultVerifyPaths": {
+                    "note": "the file paths of the default CA store"
+                },
+                "HAS_ECDH": {
+                    "note": "whether the linked OpenSSL supports ECDH"
+                },
+                "MemoryBIO": {
+                    "note": "an in-memory buffer for SSLObject"
+                },
+                "OP_SINGLE_DH_USE": {
+                    "note": "an SSLContext.options bit with no effect since OpenSSL 1.1.0, which always uses a fresh (EC)DH key"
+                },
+                "OP_SINGLE_ECDH_USE": {
+                    "note": "an SSLContext.options bit with no effect since OpenSSL 1.1.0, which always uses a fresh (EC)DH key"
+                },
+                "Options": {
+                    "note": "the enum of SSLContext.options bits"
+                },
+                "Options.OP_SINGLE_DH_USE": {
+                    "note": "an SSLContext.options bit with no effect since OpenSSL 1.1.0, which always uses a fresh (EC)DH key"
+                },
+                "Options.OP_SINGLE_ECDH_USE": {
+                    "note": "an SSLContext.options bit with no effect since OpenSSL 1.1.0, which always uses a fresh (EC)DH key"
+                },
+                "PEM_FOOTER": {
+                    "note": "the PEM certificate footer line"
+                },
+                "PEM_HEADER": {
+                    "note": "the PEM certificate header line"
+                },
+                "PEM_cert_to_DER_cert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem"
+                },
+                "PROTOCOL_SSLv2": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl2"
+                },
+                "PROTOCOL_SSLv23": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "alias of PROTOCOL_TLS: any version both sides support"
+                },
+                "PROTOCOL_SSLv3": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl3"
+                },
+                "PROTOCOL_TLS": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "PROTOCOL_TLS_CLIENT": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "PROTOCOL_TLS_SERVER": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "PROTOCOL_TLSv1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.0"
+                },
+                "PROTOCOL_TLSv1_1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.1"
+                },
+                "PROTOCOL_TLSv1_2": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.2"
+                },
+                "Purpose": {
+                    "note": "the enum of certificate purposes (server or client authentication)"
+                },
+                "RAND_add": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "configure",
+                    "note": "mixes bytes into OpenSSL's random generator; seeding"
+                },
+                "RAND_bytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "OpenSSL's DRBG"
+                },
+                "RAND_pseudo_bytes": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "generate-random",
+                    "note": "OpenSSL's DRBG; removed in Python 3.12"
+                },
+                "RAND_status": {
+                    "primitive": "rng",
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "basis": "symmetric",
+                    "operation": "inspect"
+                },
+                "SSLCertVerificationError": {
+                    "note": "an exception type"
+                },
+                "SSLContext": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 is a PROTOCOL_* value; without it, PROTOCOL_TLS (deprecated)"
+                },
+                "SSLContext.cert_store_stats": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "counts of loaded certificates"
+                },
+                "SSLContext.check_hostname": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "False turns off host name checking"
+                },
+                "SSLContext.get_ca_certs": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "trusted CA certificates"
+                },
+                "SSLContext.get_ciphers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.get_groups": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.hostname_checks_common_name": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "True accepts the subject common name as the host name"
+                },
+                "SSLContext.keylog_filename": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "writes TLS secrets to a file in the NSS key log format"
+                },
+                "SSLContext.load_cert_chain": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "key-pair",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "material_format": "pem",
+                    "note": "loads the certificate chain and its private key"
+                },
+                "SSLContext.load_default_certs": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "trusted CA certificates from the system store"
+                },
+                "SSLContext.load_dh_params": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "loads finite-field DH parameters for TLS key exchange"
+                },
+                "SSLContext.load_verify_locations": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "trusted CA certificates"
+                },
+                "SSLContext.maximum_version": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.minimum_version": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.options": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.post_handshake_auth": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.session_stats": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLContext.set_alpn_protocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.set_ciphers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "argument 1 selects the TLS 1.2 and earlier cipher suites (an OpenSSL cipher string)"
+                },
+                "SSLContext.set_ciphersuites": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "operation": "configure",
+                    "version": "1.3",
+                    "note": "argument 1 selects the TLS 1.3 cipher suites",
+                    "arguments": {
+                        "1": {
+                            "table": "tls13-suites"
+                        }
+                    }
+                },
+                "SSLContext.set_client_sigalgs": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the signature algorithms"
+                },
+                "SSLContext.set_default_verify_paths": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "trusted CA certificates"
+                },
+                "SSLContext.set_ecdh_curve": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the ECDH curve for key exchange (an OpenSSL short name)",
+                    "arguments": {
+                        "1": {
+                            "table": "tls-groups"
+                        }
+                    }
+                },
+                "SSLContext.set_groups": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the key exchange groups",
+                    "arguments": {
+                        "1": {
+                            "table": "tls-groups"
+                        }
+                    }
+                },
+                "SSLContext.set_npn_protocols": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.set_psk_client_callback": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "pre-shared keys"
+                },
+                "SSLContext.set_psk_server_callback": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "pre-shared keys"
+                },
+                "SSLContext.set_server_sigalgs": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "the signature algorithms"
+                },
+                "SSLContext.set_servername_callback": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure"
+                },
+                "SSLContext.verify_flags": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "certificate verification flags"
+                },
+                "SSLContext.verify_mode": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "CERT_NONE turns off certificate verification"
+                },
+                "SSLContext.wrap_bio": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a TLS connection over memory buffers"
+                },
+                "SSLContext.wrap_socket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "makes a TLS connection from a socket"
+                },
+                "SSLEOFError": {
+                    "note": "an exception type"
+                },
+                "SSLError": {
+                    "note": "an exception type"
+                },
+                "SSLErrorNumber": {
+                    "note": "the enum of SSLError reason codes"
+                },
+                "SSLObject": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS connection over memory buffers"
+                },
+                "SSLObject.cipher": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.client_sigalg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.compression": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.do_handshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "connects or runs the handshake"
+                },
+                "SSLObject.get_channel_binding": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.get_unverified_chain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the chain the peer sent, not verified"
+                },
+                "SSLObject.get_verified_chain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's verified chain"
+                },
+                "SSLObject.getpeercert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's certificate"
+                },
+                "SSLObject.group": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.pending": {
+                    "note": "network connection plumbing"
+                },
+                "SSLObject.read": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLObject.selected_alpn_protocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.selected_npn_protocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.server_sigalg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.shared_ciphers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.unwrap": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "runs the TLS shutdown and returns the plain connection"
+                },
+                "SSLObject.verify_client_post_handshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "asks the client for a certificate after the handshake (TLS 1.3)"
+                },
+                "SSLObject.version": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLObject.write": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSession": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "a session for resumption"
+                },
+                "SSLSocket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "a TLS connection"
+                },
+                "SSLSocket.accept": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "connects or runs the handshake"
+                },
+                "SSLSocket.cipher": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.client_sigalg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.compression": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.connect": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "connects or runs the handshake"
+                },
+                "SSLSocket.connect_ex": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "connects or runs the handshake"
+                },
+                "SSLSocket.do_handshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "connects or runs the handshake"
+                },
+                "SSLSocket.get_channel_binding": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.get_unverified_chain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the chain the peer sent, not verified"
+                },
+                "SSLSocket.get_verified_chain": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's verified chain"
+                },
+                "SSLSocket.getpeercert": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "the peer's certificate"
+                },
+                "SSLSocket.group": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.pending": {
+                    "note": "network connection plumbing"
+                },
+                "SSLSocket.read": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recv": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recv_into": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recvfrom": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recvfrom_into": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recvmsg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.recvmsg_into": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.selected_alpn_protocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.selected_npn_protocol": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.send": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.sendall": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.sendmsg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.sendto": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSocket.server_sigalg": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.shared_ciphers": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.shutdown": {
+                    "note": "network connection plumbing"
+                },
+                "SSLSocket.unwrap": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "runs the TLS shutdown and returns the plain connection"
+                },
+                "SSLSocket.verify_client_post_handshake": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "asks the client for a certificate after the handshake (TLS 1.3)"
+                },
+                "SSLSocket.version": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect"
+                },
+                "SSLSocket.write": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "reads or writes application data over the connection"
+                },
+                "SSLSyscallError": {
+                    "note": "an exception type"
+                },
+                "SSLWantReadError": {
+                    "note": "an exception type"
+                },
+                "SSLWantWriteError": {
+                    "note": "an exception type"
+                },
+                "SSLZeroReturnError": {
+                    "note": "an exception type"
+                },
+                "TLSVersion": {
+                    "note": "the enum of TLS versions; its members are classified"
+                },
+                "TLSVersion.MAXIMUM_SUPPORTED": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "library-default"
+                    },
+                    "note": "the highest version the linked OpenSSL supports"
+                },
+                "TLSVersion.MINIMUM_SUPPORTED": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "library-default"
+                    },
+                    "note": "the lowest version the linked OpenSSL supports"
+                },
+                "TLSVersion.SSLv3": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl3"
+                },
+                "TLSVersion.TLSv1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.0"
+                },
+                "TLSVersion.TLSv1_1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.1"
+                },
+                "TLSVersion.TLSv1_2": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.2"
+                },
+                "TLSVersion.TLSv1_3": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.3"
+                },
+                "VerifyFlags": {
+                    "note": "the enum of certificate verification flags"
+                },
+                "VerifyMode": {
+                    "note": "the enum of certificate verification modes; its members are classified"
+                },
+                "VerifyMode.CERT_NONE": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "turns off certificate verification"
+                },
+                "VerifyMode.CERT_OPTIONAL": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "verifies a certificate only if the peer sends one"
+                },
+                "VerifyMode.CERT_REQUIRED": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "requires and verifies the peer's certificate"
+                },
+                "_SSLMethod": {
+                    "note": "the enum of PROTOCOL_* values; its members are classified"
+                },
+                "_SSLMethod.PROTOCOL_SSLv2": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl2"
+                },
+                "_SSLMethod.PROTOCOL_SSLv23": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "alias of PROTOCOL_TLS: any version both sides support"
+                },
+                "_SSLMethod.PROTOCOL_SSLv3": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "ssl3"
+                },
+                "_SSLMethod.PROTOCOL_TLS": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "_SSLMethod.PROTOCOL_TLS_CLIENT": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "_SSLMethod.PROTOCOL_TLS_SERVER": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "note": "any version both sides support"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.0"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1_1": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.1"
+                },
+                "_SSLMethod.PROTOCOL_TLSv1_2": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": "1.2"
+                },
+                "_create_default_https_context": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "create_default_context, used by http.client and urllib"
+                },
+                "_create_unverified_context": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "configure",
+                    "note": "turns off certificate and host name verification; argument 1 is a PROTOCOL_* value"
+                },
+                "cert_time_to_seconds": {
+                    "note": "parses a certificate date string"
+                },
+                "create_default_context": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "configure",
+                    "note": "verifies certificates and host names"
+                },
+                "enum_certificates": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "reads the Windows certificate store"
+                },
+                "enum_crls": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "certificate-revocation-list",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "note": "reads the Windows certificate store"
+                },
+                "get_default_verify_paths": {
+                    "note": "returns the file paths of the default CA store"
+                },
+                "get_protocol_name": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "inspect"
+                },
+                "get_server_certificate": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "inspect",
+                    "material_format": "pem",
+                    "note": "connects with TLS (argument 2 picks the protocol) and returns the server's certificate; verifies nothing unless ca_certs is given"
+                },
+                "get_sigalgs": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "negotiated"
+                    },
+                    "operation": "inspect",
+                    "note": "the signature algorithms OpenSSL supports"
+                },
+                "match_hostname": {
+                    "asset_type": "certificate",
+                    "algorithm": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "validate",
+                    "note": "checks a certificate's host name; removed in Python 3.12"
+                },
+                "wrap_socket": {
+                    "asset_type": "protocol",
+                    "protocol": "tls",
+                    "version": {
+                        "unknown": "selected-by-argument",
+                        "argument": 6
+                    },
+                    "note": "removed in Python 3.12; argument 6 is a PROTOCOL_* value, and certificates are not verified unless cert_reqs (argument 5) says so"
+                }
+            }
+        }
+    }
+}

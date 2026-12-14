@@ -1,0 +1,4 @@
+bcrypt	checkpw	bcrypt	password hash	verify		primitive=password-hash	symbol
+bcrypt	gensalt	bcrypt	password hash	generate-random		primitive=password-hash	symbol
+bcrypt	hashpw	bcrypt	password hash	hash		primitive=password-hash	symbol
+bcrypt	kdf	bcrypt-pbkdf	KDF	derive-key		primitive=kdf	symbol

@@ -1,0 +1,336 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep catalog: the symbols of a library",
+    "description": "Written by 'cryptogrep build'. Module keys are module paths (Go import paths, C/C++ headers, Python modules, Java packages, JavaScript module specifiers); 'version' is the version of the library the module was built from, 'commit' the commit of its Git checkout, and 'paths' lists other paths the module is imported under; 'types', 'returns' and 'fields' give the base types of types, the result types of functions and methods, and the types of fields, variables and constants; 'parameters' gives the parameter names of functions, methods and types, in the order of their positions; 'argument_returns' gives result types that depend on an argument's value: for a function, the argument's position and, per string, integer or constant value, the result types, or 'named_type' when the result is of the type that the argument names (a Java class literal); these strings always match without regard to case. 'parameter_types' gives, for a function, method or type, the one catalog type that an object passed at a position has, so that the object's keys are read as fields of that type (JavaScript options objects). 'values' gives the literal value (a string or an integer) of a constant, so that code that joins constants into a string can be read. 'varargs' gives the position of a method's variable-length parameter, whose values are read as one list.",
+    "type": "object",
+    "required": [
+        "library",
+        "version",
+        "modules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "x-error": "must be a string"
+        },
+        "library": {
+            "type": "string",
+            "minLength": 1,
+            "x-error": "must be a non-empty string"
+        },
+        "version": {
+            "const": 3,
+            "x-error": "must be 3"
+        },
+        "modules": {
+            "type": "object",
+            "minProperties": 1,
+            "x-error": "must be a non-empty object",
+            "propertyNames": {
+                "minLength": 1
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/module"
+            }
+        }
+    },
+    "$defs": {
+        "module": {
+            "type": "object",
+            "required": [
+                "version",
+                "symbols"
+            ],
+            "additionalProperties": false,
+            "x-error": "must be an object with 'version' and 'symbols'",
+            "properties": {
+                "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "commit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "paths": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "x-error": "must be a non-empty list of distinct strings"
+                },
+                "symbols": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "x-error": "must be a non-empty list of distinct strings"
+                },
+                "types": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                            "$ref": "#/$defs/type"
+                        },
+                        "x-error": "must be a list of distinct base types"
+                    },
+                    "x-error": "must be a non-empty object of types and their base types"
+                },
+                "returns": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "minItems": 1,
+                        "contains": {
+                            "$ref": "#/$defs/type",
+                            "x-error": "must be a list of result types, null where unknown, with at least one type"
+                        },
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/type"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "x-error": "must be a list of result types, null where unknown, with at least one type"
+                    },
+                    "x-error": "must be a non-empty object of functions and their result types"
+                },
+                "fields": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "$ref": "#/$defs/type"
+                    },
+                    "x-error": "must be a non-empty object of fields and their types"
+                },
+                "parameters": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "x-error": "must be a non-empty list of distinct parameter names"
+                    },
+                    "x-error": "must be a non-empty object of functions and their parameter names"
+                },
+                "varargs": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "x-error": "must be a non-empty object of methods and the positions (1, 2, …) of their variable-length parameters"
+                },
+                "values": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": [
+                            "string",
+                            "integer"
+                        ]
+                    },
+                    "x-error": "must be a non-empty object of constants and their string or integer values"
+                },
+                "parameter_types": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "propertyNames": {
+                            "pattern": "^[1-9][0-9]*$"
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/type"
+                        },
+                        "x-error": "must be an object of positions (1, 2, …) and types"
+                    },
+                    "x-error": "must be a non-empty object of functions and the types of their object parameters by position"
+                },
+                "argument_returns": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                        "minLength": 1
+                    },
+                    "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                            "argument"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "argument": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "strings": {
+                                "type": "object",
+                                "minProperties": 1,
+                                "additionalProperties": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "contains": {
+                                        "$ref": "#/$defs/type"
+                                    },
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/type"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "integers": {
+                                "type": "object",
+                                "minProperties": 1,
+                                "additionalProperties": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "contains": {
+                                        "$ref": "#/$defs/type"
+                                    },
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/type"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "propertyNames": {
+                                    "pattern": "^-?(0|[1-9][0-9]*)$"
+                                }
+                            },
+                            "constants": {
+                                "type": "object",
+                                "minProperties": 1,
+                                "additionalProperties": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "contains": {
+                                        "$ref": "#/$defs/type"
+                                    },
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/type"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                }
+                            },
+                            "named_type": {
+                                "const": true
+                            }
+                        },
+                        "if": {
+                            "required": [
+                                "named_type"
+                            ]
+                        },
+                        "then": {
+                            "maxProperties": 2
+                        },
+                        "else": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "strings"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "integers"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "constants"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "x-error": "must be an object of {\"argument\": <n>, \"strings\" / \"integers\" / \"constants\": {<value>: [<type>, …]}} or {\"argument\": <n>, \"named_type\": true}"
+                }
+            }
+        },
+        "type": {
+            "type": "object",
+            "required": [
+                "module",
+                "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "module": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "x-error": "must be a non-empty string"
+                }
+            },
+            "x-error": "must be a type: {\"module\": \"<module>\", \"name\": \"<name>\"}"
+        }
+    },
+    "x-error": "must be a JSON object"
+}

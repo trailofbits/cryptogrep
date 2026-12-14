@@ -1,0 +1,11 @@
+name = "javascript"
+# Between a class or namespace and its members in catalog names:
+# `Hash.update`, `SubtleCrypto.digest`.
+separator = "."
+# Tests and examples in a package's source are not its API.
+library_excludes = ["test/", "tests/", "__tests__/", "examples/", "*.test.d.ts"]
+
+[grammars]
+javascript = ["js", "mjs", "cjs", "jsx"]
+typescript = ["ts", "mts", "cts"]
+tsx = ["tsx"]

@@ -1,0 +1,554 @@
+{
+    "library": "CommonCrypto",
+    "version": 3,
+    "modules": {
+        "CommonCrypto": {
+            "version": "iOS 27.2 SDK (24B8118), macOS 27.2 SDK (26B118)",
+            "paths": [
+                "CommonCrypto"
+            ],
+            "symbols": [
+                "CCCalibratePBKDF",
+                "CCCrypt",
+                "CCCryptorCreate",
+                "CCCryptorCreateFromData",
+                "CCCryptorCreateWithMode",
+                "CCCryptorFinal",
+                "CCCryptorGetOutputLength",
+                "CCCryptorRelease",
+                "CCCryptorReset",
+                "CCCryptorUpdate",
+                "CCHmac",
+                "CCHmacContext",
+                "CCHmacFinal",
+                "CCHmacInit",
+                "CCHmacUpdate",
+                "CCKeyDerivationPBKDF",
+                "CCRandomGenerateBytes",
+                "CCSymmetricKeyUnwrap",
+                "CCSymmetricKeyWrap",
+                "CCSymmetricUnwrappedSize",
+                "CCSymmetricWrappedSize",
+                "CC_DIGEST_DEPRECATION_WARNING",
+                "CC_HMAC_CONTEXT_SIZE",
+                "CC_MD2",
+                "CC_MD2_BLOCK_BYTES",
+                "CC_MD2_CTX",
+                "CC_MD2_DIGEST_LENGTH",
+                "CC_MD2_Final",
+                "CC_MD2_Init",
+                "CC_MD2_Update",
+                "CC_MD2state_st",
+                "CC_MD4",
+                "CC_MD4_BLOCK_BYTES",
+                "CC_MD4_CTX",
+                "CC_MD4_DIGEST_LENGTH",
+                "CC_MD4_Final",
+                "CC_MD4_Init",
+                "CC_MD4_Update",
+                "CC_MD4state_st",
+                "CC_MD5",
+                "CC_MD5_BLOCK_BYTES",
+                "CC_MD5_CTX",
+                "CC_MD5_DIGEST_LENGTH",
+                "CC_MD5_Final",
+                "CC_MD5_Init",
+                "CC_MD5_Update",
+                "CC_MD5state_st",
+                "CC_SHA1",
+                "CC_SHA1_BLOCK_BYTES",
+                "CC_SHA1_CTX",
+                "CC_SHA1_DIGEST_LENGTH",
+                "CC_SHA1_Final",
+                "CC_SHA1_Init",
+                "CC_SHA1_Update",
+                "CC_SHA1state_st",
+                "CC_SHA224",
+                "CC_SHA224_BLOCK_BYTES",
+                "CC_SHA224_DIGEST_LENGTH",
+                "CC_SHA224_Final",
+                "CC_SHA224_Init",
+                "CC_SHA224_Update",
+                "CC_SHA256",
+                "CC_SHA256_BLOCK_BYTES",
+                "CC_SHA256_CTX",
+                "CC_SHA256_DIGEST_LENGTH",
+                "CC_SHA256_Final",
+                "CC_SHA256_Init",
+                "CC_SHA256_Update",
+                "CC_SHA256state_st",
+                "CC_SHA384",
+                "CC_SHA384_BLOCK_BYTES",
+                "CC_SHA384_DIGEST_LENGTH",
+                "CC_SHA384_Final",
+                "CC_SHA384_Init",
+                "CC_SHA384_Update",
+                "CC_SHA512",
+                "CC_SHA512_BLOCK_BYTES",
+                "CC_SHA512_CTX",
+                "CC_SHA512_DIGEST_LENGTH",
+                "CC_SHA512_Final",
+                "CC_SHA512_Init",
+                "CC_SHA512_Update",
+                "CC_SHA512state_st",
+                "CCrfc3394_iv",
+                "CCrfc3394_ivLen",
+                "ccNoPadding",
+                "ccPKCS7Padding",
+                "kCCAlgorithm3DES",
+                "kCCAlgorithmAES",
+                "kCCAlgorithmAES128",
+                "kCCAlgorithmBlowfish",
+                "kCCAlgorithmCAST",
+                "kCCAlgorithmDES",
+                "kCCAlgorithmRC2",
+                "kCCAlgorithmRC4",
+                "kCCAlignmentError",
+                "kCCBlockSize3DES",
+                "kCCBlockSizeAES128",
+                "kCCBlockSizeBlowfish",
+                "kCCBlockSizeCAST",
+                "kCCBlockSizeDES",
+                "kCCBlockSizeRC2",
+                "kCCBufferTooSmall",
+                "kCCCallSequenceError",
+                "kCCContextSize3DES",
+                "kCCContextSizeAES128",
+                "kCCContextSizeCAST",
+                "kCCContextSizeDES",
+                "kCCContextSizeRC4",
+                "kCCDecodeError",
+                "kCCDecrypt",
+                "kCCEncrypt",
+                "kCCHmacAlgMD5",
+                "kCCHmacAlgSHA1",
+                "kCCHmacAlgSHA224",
+                "kCCHmacAlgSHA256",
+                "kCCHmacAlgSHA384",
+                "kCCHmacAlgSHA512",
+                "kCCInvalidKey",
+                "kCCKeySize3DES",
+                "kCCKeySizeAES128",
+                "kCCKeySizeAES192",
+                "kCCKeySizeAES256",
+                "kCCKeySizeDES",
+                "kCCKeySizeError",
+                "kCCKeySizeMaxBlowfish",
+                "kCCKeySizeMaxCAST",
+                "kCCKeySizeMaxRC2",
+                "kCCKeySizeMaxRC4",
+                "kCCKeySizeMinBlowfish",
+                "kCCKeySizeMinCAST",
+                "kCCKeySizeMinRC2",
+                "kCCKeySizeMinRC4",
+                "kCCMemoryFailure",
+                "kCCModeCBC",
+                "kCCModeCFB",
+                "kCCModeCFB8",
+                "kCCModeCTR",
+                "kCCModeECB",
+                "kCCModeOFB",
+                "kCCModeOptionCTR_BE",
+                "kCCModeRC4",
+                "kCCOptionECBMode",
+                "kCCOptionPKCS7Padding",
+                "kCCOverflow",
+                "kCCPBKDF2",
+                "kCCPRFHmacAlgSHA1",
+                "kCCPRFHmacAlgSHA224",
+                "kCCPRFHmacAlgSHA256",
+                "kCCPRFHmacAlgSHA384",
+                "kCCPRFHmacAlgSHA512",
+                "kCCParamError",
+                "kCCRNGFailure",
+                "kCCSuccess",
+                "kCCUnimplemented",
+                "kCCUnspecifiedError",
+                "kCCWRAPAES"
+            ],
+            "types": {
+                "CCHmacContext": [],
+                "CC_MD2_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_MD2state_st"
+                    }
+                ],
+                "CC_MD2state_st": [],
+                "CC_MD4_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_MD4state_st"
+                    }
+                ],
+                "CC_MD4state_st": [],
+                "CC_MD5_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_MD5state_st"
+                    }
+                ],
+                "CC_MD5state_st": [],
+                "CC_SHA1_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_SHA1state_st"
+                    }
+                ],
+                "CC_SHA1state_st": [],
+                "CC_SHA256_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_SHA256state_st"
+                    }
+                ],
+                "CC_SHA256state_st": [],
+                "CC_SHA512_CTX": [
+                    {
+                        "module": "CommonCrypto",
+                        "name": "CC_SHA512state_st"
+                    }
+                ],
+                "CC_SHA512state_st": []
+            },
+            "parameters": {
+                "CCCalibratePBKDF": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCrypt": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorCreate": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorCreateFromData": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorCreateWithMode": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorFinal": [
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorGetOutputLength": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCCryptorRelease": [
+                    "_"
+                ],
+                "CCCryptorReset": [
+                    "_",
+                    "_"
+                ],
+                "CCCryptorUpdate": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCHmac": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCHmacContext": [
+                    "ctx"
+                ],
+                "CCHmacFinal": [
+                    "_",
+                    "_"
+                ],
+                "CCHmacInit": [
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCHmacUpdate": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCKeyDerivationPBKDF": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCRandomGenerateBytes": [
+                    "_",
+                    "_"
+                ],
+                "CCSymmetricKeyUnwrap": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCSymmetricKeyWrap": [
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CCSymmetricUnwrappedSize": [
+                    "_",
+                    "_"
+                ],
+                "CCSymmetricWrappedSize": [
+                    "_",
+                    "_"
+                ],
+                "CC_MD2": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD2_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_MD2_Init": [
+                    "_"
+                ],
+                "CC_MD2_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD2state_st": [
+                    "num",
+                    "data",
+                    "cksm",
+                    "state"
+                ],
+                "CC_MD4": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD4_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_MD4_Init": [
+                    "_"
+                ],
+                "CC_MD4_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD4state_st": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "Nl",
+                    "Nh",
+                    "data",
+                    "num"
+                ],
+                "CC_MD5": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD5_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_MD5_Init": [
+                    "_"
+                ],
+                "CC_MD5_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_MD5state_st": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "Nl",
+                    "Nh",
+                    "data",
+                    "num"
+                ],
+                "CC_SHA1": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA1_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_SHA1_Init": [
+                    "_"
+                ],
+                "CC_SHA1_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA1state_st": [
+                    "h0",
+                    "h1",
+                    "h2",
+                    "h3",
+                    "h4",
+                    "Nl",
+                    "Nh",
+                    "data",
+                    "num"
+                ],
+                "CC_SHA224": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA224_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_SHA224_Init": [
+                    "_"
+                ],
+                "CC_SHA224_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA256": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA256_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_SHA256_Init": [
+                    "_"
+                ],
+                "CC_SHA256_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA256state_st": [
+                    "count",
+                    "hash",
+                    "wbuf"
+                ],
+                "CC_SHA384": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA384_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_SHA384_Init": [
+                    "_"
+                ],
+                "CC_SHA384_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA512": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA512_Final": [
+                    "_",
+                    "_"
+                ],
+                "CC_SHA512_Init": [
+                    "_"
+                ],
+                "CC_SHA512_Update": [
+                    "_",
+                    "_",
+                    "_"
+                ],
+                "CC_SHA512state_st": [
+                    "count",
+                    "hash",
+                    "wbuf"
+                ]
+            }
+        }
+    }
+}

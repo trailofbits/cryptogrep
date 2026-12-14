@@ -1,0 +1,21 @@
+{
+    "name": "ecc-128",
+    "description": "Elliptic-curve and pairing-based cryptography with at most 128-bit security",
+    "source": "https://doi.org/10.6028/NIST.SP.800-186",
+    "rules": [
+        {
+            "id": "ECC-128",
+            "message": "Elliptic-curve or pairing-based cryptography with at most 128 bits of security; migrate to P-384 or P-521",
+            "source": "SP 800-186, Table 1; SP 800-57 Part 1 Rev. 5, Table 2",
+            "when": {
+                "basis": [
+                    "elliptic-curve",
+                    "pairing"
+                ],
+                "security_bits": {
+                    "le": 128
+                }
+            }
+        }
+    ]
+}

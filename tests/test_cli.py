@@ -1,0 +1,1492 @@
+import json
+import os
+import shutil
+import signal
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+from click.testing import CliRunner
+
+from cryptogrep import cache as cache_module
+from cryptogrep.cli import exiting_on_termination, main
+
+FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURE = FIXTURES / "go" / "stdlib.go"
+# The fixtures without go/policies.go and cpp/policies.c, whose many policy
+# results test_acceptance_policies.py pins, and go/methods.go,
+# cpp/constants.c, the arguments fixtures, the Python library and flow
+# fixtures and the Java, JavaScript, Swift and Objective-C fixtures, whose
+# TLS versions, hashes and argument values violate the legacy policy.
+OTHER_FIXTURES = (
+    *("--exclude", "policies.*", "--exclude", "methods.go"),
+    *("--exclude", "constants.c", "--exclude", "arguments.*"),
+    *("--exclude", "python/stdlib.py", "--exclude", "python/flow.py"),
+    *("--exclude", "python/cryptography.py", "--exclude", "java/"),
+    *("--exclude", "javascript/", "--exclude", "swift/", "--exclude", "apple.m"),
+    str(FIXTURES),
+)
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """Runs in an empty directory: the default cache path is relative to it."""
+    directory = tmp_path / "cwd"
+    directory.mkdir()
+    monkeypatch.chdir(directory)
+    yield directory
+
+
+def uri_path(uri: str) -> str:
+    return uri.split("#", 1)[0]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        [],
+        ["scan"],
+        ["report"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "algorithm"],
+        ["report", "operation"],
+        ["report", "policy"],
+        ["build"],
+    ],
+)
+def test_help_is_colored(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"], color=True)
+    assert result.exit_code == 0, result.output
+    assert "\x1b[33mUsage\x1b[0m:" in result.output
+    assert "\x1b[33mOptions\x1b[0m:" in result.output
+    assert "\x1b[34m--help\x1b[0m" in result.output
+
+
+def test_help_without_a_terminal_is_plain() -> None:
+    result = CliRunner().invoke(main, ["--help"])
+    assert "\x1b[" not in result.output
+
+
+def test_scan_logs_parsing_at_the_default_level() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    assert f"🚀 - parsing '{FIXTURE}'" in result.stderr
+
+
+def test_scan_logs_nothing_above_the_log_level(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("LOG_LEVEL", "WARNING")
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    assert "🚀" not in result.stderr
+
+
+def test_scan_rejects_an_invalid_log_level(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LOG_LEVEL", "VERBOSE")
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert "VERBOSE" in result.output
+    for level in ["TRACE", "DEBUG", "INFO", "WARNING", "ERROR"]:
+        assert level in result.output
+
+
+def test_scan_indents_json_with_four_spaces() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    lines = result.stdout.splitlines()
+    assert lines[0] == "["
+    assert lines[1].startswith("    {")
+
+
+def test_scan_prints_json_findings() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    findings = json.loads(result.stdout)
+    # `block` is AES in Encrypt and a parameter in Seal.
+    aes, parameter = [f for f in findings if f["text"] == "cipher.NewGCM"]
+    assert aes["symbol"] == "NewGCM"
+    assert aes["classification"]["algorithm"] == "AES"
+    assert aes["arguments"] == [
+        {
+            "position": 1,
+            "uri": f"{FIXTURE.as_uri()}#L14",
+            "text": "aes.NewCipher",
+        }
+    ]
+    assert parameter["classification"]["algorithm"] == {
+        "unknown": "selected-by-argument",
+        "argument": 1,
+    }
+    assert "arguments" not in parameter
+    [sha] = [f for f in findings if f["text"] == "sha.New"]
+    assert sha["classification"]["algorithm"] == "SHA-512"
+
+
+def test_scan_json_has_only_uri_locations() -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(FIXTURE)])
+    assert result.exit_code == 0, result.output
+    findings = json.loads(result.stdout)
+    assert findings
+    for finding in findings:
+        keys = list(finding)
+        assert keys[:6] == [
+            "uri",
+            "text",
+            "library",
+            "module",
+            "symbol",
+            "classification",
+        ]
+        assert keys[6:] in ([], ["arguments"], ["receiver"], ["arguments", "receiver"])
+    assert any(
+        f["text"] == "aes.NewCipher" and f["uri"] == f"{FIXTURE.as_uri()}#L14"
+        for f in findings
+    )
+
+
+def test_scan_ignore_algorithms() -> None:
+    # The algorithm column with argument values filled in: hmac.New is
+    # HMAC-SHA-256, and cipher.NewGCM is AES-GCM on an AES block.
+    arguments = ["scan", str(FIXTURE), "--ignore-algorithms", "^sha|aead|-SHA-256"]
+    result = CliRunner().invoke(main, arguments)
+    assert result.exit_code == 0, result.output
+    texts = {finding["text"] for finding in json.loads(result.stdout)}
+    assert {"aes.NewCipher", "cipher.NewGCM"} <= texts
+    assert not texts & {"sha.New", "sha256.New", "hmac.New"}
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["scan", "--ignore-api-types", "x", str(FIXTURE)],
+        ["report", "api-type", str(FIXTURE)],
+        ["report", "algorithm", "-t", "x", str(FIXTURE)],
+        ["build", "-l", "go", "-n", "x", "--ignore-api-types", "x", str(FIXTURE)],
+        ["build", "-l", "go", "-n", "x", "--ignore-algorithms", "x", str(FIXTURE)],
+    ],
+)
+def test_removed_commands_and_options_are_usage_errors(arguments: list[str]) -> None:
+    result = CliRunner().invoke(main, arguments)
+    assert result.exit_code == 2
+    assert "No such " in result.output
+
+
+def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
+    source = tmp_path / "main.go"
+    source.write_text(
+        'package main\nimport "example.com/kms"\nfunc main() { kms.Wrap() }\n'
+    )
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    modules = {"example.com/kms": {"version": "1.0", "symbols": ["Wrap"]}}
+    catalog = {"library": "kms", "version": 3, "modules": modules}
+    (catalogs / "kms.json").write_text(json.dumps(catalog))
+    modules = {"example.com/kms": {"default": {}}}
+    classification = {"library": "kms", "version": 3, "modules": modules}
+    (catalogs / "kms.classification.json").write_text(json.dumps(classification))
+    result = CliRunner().invoke(
+        main, ["scan", str(source), "--catalog", str(tmp_path / "catalogs")]
+    )
+    assert result.exit_code == 0, result.output
+    [finding] = json.loads(result.stdout)
+    assert (finding["library"], finding["classification"]) == ("kms", {})
+
+
+def test_catalog_help() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
+    assert "Extra catalog directory, laid out as <dir>/<language>/*.json." in (
+        result.output
+    )
+
+
+def test_scan_defaults_to_current_directory_and_excludes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "vendor").mkdir()
+    (tmp_path / "vendor" / "v.go").write_text(source)
+    (tmp_path / "a_test.go").write_text(source)
+    (tmp_path / "main.go").write_text(source)
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(
+        main, ["scan", "--exclude", "vendor", "--exclude", "*_test.go"]
+    )
+    assert result.exit_code == 0, result.output
+    [finding] = json.loads(result.stdout)
+    assert uri_path(finding["uri"]) == (tmp_path / "main.go").as_uri()
+
+
+def test_scan_accepts_several_paths(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    (tmp_path / "b.go").write_text(source)
+    result = CliRunner().invoke(
+        main, ["scan", str(tmp_path / "a.go"), str(tmp_path / "b.go")]
+    )
+    assert result.exit_code == 0, result.output
+    assert [uri_path(f["uri"]) for f in json.loads(result.stdout)] == [
+        (tmp_path / "a.go").as_uri(),
+        (tmp_path / "b.go").as_uri(),
+    ]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "algorithm"],
+        ["report", "operation"],
+    ],
+)
+def test_errors_before_scanning_create_no_cache(
+    command: list[str], isolated: Path, tmp_path: Path
+) -> None:
+    notes = tmp_path / "notes.txt"
+    notes.write_text("")
+    result = CliRunner().invoke(main, [*command, str(notes)])
+    assert result.exit_code == 2
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "bad.json").write_text('{"library": "bad", "version": 3}')
+    catalog = ["--catalog", str(tmp_path / "catalogs")]
+    result = CliRunner().invoke(main, [*command, *catalog, str(FIXTURE)])
+    assert result.exit_code == 1
+    assert list(isolated.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "algorithm"],
+        ["report", "operation"],
+        ["build", "-l", "go", "-n", "example", "--library-version", "1"],
+    ],
+)
+@pytest.mark.parametrize("kind", ["device", "fifo"])
+def test_a_path_that_is_not_a_file_or_directory_is_a_usage_error(
+    command: list[str], kind: str, isolated: Path, tmp_path: Path
+) -> None:
+    if kind == "device":
+        path = Path(os.devnull)
+    else:
+        path = tmp_path / "fifo"
+        os.mkfifo(path)
+    result = CliRunner().invoke(main, [*command, str(path)])
+    assert result.exit_code == 2
+    assert f"Error: '{path}' is not a file or directory\n" in result.output
+    assert list(isolated.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan", str(FIXTURE)],
+        ["report", "libraries", str(FIXTURE)],
+        ["report", "hotspots", str(FIXTURE)],
+        ["report", "algorithm", str(FIXTURE)],
+        ["report", "operation", str(FIXTURE)],
+    ],
+)
+def test_an_invalid_ignore_algorithms_pattern_is_a_usage_error(
+    command: list[str],
+) -> None:
+    result = CliRunner().invoke(main, [*command, "--ignore-algorithms", "("])
+    assert result.exit_code == 2
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert (
+        "Invalid value for '--ignore-algorithms': '(' is not a valid regular "
+        "expression: missing ), unterminated subpattern at position 0"
+    ) in result.output
+
+
+def test_scan_reports_catalog_errors_without_traceback(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "bad.json").write_text('{"library": "bad", "version": 3}')
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--catalog", str(tmp_path / "catalogs")]
+    )
+    assert result.exit_code == 1
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert f"Error: '{catalogs / 'bad.json'}': missing 'modules'" in result.output
+
+
+def test_scan_reports_classification_errors(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    bad = catalogs / "x.classification.json"
+    bad.write_text('{"library": "x", "version": 3, "modules": {"m": {"default": {}}}}')
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--catalog", str(tmp_path / "catalogs")]
+    )
+    assert result.exit_code == 1
+    assert f"Error: '{bad}': no catalog for library 'x'" in result.output
+
+
+def test_scan_requires_a_language_for_files_of_unknown_type(tmp_path: Path) -> None:
+    notes = tmp_path / "notes.txt"
+    notes.write_text(
+        'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    )
+    result = CliRunner().invoke(main, ["scan", str(notes)])
+    assert result.exit_code == 2
+    assert (
+        f"cannot tell the language of '{notes}'; pass one -l/--language to scan it"
+    ) in result.output
+    result = CliRunner().invoke(main, ["scan", "-l", "go", str(notes)])
+    assert result.exit_code == 0, result.output
+    assert len(json.loads(result.stdout)) == 1
+
+
+def test_scan_help_mentions_symlinked_directories_are_not_followed() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"])
+    assert result.exit_code == 0, result.output
+    assert "symlinked directories" in result.output.lower()
+
+
+def test_scan_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    [finding] = json.loads(result.stdout)
+    assert uri_path(finding["uri"]) == (tmp_path / "a.go").as_uri()
+    assert result.stderr.endswith("could not read 1 path (see warnings above)\n")
+    assert f"cannot read '{locked}'\n" in result.stderr
+
+
+def test_scan_writes_cache_unless_disabled(isolated: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", str(FIXTURE), "--no-cache"])
+    assert result.exit_code == 0, result.output
+    assert not (isolated / "cryptogrep.db").exists()
+    first = CliRunner().invoke(main, ["scan", str(FIXTURE)])
+    assert first.exit_code == 0, first.output
+    assert (isolated / "cryptogrep.db").exists()
+    second = CliRunner().invoke(main, ["scan", str(FIXTURE)])
+    assert second.exit_code == 0, second.output
+    assert second.stdout == first.stdout
+    assert "🚀 - using cached results for 'stdlib.go'" in second.stderr
+
+
+def test_scan_cache_path(tmp_path: Path) -> None:
+    cache = tmp_path / "elsewhere.db"
+    result = CliRunner().invoke(main, ["scan", str(FIXTURE), "-c", str(cache)])
+    assert result.exit_code == 0, result.output
+    assert cache.exists()
+
+
+def test_scan_rejects_a_cache_that_is_not_a_cache(tmp_path: Path) -> None:
+    cache = tmp_path / "notes.db"
+    cache.write_text("not a database\n" * 100)
+    result = CliRunner().invoke(
+        main, ["scan", str(FIXTURE), "--cache-path", str(cache)]
+    )
+    assert result.exit_code == 1
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+    assert (
+        f"Error: '{cache}' does not seem to be a cryptogrep cache; "
+        "delete it or pass --no-cache\n"
+    ) in result.output
+
+
+def test_scan_continues_without_a_cache_that_is_busy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(cache_module, "BUSY_TIMEOUT", 0.1)
+    cache = tmp_path / "busy.db"
+    expected = CliRunner().invoke(main, ["scan", str(FIXTURE), "--no-cache"])
+    CliRunner().invoke(main, ["scan", str(FIXTURES / "cpp"), "-c", str(cache)])
+    holder = sqlite3.connect(cache)
+    holder.execute("BEGIN IMMEDIATE")
+    try:
+        result = CliRunner().invoke(main, ["scan", str(FIXTURE), "-c", str(cache)])
+    finally:
+        holder.rollback()
+        holder.close()
+    assert result.exit_code == 0, result.output
+    assert result.stdout == expected.stdout
+    assert f"cannot use the cache '{cache}': database is locked; " in result.stderr
+    assert "continuing without it" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "command, expected",
+    [
+        (["libraries"], "OpenSSL (API use by library)"),
+        (["libraries"], "| Algorithm "),
+        (["hotspots"], "MD5 (Hotspots by algorithm)\n"),
+        (["algorithm", "-a", "SHA-256"], "cpp/project/src/main.c#L5"),
+        (["operation"], "hash (Matches by location)\n"),
+        (["operation"], "| Location                     | Algorithm "),
+        (["operation", "-o", "encrypt"], "encrypt (Matches by location)\n"),
+    ],
+)
+def test_reports(command: list[str], expected: str) -> None:
+    result = CliRunner().invoke(main, ["report", *command, str(FIXTURES)])
+    assert result.exit_code == 0, result.output
+    assert expected in result.stdout
+    assert "\x1b[" not in result.stdout
+    assert "💥" not in result.stdout
+
+
+def test_reports_are_colored_on_a_terminal() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "libraries", str(FIXTURES)], color=True
+    )
+    assert result.exit_code == 0, result.output
+    assert "\x1b[34m\n  OpenSSL\x1b[0m (API use by library)" in result.stdout
+
+
+def test_algorithm_report_filters_algorithms() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "algorithm", "--algorithm", "MD*", str(FIXTURES)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "MD5 (Matches by location)" in result.stdout
+    assert "SHA" not in result.stdout
+
+
+def test_operation_report_filters_operations() -> None:
+    result = CliRunner().invoke(
+        main, ["report", "operation", "--operation", "h*", str(FIXTURES)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "hash (Matches by location)" in result.stdout
+    assert "encrypt (Matches by location)" not in result.stdout
+
+
+def test_algorithm_report_selects_every_algorithm_by_default() -> None:
+    result = CliRunner().invoke(main, ["report", "algorithm", str(FIXTURES)])
+    assert result.exit_code == 0, result.output
+    assert "library (Matches by location)" in result.stdout
+    assert "MD5 (Matches by location)" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("command", "text"),
+    [
+        (
+            ["report", "libraries"],
+            "Report cryptographic use, ordered by library. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "hotspots"],
+            "Report files containing cryptographic use. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "algorithm"],
+            "Report cryptographic use, ordered by algorithm. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "algorithm"],
+            "-a, --algorithm GLOB Only report algorithms matching this pattern "
+            "(default is '*').",
+        ),
+        (
+            ["report", "operation"],
+            "Report cryptographic use, ordered by operation. Scans PATHS (files, "
+            "directories or remote Git repositories, default '.').",
+        ),
+        (
+            ["report", "operation"],
+            "-o, --operation GLOB Only report operations matching this pattern "
+            "(default is '*').",
+        ),
+        (
+            ["report", "policy"],
+            "Report the findings that violate each policy rule, and those whose "
+            "status is unknown. Scans PATHS (files, directories or remote Git "
+            "repositories, default '.').",
+        ),
+        (
+            ["scan"],
+            "--ignore-algorithms REGEX Ignore findings whose algorithm matches this "
+            "pattern.",
+        ),
+    ],
+)
+def test_report_help(command: list[str], text: str) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"])
+    assert result.exit_code == 0, result.output
+    assert text in " ".join(result.output.split())
+
+
+def test_report_help_lists_the_reports() -> None:
+    result = CliRunner().invoke(main, ["report", "--help"], terminal_width=200)
+    assert result.exit_code == 0, result.output
+    commands = result.output.split("Commands:\n", 1)[1]
+    assert [" ".join(line.split()) for line in commands.splitlines()] == [
+        "algorithm Report cryptographic use, ordered by algorithm.",
+        "hotspots Report files containing cryptographic use.",
+        "libraries Report cryptographic use, ordered by library.",
+        "operation Report cryptographic use, ordered by operation.",
+        "policy Report the findings that violate each policy rule, and those "
+        "whose status is unknown.",
+    ]
+
+
+def test_report_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["report", "libraries", str(tmp_path)])
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    assert "crypto (API use by library)" in result.stdout
+    assert "could not read 1 path" in result.stderr
+
+
+def test_build(tmp_path: Path) -> None:
+    header = tmp_path / "lib" / "include" / "lib" / "hash.h"
+    header.parent.mkdir(parents=True)
+    header.write_text("int lib_sha256(const char *in);\n")
+    (tmp_path / "lib" / "test").mkdir()
+    (tmp_path / "lib" / "test" / "t.h").write_text("int t_md5(void);\n")
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "2.1"),
+            *(str(tmp_path / "lib"), "--exclude", "test"),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout) == {
+        "library": "lib",
+        "version": 3,
+        "modules": {"lib/hash.h": {"version": "2.1", "symbols": ["lib_sha256"]}},
+    }
+    assert result.stdout.startswith('{\n    "library": "lib",\n')
+
+
+def test_build_with_a_grammar(tmp_path: Path) -> None:
+    header = tmp_path / "include" / "lib" / "a.h"
+    header.parent.mkdir(parents=True)
+    header.write_text("int f(T *t, int (*init)(C *c));\n")
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "1"),
+            *("--grammar", "c", str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["modules"]["lib/a.h"]["symbols"] == ["f"]
+
+
+def test_build_rejects_an_unknown_grammar(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "cpp", "-n", "lib", "--library-version", "1"),
+            *("--grammar", "rust", str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 2
+    assert "Error: 'rust' is not a grammar of cpp (use cpp, c or objc)" in result.stderr
+
+
+def test_grammar_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "Parse every file of the library with this grammar of the language "
+        "(e.g. 'c' for C headers) instead of choosing one by file extension."
+        in result.output
+    )
+
+
+def test_private_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "--private PATTERN Report uses of private names matching this pattern, "
+        "e.g. 'ssl._create_unverified_context'." in " ".join(result.output.split())
+    )
+
+
+def test_build_defaults_to_the_current_directory(isolated: Path) -> None:
+    (isolated / "aead.go").write_text("package aead\nfunc Seal() {}\n")
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "v1"),
+            *("--library-prefix", "example.com/x/"),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["modules"] == {
+        "example.com/x": {"version": "v1", "symbols": ["Seal"]}
+    }
+
+
+def test_build_requires_the_library_version(tmp_path: Path) -> None:
+    result = CliRunner().invoke(main, ["build", "-l", "go", "-n", "x", str(tmp_path)])
+    assert result.exit_code == 2
+    assert "Missing option '--library-version'" in result.stderr
+
+
+def test_library_version_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert "Version of the library the catalog describes." in result.output
+
+
+def test_build_reads_type_sources_and_selects_fields(tmp_path: Path) -> None:
+    std = tmp_path / "std" / "io"
+    std.mkdir(parents=True)
+    (std / "io.go").write_text(
+        "package io\ntype Writer interface {\n  Write(p []byte) (int, error)\n}\n"
+    )
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "lib" / "hash.go").write_text(
+        'package hash\nimport "io"\ntype Hash interface {\n  io.Writer\n}\n'
+        "type Opts struct {\n  Size int\n  Name string\n}\n"
+    )
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "1"),
+            *("--library-prefix", "example.com/hash"),
+            *("--types-from", str(tmp_path / "std")),
+            *("--field", "example.com/hash.Opts.S*", str(tmp_path / "lib")),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    module = json.loads(result.stdout)["modules"]["example.com/hash"]
+    assert module["symbols"] == ["Hash", "Hash.Write", "Opts", "Opts.Size"]
+    assert f"parsing '{std / 'io.go'}'" in result.stderr
+
+
+def test_build_type_source_must_exist(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            *("build", "-l", "go", "-n", "x", "--library-version", "1"),
+            *("--types-from", str(tmp_path / "missing"), str(tmp_path)),
+        ],
+    )
+    assert result.exit_code == 2
+    assert "Directory" in result.stderr and "does not exist" in result.stderr
+
+
+def test_type_source_and_field_help() -> None:
+    result = CliRunner().invoke(main, ["build", "--help"], terminal_width=200)
+    assert (
+        "Read the types that the library's types extend from source code under "
+        "this directory." in result.output
+    )
+    assert (
+        "Report uses of fields matching this pattern, e.g. 'crypto/tls.Config.*'."
+        in result.output
+    )
+
+
+def test_build_reports_unreadable_paths_and_fails(tmp_path: Path) -> None:
+    (tmp_path / "a.h").write_text("int a_sha256(void);\n")
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(
+            main,
+            ["build", "-l", "cpp", "-n", "a", "--library-version", "1", str(tmp_path)],
+        )
+    finally:
+        locked.chmod(0o755)
+    assert result.exit_code == 1
+    assert "a.h" in json.loads(result.stdout)["modules"]
+    assert "could not read 1 path" in result.stderr
+
+
+def test_exclude_help() -> None:
+    result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
+    assert (
+        "Skip files and directories matching this gitignore-like pattern.\n"
+    ) in result.output
+
+
+def test_the_summary_counts_unreadable_paths(tmp_path: Path) -> None:
+    for name in ("a", "b"):
+        locked = tmp_path / name
+        locked.mkdir()
+        locked.chmod(0)
+    try:
+        if os.access(tmp_path / "a", os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        result = CliRunner().invoke(main, ["scan", str(tmp_path)])
+    finally:
+        for name in ("a", "b"):
+            (tmp_path / name).chmod(0o755)
+    assert result.exit_code == 1
+    assert result.stderr.endswith("could not read 2 paths (see warnings above)\n")
+
+
+MD5_SOURCE = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+
+
+def git(*args: str, cwd: Path) -> str:
+    result = subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+        cwd=cwd,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+@pytest.fixture
+def github(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """
+    A local stand-in for github.com: git fetches `https://github.com/o/r` and
+    `git@github.com:o/r` from `<returned directory>/o/r`. It holds `o/r`,
+    with `pkg/main.go` using MD5 on `main` and a tag `v1` one commit earlier.
+    """
+    hosts = tmp_path / "github"
+    config = tmp_path / "gitconfig"
+    config.write_text(
+        f'[url "{hosts.as_uri()}/"]\n'
+        "\tinsteadOf = https://github.com/\n"
+        "\tinsteadOf = git@github.com:\n"
+    )
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    repo = hosts / "o" / "r"
+    (repo / "pkg").mkdir(parents=True)
+    git("init", "-q", "-b", "main", cwd=repo)
+    (repo / "README").write_text("r\n")
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "one", cwd=repo)
+    git("tag", "v1", cwd=repo)
+    (repo / "pkg" / "main.go").write_text(MD5_SOURCE)
+    git("add", ".", cwd=repo)
+    git("commit", "-q", "-m", "two", cwd=repo)
+    return hosts
+
+
+@pytest.fixture
+def temporary(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """The directory that temporary checkouts are created in."""
+    directory = tmp_path / "tmp"
+    directory.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(directory))
+    return directory
+
+
+def commit(github: Path, ref: str = "main") -> str:
+    return git("rev-parse", ref, cwd=github / "o" / "r")
+
+
+@pytest.mark.parametrize("spec", ["https://github.com/o/r", "git@github.com:o/r@main"])
+def test_scan_a_remote_repository_with_permalinks(github: Path, spec: str) -> None:
+    result = CliRunner().invoke(main, ["scan", "-l", "go", spec])
+    assert result.exit_code == 0, result.output
+    sha = commit(github)
+    assert [(f["uri"], f["text"]) for f in json.loads(result.stdout)] == [
+        (f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3", "md5.Sum")
+    ]
+
+
+def test_scan_a_remote_repository_at_a_ref(github: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r@v1"])
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout) == []
+
+
+def test_scan_logs_cloning_and_the_commit(github: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "https://github.com/o/r", "https://github.com/o/r@main"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "cloning 'https://github.com/o/r'\n" in result.stderr
+    assert "cloning 'https://github.com/o/r' at 'main'\n" in result.stderr
+    assert f"scanning 'https://github.com/o/r' at {commit(github)}\n" in (result.stderr)
+
+
+def test_scan_logs_fetching_everything_for_an_abbreviated_commit(
+    github: Path,
+) -> None:
+    sha = commit(github, "v1")
+    result = CliRunner().invoke(main, ["scan", f"https://github.com/o/r@{sha[:7]}"])
+    assert result.exit_code == 0, result.output
+    assert (
+        f"cannot fetch '{sha[:7]}' alone; fetching the whole repository\n"
+        in result.stderr
+    )
+    assert f"scanning 'https://github.com/o/r' at {sha}\n" in result.stderr
+
+
+def test_scan_logs_remote_files_relative_to_the_repository(
+    github: Path, tmp_path: Path
+) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    result = CliRunner().invoke(
+        main, ["scan", "--no-cache", str(local), "https://github.com/o/r"]
+    )
+    assert result.exit_code == 0, result.output
+    assert " - parsing 'pkg/main.go'\n" in result.stderr
+    assert f" - parsing '{local}'\n" in result.stderr
+
+
+def test_scan_mixes_local_and_remote_paths(github: Path, tmp_path: Path) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    result = CliRunner().invoke(
+        main, ["scan", str(local), "https://github.com/o/r", "--no-cache"]
+    )
+    assert result.exit_code == 0, result.output
+    assert sorted(f["uri"] for f in json.loads(result.stdout)) == [
+        f"{local.as_uri()}#L3",
+        f"https://github.com/o/r/blob/{commit(github)}/pkg/main.go#L3",
+    ]
+
+
+def test_a_remote_repository_is_scanned_once(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "https://github.com/o/r",
+            # The same repository and ref: not cloned again.
+            "git@github.com:o/r",
+            # The same commit: cloned, but not scanned again.
+            "https://github.com/o/r@main",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    sha = commit(github)
+    assert [f["uri"] for f in json.loads(result.stdout)] == [
+        f"https://github.com/o/r/blob/{sha}/pkg/main.go#L3"
+    ]
+    assert result.stderr.count("cloning ") == 2
+    assert result.stderr.count(f"scanning 'https://github.com/o/r' at {sha}\n") == 1
+    assert list(temporary.iterdir()) == []
+
+
+def test_scanning_only_remote_repositories_creates_no_cache(
+    github: Path, isolated: Path
+) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+def test_remote_files_are_never_cached(github: Path, tmp_path: Path) -> None:
+    local = tmp_path / "local.go"
+    local.write_text(MD5_SOURCE)
+    arguments = ["scan", str(local), "https://github.com/o/r"]
+    assert CliRunner().invoke(main, arguments).exit_code == 0
+    result = CliRunner().invoke(main, arguments)
+    assert result.exit_code == 0, result.output
+    assert "using cached results for 'local.go'" in result.stderr
+    assert "pkg/main.go'\n" in result.stderr
+    assert "using cached results for 'pkg/main.go'" not in result.stderr
+
+
+def test_reports_show_paths_relative_to_the_repository(github: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["report", "algorithm", "-a", "MD5", "https://github.com/o/r"]
+    )
+    assert result.exit_code == 0, result.output
+    assert "pkg/main.go#L3" in result.stdout
+    assert "/pkg/main.go" not in result.stdout
+
+
+@pytest.mark.parametrize(
+    "command", [["libraries"], ["hotspots"], ["algorithm"], ["operation"]]
+)
+def test_every_report_scans_remote_repositories(
+    github: Path, command: list[str]
+) -> None:
+    result = CliRunner().invoke(main, ["report", *command, "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert "MD5" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("spec", "message"),
+    [
+        (
+            "https://example.org/o/r",
+            "'example.org' is not a supported Git host; "
+            "use github.com, gitlab.com, bitbucket.org or codeberg.org",
+        ),
+        (
+            "https://github.com/o/r/tree/main",
+            "'https://github.com/o/r/tree/main' is not a repository URL",
+        ),
+    ],
+)
+def test_a_bad_remote_spec_is_a_usage_error(
+    github: Path, isolated: Path, spec: str, message: str
+) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", spec])
+    assert result.exit_code == 2
+    assert f"Error: {message}\n" in result.stderr
+    assert "cloning" not in result.stderr
+    assert not (isolated / "cryptogrep.db").exists()
+
+
+def test_a_missing_local_path_fails_before_cloning(github: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r", "missing"])
+    assert result.exit_code == 2
+    assert "cloning" not in result.stderr
+
+
+def test_a_failed_clone_is_an_error(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "https://github.com/o/r", "https://github.com/o/missing"]
+    )
+    assert result.exit_code == 1
+    assert result.stderr.endswith(
+        "Error: cannot clone 'https://github.com/o/missing'\n"
+    )
+    assert list(temporary.iterdir()) == []
+
+
+def test_scanning_without_git_is_an_error(
+    github: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert result.stderr.endswith("Error: failed to run git\n")
+
+
+def test_checkouts_are_removed_after_a_scan(github: Path, temporary: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 0, result.output
+    assert list(temporary.iterdir()) == []
+
+
+def test_checkouts_are_removed_when_interrupted(
+    github: Path, temporary: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def interrupt(*args: object, **kwargs: object) -> None:
+        assert list(temporary.iterdir()) != []
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("cryptogrep.scanner.Scanner.scan", interrupt)
+    result = CliRunner().invoke(main, ["scan", "https://github.com/o/r"])
+    assert result.exit_code == 1
+    assert list(temporary.iterdir()) == []
+
+
+def test_signal_handlers_are_restored_and_ignored_signals_stay_ignored() -> None:
+    previous = {
+        signal.SIGTERM: signal.signal(signal.SIGTERM, signal.SIG_DFL),
+        signal.SIGHUP: signal.signal(signal.SIGHUP, signal.SIG_IGN),
+    }
+    try:
+        with exiting_on_termination():
+            assert signal.getsignal(signal.SIGTERM) != signal.SIG_DFL
+            assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+        assert signal.getsignal(signal.SIGTERM) == signal.SIG_DFL
+        assert signal.getsignal(signal.SIGHUP) == signal.SIG_IGN
+    finally:
+        for signum, handler in previous.items():
+            signal.signal(signum, handler)
+
+
+# How long a subprocess may take to start or to stop on a loaded machine.
+PATIENCE = 120
+
+
+def wait_for(path: Path) -> None:
+    deadline = time.monotonic() + PATIENCE
+    while not path.exists():
+        assert time.monotonic() < deadline, f"'{path}' was not created"
+        time.sleep(0.05)
+
+
+def is_running(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+@pytest.mark.parametrize(
+    ("signum", "status"),
+    [
+        (signal.SIGTERM, 128 + signal.SIGTERM),
+        (signal.SIGHUP, 128 + signal.SIGHUP),
+        # Ctrl-C: click prints "Aborted!" and exits with 1.
+        (signal.SIGINT, 1),
+    ],
+)
+def test_checkouts_are_removed_when_signalled_during_a_fetch(
+    github: Path, tmp_path: Path, signum: signal.Signals, status: int
+) -> None:
+    # git, except that `git fetch` records its process ID and hangs for
+    # longer than cryptogrep may take to stop.
+    real_git = shutil.which("git")
+    assert real_git is not None
+    fetching = tmp_path / "fetching"
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    wrapper = bin_dir / "git"
+    wrapper.write_text(
+        "#!/bin/sh\n"
+        'for arg; do if [ "$arg" = fetch ]; then\n'
+        f'  echo $$ > "{fetching}.tmp"; mv "{fetching}.tmp" "{fetching}"\n'
+        f"  exec sleep {3 * PATIENCE}\n"
+        "fi; done\n"
+        f'exec "{real_git}" "$@"\n'
+    )
+    wrapper.chmod(0o755)
+    temporary = tmp_path / "tmp"
+    temporary.mkdir()
+    environment = {
+        **os.environ,
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        "TMPDIR": str(temporary),
+    }
+    # Leaving the `with` closes the pipes, also after a timeout.
+    with subprocess.Popen(
+        [sys.executable, "-m", "cryptogrep", "scan", "https://github.com/o/r"],
+        env=environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    ) as process:
+        try:
+            wait_for(fetching)
+            assert list(temporary.iterdir()) != []
+            # Only to cryptogrep, as `kill` does: git must be stopped by it.
+            process.send_signal(signum)
+            _, stderr = process.communicate(timeout=PATIENCE)
+        finally:
+            process.kill()
+    assert process.returncode == status, stderr
+    assert "Traceback" not in stderr
+    assert list(temporary.iterdir()) == []
+    assert not is_running(int(fetching.read_text()))
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["scan"],
+        ["report", "libraries"],
+        ["report", "hotspots"],
+        ["report", "algorithm"],
+        ["report", "operation"],
+        ["report", "policy"],
+    ],
+)
+def test_help_mentions_remote_repositories(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"])
+    assert result.exit_code == 0, result.output
+    help_text = " ".join(result.output.split())
+    assert (
+        "PATHS (files, directories or remote Git repositories, default '.')"
+        in help_text
+    )
+
+
+POLICIES = Path(__file__).parents[1] / "policies"
+LEGACY = POLICIES / "legacy.json"
+QUANTUM = POLICIES / "quantum-vulnerable.json"
+POLICY_HELP = {
+    "--policy PATH": "Check findings against the policy in this file.",
+    "--only [violations|unknown]": "Only report findings with this policy status.",
+    "--fail-on [violations|unknown]": (
+        "Exit with status 3 if a finding has this policy status."
+    ),
+}
+
+
+@pytest.mark.parametrize("command", [["scan"], ["report", "libraries"]])
+def test_help_lists_the_policy_options(command: list[str]) -> None:
+    result = CliRunner().invoke(main, [*command, "--help"], terminal_width=200)
+    assert result.exit_code == 0, result.output
+    for option, text in POLICY_HELP.items():
+        assert any(
+            line.split() == [*option.split(), *text.split()]
+            for line in result.output.splitlines()
+        ), option
+
+
+def test_policy_missing_file() -> None:
+    result = CliRunner().invoke(main, ["scan", "--policy", "nope.json", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(
+        "Error: Invalid value for '--policy': File 'nope.json' does not exist.\n"
+    )
+
+
+def test_policy_that_is_a_directory(tmp_path: Path) -> None:
+    result = CliRunner().invoke(main, ["scan", "--policy", str(tmp_path), str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(
+        f"Error: Invalid value for '--policy': File '{tmp_path}' is a directory.\n"
+    )
+
+
+def test_policy_error_exits_1(isolated: Path, tmp_path: Path) -> None:
+    bad = tmp_path / "bad.json"
+    bad.write_text('{"name": "x", "description": "D"}')
+    project = tmp_path / "project"
+    project.mkdir()
+    shutil.copy(FIXTURE, project)
+    result = CliRunner().invoke(main, ["scan", "--policy", str(bad), str(project)])
+    assert result.exit_code == 1
+    assert result.output.endswith(f"Error: '{bad}': missing 'rules'\n")
+    assert list(isolated.iterdir()) == []
+
+
+@pytest.mark.parametrize("option", ["--only", "--fail-on"])
+def test_status_options_need_policy(option: str) -> None:
+    result = CliRunner().invoke(main, ["scan", option, "violations", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith(f"Error: {option} needs --policy\n")
+
+
+def scan_json(*arguments: str) -> tuple[int, list[dict[str, Any]], str]:
+    result = CliRunner().invoke(main, ["scan", "--no-cache", *arguments])
+    return result.exit_code, json.loads(result.stdout), result.stderr
+
+
+def test_scan_with_policy_adds_policies_to_json() -> None:
+    code, findings, _ = scan_json("--policy", str(LEGACY), str(FIXTURE))
+    assert code == 0
+    assert all(len(f["policies"]) == 1 for f in findings)
+    [md5] = [f for f in findings if f["symbol"] == "Sum"]
+    assert md5["policies"] == [
+        {
+            "policy": "legacy",
+            "status": "violation",
+            "rules": [
+                {
+                    "id": "BROKEN-HASH",
+                    "message": "Broken hash function, never approved by NIST.",
+                }
+            ],
+        }
+    ]
+    assert list(md5)[-2:] == ["classification", "policies"]
+
+
+def test_scan_without_policy_is_unchanged() -> None:
+    code, findings, _ = scan_json(str(FIXTURES))
+    assert code == 0
+    assert all("policies" not in f for f in findings)
+
+
+def test_scan_puts_policies_after_symbol_when_unclassified(tmp_path: Path) -> None:
+    catalogs = tmp_path / "catalogs" / "go"
+    catalogs.mkdir(parents=True)
+    (catalogs / "x.json").write_text(
+        json.dumps(
+            {
+                "library": "x",
+                "version": 3,
+                "modules": {"crypto/md5": {"version": "1", "symbols": ["Sum"]}},
+            }
+        )
+    )
+    arguments = ["--catalog", str(tmp_path / "catalogs"), "--policy", str(LEGACY)]
+    _, findings, _ = scan_json(*arguments, str(FIXTURE))
+    [unclassified] = [f for f in findings if f["library"] == "x"]
+    assert list(unclassified)[-2:] == ["symbol", "policies"]
+    assert unclassified["policies"][0]["status"] == "unknown"
+
+
+def test_only_violations() -> None:
+    code, findings, _ = scan_json(
+        "--policy", str(LEGACY), "--only", "violations", *OTHER_FIXTURES
+    )
+    assert code == 0
+    assert [f["symbol"] for f in findings] == ["Sum"]
+
+
+def test_only_unknown_and_violations() -> None:
+    policy = ["--policy", str(LEGACY)]
+    _, unknown, _ = scan_json(*policy, "--only", "unknown", str(FIXTURE))
+    _, both, _ = scan_json(
+        *policy, "--only", "unknown", "--only", "violations", str(FIXTURE)
+    )
+    _, everything, _ = scan_json(*policy, str(FIXTURE))
+    symbols = {f["symbol"] for f in unknown}
+    assert "NewGCM" in symbols and "Sum" not in symbols
+    assert {f["symbol"] for f in both} == symbols | {"Sum"}
+    assert len(both) < len(everything)
+
+
+def test_fail_on_violations_exits_3() -> None:
+    code, findings, stderr = scan_json(
+        "--policy", str(LEGACY), "--fail-on", "violations", *OTHER_FIXTURES
+    )
+    assert code == 3
+    assert len(findings) > 1
+    assert stderr.endswith("1 finding violates policies\n")
+
+
+def test_fail_on_counts_findings_that_only_hides() -> None:
+    code, findings, stderr = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--only",
+        "unknown",
+        "--fail-on",
+        "violations",
+        *OTHER_FIXTURES,
+    )
+    assert code == 3
+    assert all(f["symbol"] != "Sum" for f in findings)
+    assert stderr.endswith("1 finding violates policies\n")
+
+
+def test_fail_on_unknown_summary() -> None:
+    code, _, stderr = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--fail-on",
+        "unknown",
+        "--fail-on",
+        "violations",
+        str(FIXTURE),
+    )
+    assert code == 3
+    # In Seal, where the block is a parameter: NewGCM and Seal on its value.
+    # The parameter's type, cipher.Block, is only named: never undecided.
+    assert stderr.endswith(
+        "1 finding violates policies\n2 findings have an unknown policy status\n"
+    )
+
+
+def test_fail_on_and_unreadable_paths(tmp_path: Path) -> None:
+    source = 'package main\nimport "crypto/md5"\nfunc main() { md5.Sum(nil) }\n'
+    (tmp_path / "a.go").write_text(source)
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(0)
+    try:
+        if os.access(locked, os.R_OK):
+            pytest.skip("permissions are not enforced (running as root?)")
+        code, _, stderr = scan_json(
+            "--policy", str(LEGACY), "--fail-on", "violations", str(tmp_path)
+        )
+    finally:
+        locked.chmod(0o755)
+    assert code == 3
+    assert stderr.endswith(
+        "could not read 1 path (see warnings above)\n1 finding violates policies\n"
+    )
+
+
+def test_fail_on_without_matches_exits_0() -> None:
+    code, _, stderr = scan_json(
+        "--policy",
+        str(POLICIES / "ecc-128.json"),
+        "--fail-on",
+        "violations",
+        str(FIXTURE),
+    )
+    assert code == 0
+    assert "polic" not in stderr
+
+
+def test_two_policies_with_the_same_name_fail() -> None:
+    result = CliRunner().invoke(
+        main, ["scan", "--policy", str(LEGACY), "--policy", str(LEGACY), str(FIXTURE)]
+    )
+    assert result.exit_code == 1
+    assert result.output.endswith(
+        f"Error: '{LEGACY}': name: another policy is also named 'legacy'\n"
+    )
+
+
+def test_scan_with_two_policies_lists_both() -> None:
+    _, findings, _ = scan_json(
+        "--policy",
+        str(LEGACY),
+        "--policy",
+        str(QUANTUM),
+        "--only",
+        "violations",
+        *OTHER_FIXTURES,
+    )
+    assert findings
+    for finding in findings:
+        assert [p["policy"] for p in finding["policies"]] == [
+            "legacy",
+            "quantum-vulnerable",
+        ]
+
+
+@pytest.mark.parametrize(
+    "command",
+    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+)
+def test_reports_take_the_policy_options(command: list[str]) -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "report",
+            *command,
+            "--no-cache",
+            "--policy",
+            str(LEGACY),
+            "--fail-on",
+            "violations",
+            *OTHER_FIXTURES,
+        ],
+    )
+    assert result.exit_code == 3
+    assert result.stderr.endswith("1 finding violates policies\n")
+
+
+def test_report_libraries_with_legacy_flags_only_md5() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "libraries", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+        color=True,
+    )
+    assert result.exit_code == 0, result.output
+    flagged = [line for line in result.stdout.splitlines() if "💥" in line]
+    assert len(flagged) == 1
+    assert flagged[0].startswith("| \x1b[31mMD5 ")
+
+
+@pytest.mark.parametrize(
+    "command",
+    [["libraries"], ["hotspots"], ["algorithm"], ["operation"]],
+)
+def test_reports_without_policy_are_unchanged(command: list[str]) -> None:
+    def report(*options: str) -> str:
+        result = CliRunner().invoke(
+            main,
+            ["report", *command, "--no-cache", *options, *OTHER_FIXTURES],
+            color=True,
+        )
+        assert result.exit_code == 0, result.output
+        return result.stdout
+
+    plain = report()
+    assert "💥" not in plain
+    assert report("--policy", str(POLICIES / "ecc-128.json")) == plain
+    assert report("--policy", str(LEGACY)) != plain
+
+
+def test_report_operation_with_legacy_flags_the_md5_row() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "operation", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+        color=True,
+    )
+    assert "\x1b[31m\n  hash\x1b[0m (Matches by location) 💥\n" in result.stdout
+    flagged = [line for line in result.stdout.splitlines() if line.endswith("💥")]
+    assert len(flagged) == 2  # the title and the MD5 row
+    assert "MD5" in flagged[1]
+
+
+def test_report_policy_needs_policy() -> None:
+    result = CliRunner().invoke(main, ["report", "policy", str(FIXTURE)])
+    assert result.exit_code == 2
+    assert result.output.endswith("Error: report policy needs --policy\n")
+
+
+def test_report_policy_on_fixtures() -> None:
+    result = CliRunner().invoke(
+        main,
+        ["report", "policy", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+    )
+    assert result.exit_code == 0, result.output
+    assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
+    assert "never approved by NIST" not in result.stdout
+    assert "| go/stdlib.go#L23          | MD5 " in result.stdout
+    assert "\n  legacy (Unknown)\n" in result.stdout
+    assert "family: selected-by-argument" not in result.stdout
+    # aes.NewCipher(key): a key length known only at run time is no evidence.
+    assert "go/stdlib.go#L14" not in result.stdout
+
+
+def test_report_policy_only_violations_with_several_policies() -> None:
+    args = ["report", "policy", "--no-cache", "--policy", str(LEGACY)]
+    args += ["--policy", str(QUANTUM), *OTHER_FIXTURES]
+    default = CliRunner().invoke(main, args)
+    assert default.exit_code == 0, default.output
+    assert "\n  quantum-vulnerable (Unknown)\n" in default.stdout
+    assert "(Policy violations)" in default.stdout
+    only = CliRunner().invoke(main, [*args[:-1], "--only", "violations", args[-1]])
+    assert only.exit_code == 0, only.output
+    assert "(Unknown)" not in only.stdout
+    assert "legacy BROKEN-HASH (Policy violations)" in only.stdout
+    unknown = CliRunner().invoke(main, [*args[:-1], "--only", "unknown", args[-1]])
+    assert unknown.exit_code == 0, unknown.output
+    assert "(Unknown)" in unknown.stdout
+    assert "Policy violations" not in unknown.stdout
+
+
+def test_report_policy_only_violations_hides_undecided_of_another_policy(
+    tmp_path: Path,
+) -> None:
+    # cipher.NewGCM(block) violates `a` and is undecided under `b`.
+    def policy(name: str, when: dict[str, Any]) -> str:
+        path = tmp_path / f"{name}.json"
+        rule = {"id": "R", "message": "m", "when": when}
+        path.write_text(json.dumps({"name": name, "description": "d", "rules": [rule]}))
+        return str(path)
+
+    a = policy("a", {"symbol": "NewGCM"})
+    b = policy("b", {"family": "AES"})
+    args = ["report", "policy", "--no-cache", "--policy", a, "--policy", b]
+    default = CliRunner().invoke(main, [*args, str(FIXTURE)])
+    assert default.exit_code == 0, default.output
+    assert "\n  a R (Policy violations) 💥\n" in default.stdout
+    assert "\n  b (Unknown)\n" in default.stdout
+    only = CliRunner().invoke(main, [*args, "--only", "violations", str(FIXTURE)])
+    assert only.exit_code == 0, only.output
+    assert "\n  a R (Policy violations) 💥\n" in only.stdout
+    assert "(Unknown)" not in only.stdout
+
+
+def test_report_policy_only_violations() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "report",
+            "policy",
+            "--no-cache",
+            "--policy",
+            str(LEGACY),
+            "--only",
+            "violations",
+            *OTHER_FIXTURES,
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert "(Unknown)" not in result.stdout
+    assert "BROKEN-HASH" in result.stdout

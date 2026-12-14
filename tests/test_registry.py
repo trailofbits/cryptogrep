@@ -1,0 +1,1131 @@
+import json
+from collections.abc import Mapping
+from typing import Any
+
+import jsonschema
+import pytest
+
+from cryptogrep import vocabulary
+from cryptogrep.registry import (
+    ALGORITHMS,
+    CLASSICAL_BASES,
+    DATA,
+    POST_QUANTUM_BASES,
+    Registry,
+    default_registry,
+    normalise,
+)
+
+SCHEMA = DATA / "algorithms.schema.json"
+
+
+def check(data: Mapping[str, Any]) -> list[str]:
+    """
+    Returns the problems with registry data: schema violations first, then
+    the rules a schema cannot express.
+    """
+    schema = json.loads(SCHEMA.read_bytes())
+    validator = jsonschema.Draft202012Validator(schema)
+    problems = [
+        f"{error.json_path}: {error.message}" for error in validator.iter_errors(data)
+    ]
+    if problems:
+        return problems
+    registry = Registry.from_data(data)
+    for entries in (registry.algorithms(), registry.curves(), registry.groups()):
+        seen: dict[str, str] = {}
+        for entry in entries:
+            for name in (entry.id, *entry.aliases):
+                key = normalise(name)
+                if key in seen and seen[key] != entry.id:
+                    problems.append(f"'{name}' of '{entry.id}' is '{seen[key]}'")
+                seen.setdefault(key, entry.id)
+    for id, entry in _entries(data):
+        algorithm = registry.algorithm(id)
+        for fact in entry.get("parameters", ()):
+            if getattr(algorithm, fact, None) is not None:
+                problems.append(f"'{id}': takes the {fact} it fixes")
+    for algorithm in registry.algorithms():
+        where = f"'{algorithm.id}'"
+        family = registry.algorithm(algorithm.family)
+        if not algorithm.primitives <= family.primitives:
+            problems.append(f"{where}: primitive not one of its family's")
+        if not algorithm.basis <= family.basis:
+            problems.append(f"{where}: basis not one of its family's")
+        if algorithm.strength == "curve" and algorithm.basis.isdisjoint(
+            {"elliptic-curve", "pairing"}
+        ):
+            problems.append(f"{where}: strength 'curve' needs a curve basis")
+        if (
+            algorithm.quantum_safe
+            and algorithm.basis & CLASSICAL_BASES
+            and not algorithm.basis & POST_QUANTUM_BASES
+        ):
+            problems.append(f"{where}: quantum-safe on a classical basis")
+        if algorithm.curve is not None and not registry.has_curve(algorithm.curve):
+            problems.append(f"{where}: unknown curve '{algorithm.curve}'")
+        if algorithm.hash is not None and (
+            algorithm.hash not in registry
+            or not registry.algorithm(algorithm.hash).primitives & {"hash", "xof"}
+        ):
+            problems.append(f"{where}: '{algorithm.hash}' is not a hash")
+        for component in algorithm.components:
+            if component not in registry:
+                problems.append(f"{where}: unknown component '{component}'")
+        # A variant that states its own strength may have a key its family
+        # does not: DESX adds 128 whitening bits to DES's 56.
+        if (
+            algorithm.key_bits is not None
+            and algorithm.security_bits is None
+            and not registry.is_key_length(family.id, algorithm.key_bits)
+        ):
+            problems.append(f"{where}: key size not one of its family's")
+    return problems
+
+
+def _entries(data: Mapping[str, Any]) -> list[tuple[str, Mapping[str, Any]]]:
+    """Every family and variant of registry data, with its own entry."""
+    return [
+        (id, entry)
+        for family_id, family in data["families"].items()
+        for id, entry in [
+            (family_id, family),
+            *family.get("variants", {}).items(),
+        ]
+    ]
+
+
+def registry_data(**families: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "version": 1,
+        "families": families,
+        "curves": {
+            "P-256": {
+                "security_bits": 128,
+                "field_bits": 256,
+                "basis": "elliptic-curve",
+                "source": "SP 800-186",
+            }
+        },
+        "groups": {"ffdhe2048": {"key_bits": 2048, "source": "RFC 7919"}},
+    }
+
+
+def test_shipped_registry_is_valid() -> None:
+    assert check(json.loads(ALGORITHMS.read_bytes())) == []
+
+
+def test_check_reports_schema_violations() -> None:
+    data = registry_data(
+        SHA1={"primitives": ["digest"], "basis": "symmetric", "quantum_safe": True}
+    )
+    assert check(data) == [
+        "$.families.SHA1.primitives[0]: 'digest' is not one of "
+        + repr(list(vocabulary.PRIMITIVES))
+    ]
+
+
+def test_check_reports_unknown_references() -> None:
+    data = registry_data(
+        ECDSA={
+            "primitives": ["signature"],
+            "basis": "elliptic-curve",
+            "quantum_safe": False,
+            "strength": "curve",
+            "variants": {"ECDSA-P-999": {"curve": "P-999", "hash": "SHA-999"}},
+        },
+    )
+    assert check(data) == [
+        "'ECDSA-P-999': unknown curve 'P-999'",
+        "'ECDSA-P-999': 'SHA-999' is not a hash",
+    ]
+
+
+def test_check_reports_names_that_normalise_alike() -> None:
+    data = registry_data(
+        SHA1={"primitives": ["hash"], "basis": "symmetric", "quantum_safe": True},
+        RC4={
+            "primitives": ["stream-cipher"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "aliases": ["sha-1"],
+        },
+    )
+    assert check(data) == ["'sha-1' of 'RC4' is 'SHA1'"]
+
+
+def test_check_reports_variant_primitive_outside_family() -> None:
+    data = registry_data(
+        AES={
+            "primitives": ["block-cipher"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "variants": {"AES-GCM": {"primitive": "aead"}},
+        }
+    )
+    assert check(data) == ["'AES-GCM': primitive not one of its family's"]
+
+
+def test_variants_inherit_family_facts() -> None:
+    registry = default_registry()
+    gcm = registry.algorithm("AES-GCM")
+    assert gcm.family == "AES"
+    assert not gcm.is_family
+    assert gcm.primitives == {"aead"}
+    assert gcm.mode == "gcm"
+    assert gcm.quantum_safe
+    assert gcm.strength == "symmetric"
+    aes = registry.algorithm("AES")
+    assert aes.is_family
+    assert aes.primitives == {"aead", "block-cipher", "key-wrap", "mac"}
+    assert aes.key_sizes == (128, 192, 256)
+
+
+@pytest.mark.parametrize(
+    ("id", "parameters"),
+    [
+        # A family lists the parameters it takes; a variant takes its
+        # family's, without those it fixes, unless it lists its own.
+        ("AES", {"mode", "padding", "key_bits"}),
+        ("AES-GCM", {"key_bits"}),
+        ("AES-CTR-HMAC", {"key_bits", "hash"}),
+        ("ECDSA", {"curve", "hash"}),
+        ("Ed25519", set()),
+        ("J-PAKE", {"key_bits", "curve", "group", "hash"}),
+        ("CTR_DRBG", {"key_bits"}),
+        ("SHA-256", set()),
+    ],
+)
+def test_parameters(id: str, parameters: set[str]) -> None:
+    assert default_registry().algorithm(id).parameters == parameters
+
+
+def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
+    data = registry_data(
+        X={
+            "primitives": ["aead"],
+            "basis": "symmetric",
+            "quantum_safe": True,
+            "mode": "gcm",
+            "parameters": ["mode", "key_bits"],
+            "source": "s",
+        }
+    )
+    assert check(data) == ["'X': takes the mode it fixes"]
+
+
+@pytest.mark.parametrize(
+    ("id", "key_bits", "curve", "expected"),
+    [
+        # SP 800-57 Part 1 Rev. 5, Table 2
+        ("RSA", 1024, None, 80),
+        ("RSA", 2048, None, 112),
+        ("RSA", 3072, None, 128),
+        ("RSA", 7680, None, 192),
+        ("RSA", 15360, None, 256),
+        ("RSA", None, None, None),
+        ("DSA", 2047, None, 80),
+        ("FFDH", 4096, None, 128),
+        ("3DES-2KEY", None, None, 80),
+        ("3DES-3KEY", None, None, 112),
+        # Triple DES by keying option; key lengths are effective (no parity).
+        ("3DES", 112, None, 80),
+        ("3DES", 168, None, 112),
+        ("3DES", 192, None, None),
+        ("3DES", None, None, None),
+        # Moduli under 1024 bits get Table 2's "<= 80".
+        ("RSA", 512, None, 80),
+        # Symmetric keys provide their length.
+        ("AES", None, None, None),
+        ("AES", 128, None, 128),
+        ("AES-256", None, None, 256),
+        ("DES", None, None, 56),
+        # DESX: 184-bit keys with 80 bits of security, as two-key TDEA.
+        ("DESX", None, None, 80),
+        ("AES", 512, None, None),
+        ("XSalsa20", None, None, 256),
+        ("Salsa20", None, None, None),
+        # Key length is not the strength of RC4 and RC2.
+        ("RC4", 128, None, None),
+        ("RC2", 128, None, None),
+        # A key length the algorithm does not have has no strength, even
+        # where the algorithm fixes its own.
+        ("DES", 64, None, None),
+        ("IDEA", 256, None, None),
+        ("ChaCha20", 128, None, None),
+        ("XSalsa20", 128, None, None),
+        ("AES-128-CBC-HMAC-SHA-256", None, None, 128),
+        ("AES-128-CBC-HMAC-SHA-256", 256, None, None),
+        ("3DES-2KEY", 168, None, None),
+        ("Blowfish", 448, None, 448),
+        ("Blowfish", 456, None, None),
+        ("RC5", 2040, None, 2040),
+        ("RC5", 2048, None, None),
+        ("CAST5", 80, None, 80),
+        ("CAST5", 132, None, None),
+        ("CAST6", 160, None, 160),
+        ("CAST6", 168, None, None),
+        ("ZUC", None, None, None),
+        ("ZUC", 128, None, 128),
+        ("ZUC", 256, None, 256),
+        ("ZUC-256", None, None, 256),
+        ("ZUC", 192, None, None),
+        # SP 800-186, Table 1
+        ("ECDSA", None, "P-224", 112),
+        ("ECDSA", None, "P-256", 128),
+        ("ECDSA", None, "P-384", 192),
+        ("ECDSA", None, "P-521", 256),
+        ("ECDSA", None, None, None),
+        ("Ed25519", None, None, 128),
+        ("Ed448", None, None, 224),
+        ("X25519", None, None, 128),
+        ("NaCl-box", None, None, 128),
+        ("ECMQV", None, "P-384", 192),
+        ("FFMQV", 2048, None, 112),
+        ("EC", None, "brainpoolP320t1", 128),
+        ("Schnorr-BIP340", None, None, 128),
+        ("DHKEM-X448", None, None, 224),
+        ("ECDSA", None, "K-163", 80),
+        ("ECDSA", None, "B-571", 256),
+        # Pairing curves: Table 2 by group-order size.
+        ("BLS", None, "BLS12-381", 112),
+        ("BLS", None, "BN254", 112),
+        ("SM9", None, None, 128),
+        ("RSA-KEM", 3072, None, 128),
+        ("Kuznyechik", None, None, 256),
+        ("XTEA", None, None, 128),
+        ("Kyber768", None, None, 192),
+        ("Falcon-1024", None, None, 256),
+        # NIST IR 8547, Tables 3 and 5
+        ("ML-KEM-512", None, None, 128),
+        ("ML-KEM-1024", None, None, 256),
+        ("ML-DSA-65", None, None, 192),
+        ("SLH-DSA-SHAKE-192f", None, None, 192),
+        # Unkeyed algorithms have no strength rule.
+        ("SHA-1", None, None, None),
+        ("SHA-256", None, None, None),
+        ("HMAC-SHA-256", None, None, None),
+        # RFC 5297, section 2.2: two keys of half the length each.
+        ("AES-SIV", 512, None, 256),
+        ("AES-SIV", 256, None, 128),
+        ("AES-SIV", 128, None, None),
+        ("AES-SIV", None, None, None),
+        # SP 800-38E: two AES keys of equal length, 128 or 256 bits each.
+        ("AES-XTS", 512, None, 256),
+        ("AES-XTS", 256, None, 128),
+        ("AES-XTS", 384, None, None),
+    ],
+)
+def test_security_bits(
+    id: str, key_bits: int | None, curve: str | None, expected: int | None
+) -> None:
+    assert default_registry().security_bits(id, key_bits, curve) == expected
+
+
+def test_check_reports_variant_basis_outside_family() -> None:
+    data = registry_data(
+        MQV={
+            "primitives": ["key-agreement"],
+            "basis": "finite-field",
+            "quantum_safe": False,
+            "variants": {"ECMQV": {"basis": "elliptic-curve", "strength": "curve"}},
+        }
+    )
+    assert check(data) == ["'ECMQV': basis not one of its family's"]
+
+
+def test_check_reports_quantum_safe_classical_algorithms() -> None:
+    data = registry_data(
+        GOST={
+            "primitives": ["block-cipher", "signature"],
+            "basis": ["elliptic-curve", "symmetric"],
+            "quantum_safe": True,
+        }
+    )
+    assert check(data) == ["'GOST': quantum-safe on a classical basis"]
+
+
+def test_gost_variants() -> None:
+    registry = default_registry()
+    expected = {
+        "GOSTR3411-94": ({"hash"}, True, None),
+        "HMAC-GOSTR3411-94": ({"mac"}, True, "GOSTR3411-94"),
+        "GOST28147-MAC": ({"mac"}, True, None),
+        "VKO-GOSTR3410-2012": ({"key-agreement"}, False, None),
+    }
+    for id, (primitives, quantum_safe, hash) in expected.items():
+        algorithm = registry.algorithm(id)
+        assert algorithm.family == "GOST", id
+        assert algorithm.primitives == primitives, id
+        assert algorithm.quantum_safe is quantum_safe, id
+        assert algorithm.hash == hash, id
+    assert "key-agreement" in registry.algorithm("GOST").primitives
+    assert registry.algorithm("VKO-GOSTR3410-2012").basis == {"elliptic-curve"}
+    assert registry.security_bits("VKO-GOSTR3410-2012", curve="TC26-512-C") == 192
+    assert registry.names()["gosthash94"] == "GOSTR3411-94"
+
+
+@pytest.mark.parametrize(
+    ("id", "basis"),
+    [
+        ("ECDSA", {"elliptic-curve"}),
+        ("Ed25519", {"elliptic-curve"}),
+        ("ECMQV", {"elliptic-curve"}),
+        ("FFMQV", {"finite-field"}),
+        ("MQV", {"elliptic-curve", "finite-field"}),
+        ("RSA", {"integer-factorization"}),
+        ("DSA", {"finite-field"}),
+        ("BLS", {"pairing"}),
+        ("SM9", {"pairing"}),
+        ("ML-KEM-768", {"lattice"}),
+        ("SLH-DSA", {"hash-based"}),
+        ("HQC", {"code-based"}),
+        ("X-Wing", {"elliptic-curve", "lattice"}),
+        ("GOSTR3410-2012", {"elliptic-curve"}),
+        ("Kuznyechik", {"symmetric"}),
+        ("AES-GCM", {"symmetric"}),
+        ("SHA-256", {"symmetric"}),
+    ],
+)
+def test_basis(id: str, basis: set[str]) -> None:
+    assert default_registry().algorithm(id).basis == basis
+
+
+@pytest.mark.parametrize(
+    ("id", "group", "expected"),
+    [
+        ("FFDH", "ffdhe2048", 112),
+        ("FFDH", "ffdhe3072", 128),
+        ("FFDH", "ffdhe4096", 128),
+        ("FFDH", "ffdhe8192", 192),
+        ("FFDH", "modp768", 80),
+        ("FFDH", "modp1536", 80),
+        ("FFDH", "dh2048_256", 112),
+        ("DSA", "dh1024_160", 80),
+    ],
+)
+def test_security_bits_of_groups(id: str, group: str, expected: int) -> None:
+    registry = default_registry()
+    assert registry.security_bits(id, group=group) == expected
+    assert registry.group(group).security_bits == expected
+
+
+@pytest.mark.parametrize(
+    ("id", "key_bits", "expected"),
+    [
+        ("AES", 256, True),
+        ("AES-GCM", 192, True),
+        ("AES", 100, False),
+        ("AES-256", 256, True),
+        ("AES-256", 128, False),
+        ("DES", 56, True),
+        ("DES", 64, False),
+        ("3DES", 112, True),
+        ("3DES", 168, True),
+        ("3DES", 128, False),
+        ("Blowfish", 40, True),
+        ("Blowfish", 456, False),
+        ("RC5", 2048, False),
+        ("CAST5", 40, True),
+        ("CAST5", 44, False),
+        ("ZUC", 256, True),
+        ("ChaCha20", 128, False),
+        ("AES-128-CBC-HMAC-SHA-256", 256, False),
+        ("RSA", 1000, True),
+        ("ECDSA", 256, True),
+        ("AES-SIV", 384, True),
+        ("AES-SIV", 512, True),
+        ("AES-SIV", 192, False),
+        ("AES-XTS", 256, True),
+        ("AES-XTS", 512, True),
+        ("AES-XTS", 384, False),
+    ],
+)
+def test_is_key_length(id: str, key_bits: int, expected: bool) -> None:
+    assert default_registry().is_key_length(id, key_bits) is expected
+
+
+def test_curves_have_basis_and_field_size() -> None:
+    registry = default_registry()
+    assert registry.curve("P-256").field_bits == 256
+    assert registry.curve("P-256").basis == "elliptic-curve"
+    assert registry.curve("BLS12-381").basis == "pairing"
+    assert registry.curve("SM9-BN256").basis == "pairing"
+    assert "sect163k1" in registry.curve("K-163").aliases
+
+
+def test_nist_quantum_levels() -> None:
+    registry = default_registry()
+    levels = {
+        "ML-KEM-512": 1,
+        "ML-KEM-1024": 5,
+        "ML-DSA-44": 2,
+        "Falcon-512": 1,
+        "Kyber768": 3,
+        "Dilithium5": 5,
+        "RSA": 0,
+        "Ed25519": 0,
+        "GOSTR3410-2012": 0,
+        "ML-KEM": None,
+        "AES": None,
+    }
+    for id, level in levels.items():
+        assert registry.algorithm(id).nist_quantum_level == level, id
+
+
+def test_quantum_safety() -> None:
+    registry = default_registry()
+    vulnerable = {"RSA", "RSAES-OAEP", "DSA", "ECDSA", "Ed25519", "X25519", "FFDH"}
+    for id in vulnerable:
+        assert not registry.algorithm(id).quantum_safe, id
+    for id in ("AES-128", "SHA-256", "ML-KEM-768", "ML-DSA-44", "SLH-DSA", "LMS"):
+        assert registry.algorithm(id).quantum_safe, id
+    assert registry.algorithm("GOSTR3411-2012").quantum_safe
+    assert not registry.algorithm("GOSTR3410-2012").quantum_safe
+
+
+def test_names_include_aliases() -> None:
+    names = default_registry().names()
+    assert names["tdea"] == "3DES"
+    assert names["sha256"] == "SHA-256"
+    assert names[normalise("SHA-512/256")] == "SHA-512-256"
+    assert names[normalise("SHA-256/192")] == "SHA-256-192"
+    assert names[normalise("A5/1")] == "A5-1"
+    assert names["arcfour"] == "RC4"
+    # Round-3 Kyber and Dilithium are not ML-KEM and ML-DSA.
+    assert names["kyber"] == "Kyber"
+    assert names["dilithium"] == "Dilithium"
+    # FIPS 206 FN-DSA is not round-3 Falcon either.
+    assert normalise("FN-DSA") not in names
+    assert normalise("FN-DSA-512") not in names
+    assert names[normalise("A128CBC-HS256")] == "AES-128-CBC-HMAC-SHA-256"
+
+
+@pytest.mark.parametrize(
+    ("id", "valid"),
+    [
+        ("fixed-output RNG", True),
+        (" RNG", False),
+        ("RNG ", False),
+        ("fixed  RNG", False),
+        ("A5/1", False),
+    ],
+)
+def test_registry_ids_may_have_single_spaces(id: str, valid: bool) -> None:
+    family = {"primitives": ["rng"], "basis": "symmetric", "quantum_safe": True}
+    assert (check(registry_data(**{id: family})) == []) == valid
+
+
+def test_registry_ids_have_no_slash() -> None:
+    registry = default_registry()
+    assert all("/" not in a.id for a in registry.algorithms())
+
+
+def test_schema_enums_match_vocabulary() -> None:
+    defs = json.loads(SCHEMA.read_bytes())["$defs"]
+    assert defs["primitive"]["enum"] == list(vocabulary.PRIMITIVES)
+    assert defs["mode"]["enum"] == list(vocabulary.MODES)
+    assert defs["padding"]["enum"] == list(vocabulary.PADDINGS)
+    assert defs["basis"]["enum"] == list(vocabulary.BASES)
+
+
+def test_curve_sources() -> None:
+    registry = default_registry()
+    assert registry.curve("P-256").security_bits == 128
+    assert registry.curve("Curve448").security_bits == 224
+    assert "prime256v1" in registry.curve("P-256").aliases
+
+
+def test_password_hashes() -> None:
+    registry = default_registry()
+    for id in (
+        "Argon2",
+        "Argon2id",
+        "bcrypt",
+        "scrypt",
+        "yescrypt",
+        "PBKDF1",
+        "PBKDF2",
+    ):
+        assert registry.algorithm(id).primitives == {"kdf", "password-hash"}, id
+
+
+def test_families_cryptogrep_adds() -> None:
+    registry = default_registry()
+    added = (
+        "RSA", "OS-RNG", "NaCl-box", "Tiger", "MDC2", "KASUMI", "EC", "Keccak",
+        "KangarooTwelve", "TEA", "Schnorr", "DHKEM", "ECDH-MLKEM", "X-Wing",
+        "Kyber", "Dilithium", "PKCS12-KDF", "crypt", "X9.42-KDF", "CRMF-PBM",
+        "HOTP", "TOTP", "none",
+    )  # fmt: skip
+    for id in added:
+        assert registry.algorithm(id).is_family, id
+
+
+def test_one_time_passwords() -> None:
+    registry = default_registry()
+    for id in ("HOTP", "TOTP"):
+        algorithm = registry.algorithm(id)
+        assert (algorithm.primitives, algorithm.basis) == ({"mac"}, {"symmetric"})
+        assert algorithm.quantum_safe
+
+
+def test_bcrypt_pbkdf_is_a_kdf_of_the_bcrypt_family() -> None:
+    algorithm = default_registry().algorithm("bcrypt-pbkdf")
+    assert (algorithm.family, algorithm.primitives) == ("bcrypt", {"kdf"})
+
+
+def test_find_curve_resolves_aliases() -> None:
+    registry = default_registry()
+    assert registry.find_curve("prime256v1") == registry.curve("P-256")
+    assert registry.find_curve("nistp384") == registry.curve("P-384")
+    assert registry.find_curve("sect571r1") == registry.curve("B-571")
+    assert registry.find_curve("P-999") is None
+    # Group names: X25519 and X448 are the Montgomery curves, Ed25519 and
+    # Ed448 the Edwards curves.
+    assert registry.find_curve("X25519") == registry.curve("Curve25519")
+    assert registry.find_curve("X448") == registry.curve("Curve448")
+    assert registry.find_curve("Ed25519") == registry.curve("Edwards25519")
+    assert registry.find_curve("Ed448") == registry.curve("Edwards448")
+    assert registry.find_curve("Ed448-Goldilocks") == registry.curve("Edwards448")
+
+
+@pytest.mark.parametrize(
+    ("name", "id"),
+    [
+        ("TC26-256-B", "CryptoPro-A"),
+        ("CryptoPro-XchA", "CryptoPro-A"),
+        ("id-tc26-gost-3410-2012-256-paramSetB", "CryptoPro-A"),
+        ("gc256b", "CryptoPro-A"),
+        ("TC26-256-C", "CryptoPro-B"),
+        ("TC26-256-D", "CryptoPro-C"),
+        ("CryptoPro-XchB", "CryptoPro-C"),
+        ("id-tc26-gost-3410-2012-256-paramSetA", "TC26-256-A"),
+        ("id-tc26-gost-3410-12-512-paramSetA", "TC26-512-A"),
+        ("gc512a", "TC26-512-A"),
+        ("id-tc26-gost-3410-2012-512-paramSetC", "TC26-512-C"),
+    ],
+)
+def test_gost_curve_names(name: str, id: str) -> None:
+    registry = default_registry()
+    assert registry.find_curve(name) == registry.curve(id)
+
+
+# The data below decides policy results, so changes to it must be deliberate:
+# a test that fails here is updated together with the data, in review.
+
+QUANTUM_VULNERABLE = {
+    "BLS", "DHKEM", "DHKEM-P-256", "DHKEM-P-384", "DHKEM-P-521",
+    "DHKEM-X25519", "DHKEM-X448", "DSA", "EC", "EC-SDSA", "ECDH", "ECDSA",
+    "ECDSA-deterministic", "ECIES", "ECMQV", "Ed25519", "Ed448", "EdDSA",
+    "ElGamal", "FFDH", "FFMQV", "GOST", "GOSTR3410-2001", "GOSTR3410-2012",
+    "HPKE", "J-PAKE", "MQV", "NaCl-box", "OPAQUE", "RSA", "RSA-KEM",
+    "RSA-X931", "RSAES-OAEP", "RSAES-PKCS1", "RSASSA-PKCS1", "RSASSA-PSS",
+    "SM2", "SM9", "SPAKE2", "SPAKE2PLUS", "SRP", "Schnorr", "Schnorr-BIP340",
+    "VKO-GOSTR3410-2012", "X25519", "X3DH", "X448",
+}  # fmt: skip
+
+CURVE_BASED = {
+    "BLS", "Composite-ML-DSA", "DHKEM", "DHKEM-P-256", "DHKEM-P-384",
+    "DHKEM-P-521", "DHKEM-X25519", "DHKEM-X448", "EC", "EC-SDSA", "ECDH",
+    "ECDH-MLKEM", "ECDSA", "ECDSA-deterministic", "ECIES", "ECMQV", "Ed25519",
+    "Ed448", "EdDSA", "GOST", "GOSTR3410-2001", "GOSTR3410-2012", "HPKE",
+    "J-PAKE", "MQV", "NaCl-box", "OPAQUE", "SM2", "SM9", "SPAKE2",
+    "SPAKE2PLUS", "Schnorr", "Schnorr-BIP340", "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024", "VKO-GOSTR3410-2012", "X-Wing", "X25519",
+    "X25519MLKEM768", "X3DH", "X448",
+}  # fmt: skip
+
+CURVE_STRENGTHS = {
+    "secp160r1": 80, "P-192": 80, "P-224": 112, "P-256": 128, "P-384": 192,
+    "P-521": 256, "secp256k1": 128, "brainpoolP160r1": 80,
+    "brainpoolP160t1": 80, "brainpoolP192r1": 80, "brainpoolP192t1": 80,
+    "brainpoolP224r1": 112, "brainpoolP224t1": 112, "brainpoolP256r1": 128,
+    "brainpoolP256t1": 128, "brainpoolP320r1": 128, "brainpoolP320t1": 128,
+    "brainpoolP384r1": 192, "brainpoolP384t1": 192, "brainpoolP512r1": 256,
+    "brainpoolP512t1": 256, "Curve25519": 128, "Curve448": 224,
+    "Edwards25519": 128, "Edwards448": 224, "SM2-P256": 128, "K-163": 80,
+    "B-163": 80, "K-233": 112, "B-233": 112, "K-283": 128, "B-283": 128,
+    "K-409": 192, "B-409": 192, "K-571": 256, "B-571": 256,
+    "TC26-256-A": 112, "CryptoPro-A": 128, "CryptoPro-B": 128,
+    "CryptoPro-C": 128, "TC26-512-A": 256, "TC26-512-B": 256,
+    "TC26-512-C": 192, "ristretto255": 128,
+    "decaf448": 224, "BLS12-381": 112, "BN254": 112, "BN256-NNS": 128,
+    "SM9-BN256": 128,
+}  # fmt: skip
+
+FAMILY_STRENGTHS = {
+    "modulus": {
+        "DSA", "ElGamal", "FFDH", "RSA", "RSA-X931", "RSAES-OAEP",
+        "RSAES-PKCS1", "RSASSA-PKCS1", "RSASSA-PSS", "SRP",
+    },
+    "curve": {
+        "BLS", "DHKEM", "EC", "ECDH", "ECDSA", "ECIES", "EdDSA", "HPKE",
+        "NaCl-box", "SM2", "SM9", "Schnorr",
+    },
+    "symmetric": {
+        "AES", "ARIA", "Blowfish", "CAMELLIA", "CAST5", "CAST6", "ChaCha",
+        "ChaCha20", "DES", "HC", "IDEA", "KASUMI", "RABBIT", "RC5", "RC6",
+        "SEED", "SM4", "SNOW3G", "Salsa20", "Serpent", "Skipjack", "TEA",
+        "Twofish", "ZUC",
+    },
+    "tdea": {"3DES"},
+}  # fmt: skip
+
+
+# (strength, curve, key_bits, security_bits) of every algorithm that has one
+# of them; every other algorithm has none.
+STRENGTH_FACTS: dict[str, tuple[str | None, str | None, int | None, int | None]] = {
+    "RSASSA-PKCS1": ("modulus", None, None, None),
+    "RSASSA-PSS": ("modulus", None, None, None),
+    "RSA-X931": ("modulus", None, None, None),
+    "RSAES-PKCS1": ("modulus", None, None, None),
+    "RSAES-OAEP": ("modulus", None, None, None),
+    "EdDSA": ("curve", None, None, None),
+    "Ed25519": ("curve", "Edwards25519", None, None),
+    "Ed448": ("curve", "Edwards448", None, None),
+    "ECDSA": ("curve", None, None, None),
+    "ECDSA-deterministic": ("curve", None, None, None),
+    "ECIES": ("curve", None, None, None),
+    "HPKE": ("curve", None, None, None),
+    "FFMQV": ("modulus", None, None, None),
+    "ECMQV": ("curve", None, None, None),
+    "ElGamal": ("modulus", None, None, None),
+    "DSA": ("modulus", None, None, None),
+    "ECDH": ("curve", None, None, None),
+    "X25519": ("curve", "Curve25519", None, None),
+    "X448": ("curve", "Curve448", None, None),
+    "FFDH": ("modulus", None, None, None),
+    "SRP": ("modulus", None, None, None),
+    "AES": ("symmetric", None, None, None),
+    "AES-128": ("symmetric", None, 128, None),
+    "AES-192": ("symmetric", None, 192, None),
+    "AES-256": ("symmetric", None, 256, None),
+    "AES-ECB": ("symmetric", None, None, None),
+    "AES-CBC": ("symmetric", None, None, None),
+    "AES-CFB": ("symmetric", None, None, None),
+    "AES-OFB": ("symmetric", None, None, None),
+    "AES-CTR": ("symmetric", None, None, None),
+    "AES-GCM": ("symmetric", None, None, None),
+    "AES-CCM": ("symmetric", None, None, None),
+    "AES-GCM-SIV": ("symmetric", None, None, None),
+    "AES-KW": ("symmetric", None, None, None),
+    "AES-KWP": ("symmetric", None, None, None),
+    "AES-GMAC": ("symmetric", None, None, None),
+    "AES-CMAC": ("symmetric", None, None, None),
+    "AES-XTS": ("double-length", None, None, None),
+    "AES-CBC-CTS": ("symmetric", None, None, None),
+    "AES-OCB": ("symmetric", None, None, None),
+    "AES-EAX": ("symmetric", None, None, None),
+    "AES-SIV": ("double-length", None, None, None),
+    "AES-128-CBC-HMAC-SHA-256": ("symmetric", None, 128, None),
+    "AES-192-CBC-HMAC-SHA-384": ("symmetric", None, 192, None),
+    "AES-256-CBC-HMAC-SHA-512": ("symmetric", None, 256, None),
+    "AES-CBC-HMAC-SHA-1": ("symmetric", None, None, None),
+    "AES-CBC-HMAC-SHA-256": ("symmetric", None, None, None),
+    "AES-CTR-HMAC": ("symmetric", None, None, None),
+    "ChaCha": ("symmetric", None, None, None),
+    "ChaCha20": ("symmetric", None, 256, None),
+    "XChaCha20": ("symmetric", None, 256, None),
+    "ChaCha20-Poly1305": ("symmetric", None, 256, None),
+    "XChaCha20-Poly1305": ("symmetric", None, 256, None),
+    "ChaCha8": ("symmetric", None, 256, None),
+    "ChaCha12": ("symmetric", None, 256, None),
+    "ChaCha20-Poly1305-OpenSSH": ("symmetric", None, 256, None),
+    "Salsa20": ("symmetric", None, None, None),
+    "XSalsa20": ("symmetric", None, 256, None),
+    "XSalsa20-Poly1305": ("symmetric", None, 256, None),
+    "3DES": ("tdea", None, None, None),
+    "3DES-2KEY": ("tdea", None, 112, 80),
+    "3DES-3KEY": ("tdea", None, 168, 112),
+    "DES": ("symmetric", None, 56, None),
+    "DESX": ("symmetric", None, 184, 80),
+    "IDEA": ("symmetric", None, 128, None),
+    "ML-DSA-44": (None, None, None, 128),
+    "ML-DSA-65": (None, None, None, 192),
+    "ML-DSA-87": (None, None, None, 256),
+    "SLH-DSA-SHA2-128s": (None, None, None, 128),
+    "SLH-DSA-SHA2-128f": (None, None, None, 128),
+    "SLH-DSA-SHA2-192s": (None, None, None, 192),
+    "SLH-DSA-SHA2-192f": (None, None, None, 192),
+    "SLH-DSA-SHA2-256s": (None, None, None, 256),
+    "SLH-DSA-SHA2-256f": (None, None, None, 256),
+    "SLH-DSA-SHAKE-128s": (None, None, None, 128),
+    "SLH-DSA-SHAKE-128f": (None, None, None, 128),
+    "SLH-DSA-SHAKE-192s": (None, None, None, 192),
+    "SLH-DSA-SHAKE-192f": (None, None, None, 192),
+    "SLH-DSA-SHAKE-256s": (None, None, None, 256),
+    "SLH-DSA-SHAKE-256f": (None, None, None, 256),
+    "Falcon-512": (None, None, None, 128),
+    "Falcon-1024": (None, None, None, 256),
+    "ML-KEM-512": (None, None, None, 128),
+    "ML-KEM-768": (None, None, None, 192),
+    "ML-KEM-1024": (None, None, None, 256),
+    "GOST28147": ("symmetric", None, 256, None),
+    "GOSTR3410-2012": ("curve", None, None, None),
+    "Kuznyechik": ("symmetric", None, 256, None),
+    "GOSTR3410-2001": ("curve", None, None, None),
+    "VKO-GOSTR3410-2012": ("curve", None, None, None),
+    "SM2": ("curve", "SM2-P256", None, None),
+    "SM4": ("symmetric", None, 128, None),
+    "SM9": ("curve", "SM9-BN256", None, None),
+    "SEED": ("symmetric", None, 128, None),
+    "ARIA": ("symmetric", None, None, None),
+    "CAMELLIA": ("symmetric", None, None, None),
+    "Twofish": ("symmetric", None, None, None),
+    "Blowfish": ("symmetric", None, None, None),
+    "Skipjack": ("symmetric", None, 80, None),
+    "BLS": ("curve", None, None, None),
+    "ZUC": ("symmetric", None, None, None),
+    "ZUC-256": ("symmetric", None, 256, None),
+    "SNOW3G": ("symmetric", None, 128, None),
+    "Serpent": ("symmetric", None, None, None),
+    "CAST5": ("symmetric", None, None, None),
+    "CAST6": ("symmetric", None, None, None),
+    "RC5": ("symmetric", None, None, None),
+    "RC6": ("symmetric", None, None, None),
+    "HC": ("symmetric", None, None, None),
+    "RABBIT": ("symmetric", None, 128, None),
+    "Ascon-AEAD128": (None, None, 128, 128),
+    "RSA": ("modulus", None, None, None),
+    "RSA-KEM": ("modulus", None, None, None),
+    "NaCl-box": ("curve", "Curve25519", None, None),
+    "KASUMI": ("symmetric", None, 128, None),
+    "EC": ("curve", None, None, None),
+    "TEA": ("symmetric", None, 128, None),
+    "XTEA": ("symmetric", None, 128, None),
+    "Schnorr": ("curve", None, None, None),
+    "Schnorr-BIP340": ("curve", "secp256k1", None, None),
+    "EC-SDSA": ("curve", None, None, None),
+    "DHKEM": ("curve", None, None, None),
+    "DHKEM-P-256": ("curve", "P-256", None, None),
+    "DHKEM-P-384": ("curve", "P-384", None, None),
+    "DHKEM-P-521": ("curve", "P-521", None, None),
+    "DHKEM-X25519": ("curve", "Curve25519", None, None),
+    "DHKEM-X448": ("curve", "Curve448", None, None),
+    "Kyber512": (None, None, None, 128),
+    "Kyber768": (None, None, None, 192),
+    "Kyber1024": (None, None, None, 256),
+    "Dilithium2": (None, None, None, 128),
+    "Dilithium3": (None, None, None, 192),
+    "Dilithium5": (None, None, None, 256),
+}
+
+GROUP_KEY_BITS = {
+    "ffdhe2048": 2048,
+    "ffdhe3072": 3072,
+    "ffdhe4096": 4096,
+    "ffdhe6144": 6144,
+    "ffdhe8192": 8192,
+    "modp768": 768,
+    "modp1024": 1024,
+    "modp1536": 1536,
+    "modp2048": 2048,
+    "modp3072": 3072,
+    "modp4096": 4096,
+    "modp6144": 6144,
+    "modp8192": 8192,
+    "dh1024_160": 1024,
+    "dh2048_224": 2048,
+    "dh2048_256": 2048,
+}
+
+# (key_sizes, max_key_bits) of every algorithm that has either; every other
+# algorithm accepts only its key_bits, or any length.
+KEY_LENGTHS = {
+    "AES": ((128, 192, 256), None),
+    "AES-SIV": ((256, 384, 512), None),
+    "AES-XTS": ((256, 512), None),
+    "ARIA": ((128, 192, 256), None),
+    "CAMELLIA": ((128, 192, 256), None),
+    "Twofish": ((128, 192, 256), None),
+    "Serpent": ((128, 192, 256), None),
+    "ZUC": ((128, 256), None),
+    "CAST5": ((40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128), None),
+    "CAST6": ((128, 160, 192, 224, 256), None),
+    "Blowfish": ((), 448),
+    "RC5": ((), 2040),
+}
+
+# NIST post-quantum categories other than 0, which every quantum-vulnerable
+# algorithm has; every other algorithm has none.
+NIST_QUANTUM_LEVELS = {
+    "ML-DSA-44": 2,
+    "ML-DSA-65": 3,
+    "ML-DSA-87": 5,
+    "SLH-DSA-SHA2-128s": 1,
+    "SLH-DSA-SHA2-128f": 1,
+    "SLH-DSA-SHA2-192s": 3,
+    "SLH-DSA-SHA2-192f": 3,
+    "SLH-DSA-SHA2-256s": 5,
+    "SLH-DSA-SHA2-256f": 5,
+    "SLH-DSA-SHAKE-128s": 1,
+    "SLH-DSA-SHAKE-128f": 1,
+    "SLH-DSA-SHAKE-192s": 3,
+    "SLH-DSA-SHAKE-192f": 3,
+    "SLH-DSA-SHAKE-256s": 5,
+    "SLH-DSA-SHAKE-256f": 5,
+    "Falcon-512": 1,
+    "Falcon-1024": 5,
+    "ML-KEM-512": 1,
+    "ML-KEM-768": 3,
+    "ML-KEM-1024": 5,
+    "Kyber512": 1,
+    "Kyber768": 3,
+    "Kyber1024": 5,
+    "Dilithium2": 2,
+    "Dilithium3": 3,
+    "Dilithium5": 5,
+}
+
+
+# Added for Bouncy Castle (phase 10, gate F).
+QUANTUM_VULNERABLE |= {
+    "Cramer-Shoup", "DHIES", "DSTU4145", "Dual_EC_DRBG", "EC-ElGamal",
+    "ECCSI", "ECNR", "GOSTR3410-94", "ISO9796-2", "Naccache-Stern", "Owl",
+    "RSABSSA", "SAKKE",
+}  # fmt: skip
+CURVE_BASED |= {
+    "DSTU4145", "Dual_EC_DRBG", "EC-ElGamal", "ECCSI", "ECNR", "Owl", "SAKKE",
+}  # fmt: skip
+CURVE_STRENGTHS |= {"secp192k1": 80, "secp224k1": 112, "FRP256v1": 128}
+FAMILY_STRENGTHS["modulus"] |= {"Cramer-Shoup", "DHIES", "ISO9796-2", "Naccache-Stern"}
+FAMILY_STRENGTHS["curve"] |= {"DSTU4145", "EC-ElGamal", "ECCSI", "ECNR", "Owl"}
+FAMILY_STRENGTHS["symmetric"] |= {
+    "Kalyna", "LEA", "Noekeon", "Rijndael", "SHACAL-2", "Threefish",
+}  # fmt: skip
+STRENGTH_FACTS |= {
+    "GOSTR3410-94": ("modulus", None, None, None),
+    "GOST28147-KW": ("symmetric", None, 256, None),
+    "Ascon-128": (None, None, 128, None),
+    "Ascon-128a": (None, None, 128, None),
+    "Ascon-80pq": (None, None, 160, None),
+    "RSABSSA": ("modulus", None, None, None),
+    "Kalyna": ("symmetric", None, None, None),
+    "LEA": ("symmetric", None, None, None),
+    "Noekeon": ("symmetric", None, 128, None),
+    "SHACAL-2": ("symmetric", None, None, None),
+    "Threefish": ("symmetric", None, None, None),
+    "Rijndael": ("symmetric", None, None, None),
+    "Grain-v1": (None, None, 80, None),
+    "Grain-128": (None, None, 128, None),
+    "Grain-128AEAD": (None, None, 128, None),
+    "GIFT-COFB": (None, None, 128, None),
+    "Naccache-Stern": ("modulus", None, None, None),
+    "Cramer-Shoup": ("modulus", None, None, None),
+    "DHIES": ("modulus", None, None, None),
+    "Owl": ("curve", None, None, None),
+    "ECCSI": ("curve", None, None, None),
+    "DSTU4145": ("curve", None, None, None),
+    "ECNR": ("curve", None, None, None),
+    "EC-ElGamal": ("curve", None, None, None),
+    "ISO9796-2": ("modulus", None, None, None),
+}
+# Swift's CryptoExtras (phase 12): oblivious pseudorandom functions and
+# anonymous credentials, both on curves.
+SWIFT_ADDITIONS = {"OPRF", "VOPRF", "POPRF", "ARC"}
+QUANTUM_VULNERABLE |= SWIFT_ADDITIONS
+CURVE_BASED |= SWIFT_ADDITIONS
+FAMILY_STRENGTHS["curve"] |= {"OPRF", "ARC"}
+STRENGTH_FACTS |= {id: ("curve", None, None, None) for id in SWIFT_ADDITIONS}
+KEY_LENGTHS |= {
+    "Kalyna": ((128, 256, 512), None),
+    "LEA": ((128, 192, 256), None),
+    "SHACAL-2": ((), 512),
+    "Threefish": ((256, 512, 1024), None),
+    "Rijndael": ((128, 160, 192, 224, 256), None),
+}
+
+
+def test_quantum_vulnerable_algorithms() -> None:
+    registry = default_registry()
+    vulnerable = {a.id for a in registry.algorithms() if not a.quantum_safe}
+    assert vulnerable == QUANTUM_VULNERABLE
+
+
+def test_curve_based_algorithms() -> None:
+    registry = default_registry()
+    curve_based = {
+        a.id for a in registry.algorithms() if a.basis & {"elliptic-curve", "pairing"}
+    }
+    assert curve_based == CURVE_BASED
+
+
+def test_curve_strengths() -> None:
+    registry = default_registry()
+    assert {c.id: c.security_bits for c in registry.curves()} == CURVE_STRENGTHS
+
+
+def test_family_strengths() -> None:
+    registry = default_registry()
+    for strength, ids in FAMILY_STRENGTHS.items():
+        families = {
+            a.id
+            for a in registry.algorithms()
+            if a.is_family and a.strength == strength
+        }
+        assert families == ids, strength
+
+
+def test_pre_standard_post_quantum_sources() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())["families"]
+    tables = {"Kyber": "Table 4", "Dilithium": "Table 2", "Falcon": "Table 3.3"}
+    for family, table in tables.items():
+        for id, variant in data[family]["variants"].items():
+            assert table in variant["source"], id
+            assert "Section 4.A.5" in variant["source"], id
+
+
+def test_binary_curve_sources() -> None:
+    curves = json.loads(ALGORITHMS.read_bytes())["curves"]
+    for size in (233, 283, 409, 571):
+        for kind in "KB":
+            assert curves[f"{kind}-{size}"]["source"] == "SP 800-186, Table 1"
+    # SP 800-186 leaves out K-163 and B-163 (Section 3.3.1.1).
+    for id in ("K-163", "B-163"):
+        assert curves[id]["source"].startswith("FIPS 186-4"), id
+
+
+def test_strength_facts() -> None:
+    registry = default_registry()
+    facts = {
+        a.id: (a.strength, a.curve, a.key_bits, a.security_bits)
+        for a in registry.algorithms()
+    }
+    assert {id: f for id, f in facts.items() if f != (None,) * 4} == STRENGTH_FACTS
+
+
+def test_group_key_bits() -> None:
+    registry = default_registry()
+    assert {g.id: g.key_bits for g in registry.groups()} == GROUP_KEY_BITS
+
+
+def test_key_lengths() -> None:
+    registry = default_registry()
+    lengths = {a.id: (a.key_sizes, a.max_key_bits) for a in registry.algorithms()}
+    assert {id: k for id, k in lengths.items() if k != ((), None)} == KEY_LENGTHS
+
+
+def test_gost_hash_sources() -> None:
+    gost = json.loads(ALGORITHMS.read_bytes())["families"]["GOST"]
+    # gosthash94cp is the hash with RFC 4357's CryptoPro S-box.
+    assert "RFC 4357, Section 11.2" in gost["variants"]["GOSTR3411-94"]["source"]
+
+
+def test_every_nist_quantum_level() -> None:
+    registry = default_registry()
+    for algorithm in registry.algorithms():
+        expected = NIST_QUANTUM_LEVELS.get(
+            algorithm.id, None if algorithm.quantum_safe else 0
+        )
+        assert algorithm.nist_quantum_level == expected, algorithm.id
+
+
+def test_every_family_has_a_source() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    assert [
+        id for id, family in data["families"].items() if "source" not in family
+    ] == []
+
+
+def test_openssl_registry_additions() -> None:
+    registry = default_registry()
+    desx = registry.algorithm("DESX")
+    assert (desx.family, desx.primitives) == ("DES", {"block-cipher"})
+    assert registry.algorithm("X9.42-KDF").primitives == {"kdf"}
+    assert registry.algorithm("CRMF-PBM").primitives == {"mac"}
+    names = registry.names()
+    assert (names["desx"], names["x942kdf"], names["passwordbasedmac"]) == (
+        "DESX",
+        "X9.42-KDF",
+        "CRMF-PBM",
+    )
+
+
+def test_java_registry_additions() -> None:
+    registry = default_registry()
+    families = {
+        "SHA1PRNG": {"rng"},
+        "Kalyna": {"aead", "block-cipher", "key-wrap", "mac"},
+        "LEA": {"block-cipher"},
+        "Noekeon": {"block-cipher"},
+        "SHACAL-2": {"block-cipher"},
+        "Threefish": {"block-cipher"},
+        "Rijndael": {"block-cipher"},
+        "FPE": {"block-cipher"},
+        "Grain": {"aead", "stream-cipher"},
+        "ISAAC": {"stream-cipher"},
+        "VMPC": {"mac", "rng", "stream-cipher"},
+        "Elephant": {"aead"},
+        "GIFT-COFB": {"aead"},
+        "ISAP": {"aead", "hash"},
+        "PHOTON-Beetle": {"aead", "hash"},
+        "Romulus": {"aead", "hash"},
+        "Sparkle": {"aead", "hash"},
+        "Xoodyak": {"aead", "hash"},
+        "Kupyna": {"hash", "mac"},
+        "Skein": {"hash", "mac"},
+        "Haraka": {"hash"},
+        "Cramer-Shoup": {"public-key-encryption"},
+        "Naccache-Stern": {"public-key-encryption"},
+        "DHIES": {"public-key-encryption"},
+        "ECCSI": {"signature"},
+        "SAKKE": {"kem"},
+        "DSTU4145": {"signature"},
+        "ECNR": {"signature"},
+        "EC-ElGamal": {"public-key-encryption"},
+        "ISO9796-2": {"signature"},
+        "Owl": {"key-agreement"},
+        "MGF1": {"kdf"},
+        "ISO18033-KDF1": {"kdf"},
+        "EVP_BytesToKey": {"kdf", "password-hash"},
+        "BSI-KDF": {"kdf"},
+        "Dual_EC_DRBG": {"rng"},
+        "ANSI-X9.31-RNG": {"rng"},
+        "BC-DigestRandom": {"rng"},
+        "BC-ThreadedSeed": {"rng"},
+        "fixed-output RNG": {"rng"},
+        "SPHINCS+": {"signature"},
+        "SPHINCS-256": {"signature"},
+        "Picnic": {"signature"},
+        "Shamir-SSS": {"secret-sharing"},
+    }
+    for id, primitives in families.items():
+        algorithm = registry.algorithm(id)
+        assert (algorithm.is_family, algorithm.primitives) == (True, primitives), id
+    variants = {
+        "FF1": "FPE",
+        "FF3-1": "FPE",
+        "Grain-128AEAD": "Grain",
+        "Schwaemm": "Sparkle",
+        "BLAKE2Xs": "BLAKE2",
+        "Keccak-288": "Keccak",
+        "MarsupilamiFourteen": "KangarooTwelve",
+        "Ascon-CXOF128": "Ascon",
+        "Ascon-128": "Ascon",
+        "Ascon-128a": "Ascon",
+        "Ascon-80pq": "Ascon",
+        "GOSTR3410-94": "GOST",
+        "GOST28147-KW": "GOST",
+        "RSABSSA": "RSA",
+        "XMSS-MT": "XMSS",
+    }
+    for id, family in variants.items():
+        assert registry.algorithm(id).family == family, id
+    for id in ("CAMELLIA", "SEED", "3DES", "RC2"):
+        assert "key-wrap" in registry.algorithm(id).primitives, id
+    assert "key-wrap" not in registry.algorithm("ARIA").primitives
+    assert {"mac", "xof"} <= registry.algorithm("BLAKE3").primitives
+    assert "xof" in registry.algorithm("BLAKE2").primitives
+    assert not registry.algorithm("Dual_EC_DRBG").quantum_safe
+    for curve, bits in (("secp192k1", 80), ("secp224k1", 112), ("FRP256v1", 128)):
+        assert registry.curve(curve).security_bits == bits
+
+
+def test_swift_registry_additions() -> None:
+    registry = default_registry()
+    assert registry.algorithm("VOPRF").family == "OPRF"
+    assert registry.algorithm("POPRF").family == "OPRF"
+    assert registry.algorithm("OPRF").primitives == {"oprf"}
+    assert registry.algorithm("ARC").primitives == {"anonymous-credential"}
+    assert registry.algorithm("RSABSSA").family == "RSA"

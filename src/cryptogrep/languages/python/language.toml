@@ -1,0 +1,8 @@
+name = "python"
+# Between a class and its members in catalog names: `Cipher.encryptor`.
+separator = "."
+# Tests and packaging scripts in a library's source are not its API.
+library_excludes = ["tests/", "test/", "conftest.py", "setup.py", "noxfile.py", "docs/"]
+
+[grammars]
+python = ["py", "pyi", "pyw"]

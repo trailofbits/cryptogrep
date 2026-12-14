@@ -1,0 +1,35 @@
+jsonwebtoken	DecodeOptions		library				symbol
+jsonwebtoken	JsonWebTokenError		library				symbol
+jsonwebtoken	Jwt		library				symbol
+jsonwebtoken	JwtHeader		library				symbol
+jsonwebtoken	JwtHeader.alg			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jsonwebtoken	JwtPayload		library				symbol
+jsonwebtoken	NotBeforeError		library				symbol
+jsonwebtoken	SignOptions		library				symbol
+jsonwebtoken	SignOptions.algorithm			sign		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jsonwebtoken	TokenExpiredError		library				symbol
+jsonwebtoken	VerifyOptions		library				symbol
+jsonwebtoken	VerifyOptions.algorithms			verify		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jsonwebtoken	decode		library				symbol
+jsonwebtoken	sign			sign		primitive=mac,signature;algorithm=set-elsewhere;curve=set-elsewhere;hash=set-elsewhere	symbol
+jsonwebtoken	verify			verify		primitive=mac,signature;algorithm=selected-by-argument:3;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
+jsonwebtoken	JwtHeader.alg #1 table jws-algorithms			configure		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jsonwebtoken	SignOptions.algorithm #1 table jws-algorithms			sign		primitive=mac,signature;algorithm=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'ES256'	ECDSA-P-256-SHA-256	signature	configure	128	primitive=signature;curve=P-256;hash=SHA-256	symbol
+jsonwebtoken	table jws-algorithms: 'ES384'	ECDSA-P-384-SHA-384	signature	configure	192	primitive=signature;curve=P-384;hash=SHA-384	symbol
+jsonwebtoken	table jws-algorithms: 'ES512'	ECDSA-P-521-SHA-512	signature	configure	256	primitive=signature;curve=P-521;hash=SHA-512	symbol
+jsonwebtoken	table jws-algorithms: 'Ed25519'	Ed25519	signature	configure	128	primitive=signature	symbol
+jsonwebtoken	table jws-algorithms: 'EdDSA'	Ed25519	signature	configure	128	primitive=signature	symbol
+jsonwebtoken	table jws-algorithms: 'HS256'	HMAC-SHA-256	MAC	configure		primitive=mac;hash=SHA-256	symbol
+jsonwebtoken	table jws-algorithms: 'HS384'	HMAC-SHA-384	MAC	configure		primitive=mac;hash=SHA-384	symbol
+jsonwebtoken	table jws-algorithms: 'HS512'	HMAC-SHA-512	MAC	configure		primitive=mac;hash=SHA-512	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-44'	ML-DSA-44	signature	configure	128	primitive=signature;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-65'	ML-DSA-65	signature	configure	192	primitive=signature;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'ML-DSA-87'	ML-DSA-87	signature	configure	256	primitive=signature;hash=selected-by-argument:1	symbol
+jsonwebtoken	table jws-algorithms: 'PS256'	RSASSA-PSS-SHA-256	signature	configure		primitive=signature;hash=SHA-256	symbol
+jsonwebtoken	table jws-algorithms: 'PS384'	RSASSA-PSS-SHA-384	signature	configure		primitive=signature;hash=SHA-384	symbol
+jsonwebtoken	table jws-algorithms: 'PS512'	RSASSA-PSS-SHA-512	signature	configure		primitive=signature;hash=SHA-512	symbol
+jsonwebtoken	table jws-algorithms: 'RS256'	RSASSA-PKCS1-SHA-256	signature	configure		primitive=signature;hash=SHA-256	symbol
+jsonwebtoken	table jws-algorithms: 'RS384'	RSASSA-PKCS1-SHA-384	signature	configure		primitive=signature;hash=SHA-384	symbol
+jsonwebtoken	table jws-algorithms: 'RS512'	RSASSA-PKCS1-SHA-512	signature	configure		primitive=signature;hash=SHA-512	symbol
+jsonwebtoken	table jws-algorithms: 'none'	none		configure		primitive=mac,signature	symbol

@@ -1,0 +1,3571 @@
+{
+    "library": "crypto",
+    "version": 3,
+    "modules": {
+        "crypto": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BLAKE2b_256",
+                "BLAKE2b_384",
+                "BLAKE2b_512",
+                "BLAKE2s_256",
+                "Decapsulator",
+                "Decapsulator.Decapsulate",
+                "Decapsulator.Encapsulator",
+                "Decrypter",
+                "Decrypter.Decrypt",
+                "Decrypter.Public",
+                "DecrypterOpts",
+                "Encapsulator",
+                "Encapsulator.Bytes",
+                "Encapsulator.Encapsulate",
+                "Hash",
+                "Hash.Available",
+                "Hash.HashFunc",
+                "Hash.New",
+                "Hash.Size",
+                "Hash.String",
+                "MD4",
+                "MD5",
+                "MD5SHA1",
+                "MLDSAMu",
+                "MessageSigner",
+                "MessageSigner.Public",
+                "MessageSigner.Sign",
+                "MessageSigner.SignMessage",
+                "PrivateKey",
+                "PublicKey",
+                "RIPEMD160",
+                "RegisterHash",
+                "SHA1",
+                "SHA224",
+                "SHA256",
+                "SHA384",
+                "SHA3_224",
+                "SHA3_256",
+                "SHA3_384",
+                "SHA3_512",
+                "SHA512",
+                "SHA512_224",
+                "SHA512_256",
+                "SignMessage",
+                "Signer",
+                "Signer.Public",
+                "Signer.Sign",
+                "SignerOpts",
+                "SignerOpts.HashFunc"
+            ],
+            "types": {
+                "Decapsulator": [],
+                "Decrypter": [],
+                "DecrypterOpts": [],
+                "Encapsulator": [],
+                "Hash": [],
+                "MessageSigner": [
+                    {
+                        "module": "crypto",
+                        "name": "Signer"
+                    }
+                ],
+                "PrivateKey": [],
+                "PublicKey": [],
+                "Signer": [],
+                "SignerOpts": []
+            },
+            "returns": {
+                "Decapsulator.Encapsulator": [
+                    {
+                        "module": "crypto",
+                        "name": "Encapsulator"
+                    }
+                ],
+                "Decrypter.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "Hash.HashFunc": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "Hash.New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "MessageSigner.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "Signer.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "SignerOpts.HashFunc": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ]
+            },
+            "fields": {
+                "BLAKE2b_256": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "BLAKE2b_384": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "BLAKE2b_512": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "BLAKE2s_256": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "MD4": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "MD5": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "MD5SHA1": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "MLDSAMu": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "RIPEMD160": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA1": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA224": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA256": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA384": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA3_224": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA3_256": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA3_384": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA3_512": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA512": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA512_224": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "SHA512_256": {
+                    "module": "crypto",
+                    "name": "Hash"
+                }
+            }
+        },
+        "crypto/aes": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher"
+            ],
+            "types": {
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Block"
+                    },
+                    null
+                ]
+            }
+        },
+        "crypto/boring": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Enabled"
+            ]
+        },
+        "crypto/cipher": {
+            "version": "go1.27.5",
+            "symbols": [
+                "AEAD",
+                "AEAD.NonceSize",
+                "AEAD.Open",
+                "AEAD.Overhead",
+                "AEAD.Seal",
+                "Block",
+                "Block.BlockSize",
+                "Block.Decrypt",
+                "Block.Encrypt",
+                "BlockMode",
+                "BlockMode.BlockSize",
+                "BlockMode.CryptBlocks",
+                "NewCBCDecrypter",
+                "NewCBCEncrypter",
+                "NewCFBDecrypter",
+                "NewCFBEncrypter",
+                "NewCTR",
+                "NewGCM",
+                "NewGCMWithNonceSize",
+                "NewGCMWithRandomNonce",
+                "NewGCMWithTagSize",
+                "NewOFB",
+                "Stream",
+                "Stream.XORKeyStream",
+                "StreamReader",
+                "StreamReader.Read",
+                "StreamWriter",
+                "StreamWriter.Close",
+                "StreamWriter.Write"
+            ],
+            "types": {
+                "AEAD": [],
+                "Block": [],
+                "BlockMode": [],
+                "Stream": [],
+                "StreamReader": [],
+                "StreamWriter": []
+            },
+            "returns": {
+                "NewCBCDecrypter": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "BlockMode"
+                    }
+                ],
+                "NewCBCEncrypter": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "BlockMode"
+                    }
+                ],
+                "NewCFBDecrypter": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Stream"
+                    }
+                ],
+                "NewCFBEncrypter": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Stream"
+                    }
+                ],
+                "NewCTR": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Stream"
+                    }
+                ],
+                "NewGCM": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewGCMWithNonceSize": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewGCMWithRandomNonce": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewGCMWithTagSize": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewOFB": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Stream"
+                    }
+                ]
+            },
+            "fields": {
+                "StreamReader.R": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "StreamReader.S": {
+                    "module": "crypto/cipher",
+                    "name": "Stream"
+                },
+                "StreamWriter.S": {
+                    "module": "crypto/cipher",
+                    "name": "Stream"
+                },
+                "StreamWriter.W": {
+                    "module": "io",
+                    "name": "Writer"
+                }
+            }
+        },
+        "crypto/des": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher",
+                "NewTripleDESCipher"
+            ],
+            "types": {
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Block"
+                    },
+                    null
+                ],
+                "NewTripleDESCipher": [
+                    {
+                        "module": "crypto/cipher",
+                        "name": "Block"
+                    },
+                    null
+                ]
+            }
+        },
+        "crypto/dsa": {
+            "version": "go1.27.5",
+            "symbols": [
+                "ErrInvalidPublicKey",
+                "GenerateKey",
+                "GenerateParameters",
+                "L1024N160",
+                "L2048N224",
+                "L2048N256",
+                "L3072N256",
+                "ParameterSizes",
+                "Parameters",
+                "PrivateKey",
+                "PublicKey",
+                "Sign",
+                "Verify"
+            ],
+            "types": {
+                "ParameterSizes": [],
+                "Parameters": [],
+                "PrivateKey": [
+                    {
+                        "module": "crypto/dsa",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey": [
+                    {
+                        "module": "crypto/dsa",
+                        "name": "Parameters"
+                    }
+                ]
+            },
+            "returns": {
+                "Sign": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "L1024N160": {
+                    "module": "crypto/dsa",
+                    "name": "ParameterSizes"
+                },
+                "L2048N224": {
+                    "module": "crypto/dsa",
+                    "name": "ParameterSizes"
+                },
+                "L2048N256": {
+                    "module": "crypto/dsa",
+                    "name": "ParameterSizes"
+                },
+                "L3072N256": {
+                    "module": "crypto/dsa",
+                    "name": "ParameterSizes"
+                },
+                "Parameters.G": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "Parameters.P": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "Parameters.Q": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.G": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.P": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Parameters": {
+                    "module": "crypto/dsa",
+                    "name": "Parameters"
+                },
+                "PrivateKey.PublicKey": {
+                    "module": "crypto/dsa",
+                    "name": "PublicKey"
+                },
+                "PrivateKey.Q": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.X": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.G": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.P": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.Parameters": {
+                    "module": "crypto/dsa",
+                    "name": "Parameters"
+                },
+                "PublicKey.Q": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
+                }
+            }
+        },
+        "crypto/ecdh": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Curve",
+                "Curve.GenerateKey",
+                "Curve.NewPrivateKey",
+                "Curve.NewPublicKey",
+                "KeyExchanger",
+                "KeyExchanger.Curve",
+                "KeyExchanger.ECDH",
+                "KeyExchanger.PublicKey",
+                "P256",
+                "P384",
+                "P521",
+                "PrivateKey",
+                "PrivateKey.Bytes",
+                "PrivateKey.Curve",
+                "PrivateKey.ECDH",
+                "PrivateKey.Equal",
+                "PrivateKey.Public",
+                "PrivateKey.PublicKey",
+                "PublicKey",
+                "PublicKey.Bytes",
+                "PublicKey.Curve",
+                "PublicKey.Equal",
+                "X25519"
+            ],
+            "types": {
+                "Curve": [],
+                "KeyExchanger": [],
+                "PrivateKey": [],
+                "PublicKey": []
+            },
+            "returns": {
+                "Curve.GenerateKey": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "Curve.NewPrivateKey": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "Curve.NewPublicKey": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "KeyExchanger.Curve": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "KeyExchanger.PublicKey": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PublicKey"
+                    }
+                ],
+                "P256": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "P384": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "P521": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "PrivateKey.Curve": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "PrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PrivateKey.PublicKey": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey.Curve": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ],
+                "X25519": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "Curve"
+                    }
+                ]
+            }
+        },
+        "crypto/ecdsa": {
+            "version": "go1.27.5",
+            "symbols": [
+                "GenerateKey",
+                "ParseRawPrivateKey",
+                "ParseUncompressedPublicKey",
+                "PrivateKey",
+                "PrivateKey.Add",
+                "PrivateKey.Bytes",
+                "PrivateKey.D",
+                "PrivateKey.Double",
+                "PrivateKey.ECDH",
+                "PrivateKey.Equal",
+                "PrivateKey.IsOnCurve",
+                "PrivateKey.Params",
+                "PrivateKey.Public",
+                "PrivateKey.ScalarBaseMult",
+                "PrivateKey.ScalarMult",
+                "PrivateKey.Sign",
+                "PublicKey",
+                "PublicKey.Add",
+                "PublicKey.Bytes",
+                "PublicKey.Double",
+                "PublicKey.ECDH",
+                "PublicKey.Equal",
+                "PublicKey.IsOnCurve",
+                "PublicKey.Params",
+                "PublicKey.ScalarBaseMult",
+                "PublicKey.ScalarMult",
+                "Sign",
+                "SignASN1",
+                "Verify",
+                "VerifyASN1"
+            ],
+            "types": {
+                "PrivateKey": [
+                    {
+                        "module": "crypto/ecdsa",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ]
+            },
+            "returns": {
+                "GenerateKey": [
+                    {
+                        "module": "crypto/ecdsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "ParseRawPrivateKey": [
+                    {
+                        "module": "crypto/ecdsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "ParseUncompressedPublicKey": [
+                    {
+                        "module": "crypto/ecdsa",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "PrivateKey.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PrivateKey.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PrivateKey.ECDH": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "PrivateKey.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
+                "PrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PrivateKey.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PrivateKey.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.ECDH": [
+                    {
+                        "module": "crypto/ecdh",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "PublicKey.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
+                "PublicKey.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "PublicKey.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "Sign": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "PrivateKey.Curve": {
+                    "module": "crypto/elliptic",
+                    "name": "Curve"
+                },
+                "PrivateKey.D": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.PublicKey": {
+                    "module": "crypto/ecdsa",
+                    "name": "PublicKey"
+                },
+                "PrivateKey.X": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.Curve": {
+                    "module": "crypto/elliptic",
+                    "name": "Curve"
+                },
+                "PublicKey.X": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PublicKey.Y": {
+                    "module": "math/big",
+                    "name": "Int"
+                }
+            }
+        },
+        "crypto/ed25519": {
+            "version": "go1.27.5",
+            "symbols": [
+                "GenerateKey",
+                "NewKeyFromSeed",
+                "Options",
+                "Options.HashFunc",
+                "PrivateKey",
+                "PrivateKey.Equal",
+                "PrivateKey.Public",
+                "PrivateKey.Seed",
+                "PrivateKey.Sign",
+                "PrivateKeySize",
+                "PublicKey",
+                "PublicKey.Equal",
+                "PublicKeySize",
+                "SeedSize",
+                "Sign",
+                "SignatureSize",
+                "Verify",
+                "VerifyWithOptions"
+            ],
+            "types": {
+                "Options": [],
+                "PrivateKey": [],
+                "PublicKey": []
+            },
+            "returns": {
+                "GenerateKey": [
+                    {
+                        "module": "crypto/ed25519",
+                        "name": "PublicKey"
+                    },
+                    {
+                        "module": "crypto/ed25519",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewKeyFromSeed": [
+                    {
+                        "module": "crypto/ed25519",
+                        "name": "PrivateKey"
+                    }
+                ],
+                "Options.HashFunc": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "PrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ]
+            },
+            "fields": {
+                "Options.Hash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                }
+            }
+        },
+        "crypto/elliptic": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Curve",
+                "Curve.Add",
+                "Curve.Double",
+                "Curve.IsOnCurve",
+                "Curve.Params",
+                "Curve.ScalarBaseMult",
+                "Curve.ScalarMult",
+                "CurveParams",
+                "CurveParams.Add",
+                "CurveParams.Double",
+                "CurveParams.IsOnCurve",
+                "CurveParams.Params",
+                "CurveParams.ScalarBaseMult",
+                "CurveParams.ScalarMult",
+                "GenerateKey",
+                "Marshal",
+                "MarshalCompressed",
+                "P224",
+                "P256",
+                "P384",
+                "P521",
+                "Unmarshal",
+                "UnmarshalCompressed"
+            ],
+            "types": {
+                "Curve": [],
+                "CurveParams": []
+            },
+            "returns": {
+                "Curve.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "Curve.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "Curve.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
+                "Curve.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "Curve.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "CurveParams.Add": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "CurveParams.Double": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "CurveParams.Params": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "CurveParams"
+                    }
+                ],
+                "CurveParams.ScalarBaseMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "CurveParams.ScalarMult": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "GenerateKey": [
+                    null,
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    null
+                ],
+                "P224": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ],
+                "P256": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ],
+                "P384": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ],
+                "P521": [
+                    {
+                        "module": "crypto/elliptic",
+                        "name": "Curve"
+                    }
+                ],
+                "Unmarshal": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ],
+                "UnmarshalCompressed": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    }
+                ]
+            },
+            "fields": {
+                "CurveParams.B": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CurveParams.Gx": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CurveParams.Gy": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CurveParams.N": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CurveParams.P": {
+                    "module": "math/big",
+                    "name": "Int"
+                }
+            }
+        },
+        "crypto/fips140": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Enabled",
+                "Enforced",
+                "Version",
+                "WithoutEnforcement"
+            ]
+        },
+        "crypto/hkdf": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Expand",
+                "Extract",
+                "Key"
+            ]
+        },
+        "crypto/hmac": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Equal",
+                "New"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "crypto/hpke": {
+            "version": "go1.27.5",
+            "symbols": [
+                "AEAD",
+                "AEAD.ID",
+                "AES128GCM",
+                "AES256GCM",
+                "ChaCha20Poly1305",
+                "DHKEM",
+                "ExportOnly",
+                "HKDFSHA256",
+                "HKDFSHA384",
+                "HKDFSHA512",
+                "KDF",
+                "KDF.ID",
+                "KEM",
+                "KEM.DeriveKeyPair",
+                "KEM.GenerateKey",
+                "KEM.ID",
+                "KEM.NewPrivateKey",
+                "KEM.NewPublicKey",
+                "MLKEM1024",
+                "MLKEM1024P384",
+                "MLKEM768",
+                "MLKEM768P256",
+                "MLKEM768X25519",
+                "NewAEAD",
+                "NewDHKEMPrivateKey",
+                "NewDHKEMPublicKey",
+                "NewHybridPrivateKey",
+                "NewHybridPublicKey",
+                "NewKDF",
+                "NewKEM",
+                "NewMLKEMPrivateKey",
+                "NewMLKEMPublicKey",
+                "NewRecipient",
+                "NewSender",
+                "Open",
+                "PrivateKey",
+                "PrivateKey.Bytes",
+                "PrivateKey.KEM",
+                "PrivateKey.PublicKey",
+                "PublicKey",
+                "PublicKey.Bytes",
+                "PublicKey.KEM",
+                "Recipient",
+                "Recipient.Export",
+                "Recipient.Open",
+                "SHAKE128",
+                "SHAKE256",
+                "Seal",
+                "Sender",
+                "Sender.Export",
+                "Sender.Seal"
+            ],
+            "types": {
+                "AEAD": [],
+                "KDF": [],
+                "KEM": [],
+                "PrivateKey": [],
+                "PublicKey": [],
+                "Recipient": [],
+                "Sender": []
+            },
+            "returns": {
+                "AES128GCM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "AEAD"
+                    }
+                ],
+                "AES256GCM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "AEAD"
+                    }
+                ],
+                "ChaCha20Poly1305": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "AEAD"
+                    }
+                ],
+                "DHKEM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "ExportOnly": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "AEAD"
+                    }
+                ],
+                "HKDFSHA256": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    }
+                ],
+                "HKDFSHA384": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    }
+                ],
+                "HKDFSHA512": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    }
+                ],
+                "KEM.DeriveKeyPair": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "KEM.GenerateKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "KEM.NewPrivateKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "KEM.NewPublicKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "MLKEM1024": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "MLKEM1024P384": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "MLKEM768": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "MLKEM768P256": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "MLKEM768X25519": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "NewAEAD": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "AEAD"
+                    },
+                    null
+                ],
+                "NewDHKEMPrivateKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewDHKEMPublicKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "NewHybridPrivateKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewHybridPublicKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "NewKDF": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    },
+                    null
+                ],
+                "NewKEM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    },
+                    null
+                ],
+                "NewMLKEMPrivateKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewMLKEMPublicKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "NewRecipient": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "Recipient"
+                    },
+                    null
+                ],
+                "NewSender": [
+                    null,
+                    {
+                        "module": "crypto/hpke",
+                        "name": "Sender"
+                    },
+                    null
+                ],
+                "PrivateKey.KEM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "PrivateKey.PublicKey": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey.KEM": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KEM"
+                    }
+                ],
+                "SHAKE128": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    }
+                ],
+                "SHAKE256": [
+                    {
+                        "module": "crypto/hpke",
+                        "name": "KDF"
+                    }
+                ]
+            }
+        },
+        "crypto/md5": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "Size",
+                "Sum"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "crypto/mldsa": {
+            "version": "go1.27.5",
+            "symbols": [
+                "GenerateKey",
+                "MLDSA44",
+                "MLDSA44PublicKeySize",
+                "MLDSA44SignatureSize",
+                "MLDSA65",
+                "MLDSA65PublicKeySize",
+                "MLDSA65SignatureSize",
+                "MLDSA87",
+                "MLDSA87PublicKeySize",
+                "MLDSA87SignatureSize",
+                "NewPrivateKey",
+                "NewPublicKey",
+                "Options",
+                "Options.HashFunc",
+                "Parameters",
+                "Parameters.PublicKeySize",
+                "Parameters.SignatureSize",
+                "Parameters.String",
+                "PrivateKey",
+                "PrivateKey.Bytes",
+                "PrivateKey.Equal",
+                "PrivateKey.Public",
+                "PrivateKey.PublicKey",
+                "PrivateKey.Sign",
+                "PrivateKey.SignDeterministic",
+                "PrivateKeySize",
+                "PublicKey",
+                "PublicKey.Bytes",
+                "PublicKey.Equal",
+                "PublicKey.Parameters",
+                "Verify"
+            ],
+            "types": {
+                "Options": [],
+                "Parameters": [],
+                "PrivateKey": [],
+                "PublicKey": []
+            },
+            "returns": {
+                "GenerateKey": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "MLDSA44": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "Parameters"
+                    }
+                ],
+                "MLDSA65": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "Parameters"
+                    }
+                ],
+                "MLDSA87": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "Parameters"
+                    }
+                ],
+                "NewPrivateKey": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "NewPublicKey": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "Options.HashFunc": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "PrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PrivateKey.PublicKey": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey.Parameters": [
+                    {
+                        "module": "crypto/mldsa",
+                        "name": "Parameters"
+                    }
+                ]
+            }
+        },
+        "crypto/mlkem": {
+            "version": "go1.27.5",
+            "symbols": [
+                "CiphertextSize1024",
+                "CiphertextSize768",
+                "DecapsulationKey1024",
+                "DecapsulationKey1024.Bytes",
+                "DecapsulationKey1024.Decapsulate",
+                "DecapsulationKey1024.EncapsulationKey",
+                "DecapsulationKey1024.Encapsulator",
+                "DecapsulationKey768",
+                "DecapsulationKey768.Bytes",
+                "DecapsulationKey768.Decapsulate",
+                "DecapsulationKey768.EncapsulationKey",
+                "DecapsulationKey768.Encapsulator",
+                "EncapsulationKey1024",
+                "EncapsulationKey1024.Bytes",
+                "EncapsulationKey1024.Encapsulate",
+                "EncapsulationKey768",
+                "EncapsulationKey768.Bytes",
+                "EncapsulationKey768.Encapsulate",
+                "EncapsulationKeySize1024",
+                "EncapsulationKeySize768",
+                "GenerateKey1024",
+                "GenerateKey768",
+                "NewDecapsulationKey1024",
+                "NewDecapsulationKey768",
+                "NewEncapsulationKey1024",
+                "NewEncapsulationKey768",
+                "SeedSize",
+                "SharedKeySize"
+            ],
+            "types": {
+                "DecapsulationKey1024": [],
+                "DecapsulationKey768": [],
+                "EncapsulationKey1024": [],
+                "EncapsulationKey768": []
+            },
+            "returns": {
+                "DecapsulationKey1024.EncapsulationKey": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "EncapsulationKey1024"
+                    }
+                ],
+                "DecapsulationKey1024.Encapsulator": [
+                    {
+                        "module": "crypto",
+                        "name": "Encapsulator"
+                    }
+                ],
+                "DecapsulationKey768.EncapsulationKey": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "EncapsulationKey768"
+                    }
+                ],
+                "DecapsulationKey768.Encapsulator": [
+                    {
+                        "module": "crypto",
+                        "name": "Encapsulator"
+                    }
+                ],
+                "GenerateKey1024": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "DecapsulationKey1024"
+                    },
+                    null
+                ],
+                "GenerateKey768": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "DecapsulationKey768"
+                    },
+                    null
+                ],
+                "NewDecapsulationKey1024": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "DecapsulationKey1024"
+                    },
+                    null
+                ],
+                "NewDecapsulationKey768": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "DecapsulationKey768"
+                    },
+                    null
+                ],
+                "NewEncapsulationKey1024": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "EncapsulationKey1024"
+                    },
+                    null
+                ],
+                "NewEncapsulationKey768": [
+                    {
+                        "module": "crypto/mlkem",
+                        "name": "EncapsulationKey768"
+                    },
+                    null
+                ]
+            }
+        },
+        "crypto/pbkdf2": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Key"
+            ]
+        },
+        "crypto/rand": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Int",
+                "Prime",
+                "Read",
+                "Reader",
+                "Text"
+            ],
+            "returns": {
+                "Int": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    null
+                ],
+                "Prime": [
+                    {
+                        "module": "math/big",
+                        "name": "Int"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "Reader": {
+                    "module": "io",
+                    "name": "Reader"
+                }
+            }
+        },
+        "crypto/rc4": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Cipher",
+                "Cipher.Reset",
+                "Cipher.XORKeyStream",
+                "KeySizeError",
+                "KeySizeError.Error",
+                "NewCipher"
+            ],
+            "types": {
+                "Cipher": [],
+                "KeySizeError": []
+            },
+            "returns": {
+                "NewCipher": [
+                    {
+                        "module": "crypto/rc4",
+                        "name": "Cipher"
+                    },
+                    null
+                ]
+            }
+        },
+        "crypto/rsa": {
+            "version": "go1.27.5",
+            "symbols": [
+                "CRTValue",
+                "DecryptOAEP",
+                "DecryptPKCS1v15",
+                "DecryptPKCS1v15SessionKey",
+                "EncryptOAEP",
+                "EncryptOAEPWithOptions",
+                "EncryptPKCS1v15",
+                "ErrDecryption",
+                "ErrMessageTooLong",
+                "ErrVerification",
+                "GenerateKey",
+                "GenerateMultiPrimeKey",
+                "OAEPOptions",
+                "OAEPOptions.Hash",
+                "OAEPOptions.Label",
+                "OAEPOptions.MGFHash",
+                "PKCS1v15DecryptOptions",
+                "PSSOptions",
+                "PSSOptions.Hash",
+                "PSSOptions.HashFunc",
+                "PSSOptions.SaltLength",
+                "PSSSaltLengthAuto",
+                "PSSSaltLengthEqualsHash",
+                "PrecomputedValues",
+                "PrivateKey",
+                "PrivateKey.D",
+                "PrivateKey.Decrypt",
+                "PrivateKey.Equal",
+                "PrivateKey.Precompute",
+                "PrivateKey.Primes",
+                "PrivateKey.Public",
+                "PrivateKey.Sign",
+                "PrivateKey.Size",
+                "PrivateKey.Validate",
+                "PublicKey",
+                "PublicKey.E",
+                "PublicKey.Equal",
+                "PublicKey.N",
+                "PublicKey.Size",
+                "SignPKCS1v15",
+                "SignPSS",
+                "VerifyPKCS1v15",
+                "VerifyPSS"
+            ],
+            "types": {
+                "CRTValue": [],
+                "OAEPOptions": [],
+                "PKCS1v15DecryptOptions": [],
+                "PSSOptions": [],
+                "PrecomputedValues": [],
+                "PrivateKey": [
+                    {
+                        "module": "crypto/rsa",
+                        "name": "PublicKey"
+                    }
+                ],
+                "PublicKey": []
+            },
+            "returns": {
+                "GenerateKey": [
+                    {
+                        "module": "crypto/rsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "GenerateMultiPrimeKey": [
+                    {
+                        "module": "crypto/rsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "PSSOptions.HashFunc": [
+                    {
+                        "module": "crypto",
+                        "name": "Hash"
+                    }
+                ],
+                "PrivateKey.Public": [
+                    {
+                        "module": "crypto",
+                        "name": "PublicKey"
+                    }
+                ]
+            },
+            "fields": {
+                "CRTValue.Coeff": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CRTValue.Exp": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "CRTValue.R": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "OAEPOptions.Hash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "OAEPOptions.MGFHash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "PSSOptions.Hash": {
+                    "module": "crypto",
+                    "name": "Hash"
+                },
+                "PrecomputedValues.Dp": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrecomputedValues.Dq": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrecomputedValues.Qinv": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.D": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.N": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "PrivateKey.Precomputed": {
+                    "module": "crypto/rsa",
+                    "name": "PrecomputedValues"
+                },
+                "PrivateKey.PublicKey": {
+                    "module": "crypto/rsa",
+                    "name": "PublicKey"
+                },
+                "PublicKey.N": {
+                    "module": "math/big",
+                    "name": "Int"
+                }
+            }
+        },
+        "crypto/sha1": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "Size",
+                "Sum"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "crypto/sha256": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "New224",
+                "Size",
+                "Size224",
+                "Sum224",
+                "Sum256"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New224": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "crypto/sha3": {
+            "version": "go1.27.5",
+            "symbols": [
+                "New224",
+                "New256",
+                "New384",
+                "New512",
+                "NewCSHAKE128",
+                "NewCSHAKE256",
+                "NewSHAKE128",
+                "NewSHAKE256",
+                "SHA3",
+                "SHA3.AppendBinary",
+                "SHA3.BlockSize",
+                "SHA3.Clone",
+                "SHA3.MarshalBinary",
+                "SHA3.Reset",
+                "SHA3.Size",
+                "SHA3.Sum",
+                "SHA3.UnmarshalBinary",
+                "SHA3.Write",
+                "SHAKE",
+                "SHAKE.AppendBinary",
+                "SHAKE.BlockSize",
+                "SHAKE.MarshalBinary",
+                "SHAKE.Read",
+                "SHAKE.Reset",
+                "SHAKE.UnmarshalBinary",
+                "SHAKE.Write",
+                "Sum224",
+                "Sum256",
+                "Sum384",
+                "Sum512",
+                "SumSHAKE128",
+                "SumSHAKE256"
+            ],
+            "types": {
+                "SHA3": [],
+                "SHAKE": []
+            },
+            "returns": {
+                "New224": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHA3"
+                    }
+                ],
+                "New256": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHA3"
+                    }
+                ],
+                "New384": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHA3"
+                    }
+                ],
+                "New512": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHA3"
+                    }
+                ],
+                "NewCSHAKE128": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHAKE"
+                    }
+                ],
+                "NewCSHAKE256": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHAKE"
+                    }
+                ],
+                "NewSHAKE128": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHAKE"
+                    }
+                ],
+                "NewSHAKE256": [
+                    {
+                        "module": "crypto/sha3",
+                        "name": "SHAKE"
+                    }
+                ],
+                "SHA3.Clone": [
+                    {
+                        "module": "hash",
+                        "name": "Cloner"
+                    },
+                    null
+                ]
+            }
+        },
+        "crypto/sha512": {
+            "version": "go1.27.5",
+            "symbols": [
+                "BlockSize",
+                "New",
+                "New384",
+                "New512_224",
+                "New512_256",
+                "Size",
+                "Size224",
+                "Size256",
+                "Size384",
+                "Sum384",
+                "Sum512",
+                "Sum512_224",
+                "Sum512_256"
+            ],
+            "returns": {
+                "New": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New384": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New512_224": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "New512_256": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ]
+            }
+        },
+        "crypto/subtle": {
+            "version": "go1.27.5",
+            "symbols": [
+                "ConstantTimeByteEq",
+                "ConstantTimeCompare",
+                "ConstantTimeCopy",
+                "ConstantTimeEq",
+                "ConstantTimeLessOrEq",
+                "ConstantTimeSelect",
+                "WithDataIndependentTiming",
+                "XORBytes"
+            ]
+        },
+        "crypto/tls": {
+            "version": "go1.27.5",
+            "symbols": [
+                "AlertError",
+                "AlertError.Error",
+                "Certificate",
+                "Certificate.PrivateKey",
+                "CertificateRequestInfo",
+                "CertificateRequestInfo.Context",
+                "CertificateRequestInfo.SupportsCertificate",
+                "CertificateVerificationError",
+                "CertificateVerificationError.Error",
+                "CertificateVerificationError.Unwrap",
+                "CipherSuite",
+                "CipherSuiteName",
+                "CipherSuites",
+                "Client",
+                "ClientAuthType",
+                "ClientAuthType.String",
+                "ClientHelloInfo",
+                "ClientHelloInfo.Context",
+                "ClientHelloInfo.SupportsCertificate",
+                "ClientSessionCache",
+                "ClientSessionCache.Get",
+                "ClientSessionCache.Put",
+                "ClientSessionState",
+                "ClientSessionState.ResumptionState",
+                "Config",
+                "Config.BuildNameToCertificate",
+                "Config.Certificates",
+                "Config.CipherSuites",
+                "Config.ClientAuth",
+                "Config.ClientCAs",
+                "Config.Clone",
+                "Config.CurvePreferences",
+                "Config.DecryptTicket",
+                "Config.EncryptTicket",
+                "Config.EncryptedClientHelloConfigList",
+                "Config.EncryptedClientHelloKeys",
+                "Config.GetCertificate",
+                "Config.GetClientCertificate",
+                "Config.GetConfigForClient",
+                "Config.InsecureSkipVerify",
+                "Config.KeyLogWriter",
+                "Config.MaxVersion",
+                "Config.MinVersion",
+                "Config.PreferServerCipherSuites",
+                "Config.Rand",
+                "Config.Renegotiation",
+                "Config.RootCAs",
+                "Config.SessionTicketKey",
+                "Config.SessionTicketsDisabled",
+                "Config.SetSessionTicketKeys",
+                "Config.VerifyConnection",
+                "Config.VerifyPeerCertificate",
+                "Conn",
+                "Conn.Close",
+                "Conn.CloseWrite",
+                "Conn.ConnectionState",
+                "Conn.Handshake",
+                "Conn.HandshakeContext",
+                "Conn.LocalAddr",
+                "Conn.NetConn",
+                "Conn.OCSPResponse",
+                "Conn.Read",
+                "Conn.RemoteAddr",
+                "Conn.SetDeadline",
+                "Conn.SetReadDeadline",
+                "Conn.SetWriteDeadline",
+                "Conn.VerifyHostname",
+                "Conn.Write",
+                "ConnectionState",
+                "ConnectionState.ExportKeyingMaterial",
+                "CurveID",
+                "CurveID.String",
+                "CurveP256",
+                "CurveP384",
+                "CurveP521",
+                "Dial",
+                "DialWithDialer",
+                "Dialer",
+                "Dialer.Dial",
+                "Dialer.DialContext",
+                "ECDSAWithP256AndSHA256",
+                "ECDSAWithP384AndSHA384",
+                "ECDSAWithP521AndSHA512",
+                "ECDSAWithSHA1",
+                "ECHRejectionError",
+                "ECHRejectionError.Error",
+                "Ed25519",
+                "EncryptedClientHelloKey",
+                "InsecureCipherSuites",
+                "Listen",
+                "LoadX509KeyPair",
+                "MLDSA44",
+                "MLDSA65",
+                "MLDSA87",
+                "MLKEM1024",
+                "NewLRUClientSessionCache",
+                "NewListener",
+                "NewResumptionState",
+                "NoClientCert",
+                "PKCS1WithSHA1",
+                "PKCS1WithSHA256",
+                "PKCS1WithSHA384",
+                "PKCS1WithSHA512",
+                "PSSWithSHA256",
+                "PSSWithSHA384",
+                "PSSWithSHA512",
+                "ParseSessionState",
+                "QUICClient",
+                "QUICConfig",
+                "QUICConn",
+                "QUICConn.Close",
+                "QUICConn.ConnectionState",
+                "QUICConn.HandleData",
+                "QUICConn.NextEvent",
+                "QUICConn.SendSessionTicket",
+                "QUICConn.SetTransportParameters",
+                "QUICConn.Start",
+                "QUICConn.StoreSession",
+                "QUICEncryptionLevel",
+                "QUICEncryptionLevel.String",
+                "QUICEncryptionLevelApplication",
+                "QUICEncryptionLevelEarly",
+                "QUICEncryptionLevelHandshake",
+                "QUICEncryptionLevelInitial",
+                "QUICErrorEvent",
+                "QUICEvent",
+                "QUICEventKind",
+                "QUICHandshakeDone",
+                "QUICNoEvent",
+                "QUICRejectedEarlyData",
+                "QUICResumeSession",
+                "QUICServer",
+                "QUICSessionTicketOptions",
+                "QUICSetReadSecret",
+                "QUICSetWriteSecret",
+                "QUICStoreSession",
+                "QUICTransportParameters",
+                "QUICTransportParametersRequired",
+                "QUICWriteData",
+                "RecordHeaderError",
+                "RecordHeaderError.Error",
+                "RenegotiateFreelyAsClient",
+                "RenegotiateNever",
+                "RenegotiateOnceAsClient",
+                "RenegotiationSupport",
+                "RequestClientCert",
+                "RequireAndVerifyClientCert",
+                "RequireAnyClientCert",
+                "SecP256r1MLKEM768",
+                "SecP384r1MLKEM1024",
+                "Server",
+                "SessionState",
+                "SessionState.Bytes",
+                "SignatureScheme",
+                "SignatureScheme.String",
+                "TLS_AES_128_GCM_SHA256",
+                "TLS_AES_256_GCM_SHA384",
+                "TLS_CHACHA20_POLY1305_SHA256",
+                "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+                "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+                "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+                "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+                "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+                "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
+                "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+                "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA",
+                "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA",
+                "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+                "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+                "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+                "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+                "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305",
+                "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+                "TLS_ECDHE_RSA_WITH_RC4_128_SHA",
+                "TLS_FALLBACK_SCSV",
+                "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+                "TLS_RSA_WITH_AES_128_CBC_SHA",
+                "TLS_RSA_WITH_AES_128_CBC_SHA256",
+                "TLS_RSA_WITH_AES_128_GCM_SHA256",
+                "TLS_RSA_WITH_AES_256_CBC_SHA",
+                "TLS_RSA_WITH_AES_256_GCM_SHA384",
+                "TLS_RSA_WITH_RC4_128_SHA",
+                "VerifyClientCertIfGiven",
+                "VersionName",
+                "VersionSSL30",
+                "VersionTLS10",
+                "VersionTLS11",
+                "VersionTLS12",
+                "VersionTLS13",
+                "X25519",
+                "X25519MLKEM768",
+                "X509KeyPair"
+            ],
+            "types": {
+                "AlertError": [],
+                "Certificate": [],
+                "CertificateRequestInfo": [],
+                "CertificateVerificationError": [],
+                "CipherSuite": [],
+                "ClientAuthType": [],
+                "ClientHelloInfo": [],
+                "ClientSessionCache": [],
+                "ClientSessionState": [],
+                "Config": [],
+                "Conn": [],
+                "ConnectionState": [],
+                "CurveID": [],
+                "Dialer": [],
+                "ECHRejectionError": [],
+                "EncryptedClientHelloKey": [],
+                "QUICConfig": [],
+                "QUICConn": [],
+                "QUICEncryptionLevel": [],
+                "QUICEvent": [],
+                "QUICEventKind": [],
+                "QUICSessionTicketOptions": [],
+                "RecordHeaderError": [],
+                "RenegotiationSupport": [],
+                "SessionState": [],
+                "SignatureScheme": []
+            },
+            "returns": {
+                "CertificateRequestInfo.Context": [
+                    {
+                        "module": "context",
+                        "name": "Context"
+                    }
+                ],
+                "Client": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Conn"
+                    }
+                ],
+                "ClientHelloInfo.Context": [
+                    {
+                        "module": "context",
+                        "name": "Context"
+                    }
+                ],
+                "ClientSessionCache.Get": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "ClientSessionState"
+                    },
+                    null
+                ],
+                "ClientSessionState.ResumptionState": [
+                    null,
+                    {
+                        "module": "crypto/tls",
+                        "name": "SessionState"
+                    },
+                    null
+                ],
+                "Config.Clone": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Config"
+                    }
+                ],
+                "Config.DecryptTicket": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "SessionState"
+                    },
+                    null
+                ],
+                "Conn.ConnectionState": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "ConnectionState"
+                    }
+                ],
+                "Conn.LocalAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "Conn.NetConn": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    }
+                ],
+                "Conn.RemoteAddr": [
+                    {
+                        "module": "net",
+                        "name": "Addr"
+                    }
+                ],
+                "Dial": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "DialWithDialer": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Dialer.Dial": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Dialer.DialContext": [
+                    {
+                        "module": "net",
+                        "name": "Conn"
+                    },
+                    null
+                ],
+                "Listen": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    },
+                    null
+                ],
+                "LoadX509KeyPair": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null
+                ],
+                "NewLRUClientSessionCache": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "ClientSessionCache"
+                    }
+                ],
+                "NewListener": [
+                    {
+                        "module": "net",
+                        "name": "Listener"
+                    }
+                ],
+                "NewResumptionState": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "ClientSessionState"
+                    },
+                    null
+                ],
+                "ParseSessionState": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "SessionState"
+                    },
+                    null
+                ],
+                "QUICClient": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "QUICConn"
+                    }
+                ],
+                "QUICConn.ConnectionState": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "ConnectionState"
+                    }
+                ],
+                "QUICConn.NextEvent": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "QUICEvent"
+                    }
+                ],
+                "QUICServer": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "QUICConn"
+                    }
+                ],
+                "Server": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Conn"
+                    }
+                ],
+                "X509KeyPair": [
+                    {
+                        "module": "crypto/tls",
+                        "name": "Certificate"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "Certificate.Leaf": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                },
+                "Certificate.PrivateKey": {
+                    "module": "crypto",
+                    "name": "PrivateKey"
+                },
+                "ClientHelloInfo.Conn": {
+                    "module": "net",
+                    "name": "Conn"
+                },
+                "Config.ClientAuth": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "Config.ClientCAs": {
+                    "module": "crypto/x509",
+                    "name": "CertPool"
+                },
+                "Config.ClientSessionCache": {
+                    "module": "crypto/tls",
+                    "name": "ClientSessionCache"
+                },
+                "Config.KeyLogWriter": {
+                    "module": "io",
+                    "name": "Writer"
+                },
+                "Config.Rand": {
+                    "module": "io",
+                    "name": "Reader"
+                },
+                "Config.Renegotiation": {
+                    "module": "crypto/tls",
+                    "name": "RenegotiationSupport"
+                },
+                "Config.RootCAs": {
+                    "module": "crypto/x509",
+                    "name": "CertPool"
+                },
+                "ConnectionState.CurveID": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "CurveP256": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "CurveP384": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "CurveP521": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "Dialer.Config": {
+                    "module": "crypto/tls",
+                    "name": "Config"
+                },
+                "Dialer.NetDialer": {
+                    "module": "net",
+                    "name": "Dialer"
+                },
+                "ECDSAWithP256AndSHA256": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "ECDSAWithP384AndSHA384": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "ECDSAWithP521AndSHA512": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "ECDSAWithSHA1": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "Ed25519": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "MLDSA44": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "MLDSA65": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "MLDSA87": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "MLKEM1024": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "NoClientCert": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "PKCS1WithSHA1": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PKCS1WithSHA256": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PKCS1WithSHA384": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PKCS1WithSHA512": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PSSWithSHA256": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PSSWithSHA384": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "PSSWithSHA512": {
+                    "module": "crypto/tls",
+                    "name": "SignatureScheme"
+                },
+                "QUICConfig.ClientHelloInfoConn": {
+                    "module": "net",
+                    "name": "Conn"
+                },
+                "QUICConfig.TLSConfig": {
+                    "module": "crypto/tls",
+                    "name": "Config"
+                },
+                "QUICErrorEvent": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICEvent.Kind": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICEvent.Level": {
+                    "module": "crypto/tls",
+                    "name": "QUICEncryptionLevel"
+                },
+                "QUICEvent.SessionState": {
+                    "module": "crypto/tls",
+                    "name": "SessionState"
+                },
+                "QUICHandshakeDone": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICNoEvent": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICRejectedEarlyData": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICResumeSession": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICSetReadSecret": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICSetWriteSecret": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICStoreSession": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICTransportParameters": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICTransportParametersRequired": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "QUICWriteData": {
+                    "module": "crypto/tls",
+                    "name": "QUICEventKind"
+                },
+                "RecordHeaderError.Conn": {
+                    "module": "net",
+                    "name": "Conn"
+                },
+                "RenegotiateFreelyAsClient": {
+                    "module": "crypto/tls",
+                    "name": "RenegotiationSupport"
+                },
+                "RenegotiateNever": {
+                    "module": "crypto/tls",
+                    "name": "RenegotiationSupport"
+                },
+                "RenegotiateOnceAsClient": {
+                    "module": "crypto/tls",
+                    "name": "RenegotiationSupport"
+                },
+                "RequestClientCert": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "RequireAndVerifyClientCert": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "RequireAnyClientCert": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "SecP256r1MLKEM768": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "SecP384r1MLKEM1024": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "VerifyClientCertIfGiven": {
+                    "module": "crypto/tls",
+                    "name": "ClientAuthType"
+                },
+                "X25519": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                },
+                "X25519MLKEM768": {
+                    "module": "crypto/tls",
+                    "name": "CurveID"
+                }
+            }
+        },
+        "crypto/x509": {
+            "version": "go1.27.5",
+            "symbols": [
+                "CANotAuthorizedForExtKeyUsage",
+                "CANotAuthorizedForThisName",
+                "CertPool",
+                "CertPool.AddCert",
+                "CertPool.AddCertWithConstraint",
+                "CertPool.AppendCertsFromPEM",
+                "CertPool.Clone",
+                "CertPool.Equal",
+                "CertPool.Subjects",
+                "Certificate",
+                "Certificate.CheckCRLSignature",
+                "Certificate.CheckSignature",
+                "Certificate.CheckSignatureFrom",
+                "Certificate.CreateCRL",
+                "Certificate.Equal",
+                "Certificate.IsCA",
+                "Certificate.KeyUsage",
+                "Certificate.PublicKey",
+                "Certificate.PublicKeyAlgorithm",
+                "Certificate.SignatureAlgorithm",
+                "Certificate.Verify",
+                "Certificate.VerifyHostname",
+                "CertificateInvalidError",
+                "CertificateInvalidError.Error",
+                "CertificateRequest",
+                "CertificateRequest.CheckSignature",
+                "CertificateRequest.SignatureAlgorithm",
+                "ConstraintViolationError",
+                "ConstraintViolationError.Error",
+                "CreateCertificate",
+                "CreateCertificateRequest",
+                "CreateRevocationList",
+                "DSA",
+                "DSAWithSHA1",
+                "DSAWithSHA256",
+                "DecryptPEMBlock",
+                "ECDSA",
+                "ECDSAWithSHA1",
+                "ECDSAWithSHA256",
+                "ECDSAWithSHA384",
+                "ECDSAWithSHA512",
+                "Ed25519",
+                "EncryptPEMBlock",
+                "ErrUnsupportedAlgorithm",
+                "Expired",
+                "ExtKeyUsage",
+                "ExtKeyUsage.OID",
+                "ExtKeyUsage.String",
+                "ExtKeyUsageAny",
+                "ExtKeyUsageClientAuth",
+                "ExtKeyUsageCodeSigning",
+                "ExtKeyUsageEmailProtection",
+                "ExtKeyUsageIPSECEndSystem",
+                "ExtKeyUsageIPSECTunnel",
+                "ExtKeyUsageIPSECUser",
+                "ExtKeyUsageMicrosoftCommercialCodeSigning",
+                "ExtKeyUsageMicrosoftKernelCodeSigning",
+                "ExtKeyUsageMicrosoftServerGatedCrypto",
+                "ExtKeyUsageNetscapeServerGatedCrypto",
+                "ExtKeyUsageOCSPSigning",
+                "ExtKeyUsageServerAuth",
+                "ExtKeyUsageTimeStamping",
+                "HostnameError",
+                "HostnameError.Error",
+                "IncompatibleUsage",
+                "IncorrectPasswordError",
+                "InsecureAlgorithmError",
+                "InsecureAlgorithmError.Error",
+                "InvalidReason",
+                "IsEncryptedPEMBlock",
+                "KeyUsage",
+                "KeyUsage.String",
+                "KeyUsageCRLSign",
+                "KeyUsageCertSign",
+                "KeyUsageContentCommitment",
+                "KeyUsageDataEncipherment",
+                "KeyUsageDecipherOnly",
+                "KeyUsageDigitalSignature",
+                "KeyUsageEncipherOnly",
+                "KeyUsageKeyAgreement",
+                "KeyUsageKeyEncipherment",
+                "MD2WithRSA",
+                "MD5WithRSA",
+                "MLDSA",
+                "MLDSA44",
+                "MLDSA65",
+                "MLDSA87",
+                "MarshalECPrivateKey",
+                "MarshalPKCS1PrivateKey",
+                "MarshalPKCS1PublicKey",
+                "MarshalPKCS8PrivateKey",
+                "MarshalPKIXPublicKey",
+                "NameConstraintsWithoutSANs",
+                "NameMismatch",
+                "NewCertPool",
+                "NoValidChains",
+                "NotAuthorizedToSign",
+                "OID",
+                "OID.AppendBinary",
+                "OID.AppendText",
+                "OID.Equal",
+                "OID.EqualASN1OID",
+                "OID.MarshalBinary",
+                "OID.MarshalText",
+                "OID.String",
+                "OID.UnmarshalBinary",
+                "OID.UnmarshalText",
+                "OIDFromASN1OID",
+                "OIDFromInts",
+                "PEMCipher",
+                "PEMCipher3DES",
+                "PEMCipherAES128",
+                "PEMCipherAES192",
+                "PEMCipherAES256",
+                "PEMCipherDES",
+                "ParseCRL",
+                "ParseCertificate",
+                "ParseCertificateRequest",
+                "ParseCertificates",
+                "ParseDERCRL",
+                "ParseECPrivateKey",
+                "ParseOID",
+                "ParsePKCS1PrivateKey",
+                "ParsePKCS1PublicKey",
+                "ParsePKCS8PrivateKey",
+                "ParsePKIXPublicKey",
+                "ParseRevocationList",
+                "PolicyMapping",
+                "PublicKeyAlgorithm",
+                "PublicKeyAlgorithm.String",
+                "PureEd25519",
+                "RSA",
+                "RevocationList",
+                "RevocationList.CheckSignatureFrom",
+                "RevocationListEntry",
+                "SHA1WithRSA",
+                "SHA256WithRSA",
+                "SHA256WithRSAPSS",
+                "SHA384WithRSA",
+                "SHA384WithRSAPSS",
+                "SHA512WithRSA",
+                "SHA512WithRSAPSS",
+                "SetFallbackRoots",
+                "SignatureAlgorithm",
+                "SignatureAlgorithm.String",
+                "SystemCertPool",
+                "SystemRootsError",
+                "SystemRootsError.Error",
+                "SystemRootsError.Unwrap",
+                "TooManyConstraints",
+                "TooManyIntermediates",
+                "UnconstrainedName",
+                "UnhandledCriticalExtension",
+                "UnhandledCriticalExtension.Error",
+                "UnknownAuthorityError",
+                "UnknownAuthorityError.Error",
+                "UnknownPublicKeyAlgorithm",
+                "UnknownSignatureAlgorithm",
+                "VerifyOptions",
+                "VerifyOptions.CertificatePolicies",
+                "VerifyOptions.CurrentTime",
+                "VerifyOptions.DNSName",
+                "VerifyOptions.Intermediates",
+                "VerifyOptions.KeyUsages",
+                "VerifyOptions.MaxConstraintComparisions",
+                "VerifyOptions.Roots"
+            ],
+            "types": {
+                "CertPool": [],
+                "Certificate": [],
+                "CertificateInvalidError": [],
+                "CertificateRequest": [],
+                "ConstraintViolationError": [],
+                "ExtKeyUsage": [],
+                "HostnameError": [],
+                "InsecureAlgorithmError": [],
+                "InvalidReason": [],
+                "KeyUsage": [],
+                "OID": [],
+                "PEMCipher": [],
+                "PolicyMapping": [],
+                "PublicKeyAlgorithm": [],
+                "RevocationList": [],
+                "RevocationListEntry": [],
+                "SignatureAlgorithm": [],
+                "SystemRootsError": [],
+                "UnhandledCriticalExtension": [],
+                "UnknownAuthorityError": [],
+                "VerifyOptions": []
+            },
+            "returns": {
+                "CertPool.Clone": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "CertPool"
+                    }
+                ],
+                "EncryptPEMBlock": [
+                    {
+                        "module": "encoding/pem",
+                        "name": "Block"
+                    },
+                    null
+                ],
+                "ExtKeyUsage.OID": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "OID"
+                    }
+                ],
+                "NewCertPool": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "CertPool"
+                    }
+                ],
+                "OIDFromASN1OID": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "OID"
+                    },
+                    null
+                ],
+                "OIDFromInts": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "OID"
+                    },
+                    null
+                ],
+                "ParseCRL": [
+                    {
+                        "module": "crypto/x509/pkix",
+                        "name": "CertificateList"
+                    },
+                    null
+                ],
+                "ParseCertificate": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "Certificate"
+                    },
+                    null
+                ],
+                "ParseCertificateRequest": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "CertificateRequest"
+                    },
+                    null
+                ],
+                "ParseDERCRL": [
+                    {
+                        "module": "crypto/x509/pkix",
+                        "name": "CertificateList"
+                    },
+                    null
+                ],
+                "ParseECPrivateKey": [
+                    {
+                        "module": "crypto/ecdsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "ParseOID": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "OID"
+                    },
+                    null
+                ],
+                "ParsePKCS1PrivateKey": [
+                    {
+                        "module": "crypto/rsa",
+                        "name": "PrivateKey"
+                    },
+                    null
+                ],
+                "ParsePKCS1PublicKey": [
+                    {
+                        "module": "crypto/rsa",
+                        "name": "PublicKey"
+                    },
+                    null
+                ],
+                "ParseRevocationList": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "RevocationList"
+                    },
+                    null
+                ],
+                "SystemCertPool": [
+                    {
+                        "module": "crypto/x509",
+                        "name": "CertPool"
+                    },
+                    null
+                ]
+            },
+            "fields": {
+                "CANotAuthorizedForExtKeyUsage": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "CANotAuthorizedForThisName": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "Certificate.Issuer": {
+                    "module": "crypto/x509/pkix",
+                    "name": "Name"
+                },
+                "Certificate.KeyUsage": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "Certificate.NotAfter": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Certificate.NotBefore": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "Certificate.PublicKeyAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "Certificate.SerialNumber": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "Certificate.SignatureAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "Certificate.Subject": {
+                    "module": "crypto/x509/pkix",
+                    "name": "Name"
+                },
+                "CertificateInvalidError.Cert": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                },
+                "CertificateInvalidError.Reason": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "CertificateRequest.PublicKeyAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "CertificateRequest.SignatureAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "CertificateRequest.Subject": {
+                    "module": "crypto/x509/pkix",
+                    "name": "Name"
+                },
+                "DSA": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "DSAWithSHA1": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "DSAWithSHA256": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "ECDSA": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "ECDSAWithSHA1": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "ECDSAWithSHA256": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "ECDSAWithSHA384": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "ECDSAWithSHA512": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "Ed25519": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "Expired": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "ExtKeyUsageAny": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageClientAuth": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageCodeSigning": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageEmailProtection": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageIPSECEndSystem": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageIPSECTunnel": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageIPSECUser": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageMicrosoftCommercialCodeSigning": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageMicrosoftKernelCodeSigning": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageMicrosoftServerGatedCrypto": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageNetscapeServerGatedCrypto": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageOCSPSigning": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageServerAuth": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "ExtKeyUsageTimeStamping": {
+                    "module": "crypto/x509",
+                    "name": "ExtKeyUsage"
+                },
+                "HostnameError.Certificate": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                },
+                "IncompatibleUsage": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "KeyUsageCRLSign": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageCertSign": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageContentCommitment": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageDataEncipherment": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageDecipherOnly": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageDigitalSignature": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageEncipherOnly": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageKeyAgreement": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "KeyUsageKeyEncipherment": {
+                    "module": "crypto/x509",
+                    "name": "KeyUsage"
+                },
+                "MD2WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "MD5WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "MLDSA": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "MLDSA44": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "MLDSA65": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "MLDSA87": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "NameConstraintsWithoutSANs": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "NameMismatch": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "NoValidChains": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "NotAuthorizedToSign": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "PEMCipher3DES": {
+                    "module": "crypto/x509",
+                    "name": "PEMCipher"
+                },
+                "PEMCipherAES128": {
+                    "module": "crypto/x509",
+                    "name": "PEMCipher"
+                },
+                "PEMCipherAES192": {
+                    "module": "crypto/x509",
+                    "name": "PEMCipher"
+                },
+                "PEMCipherAES256": {
+                    "module": "crypto/x509",
+                    "name": "PEMCipher"
+                },
+                "PEMCipherDES": {
+                    "module": "crypto/x509",
+                    "name": "PEMCipher"
+                },
+                "PolicyMapping.IssuerDomainPolicy": {
+                    "module": "crypto/x509",
+                    "name": "OID"
+                },
+                "PolicyMapping.SubjectDomainPolicy": {
+                    "module": "crypto/x509",
+                    "name": "OID"
+                },
+                "PureEd25519": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "RSA": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "RevocationList.Issuer": {
+                    "module": "crypto/x509/pkix",
+                    "name": "Name"
+                },
+                "RevocationList.NextUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "RevocationList.Number": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "RevocationList.SignatureAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "RevocationList.ThisUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "RevocationListEntry.RevocationTime": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "RevocationListEntry.SerialNumber": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "SHA1WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA256WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA256WithRSAPSS": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA384WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA384WithRSAPSS": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA512WithRSA": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "SHA512WithRSAPSS": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "TooManyConstraints": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "TooManyIntermediates": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "UnconstrainedName": {
+                    "module": "crypto/x509",
+                    "name": "InvalidReason"
+                },
+                "UnknownAuthorityError.Cert": {
+                    "module": "crypto/x509",
+                    "name": "Certificate"
+                },
+                "UnknownPublicKeyAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "PublicKeyAlgorithm"
+                },
+                "UnknownSignatureAlgorithm": {
+                    "module": "crypto/x509",
+                    "name": "SignatureAlgorithm"
+                },
+                "VerifyOptions.CurrentTime": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "VerifyOptions.Intermediates": {
+                    "module": "crypto/x509",
+                    "name": "CertPool"
+                },
+                "VerifyOptions.Roots": {
+                    "module": "crypto/x509",
+                    "name": "CertPool"
+                }
+            }
+        },
+        "crypto/x509/pkix": {
+            "version": "go1.27.5",
+            "symbols": [
+                "AlgorithmIdentifier",
+                "AttributeTypeAndValue",
+                "AttributeTypeAndValueSET",
+                "CertificateList",
+                "CertificateList.HasExpired",
+                "Extension",
+                "Name",
+                "Name.FillFromRDNSequence",
+                "Name.String",
+                "Name.ToRDNSequence",
+                "RDNSequence",
+                "RDNSequence.String",
+                "RelativeDistinguishedNameSET",
+                "RevokedCertificate",
+                "TBSCertificateList"
+            ],
+            "types": {
+                "AlgorithmIdentifier": [],
+                "AttributeTypeAndValue": [],
+                "AttributeTypeAndValueSET": [],
+                "CertificateList": [],
+                "Extension": [],
+                "Name": [],
+                "RDNSequence": [],
+                "RelativeDistinguishedNameSET": [],
+                "RevokedCertificate": [],
+                "TBSCertificateList": []
+            },
+            "returns": {
+                "Name.ToRDNSequence": [
+                    {
+                        "module": "crypto/x509/pkix",
+                        "name": "RDNSequence"
+                    }
+                ]
+            },
+            "fields": {
+                "AlgorithmIdentifier.Algorithm": {
+                    "module": "encoding/asn1",
+                    "name": "ObjectIdentifier"
+                },
+                "AlgorithmIdentifier.Parameters": {
+                    "module": "encoding/asn1",
+                    "name": "RawValue"
+                },
+                "AttributeTypeAndValue.Type": {
+                    "module": "encoding/asn1",
+                    "name": "ObjectIdentifier"
+                },
+                "AttributeTypeAndValueSET.Type": {
+                    "module": "encoding/asn1",
+                    "name": "ObjectIdentifier"
+                },
+                "CertificateList.SignatureAlgorithm": {
+                    "module": "crypto/x509/pkix",
+                    "name": "AlgorithmIdentifier"
+                },
+                "CertificateList.SignatureValue": {
+                    "module": "encoding/asn1",
+                    "name": "BitString"
+                },
+                "CertificateList.TBSCertList": {
+                    "module": "crypto/x509/pkix",
+                    "name": "TBSCertificateList"
+                },
+                "Extension.Id": {
+                    "module": "encoding/asn1",
+                    "name": "ObjectIdentifier"
+                },
+                "RevokedCertificate.RevocationTime": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "RevokedCertificate.SerialNumber": {
+                    "module": "math/big",
+                    "name": "Int"
+                },
+                "TBSCertificateList.Issuer": {
+                    "module": "crypto/x509/pkix",
+                    "name": "RDNSequence"
+                },
+                "TBSCertificateList.NextUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                },
+                "TBSCertificateList.Raw": {
+                    "module": "encoding/asn1",
+                    "name": "RawContent"
+                },
+                "TBSCertificateList.Signature": {
+                    "module": "crypto/x509/pkix",
+                    "name": "AlgorithmIdentifier"
+                },
+                "TBSCertificateList.ThisUpdate": {
+                    "module": "time",
+                    "name": "Time"
+                }
+            }
+        },
+        "hash": {
+            "version": "go1.27.5",
+            "symbols": [
+                "Cloner",
+                "Cloner.BlockSize",
+                "Cloner.Clone",
+                "Cloner.Reset",
+                "Cloner.Size",
+                "Cloner.Sum",
+                "Cloner.Write",
+                "Hash",
+                "Hash.BlockSize",
+                "Hash.Reset",
+                "Hash.Size",
+                "Hash.Sum",
+                "Hash.Write",
+                "Hash32",
+                "Hash32.BlockSize",
+                "Hash32.Reset",
+                "Hash32.Size",
+                "Hash32.Sum",
+                "Hash32.Sum32",
+                "Hash32.Write",
+                "Hash64",
+                "Hash64.BlockSize",
+                "Hash64.Reset",
+                "Hash64.Size",
+                "Hash64.Sum",
+                "Hash64.Sum64",
+                "Hash64.Write",
+                "XOF",
+                "XOF.BlockSize",
+                "XOF.Read",
+                "XOF.Reset",
+                "XOF.Write"
+            ],
+            "types": {
+                "Cloner": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "Hash": [],
+                "Hash32": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "Hash64": [
+                    {
+                        "module": "hash",
+                        "name": "Hash"
+                    }
+                ],
+                "XOF": []
+            },
+            "returns": {
+                "Cloner.Clone": [
+                    {
+                        "module": "hash",
+                        "name": "Cloner"
+                    },
+                    null
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "library": "AndroidX Biometric",
+    "version": 3,
+    "modules": {
+        "androidx.biometric": {
+            "version": "1.4.0",
+            "symbols": [
+                "BiometricPrompt",
+                "BiometricPrompt.AuthenticationResult",
+                "BiometricPrompt.AuthenticationResult.getCryptoObject",
+                "BiometricPrompt.CryptoObject",
+                "BiometricPrompt.CryptoObject.getCipher",
+                "BiometricPrompt.CryptoObject.getIdentityCredential",
+                "BiometricPrompt.CryptoObject.getKeyAgreement",
+                "BiometricPrompt.CryptoObject.getMac",
+                "BiometricPrompt.CryptoObject.getOperationHandle",
+                "BiometricPrompt.CryptoObject.getPresentationSession",
+                "BiometricPrompt.CryptoObject.getSignature",
+                "BiometricPrompt.authenticate"
+            ],
+            "types": {
+                "BiometricPrompt": [],
+                "BiometricPrompt.AuthenticationResult": [],
+                "BiometricPrompt.CryptoObject": []
+            },
+            "returns": {
+                "BiometricPrompt.AuthenticationResult.getCryptoObject": [
+                    {
+                        "module": "androidx.biometric",
+                        "name": "BiometricPrompt.CryptoObject"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getCipher": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Cipher"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getIdentityCredential": [
+                    {
+                        "module": "android.security.identity",
+                        "name": "IdentityCredential"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getKeyAgreement": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "KeyAgreement"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getMac": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Mac"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getPresentationSession": [
+                    {
+                        "module": "android.security.identity",
+                        "name": "PresentationSession"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getSignature": [
+                    {
+                        "module": "java.security",
+                        "name": "Signature"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,1652 @@
+{
+    "library": "Android",
+    "version": 3,
+    "modules": {
+        "android.hardware.biometrics": {
+            "version": "37.2-r2",
+            "symbols": [
+                "BiometricPrompt",
+                "BiometricPrompt.AuthenticationResult",
+                "BiometricPrompt.AuthenticationResult.getCryptoObject",
+                "BiometricPrompt.CryptoObject",
+                "BiometricPrompt.CryptoObject.getCipher",
+                "BiometricPrompt.CryptoObject.getIdentityCredential",
+                "BiometricPrompt.CryptoObject.getKeyAgreement",
+                "BiometricPrompt.CryptoObject.getMac",
+                "BiometricPrompt.CryptoObject.getOperationHandle",
+                "BiometricPrompt.CryptoObject.getPresentationSession",
+                "BiometricPrompt.CryptoObject.getSignature",
+                "BiometricPrompt.authenticate"
+            ],
+            "types": {
+                "BiometricPrompt": [],
+                "BiometricPrompt.AuthenticationResult": [],
+                "BiometricPrompt.CryptoObject": []
+            },
+            "returns": {
+                "BiometricPrompt.AuthenticationResult.getCryptoObject": [
+                    {
+                        "module": "android.hardware.biometrics",
+                        "name": "BiometricPrompt.CryptoObject"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getCipher": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Cipher"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getIdentityCredential": [
+                    {
+                        "module": "android.security.identity",
+                        "name": "IdentityCredential"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getKeyAgreement": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "KeyAgreement"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getMac": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Mac"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getPresentationSession": [
+                    {
+                        "module": "android.security.identity",
+                        "name": "PresentationSession"
+                    }
+                ],
+                "BiometricPrompt.CryptoObject.getSignature": [
+                    {
+                        "module": "java.security",
+                        "name": "Signature"
+                    }
+                ]
+            }
+        },
+        "android.hardware.fingerprint": {
+            "version": "36.1-r1",
+            "symbols": [
+                "FingerprintManager",
+                "FingerprintManager.AuthenticationResult",
+                "FingerprintManager.AuthenticationResult.getCryptoObject",
+                "FingerprintManager.CryptoObject",
+                "FingerprintManager.CryptoObject.getCipher",
+                "FingerprintManager.CryptoObject.getMac",
+                "FingerprintManager.CryptoObject.getSignature",
+                "FingerprintManager.authenticate"
+            ],
+            "types": {
+                "FingerprintManager": [],
+                "FingerprintManager.AuthenticationResult": [],
+                "FingerprintManager.CryptoObject": []
+            },
+            "returns": {
+                "FingerprintManager.AuthenticationResult.getCryptoObject": [
+                    {
+                        "module": "android.hardware.fingerprint",
+                        "name": "FingerprintManager.CryptoObject"
+                    }
+                ],
+                "FingerprintManager.CryptoObject.getCipher": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Cipher"
+                    }
+                ],
+                "FingerprintManager.CryptoObject.getMac": [
+                    {
+                        "module": "javax.crypto",
+                        "name": "Mac"
+                    }
+                ],
+                "FingerprintManager.CryptoObject.getSignature": [
+                    {
+                        "module": "java.security",
+                        "name": "Signature"
+                    }
+                ]
+            }
+        },
+        "android.net": {
+            "version": "37.2-r2",
+            "symbols": [
+                "SSLCertificateSocketFactory",
+                "SSLCertificateSocketFactory.createSocket",
+                "SSLCertificateSocketFactory.getDefault",
+                "SSLCertificateSocketFactory.getDefaultCipherSuites",
+                "SSLCertificateSocketFactory.getInsecure",
+                "SSLCertificateSocketFactory.getNpnSelectedProtocol",
+                "SSLCertificateSocketFactory.getSupportedCipherSuites",
+                "SSLCertificateSocketFactory.setHostname",
+                "SSLCertificateSocketFactory.setKeyManagers",
+                "SSLCertificateSocketFactory.setNpnProtocols",
+                "SSLCertificateSocketFactory.setTrustManagers",
+                "SSLCertificateSocketFactory.setUseSessionTickets",
+                "SSLSessionCache"
+            ],
+            "types": {
+                "SSLCertificateSocketFactory": [
+                    {
+                        "module": "javax.net.ssl",
+                        "name": "SSLSocketFactory"
+                    }
+                ],
+                "SSLSessionCache": []
+            },
+            "returns": {
+                "SSLCertificateSocketFactory.createSocket": [
+                    {
+                        "module": "java.net",
+                        "name": "Socket"
+                    }
+                ],
+                "SSLCertificateSocketFactory.getInsecure": [
+                    {
+                        "module": "javax.net.ssl",
+                        "name": "SSLSocketFactory"
+                    }
+                ]
+            }
+        },
+        "android.net.http": {
+            "version": "37.2-r2",
+            "symbols": [
+                "SslCertificate",
+                "SslCertificate.DName",
+                "SslCertificate.DName.getCName",
+                "SslCertificate.DName.getDName",
+                "SslCertificate.DName.getOName",
+                "SslCertificate.DName.getUName",
+                "SslCertificate.getIssuedBy",
+                "SslCertificate.getIssuedTo",
+                "SslCertificate.getValidNotAfter",
+                "SslCertificate.getValidNotAfterDate",
+                "SslCertificate.getValidNotBefore",
+                "SslCertificate.getValidNotBeforeDate",
+                "SslCertificate.getX509Certificate",
+                "SslCertificate.restoreState",
+                "SslCertificate.saveState",
+                "SslCertificate.toString",
+                "SslError",
+                "SslError.SSL_DATE_INVALID",
+                "SslError.SSL_EXPIRED",
+                "SslError.SSL_IDMISMATCH",
+                "SslError.SSL_INVALID",
+                "SslError.SSL_MAX_ERROR",
+                "SslError.SSL_NOTYETVALID",
+                "SslError.SSL_UNTRUSTED",
+                "SslError.addError",
+                "SslError.getCertificate",
+                "SslError.getPrimaryError",
+                "SslError.getUrl",
+                "SslError.hasError",
+                "SslError.toString",
+                "X509TrustManagerExtensions",
+                "X509TrustManagerExtensions.checkServerTrusted",
+                "X509TrustManagerExtensions.isSameTrustConfiguration",
+                "X509TrustManagerExtensions.isUserAddedCertificate",
+                "X509TrustManagerExtensions.setNetworkSecurityPolicy"
+            ],
+            "types": {
+                "SslCertificate": [],
+                "SslCertificate.DName": [],
+                "SslError": [],
+                "X509TrustManagerExtensions": []
+            },
+            "returns": {
+                "SslCertificate.DName.getCName": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.DName.getDName": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.DName.getOName": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.DName.getUName": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.getIssuedBy": [
+                    {
+                        "module": "android.net.http",
+                        "name": "SslCertificate.DName"
+                    }
+                ],
+                "SslCertificate.getIssuedTo": [
+                    {
+                        "module": "android.net.http",
+                        "name": "SslCertificate.DName"
+                    }
+                ],
+                "SslCertificate.getValidNotAfter": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.getValidNotAfterDate": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "SslCertificate.getValidNotBefore": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslCertificate.getValidNotBeforeDate": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "SslCertificate.getX509Certificate": [
+                    {
+                        "module": "java.security.cert",
+                        "name": "X509Certificate"
+                    }
+                ],
+                "SslCertificate.restoreState": [
+                    {
+                        "module": "android.net.http",
+                        "name": "SslCertificate"
+                    }
+                ],
+                "SslCertificate.saveState": [
+                    {
+                        "module": "android.os",
+                        "name": "Bundle"
+                    }
+                ],
+                "SslCertificate.toString": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslError.getCertificate": [
+                    {
+                        "module": "android.net.http",
+                        "name": "SslCertificate"
+                    }
+                ],
+                "SslError.getUrl": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "SslError.toString": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "X509TrustManagerExtensions.checkServerTrusted": [
+                    {
+                        "module": "java.util",
+                        "name": "List"
+                    }
+                ]
+            },
+            "values": {
+                "SslError.SSL_DATE_INVALID": 4,
+                "SslError.SSL_EXPIRED": 1,
+                "SslError.SSL_IDMISMATCH": 2,
+                "SslError.SSL_INVALID": 5,
+                "SslError.SSL_MAX_ERROR": 6,
+                "SslError.SSL_NOTYETVALID": 0,
+                "SslError.SSL_UNTRUSTED": 3
+            }
+        },
+        "android.security": {
+            "version": "37.2-r2",
+            "symbols": [
+                "AttestedKeyPair",
+                "AttestedKeyPair.getAttestationRecord",
+                "AttestedKeyPair.getKeyPair",
+                "KeyChain",
+                "KeyChain.ACTION_KEYCHAIN_CHANGED",
+                "KeyChain.ACTION_KEY_ACCESS_CHANGED",
+                "KeyChain.ACTION_STORAGE_CHANGED",
+                "KeyChain.ACTION_TRUST_STORE_CHANGED",
+                "KeyChain.EXTRA_CERTIFICATE",
+                "KeyChain.EXTRA_KEY_ACCESSIBLE",
+                "KeyChain.EXTRA_KEY_ALIAS",
+                "KeyChain.EXTRA_NAME",
+                "KeyChain.EXTRA_PKCS12",
+                "KeyChain.KEY_ALIAS_SELECTION_DENIED",
+                "KeyChain.choosePrivateKeyAlias",
+                "KeyChain.createInstallIntent",
+                "KeyChain.createManageCredentialsIntent",
+                "KeyChain.getCertificateChain",
+                "KeyChain.getCredentialManagementAppPolicy",
+                "KeyChain.getPrivateKey",
+                "KeyChain.isBoundKeyAlgorithm",
+                "KeyChain.isCredentialManagementApp",
+                "KeyChain.isKeyAlgorithmSupported",
+                "KeyChain.removeCredentialManagementApp",
+                "KeyChainManager",
+                "KeyChainManager.KEYPAIR_SCOPE_DEVICE",
+                "KeyChainManager.KEYPAIR_SCOPE_USER",
+                "KeyChainManager.getCertificateChain",
+                "KeyChainManager.getGrantedKeyPairs",
+                "KeyChainManager.getPrivateKey",
+                "KeyPairGeneratorSpec",
+                "KeyPairGeneratorSpec.Builder",
+                "KeyPairGeneratorSpec.Builder.build",
+                "KeyPairGeneratorSpec.Builder.setAlgorithmParameterSpec",
+                "KeyPairGeneratorSpec.Builder.setAlias",
+                "KeyPairGeneratorSpec.Builder.setEncryptionRequired",
+                "KeyPairGeneratorSpec.Builder.setEndDate",
+                "KeyPairGeneratorSpec.Builder.setKeySize",
+                "KeyPairGeneratorSpec.Builder.setKeyType",
+                "KeyPairGeneratorSpec.Builder.setSerialNumber",
+                "KeyPairGeneratorSpec.Builder.setStartDate",
+                "KeyPairGeneratorSpec.Builder.setSubject",
+                "KeyPairGeneratorSpec.getAlgorithmParameterSpec",
+                "KeyPairGeneratorSpec.getContext",
+                "KeyPairGeneratorSpec.getEndDate",
+                "KeyPairGeneratorSpec.getKeySize",
+                "KeyPairGeneratorSpec.getKeyType",
+                "KeyPairGeneratorSpec.getKeystoreAlias",
+                "KeyPairGeneratorSpec.getSerialNumber",
+                "KeyPairGeneratorSpec.getStartDate",
+                "KeyPairGeneratorSpec.getSubjectDN",
+                "KeyPairGeneratorSpec.isEncryptionRequired",
+                "KeyStoreParameter",
+                "KeyStoreParameter.Builder",
+                "KeyStoreParameter.Builder.build",
+                "KeyStoreParameter.Builder.setEncryptionRequired",
+                "KeyStoreParameter.isEncryptionRequired",
+                "NetworkSecurityPolicy",
+                "NetworkSecurityPolicy.Builder",
+                "NetworkSecurityPolicy.Builder.addDomainConfig",
+                "NetworkSecurityPolicy.Builder.build",
+                "NetworkSecurityPolicy.Builder.setBaseConfig",
+                "NetworkSecurityPolicy.Builder.setLocalhostConfig",
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_DISABLED",
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_ENABLED",
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC",
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_REQUIRED",
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_UNKNOWN",
+                "NetworkSecurityPolicy.getDomainEncryptionMode",
+                "NetworkSecurityPolicy.getInstance",
+                "NetworkSecurityPolicy.isCertificateTransparencyVerificationRequired",
+                "NetworkSecurityPolicy.isCleartextTrafficPermitted"
+            ],
+            "types": {
+                "AttestedKeyPair": [],
+                "KeyChain": [],
+                "KeyChainManager": [],
+                "KeyPairGeneratorSpec": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "AlgorithmParameterSpec"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder": [],
+                "KeyStoreParameter": [
+                    {
+                        "module": "java.security",
+                        "name": "KeyStore.ProtectionParameter"
+                    }
+                ],
+                "KeyStoreParameter.Builder": [],
+                "NetworkSecurityPolicy": [],
+                "NetworkSecurityPolicy.Builder": []
+            },
+            "returns": {
+                "AttestedKeyPair.getAttestationRecord": [
+                    {
+                        "module": "java.util",
+                        "name": "List"
+                    }
+                ],
+                "AttestedKeyPair.getKeyPair": [
+                    {
+                        "module": "java.security",
+                        "name": "KeyPair"
+                    }
+                ],
+                "KeyChain.createInstallIntent": [
+                    {
+                        "module": "android.content",
+                        "name": "Intent"
+                    }
+                ],
+                "KeyChain.createManageCredentialsIntent": [
+                    {
+                        "module": "android.content",
+                        "name": "Intent"
+                    }
+                ],
+                "KeyChain.getPrivateKey": [
+                    {
+                        "module": "java.security",
+                        "name": "PrivateKey"
+                    }
+                ],
+                "KeyChainManager.getCertificateChain": [
+                    {
+                        "module": "java.util",
+                        "name": "List"
+                    }
+                ],
+                "KeyChainManager.getGrantedKeyPairs": [
+                    {
+                        "module": "java.util",
+                        "name": "List"
+                    }
+                ],
+                "KeyChainManager.getPrivateKey": [
+                    {
+                        "module": "java.security",
+                        "name": "PrivateKey"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.build": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setAlgorithmParameterSpec": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setAlias": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setEncryptionRequired": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setEndDate": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setKeySize": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setKeyType": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setSerialNumber": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setStartDate": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.Builder.setSubject": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyPairGeneratorSpec.Builder"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getAlgorithmParameterSpec": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "AlgorithmParameterSpec"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getContext": [
+                    {
+                        "module": "android.content",
+                        "name": "Context"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getEndDate": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getKeyType": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getKeystoreAlias": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getSerialNumber": [
+                    {
+                        "module": "java.math",
+                        "name": "BigInteger"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getStartDate": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyPairGeneratorSpec.getSubjectDN": [
+                    {
+                        "module": "javax.security.auth.x500",
+                        "name": "X500Principal"
+                    }
+                ],
+                "KeyStoreParameter.Builder.build": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyStoreParameter"
+                    }
+                ],
+                "KeyStoreParameter.Builder.setEncryptionRequired": [
+                    {
+                        "module": "android.security",
+                        "name": "KeyStoreParameter.Builder"
+                    }
+                ],
+                "NetworkSecurityPolicy.Builder.addDomainConfig": [
+                    {
+                        "module": "android.security",
+                        "name": "NetworkSecurityPolicy.Builder"
+                    }
+                ],
+                "NetworkSecurityPolicy.Builder.build": [
+                    {
+                        "module": "android.security",
+                        "name": "NetworkSecurityPolicy"
+                    }
+                ],
+                "NetworkSecurityPolicy.Builder.setBaseConfig": [
+                    {
+                        "module": "android.security",
+                        "name": "NetworkSecurityPolicy.Builder"
+                    }
+                ],
+                "NetworkSecurityPolicy.Builder.setLocalhostConfig": [
+                    {
+                        "module": "android.security",
+                        "name": "NetworkSecurityPolicy.Builder"
+                    }
+                ],
+                "NetworkSecurityPolicy.getInstance": [
+                    {
+                        "module": "android.security",
+                        "name": "NetworkSecurityPolicy"
+                    }
+                ]
+            },
+            "fields": {
+                "KeyChain.ACTION_KEYCHAIN_CHANGED": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.ACTION_KEY_ACCESS_CHANGED": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.ACTION_STORAGE_CHANGED": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.ACTION_TRUST_STORE_CHANGED": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.EXTRA_CERTIFICATE": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.EXTRA_KEY_ACCESSIBLE": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.EXTRA_KEY_ALIAS": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.EXTRA_NAME": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.EXTRA_PKCS12": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyChain.KEY_ALIAS_SELECTION_DENIED": {
+                    "module": "java.lang",
+                    "name": "String"
+                }
+            },
+            "values": {
+                "KeyChain.ACTION_KEYCHAIN_CHANGED": "android.security.action.KEYCHAIN_CHANGED",
+                "KeyChain.ACTION_KEY_ACCESS_CHANGED": "android.security.action.KEY_ACCESS_CHANGED",
+                "KeyChain.ACTION_STORAGE_CHANGED": "android.security.STORAGE_CHANGED",
+                "KeyChain.ACTION_TRUST_STORE_CHANGED": "android.security.action.TRUST_STORE_CHANGED",
+                "KeyChain.EXTRA_CERTIFICATE": "CERT",
+                "KeyChain.EXTRA_KEY_ACCESSIBLE": "android.security.extra.KEY_ACCESSIBLE",
+                "KeyChain.EXTRA_KEY_ALIAS": "android.security.extra.KEY_ALIAS",
+                "KeyChain.EXTRA_NAME": "name",
+                "KeyChain.EXTRA_PKCS12": "PKCS12",
+                "KeyChain.KEY_ALIAS_SELECTION_DENIED": "android:alias-selection-denied",
+                "KeyChainManager.KEYPAIR_SCOPE_DEVICE": 1,
+                "KeyChainManager.KEYPAIR_SCOPE_USER": 2,
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_DISABLED": 1,
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_ENABLED": 3,
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_OPPORTUNISTIC": 2,
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_REQUIRED": 4,
+                "NetworkSecurityPolicy.DOMAIN_ENCRYPTION_MODE_UNKNOWN": 0
+            }
+        },
+        "android.security.keystore": {
+            "version": "37.2-r2",
+            "symbols": [
+                "KeyGenParameterSpec",
+                "KeyGenParameterSpec.Builder",
+                "KeyGenParameterSpec.Builder.build",
+                "KeyGenParameterSpec.Builder.setAlgorithmParameterSpec",
+                "KeyGenParameterSpec.Builder.setAttestKeyAlias",
+                "KeyGenParameterSpec.Builder.setAttestationChallenge",
+                "KeyGenParameterSpec.Builder.setBlockModes",
+                "KeyGenParameterSpec.Builder.setCertificateNotAfter",
+                "KeyGenParameterSpec.Builder.setCertificateNotBefore",
+                "KeyGenParameterSpec.Builder.setCertificateSerialNumber",
+                "KeyGenParameterSpec.Builder.setCertificateSubject",
+                "KeyGenParameterSpec.Builder.setDevicePropertiesAttestationIncluded",
+                "KeyGenParameterSpec.Builder.setDigests",
+                "KeyGenParameterSpec.Builder.setEncryptionPaddings",
+                "KeyGenParameterSpec.Builder.setInvalidatedByBiometricEnrollment",
+                "KeyGenParameterSpec.Builder.setIsStrongBoxBacked",
+                "KeyGenParameterSpec.Builder.setKeySize",
+                "KeyGenParameterSpec.Builder.setKeyValidityEnd",
+                "KeyGenParameterSpec.Builder.setKeyValidityForConsumptionEnd",
+                "KeyGenParameterSpec.Builder.setKeyValidityForOriginationEnd",
+                "KeyGenParameterSpec.Builder.setKeyValidityStart",
+                "KeyGenParameterSpec.Builder.setMaxUsageCount",
+                "KeyGenParameterSpec.Builder.setMgf1Digests",
+                "KeyGenParameterSpec.Builder.setRandomizedEncryptionRequired",
+                "KeyGenParameterSpec.Builder.setSignaturePaddings",
+                "KeyGenParameterSpec.Builder.setUnlockedDeviceRequired",
+                "KeyGenParameterSpec.Builder.setUserAuthenticationParameters",
+                "KeyGenParameterSpec.Builder.setUserAuthenticationRequired",
+                "KeyGenParameterSpec.Builder.setUserAuthenticationValidWhileOnBody",
+                "KeyGenParameterSpec.Builder.setUserAuthenticationValidityDurationSeconds",
+                "KeyGenParameterSpec.Builder.setUserConfirmationRequired",
+                "KeyGenParameterSpec.Builder.setUserPresenceRequired",
+                "KeyGenParameterSpec.getAlgorithmParameterSpec",
+                "KeyGenParameterSpec.getAttestKeyAlias",
+                "KeyGenParameterSpec.getAttestationChallenge",
+                "KeyGenParameterSpec.getBlockModes",
+                "KeyGenParameterSpec.getCertificateNotAfter",
+                "KeyGenParameterSpec.getCertificateNotBefore",
+                "KeyGenParameterSpec.getCertificateSerialNumber",
+                "KeyGenParameterSpec.getCertificateSubject",
+                "KeyGenParameterSpec.getDigests",
+                "KeyGenParameterSpec.getEncryptionPaddings",
+                "KeyGenParameterSpec.getKeySize",
+                "KeyGenParameterSpec.getKeyValidityForConsumptionEnd",
+                "KeyGenParameterSpec.getKeyValidityForOriginationEnd",
+                "KeyGenParameterSpec.getKeyValidityStart",
+                "KeyGenParameterSpec.getKeystoreAlias",
+                "KeyGenParameterSpec.getMaxUsageCount",
+                "KeyGenParameterSpec.getMgf1Digests",
+                "KeyGenParameterSpec.getPurposes",
+                "KeyGenParameterSpec.getSignaturePaddings",
+                "KeyGenParameterSpec.getUserAuthenticationType",
+                "KeyGenParameterSpec.getUserAuthenticationValidityDurationSeconds",
+                "KeyGenParameterSpec.isDevicePropertiesAttestationIncluded",
+                "KeyGenParameterSpec.isDigestsSpecified",
+                "KeyGenParameterSpec.isInvalidatedByBiometricEnrollment",
+                "KeyGenParameterSpec.isMgf1DigestsSpecified",
+                "KeyGenParameterSpec.isRandomizedEncryptionRequired",
+                "KeyGenParameterSpec.isStrongBoxBacked",
+                "KeyGenParameterSpec.isUnlockedDeviceRequired",
+                "KeyGenParameterSpec.isUserAuthenticationRequired",
+                "KeyGenParameterSpec.isUserAuthenticationValidWhileOnBody",
+                "KeyGenParameterSpec.isUserConfirmationRequired",
+                "KeyGenParameterSpec.isUserPresenceRequired",
+                "KeyInfo",
+                "KeyInfo.getBlockModes",
+                "KeyInfo.getDigests",
+                "KeyInfo.getEncryptionPaddings",
+                "KeyInfo.getKeySize",
+                "KeyInfo.getKeyValidityForConsumptionEnd",
+                "KeyInfo.getKeyValidityForOriginationEnd",
+                "KeyInfo.getKeyValidityStart",
+                "KeyInfo.getKeystoreAlias",
+                "KeyInfo.getOrigin",
+                "KeyInfo.getPurposes",
+                "KeyInfo.getRemainingUsageCount",
+                "KeyInfo.getSecurityLevel",
+                "KeyInfo.getSignaturePaddings",
+                "KeyInfo.getUserAuthenticationType",
+                "KeyInfo.getUserAuthenticationValidityDurationSeconds",
+                "KeyInfo.isInsideSecureHardware",
+                "KeyInfo.isInvalidatedByBiometricEnrollment",
+                "KeyInfo.isTrustedUserPresenceRequired",
+                "KeyInfo.isUnlockedDeviceRequired",
+                "KeyInfo.isUserAuthenticationRequired",
+                "KeyInfo.isUserAuthenticationRequirementEnforcedBySecureHardware",
+                "KeyInfo.isUserAuthenticationValidWhileOnBody",
+                "KeyInfo.isUserConfirmationRequired",
+                "KeyProperties",
+                "KeyProperties.AUTH_BIOMETRIC_STRONG",
+                "KeyProperties.AUTH_DEVICE_CREDENTIAL",
+                "KeyProperties.BLOCK_MODE_CBC",
+                "KeyProperties.BLOCK_MODE_CTR",
+                "KeyProperties.BLOCK_MODE_ECB",
+                "KeyProperties.BLOCK_MODE_GCM",
+                "KeyProperties.DIGEST_MD5",
+                "KeyProperties.DIGEST_NONE",
+                "KeyProperties.DIGEST_SHA1",
+                "KeyProperties.DIGEST_SHA224",
+                "KeyProperties.DIGEST_SHA256",
+                "KeyProperties.DIGEST_SHA384",
+                "KeyProperties.DIGEST_SHA512",
+                "KeyProperties.ENCRYPTION_PADDING_NONE",
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7",
+                "KeyProperties.ENCRYPTION_PADDING_RSA_OAEP",
+                "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1",
+                "KeyProperties.KEY_ALGORITHM_3DES",
+                "KeyProperties.KEY_ALGORITHM_AES",
+                "KeyProperties.KEY_ALGORITHM_EC",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA1",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA224",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA256",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA384",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA512",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_65",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_87",
+                "KeyProperties.KEY_ALGORITHM_RSA",
+                "KeyProperties.ORIGIN_GENERATED",
+                "KeyProperties.ORIGIN_IMPORTED",
+                "KeyProperties.ORIGIN_SECURELY_IMPORTED",
+                "KeyProperties.ORIGIN_UNKNOWN",
+                "KeyProperties.PURPOSE_AGREE_KEY",
+                "KeyProperties.PURPOSE_ATTEST_KEY",
+                "KeyProperties.PURPOSE_DECRYPT",
+                "KeyProperties.PURPOSE_ENCRYPT",
+                "KeyProperties.PURPOSE_SIGN",
+                "KeyProperties.PURPOSE_VERIFY",
+                "KeyProperties.PURPOSE_WRAP_KEY",
+                "KeyProperties.SECURITY_LEVEL_SOFTWARE",
+                "KeyProperties.SECURITY_LEVEL_STRONGBOX",
+                "KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT",
+                "KeyProperties.SECURITY_LEVEL_UNKNOWN",
+                "KeyProperties.SECURITY_LEVEL_UNKNOWN_SECURE",
+                "KeyProperties.SIGNATURE_PADDING_RSA_PKCS1",
+                "KeyProperties.SIGNATURE_PADDING_RSA_PSS",
+                "KeyProperties.UNRESTRICTED_USAGE_COUNT",
+                "KeyProtection",
+                "KeyProtection.Builder",
+                "KeyProtection.Builder.build",
+                "KeyProtection.Builder.setBlockModes",
+                "KeyProtection.Builder.setDigests",
+                "KeyProtection.Builder.setEncryptionPaddings",
+                "KeyProtection.Builder.setInvalidatedByBiometricEnrollment",
+                "KeyProtection.Builder.setIsStrongBoxBacked",
+                "KeyProtection.Builder.setKeyValidityEnd",
+                "KeyProtection.Builder.setKeyValidityForConsumptionEnd",
+                "KeyProtection.Builder.setKeyValidityForOriginationEnd",
+                "KeyProtection.Builder.setKeyValidityStart",
+                "KeyProtection.Builder.setMaxUsageCount",
+                "KeyProtection.Builder.setMgf1Digests",
+                "KeyProtection.Builder.setRandomizedEncryptionRequired",
+                "KeyProtection.Builder.setSignaturePaddings",
+                "KeyProtection.Builder.setUnlockedDeviceRequired",
+                "KeyProtection.Builder.setUserAuthenticationParameters",
+                "KeyProtection.Builder.setUserAuthenticationRequired",
+                "KeyProtection.Builder.setUserAuthenticationValidWhileOnBody",
+                "KeyProtection.Builder.setUserAuthenticationValidityDurationSeconds",
+                "KeyProtection.Builder.setUserConfirmationRequired",
+                "KeyProtection.Builder.setUserPresenceRequired",
+                "KeyProtection.getBlockModes",
+                "KeyProtection.getDigests",
+                "KeyProtection.getEncryptionPaddings",
+                "KeyProtection.getKeyValidityForConsumptionEnd",
+                "KeyProtection.getKeyValidityForOriginationEnd",
+                "KeyProtection.getKeyValidityStart",
+                "KeyProtection.getMaxUsageCount",
+                "KeyProtection.getMgf1Digests",
+                "KeyProtection.getPurposes",
+                "KeyProtection.getSignaturePaddings",
+                "KeyProtection.getUserAuthenticationType",
+                "KeyProtection.getUserAuthenticationValidityDurationSeconds",
+                "KeyProtection.isDigestsSpecified",
+                "KeyProtection.isInvalidatedByBiometricEnrollment",
+                "KeyProtection.isMgf1DigestsSpecified",
+                "KeyProtection.isRandomizedEncryptionRequired",
+                "KeyProtection.isUnlockedDeviceRequired",
+                "KeyProtection.isUserAuthenticationRequired",
+                "KeyProtection.isUserAuthenticationValidWhileOnBody",
+                "KeyProtection.isUserConfirmationRequired",
+                "KeyProtection.isUserPresenceRequired",
+                "KeyStoreManager",
+                "KeyStoreManager.MODULE_HASH",
+                "KeyStoreManager.getGrantedCertificateChainFromId",
+                "KeyStoreManager.getGrantedKeyFromId",
+                "KeyStoreManager.getGrantedKeyPairFromId",
+                "KeyStoreManager.getSupplementaryAttestationInfo",
+                "KeyStoreManager.grantKeyAccess",
+                "KeyStoreManager.revokeKeyAccess",
+                "WrappedKeyEntry",
+                "WrappedKeyEntry.getAlgorithmParameterSpec",
+                "WrappedKeyEntry.getTransformation",
+                "WrappedKeyEntry.getWrappedKeyBytes",
+                "WrappedKeyEntry.getWrappingKeyAlias"
+            ],
+            "types": {
+                "KeyGenParameterSpec": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "AlgorithmParameterSpec"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder": [],
+                "KeyInfo": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "KeySpec"
+                    }
+                ],
+                "KeyProperties": [],
+                "KeyProtection": [
+                    {
+                        "module": "java.security",
+                        "name": "KeyStore.ProtectionParameter"
+                    }
+                ],
+                "KeyProtection.Builder": [],
+                "KeyStoreManager": [],
+                "WrappedKeyEntry": [
+                    {
+                        "module": "java.security",
+                        "name": "KeyStore.Entry"
+                    }
+                ]
+            },
+            "returns": {
+                "KeyGenParameterSpec.Builder.build": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setAlgorithmParameterSpec": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setAttestKeyAlias": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setAttestationChallenge": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setBlockModes": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setCertificateNotAfter": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setCertificateNotBefore": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setCertificateSerialNumber": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setCertificateSubject": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setDevicePropertiesAttestationIncluded": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setDigests": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setEncryptionPaddings": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setInvalidatedByBiometricEnrollment": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setIsStrongBoxBacked": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setKeySize": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setKeyValidityEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setKeyValidityForConsumptionEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setKeyValidityForOriginationEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setKeyValidityStart": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setMaxUsageCount": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setMgf1Digests": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setRandomizedEncryptionRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setSignaturePaddings": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUnlockedDeviceRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserAuthenticationParameters": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserAuthenticationRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserAuthenticationValidWhileOnBody": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserAuthenticationValidityDurationSeconds": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserConfirmationRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.Builder.setUserPresenceRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyGenParameterSpec.Builder"
+                    }
+                ],
+                "KeyGenParameterSpec.getAlgorithmParameterSpec": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "AlgorithmParameterSpec"
+                    }
+                ],
+                "KeyGenParameterSpec.getAttestKeyAlias": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "KeyGenParameterSpec.getCertificateNotAfter": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyGenParameterSpec.getCertificateNotBefore": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyGenParameterSpec.getCertificateSerialNumber": [
+                    {
+                        "module": "java.math",
+                        "name": "BigInteger"
+                    }
+                ],
+                "KeyGenParameterSpec.getCertificateSubject": [
+                    {
+                        "module": "javax.security.auth.x500",
+                        "name": "X500Principal"
+                    }
+                ],
+                "KeyGenParameterSpec.getKeyValidityForConsumptionEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyGenParameterSpec.getKeyValidityForOriginationEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyGenParameterSpec.getKeyValidityStart": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyGenParameterSpec.getKeystoreAlias": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "KeyGenParameterSpec.getMgf1Digests": [
+                    {
+                        "module": "java.util",
+                        "name": "Set"
+                    }
+                ],
+                "KeyInfo.getKeyValidityForConsumptionEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyInfo.getKeyValidityForOriginationEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyInfo.getKeyValidityStart": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyInfo.getKeystoreAlias": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "KeyProtection.Builder.build": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection"
+                    }
+                ],
+                "KeyProtection.Builder.setBlockModes": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setDigests": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setEncryptionPaddings": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setInvalidatedByBiometricEnrollment": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setIsStrongBoxBacked": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setKeyValidityEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setKeyValidityForConsumptionEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setKeyValidityForOriginationEnd": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setKeyValidityStart": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setMaxUsageCount": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setMgf1Digests": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setRandomizedEncryptionRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setSignaturePaddings": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUnlockedDeviceRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserAuthenticationParameters": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserAuthenticationRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserAuthenticationValidWhileOnBody": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserAuthenticationValidityDurationSeconds": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserConfirmationRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.Builder.setUserPresenceRequired": [
+                    {
+                        "module": "android.security.keystore",
+                        "name": "KeyProtection.Builder"
+                    }
+                ],
+                "KeyProtection.getKeyValidityForConsumptionEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyProtection.getKeyValidityForOriginationEnd": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyProtection.getKeyValidityStart": [
+                    {
+                        "module": "java.util",
+                        "name": "Date"
+                    }
+                ],
+                "KeyProtection.getMgf1Digests": [
+                    {
+                        "module": "java.util",
+                        "name": "Set"
+                    }
+                ],
+                "KeyStoreManager.getGrantedCertificateChainFromId": [
+                    {
+                        "module": "java.util",
+                        "name": "List"
+                    }
+                ],
+                "KeyStoreManager.getGrantedKeyFromId": [
+                    {
+                        "module": "java.security",
+                        "name": "Key"
+                    }
+                ],
+                "KeyStoreManager.getGrantedKeyPairFromId": [
+                    {
+                        "module": "java.security",
+                        "name": "KeyPair"
+                    }
+                ],
+                "WrappedKeyEntry.getAlgorithmParameterSpec": [
+                    {
+                        "module": "java.security.spec",
+                        "name": "AlgorithmParameterSpec"
+                    }
+                ],
+                "WrappedKeyEntry.getTransformation": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "WrappedKeyEntry.getWrappingKeyAlias": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ]
+            },
+            "fields": {
+                "KeyProperties.BLOCK_MODE_CBC": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.BLOCK_MODE_CTR": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.BLOCK_MODE_ECB": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.BLOCK_MODE_GCM": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_MD5": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_NONE": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_SHA1": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_SHA224": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_SHA256": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_SHA384": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.DIGEST_SHA512": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_NONE": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_RSA_OAEP": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_3DES": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_AES": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_EC": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA1": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA224": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA256": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA384": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA512": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_65": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_87": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.KEY_ALGORITHM_RSA": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.SIGNATURE_PADDING_RSA_PKCS1": {
+                    "module": "java.lang",
+                    "name": "String"
+                },
+                "KeyProperties.SIGNATURE_PADDING_RSA_PSS": {
+                    "module": "java.lang",
+                    "name": "String"
+                }
+            },
+            "values": {
+                "KeyProperties.AUTH_BIOMETRIC_STRONG": 2,
+                "KeyProperties.AUTH_DEVICE_CREDENTIAL": 1,
+                "KeyProperties.BLOCK_MODE_CBC": "CBC",
+                "KeyProperties.BLOCK_MODE_CTR": "CTR",
+                "KeyProperties.BLOCK_MODE_ECB": "ECB",
+                "KeyProperties.BLOCK_MODE_GCM": "GCM",
+                "KeyProperties.DIGEST_MD5": "MD5",
+                "KeyProperties.DIGEST_NONE": "NONE",
+                "KeyProperties.DIGEST_SHA1": "SHA-1",
+                "KeyProperties.DIGEST_SHA224": "SHA-224",
+                "KeyProperties.DIGEST_SHA256": "SHA-256",
+                "KeyProperties.DIGEST_SHA384": "SHA-384",
+                "KeyProperties.DIGEST_SHA512": "SHA-512",
+                "KeyProperties.ENCRYPTION_PADDING_NONE": "NoPadding",
+                "KeyProperties.ENCRYPTION_PADDING_PKCS7": "PKCS7Padding",
+                "KeyProperties.ENCRYPTION_PADDING_RSA_OAEP": "OAEPPadding",
+                "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1": "PKCS1Padding",
+                "KeyProperties.KEY_ALGORITHM_3DES": "DESede",
+                "KeyProperties.KEY_ALGORITHM_AES": "AES",
+                "KeyProperties.KEY_ALGORITHM_EC": "EC",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA1": "HmacSHA1",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA224": "HmacSHA224",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA256": "HmacSHA256",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA384": "HmacSHA384",
+                "KeyProperties.KEY_ALGORITHM_HMAC_SHA512": "HmacSHA512",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA": "ML-DSA",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_65": "ML-DSA-65",
+                "KeyProperties.KEY_ALGORITHM_ML_DSA_87": "ML-DSA-87",
+                "KeyProperties.KEY_ALGORITHM_RSA": "RSA",
+                "KeyProperties.ORIGIN_GENERATED": 1,
+                "KeyProperties.ORIGIN_IMPORTED": 2,
+                "KeyProperties.ORIGIN_SECURELY_IMPORTED": 8,
+                "KeyProperties.ORIGIN_UNKNOWN": 4,
+                "KeyProperties.PURPOSE_AGREE_KEY": 64,
+                "KeyProperties.PURPOSE_ATTEST_KEY": 128,
+                "KeyProperties.PURPOSE_DECRYPT": 2,
+                "KeyProperties.PURPOSE_ENCRYPT": 1,
+                "KeyProperties.PURPOSE_SIGN": 4,
+                "KeyProperties.PURPOSE_VERIFY": 8,
+                "KeyProperties.PURPOSE_WRAP_KEY": 32,
+                "KeyProperties.SECURITY_LEVEL_SOFTWARE": 0,
+                "KeyProperties.SECURITY_LEVEL_STRONGBOX": 2,
+                "KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT": 1,
+                "KeyProperties.SECURITY_LEVEL_UNKNOWN": -2,
+                "KeyProperties.SECURITY_LEVEL_UNKNOWN_SECURE": -1,
+                "KeyProperties.SIGNATURE_PADDING_RSA_PKCS1": "PKCS1",
+                "KeyProperties.SIGNATURE_PADDING_RSA_PSS": "PSS",
+                "KeyProperties.UNRESTRICTED_USAGE_COUNT": -1,
+                "KeyStoreManager.MODULE_HASH": -1879047468
+            },
+            "varargs": {
+                "KeyGenParameterSpec.Builder.setBlockModes": 1,
+                "KeyGenParameterSpec.Builder.setDigests": 1,
+                "KeyGenParameterSpec.Builder.setEncryptionPaddings": 1,
+                "KeyGenParameterSpec.Builder.setMgf1Digests": 1,
+                "KeyGenParameterSpec.Builder.setSignaturePaddings": 1,
+                "KeyProtection.Builder.setBlockModes": 1,
+                "KeyProtection.Builder.setDigests": 1,
+                "KeyProtection.Builder.setEncryptionPaddings": 1,
+                "KeyProtection.Builder.setMgf1Digests": 1,
+                "KeyProtection.Builder.setSignaturePaddings": 1
+            }
+        },
+        "android.security.net.config": {
+            "version": "37.2-r2",
+            "symbols": [
+                "Domain",
+                "Domain.equals",
+                "Domain.getHostname",
+                "Domain.hashCode",
+                "Domain.isLocalhost",
+                "NetworkSecurityConfig",
+                "NetworkSecurityConfig.Builder",
+                "NetworkSecurityConfig.Builder.build",
+                "NetworkSecurityConfig.Builder.setCertificateTransparencyVerificationRequired",
+                "NetworkSecurityConfig.Builder.setCleartextTrafficPermitted",
+                "NetworkSecurityConfig.Builder.setDomainEncryptionMode",
+                "NetworkSecurityConfig.createBaseConfig",
+                "NetworkSecurityConfig.createLocalhostConfig",
+                "NetworkSecurityConfig.getDomainEncryptionMode",
+                "NetworkSecurityConfig.isCertificateTransparencyVerificationRequired",
+                "NetworkSecurityConfig.isCleartextTrafficPermitted"
+            ],
+            "types": {
+                "Domain": [],
+                "NetworkSecurityConfig": [],
+                "NetworkSecurityConfig.Builder": []
+            },
+            "returns": {
+                "Domain.getHostname": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ],
+                "NetworkSecurityConfig.Builder.build": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig"
+                    }
+                ],
+                "NetworkSecurityConfig.Builder.setCertificateTransparencyVerificationRequired": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig.Builder"
+                    }
+                ],
+                "NetworkSecurityConfig.Builder.setCleartextTrafficPermitted": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig.Builder"
+                    }
+                ],
+                "NetworkSecurityConfig.Builder.setDomainEncryptionMode": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig.Builder"
+                    }
+                ],
+                "NetworkSecurityConfig.createBaseConfig": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig"
+                    }
+                ],
+                "NetworkSecurityConfig.createLocalhostConfig": [
+                    {
+                        "module": "android.security.net.config",
+                        "name": "NetworkSecurityConfig"
+                    }
+                ]
+            }
+        },
+        "android.webkit": {
+            "version": "37.2-r2",
+            "symbols": [
+                "ClientCertRequest",
+                "ClientCertRequest.cancel",
+                "ClientCertRequest.getHost",
+                "ClientCertRequest.getKeyTypes",
+                "ClientCertRequest.getPort",
+                "ClientCertRequest.getPrincipals",
+                "ClientCertRequest.ignore",
+                "ClientCertRequest.proceed",
+                "SslErrorHandler",
+                "SslErrorHandler.cancel",
+                "SslErrorHandler.proceed"
+            ],
+            "types": {
+                "ClientCertRequest": [],
+                "SslErrorHandler": [
+                    {
+                        "module": "android.os",
+                        "name": "Handler"
+                    }
+                ]
+            },
+            "returns": {
+                "ClientCertRequest.getHost": [
+                    {
+                        "module": "java.lang",
+                        "name": "String"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+name = "swift"
+# Between a type and its members in catalog names: `AES.GCM.seal`,
+# `SecKeyAlgorithm.rsaSignatureMessagePSSSHA256`.
+separator = "."
+# Symbol graphs describe a module's API; build reads them, scans do not.
+build_files = ["*.symbols.json"]
+
+[grammars]
+swift = ["swift"]

@@ -1,0 +1,257 @@
+{
+    "library": "jsonwebtoken",
+    "version": 3,
+    "tables": {
+        "jws-algorithms": {
+            "strings": {
+                "HS256": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-256",
+                    "hash": "SHA-256"
+                },
+                "HS384": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-384",
+                    "hash": "SHA-384"
+                },
+                "HS512": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC-SHA-512",
+                    "hash": "SHA-512"
+                },
+                "RS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-256"
+                },
+                "RS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-384"
+                },
+                "RS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1",
+                    "hash": "SHA-512"
+                },
+                "PS256": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-256"
+                },
+                "PS384": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-384"
+                },
+                "PS512": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "hash": "SHA-512"
+                },
+                "ES256": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "hash": "SHA-256"
+                },
+                "ES384": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "hash": "SHA-384"
+                },
+                "ES512": {
+                    "primitive": "signature",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "hash": "SHA-512"
+                },
+                "EdDSA": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519",
+                    "note": "jose uses Ed25519 for 'EdDSA'"
+                },
+                "Ed25519": {
+                    "primitive": "signature",
+                    "algorithm": "Ed25519"
+                },
+                "ML-DSA-44": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-44"
+                },
+                "ML-DSA-65": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-65"
+                },
+                "ML-DSA-87": {
+                    "primitive": "signature",
+                    "algorithm": "ML-DSA-87"
+                },
+                "none": {
+                    "algorithm": "none",
+                    "note": "no signature: anyone can forge the token"
+                }
+            }
+        }
+    },
+    "modules": {
+        "jsonwebtoken": {
+            "version": "9.0.10",
+            "symbols": {
+                "DecodeOptions": {
+                    "note": "options for decode"
+                },
+                "JsonWebTokenError": {
+                    "note": "error type"
+                },
+                "Jwt": {
+                    "note": "a decoded token"
+                },
+                "JwtHeader": {
+                    "note": "the header of a token"
+                },
+                "JwtHeader.alg": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "configure",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jws-algorithms"
+                        }
+                    }
+                },
+                "JwtPayload": {
+                    "note": "the claims of a token"
+                },
+                "NotBeforeError": {
+                    "note": "error type"
+                },
+                "SignOptions": {
+                    "note": "options for sign"
+                },
+                "SignOptions.algorithm": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "sign",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "table": "jws-algorithms"
+                        }
+                    }
+                },
+                "TokenExpiredError": {
+                    "note": "error type"
+                },
+                "VerifyOptions": {
+                    "note": "options for verify"
+                },
+                "VerifyOptions.algorithms": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "verify",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "arguments": {
+                        "1": {
+                            "items": {
+                                "table": "jws-algorithms"
+                            }
+                        }
+                    }
+                },
+                "decode": {
+                    "note": "reads a token without verifying its signature"
+                },
+                "sign": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "algorithm": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "operation": "sign",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "curve": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the 'algorithm' option picks the algorithm (HS256 if not given)"
+                },
+                "verify": {
+                    "primitive": [
+                        "mac",
+                        "signature"
+                    ],
+                    "operation": "verify",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "arguments": {
+                        "3": {
+                            "properties": {
+                                "algorithms": {
+                                    "items": {
+                                        "table": "jws-algorithms"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "note": "the 'algorithms' option lists the algorithms it accepts"
+                }
+            }
+        }
+    }
+}

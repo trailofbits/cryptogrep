@@ -1,0 +1,838 @@
+{
+ "metadata": {
+  "formatVersion": {
+   "major": 0,
+   "minor": 6,
+   "patch": 0
+  },
+  "generator": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+ },
+ "module": {
+  "name": "Security",
+  "platform": {
+   "architecture": "arm64",
+   "vendor": "apple",
+   "operatingSystem": {
+    "name": "ios",
+    "minimumVersion": {
+     "major": 27,
+     "minor": 2
+    }
+   }
+  }
+ },
+ "symbols": [
+  {
+   "kind": {
+    "identifier": "swift.class",
+    "displayName": "Class"
+   },
+   "identifier": {
+    "precise": "c:@T@SecTrustRef",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrust"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "class"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrust"
+    }
+   ],
+   "accessLevel": "public",
+   "names": {
+    "title": "SecTrust",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SecTrust"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "class"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrust"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.typealias",
+    "displayName": "Type Alias"
+   },
+   "identifier": {
+    "precise": "c:@T@SecTrustCallback",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrustCallback"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "typealias"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrustCallback"
+    },
+    {
+     "kind": "text",
+     "spelling": " = ("
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrust",
+     "preciseIdentifier": "c:@T@SecTrustRef"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrustResultType",
+     "preciseIdentifier": "c:@E@SecTrustResultType"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Void",
+     "preciseIdentifier": "s:s4Voida"
+    }
+   ],
+   "accessLevel": "public",
+   "names": {
+    "title": "SecTrustCallback",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustCallback"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "typealias"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustCallback"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.func",
+    "displayName": "Function"
+   },
+   "identifier": {
+    "precise": "c:@F@SecTrustEvaluateAsync",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrustEvaluateAsync(_:_:_:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "func"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrustEvaluateAsync"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "trust"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrust",
+     "preciseIdentifier": "c:@T@SecTrustRef"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "queue"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "dispatch_queue_t",
+     "preciseIdentifier": "c:@T@dispatch_queue_t"
+    },
+    {
+     "kind": "text",
+     "spelling": "?, "
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "result"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "attribute",
+     "spelling": "@escaping "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrustCallback",
+     "preciseIdentifier": "c:@T@SecTrustCallback"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "OSStatus",
+     "preciseIdentifier": "c:@T@OSStatus"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "trust",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "trust"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SecTrust",
+        "preciseIdentifier": "c:@T@SecTrustRef"
+       }
+      ]
+     },
+     {
+      "name": "queue",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "queue"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "dispatch_queue_t",
+        "preciseIdentifier": "c:@T@dispatch_queue_t"
+       },
+       {
+        "kind": "text",
+        "spelling": "?"
+       }
+      ]
+     },
+     {
+      "name": "result",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "result"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SecTrustCallback",
+        "preciseIdentifier": "c:@T@SecTrustCallback"
+       }
+      ]
+     }
+    ],
+    "returns": [
+     {
+      "kind": "typeIdentifier",
+      "spelling": "OSStatus",
+      "preciseIdentifier": "c:@T@OSStatus"
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 7,
+      "minor": 0
+     },
+     "deprecated": {
+      "major": 13,
+      "minor": 0
+     },
+     "renamed": "SecTrustEvaluateAsyncWithError(_:_:_:)"
+    }
+   ],
+   "names": {
+    "title": "SecTrustEvaluateAsync(_:_:_:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "func"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustEvaluateAsync"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SecTrust",
+      "preciseIdentifier": "c:@T@SecTrustRef"
+     },
+     {
+      "kind": "text",
+      "spelling": ", "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "dispatch_queue_t",
+      "preciseIdentifier": "c:@T@dispatch_queue_t"
+     },
+     {
+      "kind": "text",
+      "spelling": "?, "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SecTrustCallback",
+      "preciseIdentifier": "c:@T@SecTrustCallback"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "OSStatus",
+      "preciseIdentifier": "c:@T@OSStatus"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.func",
+    "displayName": "Function"
+   },
+   "identifier": {
+    "precise": "c:@F@SecTrustEvaluateAsyncWithError",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrustEvaluateAsyncWithError(_:_:_:)"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "func"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrustEvaluateAsyncWithError"
+    },
+    {
+     "kind": "text",
+     "spelling": "("
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "trust"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrust",
+     "preciseIdentifier": "c:@T@SecTrustRef"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "queue"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "dispatch_queue_t",
+     "preciseIdentifier": "c:@T@dispatch_queue_t"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "externalParam",
+     "spelling": "_"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "internalParam",
+     "spelling": "result"
+    },
+    {
+     "kind": "text",
+     "spelling": ": "
+    },
+    {
+     "kind": "attribute",
+     "spelling": "@escaping "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrustWithErrorCallback",
+     "preciseIdentifier": "c:@T@SecTrustWithErrorCallback"
+    },
+    {
+     "kind": "text",
+     "spelling": ") -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "OSStatus",
+     "preciseIdentifier": "c:@T@OSStatus"
+    }
+   ],
+   "accessLevel": "public",
+   "functionSignature": {
+    "parameters": [
+     {
+      "name": "trust",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "trust"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SecTrust",
+        "preciseIdentifier": "c:@T@SecTrustRef"
+       }
+      ]
+     },
+     {
+      "name": "queue",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "queue"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "dispatch_queue_t",
+        "preciseIdentifier": "c:@T@dispatch_queue_t"
+       }
+      ]
+     },
+     {
+      "name": "result",
+      "declarationFragments": [
+       {
+        "kind": "identifier",
+        "spelling": "result"
+       },
+       {
+        "kind": "text",
+        "spelling": ": "
+       },
+       {
+        "kind": "typeIdentifier",
+        "spelling": "SecTrustWithErrorCallback",
+        "preciseIdentifier": "c:@T@SecTrustWithErrorCallback"
+       }
+      ]
+     }
+    ],
+    "returns": [
+     {
+      "kind": "typeIdentifier",
+      "spelling": "OSStatus",
+      "preciseIdentifier": "c:@T@OSStatus"
+     }
+    ]
+   },
+   "availability": [
+    {
+     "domain": "iOS",
+     "introduced": {
+      "major": 13,
+      "minor": 0
+     }
+    }
+   ],
+   "names": {
+    "title": "SecTrustEvaluateAsyncWithError(_:_:_:)",
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "func"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustEvaluateAsyncWithError"
+     },
+     {
+      "kind": "text",
+      "spelling": "("
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SecTrust",
+      "preciseIdentifier": "c:@T@SecTrustRef"
+     },
+     {
+      "kind": "text",
+      "spelling": ", "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "dispatch_queue_t",
+      "preciseIdentifier": "c:@T@dispatch_queue_t"
+     },
+     {
+      "kind": "text",
+      "spelling": ", "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "SecTrustWithErrorCallback",
+      "preciseIdentifier": "c:@T@SecTrustWithErrorCallback"
+     },
+     {
+      "kind": "text",
+      "spelling": ") -> "
+     },
+     {
+      "kind": "typeIdentifier",
+      "spelling": "OSStatus",
+      "preciseIdentifier": "c:@T@OSStatus"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.enum",
+    "displayName": "Enumeration"
+   },
+   "identifier": {
+    "precise": "c:@E@SecTrustResultType",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrustResultType"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "enum"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrustResultType"
+    }
+   ],
+   "accessLevel": "public",
+   "names": {
+    "title": "SecTrustResultType",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustResultType"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "enum"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustResultType"
+     }
+    ]
+   }
+  },
+  {
+   "kind": {
+    "identifier": "swift.typealias",
+    "displayName": "Type Alias"
+   },
+   "identifier": {
+    "precise": "c:@T@SecTrustWithErrorCallback",
+    "interfaceLanguage": "swift"
+   },
+   "pathComponents": [
+    "SecTrustWithErrorCallback"
+   ],
+   "declarationFragments": [
+    {
+     "kind": "keyword",
+     "spelling": "typealias"
+    },
+    {
+     "kind": "text",
+     "spelling": " "
+    },
+    {
+     "kind": "identifier",
+     "spelling": "SecTrustWithErrorCallback"
+    },
+    {
+     "kind": "text",
+     "spelling": " = ("
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "SecTrust",
+     "preciseIdentifier": "c:@T@SecTrustRef"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Bool",
+     "preciseIdentifier": "s:Sb"
+    },
+    {
+     "kind": "text",
+     "spelling": ", "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "CFError",
+     "preciseIdentifier": "c:@T@CFErrorRef"
+    },
+    {
+     "kind": "text",
+     "spelling": "?) -> "
+    },
+    {
+     "kind": "typeIdentifier",
+     "spelling": "Void",
+     "preciseIdentifier": "s:s4Voida"
+    }
+   ],
+   "accessLevel": "public",
+   "names": {
+    "title": "SecTrustWithErrorCallback",
+    "navigator": [
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustWithErrorCallback"
+     }
+    ],
+    "subHeading": [
+     {
+      "kind": "keyword",
+      "spelling": "typealias"
+     },
+     {
+      "kind": "text",
+      "spelling": " "
+     },
+     {
+      "kind": "identifier",
+      "spelling": "SecTrustWithErrorCallback"
+     }
+    ]
+   }
+  }
+ ],
+ "relationships": [
+  {
+   "kind": "conformsTo",
+   "source": "c:@T@SecTrustRef",
+   "target": "s:SH",
+   "targetFallback": "Swift.Hashable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@T@SecTrustRef",
+   "target": "s:SQ",
+   "targetFallback": "Swift.Equatable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:SY",
+   "targetFallback": "Swift.RawRepresentable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:s8SendableP",
+   "targetFallback": "Swift.Sendable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:SQ",
+   "targetFallback": "Swift.Equatable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:SH",
+   "targetFallback": "Swift.Hashable"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:s16SendableMetatypeP",
+   "targetFallback": "Swift.SendableMetatype"
+  },
+  {
+   "kind": "conformsTo",
+   "source": "c:@E@SecTrustResultType",
+   "target": "s:s15BitwiseCopyableP",
+   "targetFallback": "Swift.BitwiseCopyable"
+  }
+ ]
+}

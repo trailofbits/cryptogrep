@@ -1,0 +1,158 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "cryptogrep algorithm registry",
+    "description": "Algorithm families with their variants, elliptic curves and named finite-field groups. Facts only, never verdicts: verdicts belong in policies.",
+    "type": "object",
+    "required": ["version", "families", "curves", "groups"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {"type": "string"},
+        "version": {"const": 1},
+        "families": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/family"}
+        },
+        "curves": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/curve"}
+        },
+        "groups": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {"$ref": "#/$defs/id"},
+            "additionalProperties": {"$ref": "#/$defs/group"}
+        }
+    },
+    "$defs": {
+        "id": {
+            "description": "Registry IDs never contain '/', so that a label has at most two parts. Words are separated by single spaces.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*( [A-Za-z0-9_.+-]+)*$"
+        },
+        "primitive": {
+            "enum": ["rng", "hash", "xof", "mac", "block-cipher", "stream-cipher", "aead", "public-key-encryption", "signature", "key-agreement", "kem", "kdf", "password-hash", "key-wrap", "combiner", "non-cryptographic-hash", "secret-sharing", "oprf", "anonymous-credential"]
+        },
+        "mode": {"enum": ["cbc", "ecb", "ccm", "gcm", "cfb", "ofb", "ctr", "xts", "cbc-cts", "ocb", "eax", "siv", "gcm-siv", "kw", "kwp"]},
+        "padding": {"enum": ["pkcs5", "pkcs7", "pkcs1v15", "oaep", "raw", "pss", "none", "iso10126", "ansi-x923", "iso7816-4", "zero"]},
+        "basis": {
+            "enum": ["elliptic-curve", "finite-field", "integer-factorization", "pairing", "lattice", "hash-based", "code-based", "isogeny", "symmetric"]
+        },
+        "bases": {
+            "description": "One basis, or several. Several mean one of them when the variants differ (MQV and J-PAKE run over finite fields or elliptic curves, and the GOST family has symmetric and elliptic-curve algorithms), and all of them combined when the algorithm combines several (the hybrids X-Wing, ECDH-MLKEM and Composite-ML-DSA).",
+            "oneOf": [
+                {"$ref": "#/$defs/basis"},
+                {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/basis"}}
+            ]
+        },
+        "strength": {
+            "description": "How the security strength follows from the parameters: the effective key length (symmetric), half the key length for a key made of two keys of equal length (double-length: SIV), the Triple DES keying option (tdea: SP 800-57 Part 1 Rev. 5, Table 2), the modulus length (modulus: Table 2) or the curve (curve).",
+            "enum": ["symmetric", "double-length", "tdea", "modulus", "curve"]
+        },
+        "bits": {"description": "A length in bits. Key lengths are effective lengths, without parity bits (DES is 56).", "type": "integer", "minimum": 1},
+        "names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "facts": {
+            "description": "Facts shared by families and variants. A variant inherits every fact its family has and does not set.",
+            "type": "object",
+            "properties": {
+                "quantum_safe": {"type": "boolean"},
+                "nist_quantum_level": {
+                    "description": "NIST post-quantum security category (1-5). Quantum-vulnerable algorithms are category 0 without saying so.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                },
+                "basis": {"$ref": "#/$defs/bases"},
+                "strength": {"$ref": "#/$defs/strength"},
+                "key_bits": {"$ref": "#/$defs/bits"},
+                "curve": {"type": "string"},
+                "mode": {"$ref": "#/$defs/mode"},
+                "padding": {"$ref": "#/$defs/padding"},
+                "hash": {"type": "string"},
+                "parameters": {
+                    "description": "The parameters the algorithm takes and does not fix: 'mode', 'padding', 'key_bits', 'curve', 'group', 'hash'. A variant takes its family's unless it lists its own.",
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {"enum": ["mode", "padding", "key_bits", "curve", "group", "hash"]}
+                },
+                "security_bits": {"$ref": "#/$defs/bits"},
+                "components": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        },
+        "family": {
+            "allOf": [{"$ref": "#/$defs/facts"}],
+            "required": ["primitives", "basis", "quantum_safe"],
+            "unevaluatedProperties": false,
+            "properties": {
+                "primitives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/primitive"}},
+                "key_sizes": {
+                    "description": "The effective key lengths of a family that has several. A family with one fixes it in key_bits.",
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/bits"}
+                },
+                "max_key_bits": {
+                    "description": "The longest key of a family that takes any key length up to it.",
+                    "$ref": "#/$defs/bits"
+                },
+                "addition": {
+                    "description": "Why cryptogrep adds a family that CycloneDX's registry does not have.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "variants": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"$ref": "#/$defs/id"},
+                    "additionalProperties": {"$ref": "#/$defs/variant"}
+                }
+            }
+        },
+        "variant": {
+            "allOf": [{"$ref": "#/$defs/facts"}],
+            "unevaluatedProperties": false,
+            "properties": {
+                "primitive": {
+                    "description": "Narrows the family's primitives for this variant.",
+                    "$ref": "#/$defs/primitive"
+                },
+                "key_sizes": {
+                    "description": "The key lengths of a variant whose keys differ from its family's (AES-SIV's are twice as long).",
+                    "type": "array",
+                    "minItems": 2,
+                    "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/bits"}
+                }
+            }
+        },
+        "curve": {
+            "type": "object",
+            "required": ["security_bits", "field_bits", "basis", "source"],
+            "additionalProperties": false,
+            "properties": {
+                "security_bits": {"$ref": "#/$defs/bits"},
+                "field_bits": {"$ref": "#/$defs/bits"},
+                "basis": {"enum": ["elliptic-curve", "pairing"]},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        },
+        "group": {
+            "description": "A named finite-field Diffie-Hellman group. Its strength follows from the modulus length (SP 800-57 Part 1 Rev. 5, Table 2).",
+            "type": "object",
+            "required": ["key_bits", "source"],
+            "additionalProperties": false,
+            "properties": {
+                "key_bits": {"$ref": "#/$defs/bits"},
+                "aliases": {"$ref": "#/$defs/names"},
+                "source": {"type": "string", "minLength": 1}
+            }
+        }
+    }
+}

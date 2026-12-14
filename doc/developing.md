@@ -1,76 +1,503 @@
 # Development
 
+Read [`AGENTS.md`](../AGENTS.md) first. Its rules apply to everyone working
+on cryptogrep, not only to AI agents.
 
-## Setting up the Environment
+## Setup
 
-To set up your development environment install `pipenv` and run `pipenv shell`.
-
-```
-  pip3 install pipenv --user
-  pipenv shell
-```
-
-This will install `pipenv`, create a virtual environment containing all (build
-and development) dependencies specified in `Pipfile.lock`, and drop you into
-a development shell. (To exit this shell simply type `ctrl-d` when you're
-done.)
-
-To test that everything is working correctly run the following commands from
-the project root directory.
+Install [uv](https://docs.astral.sh/uv/), then from the repository root:
 
 ```
-  PYTHONPATH=src pytest && python src/cli.py
+uv sync
+uv run prek install
+uv run pytest
 ```
 
-This should run the unit tests under the `tests` directory and display the help
-message for Cryptogrep.
+The project uses uv for environments and locking, ruff for linting and
+formatting, ty for type checking, and prek for git hooks. All of them are dev
+dependencies locked in `uv.lock`.
 
-
-## Setting up Pre-Commit Hooks
-
-The Cryptogrep repository has a workflow installed which runs `pytest` and
-`flake8` on each pull request. To run `black` (for uniform code formatting),
-`flake8` (for PEP8 code standards), and Toml file validation on each new commit
-install the pre-commit hook defined in `.pre-commit-hook.yaml` by running the
-following command in the project root.
+`uv run prek install` installs a git hook that runs the checks configured in
+`prek.toml` on each commit: ruff (lint and format), ty, and TOML, YAML and
+whitespace checks. To run them by hand:
 
 ```
-  pre-commit install
+uv run prek run --all-files   # everything
+uv run ruff check --fix       # lint
+uv run ruff format            # format
+uv run ty check               # types
 ```
 
-(The `pre-commit` command and any dependencies should be automatically
-installed by `pipenv`.)
+CI runs `prek run --all-files` and `pytest` on Linux and macOS with Python
+3.11 and 3.13. pytest treats warnings as errors.
 
-To run the pre-commit hook on a set of files from the command line, run the
-following command.
+`tests/test_report_golden.py` checks that the reports render exactly as
+cryptogrep 0.2's did, by running 0.2's report code from git history
+(commit `2ff9205`). It needs a clone with full history.
 
-```
-  pre-commit run --files <FILES TO TEST>
-```
+## How it works
 
-To test against the files staged for commit, you can simply run `pre-commit`.
+1. `Scanner` (`scanner.py`) walks the paths to scan and picks a language
+   plugin by file extension. It owns path handling: each file becomes a
+   `SourceFile`, with an absolute, normalised (not symlink-resolved) path and
+   an `Origin` that turns locations into URIs.
+2. The plugin (`languages/<name>/`) parses the file with tree-sitter and,
+   given the language's catalog for its type information, returns a
+   `FileScan`: the file's `UsageSite`s, and the SHA-256 of every
+   file it read to find them (the file itself and, say, included headers),
+   with `None` for paths it looked up but could not read. Each site has a
+   `Location` in the scanned file, its source text, and a target `Symbol`: a
+   name, such as `New`, plus the modules that may export it, such as
+   `{"crypto/sha512"}`. The Go plugin walks each file with lexical scopes
+   (`scopes.py`), tracking the types of local names, and resolves method
+   calls and fields through the catalog's type queries (`declares`,
+   `is_type`, `bases`, `returns`, `field_type`, and `find_member` for
+   members inherited from base types).
+3. `Catalog.lookup` (`catalog.py`) matches each site's symbol against the
+   catalogs in `catalogs/<language>/` and the scanner turns each hit into a
+   `Finding`.
+4. `Cache` (`cache.py`) stores each file's usage sites in SQLite. An entry is
+   valid while the plugin's fingerprint (its code, queries and configuration,
+   the core modules that build sites, and the tree-sitter and grammar
+   versions) and the catalog's fingerprint (`Catalog.fingerprint`: the
+   symbols, paths and type information plugins read, but not
+   classification files) are unchanged and the file and each dependency still have the
+   digest the plugin read. Locations are stored without their file, and
+   rebuilt with the `SourceFile` being scanned. Each distinct module set is
+   stored once per entry. The cache uses write-ahead logging and commits
+   each entry as it is written, so several scans can share it. A cache that
+   fails, when it is opened or later, is logged and dropped rather than
+   failing the scan; only a file that is not a cryptogrep cache is an error.
+5. Remote repositories (`remote.py`): the CLI tells them from paths with
+   `is_remote` and parses them with `parse_remote` into a `Remote` (clone
+   URL, web URL, host, ref). `check_out` clones one into a temporary
+   directory with `clone` and yields a `GitOrigin`, whose URIs are
+   permalinks in the host's format; the CLI scans the checkout as a
+   `ScanRoot(origin.root, origin)`. The scanner never caches files whose
+   origin is not local: cache entries are keyed by absolute path, and a
+   checkout's path is new each time. `clone` fetches the ref at depth 1
+   into a bare repository and checks the commit out next to it. git runs
+   without a shell and without prompts (`GIT_TERMINAL_PROMPT=0`, an empty
+   `GIT_ASKPASS`, which also disables `core.askPass` and `SSH_ASKPASS`,
+   `GCM_INTERACTIVE=never`, and `-o BatchMode=yes` appended to the user's
+   ssh command when that runs OpenSSH; other ssh clients may still
+   prompt), with `core.symlinks=false` so that an untrusted repository
+   cannot point the scan outside the checkout, and with
+   `GIT_LFS_SKIP_SMUDGE=1`; submodules are not fetched. An abbreviated
+   commit falls back to fetching every branch and tag with full history.
+   The CLI clones every remote, in an `ExitStack`, before scanning any of
+   them, so all checkouts exist until the scan ends; a remote given again
+   at the same ref is not cloned again, and a checkout of a commit already
+   checked out is removed at once. While scanning, SIGTERM and SIGHUP
+   raise `SystemExit(128 + signum)` (`exiting_on_termination`), so the
+   checkouts are removed and `subprocess.run` kills git, as on Ctrl-C.
+   Not handled yet: a server that refuses to fetch a full commit ID at
+   depth 1 (all four supported hosts allow it) gets no fallback, and the
+   abbreviated-commit fallback fetches every blob rather than making a
+   partial clone (`--filter=blob:none`). Tests clone local repositories
+   only, redirecting `https://github.com/` with git's `url.insteadOf`.
+6. The catalog (`catalog.py`) loads each language's catalogs and then its
+   classification files, validating them against the JSON Schemas in
+   `data/` (`validate.py`) and checking them against the algorithm registry
+   (`registry.py`, `data/algorithms.json`). The built-in catalogs skip the
+   schema check, the slowest part of loading; the test suite validates
+   them instead (`tests/test_classification_data.py`). A finding carries the symbol's
+   classification and the three report columns (`classification.py`). A
+   symbol with several classifications gives one finding per
+   classification at the same site.
+7. `scan` prints findings as JSON. The reports (`report.py`) render them as
+   tables. `build` (`build.py`) asks a plugin for a library's definitions and
+   writes them as a catalog.
 
+## What the plugins support
 
-## Testing and Code Coverage
+The README lists what each language plugin supports. This section gives the
+details. [Known gaps](#known-gaps) lists what is missing.
 
-Cryptogrep uses `pytest` for unit testing the code base to get a code coverage
-report, run the following command.
+In every language, a use is reported only if its name, resolved through the
+file's imports or includes, is listed in a catalog.
 
-```
-  PYTHONPATH=src pytest --cov=cryptogrep
-```
+### C/C++
 
+- C files are parsed as C, and all other files as C++.
+- Objective-C files (`.m`) are parsed with the Objective-C grammar, which
+  has C's nodes, and read like C: calls of C functions are found, also in
+  methods, blocks and message arguments. `@import Security;` counts as
+  `#import <Security/Security.h>`. Messages (`[o m:]`) are not resolved,
+  and `.mm` files are not scanned.
+- Headers that an Objective-C file includes are read as Objective-C, so
+  their `#import` and `@import` count.
+- Local includes (`#include "..."`) are followed relative to the including
+  file.
+- A library header makes visible everything that the headers it includes
+  declare. Example: `EVP_MD_CTX` counts in a file that includes
+  `<openssl/evp.h>`.
+- System includes (`#include <...>`) of the scanned project are not
+  followed.
+- Reported: calls, functions used as values, types named in declarations,
+  parameters, casts and template arguments, and calls written inside
+  `#define` bodies.
+- Uses of a macro are not expanded.
+- Every branch of `#if` is scanned.
+- In C++, names are resolved through namespaces, namespace aliases, `using`
+  declarations and directives, and type aliases.
+- In C++, the plugin tracks the types of values. So it reports method calls
+  (`hash->update(...)`), constructions (`Botan::AES_128 aes;`, `new ...`),
+  and members of the file's own classes and of smart pointers.
+- A method of a value whose type is unknown is not reported.
 
-## Troubleshooting
+### Go
 
-If `git commit` fails because `black` has reformatted one or more files you
-will get the following message.
+The plugin tracks types. It reports these when they are a cryptographic
+use:
 
-```
-black....................................................................Failed
-- hook id: black
-- files were modified by this hook
-```
+- method calls (`gcm.Seal`)
+- field reads and writes (`cfg.InsecureSkipVerify`)
+- function parameters
+- package variables and constants (`tls.VersionTLS10`)
 
-To commit you need to re-add the reformatted files using `git add` (since they
-have been updated by `black`).
+### Python
+
+- Imports are resolved where they run. This includes `from` imports,
+  aliases, `from m import *`, and `importlib.import_module` with a literal
+  name.
+- The plugin tracks the types of names through assignments, annotations,
+  `with` statements, branches, loops and `try` statements.
+- So it reports method calls (`key.sign(...)`), attributes
+  (`ctx.verify_mode = ssl.CERT_NONE`), constructions
+  (`Cipher(algorithms.AES(key), mode)`), functions used as values
+  (`hmac.new(key, msg, hashlib.sha256)`), and types named in annotations and
+  `isinstance` checks.
+- A name keeps a type only if every path that reaches its use agrees on it.
+  `isinstance` checks narrow it.
+- A method of a value whose type is unknown is not reported. Example: a key
+  returned by a function that can return several kinds of key. An
+  annotation, `typing.cast` or an `isinstance` check gives it a type.
+
+### Java
+
+- The plugin resolves single-type, on-demand (`import javax.crypto.*;`) and
+  static imports, and fully qualified names
+  (`java.security.MessageDigest.getInstance(...)`).
+- A class named by an on-demand import counts only if the file's own
+  directory has no class of that name.
+- The plugin tracks the declared types of variables, parameters and fields,
+  and `var`.
+- So it reports method calls (`cipher.doFinal(...)`), constructions
+  (`new SecretKeySpec(key, "AES")`, anonymous classes and `super(...)`
+  calls), method references, casts, and `instanceof` and `switch` patterns.
+- It also reports types named in declarations, `extends` and `implements`
+  clauses, generic arguments, class literals and `catch` clauses.
+- Members of the file's own classes, and those they inherit from library
+  classes, are resolved.
+- A method of a value whose type is unknown is not reported. Examples: an
+  untyped lambda parameter, or an element of a collection.
+
+### JavaScript and TypeScript
+
+- One plugin, `javascript`, reads `.js`, `.mjs`, `.cjs` and `.jsx` files with
+  the JavaScript grammar, `.ts`, `.mts` and `.cts` with the TypeScript
+  grammar, and `.tsx` with the TSX grammar. Declaration files (`.d.ts`) are
+  not scanned.
+- Imports are resolved where they run: `import`, `require("…")` and
+  `import("…")` with a literal name, TypeScript's `import x = require("…")`,
+  and named re-exports.
+- A name that no scope declares is looked up as a global, so `crypto`,
+  `window.crypto` and `globalThis.crypto` find the Web Crypto catalog.
+- The plugin tracks types through assignments, TypeScript annotations, `as`
+  and `satisfies`, `await`, destructuring, branches, `switch`, loops and
+  `try`, and the file's own classes (fields set in methods and
+  constructors, `extends` and `implements`).
+- A catalog name that only leads to a member is not a finding of its own:
+  `crypto.subtle.digest(...)` is one finding, `digest`.
+- A name that a nested function assigns is unknown in the function that
+  declares it, since the nested function may run at any time.
+
+### Swift
+
+- A name that the file does not bind is looked up in every module the file
+  imports. Swift requires such a name to be unambiguous, so this is exact
+  for code that compiles. Submodule (`import CommonCrypto.CommonDigest`)
+  and declaration imports (`import struct CryptoKit.SHA256`) count as the
+  module. Imports in every `#if` branch count.
+- A catalog module lists the modules that make it visible as its `paths`:
+  Security's include `Foundation`, so `import Foundation` makes
+  `SecRandomCopyBytes` visible.
+- Swift fixes every variable's type where it is declared, so the plugin
+  binds each name once per declaration, as the Java plugin does. It
+  follows types through annotations, initial values, `try`, `await`,
+  optionals (`?`, `!`), `if let`, `guard let`, casts, `?:` and `??`, the
+  file's own types, extensions and protocols, and generic parameters
+  constrained to one library protocol (`<H: HashFunction>`, `some
+  HashFunction`).
+- An extension of a library type (`extension SymmetricKey { … }`) is
+  walked with `self` of that type; its own members are not library
+  members. A member that an imported module adds to another module's type
+  (`AES._CBC` from `_CryptoExtras`) is found when that module is imported.
+- Argument values: a labeled argument takes the position of the parameter
+  it names (catalog `parameters`); implicit members (`.bits256`,
+  `.init(...)`) are resolved against the parameter type, an annotation,
+  the assigned name, the function's result type, the other side of `==`
+  and the `switch` subject; a conversion with one unlabeled argument
+  (`CCAlgorithm(kCCAlgorithmAES)`) carries that argument's value;
+  `SHA256.self` and type arguments (`HMAC<SHA256>`) are type references
+  whose sites are values (`UsageSite.type_arguments`), also in
+  annotations and for later method calls on a value of the generic type
+  (`h.update` on `HMAC<SHA256>(key: k)`); a dictionary
+  literal keyed by library constants is an object value named by the
+  constants; flag sets (`a | b`, `[.a, .b]`) are array values.
+- The walk is iterative (each part is a generator run from a stack), so
+  deeply nested closures and long chains scan.
+
+## The cache
+
+Cryptogrep caches results per file in `./cryptogrep.db`.
+
+A file is parsed again when:
+
+- it changes,
+- a header it includes changes or appears,
+- cryptogrep itself changes, or
+- the catalogs change, because they give the types that cryptogrep
+  follows.
+
+Classification files and `--ignore-algorithms` are not part of the cache.
+Editing them takes effect without parsing again.
+
+Several scans can use one cache at the same time.
+
+How the cache works inside is described under
+[How it works](#how-it-works), step 4.
+
+## Adding a library
+
+1. Generate a catalog with `cryptogrep build` and review it. For a Go
+   library, build it with the helpers in `scripts/catalogs/common.sh`:
+   `checkout` fetches and verifies the library's release, and `go_types`
+   gives a `--types-from` directory, the Go source without `crypto/` and
+   `hash/`, so that types the library takes from the standard library's
+   crypto packages keep them as bases and resolve through the `crypto`
+   catalog instead of getting copies of their members. Only the `crypto`
+   catalog itself is built from the full Go source (`go_source`). Use
+   `scripts/catalogs/merge.py` when a library spans several Go modules, and
+   select the security-relevant struct fields with `--field`. Members
+   inherited from the library's own types are copied too, so that the
+   classification can say what each does on each type (`hash.Hash32.Write`
+   feeds a checksum, `hash.Hash.Write` a cryptographic hash). Record the
+   command in `scripts/catalogs/` (see `go-crypto.sh` and `go-tink.sh`), so
+   that the catalog can be rebuilt. C libraries whose headers are templates
+   or declare functions through macros are generated and preprocessed before
+   `build`, as `scripts/catalogs/cpp-openssl.sh` does with
+   `scripts/catalogs/flatten_headers.py`. For Python, build from the
+   library's source tree (or typeshed's stubs for the standard library, see
+   `scripts/catalogs/python-stdlib.sh`); list security-relevant private
+   names with `--private` and attributes with `--field`. For Java, build
+   from the library's sources: a Maven Central `-sources.jar`
+   (`maven_sources` in `scripts/catalogs/common.sh` fetches one and checks
+   its SHA-256) or a source checkout. Exclude packages that are not the
+   library's API (`--exclude`), and give `--types-from` only for base types
+   that no shipped catalog describes: a base in another catalog (a Bouncy
+   Castle class extending `java.security.Provider`) is resolved through
+   that catalog at scan time. For Swift, build from symbol graphs, as
+   `scripts/catalogs/swift-apple.sh` (Apple's SDKs) and
+   `swift-cryptoextras.sh` (a Swift package) do.
+2. Save it as `src/cryptogrep/catalogs/<language>/<library>.json`.
+3. Write `<library>.classification.json` next to it. `scripts/classify.py`
+   helps: `packet` writes the material for drafting it (the prompt in
+   `scripts/classify_prompt.md`, the vocabulary, the registry and the
+   library's symbols with hints), `check` reports load errors, unclassified
+   symbols, symbol names that their rule does not reflect, and failed
+   acceptance queries from `tests/acceptance/<language>/<library>.json`,
+   and `review` renders a table of the rules for review. Run them as
+   `uv run scripts/classify.py <command> <language> <library>`.
+4. Once every symbol is classified, add the library to `COMPLETE` in
+   `tests/test_classification_data.py` and write its snapshot with
+   `uv run scripts/classify.py snapshot <language> <library> >
+   tests/snapshots/<language>/<library>.tsv`.
+5. Add a fixture under `tests/fixtures/<language>/` that calls a few of the
+   library's functions. End each line that should match with
+   `// expect: <algorithm> | <type> | <operation> | <bits>, ...`, the report
+   cells of each finding (empty cells, including unknown values, stay empty,
+   as in `SHA-256 | hash | hash |` and `AES | block cipher | |`). Lines
+   without an annotation must not match.
+6. Run `uv run pytest tests/test_fixtures.py`.
+
+### Android catalogs
+
+`scripts/catalogs/java-android.sh` builds the Android catalog from the
+public API stubs of SDK platforms, and `java-androidx.sh` builds the
+AndroidX catalogs from Google Maven sources jars.
+
+- The stubs come from the platform package's `android-stubs-src.jar`.
+  They hold only the public API and give constants their values. The
+  recipe downloads the platform zip and checks its SHA-1 (from the SDK
+  repository index) and the jar's SHA-256. With `ANDROID_SDK` set to an
+  SDK root that has the platforms installed, it uses those instead; the
+  revision and the SHA-256 are still checked.
+- The build root has every package directory of the stubs, empty, plus
+  the chosen files. So a fully qualified name such as
+  `java.security.KeyStore.ProtectionParameter` splits at the right package.
+- `FingerprintManager` is gone from API level 37 but apps still call it.
+  It is built from the newest platform that has it (36.1) and merged in.
+- `scripts/catalogs/edit.py drop` removes the user interface parts of the
+  biometric APIs.
+
+To update to a newer API level:
+
+1. Pick the newest stable `platforms;android-NN` (`sdkmanager --list`;
+   not a `-beta` or `-ext` package).
+2. Put its revision, the zip's SHA-1 and the stubs jar's SHA-256 in
+   `java-android.sh`, and set `--library-version NN-rREV`.
+3. Run the recipe and review the diff of `android.json`.
+4. Run `uv run scripts/classify.py check java Android`. Classify the new
+   symbols, update the module versions in the classification file, and
+   update the snapshot.
+5. If a class that apps still call was removed, build it from the newest
+   platform that still has it, as the recipe does for `FingerprintManager`.
+6. For AndroidX, change the version and SHA-256 in `java-androidx.sh` and
+   follow the same steps.
+
+## Adding a language
+
+1. Check that `tree-sitter-language-pack` has a grammar for it:
+   `uv run python -c "import tree_sitter_language_pack as p; print(p.has_language('python'))"`.
+2. Create `src/cryptogrep/languages/<name>/` with:
+   - `language.toml`: `name` (the package name), `[grammars]` (each
+     tree-sitter-language-pack grammar the plugin uses, with the file
+     extensions it parses; the first one also parses files with other
+     extensions), optionally `separator` (between a type and its members in
+     catalog names, `.` by default), `library_excludes`, exclude patterns
+     for paths that `build` skips because they are not part of a library's
+     API, and `build_files`, patterns for the names of files that `build`
+     reads with `definitions` and scans never read (Swift's
+     `*.symbols.json`).
+   - `queries/<grammar>.scm`: tree-sitter queries for each grammar. By
+     convention, `@import.*` captures imports and `@def.name` captures
+     definitions.
+   - `__init__.py`: `class Plugin(LanguagePlugin)` implementing
+     `scan_file(file: SourceFile, catalog: Catalog) -> FileScan`. It reads
+     `file.path`, turns
+     import captures into a map from local names to module paths, and turns
+     each use into a `UsageSite` whose target is a `Symbol`, located with
+     `Location.from_node(file, data, node)`. It never rewrites the path. It
+     records the digest (`self.digest(data)`) of every file it reads in the
+     `FileScan`. A plugin that keeps state between files, e.g. the
+     includes of headers it has read, clears it in `start_scan()`, which the
+     scanner calls at the start of each scan. It may read type information
+     from `catalog`, but only through its type queries (`declares`,
+     `is_type`, `bases`, `returns`, `field_type`, `parameters`); the
+     scanner keys its cache on `catalog.fingerprint`. `scopes.py` has
+     shared building blocks for tracking the types of local names. For
+     languages whose names can be rebound, `Scope.fork` and `Scope.join`
+     merge what branches of control flow bind, a `closure` scope reads the
+     history of its enclosing scopes (function bodies run later), and
+     `local_names` keeps a name local before it is bound. The Python plugin
+     (`languages/python/walker.py`) shows them. The Java plugin is the
+     example of a language whose variables have declared types: it binds
+     each name once per declaration in plain scopes and needs no
+     `fork`/`join`. Names that only the file system can resolve (a class of
+     the file's own package in another file) are checked by path, and every
+     path checked, found or not, is recorded in `FileScan.dependencies`, so
+     the cache notices when it appears. For `build`, `Definition`
+     can mark a re-export (`reexport_of`), a private definition (`private`)
+     and parameter names (`parameters`).
+     Implement `definitions(path, root, grammar)` to support `build`,
+     returning `Definition`s with their type facts, and `module_files(root,
+     module)` to support `build --types-from`. A plugin can also implement
+     `reexports` and `resolve_type`; the Go and C/C++ plugins show both.
+3. Add catalogs under `src/cryptogrep/catalogs/<name>/` and fixtures under
+   `tests/fixtures/<name>/`.
+
+Plugins also record what they know about argument values:
+`UsageSite.arguments` holds, by position, a `Literal` (a string or integer
+literal, or a constant bound to one) or a `SiteValue` (the value that
+another site of the same scan names or returns), and `UsageSite.receiver`
+the `SiteValue` of a member's receiver. A local name carries its value
+(`Value.known`) only if it is initialised once and never reassigned,
+incremented or has its address taken anywhere in its function.
+Classification files decide what the values mean; plugins capture them for
+every site without reading any rule.
+
+Language knowledge belongs in the plugin and library knowledge in the
+catalogs; the core knows about neither. The Go plugin
+(`languages/go/__init__.py`) shows scopes and type tracking. The C/C++
+plugin shows several grammars, include resolution with file dependencies,
+C++ name lookup and re-parsing macro bodies.
+
+## Known gaps
+
+- The C/C++ plugin does not follow system includes (`#include <...>`) into
+  the scanned project, so a project that includes its own headers that way
+  (nginx) only matches uses in files that include the library's headers
+  themselves.
+- When `#if` branches split a statement, tree-sitter cannot parse the
+  surrounding function; its calls are still reported, but the types of its
+  local variables are unknown.
+- C/C++ overloads share one name, and template arguments, operator
+  overloading and argument-dependent lookup are not resolved. Element types
+  of containers are not tracked (`for (auto &c : certs)`).
+- Uses of a macro are not expanded: a call hidden in a macro defined in
+  another file is not found.
+
+- The registry gives no strength rule to X3DH, OPAQUE, SPAKE2,
+  SPAKE2PLUS, J-PAKE, the MQV family (ECMQV has one), the GOST family
+  without a variant, or HMAC. A policy that keys on `security_bits`
+  (`LOW-STRENGTH`, `ECC-128`) cannot flag these even when they are short,
+  e.g. an HMAC key below 112 bits (SP 800-131A Rev. 2, Table 9).
+- The Go plugin does not track element types of slices, maps and channels
+  (except in composite literals), the members of generic type parameters,
+  method expressions such as `(*T).M`, or values, types and methods
+  declared in another file of the package. Uses through them are missed,
+  with one exception: since methods declared in another file of the
+  package are not seen, a call of a method that overrides a promoted
+  catalog method is reported as the catalog method.
+- `build` lists only exported types, so the exported methods and fields
+  that a type promotes from an embedded unexported type
+  (`type T struct{ inner }`) are not in the catalog, and uses of them are
+  missed.
+- With a dot import, the Go plugin takes every unbound capitalised
+  identifier to name a symbol of the dot-imported packages, including
+  functions and types declared in another file of the package. Exact
+  matching keeps this from misreporting, since a package cannot declare a
+  name that a dot import already brings into a file.
+- A library type that aliases or embeds a type of another catalog (x/crypto's
+  `ed25519.PrivateKey` is the standard library's `ed25519.PrivateKey`)
+  resolves its methods through that catalog, so the findings name the other
+  library.
+- The Python plugin does not track element types of containers, values
+  returned as tuples, values that a decorator other than the common
+  built-in ones wraps, `__getattr__` and monkey-patching, or names defined
+  in another file of the project. A value that is one of several types
+  (`load_pem_private_key`) has no type until an annotation, `typing.cast`
+  or `isinstance` check gives one. A module of the scanned project with the
+  same name as a library module (a local `secrets.py`) is taken for the
+  library.
+- Assignments to a field from outside its class (`obj.x = v`) do not change
+  the field's type.
+- JavaScript: names defined in another file of the project (barrels,
+  globals of other scripts), bundler and `tsconfig.json` path aliases,
+  prototype changes and `Object.assign` mixins, computed property names
+  (`obj[name]`), JSX props, Vue and Svelte files, untyped callback
+  parameters (`.then(k => k.export())`) and element types of arrays are
+  not followed. `export = Class` typings of a class without a namespace
+  are not followed. An object passed to another function, or changed
+  through another name, is assumed unchanged. The result of a function without a result
+  annotation is known only where it is called in a function body.
+- Swift: names seen through a bridging header or a framework's umbrella
+  header (C functions used without an `import`) and names made visible by
+  `@_exported import` in another file are not seen, and a project type
+  with a library type's name, declared in another file, is reported as
+  the library type; module selectors
+  (`Crypto::SHA256`) are not parsed by the grammar; closure parameters
+  without a type (`{ key in … }`, `$0`), elements of arrays and tuples,
+  and the results of property wrappers and macros are not followed;
+  overloads of a method are one symbol, so a result type is known only
+  where they agree.
+- Java: overloads of a method are one symbol, and their result types
+  merge; generic types are not inferred beyond type-parameter bounds and
+  `Class<T>` arguments; elements of arrays and collections, untyped lambda
+  parameters, enum constructor arguments and values held in non-final
+  fields are unknown; string arrays written in place (`new String[]
+  {"TLSv1"}`) are not read; reflection (`Class.forName`), annotation
+  processors and Lombok-generated members are not seen; Kotlin, Scala and
+  Groovy files are not scanned.

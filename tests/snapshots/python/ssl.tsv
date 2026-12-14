@@ -1,0 +1,372 @@
+ssl	ALERT_DESCRIPTION_ACCESS_DENIED		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_BAD_CERTIFICATE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_BAD_RECORD_MAC		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_CERTIFICATE_EXPIRED		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_CERTIFICATE_REVOKED		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_CLOSE_NOTIFY		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_DECODE_ERROR		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_DECOMPRESSION_FAILURE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_DECRYPT_ERROR		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_HANDSHAKE_FAILURE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_ILLEGAL_PARAMETER		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_INSUFFICIENT_SECURITY		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_INTERNAL_ERROR		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_NO_RENEGOTIATION		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_PROTOCOL_VERSION		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_RECORD_OVERFLOW		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNEXPECTED_MESSAGE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNKNOWN_CA		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNRECOGNIZED_NAME		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION		library				prefix:ALERT_DESCRIPTION_
+ssl	ALERT_DESCRIPTION_USER_CANCELLED		library				prefix:ALERT_DESCRIPTION_
+ssl	AlertDescription		library				symbol
+ssl	AlertDescription.ALERT_DESCRIPTION_ACCESS_DENIED		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_HASH_VALUE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_BAD_CERTIFICATE_STATUS_RESPONSE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_BAD_RECORD_MAC		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_EXPIRED		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_REVOKED		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNKNOWN		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_CERTIFICATE_UNOBTAINABLE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_CLOSE_NOTIFY		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_DECODE_ERROR		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_DECOMPRESSION_FAILURE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_DECRYPT_ERROR		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_HANDSHAKE_FAILURE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_ILLEGAL_PARAMETER		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_INSUFFICIENT_SECURITY		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_INTERNAL_ERROR		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_NO_RENEGOTIATION		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_PROTOCOL_VERSION		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_RECORD_OVERFLOW		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNEXPECTED_MESSAGE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNKNOWN_CA		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNKNOWN_PSK_IDENTITY		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNRECOGNIZED_NAME		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_CERTIFICATE		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_UNSUPPORTED_EXTENSION		library				prefix:AlertDescription.
+ssl	AlertDescription.ALERT_DESCRIPTION_USER_CANCELLED		library				prefix:AlertDescription.
+ssl	CERT_NONE	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	CERT_OPTIONAL	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	CERT_REQUIRED	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	CHANNEL_BINDING_TYPES		library				symbol
+ssl	CertificateError		library				symbol
+ssl	DER_cert_to_PEM_cert		certificate	serialize		algorithm=runtime-value;material_format=pem	symbol
+ssl	DefaultVerifyPaths		library				symbol
+ssl	HAS_ALPN		library				prefix:HAS_
+ssl	HAS_ECDH		library				symbol
+ssl	HAS_NEVER_CHECK_COMMON_NAME		library				prefix:HAS_
+ssl	HAS_NPN		library				prefix:HAS_
+ssl	HAS_PHA		library				prefix:HAS_
+ssl	HAS_PSK		library				prefix:HAS_
+ssl	HAS_PSK_TLS13		library				prefix:HAS_
+ssl	HAS_SNI		library				prefix:HAS_
+ssl	HAS_SSLv2		library				prefix:HAS_
+ssl	HAS_SSLv3		library				prefix:HAS_
+ssl	HAS_TLSv1		library				prefix:HAS_
+ssl	HAS_TLSv1_1		library				prefix:HAS_
+ssl	HAS_TLSv1_2		library				prefix:HAS_
+ssl	HAS_TLSv1_3		library				prefix:HAS_
+ssl	MemoryBIO		library				symbol
+ssl	MemoryBIO.read		library				prefix:MemoryBIO.
+ssl	MemoryBIO.write		library				prefix:MemoryBIO.
+ssl	MemoryBIO.write_eof		library				prefix:MemoryBIO.
+ssl	OPENSSL_VERSION		library				prefix:OPENSSL_VERSION
+ssl	OPENSSL_VERSION_INFO		library				prefix:OPENSSL_VERSION
+ssl	OPENSSL_VERSION_NUMBER		library				prefix:OPENSSL_VERSION
+ssl	OP_ALL		library				prefix:OP_
+ssl	OP_CIPHER_SERVER_PREFERENCE		library				prefix:OP_
+ssl	OP_ENABLE_KTLS		library				prefix:OP_
+ssl	OP_ENABLE_MIDDLEBOX_COMPAT		library				prefix:OP_
+ssl	OP_IGNORE_UNEXPECTED_EOF		library				prefix:OP_
+ssl	OP_LEGACY_SERVER_CONNECT		library				prefix:OP_
+ssl	OP_NO_COMPRESSION		library				prefix:OP_
+ssl	OP_NO_RENEGOTIATION		library				prefix:OP_
+ssl	OP_NO_SSLv2		library				prefix:OP_
+ssl	OP_NO_SSLv3		library				prefix:OP_
+ssl	OP_NO_TICKET		library				prefix:OP_
+ssl	OP_NO_TLSv1		library				prefix:OP_
+ssl	OP_NO_TLSv1_1		library				prefix:OP_
+ssl	OP_NO_TLSv1_2		library				prefix:OP_
+ssl	OP_NO_TLSv1_3		library				prefix:OP_
+ssl	OP_SINGLE_DH_USE		library				symbol
+ssl	OP_SINGLE_ECDH_USE		library				symbol
+ssl	Options		library				symbol
+ssl	Options.OP_ALL		library				prefix:Options.
+ssl	Options.OP_CIPHER_SERVER_PREFERENCE		library				prefix:Options.
+ssl	Options.OP_ENABLE_KTLS		library				prefix:Options.
+ssl	Options.OP_ENABLE_MIDDLEBOX_COMPAT		library				prefix:Options.
+ssl	Options.OP_IGNORE_UNEXPECTED_EOF		library				prefix:Options.
+ssl	Options.OP_LEGACY_SERVER_CONNECT		library				prefix:Options.
+ssl	Options.OP_NO_COMPRESSION		library				prefix:Options.
+ssl	Options.OP_NO_RENEGOTIATION		library				prefix:Options.
+ssl	Options.OP_NO_SSLv2		library				prefix:Options.
+ssl	Options.OP_NO_SSLv3		library				prefix:Options.
+ssl	Options.OP_NO_TICKET		library				prefix:Options.
+ssl	Options.OP_NO_TLSv1		library				prefix:Options.
+ssl	Options.OP_NO_TLSv1_1		library				prefix:Options.
+ssl	Options.OP_NO_TLSv1_2		library				prefix:Options.
+ssl	Options.OP_NO_TLSv1_3		library				prefix:Options.
+ssl	Options.OP_SINGLE_DH_USE		library				symbol
+ssl	Options.OP_SINGLE_ECDH_USE		library				symbol
+ssl	PEM_FOOTER		library				symbol
+ssl	PEM_HEADER		library				symbol
+ssl	PEM_cert_to_DER_cert		certificate	parse		algorithm=runtime-value;material_format=pem	symbol
+ssl	PROTOCOL_SSLv2	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+ssl	PROTOCOL_SSLv23	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	PROTOCOL_SSLv3	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+ssl	PROTOCOL_TLS	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	PROTOCOL_TLS_CLIENT	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	PROTOCOL_TLS_SERVER	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	PROTOCOL_TLSv1	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+ssl	PROTOCOL_TLSv1_1	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+ssl	PROTOCOL_TLSv1_2	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+ssl	Purpose		library				symbol
+ssl	Purpose.CLIENT_AUTH		library				prefix:Purpose.
+ssl	Purpose.SERVER_AUTH		library				prefix:Purpose.
+ssl	Purpose.fromname		library				prefix:Purpose.
+ssl	Purpose.fromnid		library				prefix:Purpose.
+ssl	RAND_add		RNG	configure		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_pseudo_bytes		RNG	generate-random		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	RAND_status		RNG	inspect		primitive=rng;algorithm=set-elsewhere;basis=symmetric	symbol
+ssl	SSLCertVerificationError		library				symbol
+ssl	SSLContext	TLS	protocol	configure		protocol=tls;version=selected-by-argument:1	symbol
+ssl	SSLContext.cert_store_stats		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLContext.check_hostname	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.get_ca_certs		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLContext.get_ciphers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.get_groups	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.hostname_checks_common_name	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.keylog_filename	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.load_cert_chain		key pair	parse		algorithm=runtime-value;related_material=key-pair;material_format=pem	symbol
+ssl	SSLContext.load_default_certs		certificate	parse		algorithm=runtime-value	symbol
+ssl	SSLContext.load_dh_params	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.load_verify_locations		certificate	parse		algorithm=runtime-value	symbol
+ssl	SSLContext.maximum_version	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.minimum_version	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.options	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.post_handshake_auth	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.session_stats	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_alpn_protocols	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_ciphers	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_ciphersuites	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
+ssl	SSLContext.set_client_sigalgs	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_default_verify_paths		certificate	parse		algorithm=runtime-value	symbol
+ssl	SSLContext.set_ecdh_curve	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_groups	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_npn_protocols	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_psk_client_callback	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_psk_server_callback	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_server_sigalgs	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_servername_callback	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.verify_flags	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.verify_mode	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.wrap_bio	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLContext.wrap_socket	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLEOFError		library				symbol
+ssl	SSLError		library				symbol
+ssl	SSLErrorNumber		library				symbol
+ssl	SSLErrorNumber.SSL_ERROR_EOF		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_INVALID_ERROR_CODE		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_SSL		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_SYSCALL		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_WANT_CONNECT		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_WANT_READ		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_WANT_WRITE		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_WANT_X509_LOOKUP		library				prefix:SSLErrorNumber.
+ssl	SSLErrorNumber.SSL_ERROR_ZERO_RETURN		library				prefix:SSLErrorNumber.
+ssl	SSLObject	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLObject.cipher	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.client_sigalg	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.compression	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.do_handshake	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLObject.get_channel_binding	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.get_unverified_chain		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLObject.get_verified_chain		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLObject.getpeercert		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLObject.group	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.pending		library				symbol
+ssl	SSLObject.read	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLObject.selected_alpn_protocol	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.selected_npn_protocol	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.server_sigalg	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.shared_ciphers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.unwrap	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLObject.verify_client_post_handshake	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.version	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLObject.write	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSession	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.accept	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.cipher	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.client_sigalg	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.compression	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.connect	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.connect_ex	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.do_handshake	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.get_channel_binding	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.get_unverified_chain		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLSocket.get_verified_chain		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLSocket.getpeercert		certificate	inspect		algorithm=runtime-value	symbol
+ssl	SSLSocket.group	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.pending		library				symbol
+ssl	SSLSocket.read	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recv	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recv_into	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recvfrom	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recvfrom_into	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recvmsg	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.recvmsg_into	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.selected_alpn_protocol	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.selected_npn_protocol	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.send	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.sendall	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.sendmsg	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.sendto	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.server_sigalg	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.shared_ciphers	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.shutdown		library				symbol
+ssl	SSLSocket.unwrap	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.verify_client_post_handshake	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.version	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	SSLSocket.write	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	SSLSyscallError		library				symbol
+ssl	SSLWantReadError		library				symbol
+ssl	SSLWantWriteError		library				symbol
+ssl	SSLZeroReturnError		library				symbol
+ssl	SSL_ERROR_EOF		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_INVALID_ERROR_CODE		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_SSL		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_SYSCALL		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_WANT_CONNECT		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_WANT_READ		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_WANT_WRITE		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_WANT_X509_LOOKUP		library				prefix:SSL_ERROR_
+ssl	SSL_ERROR_ZERO_RETURN		library				prefix:SSL_ERROR_
+ssl	TLSVersion		library				symbol
+ssl	TLSVersion.MAXIMUM_SUPPORTED	TLS	protocol			protocol=tls;version=library-default	symbol
+ssl	TLSVersion.MINIMUM_SUPPORTED	TLS	protocol			protocol=tls;version=library-default	symbol
+ssl	TLSVersion.SSLv3	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+ssl	TLSVersion.TLSv1	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+ssl	TLSVersion.TLSv1_1	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+ssl	TLSVersion.TLSv1_2	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+ssl	TLSVersion.TLSv1_3	TLS 1.3	protocol			protocol=tls;version=1.3	symbol
+ssl	VERIFY_ALLOW_PROXY_CERTS		library				prefix:VERIFY_
+ssl	VERIFY_CRL_CHECK_CHAIN		library				prefix:VERIFY_
+ssl	VERIFY_CRL_CHECK_LEAF		library				prefix:VERIFY_
+ssl	VERIFY_DEFAULT		library				prefix:VERIFY_
+ssl	VERIFY_X509_PARTIAL_CHAIN		library				prefix:VERIFY_
+ssl	VERIFY_X509_STRICT		library				prefix:VERIFY_
+ssl	VERIFY_X509_TRUSTED_FIRST		library				prefix:VERIFY_
+ssl	VerifyFlags		library				symbol
+ssl	VerifyFlags.VERIFY_ALLOW_PROXY_CERTS		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_CRL_CHECK_CHAIN		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_CRL_CHECK_LEAF		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_DEFAULT		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_X509_PARTIAL_CHAIN		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_X509_STRICT		library				prefix:VerifyFlags.
+ssl	VerifyFlags.VERIFY_X509_TRUSTED_FIRST		library				prefix:VerifyFlags.
+ssl	VerifyMode		library				symbol
+ssl	VerifyMode.CERT_NONE	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	VerifyMode.CERT_OPTIONAL	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	VerifyMode.CERT_REQUIRED	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	_SSLMethod		library				symbol
+ssl	_SSLMethod.PROTOCOL_SSLv2	SSL 2.0	protocol			protocol=tls;version=ssl2	symbol
+ssl	_SSLMethod.PROTOCOL_SSLv23	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	_SSLMethod.PROTOCOL_SSLv3	SSL 3.0	protocol			protocol=tls;version=ssl3	symbol
+ssl	_SSLMethod.PROTOCOL_TLS	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	_SSLMethod.PROTOCOL_TLS_CLIENT	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	_SSLMethod.PROTOCOL_TLS_SERVER	TLS	protocol			protocol=tls;version=negotiated	symbol
+ssl	_SSLMethod.PROTOCOL_TLSv1	TLS 1.0	protocol			protocol=tls;version=1.0	symbol
+ssl	_SSLMethod.PROTOCOL_TLSv1_1	TLS 1.1	protocol			protocol=tls;version=1.1	symbol
+ssl	_SSLMethod.PROTOCOL_TLSv1_2	TLS 1.2	protocol			protocol=tls;version=1.2	symbol
+ssl	_create_default_https_context	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	_create_unverified_context	TLS	protocol	configure		protocol=tls;version=selected-by-argument:1	symbol
+ssl	cert_time_to_seconds		library				symbol
+ssl	create_default_context	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	enum_certificates		certificate	inspect		algorithm=runtime-value	symbol
+ssl	enum_crls		CRL	inspect		algorithm=runtime-value;related_material=certificate-revocation-list	symbol
+ssl	get_default_verify_paths		library				symbol
+ssl	get_protocol_name	TLS	protocol	inspect		protocol=tls;version=selected-by-argument:1	symbol
+ssl	get_server_certificate		certificate	inspect		algorithm=runtime-value;material_format=pem	symbol
+ssl	get_sigalgs	TLS	protocol	inspect		protocol=tls;version=negotiated	symbol
+ssl	match_hostname		certificate	validate		algorithm=runtime-value	symbol
+ssl	wrap_socket	TLS	protocol			protocol=tls;version=selected-by-argument:6	symbol
+ssl	SSLContext.set_ciphersuites #1 table tls13-suites	TLS 1.3	protocol	configure		protocol=tls;version=1.3	symbol
+ssl	SSLContext.set_ecdh_curve #1 table tls-groups	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	SSLContext.set_groups #1 table tls-groups	TLS	protocol	configure		protocol=tls;version=negotiated	symbol
+ssl	table tls-groups: 'b-163'	ECDH-B-163	key agreement		80	primitive=key-agreement;curve=B-163	symbol
+ssl	table tls-groups: 'b-233'	ECDH-B-233	key agreement		112	primitive=key-agreement;curve=B-233	symbol
+ssl	table tls-groups: 'b-283'	ECDH-B-283	key agreement		128	primitive=key-agreement;curve=B-283	symbol
+ssl	table tls-groups: 'b-409'	ECDH-B-409	key agreement		192	primitive=key-agreement;curve=B-409	symbol
+ssl	table tls-groups: 'b-571'	ECDH-B-571	key agreement		256	primitive=key-agreement;curve=B-571	symbol
+ssl	table tls-groups: 'brainpoolp256r1'	ECDH-brainpoolP256r1	key agreement		128	primitive=key-agreement;curve=brainpoolP256r1	symbol
+ssl	table tls-groups: 'brainpoolp256r1tls13'	ECDH-brainpoolP256r1	key agreement		128	primitive=key-agreement;curve=brainpoolP256r1	symbol
+ssl	table tls-groups: 'brainpoolp384r1'	ECDH-brainpoolP384r1	key agreement		192	primitive=key-agreement;curve=brainpoolP384r1	symbol
+ssl	table tls-groups: 'brainpoolp384r1tls13'	ECDH-brainpoolP384r1	key agreement		192	primitive=key-agreement;curve=brainpoolP384r1	symbol
+ssl	table tls-groups: 'brainpoolp512r1'	ECDH-brainpoolP512r1	key agreement		256	primitive=key-agreement;curve=brainpoolP512r1	symbol
+ssl	table tls-groups: 'brainpoolp512r1tls13'	ECDH-brainpoolP512r1	key agreement		256	primitive=key-agreement;curve=brainpoolP512r1	symbol
+ssl	table tls-groups: 'ffdhe2048'	FFDH-ffdhe2048	key agreement		112	primitive=key-agreement;group=ffdhe2048	symbol
+ssl	table tls-groups: 'ffdhe3072'	FFDH-ffdhe3072	key agreement		128	primitive=key-agreement;group=ffdhe3072	symbol
+ssl	table tls-groups: 'ffdhe4096'	FFDH-ffdhe4096	key agreement		128	primitive=key-agreement;group=ffdhe4096	symbol
+ssl	table tls-groups: 'ffdhe6144'	FFDH-ffdhe6144	key agreement		128	primitive=key-agreement;group=ffdhe6144	symbol
+ssl	table tls-groups: 'ffdhe8192'	FFDH-ffdhe8192	key agreement		192	primitive=key-agreement;group=ffdhe8192	symbol
+ssl	table tls-groups: 'k-163'	ECDH-K-163	key agreement		80	primitive=key-agreement;curve=K-163	symbol
+ssl	table tls-groups: 'k-233'	ECDH-K-233	key agreement		112	primitive=key-agreement;curve=K-233	symbol
+ssl	table tls-groups: 'k-283'	ECDH-K-283	key agreement		128	primitive=key-agreement;curve=K-283	symbol
+ssl	table tls-groups: 'k-409'	ECDH-K-409	key agreement		192	primitive=key-agreement;curve=K-409	symbol
+ssl	table tls-groups: 'k-571'	ECDH-K-571	key agreement		256	primitive=key-agreement;curve=K-571	symbol
+ssl	table tls-groups: 'mlkem1024'	ML-KEM-1024	KEM		256	primitive=kem	symbol
+ssl	table tls-groups: 'mlkem512'	ML-KEM-512	KEM		128	primitive=kem	symbol
+ssl	table tls-groups: 'mlkem768'	ML-KEM-768	KEM		192	primitive=kem	symbol
+ssl	table tls-groups: 'p-192'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+ssl	table tls-groups: 'p-224'	ECDH-P-224	key agreement		112	primitive=key-agreement;curve=P-224	symbol
+ssl	table tls-groups: 'p-256'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+ssl	table tls-groups: 'p-384'	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
+ssl	table tls-groups: 'p-521'	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
+ssl	table tls-groups: 'prime192v1'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+ssl	table tls-groups: 'prime256v1'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+ssl	table tls-groups: 'secp160r1'	ECDH-secp160r1	key agreement		80	primitive=key-agreement;curve=secp160r1	symbol
+ssl	table tls-groups: 'secp192r1'	ECDH-P-192	key agreement		80	primitive=key-agreement;curve=P-192	symbol
+ssl	table tls-groups: 'secp224r1'	ECDH-P-224	key agreement		112	primitive=key-agreement;curve=P-224	symbol
+ssl	table tls-groups: 'secp256k1'	ECDH-secp256k1	key agreement		128	primitive=key-agreement;curve=secp256k1	symbol
+ssl	table tls-groups: 'secp256r1'	ECDH-P-256	key agreement		128	primitive=key-agreement;curve=P-256	symbol
+ssl	table tls-groups: 'secp256r1mlkem768'	SecP256r1MLKEM768	KEM			primitive=kem	symbol
+ssl	table tls-groups: 'secp384r1'	ECDH-P-384	key agreement		192	primitive=key-agreement;curve=P-384	symbol
+ssl	table tls-groups: 'secp384r1mlkem1024'	SecP384r1MLKEM1024	KEM			primitive=kem	symbol
+ssl	table tls-groups: 'secp521r1'	ECDH-P-521	key agreement		256	primitive=key-agreement;curve=P-521	symbol
+ssl	table tls-groups: 'sect163k1'	ECDH-K-163	key agreement		80	primitive=key-agreement;curve=K-163	symbol
+ssl	table tls-groups: 'sect163r2'	ECDH-B-163	key agreement		80	primitive=key-agreement;curve=B-163	symbol
+ssl	table tls-groups: 'sect233k1'	ECDH-K-233	key agreement		112	primitive=key-agreement;curve=K-233	symbol
+ssl	table tls-groups: 'sect233r1'	ECDH-B-233	key agreement		112	primitive=key-agreement;curve=B-233	symbol
+ssl	table tls-groups: 'sect283k1'	ECDH-K-283	key agreement		128	primitive=key-agreement;curve=K-283	symbol
+ssl	table tls-groups: 'sect283r1'	ECDH-B-283	key agreement		128	primitive=key-agreement;curve=B-283	symbol
+ssl	table tls-groups: 'sect409k1'	ECDH-K-409	key agreement		192	primitive=key-agreement;curve=K-409	symbol
+ssl	table tls-groups: 'sect409r1'	ECDH-B-409	key agreement		192	primitive=key-agreement;curve=B-409	symbol
+ssl	table tls-groups: 'sect571k1'	ECDH-K-571	key agreement		256	primitive=key-agreement;curve=K-571	symbol
+ssl	table tls-groups: 'sect571r1'	ECDH-B-571	key agreement		256	primitive=key-agreement;curve=B-571	symbol
+ssl	table tls-groups: 'x25519'	X25519	key agreement		128	primitive=key-agreement	symbol
+ssl	table tls-groups: 'x25519mlkem768'	X25519MLKEM768	KEM			primitive=kem	symbol
+ssl	table tls-groups: 'x448'	X448	key agreement		224	primitive=key-agreement	symbol
+ssl	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
+ssl	table tls13-suites: 'TLS_AES_128_CCM_8_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	AES-128-CCM	AEAD		128	primitive=aead;key_bits=128	symbol
+ssl	table tls13-suites: 'TLS_AES_128_CCM_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	AES-128-GCM	AEAD		128	primitive=aead;key_bits=128	symbol
+ssl	table tls13-suites: 'TLS_AES_128_GCM_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	AES-256-GCM	AEAD		256	primitive=aead;key_bits=256	symbol
+ssl	table tls13-suites: 'TLS_AES_256_GCM_SHA384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol
+ssl	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	ChaCha20-Poly1305	AEAD		256	primitive=aead	symbol
+ssl	table tls13-suites: 'TLS_CHACHA20_POLY1305_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_SHA256_SHA256'	HMAC-SHA-256	MAC			primitive=mac;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_SHA256_SHA256'	HKDF-SHA-256	KDF			primitive=kdf;hash=SHA-256	symbol
+ssl	table tls13-suites: 'TLS_SHA384_SHA384'	HMAC-SHA-384	MAC			primitive=mac;hash=SHA-384	symbol
+ssl	table tls13-suites: 'TLS_SHA384_SHA384'	HKDF-SHA-384	KDF			primitive=kdf;hash=SHA-384	symbol

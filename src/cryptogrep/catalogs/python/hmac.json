@@ -1,0 +1,64 @@
+{
+    "library": "hmac",
+    "version": 3,
+    "modules": {
+        "hmac": {
+            "version": "3.15",
+            "commit": "31b7fdb7031b86c3889e0f99f3218aa563eadd3e",
+            "symbols": [
+                "HMAC",
+                "HMAC.copy",
+                "HMAC.digest",
+                "HMAC.hexdigest",
+                "HMAC.update",
+                "compare_digest",
+                "digest",
+                "digest_size",
+                "new",
+                "trans_36",
+                "trans_5C"
+            ],
+            "types": {
+                "HMAC": []
+            },
+            "returns": {
+                "HMAC.copy": [
+                    {
+                        "module": "hmac",
+                        "name": "HMAC"
+                    }
+                ],
+                "new": [
+                    {
+                        "module": "hmac",
+                        "name": "HMAC"
+                    }
+                ]
+            },
+            "parameters": {
+                "HMAC": [
+                    "key",
+                    "msg",
+                    "digestmod"
+                ],
+                "HMAC.update": [
+                    "msg"
+                ],
+                "compare_digest": [
+                    "a",
+                    "b"
+                ],
+                "digest": [
+                    "key",
+                    "msg",
+                    "digest"
+                ],
+                "new": [
+                    "key",
+                    "msg",
+                    "digestmod"
+                ]
+            }
+        }
+    }
+}

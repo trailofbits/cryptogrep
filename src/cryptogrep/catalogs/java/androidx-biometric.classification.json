@@ -1,0 +1,150 @@
+{
+    "library": "AndroidX Biometric",
+    "version": 3,
+    "modules": {
+        "androidx.biometric": {
+            "version": "1.4.0",
+            "symbols": {
+                "BiometricPrompt": {
+                    "note": "the AndroidX biometric prompt"
+                },
+                "BiometricPrompt.AuthenticationResult": {
+                    "note": "the result of a successful authentication"
+                },
+                "BiometricPrompt.AuthenticationResult.getCryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "group": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the crypto object that authenticate was given, now usable"
+                },
+                "BiometricPrompt.CryptoObject": {
+                    "primitive": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "mode": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "curve": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "group": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "a cipher, signature, MAC or key agreement object that the authentication unlocks; it has the algorithm of argument 1"
+                },
+                "BiometricPrompt.CryptoObject.getCipher": {
+                    "primitive": [
+                        "aead",
+                        "block-cipher",
+                        "key-wrap",
+                        "public-key-encryption",
+                        "stream-cipher"
+                    ],
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "mode": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "padding": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the cipher that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getIdentityCredential": {
+                    "note": "an identity credential (a mobile document), not general cryptography"
+                },
+                "BiometricPrompt.CryptoObject.getKeyAgreement": {
+                    "primitive": "key-agreement",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "curve": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "group": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the key agreement object that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getMac": {
+                    "primitive": "mac",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "basis": "symmetric",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the MAC object that the crypto object holds"
+                },
+                "BiometricPrompt.CryptoObject.getOperationHandle": {
+                    "note": "the handle of the Keystore operation that the authentication unlocks"
+                },
+                "BiometricPrompt.CryptoObject.getPresentationSession": {
+                    "note": "an identity credential presentation, not general cryptography"
+                },
+                "BiometricPrompt.CryptoObject.getSignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "note": "the signature object that the crypto object holds"
+                },
+                "BiometricPrompt.authenticate": {
+                    "note": "shows the biometric prompt; with a CryptoObject the key's use is bound to the authentication"
+                }
+            }
+        }
+    }
+}

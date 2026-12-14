@@ -1,0 +1,259 @@
+{
+    "library": "hmac",
+    "version": 3,
+    "tables": {
+        "hashlib-hash-names": {
+            "case": "insensitive",
+            "strings": {
+                "md5": {
+                    "hash": "MD5"
+                },
+                "sha1": {
+                    "hash": "SHA-1"
+                },
+                "sha224": {
+                    "hash": "SHA-224"
+                },
+                "sha256": {
+                    "hash": "SHA-256"
+                },
+                "sha384": {
+                    "hash": "SHA-384"
+                },
+                "sha512": {
+                    "hash": "SHA-512"
+                },
+                "sha512_224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha512_256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha3_224": {
+                    "hash": "SHA3-224"
+                },
+                "sha3_256": {
+                    "hash": "SHA3-256"
+                },
+                "sha3_384": {
+                    "hash": "SHA3-384"
+                },
+                "sha3_512": {
+                    "hash": "SHA3-512"
+                },
+                "blake2b": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2s": {
+                    "hash": "BLAKE2s"
+                },
+                "ssl3-md5": {
+                    "hash": "MD5"
+                },
+                "sha-1": {
+                    "hash": "SHA-1"
+                },
+                "ssl3-sha1": {
+                    "hash": "SHA-1"
+                },
+                "sha-224": {
+                    "hash": "SHA-224"
+                },
+                "sha2-224": {
+                    "hash": "SHA-224"
+                },
+                "sha-256": {
+                    "hash": "SHA-256"
+                },
+                "sha2-256": {
+                    "hash": "SHA-256"
+                },
+                "sha-384": {
+                    "hash": "SHA-384"
+                },
+                "sha2-384": {
+                    "hash": "SHA-384"
+                },
+                "sha-512": {
+                    "hash": "SHA-512"
+                },
+                "sha2-512": {
+                    "hash": "SHA-512"
+                },
+                "sha512-224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha-512/224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha2-512/224": {
+                    "hash": "SHA-512-224"
+                },
+                "sha512-256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha-512/256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha2-512/256": {
+                    "hash": "SHA-512-256"
+                },
+                "sha3-224": {
+                    "hash": "SHA3-224"
+                },
+                "sha3-256": {
+                    "hash": "SHA3-256"
+                },
+                "sha3-384": {
+                    "hash": "SHA3-384"
+                },
+                "sha3-512": {
+                    "hash": "SHA3-512"
+                },
+                "keccak-224": {
+                    "hash": "Keccak-224"
+                },
+                "keccak-256": {
+                    "hash": "Keccak-256"
+                },
+                "keccak-384": {
+                    "hash": "Keccak-384"
+                },
+                "keccak-512": {
+                    "hash": "Keccak-512"
+                },
+                "blake2b512": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2b-512": {
+                    "hash": "BLAKE2b"
+                },
+                "blake2s256": {
+                    "hash": "BLAKE2s"
+                },
+                "blake2s-256": {
+                    "hash": "BLAKE2s"
+                },
+                "md5-sha1": {
+                    "hash": "MD5-SHA1"
+                },
+                "sm3": {
+                    "hash": "SM3"
+                },
+                "ripemd160": {
+                    "hash": "RIPEMD-160"
+                },
+                "ripemd-160": {
+                    "hash": "RIPEMD-160"
+                },
+                "ripemd": {
+                    "hash": "RIPEMD-160"
+                },
+                "rmd160": {
+                    "hash": "RIPEMD-160"
+                },
+                "md4": {
+                    "hash": "MD4"
+                },
+                "mdc2": {
+                    "hash": "MDC2"
+                },
+                "whirlpool": {
+                    "hash": "Whirlpool"
+                }
+            }
+        }
+    },
+    "modules": {
+        "hmac": {
+            "version": "3.15",
+            "symbols": {
+                "HMAC": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 3 (digestmod) is a hash name, a constructor such as hashlib.sha256, or a module",
+                    "arguments": {
+                        "3": {
+                            "table": "hashlib-hash-names"
+                        }
+                    }
+                },
+                "HMAC.copy": {
+                    "note": "copies the HMAC state; the object it copies is the use"
+                },
+                "HMAC.digest": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC.hexdigest": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "HMAC.update": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "compare_digest": {
+                    "asset_type": "utility",
+                    "operation": "compare"
+                },
+                "digest": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "authenticate",
+                    "note": "one-shot HMAC; argument 3 (digest) is a hash name, a constructor such as hashlib.sha256, or a module",
+                    "arguments": {
+                        "3": {
+                            "table": "hashlib-hash-names"
+                        }
+                    }
+                },
+                "digest_size": {
+                    "note": "a module attribute that is always None"
+                },
+                "new": {
+                    "primitive": "mac",
+                    "algorithm": "HMAC",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "authenticate",
+                    "note": "argument 3 (digestmod) is a hash name, a constructor such as hashlib.sha256, or a module",
+                    "arguments": {
+                        "3": {
+                            "table": "hashlib-hash-names"
+                        }
+                    }
+                },
+                "trans_36": {
+                    "note": "the HMAC inner-pad translation table (bytes)"
+                },
+                "trans_5C": {
+                    "note": "the HMAC outer-pad translation table (bytes)"
+                }
+            }
+        }
+    }
+}

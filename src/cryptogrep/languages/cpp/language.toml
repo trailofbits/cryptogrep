@@ -1,0 +1,13 @@
+name = "cpp"
+# Between a class and its members in catalog names: `Botan::HashFunction::create`.
+separator = "::"
+
+# Grammar -> the file extensions it parses. C files use the C grammar: the
+# C++ grammar drops calls in C code that uses `new` or `class` as names.
+# Objective-C files are read like C: the objc grammar has C's nodes, and
+# messages (`[o m]`) are not resolved. Objective-C++ (`.mm`) is not
+# scanned, since no grammar parses both.
+[grammars]
+cpp = ["h", "hh", "hpp", "hxx", "h++", "cc", "cpp", "cxx", "c++"]
+c = ["c"]
+objc = ["m"]

@@ -1,0 +1,15 @@
+{
+    "name": "quantum-vulnerable",
+    "description": "Public-key algorithms that are not post-quantum",
+    "source": "https://csrc.nist.gov/pubs/ir/8547/final",
+    "rules": [
+        {
+            "id": "QUANTUM-VULNERABLE",
+            "message": "Quantum-vulnerable public-key algorithm; migrate to ML-KEM, ML-DSA or SLH-DSA.",
+            "source": "NIST IR 8547, Tables 2 and 4",
+            "when": {
+                "quantum_safe": false
+            }
+        }
+    ]
+}

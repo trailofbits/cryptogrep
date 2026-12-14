@@ -1,0 +1,12 @@
+androidx.biometric	BiometricPrompt		library				symbol
+androidx.biometric	BiometricPrompt.AuthenticationResult		library				symbol
+androidx.biometric	BiometricPrompt.AuthenticationResult.getCryptoObject					primitive=selected-by-receiver;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver;hash=selected-by-receiver	symbol
+androidx.biometric	BiometricPrompt.CryptoObject					primitive=selected-by-argument:1;algorithm=selected-by-argument:1;mode=selected-by-argument:1;padding=selected-by-argument:1;key_bits=selected-by-argument:1;curve=selected-by-argument:1;group=selected-by-argument:1;hash=selected-by-argument:1	symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getCipher					primitive=aead,block-cipher,key-wrap,public-key-encryption,stream-cipher;algorithm=selected-by-receiver;mode=selected-by-receiver;padding=selected-by-receiver;key_bits=selected-by-receiver	symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getIdentityCredential		library				symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getKeyAgreement		key agreement			primitive=key-agreement;algorithm=selected-by-receiver;key_bits=selected-by-receiver;curve=selected-by-receiver;group=selected-by-receiver	symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getMac		MAC			primitive=mac;algorithm=selected-by-receiver;hash=selected-by-receiver;basis=symmetric	symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getOperationHandle		library				symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getPresentationSession		library				symbol
+androidx.biometric	BiometricPrompt.CryptoObject.getSignature		signature			primitive=signature;algorithm=selected-by-receiver;hash=selected-by-receiver	symbol
+androidx.biometric	BiometricPrompt.authenticate		library				symbol

@@ -1,12 +1,3 @@
-from . import logger
+"""Inventory cryptographic API use in source code."""
 
-
-__all__ = [
-    "error",
-    "logger",
-    "ascii_table",
-    "keyword_matcher",
-]
-
-
-logger.init()
+__version__ = "1.0.0.dev0"

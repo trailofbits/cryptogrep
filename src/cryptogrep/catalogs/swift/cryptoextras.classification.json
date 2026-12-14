@@ -1,0 +1,2102 @@
+{
+    "library": "CryptoExtras",
+    "version": 3,
+    "modules": {
+        "CryptoExtras": {
+            "version": "5.2.0",
+            "symbols": {
+                "AES.CMAC": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "authenticate"
+                },
+                "AES.CMAC.MAC": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-CMAC"
+                },
+                "AES.CMAC.MAC.byteCount": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-CMAC",
+                    "operation": "inspect"
+                },
+                "AES.CMAC.MAC.description": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-CMAC",
+                    "operation": "serialize",
+                    "note": "the tag in hex"
+                },
+                "AES.CMAC.MAC.makeIterator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-CMAC",
+                    "operation": "inspect"
+                },
+                "AES.CMAC.MAC.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-CMAC",
+                    "operation": "inspect"
+                },
+                "AES.CMAC.finalize": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "AES.CMAC.update": {
+                    "primitive": "mac",
+                    "algorithm": "AES-CMAC",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "authenticate"
+                },
+                "AES.GCM._SIV": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM-SIV",
+                    "note": "namespace of AES-GCM-SIV"
+                },
+                "AES.GCM._SIV.Nonce": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "AES-GCM-SIV"
+                },
+                "AES.GCM._SIV.Nonce.makeIterator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "inspect"
+                },
+                "AES.GCM._SIV.Nonce.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "inspect"
+                },
+                "AES.GCM._SIV.SealedBox": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "ciphertext",
+                    "algorithm": "AES-GCM-SIV",
+                    "note": "nonce, ciphertext and tag"
+                },
+                "AES.GCM._SIV.SealedBox.ciphertext": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "ciphertext",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "inspect"
+                },
+                "AES.GCM._SIV.SealedBox.combined": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "ciphertext",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "nonce, ciphertext and tag"
+                },
+                "AES.GCM._SIV.SealedBox.nonce": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "inspect"
+                },
+                "AES.GCM._SIV.SealedBox.tag": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "AES-GCM-SIV",
+                    "operation": "inspect"
+                },
+                "AES.GCM._SIV.open": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt"
+                },
+                "AES.GCM._SIV.seal": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM-SIV",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt"
+                },
+                "AES.GCM._open": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt",
+                    "note": "reads into a buffer"
+                },
+                "AES.GCM._seal": {
+                    "primitive": "aead",
+                    "algorithm": "AES-GCM",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt",
+                    "note": "writes the tag and ciphertext into buffers"
+                },
+                "AES._CBC": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CBC",
+                    "note": "namespace of AES-CBC"
+                },
+                "AES._CBC.IV": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "AES-CBC"
+                },
+                "AES._CBC.IV.makeIterator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "AES-CBC",
+                    "operation": "inspect"
+                },
+                "AES._CBC.decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CBC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "decrypt",
+                    "note": "UNSURE: PKCS #7 padding unless argument 4 (noPadding:) is true; a Bool is not read"
+                },
+                "AES._CBC.encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CBC",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "padding": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "encrypt",
+                    "note": "UNSURE: PKCS #7 padding unless argument 4 (noPadding:) is true; a Bool is not read"
+                },
+                "AES._CFB": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CFB",
+                    "note": "namespace of AES-CFB"
+                },
+                "AES._CFB.IV": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "AES-CFB"
+                },
+                "AES._CFB.decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CFB",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt"
+                },
+                "AES._CFB.encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CFB",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt"
+                },
+                "AES._CTR": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CTR",
+                    "note": "namespace of AES-CTR"
+                },
+                "AES._CTR.Nonce": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "AES-CTR"
+                },
+                "AES._CTR.decrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CTR",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt"
+                },
+                "AES._CTR.encrypt": {
+                    "primitive": "block-cipher",
+                    "algorithm": "AES-CTR",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt"
+                },
+                "AES.inversePermute": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt",
+                    "note": "one block, no mode"
+                },
+                "AES.permute": {
+                    "algorithm": "AES",
+                    "primitive": "block-cipher",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt",
+                    "note": "one block, no mode"
+                },
+                "Curve25519.KeyAgreement.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "Curve25519.KeyAgreement.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "Curve25519.KeyAgreement.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "Curve25519.KeyAgreement.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "Curve25519.KeyAgreement.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "X25519",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "Curve25519.Signing.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "Curve25519.Signing.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "Curve25519.Signing.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "Curve25519.Signing.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "Curve25519.Signing.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "Ed25519",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "Insecure.ChaCha20CTR": {
+                    "algorithm": "ChaCha20",
+                    "primitive": "stream-cipher",
+                    "note": "namespace of ChaCha20 without authentication (RFC 8439 cipher)"
+                },
+                "Insecure.ChaCha20CTR.Counter": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "ChaCha20",
+                    "note": "UNSURE: the initial block counter, which with the nonce makes the IV"
+                },
+                "Insecure.ChaCha20CTR.Counter.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "initialization-vector",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect",
+                    "note": "UNSURE: the initial block counter"
+                },
+                "Insecure.ChaCha20CTR.Nonce": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "ChaCha20"
+                },
+                "Insecure.ChaCha20CTR.Nonce.makeIterator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect"
+                },
+                "Insecure.ChaCha20CTR.Nonce.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "nonce",
+                    "algorithm": "ChaCha20",
+                    "operation": "inspect"
+                },
+                "Insecure.ChaCha20CTR.encrypt": {
+                    "algorithm": "ChaCha20",
+                    "primitive": "stream-cipher",
+                    "operation": "encrypt",
+                    "note": "also decrypts (the same XOR)"
+                },
+                "KDF": {
+                    "note": "namespace of key derivation functions"
+                },
+                "KDF.Insecure": {
+                    "note": "namespace of older key derivation functions"
+                },
+                "KDF.Insecure.PBKDF2": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "namespace of PBKDF2"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "set-elsewhere"
+                    },
+                    "note": "the hash of PBKDF2; its constants name it"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureMD5": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "MD5"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA1": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "SHA-1"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.insecureSHA224": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "SHA-224"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha256": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "SHA-256"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha384": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "SHA-384"
+                },
+                "KDF.Insecure.PBKDF2.HashFunction.sha512": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": "SHA-512"
+                },
+                "KDF.Insecure.PBKDF2.deriveKey": {
+                    "algorithm": "PBKDF2",
+                    "primitive": "kdf",
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 4
+                    },
+                    "operation": "derive-key",
+                    "arguments": {
+                        "4": {
+                            "integer": {
+                                "fact": "key_bits",
+                                "unit": "bytes"
+                            }
+                        }
+                    },
+                    "note": "HMAC with the hash of argument 3 (using:); argument 4 (outputByteCount:) is the key length in bytes"
+                },
+                "KDF.Scrypt": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "note": "namespace of scrypt"
+                },
+                "KDF.Scrypt.deriveKey": {
+                    "algorithm": "scrypt",
+                    "primitive": "kdf",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "operation": "derive-key",
+                    "arguments": {
+                        "3": {
+                            "integer": {
+                                "fact": "key_bits",
+                                "unit": "bytes"
+                            }
+                        }
+                    },
+                    "note": "argument 3 (outputByteCount:) is the key length in bytes"
+                },
+                "P256.Signing.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "P256._ARCV1": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "namespace of Anonymous Rate-Limited Credentials"
+                },
+                "P256._ARCV1.Credential": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "an anonymous credential held by the client"
+                },
+                "P256._ARCV1.Credential.makePresentation": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "present",
+                    "note": "the client makes a presentation of its credential (draft-yun-cfrg-arc)"
+                },
+                "P256._ARCV1.CredentialRequest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.CredentialRequest.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.CredentialResponse": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.CredentialResponse.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.Precredential": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.Precredential.credentialRequest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "inspect",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.Presentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.Presentation.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P256._ARCV1.Presentation.tag": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "inspect",
+                    "note": "UNSURE: the presentation's rate-limiting tag"
+                },
+                "P256._ARCV1.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "note": "the issuer's and verifier's secret key; init() generates one, rawRepresentation: parses one"
+                },
+                "P256._ARCV1.PrivateKey.issue": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "issue",
+                    "note": "the server issues a credential (draft-yun-cfrg-arc)"
+                },
+                "P256._ARCV1.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "inspect"
+                },
+                "P256._ARCV1.PrivateKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P256._ARCV1.PrivateKey.verify": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "verify",
+                    "note": "the server checks a presentation"
+                },
+                "P256._ARCV1.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-256"
+                },
+                "P256._ARCV1.PublicKey.finalize": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "finalize",
+                    "note": "the client unblinds and checks the issued credential (draft-yun-cfrg-arc)"
+                },
+                "P256._ARCV1.PublicKey.prepareCredentialRequest": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "blind",
+                    "note": "the client makes a blinded credential request (draft-yun-cfrg-arc)"
+                },
+                "P256._ARCV1.PublicKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-256",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P384.Signing.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "P384._ARCV1": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "namespace of Anonymous Rate-Limited Credentials"
+                },
+                "P384._ARCV1.Credential": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "an anonymous credential held by the client"
+                },
+                "P384._ARCV1.Credential.makePresentation": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "present",
+                    "note": "the client makes a presentation of its credential (draft-yun-cfrg-arc)"
+                },
+                "P384._ARCV1.CredentialRequest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.CredentialRequest.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.CredentialResponse": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.CredentialResponse.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.Precredential": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.Precredential.credentialRequest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "inspect",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.Presentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.Presentation.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a message of the ARC protocol"
+                },
+                "P384._ARCV1.Presentation.tag": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "tag",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "inspect",
+                    "note": "UNSURE: the presentation's rate-limiting tag"
+                },
+                "P384._ARCV1.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "note": "the issuer's and verifier's secret key; init() generates one, rawRepresentation: parses one"
+                },
+                "P384._ARCV1.PrivateKey.issue": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "issue",
+                    "note": "the server issues a credential (draft-yun-cfrg-arc)"
+                },
+                "P384._ARCV1.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "inspect"
+                },
+                "P384._ARCV1.PrivateKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P384._ARCV1.PrivateKey.verify": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "verify",
+                    "note": "the server checks a presentation"
+                },
+                "P384._ARCV1.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-384"
+                },
+                "P384._ARCV1.PublicKey.finalize": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "finalize",
+                    "note": "the client unblinds and checks the issued credential (draft-yun-cfrg-arc)"
+                },
+                "P384._ARCV1.PublicKey.prepareCredentialRequest": {
+                    "primitive": "anonymous-credential",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "blind",
+                    "note": "the client makes a blinded credential request (draft-yun-cfrg-arc)"
+                },
+                "P384._ARCV1.PublicKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "ARC",
+                    "curve": "P-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P384._VOPRF": {
+                    "primitive": "oprf",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "namespace of VOPRF(P-384, SHA-384)"
+                },
+                "P384._VOPRF.Blind": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindEvaluation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindEvaluation.evaluatedElement": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "inspect",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindEvaluation.proof": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "inspect",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindEvaluation.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindedElement": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindedElement.oprfRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindedInput": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.BlindedInput.blindedElement": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "inspect",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.EvaluatedElement": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.EvaluatedElement.oprfRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "init() generates a key; the other initializers parse one"
+                },
+                "P384._VOPRF.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "P384._VOPRF.PrivateKey.evaluate": {
+                    "primitive": "oprf",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "evaluate",
+                    "note": "the server evaluates the blinded input and proves it (RFC 9497, BlindEvaluate)"
+                },
+                "P384._VOPRF.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "P384._VOPRF.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "inspect"
+                },
+                "P384._VOPRF.PrivateKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P384._VOPRF.PrivateKey.x963Representation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "ANSI X9.63: public point and scalar"
+                },
+                "P384._VOPRF.Proof": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.Proof.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "UNSURE: a value the VOPRF protocol passes between its steps"
+                },
+                "P384._VOPRF.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "note": "the initializers parse a key"
+                },
+                "P384._VOPRF.PublicKey.blind": {
+                    "primitive": "oprf",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "blind",
+                    "note": "the client blinds its input (RFC 9497, Blind)"
+                },
+                "P384._VOPRF.PublicKey.compactRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw",
+                    "note": "x coordinate only"
+                },
+                "P384._VOPRF.PublicKey.compressedRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "sec1",
+                    "note": "compressed point"
+                },
+                "P384._VOPRF.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "P384._VOPRF.PublicKey.finalize": {
+                    "primitive": "oprf",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "finalize",
+                    "note": "the client unblinds the result and checks the proof (RFC 9497, Finalize)"
+                },
+                "P384._VOPRF.PublicKey.oprfRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "sec1",
+                    "note": "RFC 9497 SerializeElement: a compressed point"
+                },
+                "P384._VOPRF.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "P384._VOPRF.PublicKey.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "P384._VOPRF.PublicKey.x963Representation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "VOPRF",
+                    "curve": "P-384",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "sec1",
+                    "note": "uncompressed point"
+                },
+                "P521.Signing.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "ECDSA",
+                    "curve": "P-521",
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "Proof.challenge": {
+                    "note": "a field of swift-crypto's internal Schnorr proof type, which code outside the library cannot name"
+                },
+                "Proof.responses": {
+                    "note": "a field of swift-crypto's internal Schnorr proof type, which code outside the library cannot name"
+                },
+                "SHA512256": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256"
+                },
+                "SHA512256.blockByteCount": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256",
+                    "operation": "inspect"
+                },
+                "SHA512256.finalize": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256",
+                    "operation": "hash"
+                },
+                "SHA512256.hash": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256",
+                    "operation": "hash"
+                },
+                "SHA512256.update": {
+                    "primitive": "hash",
+                    "algorithm": "SHA-512-256",
+                    "operation": "hash"
+                },
+                "SHA512256Digest": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "digest",
+                    "algorithm": "SHA-512-256"
+                },
+                "SHA512256Digest.byteCount": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "digest",
+                    "operation": "inspect",
+                    "algorithm": "SHA-512-256"
+                },
+                "SHA512256Digest.description": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "digest",
+                    "operation": "serialize",
+                    "note": "the digest in hex",
+                    "algorithm": "SHA-512-256"
+                },
+                "SHA512256Digest.hash": {
+                    "note": "Swift's Hashable hashing of the digest value, not a cryptographic hash"
+                },
+                "SHA512256Digest.makeIterator": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "digest",
+                    "operation": "inspect",
+                    "algorithm": "SHA-512-256"
+                },
+                "SHA512256Digest.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "digest",
+                    "operation": "inspect",
+                    "algorithm": "SHA-512-256"
+                },
+                "_CryptoRSAError": {
+                    "note": "an error type"
+                },
+                "_CryptoRSAError.invalidPEMDocument": {
+                    "note": "an error value"
+                },
+                "_RSA": {
+                    "primitive": [
+                        "public-key-encryption",
+                        "signature"
+                    ],
+                    "algorithm": "RSA",
+                    "note": "namespace of the RSA types"
+                },
+                "_RSA.BlindSigning": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "namespace of the RSA blind signature types (RFC 9474)"
+                },
+                "_RSA.BlindSigning.BlindSignature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "a signature over a blinded message"
+                },
+                "_RSA.BlindSigning.BlindSignature.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "_RSA.BlindSigning.BlindSignature.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "_RSA.BlindSigning.BlindingInverse": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the blind signature protocol passes between its steps"
+                },
+                "_RSA.BlindSigning.BlindingResult": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the blind signature protocol passes between its steps"
+                },
+                "_RSA.BlindSigning.BlindingResult.blindedMessage": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the blind signature protocol passes between its steps"
+                },
+                "_RSA.BlindSigning.BlindingResult.inverse": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the blind signature protocol passes between its steps"
+                },
+                "_RSA.BlindSigning.Parameters": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PreparedMessage": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "token",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "UNSURE: a value the blind signature protocol passes between its steps"
+                },
+                "_RSA.BlindSigning.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": [
+                            8,
+                            11
+                        ]
+                    },
+                    "note": "keySize: and unsafeKeySize: (arguments 8 and 11, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one; every Parameters variant uses SHA-384"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PrivateKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PrivateKey._createFromNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "builds the key from n, e and d"
+                },
+                "_RSA.BlindSigning.PrivateKey.blindSignature": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "sign",
+                    "note": "the signer signs a blinded message"
+                },
+                "_RSA.BlindSigning.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.BlindSigning.PrivateKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.BlindSigning.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.BlindSigning.PrivateKey.pkcs8PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "_RSA.BlindSigning.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.BlindSigning.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "pemRepresentation:, derRepresentation: and n:e: parse a key; every Parameters variant uses SHA-384"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "note": "an RFC 9474 variant: SHA-384 with PSS (48-byte salt) or PSSZERO (no salt), randomized or deterministic message preparation"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSSZERO_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Deterministic": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PublicKey.Parameters.RSABSSA_SHA384_PSS_Randomized": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384"
+                },
+                "_RSA.BlindSigning.PublicKey.Primitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the modulus and public exponent of a key"
+                },
+                "_RSA.BlindSigning.PublicKey.Primitives.modulus": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.BlindSigning.PublicKey.Primitives.publicExponent": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.BlindSigning.PublicKey.blind": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "blind",
+                    "note": "the client blinds the message (RFC 9474, Blind)"
+                },
+                "_RSA.BlindSigning.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "_RSA.BlindSigning.PublicKey.finalize": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "finalize",
+                    "note": "the client unblinds the signature and checks it (RFC 9474, Finalize)"
+                },
+                "_RSA.BlindSigning.PublicKey.getKeyPrimitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect",
+                    "note": "returns the modulus and public exponent"
+                },
+                "_RSA.BlindSigning.PublicKey.isValidSignature": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "verify"
+                },
+                "_RSA.BlindSigning.PublicKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.BlindSigning.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "_RSA.BlindSigning.PublicKey.pkcs1DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.BlindSigning.PublicKey.pkcs1PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.BlindSigning.PublicKey.prepare": {
+                    "primitive": "signature",
+                    "algorithm": "RSABSSA",
+                    "hash": "SHA-384",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "blind",
+                    "note": "prepares the message for blinding (RFC 9474, Prepare)"
+                },
+                "_RSA.Encryption": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSAES-PKCS1"
+                    ],
+                    "note": "namespace of the RSA encryption types"
+                },
+                "_RSA.Encryption.Padding": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": [
+                        "RSAES-OAEP",
+                        "RSAES-PKCS1"
+                    ],
+                    "note": "the padding of RSA encryption; its constants name the scheme"
+                },
+                "_RSA.Encryption.Padding.PKCS1_OAEP": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-1",
+                    "note": "OAEP with SHA-1 and MGF1-SHA-1"
+                },
+                "_RSA.Encryption.Padding.PKCS1_OAEP_SHA256": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-OAEP",
+                    "hash": "SHA-256",
+                    "note": "OAEP with SHA-256 and MGF1-SHA-256"
+                },
+                "_RSA.Encryption.Padding._WEAK_AND_INSECURE_PKCS_V1_5": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": "RSAES-PKCS1"
+                },
+                "_RSA.Encryption.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": [
+                            7,
+                            10
+                        ]
+                    },
+                    "note": "keySize: and unsafeKeySize: (arguments 7 and 10, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
+                },
+                "_RSA.Encryption.PrivateKey._createFromNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "builds the key from n, e and d"
+                },
+                "_RSA.Encryption.PrivateKey.decrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "decrypt"
+                },
+                "_RSA.Encryption.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.Encryption.PrivateKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.Encryption.PrivateKey.pkcs8PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "_RSA.Encryption.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "pemRepresentation:, derRepresentation: and n:e: parse a key"
+                },
+                "_RSA.Encryption.PublicKey.Primitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the modulus and public exponent of a key"
+                },
+                "_RSA.Encryption.PublicKey.Primitives.modulus": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PublicKey.Primitives.publicExponent": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "_RSA.Encryption.PublicKey.encrypt": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "encrypt"
+                },
+                "_RSA.Encryption.PublicKey.getKeyPrimitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect",
+                    "note": "returns the modulus and public exponent"
+                },
+                "_RSA.Encryption.PublicKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PublicKey.maximumEncryptSize": {
+                    "primitive": "public-key-encryption",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Encryption.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "_RSA.Encryption.PublicKey.pkcs1DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.Encryption.PublicKey.pkcs1PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.Signing": {
+                    "primitive": "signature",
+                    "algorithm": [
+                        "RSASSA-PSS",
+                        "RSASSA-PKCS1"
+                    ],
+                    "note": "namespace of the RSA signature types"
+                },
+                "_RSA.Signing.KeySize": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "note": "KeySize(bitCount:) names a modulus size; also used by _RSA.Encryption and _RSA.BlindSigning keys",
+                    "arguments": {
+                        "1": {
+                            "integer": "key_bits"
+                        }
+                    }
+                },
+                "_RSA.Signing.KeySize.bitCount": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.KeySize.bits2048": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "key_bits": 2048
+                },
+                "_RSA.Signing.KeySize.bits3072": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "key_bits": 3072
+                },
+                "_RSA.Signing.KeySize.bits4096": {
+                    "primitive": "signature",
+                    "algorithm": "RSA",
+                    "key_bits": 4096
+                },
+                "_RSA.Signing.Padding": {
+                    "primitive": "signature",
+                    "algorithm": [
+                        "RSASSA-PSS",
+                        "RSASSA-PKCS1"
+                    ],
+                    "note": "the padding of an RSA signature; its constants name the scheme"
+                },
+                "_RSA.Signing.Padding.PSS": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PSS",
+                    "note": "PSS with MGF1, salt as long as the digest"
+                },
+                "_RSA.Signing.Padding.insecurePKCS1v1_5": {
+                    "primitive": "signature",
+                    "algorithm": "RSASSA-PKCS1"
+                },
+                "_RSA.Signing.PrivateKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-argument",
+                        "argument": [
+                            8,
+                            12
+                        ]
+                    },
+                    "note": "keySize: and unsafeKeySize: (arguments 8 and 12, a _RSA.Signing.KeySize) generate a key; pemRepresentation:, derRepresentation: and n:e:d:p:q: parse one"
+                },
+                "_RSA.Signing.PrivateKey._createFromNumbers": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "operation": "parse",
+                    "note": "builds the key from n, e and d"
+                },
+                "_RSA.Signing.PrivateKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.Signing.PrivateKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.PrivateKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPrivateKey"
+                },
+                "_RSA.Signing.PrivateKey.pkcs8DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs8"
+                },
+                "_RSA.Signing.PrivateKey.pkcs8PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "private-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #8"
+                },
+                "_RSA.Signing.PrivateKey.publicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.PrivateKey.signature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 1
+                    },
+                    "operation": "sign",
+                    "note": "UNSURE: argument 2 (padding:) picks PSS or PKCS #1 v1.5; without it the library uses PSS. The hash is a digest's (argument 1), SHA-256 for data"
+                },
+                "_RSA.Signing.PublicKey": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "pemRepresentation:, derRepresentation: and n:e: parse a key"
+                },
+                "_RSA.Signing.PublicKey.Primitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "runtime-value"
+                    },
+                    "note": "the modulus and public exponent of a key"
+                },
+                "_RSA.Signing.PublicKey.Primitives.modulus": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.PublicKey.Primitives.publicExponent": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.PublicKey.derRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "spki"
+                },
+                "_RSA.Signing.PublicKey.getKeyPrimitives": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect",
+                    "note": "returns the modulus and public exponent"
+                },
+                "_RSA.Signing.PublicKey.isValidSignature": {
+                    "primitive": "signature",
+                    "algorithm": {
+                        "unknown": "selected-by-argument",
+                        "argument": 3
+                    },
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "hash": {
+                        "unknown": "selected-by-argument",
+                        "argument": 2
+                    },
+                    "operation": "verify",
+                    "note": "UNSURE: argument 3 (padding:) picks PSS or PKCS #1 v1.5; without it the library uses PSS. The hash is a digest's (argument 2), SHA-256 for data"
+                },
+                "_RSA.Signing.PublicKey.keySizeInBits": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "inspect"
+                },
+                "_RSA.Signing.PublicKey.pemRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "SubjectPublicKeyInfo"
+                },
+                "_RSA.Signing.PublicKey.pkcs1DERRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pkcs1",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.Signing.PublicKey.pkcs1PEMRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "public-key",
+                    "algorithm": "RSA",
+                    "key_bits": {
+                        "unknown": "selected-by-receiver"
+                    },
+                    "operation": "serialize",
+                    "material_format": "pem",
+                    "note": "PKCS #1 RSAPublicKey"
+                },
+                "_RSA.Signing.RSASignature": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSA",
+                    "note": "an RSA signature value (PSS, PKCS #1 v1.5 or a finalized blind signature)"
+                },
+                "_RSA.Signing.RSASignature.rawRepresentation": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSA",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                },
+                "_RSA.Signing.RSASignature.withUnsafeBytes": {
+                    "asset_type": "related-crypto-material",
+                    "related_material": "signature",
+                    "algorithm": "RSA",
+                    "operation": "serialize",
+                    "material_format": "raw"
+                }
+            }
+        }
+    }
+}

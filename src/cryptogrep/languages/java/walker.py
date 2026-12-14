@@ -229,6 +229,8 @@ class Walker:
         # The names assigned in the method being walked: its locals with
         # these names are not known.
         self.assigned: frozenset[str] = frozenset()
+        # Initialisers of constant fields walked before the class body.
+        self.walked: set[NodeKey] = set()
 
     def text(self, node: tree_sitter.Node) -> str:
         return node_text(self.data, node)
@@ -452,7 +454,7 @@ class Walker:
         """
         Finds the values of the constant fields of `cls`: `final` fields
         (and all interface fields) initialised with a literal, a constant or
-        strings joined from them with `+`.
+        strings joined from them with `+`, or that copy a library constant.
         """
         interface = cls.node is not None and cls.node.type == "interface_declaration"
         for member in _members(cls.body):
@@ -471,22 +473,28 @@ class Walker:
                 if name is None or value is None:
                     continue
                 known = self.constant(value, cls)
+                if known is None:
+                    known = self.copied_constant(value, cls)
                 if known is not None:
                     field_name = self.text(name)
                     cls.constants[field_name] = known
                     cls.scope.bind(field_name, Value(cls.fields.get(field_name), known))
 
-    def constant(self, node: tree_sitter.Node, cls: JavaClass) -> Literal | None:
+    def constant(
+        self, node: tree_sitter.Node, cls: JavaClass
+    ) -> Literal | SiteValue | None:
         """
-        The value of a constant expression in the body of `cls`. A library
-        constant has its catalog value only where strings are joined.
+        The value of a constant expression in the body of `cls`: a literal,
+        or the site of a library constant that a constant field copies. A
+        library constant has its catalog value only where strings are
+        joined.
         """
         operands = self.concatenation(node)
         if operands is not None:
             values = [self.constant(o, cls) for o in operands]
             return _joined(
                 [
-                    self.library_value(o, cls) if v is None else v
+                    self.library_value(o, cls) if v is None else self.joined_value(v)
                     for o, v in zip(operands, values, strict=True)
                 ]
             )
@@ -496,7 +504,9 @@ class Walker:
             return literal
         if node.type == "identifier":
             found = self.variable(self.text(node), cls.scope)
-            if isinstance(found, Value) and isinstance(found.known, Literal):
+            if isinstance(found, Value) and isinstance(
+                found.known, (Literal, SiteValue)
+            ):
                 return found.known
             return None
         if node.type == "field_access":
@@ -511,8 +521,30 @@ class Walker:
                 target = cls.scope.lookup(TYPE + self.text(owner))
             if isinstance(target, JavaClass):
                 found = target.constants.get(self.text(name))
-                return found if isinstance(found, Literal) else None
+                return found if isinstance(found, (Literal, SiteValue)) else None
         return None
+
+    def copied_constant(
+        self, node: tree_sitter.Node, cls: JavaClass
+    ) -> SiteValue | None:
+        """
+        The site of the library constant that the initialiser `node` of a
+        constant field of `cls` copies (`ALG = KeyProperties.KEY_ALGORITHM_AES`).
+        The initialiser is walked now, before the body, which may use the
+        field before its declaration.
+        """
+        inner = self.unwrap(node)
+        if _key(node) not in self.walked:
+            if self.library_value(inner, cls) is None:
+                return None
+            self.walked.add(_key(node))
+            self.classes.append(cls)
+            try:
+                self.evaluate(node, Scope(cls.scope))
+            finally:
+                self.classes.pop()
+        found = self.values.get(_key(inner))
+        return found if isinstance(found, SiteValue) else None
 
     def library_value(self, node: tree_sitter.Node, cls: JavaClass) -> Literal | None:
         """
@@ -622,7 +654,7 @@ class Walker:
             self.type_of(type_node, scope)
         for declarator in node.children_by_field_name("declarator"):
             value = declarator.child_by_field_name("value")
-            if value is not None:
+            if value is not None and _key(value) not in self.walked:
                 self.evaluate(value, Scope(scope))
 
     def method(self, node: tree_sitter.Node, parent: Scope) -> None:
@@ -1379,7 +1411,7 @@ class Walker:
                 return TypeName(found)
             return self.field_read(found, node)
         if isinstance(found, Value):
-            if isinstance(found.known, Literal):
+            if isinstance(found.known, (Literal, SiteValue)):
                 self.values[_key(node)] = found.known
             return found
         return Value(None)

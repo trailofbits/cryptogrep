@@ -42,4 +42,13 @@ class Android {
         new KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests(KeyProperties.DIGEST_MD5);  // expect:  |  | configure |,  | key storage | configure |,  | library |  |, MD5 | hash |  |
         Cipher.getInstance("RSA/ECB/" + KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1);  // expect: RSAES-PKCS1 | public-key encryption |  |, RSAES-PKCS1 | public-key encryption |  |
     }
+
+    private static final String ALG = KeyProperties.KEY_ALGORITHM_AES;  // expect: AES |  |  |
+    private static final String GCM = ALG + "/GCM/NoPadding";
+
+    void copied() throws Exception {
+        Cipher.getInstance(ALG + "/" + KeyProperties.BLOCK_MODE_ECB + "/PKCS5Padding");  // expect: AES-ECB | block cipher |  |,  | block cipher |  |
+        Cipher.getInstance(GCM);  // expect: AES-GCM | AEAD |  |
+        Cipher.getInstance(ALG);  // expect: AES |  |  |
+    }
 }

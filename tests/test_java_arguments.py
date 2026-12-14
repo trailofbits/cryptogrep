@@ -309,6 +309,31 @@ def test_library_constant_alone_stays_a_site(tmp_path: Path) -> None:
     assert sites[0].arguments == (SiteValue(1),)
 
 
+def test_constant_field_copying_a_library_constant(tmp_path: Path) -> None:
+    # A field that copies a library constant has its value where strings
+    # are joined, and is the constant's site where it stands alone.
+    code = (
+        "class A {\n"
+        '  void f() { Cipher.getInstance(ALG + "/GCM/NoPadding");\n'
+        "    Cipher.getInstance(T); Cipher.getInstance(ALG);\n"
+        "    Cipher.getInstance(COPY); Cipher.getInstance(A.ALG); }\n"
+        "  static final String ALG = KeyProperties.KEY_ALGORITHM_AES;\n"
+        '  static final String T = ALG + "/GCM/NoPadding";\n'
+        "  static final String COPY = ALG;\n"
+        "}\n"
+    )
+    sites = scan_java(tmp_path, ANDROID_IMPORTS + code, ANDROID).sites
+    constant = [i for i, s in enumerate(sites) if s.target.name.endswith("_AES")]
+    assert len(constant) == 1
+    assert [s.arguments for s in sites if s.target.name == "Cipher.getInstance"] == [
+        (Literal("AES/GCM/NoPadding"),),
+        (Literal("AES/GCM/NoPadding"),),
+        (SiteValue(constant[0]),),
+        (SiteValue(constant[0]),),
+        (SiteValue(constant[0]),),
+    ]
+
+
 def test_varargs_values_are_one_list(tmp_path: Path) -> None:
     data = json.loads(json.dumps(ANDROID))
     data["modules"][KEYSTORE]["symbols"] += ["Spec", "Spec.setDigests", "Spec.join"]

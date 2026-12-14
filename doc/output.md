@@ -57,6 +57,8 @@ The security strength in bits. It comes from NIST where NIST gives one
 CryptoKit's `SymmetricKey(size: .bits256)`, has its length: `256`.
 An AES-SIV key is two AES keys of equal length, so a 512-bit key shows
 as `AES-256-SIV` with `256` (RFC 5297, section 2.2).
+So is an AES-XTS key: a 512-bit key shows as `AES-256-XTS` with `256`
+(SP 800-38E).
 
 The cell is empty:
 
@@ -166,6 +168,8 @@ used securely unless it knows otherwise.
   112 bits of security, and `ecdsa.Sign` passes `policies/ecc-128.json`.
 - An unknown algorithm leaves the rules that ask about it undecided.
   Example: `cipher.NewGCM`'s status under `policies/legacy.json` is unknown.
+  Android's key settings, such as `setBlockModes(GCM)`, name no algorithm,
+  so a policy shows them as unknown.
 - A value written in the code is evidence. Example: the `1024` in
   `rsa.GenerateKey(rand.Reader, 1024)`.
 

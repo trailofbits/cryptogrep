@@ -550,14 +550,15 @@ C++ name lookup and re-parsing macro bodies.
   catalogs cannot be built from `.kt` files. Declarations in other files
   of the package are not seen, so a project type with a library type's
   name, declared in another file, is reported as the library type.
-  Overloads of a method are one symbol. Untyped loop variables and
-  elements of collections are not known. Smart casts from
-  `require(x is T)` and `check(x is T)`, after a loop
+  Overloads of a method are one symbol. A constructor call is matched
+  by name only, so `Cipher()` takes a class of the file over an imported
+  one. Untyped loop variables and elements of collections are not known.
+  Smart casts from `require(x is T)` and `check(x is T)`, after a loop
   (`while (x !is T) {}`), and in the `else` of a `when` without a subject
   are not followed. Neither are the result types of an enum entry's
-  functions (`E.A.f()`), nor the value behind `this@label` and `?:`
-  (`(Cipher.getInstance("RC4") ?: throw e).doFinal()` does not know the
-  algorithm). Coroutines and `Flow` element types, destructuring,
+  functions (`E.A.f()`), nor the values of `this@label` and of a `?:`
+  expression (`(Cipher.getInstance("RC4") ?: throw e).doFinal()` does not
+  know the algorithm). Coroutines and `Flow` element types, destructuring,
   delegated properties other than `lazy`, generic types beyond bounds and
   `Class<T>` arguments, untyped lambda parameters of other functions,
   annotation processors (Hilt, Room) and compiler plugins (Compose,

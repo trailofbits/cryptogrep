@@ -28749,11 +28749,11 @@
                     "algorithm": "Argon2id"
                 },
                 "Argon2Parameters.Builder": {
-                    "algorithm": {
-                        "unknown": "selected-by-argument",
-                        "argument": 1
-                    },
-                    "basis": "symmetric",
+                    "algorithm": [
+                        "Argon2d",
+                        "Argon2i",
+                        "Argon2id"
+                    ],
                     "primitive": "password-hash",
                     "note": "argument 1 is the Argon2 type constant",
                     "arguments": {

@@ -848,6 +848,12 @@ class _Arguments:
                 and value.get("unknown") == "selected-by-argument"
                 and position in _positions(value.get("argument"))
             }
+            # A set of primitives, algorithms or operations is a fact an
+            # argument can narrow (the Argon2 type picks one of three).
+            narrows = any(
+                isinstance(data.get(name), list)
+                for name in ("primitive", "algorithm", "operation")
+            )
             table, path, seen = argument, where, frozenset[str]()
             if "table" in argument:
                 name = argument["table"]
@@ -870,7 +876,7 @@ class _Arguments:
                     for value in table.get(kind, {}).values()
                 )
             )
-            if not selected and not replaces:
+            if not selected and not replaces and not narrows:
                 raise CatalogError(
                     f"{source}: {where}: argument {position} selects no fact "
                     "of this classification"

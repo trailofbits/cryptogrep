@@ -5068,7 +5068,7 @@ org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_VERSION_13	Argon2	passwor
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_d	Argon2d				primitive=kdf,password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_i	Argon2i				primitive=kdf,password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.ARGON2_id	Argon2id				primitive=kdf,password-hash	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder		password hash			primitive=password-hash;algorithm=selected-by-argument:1;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder	Argon2d or Argon2i or Argon2id	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.build	Argon2	password hash	configure		primitive=password-hash	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.clear		password hash	zeroize		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
 org.bouncycastle.crypto.params	Argon2Parameters.Builder.withAdditional		password hash	configure		primitive=password-hash;algorithm=selected-by-receiver;basis=symmetric	symbol
@@ -9686,12 +9686,12 @@ org.bouncycastle.crypto.hpke	HPKE #2 table bc-hpke-kems	HPKE	public-key encrypti
 org.bouncycastle.crypto.hpke	HPKE #3 table bc-hpke-kdfs	HPKE	public-key encryption			primitive=public-key-encryption;curve=selected-by-argument:2;hash=selected-by-argument:3	symbol
 org.bouncycastle.crypto.macs	KMAC #1 128	KMAC128	MAC			primitive=mac;basis=symmetric	symbol
 org.bouncycastle.crypto.macs	KMAC #1 256	KMAC256	MAC			primitive=mac;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash;basis=symmetric	symbol
-org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash;basis=symmetric	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 0	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 1	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 2	Argon2id	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_d	Argon2d	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_i	Argon2i	password hash			primitive=password-hash	symbol
+org.bouncycastle.crypto.params	Argon2Parameters.Builder #1 Argon2Parameters.ARGON2_id	Argon2id	password hash			primitive=password-hash	symbol
 org.bouncycastle.crypto.params	DSAParameterGenerationParameters #1 integer → key_bits	DSA	signature			primitive=signature;key_bits=selected-by-argument:1	symbol
 org.bouncycastle.crypto.params	RC2Parameters #2 integer → key_bits	RC2	secret key			key_bits=selected-by-argument:2;related_material=secret-key	symbol
 org.bouncycastle.crypto.params	RSAKeyGenerationParameters #3 integer → key_bits	RSA				primitive=kem,public-key-encryption,signature;key_bits=selected-by-argument:3	symbol

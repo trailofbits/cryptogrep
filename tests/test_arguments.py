@@ -963,6 +963,19 @@ def test_a_rule_with_facts_still_needs_a_selected_fact() -> None:
     )
 
 
+def test_an_argument_may_only_narrow_a_set_of_algorithms() -> None:
+    entry = {
+        "primitive": "password-hash",
+        "algorithm": ["Argon2d", "Argon2i", "Argon2id"],
+        "arguments": {"1": {"integers": {"2": {"algorithm": "Argon2id"}}}},
+    }
+    catalog = catalog_with({"Get": entry})
+    [found] = resolve(catalog, [call("Get", Literal(2))])
+    assert cells(found) == [("Argon2id", "", "")]
+    [found] = resolve(catalog, [call("Get", Literal(3))])
+    assert cells(found) == [("Argon2d or Argon2i or Argon2id", "", "")]
+
+
 def test_a_fact_the_algorithm_cannot_have_does_not_apply() -> None:
     # ChaCha20 has no mode: the value need not say so.
     [[found]] = resolved(call("Get", Literal("chacha20")))

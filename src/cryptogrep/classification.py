@@ -387,8 +387,9 @@ class Classification:
         """
         Whether algorithm `id` takes setting `name`. A family takes it only
         if, for each value the classification states that some of its
-        variants fix, one of those variants takes it: AES with the mode GCM
-        is AES-GCM, which takes no padding.
+        variants fix, one of those variants takes or fixes it: AES with the
+        mode GCM is AES-GCM, which takes no padding, and EdDSA with the hash
+        SHA-512 is Ed25519, which has a curve.
         """
         algorithm = registry.algorithm(id)
         if name not in algorithm.parameters:
@@ -404,7 +405,10 @@ class Classification:
                 for v in registry.members(id)
                 if not v.is_family and getattr(v, fact) == stated
             ]
-            if variants and not any(name in v.parameters for v in variants):
+            if variants and not any(
+                name in v.parameters or getattr(v, name, None) is not None
+                for v in variants
+            ):
                 return False
         return True
 

@@ -35,7 +35,7 @@ from cryptogrep.policy import (
     load_policies,
     load_policy,
 )
-from cryptogrep.registry import default_registry
+from cryptogrep.registry import Registry, default_registry
 from cryptogrep.scanner import BUILTIN_CATALOGS
 
 POLICIES = Path(__file__).parents[1] / "policies"
@@ -414,6 +414,19 @@ def test_flag_unknown_leaves_an_undecided_parameter_unknown(
             assert truth == (U, {name: fact})
 
 
+def test_flag_unknown_leaves_an_undecided_branch_of_any_unknown(
+    tmp_path: Path,
+) -> None:
+    when = {"any": [{"hash": "SHA-1"}, {"family": "DES"}]}
+    found = {"hash": NOT_STATED, "family": "RSA"}
+    conditions = custom(when, tmp_path).rules[0].when
+    assert _conditions_truth(conditions, found, flag_unknown=True) == (
+        U,
+        {"hash": NOT_STATED},
+    )
+    assert _conditions_truth(conditions, found) == (F, {})
+
+
 def test_a_parameter_with_only_some_values_matching_is_false(
     tmp_path: Path,
 ) -> None:
@@ -554,6 +567,12 @@ def setting(data: dict[str, Any], name: str) -> Fact:
         ({"algorithm": "RSA", "operation": ["sign", "generate-key"]}, "hash"),
         # One algorithm of a set takes it.
         ({"algorithm": ["Ed25519", "ECDSA"], "operation": "sign"}, "hash"),
+        # The variants with the stated hash fix the curve (Ed25519), so
+        # the family still takes one.
+        (
+            {"algorithm": "EdDSA", "operation": "sign", "hash": "SHA-512"},
+            "curve",
+        ),
     ],
 )
 def test_a_setting_a_finding_does_not_state_is_unknown(
@@ -662,6 +681,11 @@ UNKNOWN_CIPHER = {
     "algorithm": {"unknown": "selected-by-argument", "argument": 1},
     "operation": "encrypt",
 }
+UNKNOWN_AGREEMENT = {
+    "primitive": "key-agreement",
+    "algorithm": RUNTIME.to_dict(),
+    "operation": "derive-key",
+}
 
 
 @pytest.mark.parametrize(
@@ -695,6 +719,26 @@ UNKNOWN_CIPHER = {
             {"basis": "elliptic-curve"},
             {"primitive": "rng", "algorithm": RUNTIME.to_dict(), "basis": "symmetric"},
             Status.OK,
+        ),
+        # A family is a candidate besides its variants, which do not cover
+        # all of it: AES in any mode, ECDH on P-192, HMAC with any hash.
+        ({"algorithm": "AES"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"algorithm": "ECDH"}, UNKNOWN_AGREEMENT, Status.UNKNOWN),
+        (
+            {"family": "ECDH", "security_bits": {"lt": 112}},
+            UNKNOWN_AGREEMENT,
+            Status.UNKNOWN,
+        ),
+        (
+            {"algorithm": "HMAC"},
+            {"primitive": "mac", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
+        ),
+        # No algorithm has the primitive: nothing is ruled out.
+        (
+            {"family": "DSA"},
+            {"primitive": "non-cryptographic-hash", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
         ),
     ],
 )
@@ -1335,6 +1379,28 @@ def test_checker_caches_by_symbol_and_classification(
     assert calls == ["legacy"]
     checker.results(make_finding({"algorithm": "MD4"}, line=1))
     assert calls == ["legacy", "legacy"]
+
+
+def test_checker_finds_candidates_only_for_flag_unknown(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    calls: list[Finding] = []
+    original = policy_module.candidates
+
+    def counting(
+        finding: Finding, registry: Registry
+    ) -> tuple[dict[str, Fact], ...] | None:
+        calls.append(finding)
+        return original(finding, registry)
+
+    monkeypatch.setattr(policy_module, "candidates", counting)
+    finding = make_finding(UNKNOWN_CIPHER)
+    Checker(list(shipped().values()), REGISTRY).results(finding)
+    assert calls == []
+    Checker([custom({"family": "DES"}, tmp_path, flag_unknown=True)], REGISTRY).results(
+        finding
+    )
+    assert calls == [finding]
 
 
 def test_checker_keeps() -> None:

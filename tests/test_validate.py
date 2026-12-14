@@ -128,6 +128,9 @@ def test_any_of_uses_its_x_error() -> None:
     [
         {"unknown": "selected-by-argument"},
         {"unknown": "runtime-value", "argument": 2},
+        # Only cryptogrep gives these reasons.
+        {"unknown": "not-stated"},
+        {"unknown": "unclassified"},
     ],
 )
 def test_malformed_unknowns(unknown: dict[str, Any]) -> None:

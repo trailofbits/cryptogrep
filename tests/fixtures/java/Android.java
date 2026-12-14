@@ -60,4 +60,24 @@ class Android {
     void factory() throws Exception {
         javax.crypto.SecretKeyFactory.getInstance("AES", "AndroidKeyStore");  // expect: AES |  |  |
     }
+
+    void aesKey() throws Exception {
+        KeyGenerator k = KeyGenerator.getInstance("AES");  // expect:  |  |  |, AES |  |  |
+        k.init(256);  // expect: AES-256 |  | configure | 256
+        k.generateKey();  // expect: AES |  | generate-key |
+    }
+
+    void settings(android.security.keystore.KeyInfo info) throws Exception {  // expect:  | key storage | inspect |
+        new android.security.keystore.KeyProtection.Builder(KeyProperties.PURPOSE_ENCRYPT).setBlockModes(KeyProperties.BLOCK_MODE_GCM).build();  // expect:  | AEAD |  |,  | AEAD | configure |,  | key storage | configure |,  | key storage | configure |,  | library |  |
+        new KeyGenParameterSpec.Builder("r", KeyProperties.PURPOSE_SIGN).setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PSS);  // expect:  | key storage | configure |,  | library |  |,  | signature | configure |, RSASSA-PSS | signature |  |
+        new KeyGenParameterSpec.Builder("o", KeyProperties.PURPOSE_DECRYPT).setMgf1Digests(KeyProperties.DIGEST_SHA1);  // expect:  | key storage | configure |,  | library |  |, RSAES-OAEP-SHA-1 | public-key encryption | configure |, SHA-1 | hash |  |
+        android.security.keystore.KeyStoreManager manager = null;  // expect:  | key storage |  |
+        manager.getGrantedKeyFromId(1L);  // expect:  | key |  |
+        android.hardware.fingerprint.FingerprintManager.CryptoObject object = null;  // expect:  |  |  |
+        object.getMac();  // expect:  | MAC |  |
+        android.net.http.SslCertificate.restoreState(null);  // expect:  | certificate | parse |
+        android.security.NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted();  // expect: TLS | protocol | inspect |, TLS | protocol | inspect |
+        android.webkit.ClientCertRequest request = null;  // expect: TLS | protocol |  |
+        request.proceed(null, null);  // expect: TLS | protocol |  |
+    }
 }

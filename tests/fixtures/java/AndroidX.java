@@ -21,4 +21,9 @@ class AndroidX {
         Signature sig = Signature.getInstance("SHA256withECDSA");  // expect:  | signature |  |, ECDSA-SHA-256 | signature |  |
         prompt.authenticate(info, new BiometricPrompt.CryptoObject(sig));  // expect:  | library |  |, ECDSA-SHA-256 | signature |  |
     }
+
+    void legacy(Context ctx, File file) throws Exception {
+        String alias = androidx.security.crypto.MasterKeys.getOrCreate(androidx.security.crypto.MasterKeys.AES256_GCM_SPEC);  // expect: AES-256-GCM | AEAD |  | 256, AES-256-GCM | secret key | generate-key | 256
+        new EncryptedFile.Builder(file, ctx, alias, EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB).build().openFileInput();  // expect: AES-256-GCM | AEAD |  | 256, AES-256-GCM | AEAD |  | 256, AES-256-GCM | AEAD | configure | 256, AES-256-GCM | AEAD | decrypt | 256
+    }
 }

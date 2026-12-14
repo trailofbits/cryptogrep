@@ -4,6 +4,7 @@ from typing import Any
 
 import jsonschema
 import pytest
+from cyclonedx import enum
 
 from cryptogrep import vocabulary
 from cryptogrep.registry import (
@@ -1330,3 +1331,36 @@ def test_swift_registry_additions() -> None:
     assert registry.algorithm("OPRF").primitives == {"oprf"}
     assert registry.algorithm("ARC").primitives == {"anonymous-credential"}
     assert registry.algorithm("RSABSSA").family == "RSA"
+
+
+def test_cyclonedx_family_names_are_in_the_schema() -> None:
+    families = enum("algorithmFamiliesEnum")
+    for algorithm in default_registry().algorithms():
+        if algorithm.cyclonedx is not None:
+            assert algorithm.cyclonedx in families, algorithm.id
+
+
+def test_every_cyclonedx_family_the_registry_knows_is_named() -> None:
+    # A CycloneDX family whose name is a registry name, compared normalised
+    # (A5/1 is A5-1), is the CycloneDX name of that algorithm's family.
+    registry = default_registry()
+    names = registry.names()
+    for family in enum("algorithmFamiliesEnum"):
+        id = names.get(normalise(family))
+        if id is not None:
+            assert registry.algorithm(id).cyclonedx == family, family
+
+
+def test_cyclonedx_family_names() -> None:
+    registry = default_registry()
+    assert registry.algorithm("AES").cyclonedx == "AES"
+    assert registry.algorithm("AES-GCM").cyclonedx == "AES"
+    assert registry.algorithm("A5-1").cyclonedx == "A5/1"
+    assert registry.algorithm("Falcon").cyclonedx is None
+    assert registry.algorithm("X-Wing").cyclonedx is None
+
+
+def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
+    data = json.loads(ALGORITHMS.read_bytes())
+    for id, family in data["families"].items():
+        assert not ("addition" in family and "cyclonedx" in family), id

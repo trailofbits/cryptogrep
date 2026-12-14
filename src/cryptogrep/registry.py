@@ -71,6 +71,8 @@ class Algorithm:
     means all of them together (the hybrids X-Wing, ECDH-MLKEM and
     Composite-ML-DSA). `nist_quantum_level` is the NIST post-quantum security category
     (0 for quantum-vulnerable algorithms), or None if it is not known.
+    `cyclonedx` is the family's name in CycloneDX's list of algorithm
+    families, or None if the list does not have it.
     """
 
     id: str
@@ -93,6 +95,7 @@ class Algorithm:
     parameters: frozenset[str] = frozenset()
     components: tuple[str, ...] = ()
     aliases: tuple[str, ...] = ()
+    cyclonedx: str | None = None
 
     @property
     def is_family(self) -> bool:
@@ -325,6 +328,7 @@ def _algorithm(
         max_key_bits=family.get("max_key_bits") if id == family_id else None,
         components=tuple(entry.get("components", ())),
         aliases=tuple(entry.get("aliases", ())),
+        cyclonedx=family.get("cyclonedx"),
         parameters=frozenset(
             name
             for name in variant.get("parameters", family.get("parameters", ()))

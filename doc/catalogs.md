@@ -278,7 +278,9 @@ Options for every language:
   (`scripts/catalogs/apple_c.py`, which also writes the table
   `scripts/catalogs/apple-c-names.tsv`). Their classifications are the
   Swift ones under the C names, made by the same script; a test keeps
-  them equal.
+  them equal. Names only C has (`SSLSetEnableCertVerify`,
+  `kSecPaddingNone`) come from the hand-written list
+  `scripts/catalogs/apple-c-only.json`.
 
 ## The classification file
 
@@ -421,8 +423,8 @@ The rules:
                           "kCCOptionPKCS7Padding": {"padding": "pkcs7"}}}
   ```
 
-  gives mode ECB and padding PKCS #7. `"flags"` cannot be combined with
-  `"items"` or `"split"`.
+  gives mode ECB and padding PKCS #7. `"flags"` stands alone: it cannot
+  be combined with another value key.
 
 A field that code writes carries the written value as its argument 1. So
 does a key of an object literal whose type the catalog knows. Example: in

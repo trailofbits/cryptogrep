@@ -217,7 +217,9 @@ known gaps are in [`doc/developing.md`](doc/developing.md).
 
 ### C/C++
 
-C files are parsed as C. All other files are parsed as C++.
+C files are parsed as C. Headers that an Objective-C file includes are
+read as Objective-C, so their `#import` and `@import` count. All other
+files are parsed as C++.
 
 Objective-C files (`.m`) are read like C: calls of C functions, such as
 CommonCrypto's and the Security framework's, are found; Objective-C

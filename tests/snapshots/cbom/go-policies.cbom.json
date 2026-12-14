@@ -1,0 +1,878 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+    "version": 1,
+    "metadata": {
+        "timestamp": "2026-01-01T00:00:00Z",
+        "tools": {
+            "components": [
+                {
+                    "type": "application",
+                    "name": "cryptogrep",
+                    "version": "VERSION"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "type": "library",
+            "bom-ref": "library/Tink",
+            "name": "Tink"
+        },
+        {
+            "type": "library",
+            "bom-ref": "library/crypto",
+            "name": "crypto"
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/3DES@d9fa8b21",
+            "name": "3DES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "3DES"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L28",
+                        "line": 28,
+                        "symbol": "crypto/des.NewTripleDESCipher",
+                        "additionalContext": "des.NewTripleDESCipher"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-256-CMAC@8d37224b",
+            "name": "AES-256-CMAC",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "mac",
+                    "algorithmFamily": "AES",
+                    "parameterSetIdentifier": "256",
+                    "classicalSecurityLevel": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L53",
+                        "line": 53,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/mac.AESCMACTag128KeyTemplate",
+                        "additionalContext": "mac.AESCMACTag128KeyTemplate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES-GCM@54233db7",
+            "name": "AES-GCM",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "AES",
+                    "mode": "gcm"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L31",
+                        "line": 31,
+                        "symbol": "crypto/cipher.NewGCM",
+                        "additionalContext": "cipher.NewGCM"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/AES@8ba4abf7",
+            "name": "AES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "AES"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L30",
+                        "line": 30,
+                        "symbol": "crypto/aes.NewCipher",
+                        "additionalContext": "aes.NewCipher"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ChaCha20-Poly1305@4b47ef62",
+            "name": "ChaCha20-Poly1305",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "algorithmFamily": "ChaCha20",
+                    "parameterSetIdentifier": "256",
+                    "classicalSecurityLevel": 256
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ChaCha20-Poly1305@9dccb21a",
+            "name": "ChaCha20-Poly1305",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "ae",
+                    "algorithmFamily": "ChaCha20",
+                    "parameterSetIdentifier": "256",
+                    "classicalSecurityLevel": 256
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L52",
+                        "line": 52,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/aead.ChaCha20Poly1305KeyTemplate",
+                        "additionalContext": "aead.ChaCha20Poly1305KeyTemplate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/DES@fa3a1d87",
+            "name": "DES",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "block-cipher",
+                    "algorithmFamily": "DES",
+                    "parameterSetIdentifier": "56",
+                    "classicalSecurityLevel": 56
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L27",
+                        "line": 27,
+                        "symbol": "crypto/des.NewCipher",
+                        "additionalContext": "des.NewCipher"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/DSA@9a453bce",
+            "name": "DSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "algorithmFamily": "DSA",
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/DSA@fa8e30d3",
+            "name": "DSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "DSA",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L42",
+                        "line": 42,
+                        "symbol": "crypto/dsa.Sign",
+                        "additionalContext": "dsa.Sign"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA-P-384-SHA-512@57ac9c04",
+            "name": "ECDSA-P-384-SHA-512",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "ECDSA",
+                    "ellipticCurve": "nist/P-384",
+                    "classicalSecurityLevel": 192,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L54",
+                        "line": 54,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/signature.ECDSAP384KeyWithoutPrefixTemplate",
+                        "additionalContext": "signature.ECDSAP384KeyWithoutPrefixTemplate"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA@0a0ad621",
+            "name": "ECDSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "algorithmFamily": "ECDSA",
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/ECDSA@b5070d76",
+            "name": "ECDSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "ECDSA",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L44",
+                        "line": 44,
+                        "symbol": "crypto/ecdsa.Sign",
+                        "additionalContext": "ecdsa.Sign"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/Ed25519@8ab801bc",
+            "name": "Ed25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "EdDSA",
+                    "ellipticCurve": "other/Ed25519",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L43",
+                        "line": 43,
+                        "symbol": "crypto/ed25519.Sign",
+                        "additionalContext": "ed25519.Sign"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/Ed25519@99499166",
+            "name": "Ed25519",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "algorithmFamily": "EdDSA",
+                    "ellipticCurve": "other/Ed25519",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+            "name": "HPKE-Curve25519-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "HPKE",
+                    "ellipticCurve": "other/Curve25519",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L56",
+                        "line": 56,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/hybrid.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template",
+                        "additionalContext": "hybrid.DHKEM_X25519_HKDF_SHA256_HKDF_SHA256_AES_256_GCM_Key_Template"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/MD5@ddb08b5a",
+            "name": "MD5",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "MD5",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L35",
+                        "line": 35,
+                        "symbol": "crypto/md5.Sum",
+                        "additionalContext": "md5.Sum"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/OS-RNG@f9b1f2f9",
+            "name": "OS-RNG",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "drbg",
+                    "cryptoFunctions": [
+                        "generate"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L40",
+                        "line": 40,
+                        "symbol": "crypto/rand.Reader",
+                        "additionalContext": "rand.Reader"
+                    },
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L41",
+                        "line": 41,
+                        "symbol": "crypto/rand.Reader",
+                        "additionalContext": "rand.Reader"
+                    },
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L42",
+                        "line": 42,
+                        "symbol": "crypto/rand.Reader",
+                        "additionalContext": "rand.Reader"
+                    },
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L44",
+                        "line": 44,
+                        "symbol": "crypto/rand.Reader",
+                        "additionalContext": "rand.Reader"
+                    },
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L48",
+                        "line": 48,
+                        "symbol": "crypto/rand.Read",
+                        "additionalContext": "rand.Read"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RC4@bbf47d57",
+            "name": "RC4",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "stream-cipher",
+                    "algorithmFamily": "RC4"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L29",
+                        "line": 29,
+                        "symbol": "crypto/rc4.NewCipher",
+                        "additionalContext": "rc4.NewCipher"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSA@e979c5f1",
+            "name": "RSA",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "nistQuantumSecurityLevel": 0
+                }
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSAES-PKCS1@48ec8f81",
+            "name": "RSAES-PKCS1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "pke",
+                    "algorithmFamily": "RSAES-PKCS1",
+                    "padding": "pkcs1v15",
+                    "cryptoFunctions": [
+                        "encrypt"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L40",
+                        "line": 40,
+                        "symbol": "crypto/rsa.EncryptPKCS1v15",
+                        "additionalContext": "rsa.EncryptPKCS1v15"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSASSA-PSS-3072-SHA-256@eb0a7c18",
+            "name": "RSASSA-PSS-3072-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "RSASSA-PSS",
+                    "parameterSetIdentifier": "3072",
+                    "padding": "other",
+                    "classicalSecurityLevel": 128,
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L55",
+                        "line": 55,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/signature.RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template",
+                        "additionalContext": "signature.RSA_SSA_PSS_3072_SHA256_32_F4_Key_Template"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/RSASSA-PSS-SHA-256@3f95dcae",
+            "name": "RSASSA-PSS-SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "algorithmFamily": "RSASSA-PSS",
+                    "padding": "other",
+                    "cryptoFunctions": [
+                        "sign"
+                    ],
+                    "nistQuantumSecurityLevel": 0
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L41",
+                        "line": 41,
+                        "symbol": "crypto/rsa.SignPSS",
+                        "additionalContext": "rsa.SignPSS"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-1@a8ffd28b",
+            "name": "SHA-1",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-1",
+                    "cryptoFunctions": [
+                        "digest"
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L36",
+                        "line": 36,
+                        "symbol": "crypto/sha1.Sum",
+                        "additionalContext": "sha1.Sum"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "algorithm/SHA-256@63d2187c",
+            "name": "SHA-256",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "hash",
+                    "algorithmFamily": "SHA-2"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L41",
+                        "line": 41,
+                        "symbol": "crypto.SHA256",
+                        "additionalContext": "crypto.SHA256"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ChaCha20-Poly1305 key@450f91dd",
+            "name": "ChaCha20-Poly1305 key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "key",
+                    "size": 256,
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ChaCha20-Poly1305@4b47ef62"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L52",
+                        "line": 52,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/keyset.NewHandle",
+                        "additionalContext": "keyset.NewHandle"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/DSA private key@e0b81f39",
+            "name": "DSA private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/DSA@9a453bce"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L39",
+                        "line": 39,
+                        "symbol": "crypto/dsa.PrivateKey",
+                        "additionalContext": "dsa.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/ECDSA private key@179caca9",
+            "name": "ECDSA private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/ECDSA@0a0ad621"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L39",
+                        "line": 39,
+                        "symbol": "crypto/ecdsa.PrivateKey",
+                        "additionalContext": "ecdsa.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/Ed25519 private key@edbb9770",
+            "name": "Ed25519 private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/Ed25519@99499166"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L39",
+                        "line": 39,
+                        "symbol": "crypto/ed25519.PrivateKey",
+                        "additionalContext": "ed25519.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/P-224 domain parameters@936da4b9",
+            "name": "P-224 domain parameters",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "other"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L45",
+                        "line": 45,
+                        "symbol": "crypto/elliptic.P224",
+                        "additionalContext": "elliptic.P224"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/P-256 domain parameters@bf126459",
+            "name": "P-256 domain parameters",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "other"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L46",
+                        "line": 46,
+                        "symbol": "crypto/elliptic.P256",
+                        "additionalContext": "elliptic.P256"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/RSA private key@103fbab3",
+            "name": "RSA private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/RSA@e979c5f1"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L39",
+                        "line": 39,
+                        "symbol": "crypto/rsa.PrivateKey",
+                        "additionalContext": "rsa.PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/RSA private key@e4e8be74",
+            "name": "RSA private key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "private-key",
+                    "format": "pkcs1",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/RSA@e979c5f1"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L47",
+                        "line": 47,
+                        "symbol": "crypto/x509.ParsePKCS1PrivateKey",
+                        "additionalContext": "x509.ParsePKCS1PrivateKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/RSA public key@84e820c1",
+            "name": "RSA public key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "public-key",
+                    "relatedCryptographicAssets": [
+                        {
+                            "type": "algorithm",
+                            "ref": "algorithm/RSA@e979c5f1"
+                        }
+                    ]
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L39",
+                        "line": 39,
+                        "symbol": "crypto/rsa.PublicKey",
+                        "additionalContext": "rsa.PublicKey"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "cryptographic-asset",
+            "bom-ref": "related-crypto-material/key@54e2e2bf",
+            "name": "key",
+            "cryptoProperties": {
+                "assetType": "related-crypto-material",
+                "relatedCryptoMaterialProperties": {
+                    "type": "key"
+                }
+            },
+            "evidence": {
+                "occurrences": [
+                    {
+                        "location": "file:///FIXTURES/go/policies.go#L57",
+                        "line": 57,
+                        "symbol": "github.com/tink-crypto/tink-go/v2/keyset.NewHandle",
+                        "additionalContext": "keyset.NewHandle"
+                    }
+                ]
+            }
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "library/Tink",
+            "provides": [
+                "algorithm/AES-256-CMAC@8d37224b",
+                "algorithm/ChaCha20-Poly1305@9dccb21a",
+                "algorithm/ECDSA-P-384-SHA-512@57ac9c04",
+                "algorithm/HPKE-Curve25519-SHA-256@04ae5152",
+                "algorithm/RSASSA-PSS-3072-SHA-256@eb0a7c18",
+                "related-crypto-material/ChaCha20-Poly1305 key@450f91dd",
+                "related-crypto-material/key@54e2e2bf"
+            ]
+        },
+        {
+            "ref": "library/crypto",
+            "provides": [
+                "algorithm/3DES@d9fa8b21",
+                "algorithm/AES-GCM@54233db7",
+                "algorithm/AES@8ba4abf7",
+                "algorithm/DES@fa3a1d87",
+                "algorithm/DSA@fa8e30d3",
+                "algorithm/ECDSA@b5070d76",
+                "algorithm/Ed25519@8ab801bc",
+                "algorithm/MD5@ddb08b5a",
+                "algorithm/OS-RNG@f9b1f2f9",
+                "algorithm/RC4@bbf47d57",
+                "algorithm/RSAES-PKCS1@48ec8f81",
+                "algorithm/RSASSA-PSS-SHA-256@3f95dcae",
+                "algorithm/SHA-1@a8ffd28b",
+                "algorithm/SHA-256@63d2187c",
+                "related-crypto-material/DSA private key@e0b81f39",
+                "related-crypto-material/ECDSA private key@179caca9",
+                "related-crypto-material/Ed25519 private key@edbb9770",
+                "related-crypto-material/P-224 domain parameters@936da4b9",
+                "related-crypto-material/P-256 domain parameters@bf126459",
+                "related-crypto-material/RSA private key@103fbab3",
+                "related-crypto-material/RSA private key@e4e8be74",
+                "related-crypto-material/RSA public key@84e820c1"
+            ]
+        }
+    ]
+}

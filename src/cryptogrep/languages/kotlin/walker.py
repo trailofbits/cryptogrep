@@ -369,14 +369,16 @@ class Walker:
         # The known value of each walked expression that has one.
         self.values: dict[NodeKey, Argument] = {}
         # The implicit receiver of each scope that has one, by the scope.
-        self.receivers: dict[int, Receiver] = {}
+        # Each scope is kept with its entry: a scope that is dropped would
+        # let a new one get its id.
+        self.receivers: dict[int, tuple[Scope, Receiver]] = {}
         # Bodies walked after the code that sets up the file's names, those
         # that give a function its result type first.
         self.deferred: list[Callable[[], Steps[None]]] = []
         self.inferred: list[Callable[[], Steps[None]]] = []
         # The extension functions declared in each scope, by the scope and
         # their name.
-        self.extensions: dict[int, dict[str, list[Extension]]] = {}
+        self.extensions: dict[int, tuple[Scope, dict[str, list[Extension]]]] = {}
         self.declared_extensions: dict[NodeKey, Extension] = {}
         # The names assigned in the function being walked: its local `var`s
         # with these names are not known.
@@ -387,6 +389,11 @@ class Walker:
 
     def text(self, node: Node) -> str:
         return node_text(self.data, node)
+
+    def receiver_of(self, scope: Scope) -> Receiver | None:
+        """The implicit receiver of the code in `scope`, if it has one."""
+        entry = self.receivers.get(id(scope))
+        return entry[1] if entry is not None else None
 
     def complete(self, steps: Steps[T]) -> T:
         """Runs `steps` and the tasks it yields, from a stack (see `_Task`)."""
@@ -504,7 +511,7 @@ class Walker:
             node=node,
             body=body,
         )
-        self.receivers[id(cls.scope)] = Receiver(cls, frozenset({simple}))
+        self.receivers[id(cls.scope)] = (cls.scope, Receiver(cls, frozenset({simple})))
         if simple:
             parent.bind(TYPE + simple, cls)
         self.declare_type_parameters(node, cls.scope)
@@ -672,7 +679,7 @@ class Walker:
         if receiver_type is not None:
             found = self.type_of(receiver_type, inner, record=False)
         extension = Extension(found, self.result_type(node, scope))
-        declared = self.extensions.setdefault(id(scope), {})
+        declared = self.extensions.setdefault(id(scope), (scope, {}))[1]
         declared.setdefault(self.text(name), []).append(extension)
         self.declared_extensions[_key(node)] = extension
         return extension
@@ -687,7 +694,9 @@ class Walker:
         """
         current: Scope | None = scope
         while current is not None:
-            for found in self.extensions.get(id(current), {}).get(name, []):
+            for found in self.extensions.get(id(current), (current, {}))[1].get(
+                name, []
+            ):
                 if self.extends(owner, found.receiver):
                     return found
             current = current.parent
@@ -728,7 +737,7 @@ class Walker:
         while current is not None:
             if isinstance(current.get(name), LocalFunction):
                 return True
-            if name in self.extensions.get(id(current), {}):
+            if name in self.extensions.get(id(current), (current, {}))[1]:
                 return True
             current = current.parent
         return False
@@ -887,7 +896,7 @@ class Walker:
             if isinstance(binding, Value):
                 known = binding.known
                 return known if isinstance(known, (Literal, SiteValue)) else None
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None:
                 for owner in self.implicit_owners(receiver):
                     if isinstance(owner, KotlinType) and name in owner.constants:
@@ -1182,7 +1191,7 @@ class Walker:
         self.assigned = assigned_in(node, self.text)
         inner = Scope(scope)
         if receiver is not None:
-            self.receivers[id(inner)] = Receiver(receiver)
+            self.receivers[id(inner)] = (inner, Receiver(receiver))
         parameter = _child(node, "parameter_with_optional_type")
         if parameter is not None:
             name = _child(parameter, "simple_identifier")
@@ -1250,7 +1259,7 @@ class Walker:
                 found = self.type_of(receiver_type, scope)
             name = _child(node, "simple_identifier")
             labels = frozenset({self.text(name)}) if name is not None else frozenset()
-            self.receivers[id(scope)] = Receiver(found, labels)
+            self.receivers[id(scope)] = (scope, Receiver(found, labels))
         type_node = next((c for c in _named(node) if c.type in TYPE_NODES), None)
         if type_node is not None:
             self.type_of(type_node, scope)
@@ -1316,7 +1325,7 @@ class Walker:
     ) -> Steps[KotlinType]:
         """Declares and walks an object expression or an enum entry's body."""
         cls = KotlinType(name="", scope=Scope(scope), is_object=True, body=body)
-        self.receivers[id(cls.scope)] = Receiver(cls)
+        self.receivers[id(cls.scope)] = (cls.scope, Receiver(cls))
         cls.embedded.extend(bases)
         for member in _named(body):
             if member.type in TYPE_DECLARATIONS:
@@ -1548,7 +1557,7 @@ class Walker:
         while current is not None:
             if isinstance(current.get(name), Value):
                 return None
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None:
                 for owner in self.implicit_owners(receiver):
                     if self.member_of(owner, name, method=False) is not None:
@@ -1913,7 +1922,7 @@ class Walker:
         """
         inner = Scope(scope)
         if receiver is not None:
-            self.receivers[id(inner)] = receiver
+            self.receivers[id(inner)] = (inner, receiver)
         parameters = _child(node, "lambda_parameters")
         if parameters is None:
             inner.bind("it", it or UNKNOWN)
@@ -2043,7 +2052,7 @@ class Walker:
         label = _child(node, "type_identifier")
         current: Scope | None = scope
         while current is not None:
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             cls = receiver.type if receiver is not None else None
             if (
                 receiver is not None
@@ -2071,7 +2080,7 @@ class Walker:
         wanted = self.text(label) if label is not None else None
         current: Scope | None = scope
         while current is not None:
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None and (wanted is None or wanted in receiver.labels):
                 return Value(receiver.type, receiver.value)
             current = current.parent
@@ -2090,7 +2099,7 @@ class Walker:
                 if binding.known is not None:
                     self.values[_key(node)] = binding.known
                 return binding
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None:
                 for owner in self.implicit_owners(receiver):
                     found = self.member_of(owner, name, method=False)
@@ -2440,7 +2449,7 @@ class Walker:
             if isinstance(binding, Value):
                 # A value of a function type, or with `invoke`.
                 return None, None
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None:
                 for owner in self.implicit_owners(receiver):
                     found = self.member_of(owner, name, method=True)
@@ -2568,7 +2577,7 @@ class Walker:
             binding = current.get(TYPE + name)
             if isinstance(binding, (LocalType, Symbol)):
                 return binding
-            receiver = self.receivers.get(id(current))
+            receiver = self.receiver_of(current)
             if receiver is not None and isinstance(receiver.type, KotlinType):
                 for base in receiver.type.embedded:
                     nested = self.nested_type(base, name)

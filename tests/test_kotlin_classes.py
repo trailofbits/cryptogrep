@@ -318,3 +318,14 @@ def test_super_calls(tmp_path: Path) -> None:
 def test_enum_entry_bodies(tmp_path: Path) -> None:
     code = 'enum class E {\n  A { val m = Mac.getInstance("H") },\n  B\n}'
     assert file_names(tmp_path, code) == ["Mac.getInstance"]
+
+
+def test_a_lambda_receiver_ends_with_the_lambda(tmp_path: Path) -> None:
+    # Scopes are created and dropped as the walk goes; a scope made after a
+    # lambda with a receiver must not see that receiver.
+    pairs = "\n".join(
+        f"fun a{i}(c: Cipher) {{ c.apply {{ }} }}\n"
+        f"fun b{i}(iv: Int) {{ if (t) {{ g(iv) }} }}"
+        for i in range(200)
+    )
+    assert set(file_names(tmp_path, pairs)) == {"Cipher"}

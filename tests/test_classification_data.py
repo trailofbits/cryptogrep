@@ -135,6 +135,7 @@ def test_catalogs_load_quickly() -> None:
     for language in available_languages():
         directory = BUILTIN_CATALOGS / language
         Catalog().add_dirs([directory], prevalidated=[directory])
-    # About 0.1 s for all four languages, 0.045 s of it for the Java
-    # catalogs and their classifications; the budget is 0.15 s.
+    # About 0.075 s for all six languages, 0.025 s each for the C/C++ and
+    # Java catalogs and their classifications (classifications are built
+    # when a scan first looks them up); the budget is 0.15 s.
     assert time.perf_counter() - start < 0.15

@@ -535,6 +535,52 @@ def argument_rules(
     }
 
 
+V = TypeVar("V")
+
+
+class Converted(Mapping[str, V]):
+    """
+    A mapping whose values are made from its raw data when first read:
+    loading a library's rules builds only the classifications a scan uses.
+    """
+
+    def __init__(self, raw: Mapping[str, Any], convert: Callable[[Any], V]) -> None:
+        self._raw = raw
+        self._convert = convert
+        self._made: dict[str, V] = {}
+
+    def __getitem__(self, key: str) -> V:
+        made = self._made.get(key)
+        if made is None:
+            made = self._made[key] = self._convert(self._raw[key])
+        return made
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._raw)
+
+    def __len__(self) -> int:
+        return len(self._raw)
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._raw
+
+    def __or__(self, other: Converted[V]) -> Converted[V]:
+        """The entries of both, `other`'s for a key in both."""
+        merged = Converted({**self._raw, **other._raw}, self._convert)
+        merged._made = {
+            **{k: v for k, v in self._made.items() if k not in other._raw},
+            **other._made,
+        }
+        return merged
+
+
+def _classifications(
+    data: Mapping[str, Any] | list[Mapping[str, Any]],
+) -> tuple[Classification, ...]:
+    """The classifications of an exact entry."""
+    return tuple(map(Classification.from_data, _several(data)))
+
+
 @dataclass(frozen=True)
 class Rules:
     """
@@ -549,8 +595,8 @@ class Rules:
     """
 
     default: Classification | None
-    prefixes: dict[str, Classification]
-    symbols: dict[str, tuple[Classification, ...]]
+    prefixes: Converted[Classification]
+    symbols: Converted[tuple[Classification, ...]]
     arguments: dict[tuple[str, str], tuple[ArgumentRules, ...]] = dataclasses.field(
         default_factory=dict
     )
@@ -571,14 +617,8 @@ class Rules:
                 arguments[key] = tuple(argument_rules(d, tables) for d in several)
         return Rules(
             default=None if default is None else Classification.from_data(default),
-            prefixes={
-                prefix: Classification.from_data(data)
-                for prefix, data in entry.get("prefixes", {}).items()
-            },
-            symbols={
-                symbol: tuple(map(Classification.from_data, _several(data)))
-                for symbol, data in entry.get("symbols", {}).items()
-            },
+            prefixes=Converted(entry.get("prefixes", {}), Classification.from_data),
+            symbols=Converted(entry.get("symbols", {}), _classifications),
             arguments=arguments,
         )
 

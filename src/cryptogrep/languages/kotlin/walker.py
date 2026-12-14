@@ -2140,8 +2140,8 @@ class Walker:
                     found = self.member_of(owner, name, method=False)
                     if isinstance(found, (Symbol, Getter, Value)):
                         return self.read(found, node, receiver.value)
-            binding = current.get(TYPE + name)
-            if isinstance(binding, (LocalType, Symbol)):
+            binding = self.declared_type(name, current)
+            if binding is not None:
                 return TypeName(binding)
             current = current.parent
         imported = self.names.lookup(name)
@@ -2150,6 +2150,17 @@ class Walker:
                 return TypeName(imported)
             return self.field_read(imported, node)
         return Package(name)
+
+    def declared_type(self, name: str, scope: Scope) -> LocalType | Symbol | None:
+        """
+        The type or type alias `name` that `scope` itself declares. An
+        explicit import wins over the file's own top-level declarations,
+        which Kotlin looks up with the rest of the file's package.
+        """
+        if scope.parent is None and self.names.imports(name):
+            return None
+        binding = scope.get(TYPE + name)
+        return binding if isinstance(binding, (LocalType, Symbol)) else None
 
     def local(
         self, name: str, scope: Scope, kinds: type | tuple[type, ...]
@@ -2623,12 +2634,12 @@ class Walker:
         """
         The type a simple name names: a type parameter, alias or type of
         the file (innermost first), a type nested in a catalog base of an
-        enclosing class, else what the imports say.
+        enclosing class, else what the imports say (see `declared_type`).
         """
         current: Scope | None = scope
         while current is not None:
-            binding = current.get(TYPE + name)
-            if isinstance(binding, (LocalType, Symbol)):
+            binding = self.declared_type(name, current)
+            if binding is not None:
                 return binding
             receiver = self.receiver_of(current)
             if receiver is not None and isinstance(receiver.type, KotlinType):

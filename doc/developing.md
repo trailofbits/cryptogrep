@@ -198,9 +198,10 @@ use:
 - Kotlin code calls Java libraries by their Java names, so the plugin
   reads the Java catalogs (`catalogs = ["java"]` in its `language.toml`).
   It reads `.kt` and `.kts` files and has no `build`.
-- Names are looked up as Kotlin does: the file's own declarations, then
+- Names are looked up as Kotlin does: local and nested declarations, then
   explicit imports (an alias hides the original name), then the file's
-  package, then star imports of packages or of a class's static members.
+  package (its own top-level declarations included), then star imports of
+  packages or of a class's static members.
   Fully qualified names and `typealias` resolve too.
 - Kotlin fixes every variable's type where it is declared, so the plugin
   binds each name once per declaration, as the Java plugin does. It

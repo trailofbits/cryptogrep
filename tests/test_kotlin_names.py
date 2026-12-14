@@ -138,11 +138,39 @@ def test_typealias(tmp_path: Path) -> None:
     ]
 
 
-def test_file_declaration_shadows_import(tmp_path: Path) -> None:
+def test_explicit_import_wins_over_file_declaration(tmp_path: Path) -> None:
+    # Kotlin looks up explicit imports before the file's package, which
+    # holds its top-level declarations.
     code = (
         "import javax.crypto.Cipher\n"
         "class Cipher { fun mine() = 1 }\n"
-        "fun f() = Cipher().mine()\n"
+        "fun g(c: Cipher) = c.doFinal()\n"
+        'fun h() = Cipher.getInstance("AES")\n'
+    )
+    assert [name for _, name, _ in sites_of(tmp_path, code)] == [
+        "Cipher",
+        "Cipher.doFinal",
+        "Cipher.getInstance",
+    ]
+
+
+def test_nested_and_local_declarations_win_over_import(tmp_path: Path) -> None:
+    code = (
+        "import javax.crypto.Cipher\n"
+        "class A {\n"
+        "  class Cipher { fun doFinal() = 1 }\n"
+        "  fun g(c: Cipher) = c.doFinal()\n"
+        "}\n"
+        "fun h() { class Cipher { fun doFinal() = 1 }; Cipher().doFinal() }\n"
+    )
+    assert sites_of(tmp_path, code) == []
+
+
+def test_file_declaration_wins_over_star_import(tmp_path: Path) -> None:
+    code = (
+        "import javax.crypto.*\n"
+        "class Cipher { fun doFinal() = 1 }\n"
+        "fun g(c: Cipher) = c.doFinal()\n"
     )
     assert sites_of(tmp_path, code) == []
 

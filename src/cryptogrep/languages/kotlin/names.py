@@ -1,7 +1,8 @@
 """
 The names a Kotlin file imports: explicit imports (with aliases) and star
-imports, resolved against the catalog. Declarations of the file itself,
-which Kotlin looks up before imports, are the walker's.
+imports, resolved against the catalog. Declarations of the file itself
+are the walker's: local and nested ones win over imports, and top-level
+ones lose to explicit imports only.
 """
 
 from __future__ import annotations

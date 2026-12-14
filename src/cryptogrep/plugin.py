@@ -50,9 +50,12 @@ class LanguagePlugin(ABC):
         with other extensions), optionally `separator` (between a type and
         its members in catalog names, `.` by default), `library_excludes`, exclude
         patterns for paths in a library's source that are not part of its
-        API (used to build catalogs), and `build_files`, patterns for the
+        API (used to build catalogs), `build_files`, patterns for the
         names of files that describe a library's API, which `build` reads
-        with `definitions` and scans never read (e.g. `*.symbols.json`)
+        with `definitions` and scans never read (e.g. `*.symbols.json`),
+        and `catalogs`, the catalog directories the plugin reads, in order
+        (its own name by default; a plugin without `definitions` reads
+        another language's catalogs and cannot build them)
       - `queries/<grammar>.scm` with the tree-sitter queries the plugin
         runs on files of each grammar
       - `__init__.py` defining `Plugin`, a subclass of this class
@@ -88,6 +91,16 @@ class LanguagePlugin(ABC):
             config.get("library_excludes", ())
         )
         self.build_files: tuple[str, ...] = tuple(config.get("build_files", ()))
+        catalogs = config.get("catalogs", [self.name])
+        if not (
+            isinstance(catalogs, list)
+            and catalogs
+            and all(isinstance(c, str) and c for c in catalogs)
+        ):
+            raise ValueError(
+                f"'{config_path}': catalogs must be a non-empty list of names"
+            )
+        self.catalogs: tuple[str, ...] = tuple(catalogs)
         self.fingerprint = fingerprint(directory)
 
     def grammar_of(self, path: Path) -> str:

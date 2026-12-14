@@ -24,6 +24,7 @@ from .cache import Cache, CacheError
 from .catalog import CatalogError
 from .languages import available_languages, load_plugin
 from .model import Finding
+from .plugin import LanguagePlugin
 from .policy import Checker, PolicyError, Status, load_policies
 from .registry import Registry, default_registry
 from .remote import (
@@ -617,6 +618,12 @@ def build(
     library's root directory or a single file (default '.').
     """
     plugin = load_plugin(language)
+    if type(plugin).definitions is LanguagePlugin.definitions:
+        raise click.UsageError(
+            f"{plugin.name} cannot build catalogs; it reads the "
+            f"{', '.join(plugin.catalogs)} catalogs, so build them with "
+            f"-l {plugin.catalogs[0]}"
+        )
     if grammar is not None and grammar not in plugin.grammars:
         *rest, last = plugin.grammars
         names = f"{', '.join(rest)} or {last}" if rest else last

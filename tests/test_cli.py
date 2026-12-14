@@ -1,3 +1,4 @@
+import importlib
 import json
 import os
 import shutil
@@ -13,8 +14,10 @@ from typing import Any
 
 import pytest
 from click.testing import CliRunner
+from test_languages import make_plugin_package
 
 from cryptogrep import cache as cache_module
+from cryptogrep import cli as cli_module
 from cryptogrep.cli import exiting_on_termination, main
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -613,6 +616,25 @@ def test_build_rejects_an_unknown_grammar(tmp_path: Path) -> None:
     )
     assert result.exit_code == 2
     assert "Error: 'rust' is not a grammar of cpp (use cpp, c or objc)" in result.stderr
+
+
+def test_build_rejects_a_plugin_without_definitions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    make_plugin_package(tmp_path / "reader", "reader", config='catalogs = ["java"]')
+    monkeypatch.syspath_prepend(tmp_path)
+    plugin = importlib.import_module("reader").Plugin()
+    monkeypatch.delitem(sys.modules, "reader", raising=False)
+    monkeypatch.setattr(cli_module, "load_plugin", lambda name: plugin)
+    result = CliRunner().invoke(
+        main,
+        ["build", "-l", "go", "-n", "lib", "--library-version", "1", str(tmp_path)],
+    )
+    assert result.exit_code == 2
+    assert (
+        "Error: reader cannot build catalogs; it reads the java catalogs, "
+        "so build them with -l java" in result.stderr
+    )
 
 
 def test_grammar_help() -> None:

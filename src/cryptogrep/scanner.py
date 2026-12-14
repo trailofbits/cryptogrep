@@ -320,22 +320,29 @@ def create_scanner(
     Creates a scanner for `languages` (default: all). Catalogs and
     classification files are loaded from the built-in catalog directory and
     from each of `catalog_dirs`, which use the same `<dir>/<language>/*.json`
-    layout. Findings whose algorithm column matches `ignore_algorithms` are
-    left out. If exactly one language is requested, it scans explicitly named
-    files of unknown type.
+    layout; each plugin reads the directories its `catalogs` lists, and
+    plugins that list the same ones share one catalog. Findings whose
+    algorithm column matches `ignore_algorithms` are left out. If exactly
+    one language is requested, it scans explicitly named files of unknown
+    type.
     """
     requested = list(dict.fromkeys(languages))
     names = requested or available_languages()
     ignore = re.compile(ignore_algorithms, re.IGNORECASE) if ignore_algorithms else None
     registry = default_registry()
-    catalogs = {}
-    for name in names:
-        catalog = Catalog(registry, ignore)
-        builtin = BUILTIN_CATALOGS / name
-        catalog.add_dirs(
-            [builtin, *(d / name for d in catalog_dirs)], prevalidated=[builtin]
-        )
-        catalogs[name] = catalog
     plugins = [load_plugin(name) for name in names]
+    # Plugins that read the same catalog directories share one catalog.
+    shared: dict[tuple[str, ...], Catalog] = {}
+    catalogs: dict[str, Catalog] = {}
+    for plugin in plugins:
+        if plugin.catalogs not in shared:
+            catalog = Catalog(registry, ignore)
+            builtin = [BUILTIN_CATALOGS / d for d in plugin.catalogs]
+            catalog.add_dirs(
+                [*builtin, *(c / d for c in catalog_dirs for d in plugin.catalogs)],
+                prevalidated=builtin,
+            )
+            shared[plugin.catalogs] = catalog
+        catalogs[plugin.name] = shared[plugin.catalogs]
     default_plugin = plugins[0] if len(requested) == 1 else None
     return Scanner(plugins, catalogs, excludes, default_plugin)

@@ -99,7 +99,10 @@ def test_plugin_class_must_be_a_language_plugin(
 
 
 def make_plugin_package(
-    directory: Path, name: str, grammars: dict[str, list[str]] | None = None
+    directory: Path,
+    name: str,
+    grammars: dict[str, list[str]] | None = None,
+    config: str = "",
 ) -> None:
     grammars = {"go": ["go"]} if grammars is None else grammars
     directory.mkdir()
@@ -113,7 +116,7 @@ def make_plugin_package(
     )
     listed = "".join(f"{g} = {extensions!r}\n" for g, extensions in grammars.items())
     (directory / "language.toml").write_text(
-        f'name = "{name}"\n\n[grammars]\n{listed}'.replace("'", '"')
+        f'name = "{name}"\n{config}\n[grammars]\n{listed}'.replace("'", '"')
     )
     (directory / "queries").mkdir()
     for grammar in grammars:
@@ -194,3 +197,46 @@ def test_an_extension_in_two_grammars_is_rejected(
 def test_member_separators() -> None:
     assert load_plugin("go").separator == "."
     assert load_plugin("cpp").separator == "::"
+
+
+def test_catalogs_default_to_the_plugin_name() -> None:
+    assert load_plugin("go").catalogs == ("go",)
+
+
+def test_catalogs_from_language_toml(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    make_plugin_package(tmp_path / "reader", "reader", config='catalogs = ["java"]')
+    monkeypatch.syspath_prepend(tmp_path)
+    module = importlib.import_module("reader")
+    try:
+        assert module.Plugin().catalogs == ("java",)
+    finally:
+        monkeypatch.delitem(sys.modules, "reader", raising=False)
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("noentries", "[]"),
+        ("blankname", '[""]'),
+        ("notalist", '"java"'),
+        ("notnames", "[1]"),
+    ],
+)
+def test_catalogs_must_be_a_non_empty_list_of_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str, value: str
+) -> None:
+    # Each case has its own package: an imported package is not read again.
+    make_plugin_package(tmp_path / name, name, config=f"catalogs = {value}")
+    monkeypatch.syspath_prepend(tmp_path)
+    module = importlib.import_module(name)
+    config = tmp_path / name / "language.toml"
+    try:
+        with pytest.raises(ValueError) as raised:
+            module.Plugin()
+        assert str(raised.value) == (
+            f"'{config}': catalogs must be a non-empty list of names"
+        )
+    finally:
+        monkeypatch.delitem(sys.modules, name, raising=False)

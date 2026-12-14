@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import re
 from collections.abc import Iterator
@@ -8,11 +9,13 @@ from typing import Any
 import click
 import pytest
 
+from cryptogrep import scanner as scanner_module
 from cryptogrep.cache import Cache
 from cryptogrep.catalog import Catalog
 from cryptogrep.classification import Classification, Columns
 from cryptogrep.languages import load_plugin
-from cryptogrep.model import FileScan, LocalOrigin, SourceFile
+from cryptogrep.model import FileScan, LocalOrigin, SourceFile, Symbol
+from cryptogrep.plugin import LanguagePlugin
 from cryptogrep.remote import GitOrigin, Host
 from cryptogrep.report import algorithm_report
 from cryptogrep.scanner import (
@@ -616,3 +619,35 @@ def test_scan_skips_build_files(
     scanner = Scanner([plugin], {"cpp": Catalog()})
     assert [path.name for _, path, _ in scanner.walk([tmp_path])] == ["a.c"]
     assert scanner.scan([tmp_path]).findings == []
+
+
+def java_reader(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Makes `reader` a language whose plugin reads the Java catalogs."""
+
+    def load(name: str) -> LanguagePlugin:
+        plugin = load_plugin("java" if name == "reader" else name)
+        plugin.name = name
+        return plugin
+
+    monkeypatch.setattr(scanner_module, "load_plugin", load)
+
+
+def test_plugins_with_the_same_catalogs_share_one_catalog(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    java_reader(monkeypatch)
+    catalogs = create_scanner(["java", "reader"])._catalogs
+    assert catalogs["java"] is catalogs["reader"]
+
+
+def test_user_catalog_dirs_follow_the_list(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    java_reader(monkeypatch)
+    for directory, symbol in (("java", "Shared"), ("reader", "Own")):
+        modules = {"x": {"version": "1", "symbols": [symbol]}}
+        data = {"library": f"lib-{directory}", "version": 3, "modules": modules}
+        write(tmp_path / directory / "x.json", json.dumps(data))
+    catalog = create_scanner(["reader"], [tmp_path])._catalogs["reader"]
+    assert catalog.declares(Symbol("Shared", frozenset({"x"})))
+    assert not catalog.declares(Symbol("Own", frozenset({"x"})))

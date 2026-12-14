@@ -446,6 +446,11 @@ To use a library without changing cryptogrep, put its files in
 `<dir>/<language>/` and pass `--catalog <dir>`. Example:
 `<dir>/go/example.json` and `<dir>/go/example.classification.json`.
 
+A language reads the catalog directories its plugin's `language.toml`
+lists under `catalogs`, by default its own. Kotlin lists `["java"]`: it
+reads `<dir>/java/`, and a library added there for Java is also found in
+Kotlin code.
+
 - Classification files are read after every catalog.
 - So a classification file in `<dir>` can cover a built-in library's
   symbols.

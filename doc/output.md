@@ -381,3 +381,54 @@ Example: a `cipher.NewGCM(block)` whose `block` is a parameter, with
     `"basis": ["elliptic-curve", "integer-factorization"]`.
   - An unclassified finding's facts are `{"unknown": "unclassified"}`.
 - `ok` lists no rules.
+
+## CycloneDX CBOM
+
+`cryptogrep scan --format cbom` prints a CycloneDX 1.7 CBOM
+(Cryptography Bill of Materials) instead of the list of findings.
+
+- Each algorithm, key or other material, certificate and protocol that
+  the scan finds is one component. Every place that uses it is listed
+  under `evidence.occurrences`, with the same URI as `uri` in the JSON
+  output.
+- Each library is a component too. It `provides` the components that
+  were found through it.
+- A component is named like the Algorithm column of the reports, such as
+  `AES-256-GCM`. Keys and other material add their kind: `RSA private
+  key`.
+- A use with several possible algorithms, such as `ECDSA or RSA`, is
+  listed under each of them.
+- A fact that is not known is `unknown` where CycloneDX has that value,
+  such as `"mode": "unknown"`, and left out otherwise. The reason is
+  only in the JSON output.
+- Left out: calls that are not cryptographic assets, key storage,
+  encodings and utilities, and policy results.
+
+Example: `cipher.NewGCM(block)`, where `block` comes from
+`aes.NewCipher(key)`:
+
+```json
+{
+    "type": "cryptographic-asset",
+    "bom-ref": "algorithm/AES-GCM@54233db7",
+    "name": "AES-GCM",
+    "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+            "primitive": "ae",
+            "algorithmFamily": "AES",
+            "mode": "gcm"
+        }
+    },
+    "evidence": {
+        "occurrences": [
+            {
+                "location": "file:///src/main.go#L15",
+                "line": 15,
+                "symbol": "crypto/cipher.NewGCM",
+                "additionalContext": "cipher.NewGCM"
+            }
+        ]
+    }
+}
+```

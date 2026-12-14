@@ -72,9 +72,9 @@ globalThis	table webcrypto-algorithm: 'aes-ctr'	AES-CTR	block cipher	derive-key	
 globalThis	table webcrypto-algorithm: 'aes-gcm'	AES-GCM	AEAD	derive-key		primitive=aead;key_bits=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'aes-kw'	AES-KW	key wrap	derive-key		primitive=key-wrap;key_bits=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'aes-ocb'	AES-OCB	AEAD	derive-key		primitive=aead;key_bits=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'chacha20-poly1305'	ChaCha20-Poly1305	AEAD	derive-key	256	primitive=aead	symbol
 globalThis	table webcrypto-algorithm: 'ecdh'	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ecdsa'	ECDSA	signature	derive-key		primitive=signature;curve=selected-by-argument:3;hash=set-elsewhere	symbol
@@ -82,14 +82,14 @@ globalThis	table webcrypto-algorithm: 'ed25519'	Ed25519	signature	derive-key	128
 globalThis	table webcrypto-algorithm: 'ed448'	Ed448	signature	derive-key	224	primitive=signature	symbol
 globalThis	table webcrypto-algorithm: 'hkdf'	HKDF	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'hmac'	HMAC	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'kmac128'	KMAC128	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'kmac256'	KMAC256	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'kmac128'	KMAC128	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'kmac256'	KMAC256	MAC	derive-key		primitive=mac;key_bits=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ml-dsa-44'	ML-DSA-44	signature	derive-key	128	primitive=signature;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ml-dsa-65'	ML-DSA-65	signature	derive-key	192	primitive=signature;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'ml-dsa-87'	ML-DSA-87	signature	derive-key	256	primitive=signature;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-kem-1024'	ML-KEM-1024	KEM	derive-key	256	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-kem-512'	ML-KEM-512	KEM	derive-key	128	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
-globalThis	table webcrypto-algorithm: 'ml-kem-768'	ML-KEM-768	KEM	derive-key	192	primitive=kem;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
+globalThis	table webcrypto-algorithm: 'ml-kem-1024'	ML-KEM-1024	KEM	derive-key	256	primitive=kem	symbol
+globalThis	table webcrypto-algorithm: 'ml-kem-512'	ML-KEM-512	KEM	derive-key	128	primitive=kem	symbol
+globalThis	table webcrypto-algorithm: 'ml-kem-768'	ML-KEM-768	KEM	derive-key	192	primitive=kem	symbol
 globalThis	table webcrypto-algorithm: 'pbkdf2'	PBKDF2	KDF	derive-key		primitive=kdf;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'rsa-oaep'	RSAES-OAEP	public-key encryption	derive-key		primitive=public-key-encryption;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
 globalThis	table webcrypto-algorithm: 'rsa-pss'	RSASSA-PSS	signature	derive-key		primitive=signature;key_bits=selected-by-argument:3;hash=selected-by-argument:3	symbol
@@ -102,9 +102,9 @@ globalThis	table webcrypto-ciphers: 'aes-gcm'	AES-GCM	AEAD	decrypt		primitive=ae
 globalThis	table webcrypto-ciphers: 'aes-ocb'	AES-OCB	AEAD	decrypt		primitive=aead;key_bits=selected-by-argument:2	symbol
 globalThis	table webcrypto-ciphers: 'chacha20-poly1305'	ChaCha20-Poly1305	AEAD	decrypt	256	primitive=aead;key_bits=selected-by-argument:2	symbol
 globalThis	table webcrypto-ciphers: 'rsa-oaep'	RSAES-OAEP	public-key encryption	decrypt		primitive=public-key-encryption;key_bits=selected-by-argument:2;hash=set-elsewhere	symbol
-globalThis	table webcrypto-derivations: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-derivations: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-derivations: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+globalThis	table webcrypto-derivations: 'argon2d'	Argon2d	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2	symbol
+globalThis	table webcrypto-derivations: 'argon2i'	Argon2i	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2	symbol
+globalThis	table webcrypto-derivations: 'argon2id'	Argon2id	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2	symbol
 globalThis	table webcrypto-derivations: 'ecdh'	ECDH	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-derivations: 'hkdf'	HKDF	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-derivations: 'pbkdf2'	PBKDF2	KDF	derive-key		primitive=kdf;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
@@ -131,8 +131,8 @@ globalThis	table webcrypto-signatures: 'ecdsa'	ECDSA	signature	sign		primitive=s
 globalThis	table webcrypto-signatures: 'ed25519'	Ed25519	signature	sign	128	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
 globalThis	table webcrypto-signatures: 'ed448'	Ed448	signature	sign	224	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
 globalThis	table webcrypto-signatures: 'hmac'	HMAC	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=set-elsewhere	symbol
-globalThis	table webcrypto-signatures: 'kmac128'	KMAC128	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
-globalThis	table webcrypto-signatures: 'kmac256'	KMAC256	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
+globalThis	table webcrypto-signatures: 'kmac128'	KMAC128	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
+globalThis	table webcrypto-signatures: 'kmac256'	KMAC256	MAC	sign		primitive=mac;key_bits=selected-by-argument:2;curve=selected-by-argument:2	symbol
 globalThis	table webcrypto-signatures: 'ml-dsa-44'	ML-DSA-44	signature	sign	128	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-signatures: 'ml-dsa-65'	ML-DSA-65	signature	sign	192	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol
 globalThis	table webcrypto-signatures: 'ml-dsa-87'	ML-DSA-87	signature	sign	256	primitive=signature;key_bits=selected-by-argument:2;curve=selected-by-argument:2;hash=selected-by-argument:1	symbol

@@ -200,6 +200,66 @@ def test_parameters(id: str, parameters: set[str]) -> None:
     assert default_registry().algorithm(id).parameters == parameters
 
 
+@pytest.mark.parametrize(
+    ("id", "fact"),
+    [
+        # A key length picks the AES variant; a hash is no part of AES.
+        ("AES-128", "hash"),
+        ("AES-256", "hash"),
+        # MACs, stream ciphers and password hashes with no hash to choose.
+        ("CMAC", "hash"),
+        ("Poly1305", "hash"),
+        ("SipHash", "hash"),
+        ("Kalyna", "hash"),
+        ("ZUC", "hash"),
+        ("BLAKE2", "hash"),
+        ("SHA-3", "hash"),
+        ("Argon2", "hash"),
+        ("scrypt", "hash"),
+        # Signatures and public-key schemes that pad nothing.
+        ("RSAES-PKCS1", "hash"),
+        ("DSA", "padding"),
+        ("EC", "padding"),
+        ("Schnorr", "padding"),
+        ("SM2", "padding"),
+        ("HPKE", "padding"),
+        ("NaCl-box", "hash"),
+        ("XMSS", "padding"),
+        ("Dilithium", "padding"),
+        # A parameter set, not a key length or hash, picks a KEM.
+        ("ML-KEM", "key_bits"),
+        ("ML-KEM", "hash"),
+        ("X-Wing", "key_bits"),
+    ],
+)
+def test_parameters_an_algorithm_does_not_take(id: str, fact: str) -> None:
+    assert fact not in default_registry().algorithm(id).parameters
+
+
+def test_kems_take_no_hash_or_key_length() -> None:
+    # Of the KEMs, only RSA-KEM (its modulus), SAKKE and those that hash the
+    # shared secret (DHKEM's KDF, the hybrids in SSH) take one.
+    takes = {
+        a.family
+        for a in default_registry().algorithms()
+        if a.primitives == {"kem"} and {"hash", "key_bits"} & a.parameters
+    }
+    assert takes <= {"RSA", "SAKKE", "DHKEM", "ECDH-MLKEM"}
+
+
+@pytest.mark.parametrize(
+    ("id", "curve"),
+    [
+        ("X25519MLKEM768", "Curve25519"),
+        ("SecP256r1MLKEM768", "P-256"),
+        ("SecP384r1MLKEM1024", "P-384"),
+    ],
+)
+def test_hybrid_kems_fix_their_curve(id: str, curve: str) -> None:
+    algorithm = default_registry().algorithm(id)
+    assert (algorithm.curve, "curve" in algorithm.parameters) == (curve, False)
+
+
 def test_check_reports_a_family_that_takes_a_parameter_it_fixes() -> None:
     data = registry_data(
         X={
@@ -928,6 +988,12 @@ QUANTUM_VULNERABLE |= SWIFT_ADDITIONS
 CURVE_BASED |= SWIFT_ADDITIONS
 FAMILY_STRENGTHS["curve"] |= {"OPRF", "ARC"}
 STRENGTH_FACTS |= {id: ("curve", None, None, None) for id in SWIFT_ADDITIONS}
+# The hybrid KEMs name their curve, but have no strength rule.
+STRENGTH_FACTS |= {
+    "X25519MLKEM768": (None, "Curve25519", None, None),
+    "SecP256r1MLKEM768": (None, "P-256", None, None),
+    "SecP384r1MLKEM1024": (None, "P-384", None, None),
+}
 KEY_LENGTHS |= {
     "Kalyna": ((128, 256, 512), None),
     "LEA": ((128, 192, 256), None),

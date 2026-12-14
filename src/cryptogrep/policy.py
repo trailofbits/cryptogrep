@@ -335,10 +335,12 @@ def candidates(
     For a finding whose algorithm is unknown and whose primitive is known,
     its facts with each algorithm it may be in place of the unknown one:
     every algorithm with one of its primitives, and with its basis if the
-    classification states one. A family whose basis means one of its
-    variants is replaced by those variants that have the primitive (the
-    GOST block ciphers are symmetric); any other family stays, since its
-    variants do not cover it (ECDH on P-256). None for any other finding,
+    classification states one. A family whose bases mean one of its
+    variants, which is when each variant's basis is a proper subset of the
+    family's, is replaced by those variants that have the primitive (the
+    GOST block ciphers are symmetric). Any other family stays, since its
+    variants do not cover it: ECDH on P-256, or the hybrid ECDH-MLKEM on
+    P-384, whose variants have both its bases. None for any other finding,
     and when no algorithm has the primitive.
     """
     c = finding.classification
@@ -353,6 +355,13 @@ def candidates(
             not isinstance(c.basis, str) or c.basis in algorithm.basis
         )
 
+    def one_of_variants(family: Algorithm) -> bool:
+        return all(
+            a.basis < family.basis
+            for a in registry.members(family.id)
+            if not a.is_family
+        )
+
     algorithms = [a for a in registry.algorithms() if possible(a)]
     families = {a.family for a in algorithms if not a.is_family}
     found = tuple(
@@ -360,8 +369,8 @@ def candidates(
         for algorithm in algorithms
         if not (
             algorithm.is_family
-            and len(algorithm.basis) > 1
             and algorithm.id in families
+            and one_of_variants(algorithm)
         )
         for candidate in [dataclasses.replace(c, algorithm=algorithm.id)]
     )

@@ -686,6 +686,11 @@ UNKNOWN_AGREEMENT = {
     "algorithm": RUNTIME.to_dict(),
     "operation": "derive-key",
 }
+UNKNOWN_KEM = {
+    "primitive": "kem",
+    "algorithm": RUNTIME.to_dict(),
+    "operation": "encapsulate",
+}
 
 
 @pytest.mark.parametrize(
@@ -732,6 +737,15 @@ UNKNOWN_AGREEMENT = {
         (
             {"algorithm": "HMAC"},
             {"primitive": "mac", "algorithm": RUNTIME.to_dict()},
+            Status.UNKNOWN,
+        ),
+        # A hybrid's variants combine its bases like the hybrid itself, so
+        # they do not cover it either: ECDH-MLKEM on P-384 in HPKE.
+        ({"algorithm": "ECDH-MLKEM"}, UNKNOWN_KEM, Status.UNKNOWN),
+        ({"family": "ECDH-MLKEM", "curve": "P-521"}, UNKNOWN_KEM, Status.UNKNOWN),
+        (
+            {"family": "ECDH-MLKEM", "curve": "brainpoolP256r1"},
+            UNKNOWN_KEM,
             Status.UNKNOWN,
         ),
         # No algorithm has the primitive: nothing is ruled out.

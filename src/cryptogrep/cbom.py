@@ -12,12 +12,19 @@ A fact that does not apply is left out.
 
 from __future__ import annotations
 
+import copy
 import dataclasses
-from collections.abc import Mapping
+import hashlib
+import json
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
+from uuid import UUID
 
 from . import vocabulary
 from .classification import Classification, Unknown, columns
+from .model import Finding
 from .registry import Registry
 
 SPEC_VERSION = "1.7"
@@ -130,6 +137,160 @@ MATERIALS = _same_or_other(
         "token",
     },
 )
+
+
+# How a component refers to the algorithm of related material and to the
+# signing algorithm of a certificate.
+LINKS = {"related-crypto-material": "algorithm", "certificate": "signature"}
+PROPERTIES = {
+    "algorithm": "algorithmProperties",
+    "related-crypto-material": "relatedCryptoMaterialProperties",
+    "protocol": "protocolProperties",
+    "certificate": "certificateProperties",
+}
+
+
+def document(
+    findings: Iterable[Finding],
+    registry: Registry,
+    *,
+    tool_version: str,
+    serial: UUID,
+    timestamp: datetime,
+) -> dict[str, Any]:
+    """
+    The CBOM of `findings`: a component per asset, with every finding that
+    uses it as an occurrence, and a component per library that provides
+    them. Findings that are not assets of `ASSET_TYPES` are left out.
+    """
+    components: dict[str, _Component] = {}
+    provides: dict[str, set[str]] = {}
+
+    def add(classification: Classification) -> _Component:
+        data = asset(classification, registry)
+        linked = linked_algorithm(classification)
+        link = None if linked is None else add(linked)
+        key = json.dumps([data, None if link is None else link.key], sort_keys=True)
+        return components.setdefault(key, _Component(key, data, link))
+
+    for finding in sorted(findings, key=Finding.sort_key):
+        c = finding.classification
+        if c is None or c.asset_type not in ASSET_TYPES:
+            continue
+        for one in split(c):
+            component = add(one)
+            component.functions |= functions(one)
+            component.occur(finding)
+            provides.setdefault(finding.library, set()).add(component.key)
+
+    assets = sorted(
+        (component.to_dict() for component in components.values()),
+        key=lambda data: data["bom-ref"],
+    )
+    libraries = sorted(provides)
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": SPEC_VERSION,
+        "serialNumber": serial.urn,
+        "version": 1,
+        "metadata": {
+            "timestamp": timestamp.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "tools": {
+                "components": [
+                    {
+                        "type": "application",
+                        "name": "cryptogrep",
+                        "version": tool_version,
+                    }
+                ]
+            },
+        },
+        "components": [
+            {"type": "library", "bom-ref": _library_ref(name), "name": name}
+            for name in libraries
+        ]
+        + assets,
+        "dependencies": [
+            {
+                "ref": _library_ref(name),
+                "provides": sorted(components[key].ref for key in provides[name]),
+            }
+            for name in libraries
+        ],
+    }
+
+
+@dataclass
+class _Component:
+    """
+    An asset component while the document is built. `key` identifies it:
+    its name and properties, and the key of the component it refers to.
+    """
+
+    key: str
+    asset: dict[str, Any]
+    link: _Component | None
+    functions: set[str] = field(default_factory=set)
+    occurrences: list[dict[str, Any]] = field(default_factory=list)
+    _seen: set[str] = field(default_factory=set)
+
+    def occur(self, finding: Finding) -> None:
+        """
+        Adds the finding's location, once: several findings at one site
+        can be uses of the same asset.
+        """
+        occurrence = {
+            "location": str(finding.location),
+            "line": finding.location.start_line,
+            "symbol": f"{finding.module}.{finding.symbol}",
+            "additionalContext": finding.text,
+        }
+        key = json.dumps(occurrence, sort_keys=True)
+        if key not in self._seen:
+            self._seen.add(key)
+            self.occurrences.append(occurrence)
+
+    @property
+    def ref(self) -> str:
+        """
+        `<assetType>/<name>@<hash>`: readable, and the same for the same
+        asset in every scan, though names are not unique (`AES` is a block
+        cipher, an AEAD or a MAC).
+        """
+        digest = hashlib.sha256(self.key.encode()).hexdigest()[:8]
+        properties = self.asset["cryptoProperties"]
+        return f"{properties['assetType']}/{self.asset['name']}@{digest}"
+
+    def to_dict(self) -> dict[str, Any]:
+        cryptographic = copy.deepcopy(self.asset["cryptoProperties"])
+        asset_type = cryptographic["assetType"]
+        name = PROPERTIES[asset_type]
+        properties = cryptographic[name]
+        if self.functions and asset_type == "algorithm":
+            # In the schema's order: before the security levels.
+            levels = ("classicalSecurityLevel", "nistQuantumSecurityLevel")
+            properties = cryptographic[name] = {
+                **{k: v for k, v in properties.items() if k not in levels},
+                "cryptoFunctions": sorted(self.functions),
+                **{k: v for k, v in properties.items() if k in levels},
+            }
+        if self.link is not None:
+            properties["relatedCryptographicAssets"] = [
+                {"type": LINKS[asset_type], "ref": self.link.ref}
+            ]
+        data: dict[str, Any] = {
+            "type": "cryptographic-asset",
+            "bom-ref": self.ref,
+            "name": self.asset["name"],
+            "cryptoProperties": cryptographic,
+        }
+        if self.occurrences:
+            data["evidence"] = {"occurrences": self.occurrences}
+        return data
+
+
+def _library_ref(name: str) -> str:
+    return f"library/{name}"
 
 
 def split(classification: Classification) -> list[Classification]:

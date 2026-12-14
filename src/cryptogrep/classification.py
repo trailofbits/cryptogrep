@@ -798,10 +798,14 @@ class _Arguments:
             raise CatalogError(
                 f"{source}: {path}.whole: only used together with 'split'"
             )
-        if "flags" in table and ("items" in table or "split" in table):
-            raise CatalogError(
-                f"{source}: {path}: 'flags' cannot be combined with 'items' or 'split'"
-            )
+        if "flags" in table:
+            # A set of flags reads only its own rule; another value key
+            # beside it would be ignored.
+            for key in FLAGS_EXCLUDE:
+                if key in table:
+                    raise CatalogError(
+                        f"{source}: {path}: 'flags' cannot be combined with '{key}'"
+                    )
         if "items" in table and "split" in table:
             raise CatalogError(
                 f"{source}: {path}.items: not used together with 'split'"
@@ -914,6 +918,20 @@ class _Arguments:
             facts |= {name: fact for name, fact in value.items() if name != "note"}
             _check_facts(facts, self.registry, f"{source}: {path}")
 
+
+# The value keys that cannot stand beside `flags`, in the order errors name
+# them.
+FLAGS_EXCLUDE = (
+    "items",
+    "split",
+    "case",
+    "whole",
+    "integer",
+    "integers",
+    "strings",
+    "constants",
+    "properties",
+)
 
 # The parts of a value table that map values to facts.
 VALUE_KINDS = ("strings", "whole", "integers", "constants")

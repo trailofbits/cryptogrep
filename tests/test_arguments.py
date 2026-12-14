@@ -1420,22 +1420,30 @@ def test_flags_that_match_nothing_are_ignored() -> None:
 
 
 @pytest.mark.parametrize(
-    "other",
+    ("other", "key"),
     [
-        {"items": {"strings": {"a": {"mode": "ecb"}}}},
-        {
-            "split": {"separator": ":", "join": "list"},
-            "strings": {"a": [{"algorithm": "AES"}]},
-        },
+        ({"items": {"strings": {"a": {"mode": "ecb"}}}}, "items"),
+        (
+            {
+                "split": {"separator": ":", "join": "list"},
+                "strings": {"a": [{"algorithm": "AES"}]},
+            },
+            "split",
+        ),
+        # Any other value key would be ignored beside 'flags'.
+        ({"constants": {"Pad": {"mode": "ecb"}}}, "constants"),
+        ({"strings": {"a": {"mode": "ecb"}}}, "strings"),
     ],
 )
-def test_flags_with_items_or_split_is_an_error(other: dict[str, Any]) -> None:
+def test_flags_with_other_value_keys_is_an_error(
+    other: dict[str, Any], key: str
+) -> None:
     rule = {"flags": {"strings": {"a": {"mode": "ecb"}}}, **other}
     assert error(
         {"Get": {"algorithm": unknown(1), "mode": unknown(1), "arguments": {"1": rule}}}
     ) == (
         "'f.json': modules.m.symbols.Get.arguments.1: "
-        "'flags' cannot be combined with 'items' or 'split'"
+        f"'flags' cannot be combined with '{key}'"
     )
 
 

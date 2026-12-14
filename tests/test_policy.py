@@ -748,6 +748,50 @@ def test_flag_unknown_rules_out_algorithms_without_the_primitive(
     assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
 
 
+@pytest.mark.parametrize(
+    ("when", "data", "expected"),
+    [
+        # Unknown if it holds for some candidates: EC is a key agreement,
+        # and AES has a mode.
+        ({"curve": "P-192"}, UNKNOWN_AGREEMENT, Status.UNKNOWN),
+        ({"family": "AES", "mode": "ecb"}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        ({"family": "AES", "mode": {"not": "gcm"}}, UNKNOWN_CIPHER, Status.UNKNOWN),
+        # True if it holds for all of them: every block cipher is symmetric.
+        ({"basis": "symmetric"}, UNKNOWN_CIPHER, Status.VIOLATION),
+        # False if it holds for none of them.
+        ({"basis": "lattice"}, UNKNOWN_CIPHER, Status.OK),
+    ],
+)
+def test_flag_unknown_combines_a_rule_over_the_candidates(
+    when: dict[str, Any], data: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path, flag_unknown=True), data) is expected
+
+
+def test_flag_unknown_names_the_unknown_algorithm_for_a_combined_rule(
+    tmp_path: Path,
+) -> None:
+    policy = custom({"family": "AES", "mode": "ecb"}, tmp_path, flag_unknown=True)
+    (result,) = Checker([policy], REGISTRY).results(make_finding(UNKNOWN_CIPHER))
+    assert [dict(r.unknown) for r in result.rules] == [
+        {"algorithm": Unknown("selected-by-argument", 1)}
+    ]
+
+
+@pytest.mark.parametrize(
+    ("when", "expected"),
+    [
+        # Without flag_unknown, an unknown algorithm's settings do not apply.
+        ({"family": "AES", "mode": "ecb"}, Status.OK),
+        ({"mode": {"not": "gcm"}}, Status.VIOLATION),
+    ],
+)
+def test_without_flag_unknown_an_unknown_algorithm_takes_no_setting(
+    when: dict[str, Any], expected: Status, tmp_path: Path
+) -> None:
+    assert status(custom(when, tmp_path), UNKNOWN_CIPHER) is expected
+
+
 def test_without_flag_unknown_an_unknown_algorithm_leaves_a_rule_unknown(
     tmp_path: Path,
 ) -> None:

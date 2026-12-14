@@ -444,23 +444,20 @@ def evaluate(
     rules that hold, else `unknown` with the undecided rules, else `ok`. A
     `type_reference` (a type only named, without an operation) is never
     `unknown`: it violates a policy only through what is known about it. A
-    rule with `flag_unknown` does not hold if it holds for none of the
-    `candidates`, the facts with each algorithm the unknown one may be.
+    rule with `flag_unknown` has the result it has for all of the
+    `candidates`, the facts with each algorithm the unknown one may be, and
+    is unknown if they differ; it then names the unknown algorithm unless
+    other facts are undecided.
     """
     violated: list[RuleResult] = []
     undecided: list[RuleResult] = []
     for rule in policy.rules:
         truth, unknown = _conditions_truth(rule.when, facts, rule.flag_unknown)
-        if (
-            truth is Truth.UNKNOWN
-            and rule.flag_unknown
-            and candidates is not None
-            and all(
-                _conditions_truth(rule.when, c, True)[0] is Truth.FALSE
-                for c in candidates
-            )
-        ):
-            truth = Truth.FALSE
+        if rule.flag_unknown and candidates is not None:
+            truths = {_conditions_truth(rule.when, c, True)[0] for c in candidates}
+            truth = truths.pop() if len(truths) == 1 else Truth.UNKNOWN
+            if truth is Truth.UNKNOWN and not unknown:
+                unknown = {"algorithm": facts["algorithm"]}
         if truth is Truth.TRUE:
             violated.append(RuleResult(rule, {}))
         elif truth is Truth.UNKNOWN:

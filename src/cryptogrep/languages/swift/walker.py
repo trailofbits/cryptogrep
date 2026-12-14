@@ -145,12 +145,14 @@ class SwiftType(LocalType):
     """
     A class, struct, enum, actor or protocol of the scanned file, or the
     extensions of a catalog type: its nested types, the values of its
-    constant properties, the scope of its body and its declarations.
-    `extended` is the catalog type that extensions extend.
+    constant properties, the type arguments of its properties' types, the
+    scope of its body and its declarations. `extended` is the catalog type
+    that extensions extend.
     """
 
     types: dict[str, SwiftType] = field(default_factory=dict)
     constants: dict[str, Argument] = field(default_factory=dict)
+    arguments: dict[str, tuple[SiteValue | None, ...]] = field(default_factory=dict)
     scope: Scope = field(default_factory=Scope)
     nodes: list[Node] = field(default_factory=list)
     extended: Symbol | None = None
@@ -159,6 +161,17 @@ class SwiftType(LocalType):
 @dataclass(eq=False)
 class GenericParameter(LocalType):
     """A generic parameter, with the members of the catalog types it conforms to."""
+
+
+@dataclass(frozen=True)
+class GenericValue(Value):
+    """
+    A value of a generic catalog type with known type arguments, from the
+    name's annotation or initial value (`let h: HMAC<SHA256>`): the type
+    reference sites of the types they name.
+    """
+
+    type_arguments: tuple[SiteValue | None, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -179,11 +192,13 @@ class ModuleName:
 class Member:
     """
     A catalog name not yet recorded: a function, a member or a constant.
-    `receiver` is the value of the expression it is a member of.
+    `receiver` is the value of the expression it is a member of, and
+    `type_arguments` those of the receiver's declared type.
     """
 
     symbol: Symbol
     receiver: SiteValue | None = None
+    type_arguments: tuple[SiteValue | None, ...] = ()
 
 
 # What a name or an expression refers to.
@@ -846,6 +861,7 @@ class Walker:
             known = None
             if value is not None:
                 found = yield from _nested(self.evaluate(value, Scope(scope), declared))
+            arguments = self.declared_arguments(annotation, declared, value)
             identifiers = self.bound_names(name)
             constant = self.is_let(node)
             if name.type == "pattern" and len(identifiers) == 1 and value is not None:
@@ -866,14 +882,65 @@ class Walker:
                         cls.constants.setdefault(text, known)
                     if annotation is None:
                         cls.fields[text] = bound
+                    if arguments:
+                        cls.arguments[text] = arguments
                     cls.scope.bind(
-                        text, Value(cls.fields.get(text), cls.constants.get(text))
+                        text,
+                        self.generic_value(
+                            cls.fields.get(text), cls.constants.get(text), arguments
+                        ),
                     )
                 elif local or annotation is None or known is not None:
-                    scope.bind(text, Value(bound, known))
+                    scope.bind(text, self.generic_value(bound, known, arguments))
             for child in node.named_children:
                 if child.type == "willset_didset_block":
                     self.defer(self.accessors, child, scope, None)
+
+    def declared_arguments(
+        self, annotation: Node | None, declared: Type | None, value: Node | None
+    ) -> tuple[SiteValue | None, ...]:
+        """
+        The type arguments of a name's type, from its annotation (already
+        recorded), or else its initial value's site (already walked). A
+        construction without written type arguments takes the annotation's:
+        `let h: HMAC<SHA256> = HMAC(key: k)`.
+        """
+        arguments = self.written_arguments(annotation)
+        initial = None
+        if value is not None:
+            initial = self.values.get(_key(self.unwrap(value)))
+        if not isinstance(initial, SiteValue):
+            return arguments
+        site = self.sites[initial.site]
+        if not arguments:
+            return site.type_arguments
+        if site.construction and not site.type_arguments and site.target == declared:
+            self.type_arguments(initial, arguments)
+        return arguments
+
+    def written_arguments(self, node: Node | None) -> tuple[SiteValue | None, ...]:
+        """The type arguments of the recorded type `node` (`HMAC<SHA256>?`)."""
+        while node is not None and node.type in (
+            "optional_type",
+            "implicitly_unwrapped_type",
+        ):
+            node = _type_child(node) or next(iter(node.named_children), None)
+        if node is None:
+            return ()
+        site = self.values.get(_key(node))
+        return (
+            self.sites[site.site].type_arguments if isinstance(site, SiteValue) else ()
+        )
+
+    @staticmethod
+    def generic_value(
+        found: Type | None,
+        known: Argument | None,
+        arguments: tuple[SiteValue | None, ...],
+    ) -> Value:
+        if arguments:
+            return GenericValue(found, known, arguments)
+        return Value(found, known)
 
     def accessors(self, node: Node, scope: Scope, cls: SwiftType | None) -> Steps[None]:
         """The getters, setters and observers of a property, or its body."""
@@ -949,7 +1016,9 @@ class Walker:
             )
             variadic = any(child.type == "..." for child in parameter.children)
             if name is not None:
-                scope.bind(self.text(name), Value(None if variadic else found))
+                arguments = () if variadic else self.written_arguments(type_node)
+                bound = None if variadic else found
+                scope.bind(self.text(name), self.generic_value(bound, None, arguments))
         for field_name, child in _fields(node):
             if field_name == "default_value":
                 self.complete(self.evaluate(child, Scope(scope)))
@@ -1293,11 +1362,13 @@ class Walker:
             symbol = ref.symbol
             if self.catalog.declares(symbol):
                 site = self.record(symbol, node, receiver=ref.receiver)
+                arguments = ref.type_arguments
                 if ref.receiver is not None:
                     # A property of a value of a generic type has its type
                     # arguments, as a method does.
                     owner = self.sites[ref.receiver.site]
-                    self.type_arguments(site, owner.type_arguments)
+                    arguments = owner.type_arguments or arguments
+                self.type_arguments(site, arguments)
                 return Value(self.catalog.field_type(symbol), site)
         return UNKNOWN
 
@@ -1644,7 +1715,8 @@ class Walker:
                     return TypeName(found)
                 known = ref.known or self.values.get(_key(owner))
                 receiver = known if isinstance(known, SiteValue) else None
-                return Member(found, receiver)
+                declared = ref.type_arguments if isinstance(ref, GenericValue) else ()
+                return Member(found, receiver, declared)
             return self.local_value(found, node)
         return None
 
@@ -1721,8 +1793,13 @@ class Walker:
         if name in cls.methods:
             return cls.methods[name]
         if name in cls.fields:
-            known = cls.constants.get(name) if isinstance(cls, SwiftType) else None
-            return Value(cls.fields[name], known)
+            if isinstance(cls, SwiftType):
+                return self.generic_value(
+                    cls.fields[name],
+                    cls.constants.get(name),
+                    cls.arguments.get(name, ()),
+                )
+            return Value(cls.fields[name])
         return None
 
     # Calls.
@@ -1833,6 +1910,9 @@ class Walker:
                 # A method of a value that a call with type arguments
                 # made has them: `h.update` on `HMAC<SHA256>(key: k)`.
                 arguments = self.sites[receiver.site].type_arguments
+            if not arguments and isinstance(target, Member):
+                # Or those of the value's declared type.
+                arguments = target.type_arguments
             self.type_arguments(site, arguments)
         values: list[Argument | None] = []
         if suffix is not None:

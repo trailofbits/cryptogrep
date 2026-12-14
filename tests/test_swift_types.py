@@ -320,3 +320,60 @@ def test_type_arguments_carry_to_properties_of_the_value(tmp_path: Path) -> None
         "HMAC.MAC.byteCount",
     ]
     assert sites[2].type_arguments == (SiteValue(0),)
+
+
+def hash_of_calls(tmp_path: Path, code: str, name: str) -> list[str | None]:
+    """The hash type argument of each site of `name`, by its symbol's name."""
+    sites = scanned_sites(tmp_path, code)
+    found: list[str | None] = []
+    for s in sites:
+        if s.target.name == name:
+            [argument] = s.type_arguments or (None,)
+            found.append(None if argument is None else sites[argument.site].text)
+    return found
+
+
+def test_type_arguments_of_a_name_s_annotation(tmp_path: Path) -> None:
+    # Annotations of locals, parameters, `inout` parameters, properties and
+    # reassigned variables keep their type arguments for the name's methods.
+    code = CK + (
+        "class S {\n"
+        "  var p: HMAC<SHA512>\n"
+        "  func f(q: HMAC<SHA256>, r: inout HMAC<SHA256>, k: SymmetricKey) {\n"
+        "    var v: HMAC<SHA512> = HMAC(key: k)\n"
+        "    v = HMAC(key: k)\n"
+        "    v.update(data: d)\n"
+        "    q.update(data: d)\n"
+        "    r.update(data: d)\n"
+        "    p.update(data: d)\n"
+        "    self.p.update(data: d)\n"
+        "  }\n"
+        "}\n"
+    )
+    assert hash_of_calls(tmp_path, code, "HMAC.update") == ["SHA512", "SHA256"] + [
+        "SHA256",
+        "SHA512",
+        "SHA512",
+    ]
+
+
+def test_type_arguments_of_a_name_s_initial_value(tmp_path: Path) -> None:
+    # A `var` that is assigned again keeps its initial value's type.
+    code = CK + (
+        "func f(k: SymmetricKey) {\n"
+        "  var h = HMAC<SHA256>(key: k)\n"
+        "  h = HMAC<SHA256>(key: k)\n"
+        "  h.update(data: d)\n"
+        "}\n"
+    )
+    assert hash_of_calls(tmp_path, code, "HMAC.update") == ["SHA256"]
+
+
+def test_a_construction_takes_the_type_arguments_it_is_expected_to_have(
+    tmp_path: Path,
+) -> None:
+    code = CK + "func f(k: SymmetricKey) { let g: HMAC<SHA512> = HMAC(key: k) }\n"
+    sites = scanned_sites(tmp_path, code)
+    hmacs = [s for s in sites if s.target.name == "HMAC"]
+    assert [s.construction for s in hmacs] == [False, True]
+    assert hmacs[1].type_arguments == hmacs[0].type_arguments != ()

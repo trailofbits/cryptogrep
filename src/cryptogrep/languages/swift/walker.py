@@ -1141,34 +1141,39 @@ class Walker:
         a member of the subject's type, names after `let` and `var` are
         bound (to unknown values), other expressions are walked.
         """
-        stack: list[tuple[Node, bool]] = [(n, False) for n in reversed(nodes)]
+
+        def members(children: list[Node], binds: bool) -> list[tuple[Node, bool]]:
+            """Records `.x` in `children`; returns the other named children."""
+            index = 0
+            items: list[tuple[Node, bool]] = []
+            while index < len(children):
+                child = children[index]
+                if (
+                    child.type == "."
+                    and index + 1 < len(children)
+                    and children[index + 1].type == "simple_identifier"
+                ):
+                    self.implicit_member(child, children[index + 1], subject)
+                    index += 2
+                    continue
+                if child.is_named:
+                    items.append((child, binds))
+                index += 1
+            return items
+
+        # In `if case .x = e` the pattern's parts are the statement's own
+        # children; in `switch` they are in a pattern node.
+        stack = list(reversed(members(nodes, False)))
         while stack:
             current, binding = stack.pop()
             kind = current.type
             if kind == "value_binding_pattern":
                 continue
             if kind == "pattern" or kind == "switch_pattern":
-                children = current.children
                 binds = binding or any(
                     c.type == "value_binding_pattern" for c in current.named_children
                 )
-                index = 0
-                items: list[tuple[Node, bool]] = []
-                while index < len(children):
-                    child = children[index]
-                    if (
-                        child.type == "."
-                        and index + 1 < len(children)
-                        and children[index + 1].type == "simple_identifier"
-                    ):
-                        name = children[index + 1]
-                        self.implicit_member(child, name, subject)
-                        index += 2
-                        continue
-                    if child.is_named:
-                        items.append((child, binds))
-                    index += 1
-                stack.extend(reversed(items))
+                stack.extend(reversed(members(current.children, binds)))
             elif kind == "simple_identifier" and binding:
                 scope.bind(self.text(current), UNKNOWN)
             elif kind in TYPE_NODES:
@@ -1565,6 +1570,13 @@ class Walker:
         found = self.variable(name, scope)
         if found is not None:
             return found
+        if name == "Self":
+            # The enclosing type, as in a type (`Self.algorithm`).
+            found_type = self.self_value(scope).type
+            if isinstance(found_type, SwiftType) and found_type.extended is not None:
+                found_type = found_type.extended
+            if found_type is not None:
+                return TypeName(found_type)
         if name in self.names.modules:
             return ModuleName(name)
         symbol = self.names.symbol(name)

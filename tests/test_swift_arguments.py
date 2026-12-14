@@ -122,6 +122,33 @@ def test_implicit_member_contexts(tmp_path: Path) -> None:
     ]
 
 
+def test_implicit_member_in_if_case(tmp_path: Path) -> None:
+    code = CK + (
+        "func f(x: SymmetricKeySize?) {\n"
+        "  if case .bits128 = x {}\n"
+        "  guard case .some(.bits256) = x else { return }\n"
+        "}\n"
+    )
+    assert names_of(tmp_path, code) == [
+        ("SymmetricKeySize", "SymmetricKeySize"),
+        (".bits128", "SymmetricKeySize.bits128"),
+        (".bits256", "SymmetricKeySize.bits256"),
+    ]
+
+
+def test_self_names_the_enclosing_type(tmp_path: Path) -> None:
+    code = SEC + (
+        "struct S {\n"
+        "  static let alg = SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256\n"
+        "  func g(k: SecKey) { _ = SecKeyCreateSignature(k, Self.alg, d, nil) }\n"
+        "}\n"
+    )
+    sites = scanned_sites(tmp_path, code)
+    call = site(sites, "SecKeyCreateSignature")
+    assert call.arguments == (None, SiteValue(0))
+    assert sites[0].target.name == "SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256"
+
+
 def test_implicit_member_without_context_is_not_resolved(tmp_path: Path) -> None:
     code = CK + "f(.bits256)\nlet x = .bits128\n"
     assert names_of(tmp_path, code) == []

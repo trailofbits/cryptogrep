@@ -110,6 +110,14 @@ def test_same_package_class_wins(tmp_path: Path) -> None:
     assert result.dependencies[sibling] is not None
 
 
+def test_a_sibling_file_differing_in_case_is_no_class(tmp_path: Path) -> None:
+    # On a file system that ignores case, Javax.java answers for javax.java;
+    # `javax` in a qualified name must still be the package.
+    (tmp_path / "Javax.java").write_text("class Javax {}\n")
+    code = in_method("javax.crypto.Mac m = null;")
+    assert sites_of(tmp_path, code) == [("javax.crypto.Mac", "Mac", [CRYPTO])]
+
+
 def test_own_package_names_catalog_types(tmp_path: Path) -> None:
     (tmp_path / "javax" / "crypto").mkdir(parents=True)
     (tmp_path / "javax" / "crypto" / "Cipher.java").write_text("")

@@ -7,6 +7,7 @@ on-demand imports.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from pathlib import Path
 
@@ -123,13 +124,19 @@ class Names:
         return Symbol(found[0].name, modules)
 
     def same_package(self, name: str) -> bool:
-        """Whether the file's directory has a file for the type `name`."""
+        """
+        Whether the file's directory has a file for the type `name`, named
+        with the same case: a file system that ignores case also opens
+        `Android.java` for `android.java`.
+        """
         path = self.path.parent / f"{name}.java"
         if path not in self.siblings:
             try:
-                self.siblings[path] = hashlib.sha256(path.read_bytes()).hexdigest()
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                exact = path.name in os.listdir(path.parent)
             except OSError:
-                self.siblings[path] = None
+                digest, exact = None, False
+            self.siblings[path] = digest if exact else None
         self.dependencies[path] = self.siblings[path]
         return self.siblings[path] is not None
 

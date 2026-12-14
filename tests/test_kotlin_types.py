@@ -1,9 +1,11 @@
 from pathlib import Path
 
+import pytest
 from java_catalog import CRYPTO, SECURITY
 from kotlin_catalog import JCA_IMPORTS, in_function, names, scanned_sites, sites_of
 
 from cryptogrep.model import SiteValue
+from cryptogrep.scanner import create_scanner
 
 
 def test_declared_local_and_parameter(tmp_path: Path) -> None:
@@ -228,4 +230,82 @@ def test_try_and_catch_types(tmp_path: Path) -> None:
         "Cipher.getInstance",
         "AEADBadTagException",
         "Cipher.doFinal",
+    ]
+
+
+TYPE_POSITIONS = [
+    ("property", "class A { val c: Cipher? = null }"),
+    ("parameter", "fun f(c: Cipher) {}"),
+    ("result", "fun f(): Cipher = g()"),
+    ("receiver", "fun Cipher.f() {}"),
+    ("extension property", "val Cipher.f: Int get() = 1"),
+    ("interface supertype", "abstract class A : SecretKey"),
+    ("type argument", "val l: List<Map<String, Cipher>> = g()"),
+    ("bound", "fun <T : Cipher> f(t: T) {}"),
+    ("where bound", "fun <T> f(t: T) where T : Cipher {}"),
+    ("class bound", "class A<T : Cipher>"),
+    ("as", "fun f(o: Any) = o as Cipher"),
+    ("is", "fun f(o: Any) = o is Cipher"),
+    ("when is", "fun f(o: Any) = when (o) { is Cipher -> 1; else -> 2 }"),
+    ("catch", "fun f() { try { g() } catch (e: AEADBadTagException) {} }"),
+    ("class literal", "val c = Cipher::class"),
+    ("typealias", "typealias C = Cipher"),
+    ("object expression", "val x = object : SecretKey {}"),
+    ("lambda parameter", "val f = { c: Cipher -> 1 }"),
+    ("function type", "val f: (Cipher) -> Unit = {}"),
+    ("call type argument", "val x = listOf<Cipher>()"),
+    ("local variable", "fun f() { val c: Cipher? = null }"),
+    ("nullable", "fun f(c: Cipher?) {}"),
+]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [code for _, code in TYPE_POSITIONS],
+    ids=[name for name, _ in TYPE_POSITIONS],
+)
+def test_type_positions_are_type_references(tmp_path: Path, code: str) -> None:
+    sites = scanned_sites(tmp_path, f"{JCA_IMPORTS}\n{code}\n")
+    assert [s.target.name for s in sites] in (
+        ["Cipher"],
+        ["SecretKey"],
+        ["AEADBadTagException"],
+    )
+
+
+def test_two_findings_on_one_line(tmp_path: Path) -> None:
+    sites = scanned_sites(
+        tmp_path, in_function('val c: Cipher = Cipher.getInstance("AES")')
+    )
+    assert [(s.text, s.target.name, s.location.start_line) for s in sites] == [
+        ("Cipher", "Cipher", 5),
+        ("Cipher.getInstance", "Cipher.getInstance", 5),
+    ]
+
+
+def test_qualifier_is_not_a_type_reference(tmp_path: Path) -> None:
+    assert names(tmp_path, 'Cipher.getInstance("AES")\nCipher.ENCRYPT_MODE') == [
+        "Cipher.getInstance",
+        "Cipher.ENCRYPT_MODE",
+    ]
+
+
+def test_annotations_are_not_walked(tmp_path: Path) -> None:
+    code = (
+        f'{JCA_IMPORTS}\n@file:Suppress("x")\n'
+        "@Throws(AEADBadTagException::class)\nfun f() {}\n"
+        "class A(@Foo(Cipher::class) val x: Int)\n"
+    )
+    assert sites_of(tmp_path, code) == []
+
+
+def test_findings_of_type_references(tmp_path: Path) -> None:
+    source = tmp_path / "A.kt"
+    source.write_text(
+        'import javax.crypto.Cipher\nval c: Cipher = Cipher.getInstance("AES")\n'
+    )
+    findings = create_scanner(["kotlin"]).scan([source]).findings
+    assert [(f.symbol, f.type_reference) for f in findings] == [
+        ("Cipher", True),
+        ("Cipher.getInstance", False),
     ]

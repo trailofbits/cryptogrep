@@ -57,7 +57,7 @@ def uri_path(uri: str) -> str:
         ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
-        ["report", "policies"],
+        ["report", "policy"],
         ["build"],
     ],
 )
@@ -517,7 +517,7 @@ def test_algorithm_report_selects_every_algorithm_by_default() -> None:
             "(default is '*').",
         ),
         (
-            ["report", "policies"],
+            ["report", "policy"],
             "Report the findings that violate each policy rule, and those whose "
             "status is unknown. Scans PATHS (files, directories or remote Git "
             "repositories, default '.').",
@@ -544,7 +544,7 @@ def test_report_help_lists_the_reports() -> None:
         "hotspots Report files containing cryptographic use.",
         "libraries Report cryptographic use, ordered by library.",
         "operations Report cryptographic use, ordered by operation.",
-        "policies Report the findings that violate each policy rule, and those "
+        "policy Report the findings that violate each policy rule, and those "
         "whose status is unknown.",
     ]
 
@@ -1102,7 +1102,7 @@ def test_checkouts_are_removed_when_signalled_during_a_fetch(
         ["report", "hotspots"],
         ["report", "algorithms"],
         ["report", "operations"],
-        ["report", "policies"],
+        ["report", "policy"],
     ],
 )
 def test_help_mentions_remote_repositories(command: list[str]) -> None:
@@ -1420,15 +1420,15 @@ def test_report_operation_with_legacy_flags_the_md5_row() -> None:
 
 
 def test_report_policy_needs_policy() -> None:
-    result = CliRunner().invoke(main, ["report", "policies", str(FIXTURE)])
+    result = CliRunner().invoke(main, ["report", "policy", str(FIXTURE)])
     assert result.exit_code == 2
-    assert result.output.endswith("Error: report policies needs --policy\n")
+    assert result.output.endswith("Error: report policy needs --policy\n")
 
 
 def test_report_policy_on_fixtures() -> None:
     result = CliRunner().invoke(
         main,
-        ["report", "policies", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
+        ["report", "policy", "--no-cache", "--policy", str(LEGACY), *OTHER_FIXTURES],
     )
     assert result.exit_code == 0, result.output
     assert result.stdout.startswith("\n  legacy BROKEN-HASH (Policy violations) 💥\n+")
@@ -1441,7 +1441,7 @@ def test_report_policy_on_fixtures() -> None:
 
 
 def test_report_policy_only_violations_with_several_policies() -> None:
-    args = ["report", "policies", "--no-cache", "--policy", str(LEGACY)]
+    args = ["report", "policy", "--no-cache", "--policy", str(LEGACY)]
     args += ["--policy", str(QUANTUM), *OTHER_FIXTURES]
     default = CliRunner().invoke(main, args)
     assert default.exit_code == 0, default.output
@@ -1469,7 +1469,7 @@ def test_report_policy_only_violations_hides_undecided_of_another_policy(
 
     a = policy("a", {"symbol": "NewGCM"})
     b = policy("b", {"family": "AES"})
-    args = ["report", "policies", "--no-cache", "--policy", a, "--policy", b]
+    args = ["report", "policy", "--no-cache", "--policy", a, "--policy", b]
     default = CliRunner().invoke(main, [*args, str(FIXTURE)])
     assert default.exit_code == 0, default.output
     assert "\n  a R (Policy violations) 💥\n" in default.stdout
@@ -1485,7 +1485,7 @@ def test_report_policy_only_violations() -> None:
         main,
         [
             "report",
-            "policies",
+            "policy",
             "--no-cache",
             "--policy",
             str(LEGACY),

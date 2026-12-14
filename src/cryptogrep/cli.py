@@ -509,7 +509,7 @@ def operation(options: ScanOptions, operation: str) -> None:
 
 
 @report.command(
-    "policies",
+    "policy",
     short_help="Report the findings that violate each policy rule, and those "
     "whose status is unknown.",
 )
@@ -521,7 +521,7 @@ def policy(options: ScanOptions) -> None:
     repositories, default '.').
     """
     if not options.policies:
-        raise click.UsageError("report policies needs --policy")
+        raise click.UsageError("report policy needs --policy")
     run = options.run()
     assert run.checker is not None
     click.echo(reports.policy_report(run.findings, run.checker.results, run.shown))

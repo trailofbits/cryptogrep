@@ -317,6 +317,7 @@ jose	table jwe-algorithms: 'A192KW'	AES-192-KW	key wrap	configure	192	primitive=
 jose	table jwe-algorithms: 'A256GCMKW'	AES-256-GCM	AEAD	configure	256	primitive=aead;key_bits=256	symbol
 jose	table jwe-algorithms: 'A256KW'	AES-256-KW	key wrap	configure	256	primitive=key-wrap;key_bits=256	symbol
 jose	table jwe-algorithms: 'ECDH-ES'	ECDH	key agreement	configure		primitive=key-agreement	symbol
+jose	table jwe-algorithms: 'ECDH-ES'	SP800-56C-SHA-256	KDF	configure		primitive=kdf;hash=SHA-256	symbol
 jose	table jwe-algorithms: 'PBES2-HS256'	PBKDF2-SHA-256	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-256	symbol
 jose	table jwe-algorithms: 'PBES2-HS384'	PBKDF2-SHA-384	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-384	symbol
 jose	table jwe-algorithms: 'PBES2-HS512'	PBKDF2-SHA-512	KDF	configure		primitive=kdf;key_bits=selected-by-argument:1;hash=SHA-512	symbol

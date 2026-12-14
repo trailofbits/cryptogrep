@@ -158,7 +158,12 @@
                 "field_bits": {"$ref": "#/$defs/bits"},
                 "basis": {"enum": ["elliptic-curve", "pairing"]},
                 "aliases": {"$ref": "#/$defs/names"},
-                "source": {"type": "string", "minLength": 1}
+                "source": {"type": "string", "minLength": 1},
+                "cyclonedx": {
+                    "description": "The curve's name in CycloneDX 1.7's ellipticCurvesEnum, written as ellipticCurve in CBOMs: the one in the group that names it by its ID (nist/P-256, not secg/secp256r1), else the one CycloneDX has. Absent when the enum does not have the curve.",
+                    "type": "string",
+                    "minLength": 1
+                }
             }
         },
         "group": {

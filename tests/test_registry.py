@@ -12,6 +12,7 @@ from cryptogrep.registry import (
     CLASSICAL_BASES,
     DATA,
     POST_QUANTUM_BASES,
+    Curve,
     Registry,
     default_registry,
     normalise,
@@ -1364,3 +1365,49 @@ def test_families_cryptogrep_adds_have_no_cyclonedx_name() -> None:
     data = json.loads(ALGORITHMS.read_bytes())
     for id, family in data["families"].items():
         assert not ("addition" in family and "cyclonedx" in family), id
+
+
+def _cyclonedx_curves(curve: Curve) -> set[str]:
+    """The CycloneDX curves whose name, without its group, is one of `curve`'s."""
+    names = {normalise(name) for name in (curve.id, *curve.aliases)}
+    return {
+        value
+        for value in enum("ellipticCurvesEnum")
+        if normalise(value.split("/", 1)[1]) in names
+    }
+
+
+def test_cyclonedx_curve_names_are_curves_of_the_same_name() -> None:
+    for curve in default_registry().curves():
+        matching = _cyclonedx_curves(curve)
+        if matching:
+            assert curve.cyclonedx in matching, curve.id
+        else:
+            assert curve.cyclonedx is None, curve.id
+
+
+@pytest.mark.parametrize(
+    ("id", "cyclonedx"),
+    [
+        # The group that names the curve by its registry ID.
+        ("P-256", "nist/P-256"),
+        ("K-163", "nist/K-163"),
+        ("B-571", "nist/B-571"),
+        ("secp256k1", "secg/secp256k1"),
+        ("brainpoolP256r1", "brainpool/brainpoolP256r1"),
+        ("Curve25519", "other/Curve25519"),
+        ("BN254", "bn/bn254"),
+        # Otherwise the one name CycloneDX has for it.
+        ("Edwards25519", "other/Ed25519"),
+        ("SM2-P256", "oscaa/SM2"),
+        ("CryptoPro-A", "gost/id-GostR3410-2001-CryptoPro-A-ParamSet"),
+        # RFC 8032 calls the curve edwards448.
+        ("Edwards448", "other/Ed448"),
+        ("ristretto255", None),
+        ("decaf448", None),
+        ("BN256-NNS", None),
+        ("SM9-BN256", None),
+    ],
+)
+def test_cyclonedx_curve_names(id: str, cyclonedx: str | None) -> None:
+    assert default_registry().curve(id).cyclonedx == cyclonedx

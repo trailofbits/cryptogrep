@@ -104,13 +104,18 @@ class Algorithm:
 
 @dataclass(frozen=True)
 class Curve:
-    """An elliptic curve or a prime-order group built on one (ristretto255)."""
+    """
+    An elliptic curve or a prime-order group built on one (ristretto255).
+    `cyclonedx` is its name in CycloneDX's list of curves, or None if the
+    list does not have it.
+    """
 
     id: str
     security_bits: int
     field_bits: int
     basis: str  # "elliptic-curve" or "pairing"
     aliases: tuple[str, ...] = ()
+    cyclonedx: str | None = None
 
 
 @dataclass(frozen=True)
@@ -173,6 +178,7 @@ class Registry:
                 entry["field_bits"],
                 entry["basis"],
                 tuple(entry.get("aliases", ())),
+                entry.get("cyclonedx"),
             )
             for id, entry in data["curves"].items()
         }

@@ -3509,7 +3509,8 @@
             "security_bits": 80,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
             "field_bits": 160,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp160r1"
         },
         "P-192": {
             "security_bits": 80,
@@ -3519,7 +3520,8 @@
             ],
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 160-223)",
             "field_bits": 192,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-192"
         },
         "P-224": {
             "security_bits": 112,
@@ -3528,7 +3530,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-224"
         },
         "P-256": {
             "security_bits": 128,
@@ -3540,7 +3543,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-256"
         },
         "P-384": {
             "security_bits": 192,
@@ -3550,7 +3554,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 384,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-384"
         },
         "P-521": {
             "security_bits": 256,
@@ -3560,43 +3565,50 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 521,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "nist/P-521"
         },
         "secp256k1": {
             "security_bits": 128,
             "source": "SP 800-186, Appendix H",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp256k1"
         },
         "brainpoolP224r1": {
             "security_bits": 112,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 224-255)",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP224r1"
         },
         "brainpoolP256r1": {
             "security_bits": 128,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP256r1"
         },
         "brainpoolP320r1": {
             "security_bits": 128,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 320,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP320r1"
         },
         "brainpoolP384r1": {
             "security_bits": 192,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 384-511)",
             "field_bits": 384,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP384r1"
         },
         "brainpoolP512r1": {
             "security_bits": 256,
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 512+)",
             "field_bits": 512,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "brainpool/brainpoolP512r1"
         },
         "Curve25519": {
             "security_bits": 128,
@@ -3605,7 +3617,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Curve25519"
         },
         "Curve448": {
             "security_bits": 224,
@@ -3614,7 +3627,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Curve448"
         },
         "Edwards25519": {
             "security_bits": 128,
@@ -3623,7 +3637,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 255,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Ed25519"
         },
         "Edwards448": {
             "security_bits": 224,
@@ -3633,7 +3648,8 @@
             ],
             "source": "SP 800-186, Table 1",
             "field_bits": 448,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "other/Ed448"
         },
         "SM2-P256": {
             "security_bits": 128,
@@ -3643,61 +3659,71 @@
             ],
             "source": "SP 800-57 Part 1 Rev. 5, Table 2 (f = 256-383)",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "oscaa/SM2"
         },
         "brainpoolP160r1": {
             "security_bits": 80,
             "field_bits": 160,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP160r1"
         },
         "brainpoolP160t1": {
             "security_bits": 80,
             "field_bits": 160,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP160t1"
         },
         "brainpoolP192r1": {
             "security_bits": 80,
             "field_bits": 192,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP192r1"
         },
         "brainpoolP192t1": {
             "security_bits": 80,
             "field_bits": 192,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP192t1"
         },
         "brainpoolP224t1": {
             "security_bits": 112,
             "field_bits": 224,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP224t1"
         },
         "brainpoolP256t1": {
             "security_bits": 128,
             "field_bits": 256,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP256t1"
         },
         "brainpoolP320t1": {
             "security_bits": 128,
             "field_bits": 320,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP320t1"
         },
         "brainpoolP384t1": {
             "security_bits": 192,
             "field_bits": 384,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP384t1"
         },
         "brainpoolP512t1": {
             "security_bits": 256,
             "field_bits": 512,
             "basis": "elliptic-curve",
-            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "RFC 5639; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "brainpool/brainpoolP512t1"
         },
         "K-163": {
             "security_bits": 80,
@@ -3706,7 +3732,8 @@
             "aliases": [
                 "sect163k1"
             ],
-            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "nist/K-163"
         },
         "B-163": {
             "security_bits": 80,
@@ -3715,7 +3742,8 @@
             "aliases": [
                 "sect163r2"
             ],
-            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2"
+            "source": "FIPS 186-4, Appendix D.1.3; SP 800-57 Part 1 Rev. 5, Table 2",
+            "cyclonedx": "nist/B-163"
         },
         "K-233": {
             "security_bits": 112,
@@ -3724,7 +3752,8 @@
             "aliases": [
                 "sect233k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-233"
         },
         "B-233": {
             "security_bits": 112,
@@ -3733,7 +3762,8 @@
             "aliases": [
                 "sect233r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-233"
         },
         "K-283": {
             "security_bits": 128,
@@ -3742,7 +3772,8 @@
             "aliases": [
                 "sect283k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-283"
         },
         "B-283": {
             "security_bits": 128,
@@ -3751,7 +3782,8 @@
             "aliases": [
                 "sect283r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-283"
         },
         "K-409": {
             "security_bits": 192,
@@ -3760,7 +3792,8 @@
             "aliases": [
                 "sect409k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-409"
         },
         "B-409": {
             "security_bits": 192,
@@ -3769,7 +3802,8 @@
             "aliases": [
                 "sect409r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-409"
         },
         "K-571": {
             "security_bits": 256,
@@ -3778,7 +3812,8 @@
             "aliases": [
                 "sect571k1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/K-571"
         },
         "B-571": {
             "security_bits": 256,
@@ -3787,7 +3822,8 @@
             "aliases": [
                 "sect571r1"
             ],
-            "source": "SP 800-186, Table 1"
+            "source": "SP 800-186, Table 1",
+            "cyclonedx": "nist/B-571"
         },
         "TC26-256-A": {
             "security_bits": 112,
@@ -3796,7 +3832,8 @@
             "aliases": [
                 "id-tc26-gost-3410-2012-256-paramSetA"
             ],
-            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits)"
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-2012-256-paramSetA"
         },
         "CryptoPro-A": {
             "security_bits": 128,
@@ -3810,7 +3847,8 @@
                 "id-tc26-gost-3410-2012-256-paramSetB",
                 "gc256b"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-A-ParamSet"
         },
         "CryptoPro-B": {
             "security_bits": 128,
@@ -3821,7 +3859,8 @@
                 "id-GostR3410-2001-CryptoPro-B-ParamSet",
                 "id-tc26-gost-3410-2012-256-paramSetC"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-B-ParamSet"
         },
         "CryptoPro-C": {
             "security_bits": 128,
@@ -3834,7 +3873,8 @@
                 "id-GostR3410-2001-CryptoPro-XchB-ParamSet",
                 "id-tc26-gost-3410-2012-256-paramSetD"
             ],
-            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)"
+            "source": "RFC 4357, Section 11.4; RFC 9215, Appendix C; SP 800-57 Part 1 Rev. 5, Table 2 (group order 256 bits)",
+            "cyclonedx": "gost/id-GostR3410-2001-CryptoPro-C-ParamSet"
         },
         "TC26-512-A": {
             "security_bits": 256,
@@ -3845,7 +3885,8 @@
                 "id-tc26-gost-3410-2012-512-paramSetA",
                 "gc512a"
             ],
-            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-12-512-paramSetA"
         },
         "TC26-512-B": {
             "security_bits": 256,
@@ -3855,7 +3896,8 @@
                 "id-tc26-gost-3410-12-512-paramSetB",
                 "id-tc26-gost-3410-2012-512-paramSetB"
             ],
-            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)"
+            "source": "RFC 7836, Appendix A.1; SP 800-57 Part 1 Rev. 5, Table 2 (group order 512 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-12-512-paramSetB"
         },
         "TC26-512-C": {
             "security_bits": 192,
@@ -3864,7 +3906,8 @@
             "aliases": [
                 "id-tc26-gost-3410-2012-512-paramSetC"
             ],
-            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 510 bits)"
+            "source": "RFC 7836, Appendix A.2; SP 800-57 Part 1 Rev. 5, Table 2 (group order 510 bits)",
+            "cyclonedx": "gost/id-tc26-gost-3410-2012-512-paramSetC"
         },
         "ristretto255": {
             "security_bits": 128,
@@ -3882,7 +3925,8 @@
             "security_bits": 112,
             "field_bits": 381,
             "basis": "pairing",
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits); note: the pairing literature estimates about 117 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 255 bits); note: the pairing literature estimates about 117 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)",
+            "cyclonedx": "bls/BLS12-381"
         },
         "BN254": {
             "security_bits": 112,
@@ -3891,7 +3935,8 @@
             "aliases": [
                 "alt_bn128"
             ],
-            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 254 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)"
+            "source": "SP 800-57 Part 1 Rev. 5, Table 2 (group order 254 bits); note: the pairing literature estimates about 100 bits after the TNFS attacks (Barbulescu and Duquesne, J. Cryptology, 2019)",
+            "cyclonedx": "bn/bn254"
         },
         "BN256-NNS": {
             "security_bits": 128,
@@ -3912,19 +3957,22 @@
             "security_bits": 80,
             "source": "SEC 2 v2.0, 2.2.1",
             "field_bits": 192,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp192k1"
         },
         "secp224k1": {
             "security_bits": 112,
             "source": "SEC 2 v2.0, 2.3.1",
             "field_bits": 224,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "secg/secp224k1"
         },
         "FRP256v1": {
             "security_bits": 128,
             "source": "ANSSI, JORF n°241 du 16 octobre 2011",
             "field_bits": 256,
-            "basis": "elliptic-curve"
+            "basis": "elliptic-curve",
+            "cyclonedx": "anssi/FRP256v1"
         }
     },
     "groups": {

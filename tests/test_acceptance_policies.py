@@ -455,3 +455,43 @@ def test_legacy_policy_flags_android_names() -> None:
     findings = json.loads(result.stdout)
     actual = {key(f): status(f["policies"][0]) for f in findings}
     assert actual == ANDROID_VIOLATIONS
+
+
+KOTLIN = ROOT / "tests" / "fixtures" / "kotlin"
+KOTLIN_VIOLATIONS: dict[tuple[int, str], str] = {
+    (46, "KeyGenerator.getInstance"): "TDEA",
+    (46, "KeyProperties.KEY_ALGORITHM_3DES"): "TDEA",
+    (
+        47,
+        'KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (47, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+    (48, "Cipher.getInstance"): "RSA-PKCS1V15-ENCRYPTION",
+    (48, "KeyProperties.ENCRYPTION_PADDING_RSA_PKCS1"): "RSA-PKCS1V15-ENCRYPTION",
+    # The digests passed to the variable-length parameter.
+    (
+        59,
+        'KeyGenParameterSpec.Builder("a", KeyProperties.PURPOSE_SIGN).setDigests',
+    ): "BROKEN-HASH",
+    (59, "KeyProperties.DIGEST_MD5"): "BROKEN-HASH",
+}
+
+
+def test_legacy_policy_flags_kotlin() -> None:
+    result = CliRunner().invoke(
+        main,
+        [
+            "scan",
+            "--no-cache",
+            "--policy",
+            str(POLICIES[0]),
+            "--only",
+            "violations",
+            str(KOTLIN / "Android.kt"),
+            str(KOTLIN / "AndroidTls.kt"),
+        ],
+    )
+    assert result.exit_code == 0
+    findings = json.loads(result.stdout)
+    actual = {key(f): status(f["policies"][0]) for f in findings}
+    assert actual == KOTLIN_VIOLATIONS

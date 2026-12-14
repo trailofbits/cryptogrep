@@ -22,7 +22,7 @@ from . import report as reports
 from .build import AmbiguousCaseError, build_catalog
 from .cache import Cache, CacheError
 from .catalog import CatalogError
-from .languages import available_languages, load_plugin
+from .languages import available_languages, load_plugin, shared_catalogs
 from .model import Finding
 from .plugin import LanguagePlugin
 from .policy import Checker, PolicyError, Status, load_policies
@@ -304,6 +304,17 @@ class ScanOptions:
             return scanner.scan(roots, cache)
 
 
+def _catalog_help() -> str:
+    """The help of `--catalog`, which names the languages that read others' catalogs."""
+    notes = [
+        f"{name.capitalize()} reads "
+        + ", ".join(f"<dir>/{catalog}/" for catalog in catalogs)
+        for name, catalogs in shared_catalogs().items()
+    ]
+    note = f" ({'; '.join(notes)})" if notes else ""
+    return f"Extra catalog directory, laid out as <dir>/<language>/*.json{note}."
+
+
 SCAN_OPTIONS = [
     click.option(
         "--language",
@@ -324,7 +335,7 @@ SCAN_OPTIONS = [
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         metavar="PATH",
         multiple=True,
-        help="Extra catalog directory, laid out as <dir>/<language>/*.json.",
+        help=_catalog_help(),
     ),
     EXCLUDE,
     IGNORE_ALGORITHMS,

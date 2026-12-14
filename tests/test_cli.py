@@ -206,8 +206,9 @@ def test_scan_extra_catalog_dir(tmp_path: Path) -> None:
 
 def test_catalog_help() -> None:
     result = CliRunner().invoke(main, ["scan", "--help"], terminal_width=200)
-    assert "Extra catalog directory, laid out as <dir>/<language>/*.json." in (
-        result.output
+    assert (
+        "Extra catalog directory, laid out as <dir>/<language>/*.json (Kotlin "
+        "reads <dir>/java/)." in " ".join(result.output.split())
     )
 
 

@@ -154,6 +154,34 @@ def test_explicit_import_wins_over_file_declaration(tmp_path: Path) -> None:
     ]
 
 
+def test_explicit_import_wins_over_file_function_and_property(
+    tmp_path: Path,
+) -> None:
+    code = (
+        "import javax.crypto.Cipher.getInstance\n"
+        "import javax.crypto.Cipher.ENCRYPT_MODE\n"
+        "fun getInstance(s: String): Int = 7\n"
+        "val ENCRYPT_MODE = 99\n"
+        'fun k() = getInstance("AES")\n'
+        "fun e() = ENCRYPT_MODE\n"
+    )
+    assert [name for _, name, _ in sites_of(tmp_path, code)] == [
+        "Cipher.getInstance",
+        "Cipher.ENCRYPT_MODE",
+    ]
+
+
+def test_file_function_and_property_win_over_star_import(tmp_path: Path) -> None:
+    code = (
+        "import javax.crypto.Cipher.*\n"
+        "fun getInstance(s: String): Int = 7\n"
+        "val ENCRYPT_MODE = 99\n"
+        'fun k() = getInstance("AES")\n'
+        "fun e() = ENCRYPT_MODE\n"
+    )
+    assert sites_of(tmp_path, code) == []
+
+
 def test_nested_and_local_declarations_win_over_import(tmp_path: Path) -> None:
     code = (
         "import javax.crypto.Cipher\n"

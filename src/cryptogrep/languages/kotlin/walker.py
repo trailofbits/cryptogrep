@@ -2156,13 +2156,14 @@ class Walker:
         """
         A simple name in an expression: a local, a member of an implicit
         receiver, a type or property of the file, an imported name, or else
-        a package.
+        a package. An explicit import wins over the file's own top-level
+        declarations, as in `declared_type`.
         """
         name = self.text(node)
         binding = self.local(name, scope, Value)
         current: Scope | None = scope
         while current is not None:
-            if current.parent is None:
+            if current.parent is None and not self.names.imports(name):
                 binding = binding or current.get(name)
             if isinstance(binding, Value):
                 if binding.known is not None:
@@ -2534,13 +2535,14 @@ class Walker:
         What `name(…)` calls, and the value of its implicit receiver if it
         is a site's: a local function, a function of an implicit receiver,
         a type of the file (its constructor), or an imported function or
-        type.
+        type. An explicit import wins over the file's own top-level
+        functions, as in `declared_type`.
         """
         name = self.text(node)
         binding = self.local(name, scope, (LocalFunction, Value))
         current: Scope | None = scope
         while current is not None:
-            if current.parent is None:
+            if current.parent is None and not self.names.imports(name):
                 binding = binding or current.get(name)
             if isinstance(binding, LocalFunction):
                 return binding, None

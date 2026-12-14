@@ -1548,3 +1548,37 @@ def test_argument_lists_are_checked() -> None:
         "'f.json': modules.m.symbols.Generate.algorithm: must be a registry "
         "algorithm, a list of two or more, or an unknown"
     )
+
+
+def test_a_key_narrows_a_set_of_algorithms() -> None:
+    # A padding that serves ECDSA and RSASSA-PKCS1; the key, which gives the
+    # key length and curve, decides between them.
+    pad = {"Pad": {"algorithm": ["ECDSA", "RSASSA-PKCS1"], "hash": "SHA-256"}}
+    sign = {
+        "primitive": "signature",
+        "algorithm": {"unknown": "selected-by-argument", "argument": 2},
+        "hash": {"unknown": "selected-by-argument", "argument": 2},
+        "key_bits": unknown(1),
+        "curve": unknown(1),
+        "arguments": {"2": {"constants": pad}},
+        "operation": "sign",
+    }
+    keys = {
+        "Get": {"algorithm": "EC", "primitive": "signature", "curve": "P-256"},
+        "Generate": {"algorithm": "RSA", "primitive": "signature", "key_bits": 2048},
+    }
+    catalog = catalog_with({"Encrypt": sign, "Pad": {}, **keys})
+
+    def signed(*key: UsageSite) -> Classification:
+        given = SiteValue(0) if key else None
+        sites = [*key, call("Pad"), call("Encrypt", given, SiteValue(len(key)))]
+        found = resolve(catalog, sites)[-1][0].classification
+        assert found is not None
+        return found
+
+    ec = signed(call("Get"))
+    assert (ec.algorithm, ec.curve, ec.hash) == ("ECDSA", "P-256", "SHA-256")
+    rsa = signed(call("Generate"))
+    assert (rsa.algorithm, rsa.key_bits) == ("RSASSA-PKCS1", 2048)
+    either = signed()
+    assert either.algorithm == frozenset({"ECDSA", "RSASSA-PKCS1"})

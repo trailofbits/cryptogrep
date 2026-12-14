@@ -36,3 +36,14 @@ func random() {
     var bytes = [UInt8](repeating: 0, count: 32)
     _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)  // expect: OS-RNG | RNG | generate-random |,  | library |  |
 }
+
+// SecKeyRawSign takes the scheme from the key: ECDSA for an EC key, RSASSA-PKCS1 for an RSA key, either for an unknown one.
+func rawSign(_ digest: [UInt8], _ unknown: SecKey) {  // expect:  | key |  |
+    let ec = SecKeyCreateRandomKey([kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom, kSecAttrKeySizeInBits: 256] as CFDictionary, nil)!  // expect: EC-P-256 |  | generate-key | 128,  | library |  |, EC | key |  |,  | library |  |
+    let rsa = SecKeyCreateRandomKey([kSecAttrKeyType: kSecAttrKeyTypeRSA, kSecAttrKeySizeInBits: 2048] as CFDictionary, nil)!  // expect: RSA-2048 |  | generate-key | 112,  | library |  |, RSA | key |  |,  | library |  |
+    var signature = [UInt8](repeating: 0, count: 512)
+    var length = signature.count
+    _ = SecKeyRawSign(ec, .PKCS1SHA256, digest, digest.count, &signature, &length)  // expect: ECDSA-P-256-SHA-256 | signature | sign | 128, ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature |  |
+    _ = SecKeyRawSign(rsa, .PKCS1SHA256, digest, digest.count, &signature, &length)  // expect: RSASSA-PKCS1-2048-SHA-256 | signature | sign | 112, ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature |  |
+    _ = SecKeyRawVerify(unknown, .PKCS1SHA256, digest, digest.count, signature, length)  // expect: ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature | verify |, ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature |  |
+}

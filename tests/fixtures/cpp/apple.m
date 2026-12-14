@@ -28,6 +28,11 @@
     return SecKeyCreateRandomKey((__bridge CFDictionaryRef)attributes, NULL);  // expect:  |  | generate-key |
 }
 
+// The key's algorithm is not known here, so the padding leaves ECDSA or RSASSA-PKCS1.
+- (OSStatus)sign:(SecKeyRef)key digest:(const uint8_t *)digest into:(uint8_t *)out length:(size_t *)length {  // expect:  | key |  |
+    return SecKeyRawSign(key, kSecPaddingPKCS1SHA256, digest, 32, out, length);  // expect: ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature | sign |, ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256 | signature |  |
+}
+
 - (void)random:(uint8_t *)bytes {
     SecRandomCopyBytes(kSecRandomDefault, 16, bytes);  // expect: OS-RNG | RNG | generate-random |,  | library |  |
 }

@@ -707,14 +707,14 @@ Security	SecKeychainUnlock		key storage				symbol
 Security	SecPKCS12Import		private key	parse		algorithm=runtime-value;related_material=private-key;material_format=pkcs12	symbol
 Security	SecPadding		library				symbol
 Security	SecPadding.OAEP	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=SHA-1	symbol
-Security	SecPadding.PKCS1	RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
-Security	SecPadding.PKCS1MD2	RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
-Security	SecPadding.PKCS1MD5	RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
-Security	SecPadding.PKCS1SHA1	RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
-Security	SecPadding.PKCS1SHA224	RSASSA-PKCS1-SHA-224	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-224	symbol
-Security	SecPadding.PKCS1SHA256	RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
-Security	SecPadding.PKCS1SHA384	RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
-Security	SecPadding.PKCS1SHA512	RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+Security	SecPadding.PKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
+Security	SecPadding.PKCS1MD2	ECDSA-MD2 or RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
+Security	SecPadding.PKCS1MD5	ECDSA-MD5 or RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
+Security	SecPadding.PKCS1SHA1	ECDSA-SHA-1 or RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+Security	SecPadding.PKCS1SHA224	ECDSA-SHA-224 or RSASSA-PKCS1-SHA-224	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+Security	SecPadding.PKCS1SHA256	ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+Security	SecPadding.PKCS1SHA384	ECDSA-SHA-384 or RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+Security	SecPadding.PKCS1SHA512	ECDSA-SHA-512 or RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
 Security	SecPadding.sigRaw		library				symbol
 Security	SecPassword		password			related_material=password	symbol
 Security	SecPolicy		certificate			algorithm=runtime-value	symbol
@@ -2118,29 +2118,29 @@ Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX9
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureRFC4754	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security	table sec-key-algorithms-any: SecKeyAlgorithm.ecdsaSignatureRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.eciesEncryptionCofactorVariableIVX963SHA224AESGCM	ECIES-SHA-224	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-224	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.eciesEncryptionCofactorVariableIVX963SHA256AESGCM	ECIES-SHA-256	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-256	symbol
 Security	table sec-key-algorithms-any: SecKeyAlgorithm.eciesEncryptionCofactorVariableIVX963SHA384AESGCM	ECIES-SHA-384	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-384	symbol
@@ -2205,29 +2205,29 @@ Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStand
 Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
 Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
 Security	table sec-key-exchange-algorithms: SecKeyAlgorithm.ecdhKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureRFC4754	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureDigestX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureMessageX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security	table sec-signature-algorithms: SecKeyAlgorithm.ecdsaSignatureRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.rsaSignatureDigestPKCS1v15Raw	RSASSA-PKCS1	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.rsaSignatureDigestPKCS1v15SHA1	RSASSA-PKCS1-SHA-1	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
 Security	table sec-signature-algorithms: SecKeyAlgorithm.rsaSignatureDigestPKCS1v15SHA224	RSASSA-PKCS1-SHA-224	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol

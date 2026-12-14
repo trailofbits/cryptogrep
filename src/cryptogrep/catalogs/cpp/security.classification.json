@@ -1083,45 +1083,61 @@
             "flags": {
                 "constants": {
                     "kSecPaddingPKCS1": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": {
                             "unknown": "runtime-value"
                         }
                     },
                     "kSecPaddingPKCS1MD2": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "MD2"
                     },
                     "kSecPaddingPKCS1MD5": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "MD5"
                     },
                     "kSecPaddingPKCS1SHA1": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "SHA-1"
                     },
                     "kSecPaddingPKCS1SHA224": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "SHA-224"
                     },
                     "kSecPaddingPKCS1SHA256": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "SHA-256"
                     },
                     "kSecPaddingPKCS1SHA384": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "SHA-384"
                     },
                     "kSecPaddingPKCS1SHA512": {
-                        "algorithm": "RSASSA-PKCS1",
-                        "padding": "pkcs1v15",
+                        "algorithm": [
+                            "ECDSA",
+                            "RSASSA-PKCS1"
+                        ],
                         "hash": "SHA-512"
                     },
                     "kSecPaddingSigRaw": {
@@ -3699,7 +3715,7 @@
                         }
                     },
                     "operation": "sign",
-                    "note": "argument 2 is a SecPadding: .PKCS1SHA256 and the like add a DigestInfo, .PKCS1 signs the digest as it is, .sigRaw is an ECDSA signature as r and s"
+                    "note": "argument 2 is a SecPadding: .PKCS1SHA256 and the like add a DigestInfo, .PKCS1 signs the digest as it is, .sigRaw is an ECDSA signature as r and s; the key (argument 1) decides between ECDSA and RSASSA-PKCS1, and an unknown key leaves both"
                 },
                 "SecKeyRawVerify": {
                     "primitive": "signature",
@@ -3729,7 +3745,7 @@
                         }
                     },
                     "operation": "verify",
-                    "note": "argument 2 is a SecPadding: .PKCS1SHA256 and the like add a DigestInfo, .PKCS1 signs the digest as it is, .sigRaw is an ECDSA signature as r and s"
+                    "note": "argument 2 is a SecPadding: .PKCS1SHA256 and the like add a DigestInfo, .PKCS1 signs the digest as it is, .sigRaw is an ECDSA signature as r and s; the key (argument 1) decides between ECDSA and RSASSA-PKCS1, and an unknown key leaves both"
                 },
                 "SecKeyRef": {
                     "asset_type": "related-crypto-material",
@@ -11062,13 +11078,14 @@
                 },
                 "kSecPaddingPKCS1": {
                     "algorithm": [
+                        "ECDSA",
                         "RSAES-PKCS1",
                         "RSASSA-PKCS1"
                     ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
-                    "note": "PKCS #1 v1.5 padding for SecKeyEncrypt, or for SecKeyRawSign without a DigestInfo"
+                    "note": "PKCS #1 v1.5 padding for SecKeyEncrypt, or for SecKeyRawSign without a DigestInfo; ECDSA over the digest for SecKeyRawSign with an EC key"
                 },
                 "kSecPaddingPKCS1Key": {
                     "algorithm": [
@@ -11082,66 +11099,87 @@
                 },
                 "kSecPaddingPKCS1MD2": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "MD2",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a MD2 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a MD2 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1MD5": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "MD5",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a MD5 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a MD5 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1SHA1": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "SHA-1",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-1 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-1 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1SHA224": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "SHA-224",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-224 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-224 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1SHA256": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "SHA-256",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-256 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-256 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1SHA384": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "SHA-384",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-384 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-384 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS1SHA512": {
                     "primitive": "signature",
-                    "algorithm": "RSASSA-PKCS1",
+                    "algorithm": [
+                        "ECDSA",
+                        "RSASSA-PKCS1"
+                    ],
                     "key_bits": {
                         "unknown": "set-elsewhere"
                     },
                     "hash": "SHA-512",
-                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-512 DigestInfo"
+                    "note": "SecKeyRawSign padding: PKCS #1 v1.5 with a SHA-512 DigestInfo; ECDSA over the digest with an EC key"
                 },
                 "kSecPaddingPKCS5Key": {
                     "primitive": "block-cipher",

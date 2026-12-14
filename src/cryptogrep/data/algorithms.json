@@ -78,6 +78,9 @@
             "strength": "curve",
             "source": "FIPS 186-5",
             "basis": "elliptic-curve",
+            "no_parameters": [
+                "padding"
+            ],
             "variants": {
                 "ECDSA-deterministic": {
                     "aliases": [

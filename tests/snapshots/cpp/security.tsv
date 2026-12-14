@@ -1586,15 +1586,15 @@ Security/Security.h	kSecPaddingKey		library				symbol
 Security/Security.h	kSecPaddingNoneKey		library				symbol
 Security/Security.h	kSecPaddingOAEP	RSAES-OAEP-SHA-1	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=SHA-1	symbol
 Security/Security.h	kSecPaddingOAEPKey	RSAES-OAEP	public-key encryption			primitive=public-key-encryption;key_bits=set-elsewhere;hash=set-elsewhere	symbol
-Security/Security.h	kSecPaddingPKCS1	RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
+Security/Security.h	kSecPaddingPKCS1	ECDSA or RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
 Security/Security.h	kSecPaddingPKCS1Key	RSAES-PKCS1 or RSASSA-PKCS1				key_bits=set-elsewhere	symbol
-Security/Security.h	kSecPaddingPKCS1MD2	RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
-Security/Security.h	kSecPaddingPKCS1MD5	RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
-Security/Security.h	kSecPaddingPKCS1SHA1	RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
-Security/Security.h	kSecPaddingPKCS1SHA224	RSASSA-PKCS1-SHA-224	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-224	symbol
-Security/Security.h	kSecPaddingPKCS1SHA256	RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
-Security/Security.h	kSecPaddingPKCS1SHA384	RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
-Security/Security.h	kSecPaddingPKCS1SHA512	RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
+Security/Security.h	kSecPaddingPKCS1MD2	ECDSA-MD2 or RSASSA-PKCS1-MD2	signature			primitive=signature;key_bits=set-elsewhere;hash=MD2	symbol
+Security/Security.h	kSecPaddingPKCS1MD5	ECDSA-MD5 or RSASSA-PKCS1-MD5	signature			primitive=signature;key_bits=set-elsewhere;hash=MD5	symbol
+Security/Security.h	kSecPaddingPKCS1SHA1	ECDSA-SHA-1 or RSASSA-PKCS1-SHA-1	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-1	symbol
+Security/Security.h	kSecPaddingPKCS1SHA224	ECDSA-SHA-224 or RSASSA-PKCS1-SHA-224	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-224	symbol
+Security/Security.h	kSecPaddingPKCS1SHA256	ECDSA-SHA-256 or RSASSA-PKCS1-SHA-256	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-256	symbol
+Security/Security.h	kSecPaddingPKCS1SHA384	ECDSA-SHA-384 or RSASSA-PKCS1-SHA-384	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-384	symbol
+Security/Security.h	kSecPaddingPKCS1SHA512	ECDSA-SHA-512 or RSASSA-PKCS1-SHA-512	signature			primitive=signature;key_bits=set-elsewhere;hash=SHA-512	symbol
 Security/Security.h	kSecPaddingPKCS5Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs5	symbol
 Security/Security.h	kSecPaddingPKCS7Key		block cipher			primitive=block-cipher;algorithm=set-elsewhere;padding=pkcs7	symbol
 Security/Security.h	kSecPaddingSigRaw		library				symbol
@@ -2112,29 +2112,29 @@ Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchang
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	inspect		primitive=key-agreement;hash=SHA-256	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	inspect		primitive=key-agreement;hash=SHA-384	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	inspect		primitive=key-agreement;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-1	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-224	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-256	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-384	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=SHA-512	symbol
-Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureRFC4754	ECDSA	signature	inspect		primitive=signature;padding=selected-by-argument:3;hash=selected-by-argument:3	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureDigestX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA1	ECDSA-SHA-1	signature	inspect		primitive=signature;hash=SHA-1	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA224	ECDSA-SHA-224	signature	inspect		primitive=signature;hash=SHA-224	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA256	ECDSA-SHA-256	signature	inspect		primitive=signature;hash=SHA-256	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA384	ECDSA-SHA-384	signature	inspect		primitive=signature;hash=SHA-384	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureMessageX962SHA512	ECDSA-SHA-512	signature	inspect		primitive=signature;hash=SHA-512	symbol
+Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECDSASignatureRFC4754	ECDSA	signature	inspect		primitive=signature;hash=selected-by-argument:3	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	ECIES-SHA-224	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-224	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	ECIES-SHA-256	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-256	symbol
 Security/Security.h	table sec-key-algorithms-any: kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	ECIES-SHA-384	public-key encryption	inspect		primitive=public-key-encryption;padding=selected-by-argument:3;hash=SHA-384	symbol
@@ -2199,29 +2199,29 @@ Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyEx
 Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	ECDH-SHA-256	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-256	symbol
 Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	ECDH-SHA-384	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-384	symbol
 Security/Security.h	table sec-key-exchange-algorithms: kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	ECDH-SHA-512	key agreement	derive-key		primitive=key-agreement;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
-Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureRFC4754	ECDSA	signature	sign		primitive=signature;padding=selected-by-argument:2;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureDigestX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA1	ECDSA-SHA-1	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA224	ECDSA-SHA-224	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA256	ECDSA-SHA-256	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-256	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA384	ECDSA-SHA-384	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-384	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureMessageX962SHA512	ECDSA-SHA-512	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-512	symbol
+Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmECDSASignatureRFC4754	ECDSA	signature	sign		primitive=signature;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmRSASignatureDigestPKCS1v15Raw	RSASSA-PKCS1	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=selected-by-argument:2	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA1	RSASSA-PKCS1-SHA-1	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-1	symbol
 Security/Security.h	table sec-signature-algorithms: kSecKeyAlgorithmRSASignatureDigestPKCS1v15SHA224	RSASSA-PKCS1-SHA-224	signature	sign		primitive=signature;padding=pkcs1v15;key_bits=selected-by-argument:1;curve=selected-by-argument:1;hash=SHA-224	symbol

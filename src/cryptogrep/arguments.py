@@ -154,6 +154,7 @@ class _Resolver:
         # Key lengths are applied last, to the algorithm the other
         # arguments select.
         key_lengths: list[Effect] = []
+        keys: list[Effect] = []
         evidence: list[Evidence] = []
         for position in positions:
             offset = position - 1
@@ -166,6 +167,7 @@ class _Resolver:
                 hit, hit.arguments.get(position), selected, position, argument, found
             )
             effects += found.leading(position, self.registry)
+            keys += found.keys
             key_lengths += found.key_lengths
             evidence += found.evidence
         if by_receiver and site.receiver is not None:
@@ -189,7 +191,7 @@ class _Resolver:
                     )
                 )
         found = [c]
-        for effect in effects + key_lengths:
+        for effect in effects + keys + key_lengths:
             found = [result for one in found for result in effect(one)]
         found = [self.settled(one, c) for one in found]
         shown = tuple(evidence)
@@ -249,6 +251,12 @@ class _Resolver:
             effect = None
             if outcome is None:
                 effect = self.transfer(selected, value.site)
+                # An argument that gives the key length or curve is the key:
+                # its algorithm narrows a set of algorithms.
+                if {"key_bits", "curve"} & set(selected):
+                    narrowing = self.key_narrowing(value.site)
+                    if narrowing is not None:
+                        found.keys.append(narrowing)
             if outcome is not None or effect is not None:
                 found.add(outcome, effect, self.evidence(position, value, path))
         elif table is None or depth >= MAX_DEPTH:
@@ -438,6 +446,36 @@ class _Resolver:
 
         return effect
 
+    def key_narrowing(self, index: int) -> Effect | None:
+        """
+        Narrows a set of algorithms to those on the basis of the algorithm
+        of the key that site `index` makes: a padding that serves ECDSA and
+        RSASSA-PKCS1 with an EC key is ECDSA. None if the key's algorithm
+        is not known.
+        """
+        sources = [
+            r.classification for r in self.site(index) if r.classification is not None
+        ]
+        algorithm = self.agreed(sources, "algorithm")
+        if not isinstance(algorithm, str) or algorithm not in self.registry:
+            return None
+        basis = self.registry.algorithm(algorithm).basis
+
+        def effect(c: Classification) -> list[Classification]:
+            if not isinstance(c.algorithm, frozenset):
+                return [c]
+            kept = frozenset(
+                a
+                for a in c.algorithm
+                if a in self.registry and self.registry.algorithm(a).basis & basis
+            )
+            if not kept or kept == c.algorithm:
+                return [c]
+            single = next(iter(kept)) if len(kept) == 1 else kept
+            return [dataclasses.replace(c, algorithm=single)]
+
+        return effect
+
     def agreed(self, sources: list[Classification], name: str) -> object | None:
         """
         The value of fact `name` that every source gives, None if one does
@@ -478,12 +516,14 @@ class _Resolver:
 class _Found:
     """
     What the value of one argument does: the facts its parts give, which
-    fill the classification together; other effects; key lengths, applied
-    last; and the values it was resolved with.
+    fill the classification together; other effects; the narrowing by a
+    key and key lengths, applied last; and the values it was resolved with.
     """
 
     facts: list[Facts] = dataclasses.field(default_factory=list)
     effects: list[Effect] = dataclasses.field(default_factory=list)
+    # A key's narrowing of a set of algorithms, applied after the effects.
+    keys: list[Effect] = dataclasses.field(default_factory=list)
     key_lengths: list[Effect] = dataclasses.field(default_factory=list)
     evidence: list[Evidence] = dataclasses.field(default_factory=list)
 

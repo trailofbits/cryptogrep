@@ -73,11 +73,11 @@
                 "padding": {"$ref": "#/$defs/padding"},
                 "hash": {"type": "string"},
                 "no_parameters": {
-                    "description": "Parameters the algorithm does not take: 'hash' when it has no separate hash, 'key_bits' when no key length sets its strength.",
+                    "description": "Parameters the algorithm does not take: 'hash' when it has no separate hash, 'key_bits' when no key length sets its strength, 'padding' when it pads nothing.",
                     "type": "array",
                     "minItems": 1,
                     "uniqueItems": true,
-                    "items": {"enum": ["hash", "key_bits"]}
+                    "items": {"enum": ["hash", "key_bits", "padding"]}
                 },
                 "security_bits": {"$ref": "#/$defs/bits"},
                 "components": {"type": "array", "minItems": 2, "items": {"type": "string"}},
